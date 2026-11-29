@@ -211,9 +211,55 @@ has_named() {
     if wait_named "$1"; then ok "$2"; else fail "$2 (no node named '$1')"; fi
 }
 
-# A window whose title is NAME. Stronger than a name match anywhere in the tree: the
-# sidebar is full of the same words a window is titled with, so "is there a node called
-# Computer" says nothing about whether a Computer window was opened.
+# A dialog on screen under the title NAME. Stronger than a name match anywhere in
+# the tree: the sidebar is full of the same words a dialog is titled with, so "is
+# there a node called Computer" says nothing about whether a Computer dialog was
+# opened.
+#
+# Two roles, because a dialog can arrive two ways. A dialog that is a window of its
+# own shows up as a `frame`; a dialog presented inside its parent window, which is
+# how every form in this application is shown, is not a window and arrives as a
+# `dialog` node. Matching either is what lets the checks below still ask the
+# question they were always asking — "is this form on screen" — without caring
+# which of the two the toolkit chose.
+has_dialog() {
+    i=0
+    while [ "$i" -lt 50 ]; do
+        refresh
+        if printf '%s\n' "$DUMP" | grep -qE "$(printf '^(frame|dialog)\t%s\t' "$1")"; then
+            ok "$2"
+            return 0
+        fi
+        i=$((i + 1))
+        sleep 0.2
+    done
+    fail "$2 (no window or dialog titled '$1')"
+}
+
+# Whether a dialog titled NAME is on screen in the tree already fetched. The
+# one-shot form of `has_dialog`, for a check that wants the answer from the dump it
+# is about to look at anyway rather than from a fresh wait.
+dialog_shown() {
+    printf '%s\n' "$DUMP" | grep -qE "$(printf '^(frame|dialog)\t%s\t' "$1")"
+}
+
+# The other half of `has_dialog`, needed when a check below counts windows or
+# needs an earlier form to stop counting.
+wait_no_dialog() {
+    i=0
+    while [ "$i" -lt 50 ]; do
+        refresh
+        if ! printf '%s\n' "$DUMP" | grep -qE "$(printf '^(frame|dialog)\t%s\t' "$1")"; then
+            return 0
+        fi
+        i=$((i + 1))
+        sleep 0.2
+    done
+    return 1
+}
+
+# A window whose title is NAME. Only `frame`, so it says a top-level window of
+# that title was opened rather than a form shown inside one that was already open.
 has_frame() {
     i=0
     while [ "$i" -lt 50 ]; do
@@ -228,8 +274,6 @@ has_frame() {
     fail "$2 (no window titled '$1')"
 }
 
-# A window whose title is NAME is gone. The other half of `has_frame`, needed
-# when a check below counts windows and an earlier one has to stop counting.
 wait_no_frame() {
     i=0
     while [ "$i" -lt 50 ]; do
@@ -507,20 +551,11 @@ else
     fail "Undo spends itself, rather than offering the same undo twice ($(describe undo))"
 fi
 
-# The prompt is a window of its own, so it shows up as a frame. Its entry arrives with
-# a suggested name already in it, which the check on the created folder confirms.
+# The prompt is a form shown inside the window, so it arrives as a dialog node
+# rather than a window of its own. Its entry arrives with a suggested name already
+# in it, which the check on the created folder confirms.
 act new-folder "[]" "[]"
-i=0
-while [ "$i" -lt 50 ] && ! printf '%s\n' "$DUMP" | grep -qF "$(printf 'frame\tNew Folder\t')"; do
-    refresh
-    i=$((i + 1))
-    sleep 0.2
-done
-if printf '%s\n' "$DUMP" | grep -qF "$(printf 'frame\tNew Folder\t')"; then
-    ok "New Folder opens a prompt for the name"
-else
-    fail "New Folder opens a prompt for the name"
-fi
+has_dialog "New Folder" "New Folder opens a prompt for the name"
 
 # Pressing the button goes through the accessibility tree, which is the same controller
 # path a click takes. The name it suggests is the one the module computes, so the folder
@@ -553,7 +588,7 @@ if printf '%s\n' "$DUMP" | grep -qF "$(printf '\tUntitled folder\t')"; then
 else
     fail "the listing picks the new folder up on its own"
 fi
-if printf '%s\n' "$DUMP" | grep -qF "$(printf 'frame\tNew Folder\t')"; then
+if dialog_shown "New Folder"; then
     fail "answering the prompt closes it"
 else
     ok "answering the prompt closes it"
@@ -803,7 +838,7 @@ else
     fail "Properties is sensitive with one row selected ($(describe properties))"
 fi
 act properties "[]" "[]"
-has_frame "Properties" "Properties opens a dialog of its own"
+has_dialog "Properties" "Properties opens a dialog of its own"
 has_named "Location" "the dialog says where the thing lives"
 has_named "Permissions" "the dialog reports the mode bits"
 # The mode string itself, read off the fixture rather than hard-coded: the umask
@@ -838,16 +873,10 @@ fi
 # carries a button labelled `Close` too, and an unscoped press would reach that
 # one first and take the window down with the dialog.
 python3 "$A11Y" press Close Properties >/dev/null 2>&1 || true
-i=0
-while [ "$i" -lt 50 ] && printf '%s\n' "$DUMP" | grep -qF "$(printf 'frame\tProperties\t')"; do
-    refresh
-    i=$((i + 1))
-    sleep 0.2
-done
-if printf '%s\n' "$DUMP" | grep -qF "$(printf 'frame\tProperties\t')"; then
-    fail "Close dismisses the dialog"
-else
+if wait_no_dialog "Properties"; then
     ok "Close dismisses the dialog"
+else
+    fail "Close dismisses the dialog"
 fi
 
 # --- the context menu ----------------------------------------------------------------
@@ -910,12 +939,7 @@ else
     fail "pressing a menu row runs the command it names (no prompt)"
 fi
 python3 "$A11Y" press Cancel "New Folder" >/dev/null 2>&1 || true
-i=0
-while [ "$i" -lt 50 ] && printf '%s\n' "$DUMP" | grep -qF "$(printf 'frame\tNew Folder\t')"; do
-    refresh
-    i=$((i + 1))
-    sleep 0.2
-done
+wait_no_dialog "New Folder" || true
 # An open menu over a folder that is no longer on screen is a menu of commands for
 # somewhere the user has left, so navigation closes it. The menu is the only node of its
 # role in the tree — a closed popover has no item widgets, which is what made the check
@@ -1022,7 +1046,7 @@ else
             fail "Open With is sensitive with one plain file selected ($(describe open-with))"
         fi
         act open-with "[]" "[]"
-        has_frame "Open With" "Open With opens a chooser of its own"
+        has_dialog "Open With" "Open With opens a chooser of its own"
         # `Probe Editor` is a name nothing else in the interface says, so finding
         # it here can only mean the chooser read the desktop database and drew a
         # row for what it found.
@@ -1063,17 +1087,10 @@ else
         # a chooser still on screen would be counted as a window the program
         # opened on its own.
         python3 "$A11Y" press Close "Open With" >/dev/null 2>&1 || :
-        i=0
-        while [ "$i" -lt 50 ] && printf '%s\n' "$DUMP" |
-            grep -qF "$(printf 'frame\tOpen With\t')"; do
-            refresh
-            i=$((i + 1))
-            sleep 0.2
-        done
-        if printf '%s\n' "$DUMP" | grep -qF "$(printf 'frame\tOpen With\t')"; then
-            fail "the chooser closes when its Close button is pressed"
-        else
+        if wait_no_dialog "Open With"; then
             ok "the chooser closes when its Close button is pressed"
+        else
+            fail "the chooser closes when its Close button is pressed"
         fi
     fi
 fi
@@ -1449,7 +1466,7 @@ fi
 # window's search bar holds an entry too, and an unscoped walk reaches that one
 # first, so an unscoped check would type a bookmark's name into a search field.
 act rename-bookmark "[<'$URI'>]" "[]"
-has_frame "Rename Bookmark" "a bookmark row asks for a name rather than a new folder"
+has_dialog "Rename Bookmark" "a bookmark row asks for a name rather than a new folder"
 prompt=$(python3 "$A11Y" entry "Rename Bookmark" 2>/dev/null || true)
 if [ "$prompt" = "alpha" ]; then
     ok "the prompt starts from the name the row already shows"
@@ -1477,7 +1494,7 @@ if grep -qF '"label": "Workspaces"' "$BOOK_FILE"; then
 else
     fail "answering the prompt stores the name beside the bookmark"
 fi
-if wait_no_frame "Rename Bookmark"; then
+if wait_no_dialog "Rename Bookmark"; then
     ok "answering the bookmark prompt closes it"
 else
     fail "answering the bookmark prompt closes it"
@@ -1890,7 +1907,7 @@ while [ "$i" -lt 50 ] && [ -e "$TARGET/trash-proof.txt" ]; do
     i=$((i + 1))
 done
 navigate_to trash://
-has_frame Trash "Trash opens as a collection"
+has_dialog Trash "Trash opens as a collection"
 has_named trash-proof.txt "Trash shows the deleted filename"
 python3 "$A11Y" select trash-proof.txt >/dev/null || fail "a deleted item can be selected"
 act restore-trash "[]" "[]"

@@ -106,7 +106,7 @@ pub enum Event {
     /// about a folder. `token` names the widget that asked — see [`super::thumb`]
     /// — so the answer can be dropped when that widget has since been rebound,
     /// which is the ordinary outcome of scrolling rather than a failure. Only
-    /// encoded bytes travel, because a `Pixbuf` is not `Send`.
+    /// encoded bytes travel, because a texture is not `Send`.
     Thumb {
         token: u64,
         png: Option<Vec<u8>>,

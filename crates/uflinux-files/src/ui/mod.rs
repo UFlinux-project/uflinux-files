@@ -3,11 +3,11 @@
 //! The layout is the one GNOME users recognise, with the additions the
 //! `nautilus-my-computer` extension made worth having: a folder tree on the
 //! left, one of three presentations on the right, and a computer panel that
-//! shows what is mounted and how full it is. There is no libadwaita here. The
-//! window is a plain [`gtk::ApplicationWindow`] and the styling is a CSS
-//! provider we ship (see [`css`]), which keeps the binary runnable on a
-//! GTK-only install and keeps its footprint out of the reach of a toolkit we do
-//! not need.
+//! shows what is mounted and how full it is. The widgets are libadwaita's
+//! wherever libadwaita has one — the application, the window, the split panes,
+//! the dialogs and the empty states — and the CSS provider we ship (see
+//! [`css`]) is down to the handful of rules that describe this app rather than
+//! the toolkit.
 //!
 //! Everything in this directory runs on the main thread. Reading a directory is
 //! the one thing that must not, so [`view`] and [`columns`] receive listings
@@ -100,7 +100,12 @@ const APP_ID: &str = "org.uflinux.Files";
 /// way, so the shell still folds the new window in with the old ones.
 pub fn run(options: &cli::Ui) -> ExitCode {
     pick_renderer();
-    let app = gtk::Application::builder()
+    // `adw::Application`, not `gtk::Application`: libadwaita's subclass runs the
+    // toolkit's own startup — the Adwaita theme, the style manager, the accent
+    // colour — before the first window is mapped. Building a plain GTK
+    // application and constructing `adw::` widgets inside it works, but leaves
+    // that initialisation to chance.
+    let app = adw::Application::builder()
         .application_id(APP_ID)
         .flags(flags(options))
         .build();
@@ -109,13 +114,13 @@ pub fn run(options: &cli::Ui) -> ExitCode {
     open_location.connect_activate(move |_, value| {
         if let (Some(app), Some(path)) = (weak.upgrade(), value.and_then(|v| v.str())) {
             css::install();
-            window::open(&app, &[path.to_string()]);
+            window::open(&app.upcast(), &[path.to_string()]);
         }
     });
     app.add_action(&open_location);
     app.connect_activate(|app| {
         css::install();
-        window::open(app, &[]);
+        window::open(&app.clone().upcast(), &[]);
     });
     app.connect_open(|app, files, _hint| {
         css::install();
@@ -123,7 +128,7 @@ pub fn run(options: &cli::Ui) -> ExitCode {
         // archive, a mount root, `computer://` — still has a URI that says what it
         // is, and `Location::parse` is the one place that knows how to read it.
         let urls: Vec<String> = files.iter().map(|file| file.uri().to_string()).collect();
-        window::open(app, &urls);
+        window::open(&app.clone().upcast(), &urls);
     });
 
     // The argv is rebuilt from what [`cli`] already understood, so an option this

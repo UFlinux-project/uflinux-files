@@ -75,8 +75,15 @@ threads and heap in every process that uses it, and here every use is either an
 external process (mounts), a synchronous reader (archives), or GIO's own D-Bus
 transport.
 
-**No libadwaita.** Application CSS using `@theme_*` tokens only, so the theme still
-follows `adw-gtk-theme` without linking a second toolkit's widgets.
+**libadwaita, and only libadwaita.** The window shell is Adwaita's own — split view,
+sidebar rows, empty states, dialogs — so the application stylesheet is a handful of
+rules using `@theme_*` tokens and nothing else. The cost is one shared library,
+`libadwaita-1.so.0`, which is 1.7 MB of already-mapped, already-shared text on any
+desktop that draws a GTK window, and which the file manager's own widget code used to
+be paid in source lines instead. The floor it brings with it is GNOME 50, since that
+is the release libadwaita 1.9 ships with. Nothing about the software-rendering
+fallback changes: `pick_renderer` and the `ufm-fake-dri` path in the bench never reach
+Adwaita's GL renderer any more than they reach GTK's.
 
 **Thumbnails decoded at display size.** `gdk_pixbuf_new_from_file_at_scale` rather
 than decode-then-scale: a 12 MP phone photo decoded whole is 48 MB of pixel buffer for
@@ -135,10 +142,14 @@ reading one directory and answering D-Bus calls. Of the 28.6 MiB, all but ~7 MiB
 shared library text: the provider's own heap was never the problem.
 
 So it is a separate crate, `crates/uflinux-files-provider`, whose dependency list stops
-at GLib, GIO and `gdk-pixbuf`. It maps **25 shared objects instead of 111** and measures
+at GLib, GIO and `gdk-pixbuf`. It maps **25 shared objects instead of 122** and measures
 **3.1 MiB**. The split is enforced twice: the crate does not list `gtk` as a dependency,
 and a test in `main.rs` reads the manifest and refuses the dependency, because a `use
-gtk` that compiles is a regression even when no code path reaches it.
+gtk` that compiles is a regression even when no code path reaches it. The file manager's
+side is 122 rather than the 111 quoted when this was first measured, because libadwaita
+is one more library in that binary's import table. The provider's 25 did not move: the
+refusal in `main.rs` covers `libadwaita` by name as well as `gtk`, so Adwaita stays a
+dependency of the UI crate.
 
 The same reasoning is why the mount helper has no GLib at all: a small dependency graph
 is a security property there, and a memory property here.

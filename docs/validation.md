@@ -380,13 +380,15 @@ bar — the distinction the two commands exist apart for, and one a single-bookm
 could not tell. Reordering is asserted by the two entries trading places in the file,
 which the file's one-field-per-line shape makes a line-number comparison rather than a
 parse. Renaming is the only part driven through the tree, since it is the only part with a
-prompt, and the prompt is answered inside its own window: the folder window's search bar
-holds a field too, and an unscoped walk reaches that one first, so an unscoped check types
-a bookmark's name into a search field and passes for the wrong reason. That scoping
-uncovered a second trap worth recording: GTK reports a `GtkSearchEntry` to an AT client as
-`entry` and a plain `GtkEntry` — which is what every name prompt builds — as `text`, so
-the probe tries both roles, and a check that had known only the first would have reported
-the prompt having no field at all while a user was typing into one.
+prompt, and the prompt is an in-window dialog whose subtree the probe scopes to: the
+folder window's search bar holds a field too, and an unscoped walk reaches that one
+first, so an unscoped check types a bookmark's name into a search field and passes for
+the wrong reason. That scoping uncovered a second trap worth recording: GTK reports a
+`GtkSearchEntry` to an AT client as `entry` and a plain `GtkEntry` as `text`, so the
+probe tries both roles, and a check that had known only the first would have reported
+the prompt having no field at all while a user was typing into one. The prompt is now an
+`AdwEntryRow`, which reports as `entry`, so the probe finds it on the first try; the
+second role stays because the search bar makes the pair cheap.
 
 The Computer window is then read from its own subtree, with the probe's `dump-frame`
 command, and that scoping is load-bearing rather than tidy. The check wants to know

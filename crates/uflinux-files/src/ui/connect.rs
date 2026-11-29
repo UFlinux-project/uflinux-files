@@ -1,6 +1,6 @@
 //! The "Connect to Server" dialog.
 //!
-//! One window, a handful of fields, and a worker thread. The fields assemble an
+//! One dialog, a handful of fields, and a worker thread. The fields assemble an
 //! address that [`Share::parse`] understands rather than a [`Share`] built by
 //! hand, so the dialog and a URI typed on the command line go through the same
 //! parser and cannot drift into accepting different things.
@@ -12,13 +12,17 @@
 //! queue (see [`super::job`]), the same pipe that carries directory listings,
 //! because a worker cannot touch a widget and no widget is `Send`.
 //!
+//! The dialog is an `adw::Dialog` presented over the folder it was opened from,
+//! which makes it transient and modal without any of that being arranged here, and
+//! its fields are libadwaita's rows, whose titles are what the fields are called
+//! rather than a second column of labels that has to be aligned by hand.
+//!
 //! The dialog remains open while a mount is pending, prevents duplicate attempts,
 //! and retains connection details when the worker reports a failure.
 
 use std::thread;
 
-use gio::prelude::*;
-use gtk::prelude::*;
+use adw::prelude::*;
 
 use percent_encoding::{AsciiSet, CONTROLS, utf8_percent_encode};
 
@@ -51,29 +55,26 @@ const DEFAULT_PROTOCOL: u32 = 0;
 
 /// Open the connect dialog against `parent`.
 ///
-/// The dialog is a plain [`gtk::Window`] rather than an application window: it is
-/// transient, it is modal, and it is not a place to work. It is still added to
-/// the application, so that a session whose last real window closed while the
-/// dialog was open does not exit from under it.
+/// Presented over the window rather than shown as a window of its own: a dialog
+/// is not a place to work, so it takes the parent's whole width on a narrow
+/// screen and a sheet on a wide one, and it is modal to that window for as long
+/// as it is up.
 pub fn open(parent: &gtk::ApplicationWindow, handle: &Handle) {
-    let window = build(Some(parent), Some(handle));
-    if let Some(app) = parent.application() {
-        app.add_window(&window);
-    }
-    window.present();
+    let dialog = build(Some(handle));
+    dialog.present(Some(parent));
 }
 
 /// Every widget the dialog owns, so that building them and wiring them can be
 /// two readable steps rather than one function the length of a page.
 struct Form {
-    window: gtk::Window,
-    protocols: gtk::DropDown,
-    host: gtk::Entry,
-    share: gtk::Entry,
-    user: gtk::Entry,
-    password: gtk::PasswordEntry,
-    tls: gtk::CheckButton,
-    remember: gtk::CheckButton,
+    window: adw::Dialog,
+    protocols: adw::ComboRow,
+    host: adw::EntryRow,
+    share: adw::EntryRow,
+    user: adw::EntryRow,
+    password: adw::PasswordEntryRow,
+    tls: adw::SwitchRow,
+    remember: adw::SwitchRow,
     status: gtk::Label,
     cancel: gtk::Button,
     connect: gtk::Button,
@@ -83,51 +84,49 @@ struct Form {
 ///
 /// `handle` is what makes Connect actually mount; without it — which is how the
 /// widget tests build it — Connect only validates the address and reports the
-/// result in the dialog's own status line. `parent` is optional for the same
-/// reason: a test has no application window to be transient for.
-fn build(parent: Option<&gtk::ApplicationWindow>, handle: Option<&Handle>) -> gtk::Window {
-    let form = compose(parent);
+/// result in the dialog's own status line. Nothing here needs the parent window:
+/// presenting the dialog is what makes it transient, and that is [`open`]'s call.
+fn build(handle: Option<&Handle>) -> adw::Dialog {
+    let form = compose();
     wire(&form, handle.cloned());
     form.window
 }
 
 /// Construct the dialog's widgets and lay them out. Nothing is connected yet.
-fn compose(parent: Option<&gtk::ApplicationWindow>) -> Form {
-    let window = {
-        let mut builder = gtk::Window::builder()
-            .title("Connect to Server")
-            .modal(true)
-            .resizable(false);
-        if let Some(parent) = parent {
-            builder = builder.transient_for(parent).destroy_with_parent(true);
-        }
-        builder.build()
-    };
-
-    let protocols = gtk::DropDown::from_strings(
-        &Protocol::ALL
-            .iter()
-            .map(|protocol| protocol.label())
-            .collect::<Vec<_>>(),
-    );
+fn compose() -> Form {
+    // The chooser is a row rather than a drop-down, so the protocol's name is
+    // drawn in the same column as every other field's name and the list of
+    // choices is the dialog's business, not this form's.
+    let protocols = adw::ComboRow::builder()
+        .title("Server type")
+        .model(&gtk::StringList::new(
+            &Protocol::ALL
+                .iter()
+                .map(|protocol| protocol.label())
+                .collect::<Vec<_>>(),
+        ))
+        .selected(DEFAULT_PROTOCOL)
+        .build();
     protocols.set_widget_name("ufm-connect-protocol");
-    protocols.set_selected(DEFAULT_PROTOCOL);
 
-    let host = field("ufm-connect-host", "server.example");
-    let share = field("ufm-connect-share", "documents");
-    let user = field("ufm-connect-user", "");
-    let password = gtk::PasswordEntry::new();
+    let host = field("ufm-connect-host", "Address", "server.example");
+    let share = field("ufm-connect-share", "Share", "documents");
+    let user = field("ufm-connect-user", "User name", "");
+    let password = adw::PasswordEntryRow::builder().title("Password").build();
     password.set_widget_name("ufm-connect-password");
-    password.set_placeholder_text(Some("Password"));
+    // The peek icon is part of the row, as is the rule that Enter accepts the
+    // dialog rather than filing the password away half-typed.
     password.set_activates_default(true);
-    password.set_show_peek_icon(true);
-    password.set_width_chars(28);
 
-    let tls = gtk::CheckButton::with_label("Use a secure connection");
+    let tls = adw::SwitchRow::builder()
+        .title("Use a secure connection")
+        .build();
     tls.set_widget_name("ufm-connect-tls");
-    let remember = gtk::CheckButton::with_label("Remember this password");
+    let remember = adw::SwitchRow::builder()
+        .title("Remember this password")
+        .active(true)
+        .build();
     remember.set_widget_name("ufm-connect-remember");
-    remember.set_active(true);
 
     let status = gtk::Label::new(None);
     status.set_widget_name("ufm-connect-status");
@@ -137,21 +136,18 @@ fn compose(parent: Option<&gtk::ApplicationWindow>) -> Form {
     status.set_max_width_chars(44);
     status.set_visible(false);
 
-    let grid = gtk::Grid::new();
-    grid.set_row_spacing(6);
-    grid.set_column_spacing(12);
-    grid.set_margin_top(18);
-    grid.set_margin_bottom(12);
-    grid.set_margin_start(18);
-    grid.set_margin_end(18);
-    attach(&grid, 0, "Server type", &protocols);
-    attach(&grid, 1, "Address", &host);
-    attach(&grid, 2, "Share", &share);
-    attach(&grid, 3, "User name", &user);
-    attach(&grid, 4, "Password", &password);
-    grid.attach(&tls, 1, 5, 1, 1);
-    grid.attach(&remember, 1, 6, 1, 1);
-    grid.attach(&status, 0, 7, 2, 1);
+    let group = adw::PreferencesGroup::new();
+    group.add(&protocols);
+    group.add(&host);
+    group.add(&share);
+    group.add(&user);
+    group.add(&password);
+    group.add(&tls);
+    group.add(&remember);
+    group.add(&status);
+
+    let page = adw::PreferencesPage::new();
+    page.add(&group);
 
     let cancel = gtk::Button::with_label("Cancel");
     cancel.set_widget_name("ufm-connect-cancel");
@@ -161,19 +157,22 @@ fn compose(parent: Option<&gtk::ApplicationWindow>) -> Form {
 
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
     buttons.set_halign(gtk::Align::End);
-    buttons.set_margin_top(12);
-    buttons.set_margin_start(18);
-    buttons.set_margin_end(18);
-    buttons.set_margin_bottom(18);
     buttons.append(&cancel);
     buttons.append(&connect);
 
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    content.append(&grid);
-    content.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-    content.append(&buttons);
-    window.set_child(Some(&content));
-    window.set_default_widget(Some(&connect));
+    // The bottom bar is the toolkit's: the separator, the margins and the
+    // placement of the two actions are no longer arranged by hand.
+    let view = adw::ToolbarView::new();
+    view.set_content(Some(&page));
+    view.add_bottom_bar(&buttons);
+
+    let window = adw::Dialog::builder()
+        .title("Connect to Server")
+        .content_width(460)
+        .child(&view)
+        .default_widget(&connect)
+        .build();
+    window.set_widget_name("ufm-connect");
 
     Form {
         window,
@@ -200,19 +199,28 @@ fn wire(form: &Form, handle: Option<Handle>) {
     // Which fields mean something depends on the protocol: NFS authenticates
     // with the client's identity and SFTP with a key, so a password box for
     // either is a promise the mount cannot keep.
-    apply_protocol(&form.protocols, &form.share, &form.password, &form.tls);
+    apply_protocol(
+        &form.protocols,
+        &form.share,
+        &form.password,
+        &form.remember,
+        &form.tls,
+    );
     form.protocols.connect_selected_notify({
         let share = form.share.clone();
         let password = form.password.clone();
+        let remember = form.remember.clone();
         let tls = form.tls.clone();
         // No trailing comma: the closure is the block's value, and a comma would
         // turn it into a statement of unit type.
-        move |picker| apply_protocol(picker, &share, &password, &tls)
+        move |picker| apply_protocol(picker, &share, &password, &remember, &tls)
     });
 
     form.cancel.connect_clicked({
         let window = form.window.clone();
-        move |_| window.close()
+        move |_| {
+            window.close();
+        }
     });
 
     form.connect.connect_clicked({
@@ -290,46 +298,41 @@ fn wire(form: &Form, handle: Option<Handle>) {
     });
 }
 
-/// Show the fields the selected protocol can use, and give the share field a
-/// placeholder that matches what that protocol actually needs.
+/// Show the fields the selected protocol can use, and give the share field the
+/// name and the example that protocol actually needs.
+///
+/// Hiding a row hides its name with it: the field and its label are one widget
+/// now, so there is no second label left standing in an empty slot.
 fn apply_protocol(
-    protocols: &gtk::DropDown,
-    share: &gtk::Entry,
-    password: &gtk::PasswordEntry,
-    tls: &gtk::CheckButton,
+    protocols: &adw::ComboRow,
+    share: &adw::EntryRow,
+    password: &adw::PasswordEntryRow,
+    remember: &adw::SwitchRow,
+    tls: &adw::SwitchRow,
 ) {
     let Some(protocol) = selected(protocols) else {
         return;
     };
     share.set_visible(true);
-    if let Some(grid) = password.parent().and_downcast::<gtk::Grid>() {
-        if let Some(label) = grid.child_at(0, 4) {
-            label.set_visible(protocol.uses_password());
-        }
-        if let Some(remember) = grid.child_at(1, 6) {
-            remember.set_visible(protocol.uses_password());
-        }
-        if let Some(label) = grid.child_at(0, 2).and_downcast::<gtk::Label>() {
-            label.set_text(if protocol == Protocol::Smb {
-                "Share"
-            } else {
-                "Path"
-            });
-        }
-    }
-    password.set_visible(protocol.uses_password());
-    tls.set_visible(protocol.supports_tls());
-    share.set_placeholder_text(Some(if protocol == Protocol::Smb {
+    share.set_title(if protocol == Protocol::Smb {
+        "Share"
+    } else {
+        "Path"
+    });
+    share.set_tooltip_text(Some(if protocol == Protocol::Smb {
         "documents"
     } else {
         "path, optional"
     }));
+    password.set_visible(protocol.uses_password());
+    remember.set_visible(protocol.uses_password());
+    tls.set_visible(protocol.supports_tls());
 }
 
 /// The protocol the chooser points at, or `None` if it points past the end —
 /// which cannot happen with a model built from [`Protocol::ALL`], but a chooser
 /// is exactly the kind of widget that grows a row nobody added.
-fn selected(protocols: &gtk::DropDown) -> Option<Protocol> {
+fn selected(protocols: &adw::ComboRow) -> Option<Protocol> {
     usize::try_from(protocols.selected())
         .ok()
         .and_then(|index| Protocol::ALL.get(index).copied())
@@ -411,37 +414,24 @@ fn mount(
     rx
 }
 
-/// One labelled row of the form field.
-fn attach<W: IsA<gtk::Widget>>(grid: &gtk::Grid, row: i32, text: &str, widget: &W) {
-    let label = row_label(text);
-    label.set_mnemonic_widget(Some(widget));
-    widget
-        .as_ref()
-        .update_relation(&[gtk::accessible::Relation::LabelledBy(&[label.upcast_ref()])]);
-    grid.attach(&label, 0, row, 1, 1);
-    grid.attach(widget, 1, row, 1, 1);
-}
-
-/// A labelled text field; all three look the same.
-fn field(name: &str, placeholder: &str) -> gtk::Entry {
-    let entry = gtk::Entry::new();
+/// One labelled text field; all three look the same.
+///
+/// The title is the field's name, which an `AdwEntryRow` floats above the text
+/// once there is any and shows in its place while the field is empty; the example
+/// that used to sit in the empty field moves to a tooltip, since the row has only
+/// the one slot for words of its own.
+fn field(name: &str, title: &str, example: &str) -> adw::EntryRow {
+    let entry = adw::EntryRow::builder().title(title).build();
     entry.set_widget_name(name);
-    entry.set_placeholder_text(Some(placeholder));
     entry.set_activates_default(true);
-    entry.set_width_chars(28);
-    entry.set_max_width_chars(28);
+    entry.set_tooltip_text(Some(example));
     entry
 }
 
-/// A field label, right-aligned against the column of fields it names.
-fn row_label(text: &str) -> gtk::Label {
-    let label = gtk::Label::new(Some(text));
-    label.set_xalign(1.0);
-    label
-}
-
 /// Pull one named widget out of a widget tree. Tests reach the dialog's fields
-/// this way rather than by position, so reordering the rows costs them nothing.
+/// this way rather than by position, so reordering the rows costs them nothing,
+/// and they start at the dialog's body because an `AdwDialog` keeps its child
+/// behind its own layout until it is presented.
 #[cfg(test)]
 fn find<W: IsA<gtk::Widget>>(root: &W, name: &str) -> Option<gtk::Widget> {
     let root: &gtk::Widget = root.as_ref();
@@ -575,14 +565,15 @@ mod tests {
     #[test]
     fn the_dialog_shows_only_the_fields_the_protocol_uses() {
         crate::ui::tk::ui(|| {
-            let window = build(None, None);
-            let picker = find(&window, "ufm-connect-protocol")
+            let dialog = build(None);
+            let body = dialog.child().expect("the dialog's body");
+            let picker = find(&body, "ufm-connect-protocol")
                 .expect("the chooser is in the dialog")
-                .downcast::<gtk::DropDown>()
-                .expect("the chooser is a drop-down");
+                .downcast::<adw::ComboRow>()
+                .expect("the chooser is a combo row");
             let password =
-                find(&window, "ufm-connect-password").expect("the password field is in the dialog");
-            let tls = find(&window, "ufm-connect-tls").expect("the TLS row is in the dialog");
+                find(&body, "ufm-connect-password").expect("the password field is in the dialog");
+            let tls = find(&body, "ufm-connect-tls").expect("the TLS row is in the dialog");
 
             for (index, protocol) in Protocol::ALL.iter().enumerate() {
                 picker.set_selected(u32::try_from(index).expect("a small index"));
@@ -605,18 +596,19 @@ mod tests {
     #[test]
     fn the_dialog_starts_on_the_default_protocol_with_no_error_shown() {
         crate::ui::tk::ui(|| {
-            let window = build(None, None);
-            let picker = find(&window, "ufm-connect-protocol")
+            let dialog = build(None);
+            let body = dialog.child().expect("the dialog's body");
+            let picker = find(&body, "ufm-connect-protocol")
                 .expect("the chooser is in the dialog")
-                .downcast::<gtk::DropDown>()
-                .expect("the chooser is a drop-down");
+                .downcast::<adw::ComboRow>()
+                .expect("the chooser is a combo row");
             assert_eq!(picker.selected(), DEFAULT_PROTOCOL);
-            let status = find(&window, "ufm-connect-status").expect("there is a status line");
+            let status = find(&body, "ufm-connect-status").expect("there is a status line");
             assert!(!status.get_visible(), "nothing has gone wrong yet");
-            let remember = find(&window, "ufm-connect-remember")
-                .expect("there is a remember box")
-                .downcast::<gtk::CheckButton>()
-                .expect("the remember box is a check box");
+            let remember = find(&body, "ufm-connect-remember")
+                .expect("there is a remember row")
+                .downcast::<adw::SwitchRow>()
+                .expect("the remember row is a switch row");
             assert!(remember.is_active(), "a password is kept by default");
         });
     }
@@ -626,13 +618,14 @@ mod tests {
         crate::ui::tk::ui(|| {
             // Built without a handle: Connect validates and reports in place,
             // which is the path a bad address takes either way.
-            let window = build(None, None);
-            let connect = find(&window, "ufm-connect-connect")
+            let dialog = build(None);
+            let body = dialog.child().expect("the dialog's body");
+            let connect = find(&body, "ufm-connect-connect")
                 .expect("there is a Connect button")
                 .downcast::<gtk::Button>()
                 .expect("the Connect button is a button");
             connect.emit_clicked();
-            let status = find(&window, "ufm-connect-status").expect("there is a status line");
+            let status = find(&body, "ufm-connect-status").expect("there is a status line");
             assert!(status.get_visible(), "an empty host has to say why");
         });
     }

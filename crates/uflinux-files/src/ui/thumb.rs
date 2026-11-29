@@ -10,8 +10,8 @@
 //! Three decisions shape the design, and all three come from the budget rather
 //! than from taste.
 //!
-//! **Only bytes cross the thread boundary.** [`gdk_pixbuf::Pixbuf`] is neither
-//! `Send` nor `Sync`, and neither is [`gtk::Image`] — both wrap a `GObject` whose
+//! **Only bytes cross the thread boundary.** [`gdk::Texture`] is neither `Send`
+//! nor `Sync`, and neither is [`gtk::Image`] — both wrap a `GObject` whose
 //! Rust binding carries a reference with no thread-safety guarantee. So a worker
 //! reads and encodes and hands back a `Vec<u8>`; the main thread decodes that and
 //! paints it. Decoding on the main thread sounds like the expensive half and is
@@ -39,8 +39,7 @@ use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Condvar, Mutex};
 
-use gdk_pixbuf::Pixbuf;
-use gio::prelude::*;
+use glib::prelude::*;
 use gtk::gdk;
 
 use ufm_core::entry::{Entry, EntryFlags, EntryKind};
@@ -211,20 +210,18 @@ impl Pipeline {
             return;
         }
         let Some(png) = png else { return };
-        // `Bytes` owns the buffer and the stream only reads from it, which skips
-        // the copy `Pixbuf::from_read` would make through a `Read` adapter. The
-        // zero edge means "as stored": the worker already asked for the cell size,
-        // and re-scaling here would blur a picture that is already right.
-        let stream = gio::MemoryInputStream::from_bytes(&glib::Bytes::from_owned(png));
-        let Ok(pixbuf) =
-            Pixbuf::from_stream_at_scale(&stream, 0, 0, false, None::<&gio::Cancellable>)
-        else {
+        // Decoding straight to a texture, because `Bytes` owns the buffer and the
+        // loader only reads from it. There is no scale to ask for: the worker
+        // already requested the cell size, and re-scaling here would blur a
+        // picture that is already right. Going via a `Pixbuf` was one object and
+        // one copy more — and `gdk_texture_new_for_pixbuf` is deprecated at the
+        // version this build targets, with no replacement offered, because the
+        // intended answer is to keep the encoded bytes and let the loader pick a
+        // backend, which is what this call does.
+        let Ok(texture) = gdk::Texture::from_bytes(&glib::Bytes::from_owned(png)) else {
             return;
         };
-        // `set_from_pixbuf` is deprecated at the version this build targets, and
-        // was only ever a shortcut for wrapping the pixels in a texture. Doing that
-        // here says so, and keeps the call forward-compatible.
-        widget.set_paintable(Some(&gdk::Texture::for_pixbuf(&pixbuf)));
+        widget.set_paintable(Some(&texture));
     }
 
     /// Hand a request to the worker, starting it if this is the first.

@@ -1,8 +1,8 @@
 # UFLinux Files
 
-A file manager for [UFLinux](https://github.com/UFlinux-project/uflinux3): GTK4
-without libadwaita, written in Rust, laid out like GNOME Nautilus and modelled
-on the `nautilus-my-computer` view for everything that is not a folder.
+A file manager for [UFLinux](https://github.com/UFlinux-project/uflinux3): GTK4 on
+libadwaita, written in Rust, laid out like GNOME Nautilus and modelled on the
+`nautilus-my-computer` view for everything that is not a folder.
 
 It browses directories, archives and mounted network shares through one path
 model, indexes filenames and application entries with Tantivy, and provides the
@@ -172,7 +172,11 @@ default members and build anywhere:
 
 The two GLib binaries are not default members, so they need GTK 4.12 and GLib
 development files (`gtk4.0-dev`, `gtk4-layer-shell-dev`, `glib-dev`, `gdk-pixbuf-dev`
-on Alpine) and are built by the package recipe:
+on Alpine) and are built by the package recipe. The file manager additionally needs
+libadwaita development files (`libadwaita-dev`), and its window is built against
+libadwaita 1.9, which means a GNOME 50 desktop: 1.9 is the release that GNOME 50
+ships, and it is the version whose split view, banner and view stack the window uses.
+Alpine 3.24 supplies both.
 
     cargo build --release --workspace
 

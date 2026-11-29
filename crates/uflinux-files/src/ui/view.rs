@@ -18,6 +18,10 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use adw::StatusPage;
+// `adw::prelude::*` is `gtk::prelude::*` again plus the adw traits, and the
+// traits we need (`StatusPageExt`) are already reachable through the inherent
+// methods of the returned types, so the gtk prelude stays the only glob here.
 use gtk::prelude::*;
 use gtk::{gio, pango};
 
@@ -95,7 +99,10 @@ struct Status {
     /// A line to say instead of the count, for the presentation beside this one
     /// that has no rows of its own. See [`View::set_status`].
     said: RefCell<Option<String>>,
-    empty: RefCell<Option<(gtk::Box, gtk::Label, gtk::Button)>>,
+    /// The presentation shown over the rows when there are none, and the one
+    /// button it may carry. The page's title is the same text the status bar
+    /// carries, so `report` writes it to both.
+    empty: RefCell<Option<(StatusPage, gtk::Button)>>,
 }
 
 impl Status {
@@ -121,9 +128,11 @@ impl Status {
                 format_items(u64::try_from(shown).unwrap_or(u64::MAX))
             }
         });
-        if let Some((box_, label, button)) = self.empty.borrow().as_ref() {
-            box_.set_visible(self.shown.get() == 0);
-            label.set_text(&text);
+        if let Some((page, button)) = self.empty.borrow().as_ref() {
+            page.set_visible(self.shown.get() == 0);
+            // The page's title is the whole message, so it is the same string the
+            // status bar gets. StatusPage wraps and centres it for us.
+            page.set_title(&text);
             let action = if text == "Empty folder" {
                 Some(("New Folder", "win.new-folder"))
             } else if text.starts_with("No matches") {
@@ -245,24 +254,21 @@ impl View {
 
         let root = gtk::Overlay::new();
         root.set_child(Some(&stack));
-        let empty = gtk::Box::new(gtk::Orientation::Vertical, 12);
-        empty.set_halign(gtk::Align::Center);
-        empty.set_valign(gtk::Align::Center);
-        let icon = gtk::Image::from_icon_name("folder-symbolic");
-        icon.set_pixel_size(48);
-        icon.add_css_class("dim-label");
-        empty.append(&icon);
-        let empty_text = gtk::Label::new(Some("Loading…"));
-        empty_text.set_wrap(true);
-        empty_text.set_max_width_chars(42);
-        empty_text.set_justify(gtk::Justification::Center);
-        empty.append(&empty_text);
+        // The empty/error presentation is an overlay rather than a third page of
+        // the stack because `set_mode` owns the stack's visible child: a status
+        // page added as a sibling of "grid" and "list" would be switched away by
+        // the next mode change, and the rule for showing it ("nothing is shown")
+        // has nothing to do with which presentation is in use.
         let empty_button = gtk::Button::new();
         empty_button.set_visible(false);
-        empty.append(&empty_button);
+        let empty = StatusPage::builder()
+            .icon_name("folder-symbolic")
+            .title("Loading…")
+            .child(&empty_button)
+            .build();
         root.add_overlay(&empty);
         let status = Rc::new(Status::new());
-        *status.empty.borrow_mut() = Some((empty, empty_text, empty_button));
+        *status.empty.borrow_mut() = Some((empty, empty_button));
         let view = Self {
             root,
             stack,

@@ -228,19 +228,25 @@ def read_entry(frame=None):
 
 
 def frame_named(wanted):
-    """The first `frame` node whose name is WANTED.
+    """The first window-or-dialog node whose name is WANTED.
 
-    A dialog is a window of its own, so it arrives as a frame the same way a
-    folder window does. Reaching into that subtree rather than the whole desktop
-    is what lets a test press a dialog's button when the main window has one with
-    the same label: a folder window's titlebar carries a Close button too, and a
-    depth-first walk from the desktop reaches that one first, so an unscoped press
-    of `Close` closes the window rather than the dialog.
+    Two roles, because a dialog can arrive two ways. A dialog that is a window of
+    its own shows up as a `frame` the same way a folder window does. A dialog
+    presented inside its parent window — which is how every form in this
+    application is shown — is not a window at all and arrives as a `dialog` node
+    instead, so a walk that knew only the first role would report an open prompt
+    as missing while a user was typing into it.
+
+    Reaching into that subtree rather than the whole desktop is what lets a test
+    press a dialog's button when the main window has one with the same label: a
+    folder window's titlebar carries a Close button too, and a depth-first walk
+    from the desktop reaches that one first, so an unscoped press of `Close`
+    closes the window rather than the dialog.
     """
     stack = list(apps())
     while stack:
         acc = stack.pop(0)
-        if role(acc) == "frame" and name(acc) == wanted:
+        if role(acc) in ("frame", "dialog") and name(acc) == wanted:
             return acc
         stack = children(acc) + stack
     return None

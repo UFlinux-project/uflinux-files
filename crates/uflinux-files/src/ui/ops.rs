@@ -22,8 +22,7 @@ use std::path::PathBuf;
 use std::thread;
 use std::time::{Duration, SystemTime};
 
-use gio::prelude::*;
-use gtk::prelude::*;
+use adw::prelude::*;
 
 use ufm_core::Location;
 use ufm_core::entry::Entry;
@@ -1389,14 +1388,15 @@ pub fn ask_bookmark_label(
     );
 }
 
-/// A modal prompt for one line of text, in the shape [`super::connect`] uses: a
-/// plain [`gtk::Window`] rather than a dialog class, because `GTK4` has no entry
-/// dialog to subclass.
+/// A modal prompt for one line of text, in the shape [`super::connect`] uses: an
+/// `adw::Dialog` with one `adw::EntryRow`, because `GTK4` has no entry dialog of
+/// its own and libadwaita's dialog is the one that already knows about Escape,
+/// transient-for, and where its buttons go.
 ///
-/// Built before it is shown, and shown by attaching it to `parent` rather than by
-/// the builder: a window that is transient for another is destroyed with it, which
-/// is what stops a prompt left open from keeping the session alive after the last
-/// folder window closes.
+/// Built before it is presented, and presented over `parent`: that is what makes
+/// it transient, and an `AdwDialog` goes away with the window it was presented
+/// over, which is what stops a prompt left open from keeping the session alive
+/// after the last folder window closes.
 ///
 /// `select` is the region to highlight, in characters.
 fn ask(
@@ -1408,13 +1408,8 @@ fn ask(
     select: Option<(i32, i32)>,
     on_ok: impl FnOnce(String) + 'static,
 ) {
-    let window = compose(title, hint, initial, ok_label, select, on_ok);
-    if let Some(app) = parent.application() {
-        app.add_window(&window);
-    }
-    window.set_transient_for(Some(parent));
-    window.set_destroy_with_parent(true);
-    window.present();
+    let dialog = compose(title, hint, initial, ok_label, select, on_ok);
+    dialog.present(Some(parent));
 }
 
 /// Build a prompt without showing it, so the widget tests can look inside one
@@ -1426,27 +1421,13 @@ fn compose(
     ok_label: &str,
     select: Option<(i32, i32)>,
     on_ok: impl FnOnce(String) + 'static,
-) -> gtk::Window {
-    let window = gtk::Window::builder()
-        .title(title)
-        .modal(true)
-        .resizable(false)
-        .build();
-
-    let hint_label = gtk::Label::new(Some(hint));
-    hint_label.set_widget_name("ufm-prompt-hint");
-    hint_label.set_xalign(0.0);
-
-    let entry = gtk::Entry::new();
+) -> adw::Dialog {
+    // The hint is the field's own title rather than a label above it, so the
+    // words that name the field are the words drawn inside it.
+    let entry = adw::EntryRow::builder().title(hint).build();
     entry.set_widget_name("ufm-prompt-text");
-    hint_label.set_mnemonic_widget(Some(&entry));
-    entry.update_relation(&[gtk::accessible::Relation::LabelledBy(&[
-        hint_label.upcast_ref()
-    ])]);
     entry.set_text(initial);
     entry.set_activates_default(true);
-    entry.set_width_chars(36);
-    entry.set_max_width_chars(36);
 
     let status = gtk::Label::new(None);
     status.set_widget_name("ufm-prompt-status");
@@ -1456,6 +1437,12 @@ fn compose(
     status.set_max_width_chars(40);
     status.set_visible(false);
 
+    let group = adw::PreferencesGroup::new();
+    group.add(&entry);
+    group.add(&status);
+    let page = adw::PreferencesPage::new();
+    page.add(&group);
+
     let cancel = gtk::Button::with_label("Cancel");
     cancel.set_widget_name("ufm-prompt-cancel");
     let ok = gtk::Button::with_mnemonic(ok_label);
@@ -1464,31 +1451,27 @@ fn compose(
 
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
     buttons.set_halign(gtk::Align::End);
-    buttons.set_margin_top(12);
-    buttons.set_margin_start(18);
-    buttons.set_margin_end(18);
-    buttons.set_margin_bottom(18);
     buttons.append(&cancel);
     buttons.append(&ok);
 
-    let fields = gtk::Box::new(gtk::Orientation::Vertical, 6);
-    fields.set_margin_top(18);
-    fields.set_margin_start(18);
-    fields.set_margin_end(18);
-    fields.append(&hint_label);
-    fields.append(&entry);
-    fields.append(&status);
+    // The bottom bar replaces the hand-rolled box, separator and margins.
+    let view = adw::ToolbarView::new();
+    view.set_content(Some(&page));
+    view.add_bottom_bar(&buttons);
 
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    content.append(&fields);
-    content.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-    content.append(&buttons);
-    window.set_child(Some(&content));
-    window.set_default_widget(Some(&ok));
+    let window = adw::Dialog::builder()
+        .title(title)
+        .content_width(400)
+        .child(&view)
+        .default_widget(&ok)
+        .build();
+    window.set_widget_name("ufm-prompt");
 
     cancel.connect_clicked({
         let window = window.clone();
-        move |_| window.close()
+        move |_| {
+            window.close();
+        }
     });
 
     // `Cell` rather than a plain capture: `connect_clicked` needs an `Fn`, and
@@ -2334,20 +2317,21 @@ mod tests {
     #[test]
     fn a_prompt_starts_with_the_suggested_name_and_refuses_an_empty_one() {
         crate::ui::tk::ui(|| {
-            let window = compose("Rename", "New name:", "notes.txt", "_Rename", None, |_| {
+            let dialog = compose("Rename", "New name:", "notes.txt", "_Rename", None, |_| {
                 unreachable!("nothing was accepted")
             });
-            let text = find(&window, "ufm-prompt-text")
+            let body = dialog.child().expect("the dialog's body");
+            let text = find(&body, "ufm-prompt-text")
                 .expect("the field is in the prompt")
-                .downcast::<gtk::Entry>()
-                .expect("the field is an entry");
+                .downcast::<adw::EntryRow>()
+                .expect("the field is an entry row");
             assert_eq!(text.text(), "notes.txt");
-            let status = find(&window, "ufm-prompt-status")
+            let status = find(&body, "ufm-prompt-status")
                 .expect("there is a status line")
                 .downcast::<gtk::Label>()
                 .expect("the status line is a label");
             assert!(!status.get_visible(), "nothing has gone wrong yet");
-            let ok = find(&window, "ufm-prompt-ok")
+            let ok = find(&body, "ufm-prompt-ok")
                 .expect("the button is in the prompt")
                 .downcast::<gtk::Button>()
                 .expect("the button is a button");
@@ -2362,7 +2346,7 @@ mod tests {
     fn a_prompt_hands_the_typed_name_over_once() {
         crate::ui::tk::ui(|| {
             let (tx, rx) = mpsc::channel();
-            let window = compose(
+            let dialog = compose(
                 "New Folder",
                 "Folder name:",
                 "",
@@ -2372,15 +2356,16 @@ mod tests {
                     tx.send(typed).expect("the test is still listening");
                 },
             );
-            let text = find(&window, "ufm-prompt-text")
+            let body = dialog.child().expect("the dialog's body");
+            let text = find(&body, "ufm-prompt-text")
                 .expect("the field is in the prompt")
-                .downcast::<gtk::Entry>()
-                .expect("the field is an entry");
+                .downcast::<adw::EntryRow>()
+                .expect("the field is an entry row");
             text.set_text("Reports");
             // The button rather than the entry: activating an entry reaches the
             // default widget only through the key controller, which needs a
             // mapped window, and no test here has one.
-            find(&window, "ufm-prompt-ok")
+            find(&body, "ufm-prompt-ok")
                 .expect("the button is in the prompt")
                 .downcast::<gtk::Button>()
                 .expect("the button is a button")
@@ -2396,7 +2381,7 @@ mod tests {
     #[test]
     fn a_rename_prompt_selects_the_stem_and_leaves_the_extension() {
         crate::ui::tk::ui(|| {
-            let window = compose(
+            let dialog = compose(
                 "Rename",
                 "New name:",
                 "report.pdf",
@@ -2404,16 +2389,18 @@ mod tests {
                 Some((0, 6)),
                 |_| {},
             );
-            let text = find(&window, "ufm-prompt-text")
+            let body = dialog.child().expect("the dialog's body");
+            let text = find(&body, "ufm-prompt-text")
                 .expect("the field is in the prompt")
-                .downcast::<gtk::Entry>()
-                .expect("the field is an entry");
+                .downcast::<adw::EntryRow>()
+                .expect("the field is an entry row");
             assert_eq!(text.selection_bounds(), Some((0, 6)));
         });
     }
 
     /// Pull one named widget out of a prompt, the way the `connect` tests reach
-    /// their dialog.
+    /// their dialog: from the dialog's body, since an `AdwDialog` keeps its child
+    /// behind its own layout until it is presented.
     fn find<W: IsA<gtk::Widget>>(root: &W, name: &str) -> Option<gtk::Widget> {
         let root: &gtk::Widget = root.as_ref();
         for child in root.observe_children().snapshot() {

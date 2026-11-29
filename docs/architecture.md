@@ -1,9 +1,18 @@
 # Architecture
 
-UFLinux Files is a GTK 4 file manager written in Rust, without libadwaita. It
-browses directories, archives and mounted network shares through one path model,
-searches filenames and application entries through a Tantivy index, and provides
-the desktop icon model that `uflinux-desktop` draws.
+UFLinux Files is a GTK 4 file manager written in Rust on libadwaita. It browses
+directories, archives and mounted network shares through one path model, searches
+filenames and application entries through a Tantivy index, and provides the
+desktop icon model that `uflinux-desktop` draws.
+
+The libadwaita dependency is recent and deliberate. The window used to build its
+own split panes, sidebar rows, empty-state blocks and dialog frames out of plain
+GTK, which was several hundred lines of widget code and the CSS that made it look
+like the rest of the desktop. Adwaita's `OverlaySplitView`, `ActionRow`,
+`StatusPage`, `ViewStack` and `Dialog` do the same jobs, so the code went away and
+the styling came from the platform. The floor is GNOME 50: libadwaita 1.9, which
+is what that release ships, is the version whose `Banner` and `ViewStack` cover
+what this program needs.
 
 The design constraint throughout is a 512 MiB machine with no swap. That rules
 out two things a naive implementation would reach for: a second full-screen
@@ -767,13 +776,17 @@ bigger. And the Contents row shows the child count the listing already had, so a
 folder is never on screen saying it knows nothing while the walk that will know
 everything is still running.
 
-The dialog is deliberately not modal. Every other prompt in this program is,
-because every other prompt is an obstacle: a name to type, a collision to
+The dialog used to be deliberately not modal. Every other prompt in this program
+is, because every other prompt is an obstacle: a name to type, a collision to
 settle. A properties dialog is something being read, and reading the size of a
-folder and then clicking into it is the ordinary sequence, which a modal would
-turn into two. It is a plain `gtk::Window` added to the application rather than
-an `ApplicationWindow`, which keeps it off the D-Bus like the other prompts, so
-the window paths a test drives do not shift when a dialog opens.
+folder and then clicking into it was the ordinary sequence, which a modal would
+turn into two. That reading is what the migration gave up: an `AdwDialog`
+presented over a widget has no non-modal form, so the folder behind is now blocked
+until the sheet is dismissed. What the old hand-built `gtk::Window` was really
+buying is intact, and better: a dialog is a widget rather than a window, so it is
+never exported on the bus at all and the window paths a test drives do not shift
+when one opens. Tests reach a dialog by role and content instead of by window
+title, which is the one thing they had to learn.
 
 ## Context menus
 
@@ -858,11 +871,12 @@ the next one is written. A cache with no expiry is a leak with a folder icon: th
 alternative to sweeping is either refusing to reuse what was already written or
 growing without bound, and neither is what a machine with 2 GiB wants.
 
-The chooser is a plain `gtk::Window` added to the application, like the name
-prompt and the properties dialog, so it is not exported on the bus and the window
-paths a test drives do not shift when it opens. Its rows are buttons whose child
-is a box — `gtk::Button` has no image property in this `GTK` — so the name a
-screen reader reads is set explicitly rather than inherited from a label.
+The chooser is an `adw::Dialog` presented over the folder it was opened from, like
+the name prompt and the properties sheet, so it is transient and Escape-safe
+without that plumbing being written here, and it is not exported on the bus, so
+the window paths a test drives do not shift when it opens. Its rows are
+libadwaita rows, so the name a screen reader reads is the row's title rather than
+a label reached through a box.
 
 ## Previewing a file
 

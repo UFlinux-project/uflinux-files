@@ -26,10 +26,10 @@ use std::sync::Arc;
 use std::thread;
 use std::time::{Duration, SystemTime};
 
-use gio::prelude::*;
+// Adwaita's prelude re-exports gtk's, so importing both would be a duplicate.
+use adw::prelude::*;
 use glib::Propagation;
 use glib::variant::ToVariant;
-use gtk::prelude::*;
 
 use ufm_core::Location;
 use ufm_core::Starred;
@@ -348,7 +348,15 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
     let mode = prefs.view_mode_for(&start);
     let key = prefs.sort_for(&start);
 
-    let window = gtk::ApplicationWindow::new(app);
+    // An `AdwWindow` rather than a plain `GtkWindow`: it is what gives the header
+    // bar its rounded corners and the window its style-variant handling. Upcast
+    // immediately, because everything downstream — the `WeakRef`, the action map,
+    // the `open` list, every handler in this file — speaks `gtk::ApplicationWindow`,
+    // and an `AdwApplicationWindow` *is* one. The typed binding is kept alongside
+    // the upcast one because `AdwWindow` replaces `GtkWindow`'s child slot with its
+    // own `content` property, and only the typed binding can reach it.
+    let adw_window = adw::ApplicationWindow::new(app);
+    let window: gtk::ApplicationWindow = adw_window.clone().upcast();
     window.set_default_size(1080, 680);
     window.set_title(Some(&start.display()));
 
@@ -374,7 +382,7 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
         prefs.show_hidden,
         thumbs.clone(),
     ));
-    let (banner, banner_label, banner_undo) = banner_bar();
+    let banner = banner_bar();
     let path = path_label(&start);
     // The bar starts out knowing the same folder the window will open on and
     // with the same rule about dotfiles, so that its first query cannot return a
@@ -401,9 +409,8 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
         modes,
         path,
         crumbs: gtk::Box::new(gtk::Orientation::Horizontal, 0),
+        body: gtk::Box::new(gtk::Orientation::Vertical, 0),
         banner,
-        banner_label,
-        banner_undo,
         trash_actions: gtk::Box::new(gtk::Orientation::Horizontal, 8),
         search: Rc::new(RefCell::new(None)),
         find,
@@ -411,6 +418,10 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
         handle: Rc::new(RefCell::new(None)),
         popup: Rc::clone(&popup),
         preview: Rc::clone(&preview),
+        // Configured by `build_content`, which is where their neighbours exist.
+        sidebar_split: adw::OverlaySplitView::new(),
+        inspector_split: adw::OverlaySplitView::new(),
+        mode_syncing: Rc::new(Cell::new(false)),
         jobs: Rc::new(Jobs::new()),
         thumbs: thumbs.clone(),
         // Filled in right after the queue, because the answer to a change is a
@@ -444,9 +455,15 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
     let live = watch_for(&ctx);
     wire_find(&ctx);
 
-    let content = build_content(&ctx, &panel, &view);
-    window.set_child(Some(&content));
-    window.set_titlebar(Some(&header(&ctx, &menu(&ctx))));
+    build_content(&ctx, &panel, &view);
+    // `AdwApplicationWindow` has no titlebar slot — `gtk_window_set_titlebar()` is a
+    // fatal warning on one — so the header bar is a bar of a `AdwToolbarView`
+    // instead. That is also what gives the toolbar its style: a bar above the
+    // content is flat and separated by the theme rather than by anything here.
+    let toolbar = adw::ToolbarView::new();
+    toolbar.add_top_bar(&header(&ctx, &menu(&ctx)));
+    toolbar.set_content(Some(&ctx.body));
+    adw_window.set_content(Some(&toolbar));
 
     panel.set_places(places(&shared));
     panel.set_usage(usages(&shared));
@@ -541,18 +558,43 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
 /// one model per folder instead of one model for the window. The cards are a
 /// sibling for the same reason: they are not a listing, and a folder's rows have
 /// nothing to do with a set of filesystems.
+///
+/// The pages are titled rather than left bare because an `AdwViewSwitcher` builds
+/// its buttons out of the page titles and icons: with a `GtkStack` this function
+/// only had to name its children, and the header had to grow three toggle buttons
+/// that repeated in code what the stack already knew.
+///
+/// The two card pages are hidden from the switcher. They are places rather than
+/// ways of looking at a place — the window navigates into them and out of them on
+/// its own — and a page that is only ever visible for `computer://` would spend
+/// half its life greyed out.
 fn mode_stack(
     view: &View,
     columns: &Columns,
     computer: &ComputerView,
     network: &ComputerView,
     mode: ViewMode,
-) -> gtk::Stack {
-    let modes = gtk::Stack::new();
-    modes.add_named(view.widget(), Some("view"));
-    modes.add_named(columns.widget(), Some("columns"));
-    modes.add_named(computer.widget(), Some("computer"));
-    modes.add_named(network.widget(), Some("network"));
+) -> adw::ViewStack {
+    let modes = adw::ViewStack::new();
+    let view_page = modes.add_named(view.widget(), Some("view"));
+    // Grid and list are the same page: the view swaps its own presentation inside
+    // `view.widget()`, so the title says which of the two is showing. Columns
+    // opens on its own page, so the view page is not what is on screen and starts
+    // out saying "Grid"; `retitle_view_page` corrects it the first time it is.
+    let shown = if mode == ViewMode::List {
+        mode
+    } else {
+        ViewMode::Grid
+    };
+    view_page.set_title(Some(shown.label()));
+    view_page.set_icon_name(Some(shown.icon_name()));
+    let columns_page = modes.add_named(columns.widget(), Some("columns"));
+    columns_page.set_title(Some("Columns"));
+    columns_page.set_icon_name(Some("view-dual-symbolic"));
+    let computer_page = modes.add_named(computer.widget(), Some("computer"));
+    computer_page.set_visible(false);
+    let network_page = modes.add_named(network.widget(), Some("network"));
+    network_page.set_visible(false);
     modes.set_hhomogeneous(false);
     modes.set_vhomogeneous(false);
     modes.set_hexpand(true);
@@ -561,6 +603,30 @@ fn mode_stack(
         modes.set_visible_child_name("columns");
     }
     modes
+}
+
+/// Keep the switcher's button honest about the page it is showing.
+///
+/// Grid and list share one page, so the page's title cannot be set once at build
+/// time: the view changes presentation without changing the stack's visible child,
+/// and a button that went on saying "List" over a grid is worse than no title at
+/// all.
+///
+/// Columns is the exception. It is a page of its own, so when it is up this page is
+/// off screen and the label it already carries is the one it will need when the
+/// user comes back to it. Naming it "Columns" too would hand the switcher two
+/// buttons with the same name, one of them describing a page that is not showing.
+fn retitle_view_page(ctx: &Ctx) {
+    let Some(view) = ctx.view.upgrade() else {
+        return;
+    };
+    let mode = view.mode();
+    let (ViewMode::Grid | ViewMode::List) = mode else {
+        return;
+    };
+    let page = ctx.modes.page(view.widget());
+    page.set_title(Some(mode.label()));
+    page.set_icon_name(Some(mode.icon_name()));
 }
 
 /// Drop the window from the list that keeps its widgets alive.
@@ -614,10 +680,12 @@ fn wire_find(ctx: &Ctx) {
 /// window chose.
 fn wire_jobs(ctx: &Ctx) {
     let window = ctx.window.clone();
-    let undo = ctx.banner_undo.downgrade();
+    let banner = ctx.banner.downgrade();
     ctx.jobs.on_change(move |status| {
-        if let Some(undo) = undo.upgrade() {
-            undo.set_visible(status.undoable);
+        if let Some(banner) = banner.upgrade() {
+            // The banner's button is the Undo affordance, so the strip reports
+            // undoability by relabelling it rather than by showing a second widget.
+            banner.set_button_label(if status.undoable { Some("Undo") } else { None });
         }
         if let Some(window) = window.upgrade() {
             enable(&window, "cancel", status.running);
@@ -626,10 +694,70 @@ fn wire_jobs(ctx: &Ctx) {
     });
 }
 
+/// The pane's share of a split of a known total width.
+///
+/// `AdwOverlaySplitView` stores its sidebar width as a fraction rather than a
+/// pixel count, while the preferences file has always held pixels. This is the
+/// only place the two meet on the way in; [`persist_sidebar_width`] is the way
+/// back out.
+fn sidebar_fraction(px: f64, total: f64) -> f64 {
+    px / total
+}
+
+/// Write a split view's current sidebar width back to the preferences.
+///
+/// The handler fires whenever the fraction changes, which — an
+/// `AdwOverlaySplitView` having no drag handle of its own — means only when this
+/// file sets it. It is kept because the property is the only place the width
+/// lives, so it is also the only place a future resize gesture could be noticed.
+///
+/// The 300ms debounce is the old paned handler's, kept for the same reason: a
+/// resize is a hundred notifications, and the preferences file is rewritten in
+/// full each time. A pending write is cancelled rather than queued behind, so
+/// what lands is the final width and not one of the widths on the way to it.
+fn persist_sidebar_width(
+    shared: &Rc<Shared>,
+    split: &adw::OverlaySplitView,
+    pending: &Rc<RefCell<Option<glib::SourceId>>>,
+    range: std::ops::RangeInclusive<i32>,
+    write: fn(&mut Preferences, u32),
+) {
+    let width = split.width();
+    if width <= 0 {
+        return;
+    }
+    let px = (split.sidebar_width_fraction() * f64::from(width)).round() as i32;
+    // Out of range means the window is too narrow to have given the pane its
+    // real width; remembering that would shrink the pane next time it opened.
+    if !range.contains(&px) {
+        return;
+    }
+    if let Some(id) = pending.borrow_mut().take() {
+        id.remove();
+    }
+    let shared = Rc::clone(shared);
+    let pending_next = Rc::clone(pending);
+    *pending.borrow_mut() = Some(glib::timeout_add_local_once(
+        Duration::from_millis(300),
+        move || {
+            pending_next.borrow_mut().take();
+            edit_prefs(&shared, |prefs| write(prefs, px as u32));
+        },
+    ));
+}
+
+fn remember_sidebar_width(prefs: &mut Preferences, px: u32) {
+    prefs.sidebar_width_px = px;
+}
+
+fn remember_preview_width(prefs: &mut Preferences, px: u32) {
+    prefs.preview_width_px = px;
+}
+
 /// The window's body: the error strip, the search bar, the sidebar beside the
 /// presentations, and the status line.
-fn build_content(ctx: &Ctx, panel: &Panel, view: &View) -> gtk::Box {
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
+fn build_content(ctx: &Ctx, panel: &Panel, view: &View) {
+    let content = &ctx.body;
     content.append(&ctx.banner);
     content.append(ctx.find.widget());
     for (label, action) in [
@@ -650,154 +778,106 @@ fn build_content(ctx: &Ctx, panel: &Panel, view: &View) -> gtk::Box {
     // looking at the folder it is working on, and a strip that pushed the
     // listing around as it appeared would be a worse interruption than the one it
     // reports. It is invisible until a job is registered, so it costs nothing.
-    ctx.jobs.install(&content);
+    ctx.jobs.install(content);
     // Under the header rather than in it: the bar carries a scope selector and a
     // status line, which is too wide for a header bar and too tall for a
     // toolbar. It is hidden until asked for, so it costs nothing otherwise.
 
-    let files = gtk::Paned::new(gtk::Orientation::Horizontal);
-    files.set_start_child(Some(&ctx.modes));
-    files.set_end_child(Some(ctx.preview.widget()));
-    files.set_shrink_end_child(false);
-    files.set_resize_end_child(false);
-    files.set_position(
-        1080 - ctx.shared.prefs.borrow().sidebar_width_px as i32
-            - ctx.shared.prefs.borrow().preview_width_px as i32,
-    );
-    files.connect_notify_local(Some("position"), {
+    // The inspector is the right-hand pane, so it is the split's *sidebar* even
+    // though it is on the end: `AdwOverlaySplitView` calls the pane that can be
+    // collapsed away its sidebar, whichever side it is drawn on.
+    //
+    // The stored widths seed the pane directly. `AdwOverlaySplitView` has no drag
+    // handle, so the pane is exactly as wide as it is told and the min/max pair
+    // is what keeps a nonsense preference from taking the folder away; the
+    // fraction is expressed against the width the window opens at, which is the
+    // same arithmetic the old `set_position` call did.
+    let prefs = ctx.shared.prefs.borrow();
+    let sidebar_px = f64::from(prefs.sidebar_width_px);
+    let preview_px = f64::from(prefs.preview_width_px);
+    drop(prefs);
+
+    let files = &ctx.inspector_split;
+    files.set_hexpand(true);
+    files.set_vexpand(true);
+    files.set_sidebar(Some(ctx.preview.widget()));
+    files.set_content(Some(&ctx.modes));
+    files.set_sidebar_position(gtk::PackType::End);
+    files.set_show_sidebar(ctx.preview.widget().is_visible());
+    files.set_min_sidebar_width(260.0);
+    files.set_max_sidebar_width(640.0);
+    // Prefs hold device pixels; the widget's default unit is the font-relative
+    // `sp`, which would make the stored width depend on the text scale.
+    files.set_sidebar_width_unit(adw::LengthUnit::Px);
+    files.set_sidebar_width_fraction(sidebar_fraction(preview_px, 1080.0));
+    files.connect_sidebar_width_fraction_notify({
         let shared = Rc::clone(&ctx.shared);
         let pending = Rc::new(RefCell::new(None::<glib::SourceId>));
-        move |paned, _| {
-            let width = paned.width() - paned.position();
-            if paned.width() > 0 && (260..=640).contains(&width) {
-                if let Some(id) = pending.borrow_mut().take() {
-                    id.remove();
-                }
-                let shared = Rc::clone(&shared);
-                let pending_next = Rc::clone(&pending);
-                *pending.borrow_mut() = Some(glib::timeout_add_local_once(
-                    Duration::from_millis(300),
-                    move || {
-                        pending_next.borrow_mut().take();
-                        edit_prefs(&shared, |prefs| prefs.preview_width_px = width as u32);
-                    },
-                ));
-            }
+        move |split| {
+            persist_sidebar_width(&shared, split, &pending, 260..=640, remember_preview_width);
         }
     });
-    let files_overlay = gtk::Overlay::new();
-    files_overlay.set_child(Some(&files));
-    let split = gtk::Paned::new(gtk::Orientation::Horizontal);
-    split.set_start_child(Some(panel.widget()));
-    split.set_end_child(Some(&files_overlay));
-    split.set_shrink_start_child(false);
-    split.set_position(ctx.shared.prefs.borrow().sidebar_width_px as i32);
-    split.connect_notify_local(Some("position"), {
+
+    let split = &ctx.sidebar_split;
+    split.set_sidebar(Some(panel.widget()));
+    split.set_content(Some(&ctx.inspector_split));
+    split.set_sidebar_position(gtk::PackType::Start);
+    split.set_show_sidebar(panel.widget().is_visible());
+    split.set_min_sidebar_width(160.0);
+    split.set_max_sidebar_width(400.0);
+    split.set_sidebar_width_unit(adw::LengthUnit::Px);
+    split.set_sidebar_width_fraction(sidebar_fraction(sidebar_px, 1080.0));
+    split.connect_sidebar_width_fraction_notify({
         let shared = Rc::clone(&ctx.shared);
         let pending = Rc::new(RefCell::new(None::<glib::SourceId>));
-        move |paned, _| {
-            let width = paned.position();
-            if paned.width() > 0 && (160..=400).contains(&width) {
-                if let Some(id) = pending.borrow_mut().take() {
-                    id.remove();
-                }
-                let shared = Rc::clone(&shared);
-                let pending_next = Rc::clone(&pending);
-                *pending.borrow_mut() = Some(glib::timeout_add_local_once(
-                    Duration::from_millis(300),
-                    move || {
-                        pending_next.borrow_mut().take();
-                        edit_prefs(&shared, |prefs| prefs.sidebar_width_px = width as u32);
-                    },
-                ));
-            }
+        move |split| {
+            persist_sidebar_width(&shared, split, &pending, 160..=400, remember_sidebar_width);
         }
     });
-    let root = gtk::Overlay::new();
-    root.set_child(Some(&split));
-    root.set_hexpand(true);
-    root.set_vexpand(true);
-    root.connect_notify_local(Some("width"), {
-        let sidebar = panel.widget().clone();
-        let inspector = ctx.preview.widget().clone();
-        let shared = Rc::clone(&ctx.shared);
-        let files = files.clone();
-        let files_overlay = files_overlay.clone();
-        let split = split.clone();
-        let sidebar_overlaid = Cell::new(false);
-        let inspector_overlaid = Cell::new(false);
-        move |root, _| {
-            let width = root.width();
+    // Collapsing is the widget's own decision to make once it is told the
+    // threshold, but the thresholds here are per-pane (the sidebar gives way at
+    // 700px, the inspector at 960px, because the folder is worth more than the
+    // bookmark list), and a single expression cannot express both. What used to
+    // be ~90 lines of reparenting is these four statements.
+    split.connect_notify_local(Some("width"), {
+        let ctx = ctx.clone();
+        move |split, _| {
+            let width = split.width();
             if width == 0 {
                 return;
             }
-            if width < 960 && !inspector_overlaid.get() {
-                files.set_end_child(None::<&gtk::Widget>);
-                inspector.set_halign(gtk::Align::End);
-                inspector.set_valign(gtk::Align::Fill);
-                inspector.set_size_request(shared.prefs.borrow().preview_width_px as i32, -1);
-                files_overlay.add_overlay(&inspector);
-                inspector.set_visible(false);
-                inspector_overlaid.set(true);
-            } else if width >= 960 && inspector_overlaid.get() {
-                files_overlay.remove_overlay(&inspector);
-                inspector.set_halign(gtk::Align::Fill);
-                inspector.set_size_request(260, -1);
-                files.set_end_child(Some(&inspector));
-                inspector.set_visible(
-                    !shared
-                        .state
-                        .borrow()
-                        .current
-                        .as_ref()
-                        .is_some_and(|location| {
-                            matches!(
-                                location.virtual_dir(),
-                                Some(VirtualDir::Computer | VirtualDir::Network)
-                            )
-                        })
-                        && shared.prefs.borrow().preview_visible,
-                );
-                inspector_overlaid.set(false);
-            }
-            if width < 700 && !sidebar_overlaid.get() {
-                split.set_start_child(None::<&gtk::Widget>);
-                sidebar.set_halign(gtk::Align::Start);
-                sidebar.set_valign(gtk::Align::Fill);
-                sidebar.set_size_request(shared.prefs.borrow().sidebar_width_px as i32, -1);
-                root.add_overlay(&sidebar);
-                sidebar.set_visible(false);
-                sidebar_overlaid.set(true);
-            } else if width >= 700 && sidebar_overlaid.get() {
-                root.remove_overlay(&sidebar);
-                sidebar.set_halign(gtk::Align::Fill);
-                sidebar.set_size_request(-1, -1);
-                split.set_start_child(Some(&sidebar));
-                sidebar.set_visible(true);
-                sidebar_overlaid.set(false);
-            }
+            ctx.sidebar_split.set_collapsed(width < 700);
+            ctx.inspector_split.set_collapsed(width < 960);
         }
     });
+    // Dragging the window back past the threshold is the moment the pane stops
+    // being a temporary thing and belongs to the layout again, so that is when
+    // the recorded preference is applied — the job the old handler's
+    // "un-overlay" branch was doing.
+    ctx.inspector_split.connect_collapsed_notify({
+        let ctx = ctx.clone();
+        move |_| sync_inspector_shown(&ctx)
+    });
+    // A pane drawn over the folder is a temporary thing, so Escape puts it away
+    // again. When a split is not collapsed the pane is part of the layout and
+    // Escape is the folder view's business, exactly as before.
     let escape = gtk::EventControllerKey::new();
     escape.connect_key_pressed({
         let ctx = ctx.clone();
-        let root = root.downgrade();
         move |_, key, _, _| {
             if key != gtk::gdk::Key::Escape {
                 return Propagation::Proceed;
             }
-            let Some(root) = root.upgrade() else {
-                return Propagation::Proceed;
-            };
             let mut closed = false;
-            if root.width() < 700
-                && let Some(panel) = ctx.panel.upgrade()
-                && panel.widget().is_visible()
-            {
-                panel.widget().set_visible(false);
+            if ctx.sidebar_split.is_collapsed() && ctx.sidebar_split.shows_sidebar() {
+                ctx.sidebar_split.set_show_sidebar(false);
                 closed = true;
             }
-            if root.width() < 960 && ctx.preview.widget().is_visible() {
+            if ctx.inspector_split.is_collapsed() && ctx.inspector_split.shows_sidebar() {
+                ctx.inspector_split.set_show_sidebar(false);
+                // Hidden rather than merely unhitched: the pane stays closed
+                // until the user asks for it again, which is what the old
+                // overlaid child did when the width handler hid it.
                 ctx.preview.widget().set_visible(false);
                 if let Some(window) = ctx.window.upgrade() {
                     ctx.preview.clear(&window);
@@ -814,10 +894,45 @@ fn build_content(ctx: &Ctx, panel: &Panel, view: &View) -> gtk::Box {
             }
         }
     });
-    root.add_controller(escape);
-    content.append(&root);
+    split.add_controller(escape);
+    content.append(&ctx.sidebar_split);
     content.append(&status_bar(view));
-    content
+}
+
+/// Whether the inspector belongs on screen for the folder now showing.
+///
+/// The rule is the same one the width handler used to repeat every time it
+/// un-overlaid the pane: the cards have nothing to inspect, and a window that
+/// remembers a hidden inspector keeps it hidden. It lives here rather than inline
+/// because both navigation and the split's own collapse have to apply it, and a
+/// collapsed split must not be shown the pane on every folder change — that
+/// would throw the inspector over the listing each time, on the way to a folder
+/// where it was never wanted.
+fn sync_inspector_shown(ctx: &Ctx) {
+    let virtual_ = ctx
+        .shared
+        .state
+        .borrow()
+        .current
+        .as_ref()
+        .is_some_and(|location| {
+            matches!(
+                location.virtual_dir(),
+                Some(VirtualDir::Computer | VirtualDir::Network)
+            )
+        });
+    let shown = !virtual_ && ctx.shared.prefs.borrow().preview_visible;
+    if ctx.inspector_split.is_collapsed() && shown {
+        // Overlaid, whether the pane is on screen is the user's temporary
+        // decision — Escape puts it away, Space or the header button brings it
+        // back — and changing folder is not the moment to overrule that. The old
+        // code got the same result for free: the pane was an overlay child the
+        // width handler had hidden, so its parent was no longer the paned box the
+        // test here looked at.
+        return;
+    }
+    ctx.preview.widget().set_visible(shown);
+    ctx.inspector_split.set_show_sidebar(shown);
 }
 
 /// Everything a handler touches, by value or weakly. Handlers cannot borrow the
@@ -838,12 +953,13 @@ struct Ctx {
     devices_loading: Rc<Cell<bool>>,
     /// Grid/list against columns against the cards. The view keeps its own stack
     /// inside this one.
-    modes: gtk::Stack,
+    modes: adw::ViewStack,
     path: gtk::Label,
     crumbs: gtk::Box,
-    banner: gtk::Box,
-    banner_label: gtk::Label,
-    banner_undo: gtk::Button,
+    /// The window's vertical body: error strip, search bar, job strip, the splits,
+    /// status line. The child of the `AdwToolbarView`'s content slot.
+    body: gtk::Box,
+    banner: adw::Banner,
     trash_actions: gtk::Box,
     search: Rc<RefCell<Option<gtk::SearchEntry>>>,
     /// Previews for this window's rows. The window answers for it because a
@@ -861,6 +977,20 @@ struct Ctx {
     popup: Rc<Popup>,
     /// The right-hand selection inspector.
     preview: Rc<Inspector>,
+    /// The sidebar beside the presentations, and the inspector beside those.
+    ///
+    /// Both are `AdwOverlaySplitView` rather than `GtkPaned`: the pair of them
+    /// used to be two paned boxes inside two overlays, with a hand-written
+    /// width handler that reparented each side into its overlay below a
+    /// threshold and back out above it. The widget does that itself — below its
+    /// threshold it simply reports `collapsed` and draws the pane over the
+    /// folder — so the handler, the overlays and the two "is it currently
+    /// overlaid" flags all go away with it.
+    sidebar_split: adw::OverlaySplitView,
+    inspector_split: adw::OverlaySplitView,
+    /// Set while `win.mode` is moving the view stack, so that the switcher's
+    /// answer to the change does not activate the action a second time.
+    mode_syncing: Rc<Cell<bool>>,
     /// The operations this window has running, and the strip that says so.
     ///
     /// `Rc` because the handlers that start a job and the strip's own widgets
@@ -1144,24 +1274,14 @@ fn navigate(ctx: &Ctx, location: Location, record: bool) {
     }
     ctx.trash_actions
         .set_visible(location.virtual_dir() == Some(VirtualDir::Trash));
-    ctx.preview.widget().set_visible(
-        !matches!(
-            location.virtual_dir(),
-            Some(VirtualDir::Computer | VirtualDir::Network)
-        ) && ctx.shared.prefs.borrow().preview_visible
-            && ctx
-                .preview
-                .widget()
-                .parent()
-                .is_some_and(|parent| parent.is::<gtk::Paned>()),
-    );
+    sync_inspector_shown(ctx);
 
     if let Some(window) = ctx.window.upgrade() {
         window.set_title(Some(&location.display()));
     }
     ctx.path.set_label(&location.display());
     update_crumbs(ctx, &location);
-    ctx.banner.set_visible(false);
+    ctx.banner.set_revealed(false);
     // A menu left open over the folder being left would offer rows for rows that
     // are about to be replaced, and points at a widget that may not survive the
     // repaint.
@@ -1212,22 +1332,27 @@ fn show_location(ctx: &Ctx, location: &Location, view: &View) {
         (prefs.view_mode_for(location), prefs.sort_for(location))
     };
     view.set_mode(mode);
+    retitle_view_page(ctx);
     view.resort(key);
     ctx.columns.resort(key);
     let child = presentation(location, mode);
-    ctx.modes.set_visible_child_name(child);
-    if child == "columns" {
-        ctx.columns.show_chain(location);
-    } else {
-        ctx.columns.forget();
-    }
     if let Some(window) = ctx.window.upgrade() {
         if let Some(action) = window
             .lookup_action("mode")
             .and_then(|action| action.downcast::<gio::SimpleAction>().ok())
         {
+            // Before the stack moves, not after: the switcher's handler reads the
+            // state to decide whether a change of page is something the user asked
+            // for, and a state still saying the old mode would make it answer this
+            // navigation by re-running the whole mode switch.
             action.set_state(&mode_name(mode).to_variant());
         }
+    }
+    ctx.modes.set_visible_child_name(child);
+    if child == "columns" {
+        ctx.columns.show_chain(location);
+    } else {
+        ctx.columns.forget();
     }
 }
 
@@ -1609,7 +1734,7 @@ fn apply(ctx: &Ctx, mut event: Event) {
             // eat its own report. See [`Shared::spoken`].
             match ctx.shared.spoken.borrow().as_deref() {
                 Some(message) => show_banner(ctx, message),
-                None => ctx.banner.set_visible(false),
+                None => ctx.banner.set_revealed(false),
             }
             let _ = hints;
             if let Some(panel) = ctx.panel.upgrade() {
@@ -2334,8 +2459,8 @@ fn place_for(bookmarks: &[Bookmark], mounts: &[Place], location: &Location) -> O
 }
 
 fn show_banner(ctx: &Ctx, message: &str) {
-    ctx.banner_label.set_text(message);
-    ctx.banner.set_visible(true);
+    ctx.banner.set_title(message);
+    ctx.banner.set_revealed(true);
     if message == "Nothing starred yet" {
         if let Some(view) = ctx.view.upgrade() {
             view.set_status(Some(message));
@@ -2407,9 +2532,10 @@ fn enable(window: &gtk::ApplicationWindow, name: &str, on: bool) {
 }
 
 /// The header bar: navigation, the path, and the menu.
-fn header(ctx: &Ctx, menu: &gio::Menu) -> gtk::HeaderBar {
-    let bar = gtk::HeaderBar::new();
-    bar.set_show_title_buttons(true);
+fn header(ctx: &Ctx, menu: &gio::Menu) -> adw::HeaderBar {
+    let bar = adw::HeaderBar::new();
+    bar.set_show_start_title_buttons(true);
+    bar.set_show_end_title_buttons(true);
     for (name, icon, tip) in [
         ("back", "go-previous-symbolic", "Back"),
         ("forward", "go-next-symbolic", "Forward"),
@@ -2424,11 +2550,12 @@ fn header(ctx: &Ctx, menu: &gio::Menu) -> gtk::HeaderBar {
     let sidebar = gtk::Button::from_icon_name("sidebar-show-symbolic");
     sidebar.set_tooltip_text(Some("Show or hide sidebar"));
     sidebar.connect_clicked({
-        let panel = ctx.panel.clone();
+        let split = ctx.sidebar_split.clone();
         move |_| {
-            if let Some(panel) = panel.upgrade() {
-                panel.widget().set_visible(!panel.widget().is_visible());
-            }
+            // The split, not the panel, owns the sidebar's visibility now: below
+            // the collapse threshold the pane is an overlay, and hiding the widget
+            // would leave the split still reporting a shown sidebar.
+            split.set_show_sidebar(!split.shows_sidebar());
         }
     });
     bar.pack_start(&sidebar);
@@ -2462,23 +2589,57 @@ fn header(ctx: &Ctx, menu: &gio::Menu) -> gtk::HeaderBar {
     modes.set_tooltip_text(Some("Main menu"));
     modes.update_property(&[gtk::accessible::Property::Label("Main menu")]);
     bar.pack_end(&modes);
-    let views = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-    views.add_css_class("linked");
-    for mode in [ViewMode::Grid, ViewMode::List, ViewMode::Columns] {
-        let button = gtk::ToggleButton::new();
-        button.set_icon_name(mode.icon_name());
-        button.set_action_name(Some("win.mode"));
-        button.set_action_target_value(Some(&mode_name(mode).to_variant()));
-        button.set_tooltip_text(Some(mode.label()));
-        views.append(&button);
-    }
+    // The switcher reads its buttons off the view stack's pages, so the labels,
+    // icons and the "which one is on" state all come from one place instead of
+    // being restated by three toggle buttons that had to be kept in step with the
+    // stack by hand. It also shrinks itself to icons when the header gets narrow,
+    // which is what the `width >= 900` hack was approximating.
+    let views = adw::ViewSwitcher::new();
+    views.set_stack(Some(&ctx.modes));
+    // The default policy turns into a bottom bar, which this window has no room
+    // for; in a header the buttons should stay buttons.
+    views.set_policy(adw::ViewSwitcherPolicy::Wide);
     bar.pack_end(&views);
-    bar.connect_notify_local(Some("width"), {
-        let views = views.downgrade();
-        move |bar, _| {
-            if let Some(views) = views.upgrade() {
-                views.set_visible(bar.width() >= 900);
+    // The switcher moves the stack directly rather than going through `win.mode`,
+    // so the mode the preference file records has to follow it. The guard is
+    // against the reverse trip: activating the action repaints the stack, which
+    // would otherwise notify here again.
+    ctx.modes.connect_visible_child_name_notify({
+        let ctx = ctx.clone();
+        move |stack| {
+            if ctx.mode_syncing.get() {
+                return;
             }
+            retitle_view_page(&ctx);
+            let mode = match stack.visible_child_name().as_deref() {
+                Some("view") => ctx
+                    .view
+                    .upgrade()
+                    .map_or(ViewMode::Grid, |view| view.mode()),
+                Some("columns") => ViewMode::Columns,
+                _ => return,
+            };
+            let Some(action) = ctx
+                .window
+                .upgrade()
+                .and_then(|window| ActionMapExt::lookup_action(&window, "mode"))
+                .and_then(|action| action.downcast::<gio::SimpleAction>().ok())
+            else {
+                return;
+            };
+            // Navigation moves the stack too, and the mode it moved to is already
+            // the recorded one; re-activating the action for that would rewrite the
+            // preference file on every folder change.
+            if action
+                .state()
+                .and_then(|state| state.get::<String>())
+                .is_some_and(|name| name == mode_name(mode))
+            {
+                return;
+            }
+            // `mode_action` sets the guard for its own duration, so the notify
+            // this activation provokes goes nowhere.
+            action.activate(Some(&mode_name(mode).to_variant()));
         }
     });
 
@@ -2511,14 +2672,7 @@ fn header(ctx: &Ctx, menu: &gio::Menu) -> gtk::HeaderBar {
     entry.set_hexpand(true);
     title.add_named(&address, Some("address"));
     title.add_named(&entry, Some("entry"));
-    if let Some(content) = ctx
-        .window
-        .upgrade()
-        .and_then(|window| window.child())
-        .and_downcast::<gtk::Box>()
-    {
-        content.insert_child_after(&search, Some(ctx.find.widget()));
-    }
+    ctx.body.insert_child_after(&search, Some(ctx.find.widget()));
     search.connect_visible_notify({
         let title = title.clone();
         move |filter| {
@@ -3574,9 +3728,13 @@ fn mode_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
             };
             let columns = mode == ViewMode::Columns;
             let was_columns = columns_on(&ctx);
+            // The switcher listens to the stack and would answer this change by
+            // activating this very action again; see the guard it checks.
+            ctx.mode_syncing.set(true);
             if let Some(view) = ctx.view.upgrade() {
                 view.set_mode(mode);
             }
+            retitle_view_page(&ctx);
             let here = ctx.shared.state.borrow().current.clone();
             // The cards stay under a mode change: the choice is between grid, list
             // and columns, and a location with no rows behind it has none of the
@@ -3613,6 +3771,7 @@ fn mode_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
                     }
                 }
             }
+            ctx.mode_syncing.set(false);
             action.set_state(&name.to_variant());
             let current = ctx.shared.state.borrow().current.clone();
             if let Some(location) = current {
@@ -4490,19 +4649,13 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
             }
             let visible = !ctx.preview.widget().is_visible();
             ctx.preview.widget().set_visible(visible);
-            if visible
-                && ctx
-                    .preview
-                    .widget()
-                    .parent()
-                    .is_some_and(|parent| parent.is::<gtk::Overlay>())
-                && let Some(panel) = ctx.panel.upgrade()
-                && panel
-                    .widget()
-                    .parent()
-                    .is_some_and(|parent| parent.is::<gtk::Overlay>())
-            {
-                panel.widget().set_visible(false);
+            ctx.inspector_split.set_show_sidebar(visible);
+            // Both panes overlaid means the two of them would cover the folder
+            // between them, so opening the inspector closes the sidebar — the
+            // same trade the old code made by testing whether both children were
+            // sitting in an overlay.
+            if visible && ctx.inspector_split.is_collapsed() && ctx.sidebar_split.is_collapsed() {
+                ctx.sidebar_split.set_show_sidebar(false);
             }
             edit_prefs(&ctx.shared, |prefs| prefs.preview_visible = visible);
             if visible {
@@ -4725,32 +4878,20 @@ fn update_crumbs(ctx: &Ctx, location: &Location) {
 
 /// The error strip. A banner rather than a dialog because a failed folder is
 /// normal: a disconnected share, a container another program is writing.
-fn banner_bar() -> (gtk::Box, gtk::Label, gtk::Button) {
-    let box_ = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    box_.add_css_class("ufm-banner");
-    box_.set_visible(false);
-    let image = gtk::Image::from_icon_name("dialog-warning-symbolic");
-    image.set_pixel_size(16);
-    let label = gtk::Label::new(None);
-    label.set_wrap(true);
-    label.set_lines(2);
-    label.set_xalign(0.0);
-    label.set_hexpand(true);
-    let close = gtk::Button::from_icon_name("window-close-symbolic");
-    close.set_has_frame(false);
-    {
-        let box_ = box_.clone();
-        close.connect_clicked(move |_| box_.set_visible(false));
-    }
-    box_.append(&image);
-    box_.append(&label);
-    let undo = gtk::Button::with_label("Undo");
-    undo.set_action_name(Some("win.undo"));
-    undo.set_visible(false);
-    box_.append(&undo);
-    close.set_tooltip_text(Some("Dismiss message"));
-    box_.append(&close);
-    (box_, label, undo)
+///
+/// `AdwBanner` rather than a hand-built box: the reveal animation, the warning
+/// icon, the ellipsised single-line message, the "Dismiss message" close button
+/// and the wiring of an `Actionable` button are all things this widget already
+/// gets right, and the `.ufm-banner` CSS class existed only to rebuild them.
+fn banner_bar() -> adw::Banner {
+    let banner = adw::Banner::new("");
+    banner.set_revealed(false);
+    // The button is the Undo affordance; `wire_jobs` gives it a label exactly
+    // while there is something to undo, and the actionable name means the banner
+    // itself never needs to know what a job is.
+    banner.set_action_name(Some("win.undo"));
+    banner.set_button_label(None);
+    banner
 }
 
 /// The status bar: the view's own item count, the only number that can agree
@@ -4940,7 +5081,7 @@ mod tests {
                     },
                 );
                 assert!(ctx.shared.state.borrow().shown.is_empty());
-                assert!(!ctx.banner.is_visible());
+                assert!(!ctx.banner.is_revealed());
                 assert_eq!(ctx.shared.state.borrow().read, Some(current));
                 apply(
                     ctx,

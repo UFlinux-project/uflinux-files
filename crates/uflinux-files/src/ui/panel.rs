@@ -17,7 +17,10 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::rc::Rc;
 
-use gtk::prelude::*;
+// The libadwaita prelude re-exports GTK's, so this one glob covers both the
+// `gtk::` widgets below and the `ActionRowExt`/`PreferencesRowExt` traits the
+// rows need — `set_title` belongs to `AdwPreferencesRow`, not `AdwActionRow`.
+use adw::prelude::*;
 
 use ufm_core::Location;
 use ufm_core::config::{Bookmark, PanelGroup};
@@ -233,20 +236,6 @@ impl Place {
     }
 }
 
-/// The heading drawn above a group of rows. `PanelGroup` has no `label` because
-/// the preference file only needs its name; the words shown to a person live
-/// here, beside the widget that shows them.
-fn group_title(group: PanelGroup) -> &'static str {
-    match group {
-        PanelGroup::Folders => "Folders",
-        PanelGroup::System => "My Computer",
-        PanelGroup::Local => "On This Computer",
-        PanelGroup::Removable => "Removable",
-        PanelGroup::Disc => "Discs",
-        PanelGroup::Network => "Network",
-    }
-}
-
 /// How full one filesystem is, as shown under a row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Usage {
@@ -434,7 +423,12 @@ impl Panel {
     #[must_use]
     pub fn new() -> Self {
         let list = gtk::ListBox::new();
-        list.add_css_class("ufm-sidebar");
+        // libadwaita's own sidebar look: it sets the row radius, height, padding
+        // and every hover and selected state, including a `prefers-contrast`
+        // variant, so the pane needs no rules of its own. The background and the
+        // edge between pane and folder come from `.sidebar-pane`, which
+        // `AdwOverlaySplitView` puts on the scrolled window for us.
+        list.add_css_class("navigation-sidebar");
         list.set_selection_mode(gtk::SelectionMode::Browse);
         list.set_show_separators(false);
 
@@ -473,7 +467,12 @@ impl Panel {
     }
 
     /// Rebuild the list. The order is the caller's, so bookmarks stay where the
-    /// user put them; a heading is inserted wherever the group changes.
+    /// user put them; a separator is inserted wherever the group changes.
+    ///
+    /// Separators rather than headings: the outer widget is a plain
+    /// `gtk::ListBox`, which — unlike `AdwPreferencesGroup` — has no header slot
+    /// to draw a group's title in, and a hand-made heading row was never
+    /// reachable here.
     pub fn set_places(&self, places: Vec<Place>) {
         if *self.shared.places.borrow() == places {
             return;
@@ -490,6 +489,12 @@ impl Panel {
                 let row = gtk::ListBoxRow::new();
                 row.set_selectable(false);
                 row.set_activatable(false);
+                // `.navigation-sidebar > row` gives every row a 36px minimum
+                // height, which would turn a group break into a gap wider than a
+                // place. The class exists only to take that back and hand the
+                // spacing to the separator itself, which is what libadwaita's own
+                // `.navigation-sidebar > separator` rule does for a bare one.
+                row.add_css_class("ufm-separator");
                 row.set_child(Some(&separator));
                 self.list.append(&row);
             }
@@ -541,19 +546,28 @@ impl Panel {
         !self.show_hidden
     }
 
-    fn row(&self, place: &Place) -> gtk::ListBoxRow {
-        let box_ = gtk::Box::new(gtk::Orientation::Vertical, 2);
-        let line = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-        let image = gtk::Image::from_icon_name(place.icon_name());
+    /// One place: an `AdwActionRow`, which is a `GtkListBoxRow` subclass and so
+    /// drops into the panel's plain `gtk::ListBox` unchanged.
+    ///
+    /// The hand-rolled box it replaces existed to put an icon beside a label and
+    /// a caption under them; the row does that with a prefix, a title and a
+    /// subtitle, and gets the ellipsisation, the alignment and the labelling of
+    /// the parts for free.
+    fn row(&self, place: &Place) -> adw::ActionRow {
+        let row = adw::ActionRow::new();
+        row.set_title(&place.label());
+        // One line, ellipsised — what the hand-rolled label did. The row's own
+        // title wraps by default, and a wrapping sidebar row pushes every row
+        // below it down the list.
+        row.set_title_lines(1);
+
+        // Not `set_icon_name`: deprecated since 1.3 in favour of a prefix, and
+        // the row's built-in image is fixed-size, so it would lose the
+        // symbolic/regular choice `regular_icon` makes from the icon's name.
+        let image = gtk::Image::new();
         super::view::regular_icon(&image, place.icon_name(), 24);
-        let label = gtk::Label::new(Some(&place.label()));
-        label.set_ellipsize(pango_ellipsize());
-        label.set_xalign(0.0);
-        label.set_hexpand(true);
-        label.set_max_width_chars(24);
-        line.append(&image);
-        line.append(&label);
-        box_.append(&line);
+        row.add_prefix(&image);
+
         if let Place::Device {
             usage,
             used_per_mille,
@@ -564,26 +578,27 @@ impl Panel {
                 let bar = gtk::ProgressBar::new();
                 bar.set_fraction(f64::from(*used) / 1000.0);
                 bar.add_css_class("ufm-usage");
-                box_.append(&bar);
+                row.add_suffix(&bar);
             }
-            let detail = gtk::Label::new(Some(usage));
-            detail.add_css_class("ufm-meta");
-            detail.set_ellipsize(pango_ellipsize());
-            box_.append(&detail);
+            row.set_subtitle(usage);
+            row.set_subtitle_lines(1);
         }
 
         if let Some(usage) = self.usage.borrow().get(place) {
-            box_.append(&usage_bar(usage));
+            row.add_suffix(&usage_bar(usage));
         }
 
-        let row = gtk::ListBoxRow::new();
-        // The class goes on the row, not the box inside it: the stylesheet
-        // styles `row.ufm-place`, and the code that counts place rows looks at
-        // rows. A class on the box would be invisible to both.
+        // The class goes on the row, not a widget inside it: the code that counts
+        // place rows looks at rows. A class on the box would be invisible to it.
         row.add_css_class("ufm-place");
-        row.set_child(Some(&box_));
         super::dnd::place(&row, place.location());
         row.set_activatable(true);
+        // Deliberately no `set_activatable_widget`: that call binds the row's
+        // activatable state to the widget's sensitivity, and the widgets above
+        // are read-only meters. Making them the row's activatable widget would
+        // both grey the row out whenever a bar happened to be insensitive and
+        // move activation onto something that cannot be clicked.
+        //
         // The row is what a screen reader reaches and activates, so the
         // place's name has to live on the row itself. A name carried only by
         // the label inside leaves the list item anonymous: assistive tech
@@ -645,18 +660,6 @@ impl Default for Panel {
     fn default() -> Self {
         Self::new()
     }
-}
-
-/// A group heading: bold, not selectable, not activatable.
-fn heading(group: PanelGroup) -> gtk::ListBoxRow {
-    let label = gtk::Label::new(Some(group_title(group)));
-    label.add_css_class("ufm-sidebar-group");
-    label.set_xalign(0.0);
-    let row = gtk::ListBoxRow::new();
-    row.set_child(Some(&label));
-    row.set_activatable(false);
-    row.set_selectable(false);
-    row
 }
 
 /// The usage bar and its caption.
@@ -734,11 +737,6 @@ fn place_row(list: &gtk::ListBox, index: usize) -> Option<gtk::ListBoxRow> {
         }
     }
     None
-}
-
-/// Kept in one place so the ellipsisation is the same everywhere in the panel.
-fn pango_ellipsize() -> gtk::pango::EllipsizeMode {
-    gtk::pango::EllipsizeMode::End
 }
 
 #[cfg(test)]

@@ -14,20 +14,21 @@
 //! reads `Counting…` until the answer lands, and closing the dialog stops the
 //! walk rather than letting it run for an answer nobody will read.
 //!
-//! The window is a plain [`gtk::Window`] in the shape [`super::ops`] uses —
-//! built by hand, attached to the application, destroyed with its parent — for
-//! the same two reasons: `GTK4` has no dialog class worth subclassing, and a
-//! window that is not an `ApplicationWindow` is not exported on the bus, which
-//! keeps the object paths a test asserts against stable across whatever else
-//! opens. Unlike the prompts this one is not modal: reading a folder's size and
-//! then clicking into it is the ordinary sequence, and a dialog that blocks the
-//! window makes that two steps instead of one.
+//! The dialog is an [`adw::Dialog`] presented over the window rather than a
+//! hand-built [`gtk::Window`]: the toolkit owns the Escape handling, the split
+//! between a wide sheet on a desktop and a full-height page on a narrow screen,
+//! and the scrolling of a form that does not fit, none of which this file used
+//! to have. One behaviour does change, because an `AdwDialog` presented over a
+//! widget has no non-modal form: the folder behind is blocked until the sheet is
+//! dismissed, where it used to stay clickable. Being a widget rather than a
+//! window is also what keeps it off the bus entirely, which leaves the object
+//! paths a test asserts against stable across whatever else opens.
 
 use std::cell::{Cell, RefCell};
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
-use gtk::prelude::*;
+use adw::prelude::*;
 
 use ufm_core::Location;
 use ufm_core::config::{format_full, format_modified};
@@ -60,13 +61,11 @@ thread_local! {
 
 /// Show the properties of `entry`.
 pub fn show(parent: &gtk::ApplicationWindow, handle: &Handle, entry: &Entry) {
-    let (window, size) = build(entry);
-    if let Some(app) = parent.application() {
-        app.add_window(&window);
-    }
-    window.set_transient_for(Some(parent));
-    window.set_destroy_with_parent(true);
-    window.present();
+    let (dialog, size) = build(entry);
+    // Presenting over the window is what makes it a transient: the dialog
+    // follows the window's position, hides with it, and never appears in the
+    // taskbar on its own.
+    dialog.present(Some(parent));
 
     // `build` hands back the size row only for a folder the kernel can see,
     // which is exactly the set worth walking: a file's size is already exact, an
@@ -96,10 +95,12 @@ pub fn show(parent: &gtk::ApplicationWindow, handle: &Handle, entry: &Entry) {
             cancel: cancel.clone(),
         });
     });
-    // `destroy` rather than `close_request`: a dialog closed with its parent is
-    // destroyed without being asked first, and a walk left running for a label
-    // that is no longer on screen is memory the window paid for and never used.
-    window.connect_destroy(move |_| {
+    // `closed` rather than a `destroy` handler: an `AdwDialog` is not destroyed
+    // when it goes away, it is hidden and kept alive by whoever holds it, and a
+    // dialog closed with its parent is closed without being asked first. Either
+    // way the walk must stop rather than run for a label that is no longer on
+    // screen, which is memory the window paid for and never used.
+    dialog.connect_closed(move |_| {
         cancel.cancel();
         OPEN.with(|open| open.borrow_mut().retain(|dialog| dialog.id != id));
     });
@@ -148,69 +149,52 @@ fn start(handle: &Handle, path: &Path, cancel: &Cancel) -> bool {
         .is_ok()
 }
 
-/// Build the dialog without showing it, so the widget tests can read a form
+/// Build the dialog without presenting it, so the widget tests can read a form
 /// without an application to attach it to.
 ///
 /// The second value is the size row when it is one that a walk will rewrite —
 /// that is, when `entry` is a folder the kernel can see — and `None` otherwise.
-fn build(entry: &Entry) -> (gtk::Window, Option<gtk::Label>) {
-    let window = gtk::Window::builder()
-        .title("Properties")
-        .resizable(false)
-        .build();
-    window.set_widget_name("ufm-props");
-
+fn build(entry: &Entry) -> (adw::Dialog, Option<gtk::Label>) {
     let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
     content.append(&header(entry));
 
-    let grid = gtk::Grid::new();
-    grid.set_row_spacing(6);
-    grid.set_column_spacing(18);
-    grid.set_margin_top(12);
-    grid.set_margin_start(18);
-    grid.set_margin_end(18);
-    let live = add_rows(&mut Form::new(&grid), entry);
-    content.append(&grid);
+    // The facts themselves are a preferences page: it is a list of labelled
+    // values, which is what libadwaita's rows are drawn for, and it is what
+    // gives the form its headings, its row heights and its scrolling for free.
+    let page = adw::PreferencesPage::new();
+    let group = adw::PreferencesGroup::new();
+    let live = add_rows(&mut Form::new(&group), entry);
+    page.add(&group);
+    content.append(&page);
 
     let close = gtk::Button::with_mnemonic("_Close");
     close.set_widget_name("ufm-props-close");
-    close.connect_clicked({
-        let window = window.clone();
-        move |_| window.close()
-    });
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
     buttons.set_halign(gtk::Align::End);
-    buttons.set_margin_top(12);
-    buttons.set_margin_start(18);
-    buttons.set_margin_end(18);
-    buttons.set_margin_bottom(18);
     buttons.append(&close);
-    content.append(&buttons);
 
-    window.set_child(Some(&content));
-    window.set_default_widget(Some(&close));
-    window.add_controller(escape_to_close(&window));
-    (window, live)
-}
+    // The bottom bar replaces the hand-rolled box, separator and margins: the
+    // toolkit decides where actions sit, how they space, and when to split them
+    // across the corners on a wide sheet.
+    let view = adw::ToolbarView::new();
+    view.set_content(Some(&content));
+    view.add_bottom_bar(&buttons);
 
-/// Escape closes the dialog, as it does every other prompt in this program.
-///
-/// `pub(crate)` because the "Open With" chooser is the same shape of window — a
-/// plain [`gtk::Window`] attached to the application — and a prompt that closes on
-/// Escape in one place and not in another is an inconsistency a user notices
-/// without being able to name it.
-pub(crate) fn escape_to_close(window: &gtk::Window) -> gtk::EventControllerKey {
-    let keys = gtk::EventControllerKey::new();
-    let target = window.clone();
-    keys.connect_key_pressed(move |_, key, _code, _state| {
-        if key == gtk::gdk::Key::Escape {
-            target.close();
-            glib::Propagation::Stop
-        } else {
-            glib::Propagation::Proceed
+    let dialog = adw::Dialog::builder()
+        .title("Properties")
+        .content_width(460)
+        .content_height(420)
+        .child(&view)
+        .default_widget(&close)
+        .build();
+    dialog.set_widget_name("ufm-props");
+    close.connect_clicked({
+        let dialog = dialog.clone();
+        move |_| {
+            dialog.close();
         }
     });
-    keys
+    (dialog, live)
 }
 
 /// The icon, the name and what it is, across the top.
@@ -365,18 +349,16 @@ fn plural(count: u64, noun: &str) -> String {
     }
 }
 
-/// The rows written so far, so each one can be told where it goes without the
-/// caller counting.
+/// The rows written so far, so each one can be added without the caller
+/// counting.
 struct Form {
-    grid: gtk::Grid,
-    row: i32,
+    group: adw::PreferencesGroup,
 }
 
 impl Form {
-    fn new(grid: &gtk::Grid) -> Self {
+    fn new(group: &adw::PreferencesGroup) -> Self {
         Self {
-            grid: grid.clone(),
-            row: 0,
+            group: group.clone(),
         }
     }
 
@@ -392,11 +374,11 @@ impl Form {
     }
 
     fn field(&mut self, name: &str, key: &str, text: &str, mono: bool) -> gtk::Label {
-        let label = gtk::Label::new(Some(key));
-        label.set_widget_name(&format!("ufm-props-key-{name}"));
-        label.set_xalign(0.0);
-        label.set_valign(gtk::Align::Start);
-        label.add_css_class("dim-label");
+        // The key is the row's own title rather than a label of ours: an
+        // `AdwActionRow` draws it, ellipsizes it and pairs it with the value
+        // the way the rest of libadwaita does, which is one less widget here
+        // that would need its own wrapping and alignment.
+        let row = adw::ActionRow::builder().title(key).build();
 
         let value = gtk::Label::new(Some(text));
         value.set_widget_name(&format!("ufm-props-{name}"));
@@ -404,6 +386,7 @@ impl Form {
         value.set_valign(gtk::Align::Start);
         value.set_selectable(true);
         value.set_wrap(true);
+        value.set_justify(gtk::Justification::Right);
         if mono {
             // A style class rather than a property: `GTK4` puts the monospace
             // font on `TextView`, and a label's font is the stylesheet's call —
@@ -411,10 +394,8 @@ impl Form {
             value.add_css_class("ufm-mono");
         }
 
-        let row = self.row;
-        self.grid.attach(&label, 0, row, 1, 1);
-        self.grid.attach(&value, 1, row, 1, 1);
-        self.row += 1;
+        row.add_suffix(&value);
+        self.group.add(&row);
         value
     }
 }
@@ -552,7 +533,8 @@ mod tests {
     #[test]
     fn a_dialog_for_a_file_reports_its_size_without_a_walk() {
         crate::ui::tk::ui(|| {
-            let (window, live) = build(&file());
+            let (dialog, live) = build(&file());
+            let window = dialog.child().expect("the dialog's body");
             assert!(live.is_none(), "a file's size is already exact");
             let size = find(&window, "ufm-props-size").expect("a size row");
             assert_eq!(size.downcast_ref::<gtk::Label>().unwrap().text(), "2.0 KiB");
@@ -578,7 +560,8 @@ mod tests {
     #[test]
     fn a_dialog_for_a_folder_counts_until_the_answer_arrives() {
         crate::ui::tk::ui(|| {
-            let (window, live) = build(&folder());
+            let (dialog, live) = build(&folder());
+            let window = dialog.child().expect("the dialog's body");
             let live = live.expect("a folder needs a walk");
             assert_eq!(live.text(), COUNTING);
             let contents = find(&window, "ufm-props-contents").expect("a contents row");
@@ -621,7 +604,8 @@ mod tests {
     #[test]
     fn a_dialog_says_what_a_thing_is_and_where_it_lives() {
         crate::ui::tk::ui(|| {
-            let (window, _) = build(&file());
+            let (dialog, _) = build(&file());
+            let window = dialog.child().expect("the dialog's body");
             for (name, expected) in [
                 ("ufm-props-title", "notes.txt"),
                 ("ufm-props-kind", "text/plain"),
@@ -641,7 +625,8 @@ mod tests {
     #[test]
     fn a_form_without_mode_bits_omits_the_rows_it_cannot_fill() {
         crate::ui::tk::ui(|| {
-            let (window, _) = build(&metadata(EntryKind::File, "bare"));
+            let (dialog, _) = build(&metadata(EntryKind::File, "bare"));
+            let window = dialog.child().expect("the dialog's body");
             for name in [
                 "ufm-props-permissions",
                 "ufm-props-owner",
@@ -654,7 +639,10 @@ mod tests {
         });
     }
 
-    /// Pull one named widget out of a dialog, the way the other widget tests do.
+    /// Pull one named widget out of a dialog body, the way the other widget
+    /// tests do. The body rather than the dialog itself: an `AdwDialog` keeps
+    /// its child behind its own layout until it is presented, and a test has no
+    /// window to present it in.
     fn find<W: IsA<gtk::Widget>>(root: &W, name: &str) -> Option<gtk::Widget> {
         let root: &gtk::Widget = root.as_ref();
         for child in root.observe_children().snapshot() {

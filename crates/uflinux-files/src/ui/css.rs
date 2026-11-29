@@ -1,10 +1,17 @@
 //! The application stylesheet.
 //!
-//! Without libadwaita there is no theme layer to give us the softer look the
-//! file manager wants, so the few things that matter are stated here: the grid
-//! cell, the sidebar, the status bar, and the sort arrow. Everything else is
-//! left to whatever GTK theme the desktop is running, which is the point of not
-//! depending on a theme of our own.
+//! libadwaita is the theme layer, so most of what used to live here is gone:
+//! the sidebar rows, the pane backgrounds and the separators between panes are
+//! all things `AdwOverlaySplitView`, `.navigation-sidebar` and `.sidebar-pane`
+//! draw. What is left is the look of the things libadwaita has no opinion
+//! about: the grid cell, the desktop icons, the drive tiles, the sort arrow,
+//! and the two strips of chrome above the listing.
+//!
+//! Two rules of thumb keep this file small. A rule belongs here only if it
+//! styles a class this crate's own code sets — never a widget's position in a
+//! tree, which is the kind of selector that silently stops working when a
+//! widget is swapped for another. And a rule that duplicates something the
+//! theme already does is deleted rather than tuned.
 //!
 //! The CSS is a string rather than a resource file. A compiled `GResource` would
 //! mean the `glib-compile-resources` build step and a second install path for a
@@ -22,10 +29,6 @@ pub const CSS: &str = r"
 .ufm-cell {
     padding: 6px;
     border-radius: 6px;
-}
-.ufm-inspector {
-    border-left: 1px solid alpha(currentColor, 0.12);
-    background-color: alpha(currentColor, 0.025);
 }
 button.ufm-shortcut {
     min-width: 88px;
@@ -49,12 +52,30 @@ box.ufm-drive {
 .ufm-cell:hover {
     background-color: alpha(currentColor, 0.07);
 }
-.ufm-cell:selected,
-list row:selected {
+/* The folder listing's rows. The theme gives a selected row no corner at all,
+   so it reads as a square block; the listing rounds it, as it does the grid
+   cell, and gives it the horizontal padding the theme's 2px does not. Scoped to
+   `.ufm-list` rather than left as a bare `list row`, which used to reach into
+   the sidebar and override the radius and padding `.navigation-sidebar` had
+   just set on its own rows. */
+.ufm-list row:selected {
     border-radius: 6px;
 }
-list row {
+.ufm-list row {
     padding: 2px 6px;
+}
+/* Nothing here styles the sidebar's rows any more. They are `AdwActionRow`s in
+   a `.navigation-sidebar` list, and libadwaita's own rules set their radius,
+   padding, margins and every hover and selected state — including a
+   `prefers-contrast` variant, which the hand-written rules never had. The one
+   thing that has to be taken back is the 36px minimum height that rule puts on
+   *every* row, which a group break does not want. */
+row.ufm-separator {
+    min-height: 0;
+    padding: 0;
+}
+row.ufm-separator separator {
+    margin: 6px;
 }
 button.ufm-header {
     padding: 4px 10px;
@@ -83,35 +104,21 @@ label.ufm-status {
     opacity: 0.7;
     font-size: 0.9em;
 }
-box.ufm-sidebar {
-    background-color: alpha(currentColor, 0.04);
-}
-row.ufm-sidebar-group {
-    font-weight: bold;
-    opacity: 0.6;
-    padding-top: 10px;
-}
-row.ufm-place {
-    padding: 8px 10px;
-    margin: 2px 6px;
-    border-radius: 8px;
-}
+/* `ufm-place` has no rule: it is a marker the panel reads back with
+   `has_css_class` to count and select place rows. The rows' appearance comes
+   from `.navigation-sidebar > row` above. */
 box.ufm-computer {
     padding: 8px;
 }
 progressbar.ufm-usage {
     min-height: 6px;
 }
-box.ufm-crumb {
-    padding: 2px 8px;
-}
-label.ufm-banner {
-    padding: 6px 10px;
-}
-box.ufm-pane {
+/* The columns browser's panes. Both classes are on `GtkScrolledWindow`s, so the
+   selectors name that node — `box.` here never matched anything. */
+scrolledwindow.ufm-pane {
     border-right: 1px solid alpha(currentColor, 0.12);
 }
-box.ufm-columns {
+scrolledwindow.ufm-columns {
     background-color: alpha(currentColor, 0.02);
 }
 box.ufm-find {
@@ -131,13 +138,6 @@ box.ufm-jobs {
 }
 label.ufm-mono {
     font-family: monospace;
-}
-box.ufm-open-with {
-    padding: 2px;
-}
-box.ufm-open-with button {
-    padding: 6px 8px;
-    border-radius: 6px;
 }
 /* The preview popover. A minimum width so a short name does not make the whole
    popover a narrow column of facts. There is no maximum here because `GTK4`
@@ -206,7 +206,6 @@ mod tests {
         // without a rule is a style that silently does nothing.
         let classes = [
             "ufm-cell",
-            "ufm-inspector",
             "ufm-shortcut",
             "ufm-drive",
             "ufm-header",
@@ -215,20 +214,17 @@ mod tests {
             "ufm-meta",
             "ufm-starred",
             "ufm-status",
-            "ufm-sidebar",
-            "ufm-sidebar-group",
+            "ufm-separator",
             "ufm-place",
             "ufm-computer",
             "ufm-usage",
-            "ufm-crumb",
-            "ufm-banner",
             "ufm-pane",
             "ufm-columns",
             "ufm-find",
             "ufm-jobs",
             "ufm-mono",
-            "ufm-open-with",
             "ufm-preview",
+            "ufm-inspector",
             // Set only by the feature-gated desktop module. It is in this list
             // whatever the feature set, because the rule above is compiled either
             // way and a rule that no build ever uses is exactly what this test is
@@ -239,9 +235,11 @@ mod tests {
             "ufm-list",
             "ufm-row",
         ];
+        // `ufm-row` and `ufm-place` are identity markers read back with
+        // `has_css_class`, not style hooks, so they are allowed no rule.
         for class in classes {
             assert!(
-                CSS.contains(class) || matches!(class, "ufm-grid" | "ufm-list" | "ufm-row"),
+                CSS.contains(class) || matches!(class, "ufm-row" | "ufm-place"),
                 "{class} has no rule"
             );
         }

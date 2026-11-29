@@ -1,14 +1,14 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-files
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="UFLinux file manager: GTK4 browsing, archives, mounts and search"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86 x86_64 aarch64 armv7 ppc64le s390x riscv64"
 license="GPL-3.0-only"
 # Image formats and archive codecs are required runtime capabilities.
 # The loader metapackage tracks every Glycin loader supplied by Alpine.
-depends="uflinux-files-mount-helper=$pkgver-r$pkgrel uflinux-files-searchd=$pkgver-r$pkgrel desktop-file-utils hicolor-icon-theme lsblk
+depends="uflinux-files-mount-helper=$pkgver-r$pkgrel uflinux-files-searchd=$pkgver-r$pkgrel desktop-file-utils hicolor-icon-theme lsblk libadwaita
 	glycin-loaders-all 7zip libarchive-tools gzip bzip2 xz zstd lz4"
 # Not `udisks2`: UFLinux has no udisks2, so SMB and NFS go through our own
 # polkit action and /usr/libexec/uflinux-files-mount. The session agent that
@@ -20,8 +20,8 @@ depends="uflinux-files-mount-helper=$pkgver-r$pkgrel uflinux-files-searchd=$pkgv
 # honest but means the one part of the desktop feature that is only visible
 # against a live bus goes untested by the build that ships it. Nothing here
 # needs it at runtime.
-makedepends="cargo cargo-auditable gtk4.0-dev gtk4-layer-shell-dev glib-dev
-	gdk-pixbuf-dev shared-mime-info pkgconf dbus"
+makedepends="cargo cargo-auditable gtk4.0-dev gtk4-layer-shell-dev libadwaita-dev
+	glib-dev gdk-pixbuf-dev shared-mime-info pkgconf dbus"
 # Training executes the target binary, so these builds run on native workers.
 case "$CARCH" in
 	x86_64|aarch64)

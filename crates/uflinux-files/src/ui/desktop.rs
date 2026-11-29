@@ -51,13 +51,14 @@
 
 use std::cell::{Cell as StdCell, RefCell};
 use std::collections::{HashMap, HashSet};
+use std::io::Read as _;
 use std::process::ExitCode;
 use std::rc::Rc;
 use std::time::Duration;
 
 use glib::variant::ToVariant;
-// Brings gio's traits with it, through gdk and gdk-pixbuf, so the bus calls and
-// the list-model helpers need no import of their own.
+// Brings gio's traits with it, through gdk, so the bus calls and the list-model
+// helpers need no import of their own.
 use gtk::prelude::*;
 use gtk::{gio, glib};
 // The crate is a dependency of this one and not a re-export of gtk4, so it is
@@ -904,19 +905,26 @@ fn thumbnail(inner: &Rc<Inner>, image: &gtk::Image, path: String, size: u32) {
                     return;
                 };
                 let stream = gio::UnixInputStream::take_fd(descriptor);
-                // `0, 0` rather than the edge we asked for: the provider already
-                // decoded at the size we requested, and scaling it again here would
-                // only blur a picture that is already right.
-                let Ok(pixbuf) = gtk::gdk_pixbuf::Pixbuf::from_stream_at_scale(
-                    &stream,
-                    0,
-                    0,
-                    false,
-                    None::<&gio::Cancellable>,
-                ) else {
+                // The bytes go straight to a texture. Decoding through a `Pixbuf`
+                // first was one object and one copy more, and the call that did it
+                // is deprecated at the version this build targets with no
+                // replacement offered — the intended answer is to keep the encoded
+                // bytes and let the loader pick a backend. There is no scale to ask
+                // for either: the provider already decoded at the size we requested,
+                // and scaling again here would only blur a picture that is already
+                // right.
+                // `std::io::Read` rather than gio's `InputStreamExt`: gio's read
+                // needs a buffer sized in advance, and the whole point here is to
+                // move the bytes once without guessing how many there are.
+                let mut png = Vec::new();
+                if stream.into_read().read_to_end(&mut png).is_err() {
+                    return;
+                }
+                let Ok(texture) = gtk::gdk::Texture::from_bytes(&glib::Bytes::from_owned(png))
+                else {
                     return;
                 };
-                image.set_paintable(Some(&gtk::gdk::Texture::for_pixbuf(&pixbuf)));
+                image.set_paintable(Some(&texture));
             }
         },
     );

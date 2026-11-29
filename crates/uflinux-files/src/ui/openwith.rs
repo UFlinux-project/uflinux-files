@@ -14,6 +14,12 @@
 //! is a search index, and searching it would answer "what is called Firefox"
 //! rather than "what takes a PDF".
 //!
+//! The chooser is an `adw::Dialog` rather than a window of ours: presented over
+//! the folder it was opened from, it is transient and Escape-safe without any of
+//! that plumbing being written here, and its rows are the same libadwaita rows the
+//! properties sheet uses, so a candidate reads as a choice rather than as a button
+//! in a box.
+//!
 //! Two constraints shape the code. `gio::AppInfo` is neither `Send` nor `Sync`, so
 //! the list is read on the main thread and a candidate never travels to a worker or
 //! back. And a member of an archive is not a file: no external program can be
@@ -30,8 +36,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
-use gio::prelude::*;
-use gtk::prelude::*;
+use adw::prelude::*;
 
 use ufm_archive::{ArchiveReader, Opened};
 use ufm_core::entry::Entry;
@@ -39,7 +44,6 @@ use ufm_core::{Error, Location, paths};
 
 use super::job::{Event, Handle};
 use super::ops::{self, Outcome};
-use super::props;
 
 /// How long a materialised member is kept before the next one sweeps it away. A
 /// week is long enough that a window left open over the weekend still points at a
@@ -232,18 +236,11 @@ fn key(app: &gio::AppInfo) -> String {
 
 /// Open the chooser for a file that already has a path, and therefore a URI.
 fn chooser(parent: &gtk::ApplicationWindow, name: &str, kind: &str, uri: &str) {
-    let window = build(name, kind, &candidates(kind), uri);
-    // A plain window attached to the application rather than an
-    // `ApplicationWindow`, for the reason the properties dialog gives: it is not
-    // exported on the bus, which keeps the object paths the harness asserts against
-    // stable. Not modal either — a user who looks at the list and then wants the
-    // folder behind it should not have to close the list first.
-    if let Some(app) = parent.application() {
-        app.add_window(&window);
-    }
-    window.set_transient_for(Some(parent));
-    window.set_destroy_with_parent(true);
-    window.present();
+    let dialog = build(name, kind, &candidates(kind), uri);
+    // Presenting over the window is what makes it transient. It is modal for the
+    // duration as well, which is new: an `AdwDialog` has no non-modal form, so
+    // the folder behind waits until the list is dismissed.
+    dialog.present(Some(parent));
 }
 
 /// Ask for a member of an archive, which has to be written out before anything can
@@ -310,53 +307,64 @@ fn refused(message: &str) -> Outcome {
 
 /// Build the chooser without showing it, so the widget tests can read a list
 /// without an application to attach it to.
-fn build(name: &str, kind: &str, apps: &[gio::AppInfo], uri: &str) -> gtk::Window {
-    let window = gtk::Window::builder()
-        .title("Open With")
-        .resizable(false)
-        .build();
-    window.set_widget_name("ufm-open-with");
-
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 12);
-    content.set_margin_top(18);
-    content.set_margin_start(18);
-    content.set_margin_end(18);
-    content.append(&header(name, kind));
-
+fn build(name: &str, kind: &str, apps: &[gio::AppInfo], uri: &str) -> adw::Dialog {
     let status = gtk::Label::new(None);
     status.set_widget_name("ufm-open-with-status");
     status.set_wrap(true);
     status.set_xalign(0.0);
     status.set_visible(false);
 
-    let list = gtk::Box::new(gtk::Orientation::Vertical, 3);
+    // The file's identity in one card and the candidates in the next: the rows
+    // are choices, and libadwaita draws a list of choices as a list rather than
+    // as a column of buttons that happen to be stacked.
+    let about = adw::PreferencesGroup::new();
+    about.add(&header(name, kind));
+
+    let list = adw::PreferencesGroup::new();
     list.set_widget_name("ufm-open-with-apps");
-    list.add_css_class("ufm-open-with");
     if apps.is_empty() {
-        list.append(&nothing_registered(kind));
+        list.add(&nothing_registered(kind));
     } else {
         for app in apps {
-            list.append(&app_row(app, uri, &status));
+            list.add(&app_row(app, uri, &status));
         }
     }
-    content.append(&list);
-    content.append(&status);
+
+    // The result of a launch is said underneath the list it came from, as it was
+    // when the list was a box.
+    list.add(&status);
+
+    let page = adw::PreferencesPage::new();
+    page.add(&about);
+    page.add(&list);
 
     let close = gtk::Button::with_mnemonic("_Close");
     close.set_widget_name("ufm-open-with-close");
-    close.connect_clicked({
-        let window = window.clone();
-        move |_| window.close()
-    });
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
     buttons.set_halign(gtk::Align::End);
     buttons.append(&close);
-    content.append(&buttons);
 
-    window.set_child(Some(&content));
-    window.set_default_widget(Some(&close));
-    window.add_controller(props::escape_to_close(&window));
-    window
+    // The bottom bar is the toolkit's, so the separator, the margins and the
+    // wide-sheet layout are no longer this dialog's business.
+    let view = adw::ToolbarView::new();
+    view.set_content(Some(&page));
+    view.add_bottom_bar(&buttons);
+
+    let dialog = adw::Dialog::builder()
+        .title("Open With")
+        .content_width(460)
+        .content_height(420)
+        .child(&view)
+        .default_widget(&close)
+        .build();
+    dialog.set_widget_name("ufm-open-with");
+    close.connect_clicked({
+        let dialog = dialog.clone();
+        move |_| {
+            dialog.close();
+        }
+    });
+    dialog
 }
 
 /// The file's own icon, its name and what it is, across the top. The icon comes
@@ -364,6 +372,8 @@ fn build(name: &str, kind: &str, apps: &[gio::AppInfo], uri: &str) -> gtk::Windo
 /// archive is shown as the document it is rather than as a generic file.
 fn header(name: &str, kind: &str) -> gtk::Box {
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+    row.set_margin_top(6);
+    row.set_margin_bottom(6);
     let icon = gtk::Image::from_gicon(&gio::content_type_get_icon(kind));
     icon.set_widget_name("ufm-open-with-icon");
     icon.set_pixel_size(48);
@@ -407,13 +417,14 @@ fn nothing_registered(kind: &str) -> gtk::Box {
 }
 
 /// One candidate: its icon, its name, and the launch itself.
-fn app_row(app: &gio::AppInfo, uri: &str, status: &gtk::Label) -> gtk::Button {
+fn app_row(app: &gio::AppInfo, uri: &str, status: &gtk::Label) -> adw::ActionRow {
     let name = app.display_name().to_string();
-    let button = gtk::Button::new();
-    button.set_widget_name("ufm-open-with-app");
-    button.set_halign(gtk::Align::Fill);
+    let row = adw::ActionRow::builder()
+        .title(&name)
+        .activatable(true)
+        .build();
+    row.set_widget_name("ufm-open-with-app");
 
-    let row = gtk::Box::new(gtk::Orientation::Horizontal, 10);
     // The icon the desktop file names, or a generic one: an entry built from a
     // keyfile has no `Icon=` line, and a row with no picture at all reads as
     // broken rather than as an entry that did not say.
@@ -422,22 +433,15 @@ fn app_row(app: &gio::AppInfo, uri: &str, status: &gtk::Label) -> gtk::Button {
         |icon| gtk::Image::from_gicon(&icon),
     );
     icon.set_pixel_size(24);
-    row.append(&icon);
-    let title = gtk::Label::new(Some(&name));
-    title.set_xalign(0.0);
-    title.set_hexpand(true);
-    title.set_ellipsize(gtk::pango::EllipsizeMode::End);
-    row.append(&title);
-    button.set_child(Some(&row));
-    // A button whose child is a box has no label of its own, so the name a screen
-    // reader reads has to be stated. Without this the row is reachable and
-    // activatable but says nothing at all.
-    button.update_property(&[gtk::accessible::Property::Label(&name)]);
+    row.add_prefix(&icon);
+    // The row's title is its accessible name, which is one thing the hand-rolled
+    // button had to state by hand.
     if let Some(comment) = app.description() {
-        button.set_tooltip_text(Some(&format!("{name}: {comment}")));
+        row.set_subtitle(&comment);
+        row.set_tooltip_text(Some(&format!("{name}: {comment}")));
     }
 
-    button.connect_clicked({
+    row.connect_activated({
         let app = app.clone();
         let uri = uri.to_string();
         let status = status.clone();
@@ -452,7 +456,7 @@ fn app_row(app: &gio::AppInfo, uri: &str, status: &gtk::Label) -> gtk::Button {
             status.set_visible(true);
         }
     });
-    button
+    row
 }
 
 /// What a content type is called, falling back to the type itself when the mime
@@ -697,13 +701,14 @@ mod tests {
     #[test]
     fn the_chooser_names_the_file_and_what_it_is() {
         tk::ui(|| {
-            let window = build("notes.txt", "text/plain", &[], "file:///tmp/notes.txt");
-            let title = find(&window, "ufm-open-with-title");
+            let dialog = build("notes.txt", "text/plain", &[], "file:///tmp/notes.txt");
+            let body = dialog.child().expect("the dialog's body");
+            let title = find(&body, "ufm-open-with-title");
             let label = title
                 .and_downcast_ref::<gtk::Label>()
                 .expect("the title should be a label");
             assert_eq!(label.label(), "notes.txt");
-            let kind = find(&window, "ufm-open-with-kind");
+            let kind = find(&body, "ufm-open-with-kind");
             let what = kind
                 .and_downcast_ref::<gtk::Label>()
                 .expect("the kind should be a label");
@@ -724,12 +729,13 @@ mod tests {
     #[test]
     fn a_chooser_with_nothing_registered_says_so() {
         tk::ui(|| {
-            let window = build("notes.txt", "text/plain", &[], "file:///tmp/notes.txt");
+            let dialog = build("notes.txt", "text/plain", &[], "file:///tmp/notes.txt");
+            let body = dialog.child().expect("the dialog's body");
             assert!(
-                find(&window, "ufm-open-with-none").is_some(),
+                find(&body, "ufm-open-with-none").is_some(),
                 "an empty list has to explain itself"
             );
-            assert!(find(&window, "ufm-open-with-app").is_none());
+            assert!(find(&body, "ufm-open-with-app").is_none());
         });
     }
 
@@ -737,33 +743,29 @@ mod tests {
     fn each_registered_program_gets_a_row_that_says_its_name() {
         tk::ui(|| {
             let apps = [synthetic("Probe Editor", false)];
-            let window = build("notes.txt", "text/plain", &apps, "file:///tmp/notes.txt");
-            let row =
-                find(&window, "ufm-open-with-app").expect("one candidate should draw one row");
-            // The row is a button holding a box rather than a button holding a
-            // label, because these bindings give `GTK4`'s button no image setter.
-            // That is fine for the eye and a problem for the accessibility tree,
-            // where a button with a box inside it has no name — so the name has to
-            // be both drawn and stated, and both are checked here.
-            let button = row
-                .downcast_ref::<gtk::Button>()
-                .expect("the row should be a button");
-            assert!(button.child().is_some(), "the row draws icon and name");
-            let mut said = Vec::new();
-            labels(&row, &mut said);
+            let dialog = build("notes.txt", "text/plain", &apps, "file:///tmp/notes.txt");
+            let body = dialog.child().expect("the dialog's body");
+            let found =
+                find(&body, "ufm-open-with-app").expect("one candidate should draw one row");
+            // An activatable row, not a button in a box: the row draws the icon,
+            // the name and the description itself, and being activatable it is
+            // both the thing that says the name and the thing that launches it.
+            let row = found
+                .downcast_ref::<adw::ActionRow>()
+                .expect("the row should be an action row");
+            assert_eq!(row.title(), "Probe Editor");
+            assert!(row.is_activatable(), "activating the row launches it");
             assert!(
-                said.iter().any(|text| text == "Probe Editor"),
-                "the row should say which program it is: {said:?}"
-            );
-            assert!(
-                find(&window, "ufm-open-with-close").is_some(),
+                find(&body, "ufm-open-with-close").is_some(),
                 "the chooser should be closable from itself"
             );
         });
     }
 
     /// The first widget named `name`, depth-first. Same shape as the properties
-    /// dialog's helper: a chooser is a tree of boxes and only the names are stable.
+    /// dialog's helper: a chooser is a tree of boxes and only the names are
+    /// stable, and the walk starts at the dialog's body because an `AdwDialog`
+    /// keeps its child behind its own layout until it is presented.
     fn find<W: IsA<gtk::Widget>>(root: &W, name: &str) -> Option<gtk::Widget> {
         let root: &gtk::Widget = root.as_ref();
         for child in root.observe_children().snapshot() {
@@ -778,21 +780,5 @@ mod tests {
             }
         }
         None
-    }
-
-    /// Every label under `root`, in the order they are drawn. Used to read what a
-    /// row actually says, since a row's text is what a user — or a screen reader —
-    /// is offered.
-    fn labels<W: IsA<gtk::Widget>>(root: &W, out: &mut Vec<String>) {
-        let root: &gtk::Widget = root.as_ref();
-        for child in root.observe_children().snapshot() {
-            let Ok(widget) = child.downcast::<gtk::Widget>() else {
-                continue;
-            };
-            if let Some(label) = widget.downcast_ref::<gtk::Label>() {
-                out.push(label.text().to_string());
-            }
-            labels(&widget, out);
-        }
     }
 }

@@ -351,8 +351,14 @@ mod tests {
             .expect("the manifest has a dependency list");
         for (number, line) in depends.lines().enumerate() {
             let name = line.split('=').next().unwrap_or_default().trim();
+            // `adw` is how the workspace spells libadwaita. It is not named
+            // `gtk4*`, but it drags in the whole of GTK anyway, and the point of
+            // this check is the library closure, not one soname.
             assert!(
-                name != "gtk" && !name.starts_with("gtk4"),
+                name != "gtk"
+                    && name != "adw"
+                    && name != "libadwaita"
+                    && !name.starts_with("gtk4"),
                 "Cargo.toml dependency {} pulls GTK into the provider",
                 number + 1
             );
