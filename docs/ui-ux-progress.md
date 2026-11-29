@@ -70,7 +70,7 @@ below is required before calling the full redesign complete.
 ## Verification
 
 - Core location/model suite: 82 tests passed, including trash:// round-tripping.
-- Required-display GTK suite: 408 tests passed with desktop-icons, and 396 tests
+- Required-display GTK suite: 414 tests passed with desktop-icons, and 403 tests
   passed with the default feature set.
 - Regression coverage includes native clipboard repeat reads, cut state and
   escaped names, selection identity, individual job cancellation, pagination,

@@ -561,13 +561,14 @@ impl Panel {
         // below it down the list.
         row.set_title_lines(1);
 
-        // Not `set_icon_name`: deprecated since 1.3 in favour of a prefix, and
-        // the row's built-in image is fixed-size, so it would lose the
-        // symbolic/regular choice `regular_icon` makes from the icon's name.
-        let image = gtk::Image::new();
-        super::view::regular_icon(&image, place.icon_name(), 24);
-        row.add_prefix(&image);
-
+        // Not `set_icon_name`: deprecated since 1.3 in favour of a prefix. The
+        // sidebar is chrome, so the icon follows the symbolic-with-themed-fallback
+        // rule the rest of the chrome uses.
+        row.add_prefix(&super::symbolic_image(
+            place.icon_name(),
+            "folder-symbolic",
+            24,
+        ));
         if let Place::Device {
             usage,
             used_per_mille,

@@ -14,6 +14,16 @@ the styling came from the platform. The floor is GNOME 50: libadwaita 1.9, which
 is what that release ships, is the version whose `Banner` and `ViewStack` cover
 what this program needs.
 
+The chrome follows the same rule. The window's content is an `AdwToolbarView`, and
+everything that used to be stacked into the header bar is now a top bar of it: the
+`AdwHeaderBar` first, with the address field as its title widget, and the local
+filter's row second, as a plain box carrying the `.toolbar` class. A `ToolbarView`
+draws any number of bars and reserves their height inside the window, so opening a
+filter costs the header no width and the window no height, and neither bar needs a
+measuring workaround. The operation strip's warning line is an `AdwBanner`, and the
+two places that asked the user to pick from a short list — a search's scope and an
+archive's format — are `AdwComboRow`s rather than hand-built menus.
+
 The design constraint throughout is a 512 MiB machine with no swap. That rules
 out two things a naive implementation would reach for: a second full-screen
 process to draw desktop icons, and an async runtime to keep the UI responsive.

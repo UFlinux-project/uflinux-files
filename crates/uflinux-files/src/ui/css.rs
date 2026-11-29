@@ -113,26 +113,38 @@ box.ufm-computer {
 progressbar.ufm-usage {
     min-height: 6px;
 }
-/* The columns browser's panes. Both classes are on `GtkScrolledWindow`s, so the
-   selectors name that node — `box.` here never matched anything. */
+/* The columns browser's panes. The class is on a `GtkScrolledWindow`, so the
+   selector names that node — `box.` here never matched anything. */
 scrolledwindow.ufm-pane {
     border-right: 1px solid alpha(currentColor, 0.12);
 }
 scrolledwindow.ufm-columns {
     background-color: alpha(currentColor, 0.02);
 }
+headerbar.ufm-archive-header {
+    background-image: none;
+    background-color: mix(@theme_bg_color, #e5a50a, 0.34);
+}
+headerbar.ufm-remote-header {
+    background-image: none;
+    background-color: mix(@theme_bg_color, #9141ac, 0.34);
+}
+/* The search row: the second top bar of the window's `AdwToolbarView`, holding
+   the folder filter and the whole-directory find bar. `.toolbar` gives it the
+   padding and spacing; what is left to say is that it belongs to the header
+   rather than to the listing, which the rule under it does by drawing the same
+   hairline the job strip draws. */
 box.ufm-find {
-    padding: 6px 10px;
     border-bottom: 1px solid alpha(currentColor, 0.12);
     background-color: alpha(currentColor, 0.03);
 }
-/* The job strip. Drawn like the search bar because it is the same kind of thing:
-   a strip of chrome that appears above the listing for as long as it has
-   something to say. The bar is given a width of its own rather than left to
-   expand, so a window that is very wide still shows a bar that reads as one bar
-   rather than as a rule across the page. */
+/* The job strip: an `AdwBanner` carrying the status line and the Cancel All
+   button, over the progress bar and the Operations popover. The banner brings its
+   own background and its own slide-in, so what is left to style is the row under
+   it. The bar is given a width of its own rather than left to expand, so a window
+   that is very wide still shows a bar that reads as one bar rather than as a rule
+   across the page. */
 box.ufm-jobs {
-    padding: 6px 10px;
     border-bottom: 1px solid alpha(currentColor, 0.12);
     background-color: alpha(currentColor, 0.03);
 }
@@ -221,6 +233,8 @@ mod tests {
             "ufm-pane",
             "ufm-columns",
             "ufm-find",
+            "ufm-archive-header",
+            "ufm-remote-header",
             "ufm-jobs",
             "ufm-mono",
             "ufm-preview",

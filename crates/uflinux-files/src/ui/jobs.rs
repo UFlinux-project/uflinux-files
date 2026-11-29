@@ -58,6 +58,7 @@ pub enum Kind {
     Delete,
     /// Unpacking a container.
     Extract,
+    Compress,
     /// Putting the last operation back. Its own kind rather than a reuse of
     /// `Move`, because restoring from the trash moves rows that were not moved
     /// out in the first place and the strip's word has to match what the bar is
@@ -75,6 +76,7 @@ impl Kind {
             Self::Trash => "Moving to trash",
             Self::Delete => "Deleting",
             Self::Extract => "Extracting",
+            Self::Compress => "Compressing",
             Self::Undo => "Undoing",
         }
     }
@@ -83,7 +85,7 @@ impl Kind {
 /// What a job's `done` and `total` count. The worker knows which one it is before
 /// it writes anything — a paste of plain files has a size for every row already,
 /// a paste containing a folder does not — and the strip cannot guess it, because
-/// `7 of 9` and `7 MiB of 9 MiB` are the same two numbers read two ways.
+/// `7 of 9` and `7.0 MB of 9.0 MB` are the same two numbers read two ways.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Unit {
     /// Rows, files, members: things that are counted whole.
@@ -250,7 +252,7 @@ impl Job {
         format!("{} {}", self.gerund, self.detail)
     }
 
-    /// The bar's text: `4 of 9`, or `512 KiB of 1.0 MiB`. Nothing when the total
+    /// The bar's text: `4 of 9`, or `524 kB of 1.0 MB`. Nothing when the total
     /// is not knowable — a moving bar says that better than words would.
     fn tally(&self) -> Option<String> {
         let total = self.total?;
@@ -273,7 +275,7 @@ impl Job {
 #[derive(Debug)]
 struct Strip {
     root: gtk::Box,
-    label: gtk::Label,
+    banner: adw::Banner,
     bar: gtk::ProgressBar,
     details: gtk::Box,
     rows: RefCell<std::collections::HashMap<u64, (gtk::Box, gtk::Label, gtk::ProgressBar)>>,
@@ -346,22 +348,22 @@ impl Jobs {
     /// keyboard, the menu and the mouse all reach the cancellation by the same
     /// door and the button's sensitivity is `GTK`'s to maintain.
     pub fn install(&self, parent: &gtk::Box) {
-        let root = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
         root.add_css_class("ufm-jobs");
         root.set_visible(false);
-        let label = gtk::Label::new(None);
-        label.add_css_class("ufm-meta");
-        label.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
-        label.set_hexpand(true);
-        label.set_xalign(0.0);
+        // The status line is an `AdwBanner`: the ellipsised single line, the
+        // button at its end, and the way it slides in and out are all things this
+        // widget already gets right, and the title is a plain string, so a job
+        // that renames itself mid-flight cannot leave the layout behind.
+        let banner = adw::Banner::new("");
+        banner.set_button_label(Some("Cancel All"));
+        banner.set_action_name(Some("win.cancel"));
+        root.append(&banner);
         let bar = gtk::ProgressBar::new();
         bar.add_css_class("ufm-usage");
         bar.set_size_request(120, -1);
-        let cancel = gtk::Button::with_label("Cancel All");
-        cancel.set_valign(gtk::Align::Center);
-        cancel.set_action_name(Some("win.cancel"));
-        root.append(&label);
-        root.append(&bar);
+        bar.set_halign(gtk::Align::Start);
+        bar.set_valign(gtk::Align::Center);
         glib::timeout_add_local(Duration::from_millis(100), {
             let bar = bar.downgrade();
             move || {
@@ -374,7 +376,6 @@ impl Jobs {
                 glib::ControlFlow::Continue
             }
         });
-        root.append(&cancel);
         let details = gtk::Box::new(gtk::Orientation::Vertical, 8);
         details.set_margin_top(8);
         details.set_margin_bottom(8);
@@ -390,11 +391,17 @@ impl Jobs {
             .label("Operations")
             .popover(&popover)
             .build();
-        root.append(&button);
+        let under = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        under.set_margin_start(6);
+        under.set_margin_end(6);
+        under.set_margin_bottom(6);
+        under.append(&bar);
+        under.append(&button);
+        root.append(&under);
         parent.append(&root);
         *self.strip.borrow_mut() = Some(Strip {
             root,
-            label,
+            banner,
             bar,
             details,
             rows: RefCell::new(std::collections::HashMap::new()),
@@ -523,14 +530,14 @@ impl Jobs {
         self.record.borrow().is_some()
     }
 
-    /// What the strip's label says right now. Empty when there is no strip or no
-    /// job. For tests, and for nothing that has to be fast.
+    /// What the strip's status line says right now. Empty when there is no strip
+    /// or no job. For tests, and for nothing that has to be fast.
     #[must_use]
     pub fn label_text(&self) -> String {
         self.strip
             .borrow()
             .as_ref()
-            .map_or_else(String::new, |strip| strip.label.label().to_string())
+            .map_or_else(String::new, |strip| strip.banner.title().to_string())
     }
 
     /// The bar's text and fraction, for a test that wants to check what a report
@@ -575,7 +582,7 @@ impl Jobs {
     fn paint(&self) {
         let runs = self.runs.borrow();
         if let (Some(strip), Some(job)) = (self.strip.borrow().as_ref(), runs.first()) {
-            strip.label.set_label(&if runs.len() > 1 {
+            strip.banner.set_title(&if runs.len() > 1 {
                 format!("{} · {} operations running", job.label(), runs.len())
             } else {
                 job.label()
@@ -627,6 +634,10 @@ impl Jobs {
             undoable: self.record.borrow().is_some(),
         };
         if let Some(strip) = self.strip.borrow().as_ref() {
+            // The banner is revealed by the same rule that shows the strip, so
+            // that the widget's own slide-in is what the user sees rather than a
+            // box appearing with its contents already in place.
+            strip.banner.set_revealed(status.running);
             strip.root.set_visible(status.running);
         }
         drop(runs);
@@ -717,7 +728,7 @@ mod tests {
                 unit: Unit::Bytes,
             });
             let (tally, fraction) = jobs.reading();
-            assert_eq!(tally.as_deref(), Some("512 KiB of 1.0 MiB"));
+            assert_eq!(tally.as_deref(), Some("524 kB of 1.0 MB"));
             assert!((fraction - 0.5).abs() < 0.01);
         });
     }

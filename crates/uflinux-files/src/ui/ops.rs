@@ -19,6 +19,7 @@
 
 use std::cell::Cell;
 use std::path::PathBuf;
+use std::rc::Rc;
 use std::thread;
 use std::time::{Duration, SystemTime};
 
@@ -673,7 +674,7 @@ pub fn folder_name(mut taken: impl FnMut(&str) -> bool) -> String {
 
 /// Split `report.pdf` into `("report", ".pdf")`. A leading dot belongs to the
 /// stem, so `.bashrc` grows its counter at the end rather than in the middle.
-fn split_name(name: &str) -> (&str, &str) {
+pub(super) fn split_name(name: &str) -> (&str, &str) {
     match name.rfind('.') {
         Some(at) if at > 0 => (&name[..at], &name[at..]),
         _ => (name, ""),
@@ -740,7 +741,7 @@ pub(crate) fn is_directory(file: &gio::File, brake: &Brake) -> bool {
 /// Two calls, and the second is allowed to fail: a copy that lost its timestamps
 /// is still the copy that was asked for, and reporting it as a failure would
 /// invite the user to try again and end up with two files.
-fn copy_file(
+pub(super) fn copy_file(
     from: &gio::File,
     to: &gio::File,
     flags: gio::FileCopyFlags,
@@ -764,7 +765,7 @@ fn copy_file(
 /// existing directory is walked into rather than complained about, and the files
 /// inside it are overwritten one at a time. Without that, replacing a folder would
 /// fail on its own name and leave the old contents mixed with the new.
-fn copy_tree(
+pub(super) fn copy_tree(
     from: &gio::File,
     to: &gio::File,
     merge: bool,
@@ -1408,12 +1409,76 @@ fn ask(
     select: Option<(i32, i32)>,
     on_ok: impl FnOnce(String) + 'static,
 ) {
-    let dialog = compose(title, hint, initial, ok_label, select, on_ok);
+    ask_checked(
+        parent,
+        title,
+        hint,
+        initial,
+        ok_label,
+        select,
+        |_| None,
+        on_ok,
+    );
+}
+
+/// [`ask`], with a check on what was typed.
+///
+/// `validate` runs on every edit and again before the name is handed over; when
+/// it answers with a message, the message is shown under the field and the name
+/// is not accepted. The apply button beside the field is insensitive while that
+/// is the state of things, so the prompt cannot be confirmed into an invalid
+/// name — but the message still has to be spelled out, since a greyed button
+/// explains nothing on its own.
+#[allow(clippy::too_many_arguments)]
+pub(super) fn ask_checked(
+    parent: &gtk::ApplicationWindow,
+    title: &str,
+    hint: &str,
+    initial: &str,
+    ok_label: &str,
+    select: Option<(i32, i32)>,
+    validate: impl Fn(&str) -> Option<String> + 'static,
+    on_ok: impl FnOnce(String) + 'static,
+) {
+    let dialog = compose_checked(title, hint, initial, ok_label, select, None, validate, on_ok);
+    dialog.present(Some(parent));
+}
+
+/// [`ask_checked`], with one more row under the field.
+///
+/// The compress prompt uses it for the archive format: choosing the format in
+/// the menu and then finding the name is wrong means reopening the menu, when
+/// the dialog that asks for the name is the place the whole decision is made.
+/// `validate` runs after the row has moved, so it can reject a choice as well
+/// as a name.
+#[allow(clippy::too_many_arguments)]
+pub(super) fn ask_checked_with_row(
+    parent: &gtk::ApplicationWindow,
+    title: &str,
+    hint: &str,
+    initial: &str,
+    ok_label: &str,
+    select: Option<(i32, i32)>,
+    row: &impl IsA<gtk::Widget>,
+    validate: impl Fn(&str) -> Option<String> + 'static,
+    on_ok: impl FnOnce(String) + 'static,
+) {
+    let dialog = compose_checked(
+        title,
+        hint,
+        initial,
+        ok_label,
+        select,
+        Some(row.as_ref()),
+        validate,
+        on_ok,
+    );
     dialog.present(Some(parent));
 }
 
 /// Build a prompt without showing it, so the widget tests can look inside one
-/// without an application to attach it to.
+/// without an application to present it against.
+#[cfg(test)]
 fn compose(
     title: &str,
     hint: &str,
@@ -1422,12 +1487,30 @@ fn compose(
     select: Option<(i32, i32)>,
     on_ok: impl FnOnce(String) + 'static,
 ) -> adw::Dialog {
+    compose_checked(title, hint, initial, ok_label, select, None, |_| None, on_ok)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn compose_checked(
+    title: &str,
+    hint: &str,
+    initial: &str,
+    ok_label: &str,
+    select: Option<(i32, i32)>,
+    extra: Option<&gtk::Widget>,
+    validate: impl Fn(&str) -> Option<String> + 'static,
+    on_ok: impl FnOnce(String) + 'static,
+) -> adw::Dialog {
     // The hint is the field's own title rather than a label above it, so the
     // words that name the field are the words drawn inside it.
     let entry = adw::EntryRow::builder().title(hint).build();
     entry.set_widget_name("ufm-prompt-text");
     entry.set_text(initial);
     entry.set_activates_default(true);
+    // The tick beside the field is the same action as the button below, and it
+    // is greyed out with it, so a name the check rejects cannot be confirmed by
+    // either route.
+    entry.set_show_apply_button(true);
 
     let status = gtk::Label::new(None);
     status.set_widget_name("ufm-prompt-status");
@@ -1439,6 +1522,9 @@ fn compose(
 
     let group = adw::PreferencesGroup::new();
     group.add(&entry);
+    if let Some(extra) = extra {
+        group.add(extra);
+    }
     group.add(&status);
     let page = adw::PreferencesPage::new();
     page.add(&group);
@@ -1474,6 +1560,58 @@ fn compose(
         }
     });
 
+    // What the check says, as fast as it can be said: the field goes red, the
+    // reason appears under it, and the button stops answering. `shown` keeps the
+    // reason out of the way until the user has typed something, so a prompt that
+    // opens on an unusable initial name does not open already complaining — the
+    // greyed button says that, and the words arrive with the first keystroke.
+    let validate = Rc::new(validate);
+    let shown = Rc::new(Cell::new(false));
+    let check = Rc::new({
+        let entry = entry.clone();
+        let status = status.clone();
+        let ok = ok.clone();
+        let validate = Rc::clone(&validate);
+        let shown = Rc::clone(&shown);
+        move || {
+            let text = entry.text().trim().to_string();
+            let message = if text.is_empty() {
+                Some("A name is needed.".to_string())
+            } else {
+                validate(&text)
+            };
+            if message.is_some() {
+                entry.add_css_class("error");
+            } else {
+                entry.remove_css_class("error");
+            }
+            ok.set_sensitive(message.is_none());
+            match message {
+                Some(message) if shown.get() => {
+                    status.set_label(&message);
+                    status.set_visible(true);
+                }
+                _ => status.set_visible(false),
+            }
+        }
+    });
+    let _ = &check;
+    check();
+    entry.connect_changed({
+        let check = Rc::clone(&check);
+        let shown = Rc::clone(&shown);
+        move |_| {
+            shown.set(true);
+            check();
+        }
+    });
+    entry.connect_apply({
+        let ok = ok.clone();
+        move |_| {
+            ok.emit_clicked();
+        }
+    });
+
     // `Cell` rather than a plain capture: `connect_clicked` needs an `Fn`, and
     // the callback it carries is `FnOnce`. Taking it out is what makes the
     // second half of a double-click on the default button a no-op.
@@ -1486,6 +1624,11 @@ fn compose(
             let text = entry.text().trim().to_string();
             if text.is_empty() {
                 status.set_label("A name is needed.");
+                status.set_visible(true);
+                return;
+            }
+            if let Some(message) = validate(&text) {
+                status.set_label(&message);
                 status.set_visible(true);
                 return;
             }

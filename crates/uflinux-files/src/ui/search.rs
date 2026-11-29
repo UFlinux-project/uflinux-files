@@ -28,7 +28,8 @@ use std::rc::Rc;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use glib::variant::ToVariant;
-use gtk::prelude::*;
+// Adwaita's prelude re-exports gtk's, so importing both would be a duplicate.
+use adw::prelude::*;
 
 use ufm_core::Location;
 use ufm_core::config::SearchScope;
@@ -50,7 +51,7 @@ const CALL_TIMEOUT_MS: i32 = 2_000;
 /// One page. The bar shows a page rather than everything: the index can hold
 /// hundreds of thousands of names, and a view cannot show them usefully.
 const PAGE_SIZE: usize = 200;
-/// The drop-down entry that searches desktop files instead of filenames.
+/// The scope that searches desktop files instead of filenames.
 const APPS: &str = "application/x-desktop";
 /// The daemon said it had to drop hits from the end of the page.
 const TRUNCATED_PAGE: &str = ufm_search::Truncated::Page.as_str();
@@ -84,7 +85,7 @@ pub enum Outcome {
     Failed(String),
 }
 
-/// What the bar searches, chosen from the drop-down.
+/// What the bar searches, chosen from the scope row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Target {
     /// The folder on screen and everything below it.
@@ -98,7 +99,7 @@ pub enum Target {
 }
 
 impl Target {
-    /// The position in the drop-down.
+    /// The position in the scope row's list.
     fn index(self) -> u32 {
         match self {
             Self::Here => 0,
@@ -150,7 +151,7 @@ pub struct Search {
 struct Inner {
     bar: gtk::Box,
     entry: gtk::SearchEntry,
-    target: gtk::DropDown,
+    target: adw::ComboRow,
     status: gtk::Label,
     /// The folder on screen, for "This folder". `None` until the window has read
     /// something it can name a path for.
@@ -182,27 +183,52 @@ impl Search {
     #[must_use]
     pub fn new(scope: &SearchScope, content: bool, include_hidden: bool) -> Self {
         let bar = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-        bar.add_css_class("ufm-find");
         bar.set_visible(false);
         let entry = gtk::SearchEntry::new();
         entry.set_placeholder_text(Some("Search files and apps"));
         entry.set_hexpand(true);
-        let target = gtk::DropDown::from_strings(&[
-            "Folder and Subfolders",
-            "Home",
-            "Everywhere",
-            "Applications",
-        ]);
-        target.set_tooltip_text(Some("Where to look"));
+        entry.set_width_chars(12);
+        entry.set_max_width_chars(12);
+        // The scope is a combo row in a preferences group rather than a bare
+        // drop-down in a popover: the row brings its own label, so the choice
+        // says what it is for once the popup is open, and Adwaita draws the
+        // popup's rows, the tick and the radius.
+        let target = adw::ComboRow::builder()
+            .title("Where to look")
+            .model(&gtk::StringList::new(&[
+                "Folder and Subfolders",
+                "Home",
+                "Everywhere",
+                "Applications",
+            ]))
+            .build();
+        // A `GtkStringObject` holds the option's text, and the row needs an
+        // expression to reach it, having no custom factory here.
+        target.set_expression(Some(gtk::PropertyExpression::new(
+            gtk::StringObject::static_type(),
+            None::<&gtk::Expression>,
+            "string",
+        )));
         let status = gtk::Label::new(None);
         status.add_css_class("ufm-meta");
+        status.set_accessible_role(gtk::AccessibleRole::Status);
         status.set_ellipsize(gtk::pango::EllipsizeMode::End);
         bar.append(&entry);
-        bar.append(&target);
-        bar.append(&status);
+        let scope_group = adw::PreferencesGroup::new();
+        scope_group.add(&target);
+        let scope_popover = gtk::Popover::builder()
+            .child(&scope_group)
+            .has_arrow(false)
+            .build();
+        let options = gtk::MenuButton::builder()
+            .icon_name("view-more-symbolic")
+            .tooltip_text("Search scope")
+            .popover(&scope_popover)
+            .build();
+        bar.append(&options);
         let more = gtk::Button::with_label("Load More");
         more.set_visible(false);
-        bar.append(&more);
+        more.add_css_class("flat");
 
         let wanted = Target::from_scope(scope);
         target.set_selected(wanted.index());
@@ -237,6 +263,14 @@ impl Search {
     #[must_use]
     pub fn widget(&self) -> &gtk::Box {
         &self.inner.bar
+    }
+
+    pub fn more_button(&self) -> &gtk::Button {
+        &self.inner.more
+    }
+
+    pub fn status_label(&self) -> &gtk::Label {
+        &self.inner.status
     }
 
     /// Whether the bar is on screen. The window uses this to tell a folder from
@@ -343,8 +377,8 @@ fn wire(inner: &Rc<Inner>) {
     });
     inner.target.connect_selected_notify({
         let inner = Rc::clone(inner);
-        move |drop| {
-            let Some(target) = Target::at(drop.selected()) else {
+        move |row| {
+            let Some(target) = Target::at(row.selected()) else {
                 return;
             };
             inner.wanted.set(target);

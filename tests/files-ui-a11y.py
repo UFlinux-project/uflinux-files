@@ -144,15 +144,15 @@ def dump_frame(wanted):
 def first_entry(frame=None):
     """The first node that is a field one can type into.
 
-    Depth-first, so the answer is the same one every run: the search bar sits
-    above the folder views in the widget tree, and it is the only editable field
-    a window has until the connect dialog or a name prompt is open.
+    Depth-first, so the answer is the same one every run. A field that has focus
+    wins over position, and a test that opens a field grabs focus into it first.
 
     Two roles, in that order. GTK reports a `GtkSearchEntry` as `entry` and a
-    plain `GtkEntry` — which is what a name prompt builds — as `text`, so a walk
-    that knew only the first would report the prompt has no field at all while a
-    user was typing into one. Trying `entry` before `text` keeps the answer for a
-    folder window the search bar it has always been.
+    plain `GtkEntry` — which is what a name prompt builds and what the header's
+    address field is — as `text`, so a walk that knew only the first would report
+    the prompt has no field at all while a user was typing into one. Trying
+    `entry` before `text` keeps the answer for a folder window its search field
+    rather than the address field, which is always on screen.
 
     With FRAME, the search is limited to that window's subtree. A prompt is a
     window of its own and its field is the one a test means, so leaving the walk
