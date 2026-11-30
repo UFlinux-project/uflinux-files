@@ -690,33 +690,13 @@ impl Popup {
             return;
         }
         self.menu.set_menu_model(Some(model));
-        let rect = pointing_to(window, spot);
-        self.menu.set_pointing_to(rect.as_ref());
-        if let (Some(rect), Some(child)) = (rect, self.menu.child()) {
-            let (_, menu_width, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
-            let (_, menu_height, _, _) = child.measure(gtk::Orientation::Vertical, menu_width);
-            // Account for the small inset around the menu's scrolled child.
-            let menu_width = menu_width + 16;
-            let menu_height = menu_height + 16;
-            let height = window.height();
-            let width = window.width();
-            let above = rect.y();
-            let below = height - rect.y();
-            let left = rect.x();
-            let right = width - rect.x();
-            let position = if above.max(below) < menu_height && left.max(right) >= menu_width {
-                if right >= left {
-                    gtk::PositionType::Right
-                } else {
-                    gtk::PositionType::Left
-                }
-            } else if below >= above {
-                gtk::PositionType::Bottom
-            } else {
-                gtk::PositionType::Top
-            };
-            self.menu.set_position(position);
-        }
+        // The press is passed on and nothing else is: GTK picks the side with room
+        // for the menu it was just given, and it only scrolls when the menu really
+        // does not fit the monitor. Choosing the side by hand instead measures the
+        // rows against the window, so a press low in a short window handed the
+        // popover a few pixels of room and GTK answered by putting the rows behind
+        // a scrollbar — a menu of five items that had to be scrolled to be read.
+        self.menu.set_pointing_to(pointing_to(window, spot).as_ref());
         self.menu.popup();
     }
 

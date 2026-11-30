@@ -38,9 +38,14 @@ below is required before calling the full redesign complete.
   status are visible, breadcrumbs remain available, and Load More retrieves and
   accumulates additional indexed pages. Hidden filter callbacks cannot replace
   collection content or status; Ctrl+L dismisses filtering before editing a path.
-- Header controls expose sidebar, preview and New Folder. Compact overlays close
-  with Escape and return focus to the listing. Compact headers keep view choices
-  available through the menu.
+- The header carries the address, the search trigger, the view switcher and the
+  view/sort and main menus. Sidebar, preview and New Folder are main-menu rows;
+  below 700px the sidebar toggle also appears in the status bar, and below 900px
+  the view switcher gives its width to the address and relies on the view menu.
+  Compact overlays close with Escape and return focus to the listing.
+- One header slot is shared by the address, the current-folder filter and the
+  indexed find bar: a search replaces the address rather than adding a row, and
+  the header keeps the width it had. The view mode is per window, not per folder.
 - View > Sort By works in every mode; sort controls accept keyboard focus and
   view buttons expose selection. Main-menu Star/Unstar and Bookmark/Remove labels
   follow current state when opened.
@@ -59,7 +64,7 @@ below is required before calling the full redesign complete.
    same-filesystem Move/cross-filesystem Copy policy remains to be implemented;
    Shift explicitly requests Move today. Pointer gestures need manual review.
 3. Local filtering and indexed search remain separate implementations, though
-   mutually exclusive and displayed beneath the breadcrumb header. Full unification
+   mutually exclusive and sharing the address bar's slot. Full unification
    into one scope selector remains.
 4. Foreground operations still send desktop notifications as well as inline
    feedback. Background-only notification policy remains.

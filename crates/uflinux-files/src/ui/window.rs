@@ -390,13 +390,6 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
     // with the same rule about dotfiles, so that its first query cannot return a
     // dotfile the view would have hidden.
     let find = Search::new(&prefs.search_scope, prefs.search_content, prefs.show_hidden);
-    // The window's second header row, filled in once the context exists, since
-    // the folder filter is built from it. It starts hidden and stays that way
-    // until a search is started; `show_find_bar` reveals it.
-    let find_bar = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-    find_bar.add_css_class("toolbar");
-    find_bar.add_css_class("ufm-find");
-    find_bar.set_visible(false);
     // The cards for `computer://`, built empty. The window is what fills them in,
     // because the mount table and the capacities live in the window's state.
     let computer = Rc::new(ComputerView::new());
@@ -421,7 +414,7 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
         mode: Rc::new(Cell::new(mode)),
         body: gtk::Box::new(gtk::Orientation::Vertical, 0),
         header: adw::HeaderBar::new(),
-        find_bar: find_bar.clone(),
+        title: gtk::Stack::new(),
         banner,
         trash_actions: gtk::Box::new(gtk::Orientation::Horizontal, 8),
         search: Rc::new(RefCell::new(None)),
@@ -433,7 +426,6 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
         // Configured by `build_content`, which is where their neighbours exist.
         sidebar_split: adw::OverlaySplitView::new(),
         inspector_split: adw::OverlaySplitView::new(),
-        mode_syncing: Rc::new(Cell::new(false)),
         jobs: Rc::new(Jobs::new()),
         thumbs: thumbs.clone(),
         // Filled in right after the queue, because the answer to a change is a
@@ -468,23 +460,19 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
     wire_find(&ctx);
 
     build_content(&ctx, &panel, &view);
-    // The second header row holds the folder filter and the whole-directory find
-    // bar. The filter is built here rather than in `header` because it is built
-    // from the context, and the context is what holds the row.
+    // The folder filter is one of the header's title pages rather than a widget
+    // `header` can build itself, because it is built from the context and the
+    // context is what holds it. `header` moves it into the title stack.
     let filter = folder_filter(&ctx);
     *ctx.search.borrow_mut() = Some(filter.clone());
-    ctx.find_bar.append(&filter);
-    ctx.find_bar.append(ctx.find.widget());
     // `AdwApplicationWindow` has no titlebar slot — `gtk_window_set_titlebar()` is a
     // fatal warning on one — so the header bar is a bar of a `AdwToolbarView`
     // instead. That is also what gives the toolbar its style: a bar above the
     // content is flat and separated by the theme rather than by anything here.
     let toolbar = adw::ToolbarView::new();
     toolbar.add_top_bar(&header(&ctx));
-    toolbar.add_top_bar(&ctx.find_bar);
     toolbar.set_content(Some(&ctx.body));
     adw_window.set_content(Some(&toolbar));
-    track_find_bar(&ctx);
 
     panel.set_places(places(&shared));
     panel.set_usage(usages(&shared));
@@ -984,15 +972,13 @@ struct Ctx {
     /// `AdwApplicationWindow` has no titlebar to fetch it from. `header` fills it
     /// in and the toolbar shows it. Its title widget is the address field.
     header: adw::HeaderBar,
-    /// The window's second header row: the folder filter and the whole-directory
-    /// find bar, whichever of them is open.
+    /// The header's title: the address, the folder filter and the whole-directory
+    /// find bar, stacked in one slot the way Nautilus does it.
     ///
-    /// It is a second top bar of the window's `AdwToolbarView` rather than a
-    /// third state in the header's title, so that opening a search costs the
-    /// header none of its width and the window none of its height — the row
-    /// lives inside the window's own column, above the content, and the window
-    /// never resizes to make room for it.
-    find_bar: gtk::Box,
+    /// A search replaces the address rather than pushing the header taller or
+    /// stealing width from the buttons beside it, and because all three live in
+    /// the same place there is no second toolbar row to keep in step with them.
+    title: gtk::Stack,
     banner: adw::Banner,
     trash_actions: gtk::Box,
     search: Rc<RefCell<Option<gtk::SearchEntry>>>,
@@ -1022,9 +1008,6 @@ struct Ctx {
     /// overlaid" flags all go away with it.
     sidebar_split: adw::OverlaySplitView,
     inspector_split: adw::OverlaySplitView,
-    /// Set while `win.mode` is moving the view stack, so that the switcher's
-    /// answer to the change does not activate the action a second time.
-    mode_syncing: Rc<Cell<bool>>,
     /// The operations this window has running, and the strip that says so.
     ///
     /// `Rc` because the handlers that start a job and the strip's own widgets
@@ -2595,19 +2578,10 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
         bar.pack_start(&button);
     }
 
-    let sidebar = gtk::Button::from_icon_name("sidebar-show-symbolic");
-    sidebar.set_action_name(Some("win.sidebar"));
-    sidebar.set_tooltip_text(Some("Show or hide sidebar (F9)"));
-    sidebar.update_property(&[gtk::accessible::Property::Label("Show or hide sidebar")]);
-    bar.pack_start(&sidebar);
     let preview = gtk::Button::from_icon_name("view-reveal-symbolic");
     preview.set_tooltip_text(Some("Show or hide preview pane (Space)"));
     preview.set_action_name(Some("win.preview"));
     bar.pack_end(&preview);
-    let new_folder = gtk::Button::from_icon_name("folder-new-symbolic");
-    new_folder.set_action_name(Some("win.new-folder"));
-    new_folder.set_tooltip_text(Some("New Folder (Ctrl+Shift+N)"));
-    bar.pack_start(&new_folder);
     let main_menu = gtk::MenuButton::builder()
         .icon_name("open-menu-symbolic")
         .menu_model(&menu())
@@ -2624,57 +2598,29 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
         .build();
     view_menu.update_property(&[gtk::accessible::Property::Label("View and sort")]);
     bar.pack_end(&view_menu);
-    // The switcher reads its buttons off the view stack's pages, so the labels,
-    // icons and the "which one is on" state all come from one place instead of
-    // being restated by three toggle buttons that had to be kept in step with the
-    // stack by hand. It also shrinks itself to icons when the header gets narrow,
-    // which is what the `width >= 900` hack was approximating.
-    let views = adw::ViewSwitcher::new();
-    views.set_stack(Some(&ctx.modes));
-    // The default policy turns into a bottom bar, which this window has no room
-    // for; in a header the buttons should stay buttons.
-    views.set_policy(adw::ViewSwitcherPolicy::Wide);
+    // The three presentations as one linked group of toggle buttons. GTK draws
+    // the pressed one from the state of the stateful `win.mode` action, so
+    // nothing here has to be kept in step with the view stack by hand, and the
+    // group goes away below 900px, where the header has no width to spare —
+    // "View and sort" next to it always offers all three modes.
+    let views = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+    views.add_css_class("linked");
+    for mode in [ViewMode::Grid, ViewMode::List, ViewMode::Columns] {
+        let button = gtk::ToggleButton::new();
+        button.set_icon_name(mode.icon_name());
+        button.set_action_name(Some("win.mode"));
+        button.set_action_target_value(Some(&mode_name(mode).to_variant()));
+        button.set_tooltip_text(Some(mode.label()));
+        button.update_property(&[gtk::accessible::Property::Label(mode.label())]);
+        views.append(&button);
+    }
     bar.pack_end(&views);
-    // The switcher moves the stack directly rather than going through `win.mode`,
-    // so the mode the preference file records has to follow it. The guard is
-    // against the reverse trip: activating the action repaints the stack, which
-    // would otherwise notify here again.
-    ctx.modes.connect_visible_child_name_notify({
-        let ctx = ctx.clone();
-        move |stack| {
-            if ctx.mode_syncing.get() {
-                return;
+    watch_width(ctx, {
+        let views = views.downgrade();
+        move |width| {
+            if let Some(views) = views.upgrade() {
+                views.set_visible(width >= 900);
             }
-            retitle_view_page(&ctx);
-            let mode = match stack.visible_child_name().as_deref() {
-                Some("view") => ctx
-                    .view
-                    .upgrade()
-                    .map_or(ViewMode::Grid, |view| view.mode()),
-                Some("columns") => ViewMode::Columns,
-                _ => return,
-            };
-            let Some(action) = ctx
-                .window
-                .upgrade()
-                .and_then(|window| ActionMapExt::lookup_action(&window, "mode"))
-                .and_then(|action| action.downcast::<gio::SimpleAction>().ok())
-            else {
-                return;
-            };
-            // Navigation moves the stack too, and the mode it moved to is already
-            // the recorded one; re-activating the action for that would rewrite the
-            // preference file on every folder change.
-            if action
-                .state()
-                .and_then(|state| state.get::<String>())
-                .is_some_and(|name| name == mode_name(mode))
-            {
-                return;
-            }
-            // `mode_action` sets the guard for its own duration, so the notify
-            // this activation provokes goes nowhere.
-            action.activate(Some(&mode_name(mode).to_variant()));
         }
     });
 
@@ -2692,15 +2638,17 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
     edit.connect_activate({
         let ctx = ctx.clone();
         let entry = entry.clone();
+        let title = ctx.title.clone();
         move |_, _| {
-            // Both fields hide themselves when cleared, and the bar they live in
-            // follows them, so closing the search closes the bar with it.
+            // Both fields hide themselves when cleared, and the title stack
+            // follows them, so closing a search brings the address back.
             ctx.find.clear();
             if let Some(filter) = ctx.search.borrow().as_ref()
                 && filter.get_visible()
             {
                 filter.emit_by_name::<()>("stop-search", &[]);
             }
+            title.set_visible_child_name("address");
             entry.grab_focus();
             entry.select_region(0, -1);
         }
@@ -2748,29 +2696,78 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
         }
     });
     entry.add_controller(keys);
-    bar.set_title_widget(Some(&entry));
+    // One slot for the address and both kinds of search, the way Nautilus does
+    // it: a search takes the address's place rather than pushing the header
+    // taller or stealing width from the buttons beside it.
+    let title = &ctx.title;
+    let filter = ctx.search.borrow().clone();
+    title.set_hexpand(true);
+    title.add_named(&entry, Some("address"));
+    if let Some(filter) = filter.as_ref() {
+        title.add_named(filter, Some("filter"));
+    }
+    title.add_named(ctx.find.widget(), Some("find"));
+    // GTK ignores hidden pages when measuring a stack, even a homogeneous one,
+    // so the widest page has to be measured while it is still on screen. Without
+    // this the header narrows every time a search opens.
+    let pages: Vec<gtk::Widget> = std::iter::once(entry.upcast_ref::<gtk::Widget>())
+        .chain(filter.as_ref().map(gio::prelude::Cast::upcast_ref::<gtk::Widget>))
+        .chain(std::iter::once(ctx.find.widget().upcast_ref::<gtk::Widget>()))
+        .cloned()
+        .collect();
+    let shown: Vec<bool> = pages.iter().map(gtk::prelude::WidgetExt::get_visible).collect();
+    for page in &pages {
+        page.set_visible(true);
+    }
+    let (min_width, _, _, _) = title.measure(gtk::Orientation::Horizontal, -1);
+    let (min_height, _, _, _) = title.measure(gtk::Orientation::Vertical, min_width);
+    title.set_size_request(min_width, min_height);
+    // Each page goes back to the state it was in, not all to hidden: the address
+    // field is the page on screen, and a visible child of a stack that is itself
+    // hidden leaves the header with an empty slot.
+    for (page, shown) in pages.iter().zip(&shown) {
+        page.set_visible(*shown);
+    }
+    title.set_visible_child_name("address");
+    // The fields hide themselves — the filter when its search stops, the find
+    // bar when it is cleared — and the stack follows them back to the address,
+    // so nothing has to remember to switch pages.
+    for (widget, name) in [
+        (filter.as_ref().map(gio::prelude::Cast::upcast_ref::<gtk::Widget>), "filter"),
+        (Some(ctx.find.widget().upcast_ref::<gtk::Widget>()), "find"),
+    ] {
+        let Some(widget) = widget else { continue };
+        let title = title.downgrade();
+        let widget = widget.clone();
+        widget.connect_visible_notify(move |widget| {
+            let Some(title) = title.upgrade() else {
+                return;
+            };
+            if widget.get_visible() {
+                title.set_visible_child_name(name);
+            } else if title.visible_child_name().as_deref() == Some(name) {
+                title.set_visible_child_name("address");
+            }
+        });
+    }
+    bar.set_title_widget(Some(title));
     bar
 }
 
-/// Wires the second header row to the two fields it holds: the row is on screen
-/// exactly while at least one of them is, so nothing has to remember to show or
-/// hide it. Both fields hide themselves — the filter when its search stops, the
-/// find bar when it is cleared — and the row follows.
-fn track_find_bar(ctx: &Ctx) {
-    let Some(filter) = ctx.search.borrow().clone() else {
+/// Runs `update` with the window's width, now and whenever the surface is
+/// resized. Anything that trades header buttons for room needs this; the
+/// alternative is a hand-picked breakpoint that nobody can reach.
+fn watch_width(ctx: &Ctx, update: impl Fn(i32) + 'static) {
+    let Some(window) = ctx.window.upgrade() else {
         return;
     };
-    let bar = ctx.find_bar.clone();
-    let find = ctx.find.widget().clone();
-    let sync: Rc<dyn Fn()> = Rc::new({
-        let (bar, filter, find) = (bar.clone(), filter.clone(), find.clone());
-        move || bar.set_visible(filter.get_visible() || find.get_visible())
+    let update = Rc::new(update);
+    window.connect_realize(move |window| {
+        if let Some(surface) = window.surface() {
+            let update = Rc::clone(&update);
+            surface.connect_layout(move |_, width, _| update(width));
+        }
     });
-    for widget in [filter.upcast_ref::<gtk::Widget>(), find.upcast_ref::<gtk::Widget>()] {
-        let sync = Rc::clone(&sync);
-        widget.connect_visible_notify(move |_| sync());
-    }
-    sync();
 }
 
 /// The box that narrows the listing as the user types. Filtering happens in
@@ -2827,18 +2824,25 @@ fn folder_filter(ctx: &Ctx) -> gtk::SearchEntry {
 
 fn menu() -> gio::Menu {
     let menu = gio::Menu::new();
+    let window = gio::Menu::new();
+    window.append(Some("Hide Sidebar"), Some("win.sidebar"));
+    window.append(Some("Preview Pane"), Some("win.preview"));
+    let create = gio::Menu::new();
+    create.append(Some("New Folder"), Some("win.new-folder"));
     let show = gio::Menu::new();
     show.append(Some("Show hidden files"), Some("win.hidden"));
     show.append(Some("Picture previews"), Some("win.thumbnails"));
     let network = gio::Menu::new();
     network.append(Some("Connect to Server…"), Some("win.connect"));
-    let window = gio::Menu::new();
-    window.append(Some("Filter names in this folder"), Some("win.search"));
-    window.append(Some("Search files and apps"), Some("win.find"));
-    window.append(Some("New window"), Some("win.new-window"));
+    let search = gio::Menu::new();
+    search.append(Some("Filter names in this folder"), Some("win.search"));
+    search.append(Some("Search files and apps"), Some("win.find"));
+    search.append(Some("New window"), Some("win.new-window"));
+    menu.append_section(None, &create);
+    menu.append_section(None, &window);
     menu.append_section(None, &show);
     menu.append_section(None, &network);
-    menu.append_section(None, &window);
+    menu.append_section(None, &search);
     menu
 }
 
@@ -3695,9 +3699,6 @@ fn mode_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
             ctx.mode.set(mode);
             let columns = mode == ViewMode::Columns;
             let was_columns = columns_on(&ctx);
-            // The switcher listens to the stack and would answer this change by
-            // activating this very action again; see the guard it checks.
-            ctx.mode_syncing.set(true);
             if let Some(view) = ctx.view.upgrade() {
                 view.set_mode(mode);
             }
@@ -3746,7 +3747,6 @@ fn mode_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
                     }
                 }
             }
-            ctx.mode_syncing.set(false);
             action.set_state(&name.to_variant());
             sync_watches(&ctx);
         }
@@ -4937,14 +4937,27 @@ fn banner_bar() -> adw::Banner {
 /// The status bar: the view's own item count, the only number that can agree
 /// with what the user sees selected.
 ///
-/// Upstream also kept a sidebar toggle here, shown below 700px on the theory
-/// that the header's button had gone. It had not — `AdwOverlaySplitView`
-/// collapses the pane, not the header — so the second button is gone and with it
-/// the width watcher that fed it.
+/// The sidebar toggle lives here below 700px. It is not in the header any more —
+/// the menu holds it, where it does not compete with the address for width — but
+/// a menu four taps deep is a poor way to get a pane back, so the narrow window
+/// that most needs the toggle is also the one that gets it closest to hand.
 fn status_bar(ctx: &Ctx, view: &View) -> gtk::Box {
     let box_ = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     box_.set_margin_start(6);
     box_.set_margin_end(6);
+    let sidebar = gtk::Button::from_icon_name("sidebar-show-symbolic");
+    sidebar.set_action_name(Some("win.sidebar"));
+    sidebar.set_tooltip_text(Some("Show or hide sidebar (F9)"));
+    sidebar.set_visible(false);
+    watch_width(ctx, {
+        let sidebar = sidebar.downgrade();
+        move |width| {
+            if let Some(sidebar) = sidebar.upgrade() {
+                sidebar.set_visible(width < 700);
+            }
+        }
+    });
+    box_.append(&sidebar);
     let status = view.status_label();
     status.set_hexpand(true);
     status.set_xalign(0.0);
@@ -5095,11 +5108,9 @@ mod tests {
                 let list_path = temp.path().join("list");
                 std::fs::create_dir(&list_path).unwrap();
                 let list_folder = Location::file(list_path);
-                ctx.shared
-                    .prefs
-                    .borrow_mut()
-                    .set_view_mode_for(&list_folder, ViewMode::List);
                 navigate(ctx, list_folder, true);
+                // The mode belongs to the window, not the folder: a folder that
+                // has never been given one still shows the window's own.
                 assert_eq!(view.mode(), ViewMode::Columns);
                 assert!(columns_on(ctx));
                 go_up(ctx);
@@ -5135,17 +5146,25 @@ mod tests {
     }
 
     #[test]
-    fn a_search_opens_its_own_row_and_the_address_keeps_the_header() {
+    fn a_search_takes_the_address_slot_and_the_address_gives_it_back() {
         super::super::tk::ui(|| {
             with_navigation_window(|ctx, _| {
                 let window = ctx.window.upgrade().unwrap();
-                assert!(!ctx.find_bar.get_visible());
-                for action in ["win.search", "win.find"] {
+                assert_eq!(ctx.title.visible_child_name().as_deref(), Some("address"));
+                for (action, page) in [("win.search", "filter"), ("win.find", "find")] {
                     gtk::prelude::WidgetExt::activate_action(&window, action, None).unwrap();
-                    assert!(ctx.find_bar.get_visible(), "{action} left the row closed");
+                    assert_eq!(
+                        ctx.title.visible_child_name().as_deref(),
+                        Some(page),
+                        "{action} did not take the address's slot"
+                    );
                     gtk::prelude::WidgetExt::activate_action(&window, "win.location", None)
                         .unwrap();
-                    assert!(!ctx.find_bar.get_visible(), "{action} left the row open");
+                    assert_eq!(
+                        ctx.title.visible_child_name().as_deref(),
+                        Some("address"),
+                        "{action} left the search in the header"
+                    );
                     assert_eq!(ctx.address.text(), "computer://");
                 }
             })
@@ -5785,7 +5804,7 @@ mod tests {
             );
         });
         edit_prefs(&second, |prefs| {
-            prefs.set_view_mode_for(&location("photos"), ViewMode::Columns);
+            prefs.view_mode = ViewMode::Columns;
         });
         let on_disk = Preferences::load(&Preferences::path()).expect("the file");
         assert_eq!(
@@ -5794,7 +5813,7 @@ mod tests {
             "the sort key the first window chose is still there"
         );
         assert_eq!(
-            on_disk.view_mode_for(&location("photos")),
+            on_disk.view_mode,
             ViewMode::Columns,
             "alongside the mode the second window chose"
         );

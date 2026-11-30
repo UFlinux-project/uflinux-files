@@ -129,14 +129,16 @@ headerbar.ufm-remote-header {
     background-image: none;
     background-color: mix(@theme_bg_color, #9141ac, 0.34);
 }
-/* The search row: the second top bar of the window's `AdwToolbarView`, holding
-   the folder filter and the whole-directory find bar. `.toolbar` gives it the
-   padding and spacing; what is left to say is that it belongs to the header
-   rather than to the listing, which the rule under it does by drawing the same
-   hairline the job strip draws. */
-box.ufm-find {
-    border-bottom: 1px solid alpha(currentColor, 0.12);
-    background-color: alpha(currentColor, 0.03);
+/* Context menus. `GTK` 4.22 rebuilt `GtkPopoverMenu` on a widget tree that puts
+   the rows in a scroller, and the scroller arrives with a minimum height of its
+   own — tall enough to need arrows. That is why a menu of five rows had to be
+   scrolled to be read. Taking the minimum away lets a short menu be exactly as
+   tall as its rows; a long one still caps, because the popover is confined to the
+   window and the scroller is what the overflow needs. The descendant selector is
+   deliberate: the tree in between is GTK's, not ours, and it has already changed
+   once. */
+popover.background.ufm-context-menu scrolledwindow {
+    min-height: 0px;
 }
 /* The job strip: an `AdwBanner` carrying the status line and the Cancel All
    button, over the progress bar and the Operations popover. The banner brings its
@@ -232,7 +234,7 @@ mod tests {
             "ufm-usage",
             "ufm-pane",
             "ufm-columns",
-            "ufm-find",
+            "ufm-context-menu",
             "ufm-archive-header",
             "ufm-remote-header",
             "ufm-jobs",

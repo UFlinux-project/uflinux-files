@@ -122,9 +122,6 @@ pub enum SearchScope {
 pub struct Preferences {
     pub version: u32,
     pub view_mode: ViewMode,
-    /// Legacy per-location overrides retained for configuration compatibility.
-    /// Window mode is initialized from `view_mode`.
-    pub view_modes: HashMap<String, ViewMode>,
     pub sort: SortKey,
     pub sorts: HashMap<String, SortKey>,
     pub show_hidden: bool,
@@ -182,7 +179,6 @@ impl Default for Preferences {
         Self {
             version: VERSION,
             view_mode: ViewMode::Grid,
-            view_modes: HashMap::new(),
             sort: SortKey::default(),
             sorts: HashMap::new(),
             show_hidden: false,
@@ -236,20 +232,8 @@ impl Preferences {
         atomic::write_json(path, self)
     }
 
-    /// The mode to use for `location`: its own override if there is one,
+    /// The sort to use for `location`: its own override if there is one,
     /// otherwise the default.
-    #[must_use]
-    pub fn view_mode_for(&self, location: &Location) -> ViewMode {
-        self.view_modes
-            .get(&location.to_string())
-            .copied()
-            .unwrap_or(self.view_mode)
-    }
-
-    pub fn set_view_mode_for(&mut self, location: &Location, mode: ViewMode) {
-        self.view_modes.insert(location.to_string(), mode);
-    }
-
     #[must_use]
     pub fn sort_for(&self, location: &Location) -> SortKey {
         self.sorts
@@ -551,16 +535,10 @@ mod tests {
     }
 
     #[test]
-    fn per_folder_mode_and_sort_override_the_default() {
+    fn per_folder_sort_overrides_the_default() {
         let mut prefs = Preferences::default();
         let loc = Location::parse("/home/u/Downloads").unwrap();
-        assert_eq!(prefs.view_mode_for(&loc), ViewMode::Grid);
-        prefs.set_view_mode_for(&loc, ViewMode::Columns);
-        assert_eq!(prefs.view_mode_for(&loc), ViewMode::Columns);
-        assert_eq!(
-            prefs.view_mode_for(&Location::parse("/home/u").unwrap()),
-            ViewMode::Grid
-        );
+        assert_eq!(prefs.view_mode, ViewMode::Grid);
 
         let key = SortKey {
             field: SortField::Modified,
