@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-files
 pkgver=0.1.0
-pkgrel=13
+pkgrel=14
 pkgdesc="UFLinux file manager: GTK4 browsing, archives, mounts and search"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux-files}"
 arch="x86_64 aarch64 ppc64le s390x riscv64"
@@ -13,6 +13,11 @@ depends="uflinux-files-mount-helper=$pkgver-r$pkgrel uflinux-files-searchd=$pkgv
 # Not `udisks2`: UFLinux has no udisks2, so SMB and NFS go through our own
 # polkit action and /usr/libexec/uflinux-files-mount. The session agent that
 # answers the pkexec prompt is the one uflinux-desktop already registers.
+# `pango-dev` and `cairo-dev` are direct, not inherited: the throughput graph in
+# the transfer dialog is drawn by `plotters-gtk4`, whose backend links
+# `pangocairo` to lay out what text it draws at all. gtk4.0-dev happens to pull
+# both today, and a build that only notices that when the graph arrives is a build
+# that breaks the day GTK stops requiring Pango.
 # Only needed to run the tests, and listed here rather than in `checkdepends`
 # because that is the variable abuild guarantees installs for the check phase:
 # `tests/provider-bus.sh` needs `dbus-run-session` to own a bus, while `gdbus`
@@ -21,7 +26,7 @@ depends="uflinux-files-mount-helper=$pkgver-r$pkgrel uflinux-files-searchd=$pkgv
 # against a live bus goes untested by the build that ships it. Nothing here
 # needs it at runtime.
 makedepends="cargo cargo-auditable gtk4.0-dev gtk4-layer-shell-dev libadwaita-dev
-	glib-dev gdk-pixbuf-dev shared-mime-info pkgconf dbus"
+	glib-dev gdk-pixbuf-dev pango-dev cairo-dev shared-mime-info pkgconf dbus"
 # Training executes the target binary, so these builds run on native workers.
 case "$CARCH" in
 	x86_64|aarch64)
@@ -152,5 +157,5 @@ mount_helper() {
 # Filled in by scripts/files-source.py --update; empty here so the recipe still
 # parses as shell before a bundle has been generated.
 sha512sums="
-0994a80cba739970ae47b133ab8902735bb9ae47ecb8d5dd264e8262f37ee5b03b32bbdbadbeff2db90290930e0df3b9852420f47aa3117895c7aaee1310fbda  uflinux-files-0.1.0.tar
+747144346d5d1bd478a463286deeff5b38da647c98047049cb4e2932e6a9da2c6d2ea1f8e605d442f9b0480053a24b35ad0653fd2e5122e2fad502764fe03f62  uflinux-files-0.1.0.tar
 "

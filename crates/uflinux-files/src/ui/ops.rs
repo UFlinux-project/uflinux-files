@@ -21,15 +21,17 @@ use std::cell::Cell;
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::thread;
-use std::time::{Duration, SystemTime};
+use std::time::{Duration, Instant, SystemTime};
 
 use adw::prelude::*;
 
 use ufm_core::Location;
 use ufm_core::entry::Entry;
+use ufm_vfs::du;
 
 use super::job::{Event, Handle};
 use super::jobs::{Brake, Jobs, Kind, Reporter, Unit};
+use super::transfer;
 use super::undo::{self, Displaced, Effect, Record, Stash, Trashed};
 
 /// No cancellation flag, for the calls that finish in one system call and would
@@ -48,7 +50,7 @@ const META_FLAGS: gio::FileCopyFlags = gio::FileCopyFlags::ALL_METADATA;
 
 /// The attributes an enumeration has to return for the recursion to work: the
 /// name to recurse on, and the type to decide whether to.
-const ENUMERATE: &str = "standard::name,standard::type";
+const ENUMERATE: &str = "standard::name,standard::type,standard::size";
 
 /// The attributes a collision needs: what the row is, how big, and when it last
 /// changed. Nothing else is worth a `stat` before a prompt opens.
@@ -191,6 +193,18 @@ pub struct Conflict {
     /// prompt that describes a file which is already gone is worse than one that
     /// says nothing about it.
     pub existing: Option<Side>,
+    /// Whether the two rows are the same row as far as a person comparing them
+    /// can tell: same kind, same length, modified in the same second. The prompt
+    /// says so in words and starts on Skip, because pasting a copy of a file over
+    /// a file that is already that file writes the same bytes twice and changes
+    /// nothing. Decided here rather than in the prompt, so that the rule is one
+    /// and is testable without a display.
+    pub identical: bool,
+    /// Whether the row that would arrive is newer than the one standing there.
+    /// What the "Overwrite if newer" answer is asked about, and `false` when
+    /// either side has no modification time: a program that cannot tell which of
+    /// two files is the later one has no business quietly picking one.
+    pub newer: bool,
     /// How many further collisions this paste will run into after this one. The
     /// prompt turns that into a "apply to the rest" answer, and a prompt that
     /// offers to answer questions there are no longer is would be lying about
@@ -236,14 +250,49 @@ pub enum Choose {
     Rename,
     /// Leave the folder alone as far as this row goes.
     Skip,
+    /// Replace, but only when the row that would arrive is the later of the two;
+    /// otherwise this row is left alone. What the prompt offers when both sides
+    /// know when they changed, because it is the answer that cannot lose work:
+    /// the file being written over is the one that has not been touched since.
+    Newer,
     /// Replace, and answer the rows behind this one the same way.
     ReplaceAll,
     /// Rename, and answer the rows behind this one the same way.
     RenameAll,
     /// Skip, and answer the rows behind this one the same way.
     SkipAll,
+    /// Replace if newer, and answer the rows behind this one the same way.
+    NewerAll,
     /// Abandon the whole paste.
     Cancel,
+}
+
+/// Whether the two sides of a collision are the same row for the user's purposes.
+///
+/// Same kind, same length, modified in the same second — the three things the
+/// prompt puts on screen, and all it can compare without reading both files,
+/// which for a pair of two-gigabyte videos would cost a copy's worth of I/O to
+/// avoid a copy's worth of I/O. A folder's size is its child count on one side
+/// and nothing on the other, so a pair of folders is judged on time alone.
+#[must_use]
+fn identical(incoming: &Side, existing: &Side) -> bool {
+    if incoming.folder != existing.folder || incoming.modified != existing.modified {
+        return false;
+    }
+    incoming.folder || incoming.size == existing.size
+}
+
+/// Whether the arriving row changed later than the one standing there.
+///
+/// A missing time on either side answers `false`: not "the same age" but "not
+/// knowable", which is the difference between offering a rule and applying one
+/// that cannot be checked.
+#[must_use]
+fn arrives_newer(incoming: &Side, existing: &Side) -> bool {
+    match (incoming.modified, existing.modified) {
+        (Some(arriving), Some(standing)) => arriving > standing,
+        _ => false,
+    }
 }
 
 impl Step {
@@ -446,12 +495,24 @@ pub fn plan(sources: &[Entry], folder: &Location, transfer: Transfer) -> Plan {
         // and a record of what is standing there.
         let taken = exists(&base);
         if taken {
+            let incoming = Side::of(source);
+            let existing = side_of(&base);
+            // Both judgements are made here, from the one read of the standing
+            // row, so that the prompt only has to say what they mean and the
+            // rules can be tested without a display.
+            let standing = existing.clone();
             plan.conflicts.push(Conflict {
                 at: plan.steps.len(),
                 name: source.name.clone(),
                 into: folder.clone(),
-                incoming: Side::of(source),
-                existing: side_of(&base),
+                identical: standing
+                    .as_ref()
+                    .is_some_and(|side| identical(&incoming, side)),
+                newer: standing
+                    .as_ref()
+                    .is_some_and(|side| arrives_newer(&incoming, side)),
+                incoming,
+                existing,
                 more: 0,
             });
         }
@@ -530,6 +591,7 @@ pub fn resolve(mut plan: Plan, mut answer: impl FnMut(&Conflict) -> Choose) -> P
             Choose::ReplaceAll => Some(Choose::Replace),
             Choose::RenameAll => Some(Choose::Rename),
             Choose::SkipAll => Some(Choose::Skip),
+            Choose::NewerAll => Some(Choose::Newer),
             _ => None,
         };
         match choose {
@@ -543,6 +605,21 @@ pub fn resolve(mut plan: Plan, mut answer: impl FnMut(&Conflict) -> Choose) -> P
                 kept.push(step);
             }
             Choose::Rename | Choose::RenameAll => kept.push(step),
+            Choose::Newer | Choose::NewerAll => {
+                // The same step the Replace answer would have written, but only
+                // when the arriving row is provably the later of the two. When it
+                // is not, the row is left where it is and reported, because a
+                // paste that silently did nothing looks like a paste that worked.
+                if conflict.newer {
+                    if let Ok(joined) = conflict.into.join(&conflict.name) {
+                        step.to = joined;
+                    }
+                    step.replace = true;
+                    kept.push(step);
+                } else {
+                    skipped.push(format!("{}: already up to date.", conflict.name));
+                }
+            }
             Choose::Skip | Choose::SkipAll => {
                 skipped.push(format!("{}: not pasted.", conflict.name));
             }
@@ -700,15 +777,20 @@ pub(crate) fn file(location: &Location) -> Option<gio::File> {
 /// existing name, and both are atomic where the filesystem supports them. A step
 /// that did not come from a collision never passes the flag, so nothing this
 /// program plans on its own can overwrite anything.
-/// Run one step, watching `brake` and reporting into `progress` while a single
-/// row is being written. The callback is what makes one large file a moving bar
-/// rather than a bar that waits four seconds and jumps; a step with no known
-/// size has nothing to measure against and passes `None`.
+/// Run one step, watching `brake` and reporting into `progress` as bytes land.
+/// The callback counts bytes written *for this step*, which for a folder means the
+/// whole subtree below it, so a paste can add the number straight onto the bytes
+/// the rows before it wrote. A step nobody is measuring passes `None`.
+///
+/// The callback is also where Pause is caught. A copy of one enormous file spends
+/// its whole life inside one `GIO` call, and the progress callback is the only
+/// place that call lets us stop; it runs on the copying thread and may take as
+/// long as it likes, because the only thing waiting for it is the copy.
 fn run(
     step: &Step,
     transfer: Transfer,
     brake: &Brake,
-    progress: Option<&mut dyn FnMut(i64, i64)>,
+    mut progress: Option<&mut dyn FnMut(u64)>,
 ) -> Result<(), String> {
     let from = file(&step.from).ok_or("not a file on disk")?;
     let to = file(&step.to).ok_or("not a file on disk")?;
@@ -717,14 +799,42 @@ fn run(
     } else {
         COPY_FLAGS
     };
+    let mut told = |on: u64| {
+        brake.wait();
+        if let Some(progress) = progress.as_mut() {
+            progress(on);
+        }
+    };
     let result = if transfer == Transfer::Move {
         // `g_file_move` renames where it can and falls back to copy-then-delete
-        // where it cannot, across filesystems and for directories included.
-        from.move_(&to, flags, Some(brake.gio()), progress)
+        // where it cannot, across filesystems and for directories included. The
+        // fallback reports a file at a time, restarting its count for each one,
+        // which only means anything for a step that is one file: a folder moved
+        // across filesystems is measured by its rows, like the rename it could
+        // have had.
+        let one_file = !is_directory(&from, brake);
+        let mut told_move: &mut dyn FnMut(i64, i64) =
+            &mut |current: i64, _of: i64| told(u64::try_from(current).unwrap_or(0));
+        from.move_(
+            &to,
+            flags,
+            Some(brake.gio()),
+            if one_file { Some(&mut told_move) } else { None },
+        )
+        // A rename has nothing to report and finishes at once; the bar is told so
+        // in words by the caller, which counts the row as done.
     } else if is_directory(&from, brake) {
-        copy_tree(&from, &to, step.replace, brake)
+        copy_tree(&from, &to, step.replace, brake, &mut told)
     } else {
-        copy_file(&from, &to, flags, brake, progress)
+        copy_file(
+            &from,
+            &to,
+            flags,
+            brake,
+            Some(&mut |current: i64, _of: i64| {
+                told(u64::try_from(current).unwrap_or(0));
+            }),
+        )
     };
     result.map_err(|error| error.to_string())
 }
@@ -765,11 +875,18 @@ pub(super) fn copy_file(
 /// existing directory is walked into rather than complained about, and the files
 /// inside it are overwritten one at a time. Without that, replacing a folder would
 /// fail on its own name and leave the old contents mixed with the new.
+///
+/// `emit` counts the bytes this call has written, over the whole subtree, after
+/// every file. One counter for the whole tree rather than one per file is what
+/// makes a folder of ten thousand small files a bar that moves instead of one that
+/// jumps; a caller that is not measuring passes `&mut |_| {}`. The callback is also
+/// where a pause is caught, once per child, and where a cancel is noticed.
 pub(super) fn copy_tree(
     from: &gio::File,
     to: &gio::File,
     merge: bool,
     brake: &Brake,
+    emit: &mut dyn FnMut(u64),
 ) -> Result<(), glib::Error> {
     match to.make_directory(Some(brake.gio())) {
         Ok(()) => {}
@@ -784,24 +901,64 @@ pub(super) fn copy_tree(
     } else {
         COPY_FLAGS
     };
-    for name in child_names(from, brake)? {
-        let child = from.child(&name);
-        let target = to.child(&name);
-        if is_directory(&child, brake) {
-            copy_tree(&child, &target, merge, brake)?;
-        } else {
-            copy_file(&child, &target, flags, brake, None)?;
+    let mut written = 0_u64;
+    for child in children_of(from, brake)? {
+        brake.wait();
+        if brake.pulled() {
+            return Err(glib::Error::new(
+                gio::IOErrorEnum::Failed,
+                "Operation cancelled",
+            ));
         }
+        let source = from.child(&child.name);
+        let target = to.child(&child.name);
+        let base = written;
+        if child.dir {
+            let mut below = 0_u64;
+            copy_tree(&source, &target, merge, brake, &mut |on: u64| {
+                below = on;
+                emit(base + on);
+            })?;
+            written = base + below;
+        } else {
+            let mut of_this = 0_u64;
+            copy_file(
+                &source,
+                &target,
+                flags,
+                brake,
+                Some(&mut |current: i64, _of: i64| {
+                    of_this = u64::try_from(current).unwrap_or(0);
+                    emit(base + of_this);
+                }),
+            )?;
+            // A file with nothing to report — empty, or a copy that never called
+            // back — still occupies the size the enumeration gave it, and a bar
+            // that ignored those rows would finish short.
+            written = base + of_this.max(child.bytes);
+        }
+        emit(written);
     }
     Ok(())
 }
 
-/// The names of one directory's children.
+/// One child of a directory being walked, with what the walk needs to know about
+/// it: whether to recurse, and how much to expect to write.
+struct Child {
+    name: PathBuf,
+    dir: bool,
+    /// Bytes for a file; zero for a folder, whose size is the point of a scan.
+    bytes: u64,
+}
+
+/// The children of one directory, with their kinds and sizes.
 ///
 /// Collected up front rather than while recursing: the enumerator holds the
 /// directory open, and removing a folder whose read handle is still on it is the
-/// kind of thing that works on one filesystem and not on another.
-fn child_names(dir: &gio::File, brake: &Brake) -> Result<Vec<PathBuf>, glib::Error> {
+/// kind of thing that works on one filesystem and not on another. The size comes
+/// out of the same enumeration, which is one `stat` per row that a measuring copy
+/// would otherwise have to repeat in order to say how far along it was.
+fn children_of(dir: &gio::File, brake: &Brake) -> Result<Vec<Child>, glib::Error> {
     let mut out = Vec::new();
     let enumerator = dir.enumerate_children(
         ENUMERATE,
@@ -809,9 +966,21 @@ fn child_names(dir: &gio::File, brake: &Brake) -> Result<Vec<PathBuf>, glib::Err
         Some(brake.gio()),
     )?;
     while let Some(info) = enumerator.next_file(Some(brake.gio()))? {
-        out.push(info.name());
+        out.push(Child {
+            name: info.name(),
+            dir: info.file_type() == gio::FileType::Directory,
+            bytes: u64::try_from(info.size()).unwrap_or(0),
+        });
     }
     Ok(out)
+}
+
+/// The names of one directory's children.
+fn child_names(dir: &gio::File, brake: &Brake) -> Result<Vec<PathBuf>, glib::Error> {
+    Ok(children_of(dir, brake)?
+        .into_iter()
+        .map(|child| child.name)
+        .collect())
 }
 
 /// Remove a row and, when it is a folder, everything inside it.
@@ -859,6 +1028,70 @@ pub(crate) fn spawn(handle: &Handle, work: impl FnOnce() -> Outcome + Send + 'st
 /// nothing else. The [`Reporter`] is the worker's only way to speak about
 /// progress, which is what puts the pause between reports somewhere a caller
 /// cannot forget it.
+/// [`spawn_job`], for an operation that moves bytes rather than doing something to
+/// one row: the job is handed to the transfer table as well, which keeps a queue of
+/// its own so that a dialog can follow the job after the window that started it has
+/// been closed.
+///
+/// The table is told before the worker is started, so that a transfer that finishes
+/// in the time it takes to schedule a thread still reports a beginning, a middle and
+/// an end in that order.
+pub(crate) fn spawn_transfer(
+    handle: &Handle,
+    jobs: &Jobs,
+    watch: transfer::Watch,
+    total: Option<u64>,
+    unit: Unit,
+    work: impl FnOnce(&Brake, &mut Reporter) -> Outcome + Send + 'static,
+) {
+    let kind = watch.kind;
+    let detail = watch.detail.clone();
+    let keep = watch.keep.clone();
+    let (id, brake) = jobs.begin(kind, &detail, total, unit);
+    jobs.add_brake(id, &brake);
+    let mut reporter = Reporter::new(handle, id);
+    let hub = transfer::began(transfer::Began {
+        id: id.raw(),
+        watch,
+        brake: brake.clone(),
+        total,
+        unit,
+    })
+    .map(|hub| {
+        reporter.also(&hub);
+        (hub, keep)
+    });
+    let worker = handle.clone();
+    let spawned = thread::Builder::new()
+        .stack_size(256 * 1024)
+        .spawn(move || {
+            let mut outcome = work(&brake, &mut reporter);
+            if let Some((hub, keep)) = hub.as_ref() {
+                // The record of what was done goes to the table only when the window
+                // that would have offered Undo is gone; while that window lives, its
+                // own job table takes the record from the outcome below, and a second
+                // copy of it would be a second claim on the same kept bytes.
+                let undo = if keep.upgrade().is_some() {
+                    None
+                } else {
+                    outcome.undo.take()
+                };
+                hub.send(Event::Ended {
+                    id: id.raw(),
+                    message: outcome.message.clone(),
+                    undo,
+                });
+            }
+            worker.send(Event::JobFinished { id, outcome });
+        });
+    if spawned.is_err() {
+        handle.send(Event::JobFinished {
+            id,
+            outcome: Outcome::failed("cannot start a worker for this operation."),
+        });
+    }
+}
+
 pub(crate) fn spawn_job(
     handle: &Handle,
     jobs: &Jobs,
@@ -896,11 +1129,10 @@ pub fn discard(handle: &Handle, jobs: &Jobs, entries: &[Entry], permanent: bool)
     let picked = entries.to_vec();
     let kind = if permanent { Kind::Delete } else { Kind::Trash };
     let total = u64::try_from(picked.len()).ok();
-    spawn_job(
+    spawn_transfer(
         handle,
         jobs,
-        kind,
-        &count(picked.len()),
+        transfer::Watch::bare(kind, &count(picked.len()), jobs),
         total,
         Unit::Rows,
         move |brake, reporter| {
@@ -1044,7 +1276,7 @@ pub fn paste(handle: &Handle, jobs: &Jobs, plan: Plan, transfer: Transfer) {
     // to resolve and passes straight through, and a caller with no way to ask
     // gets the rename fallback rather than an overwrite it never promised.
     let Plan {
-        steps,
+        mut steps,
         skipped,
         conflicts: _,
     } = resolve(plan, |_| Choose::Rename);
@@ -1059,59 +1291,116 @@ pub fn paste(handle: &Handle, jobs: &Jobs, plan: Plan, transfer: Transfer) {
         });
         return;
     }
-    // Every step measured, or none of them. A plan that mixes the two cannot
-    // report a percentage for the whole, and reporting a partial one would show
-    // a bar that stops short for no reason the user could see.
+    // What the strip is told before the worker has counted anything: rows, unless
+    // every row is a plain file whose size the listing already carried. The worker
+    // counts the folders and may upgrade the job to bytes, and the strip follows
+    // the reports rather than this first answer.
     let bytes: Option<u64> = steps.iter().map(|step| step.bytes).sum();
     let rows = u64::try_from(steps.len()).ok();
-    let tally = match bytes {
-        Some(sum) if sum > 0 => Tally {
-            total: Some(sum),
-            unit: Unit::Bytes,
-        },
-        _ => Tally {
-            total: rows,
-            unit: Unit::Rows,
-        },
+    let (total, unit) = match bytes {
+        Some(sum) if sum > 0 => (Some(sum), Unit::Bytes),
+        _ => (rows, Unit::Rows),
     };
-    let unit = tally.unit;
     let kind = match transfer {
         Transfer::Copy => Kind::Copy,
         Transfer::Move => Kind::Move,
     };
-    spawn_job(
-        handle,
-        jobs,
+    // The two folders the dialog's title names. Every step of one plan is written to
+    // one folder, and a paste that selected rows out of two folders says so in the
+    // count rather than in the source, which would name only one of them.
+    let folder = |location: &Location| {
+        location
+            .parent()
+            .map(|folder| folder.display())
+            .unwrap_or_default()
+    };
+    let watch = transfer::Watch {
         kind,
-        &count(steps.len()),
-        tally.total,
-        unit,
-        move |brake, reporter| paste_all(&steps, transfer, kind, &skipped, tally, brake, reporter),
-    );
+        detail: count(steps.len()),
+        from: steps
+            .first()
+            .map(|step| folder(&step.from))
+            .unwrap_or_default(),
+        to: steps
+            .first()
+            .map(|step| folder(&step.to))
+            .unwrap_or_default(),
+        keep: jobs.liveness(),
+    };
+    spawn_transfer(handle, jobs, watch, total, unit, move |brake, reporter| {
+        paste_all(&mut steps, transfer, kind, &skipped, brake, reporter)
+    });
 }
 
-/// What the strip was promised about a job's size: the whole it measures against,
-/// and what its rows count. Two values that always travel together — a total
-/// without a unit is a number nothing can be read against — so they are passed as
-/// one argument rather than two.
-#[derive(Clone, Copy)]
-struct Tally {
-    total: Option<u64>,
-    unit: Unit,
+/// How much a paste will write, counted before it writes it, or `None` when the
+/// count could not be finished.
+///
+/// A listing carries a size for every file and nothing for a folder, so the rows
+/// that need counting are the folders, and the walk that counts them is
+/// [`ufm_vfs::du`]'s. It runs here, on the worker, while the job reports itself as
+/// preparing, and it stops at [`du::SCAN_BUDGET`] or at the first row the walk
+/// could not finish: a paste that cannot know its own total says so by counting
+/// rows, which is the honest answer, rather than by quoting a number the rest of
+/// the walk is about to overtake.
+///
+/// Cancel and Pause are honoured inside the walk, so a user who presses either
+/// during "Preparing" is not made to wait for a tree to be finished counting.
+fn measure(
+    steps: &mut [Step],
+    brake: &Brake,
+    reporter: &mut Reporter,
+    rows_total: u64,
+) -> Option<u64> {
+    if steps.iter().all(|step| step.bytes.is_some()) {
+        return Some(steps.iter().map(|step| step.bytes.unwrap_or(0)).sum());
+    }
+    let deadline = Instant::now() + du::SCAN_BUDGET;
+    let mut whole = 0_u64;
+    let mut counted = 0_u64;
+    for step in steps.iter_mut() {
+        if brake.pulled() {
+            return None;
+        }
+        if let Some(bytes) = step.bytes {
+            whole = whole.saturating_add(bytes);
+            counted += 1;
+            continue;
+        }
+        // A row that is not a local path — a container member — has no cheap answer
+        // for "how big is this", so the whole scan is abandoned rather than guessed
+        // at, and the job falls back to a bar with no fraction.
+        let path = step.from.as_path()?;
+        let detail = format!("Preparing {}", step.label());
+        let tally = du::total_until(path, brake.vfs(), Some(deadline), |so_far| {
+            reporter.measured(
+                &detail,
+                whole.saturating_add(so_far.bytes),
+                None,
+                Unit::Bytes,
+                (counted, rows_total),
+                true,
+            );
+        });
+        if tally.partial {
+            return None;
+        }
+        counted += 1;
+        step.bytes = Some(tally.bytes);
+        whole = whole.saturating_add(tally.bytes);
+    }
+    Some(whole)
 }
 
 /// Walk a resolved plan, reporting each row as it lands. Split out of [`paste`]
 /// so the worker's bookkeeping can be read on its own.
 fn paste_all(
-    steps: &[Step],
+    steps: &mut [Step],
     transfer: Transfer,
     kind: Kind,
     skipped: &[String],
-    tally: Tally,
     brake: &Brake,
     reporter: &mut Reporter,
 ) -> Outcome {
-    let Tally { total, unit } = tally;
     let mut outcome = Outcome::done(String::new());
     let mut done = 0_usize;
     // Bytes written by the rows already finished, which is where the current
@@ -1125,6 +1414,14 @@ fn paste_all(
     // so only one of these ever fills.
     let mut landed: Vec<(Location, Location)> = Vec::new();
     let mut made: Vec<Location> = Vec::new();
+    // What the job measures itself in, settled once: bytes when every folder was
+    // counted inside the budget, rows when one was not. A bar that changed units
+    // halfway through would read as a job that had lost weight.
+    let rows_total = u64::try_from(steps.len()).unwrap_or(u64::MAX);
+    let (unit, total) = match measure(steps, brake, reporter, rows_total) {
+        Some(bytes) if bytes > 0 => (Unit::Bytes, Some(bytes)),
+        _ => (Unit::Rows, Some(rows_total)),
+    };
     for step in steps {
         if brake.pulled() {
             stopped = true;
@@ -1138,14 +1435,14 @@ fn paste_all(
             Displaced::Nothing
         };
         let base = written;
-        let mut told = |copied: i64, _of: i64| {
-            let on = u64::try_from(copied).unwrap_or(0);
-            reporter.update(&step.label(), base + on, total, unit);
+        let rows = (u64::try_from(done).unwrap_or(u64::MAX), rows_total);
+        let mut told = |on: u64| {
+            reporter.measured(&step.label(), base + on, total, unit, rows, false);
         };
         // Only a byte job can use the row's own count: a row job's total is a
         // number of rows, and a byte count read against it would say a folder of
         // four files was 90 % done because the first file was large.
-        let inside: Option<&mut dyn FnMut(i64, i64)> = match unit {
+        let inside: Option<&mut dyn FnMut(u64)> = match unit {
             Unit::Bytes => Some(&mut told),
             Unit::Rows => None,
         };
@@ -1189,11 +1486,18 @@ fn paste_all(
         {
             outcome.note(&parent);
         }
-        let tally = match unit {
+        let where_about = match unit {
             Unit::Bytes => written,
             Unit::Rows => u64::try_from(done).unwrap_or(u64::MAX),
         };
-        reporter.update(&step.label(), tally, total, unit);
+        reporter.measured(
+            &step.label(),
+            where_about,
+            total,
+            unit,
+            (u64::try_from(done).unwrap_or(u64::MAX), rows_total),
+            false,
+        );
     }
     let mut parts = Vec::new();
     if stopped {
@@ -1440,7 +1744,9 @@ pub(super) fn ask_checked(
     validate: impl Fn(&str) -> Option<String> + 'static,
     on_ok: impl FnOnce(String) + 'static,
 ) {
-    let dialog = compose_checked(title, hint, initial, ok_label, select, None, validate, on_ok);
+    let dialog = compose_checked(
+        title, hint, initial, ok_label, select, None, validate, on_ok,
+    );
     dialog.present(Some(parent));
 }
 
@@ -1487,7 +1793,16 @@ fn compose(
     select: Option<(i32, i32)>,
     on_ok: impl FnOnce(String) + 'static,
 ) -> adw::Dialog {
-    compose_checked(title, hint, initial, ok_label, select, None, |_| None, on_ok)
+    compose_checked(
+        title,
+        hint,
+        initial,
+        ok_label,
+        select,
+        None,
+        |_| None,
+        on_ok,
+    )
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1961,6 +2276,7 @@ mod tests {
             &gio::File::for_path(&target),
             false,
             &Brake::new(),
+            &mut |_| {},
         )
         .expect("a folder should copy");
         assert_eq!(

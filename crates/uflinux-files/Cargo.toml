@@ -43,6 +43,8 @@ gtk.workspace = true
 adw.workspace = true
 gio.workspace = true
 glib.workspace = true
+plotters.workspace = true
+plotters-gtk4.workspace = true
 # No gdk-pixbuf here any more. Both places that painted a picture used to decode
 # to a `Pixbuf` and then wrap it, which was an object and a copy more than the
 # loader needs; they now hand the encoded bytes to `gdk::Texture::from_bytes`.

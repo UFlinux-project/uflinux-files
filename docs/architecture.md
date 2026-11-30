@@ -655,6 +655,64 @@ there is no timer, no fade, and no state to expire. Showing the oldest job rathe
 than the newest is a deliberate loss of information: a user watching a queue wants
 to know when the wait ends, and the count of what is behind it is in the label.
 
+The strip also carries a pause switch and a Details button, both of which are
+window actions and both disabled by the same rule Cancel is. Pause holds every
+brake on the table through `win.pause`, a stateful boolean action whose state the
+table restates from the brakes themselves on every repaint — so a pause started in
+the transfer dialog shows on the strip and one started on the strip shows in the
+dialog, and neither widget owns a flag that the other can disagree with. Details
+targets the id of the job the strip is describing, which is the one the words beside
+it describe too, and opens [the transfer dialog](#watching-a-transfer).
+
+## Watching a transfer
+
+`ui/transfer.rs` is a table of running operations that belongs to the process rather
+than to a window. Every job-producing operation reports to two queues: the window
+that started it, which is what the strip reads, and the table's own self-pipe, which
+is what the dialog reads. The second queue exists because closing the folder you
+copied out of is something people do, and a copy that was worth interrupting should
+survive being interrupted by a `Ctrl-W`.
+
+The dialog is a second answer to the same question the strip answers, for a job big
+enough to want room: how far along, how fast, how much is left, what is being written
+right now, and the two buttons that work while it runs. It opens by itself only past
+a threshold — 256 MiB, 200 rows, or a second and a half of running, any one of the
+three — because a window that appears for a copy of one file is a window the user has
+to close, and the strip was already enough. Below the threshold the Details button
+opens the same window on request, so nothing is hidden, only volunteered.
+
+The speed readout and the graph are computed from a 120-sample ring per job, a few
+kilobytes, folded from measurements the dialog takes on its own 250 ms clock rather
+than from reports: a copy that has stalled behind a sync stops sending reports, and a
+rate computed from a clock that keeps running and bytes that have stopped is zero,
+which is the honest answer. The headline rate is an exponentially weighted average,
+adopting a quarter of each new measurement, and nothing is quoted as a rate until the
+job has been measured for two seconds — the first second of a copy is the kernel
+filling page caches, and a number computed from it is usually wrong by two. An
+estimate of time left appears only when both a rate and a total exist, and is worded
+as "about 4 minutes" rather than as seconds, because a number of seconds invites
+arithmetic that a bar has already done.
+
+The curve is drawn by [`plotters`](https://plotters-rs.github.io) through
+`plotters-gtk4`, whose backend builds render nodes instead of painting into a bitmap:
+the graph scales with the monitor, shares the scene graph with the widgets beside it,
+and costs nothing while the dialog is hidden — which is most of the time. A frame is
+rebuilt per repaint rather than kept alive and updated, which is cheaper than the
+bookkeeping and is why the curve can never show a history that the words next to it
+were not computed from. The colour is libadwaita's accent, read per frame, so a
+transfer open across a theme change repaints into the new one; the graph carries no
+axis text, because the numbers it is a picture of are printed beside it as words. A
+row job plots rows per second and a byte job megabytes per second, so the curve and
+the sentence under it are always read on one scale.
+
+What the table cannot do is keep an undo alive with nobody to offer it in. A
+finished transfer's record goes to the window that started it, as it always did; when
+that window is gone the record is handed to whichever folder window is still open, and
+when none is, the bytes a replacement had been kept in are swept and the copy simply
+stands. The operation is finished and correct in every case — only the ability to put
+it back depends on a window still being there, and the dialog says so on its last line
+rather than offering a button that cannot work.
+
 What is deliberately not there yet is a stack. One operation per window can be
 undone at a time, and the reasons are in [Undoing an operation](#undoing-an-operation)
 below.

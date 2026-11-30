@@ -153,6 +153,36 @@ box.ufm-jobs {
 label.ufm-mono {
     font-family: monospace;
 }
+/* The transfer dialog: the window a copy opens when it is worth a window. The bar
+   and the curve are two halves of one answer — how far, and how steady — so they get
+   the same width and no plate between them. The graph is drawn by `plotters` into
+   render nodes, so the box around it is a border rather than a fill: a second
+   background behind a curve reads as a chart stuck onto a window. */
+window.ufm-transfer progressbar.ufm-transfer-bar trough {
+    min-height: 6px;
+}
+/* A speed that changes width as its digits change jitters, and a number the eye is
+   trying to follow is the one number that must not move sideways. */
+label.ufm-transfer-speed {
+    font-variant-numeric: tabular-nums;
+}
+.ufm-transfer-graph {
+    border: 1px solid alpha(currentColor, 0.12);
+    border-radius: 6px;
+    background-color: alpha(currentColor, 0.03);
+    min-height: 76px;
+}
+/* A held transfer: the switch stays pressed, and saying so with the accent rather
+   than with a second label keeps the row one line tall paused or running. */
+togglebutton.ufm-transfer-pause:checked {
+    background-color: alpha(@accent_bg_color, 0.18);
+}
+/* The strip's pause switch, beside the banner's own button. The theme gives an icon
+   button a narrower box than a text one, which makes the row twitch when the Details
+   button arrives with a second job. */
+button.ufm-job-pause {
+    min-width: 34px;
+}
 /* The preview popover. A minimum width so a short name does not make the whole
    popover a narrow column of facts. There is no maximum here because `GTK4`
    stylesheets have no `max-width` property at all — the ceiling is the text
@@ -238,6 +268,12 @@ mod tests {
             "ufm-archive-header",
             "ufm-remote-header",
             "ufm-jobs",
+            "ufm-job-pause",
+            "ufm-transfer",
+            "ufm-transfer-bar",
+            "ufm-transfer-speed",
+            "ufm-transfer-graph",
+            "ufm-transfer-pause",
             "ufm-mono",
             "ufm-preview",
             "ufm-inspector",

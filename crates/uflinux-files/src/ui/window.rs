@@ -61,6 +61,7 @@ use super::recent;
 use super::row::{Row, format_items};
 use super::search::{Found, Outcome, Search};
 use super::thumb::Pipeline;
+use super::transfer;
 use super::view::View;
 use super::watch::Live;
 use super::{trash, undo};
@@ -699,6 +700,26 @@ fn wire_jobs(ctx: &Ctx) {
         if let Some(window) = window.upgrade() {
             enable(&window, "cancel", status.running);
             enable(&window, "undo", status.undoable);
+            enable(&window, "pause", status.running);
+            enable(&window, "transfer", status.running);
+            // The switch's state is the brakes', not a flag this window keeps: a pause
+            // started in the transfer dialog has to show up on this strip too, and one
+            // started here has to show up there.
+            state(&window, "pause", status.paused);
+        }
+    });
+    // What the transfer table may ask of a window that is still open: the record of a
+    // copy whose own window has closed, and one repaint when the dialog holds a job.
+    // The closure holds the table weakly, which is what lets a closed window be
+    // forgotten rather than kept alive by its own transfers.
+    let weak = Rc::downgrade(&ctx.jobs);
+    transfer::witness(ctx.jobs.liveness(), move |ask| {
+        let Some(jobs) = weak.upgrade() else {
+            return;
+        };
+        match ask {
+            transfer::Ask::Undo(record) => jobs.record(record),
+            transfer::Ask::Refresh => jobs.refresh(),
         }
     });
 }
@@ -1806,8 +1827,15 @@ fn apply(ctx: &Ctx, mut event: Event) {
         Event::Operation { outcome } => operated(ctx, outcome),
         // Already answered above, before the view was looked for. The arm exists
         // because the match has to say something about every event, and a wildcard
-        // here would swallow a future variant instead of asking about it.
-        Event::Progress { .. } | Event::JobFinished { .. } => {}
+        // here would swallow a future variant instead of asking about it. A
+        // transfer's beginning and end are the same kind of no-op: they go to the
+        // process's transfer table, whose queue is not this window's, and a window
+        // that heard them would have nothing to paint that the strip has not already
+        // painted.
+        Event::Progress { .. }
+        | Event::JobFinished { .. }
+        | Event::Began { .. }
+        | Event::Ended { .. } => {}
         // Not about a folder, so no location to match against the window: the
         // token says which widget asked, and the pipeline knows whether that
         // widget is still showing the file it asked about.
@@ -2555,6 +2583,17 @@ fn enable(window: &gtk::ApplicationWindow, name: &str, on: bool) {
         .and_then(|action| action.downcast::<gio::SimpleAction>().ok());
     if let Some(action) = action {
         action.set_enabled(on);
+    }
+}
+
+/// State a window's boolean action without asking it to do anything: `set_state` does
+/// not run the change handler, so this is how a fact owned elsewhere — whether the
+/// running jobs are being held — is shown on a control owned here.
+fn state(window: &gtk::ApplicationWindow, name: &str, on: bool) {
+    let action = ActionMapExt::lookup_action(window, name)
+        .and_then(|action| action.downcast::<gio::SimpleAction>().ok());
+    if let Some(action) = action {
+        action.set_state(&on.to_variant());
     }
 }
 
@@ -3542,11 +3581,10 @@ fn view_actions(app: &gtk::Application, ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>>
                 return;
             };
             let picked = targets(&ctx);
-            ops::spawn_job(
+            ops::spawn_transfer(
                 &handle,
                 &ctx.jobs,
-                super::jobs::Kind::Undo,
-                "Restoring from Trash",
+                transfer::Watch::bare(super::jobs::Kind::Undo, "Restoring from Trash", &ctx.jobs),
                 Some(picked.len() as u64),
                 super::jobs::Unit::Rows,
                 move |brake, reporter| {
@@ -3887,6 +3925,36 @@ fn op_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
     // See [`undo_action`].
     let undo = undo_action(ctx);
 
+    // The strip's pause switch, and the transfer dialog's Pause button. Stateful
+    // rather than plain because the two widgets are views of one answer, and the
+    // answer is held by the brakes rather than remembered by either widget: the table's
+    // change callback states it, exactly as it enables `cancel` beside it.
+    let pause = gio::SimpleAction::new_stateful(
+        "pause",
+        Some(glib::VariantTy::BOOLEAN),
+        &false.to_variant(),
+    );
+    pause.set_enabled(false);
+    pause.connect_change_state({
+        let jobs = Rc::clone(&ctx.jobs);
+        move |action, value| {
+            let held = value.and_then(glib::Variant::get::<bool>).unwrap_or(false);
+            jobs.set_paused(held);
+            action.set_state(&held.to_variant());
+        }
+    });
+    // The transfer dialog, named by the id of the job the strip is describing. The
+    // dialog belongs to the process rather than to this window, so this action is the
+    // door back to a copy this window started — or to one that outlived it and is being
+    // watched by a window that did not start it.
+    let details = gio::SimpleAction::new("transfer", Some(glib::VariantTy::UINT64));
+    details.set_enabled(false);
+    details.connect_activate(|_action, value| {
+        if let Some(id) = value.and_then(glib::Variant::get::<u64>) {
+            transfer::open(id);
+        }
+    });
+
     let star = star_action(ctx);
     let bookmark = bookmark_action(ctx);
 
@@ -3911,6 +3979,8 @@ fn op_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
         Rc::new(unpack),
         cancel,
         undo,
+        Rc::new(pause),
+        Rc::new(details),
         chooser,
         facts,
     ]

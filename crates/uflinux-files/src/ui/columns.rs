@@ -409,7 +409,11 @@ impl Columns {
             | Event::Materialised { .. }
             | Event::Preview { .. }
             | Event::Progress { .. }
-            | Event::JobFinished { .. } => {}
+            | Event::JobFinished { .. }
+            // A transfer's beginning and end belong to the process's transfer table
+            // and to the dialog it grows; a pane has no word to say about either.
+            | Event::Began { .. }
+            | Event::Ended { .. } => {}
             Event::Finished {
                 read,
                 location,

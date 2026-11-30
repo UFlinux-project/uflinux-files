@@ -126,6 +126,11 @@ struct Form {
     skip: gtk::Button,
     rename: gtk::Button,
     replace: gtk::Button,
+    /// "Overwrite if newer", offered only when the incoming file really is newer
+    /// than the one in the folder. An `Option` for the same reason as `every`: a
+    /// button that answers a question nobody was asked is a wrong answer waiting to
+    /// be clicked.
+    newer: Option<gtk::Button>,
     /// The "apply to the rest" checkbox, present only when there is a rest to
     /// apply it to. An `Option` rather than a hidden widget: a control that is
     /// built, hidden, and then consulted is a control that can be consulted
@@ -153,7 +158,9 @@ fn layout(conflict: &Conflict, answer: &Rc<Cell<Option<Choose>>>) -> Form {
     // directory needs to be told that is what it is.
     let folder = existing_is_folder(conflict);
     let window = gtk::Window::builder()
-        .title(if folder {
+        .title(if conflict.identical {
+            "Already up to date"
+        } else if folder {
             "Replace this folder?"
         } else {
             "Replace this file?"
@@ -162,12 +169,7 @@ fn layout(conflict: &Conflict, answer: &Rc<Cell<Option<Choose>>>) -> Form {
         .resizable(false)
         .build();
 
-    let heading = gtk::Label::new(Some(&format!(
-        "A {} named \u{201c}{}\u{201d} is already in {}.",
-        if folder { "folder" } else { "file" },
-        conflict.name,
-        conflict.into.display()
-    )));
+    let heading = gtk::Label::new(Some(&headline(conflict, folder)));
     heading.set_widget_name("ufm-conflict-heading");
     heading.set_wrap(true);
     heading.set_xalign(0.0);
@@ -213,7 +215,22 @@ fn layout(conflict: &Conflict, answer: &Rc<Cell<Option<Choose>>>) -> Form {
     let skip = button("Skip", "ufm-conflict-skip");
     let rename = button("_Rename", "ufm-conflict-rename");
     let replace = button("_Replace", "ufm-conflict-replace");
-    rename.add_css_class("suggested-action");
+    // Offered only where it is true: a button that says "if newer" about a file that
+    // is not newer is an invitation to a no-op, and one about an older incoming file
+    // would be a lie about what pressing it does.
+    let newer = conflict.newer.then(|| {
+        let newer = button("Overwrite if _newer", "ufm-conflict-newer");
+        newer.set_tooltip_text(Some(
+            "Replace the file in the folder only if the one you are copying is newer.",
+        ));
+        newer
+    });
+    if conflict.identical {
+        // Nothing is at stake, so the answer that does no work is the recommended one.
+        skip.add_css_class("suggested-action");
+    } else {
+        rename.add_css_class("suggested-action");
+    }
 
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
     buttons.set_halign(gtk::Align::End);
@@ -224,6 +241,9 @@ fn layout(conflict: &Conflict, answer: &Rc<Cell<Option<Choose>>>) -> Form {
     buttons.append(&cancel);
     buttons.append(&skip);
     buttons.append(&rename);
+    if let Some(newer) = &newer {
+        buttons.append(newer);
+    }
     buttons.append(&replace);
 
     let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -235,8 +255,10 @@ fn layout(conflict: &Conflict, answer: &Rc<Cell<Option<Choose>>>) -> Form {
     content.append(&buttons);
     window.set_child(Some(&content));
     // Renaming rather than replacing is the default, and `Enter` follows it: the
-    // answer that keeps both files is the one a mistimed keystroke survives.
-    window.set_default_widget(Some(&rename));
+    // answer that keeps both files is the one a mistimed keystroke survives. When the
+    // two files are the same file there is nothing to keep and nothing to lose, so
+    // `Enter` skips.
+    window.set_default_widget(Some(if conflict.identical { &skip } else { &rename }));
     cancel.grab_focus();
 
     Form {
@@ -245,6 +267,7 @@ fn layout(conflict: &Conflict, answer: &Rc<Cell<Option<Choose>>>) -> Form {
         skip,
         rename,
         replace,
+        newer,
         every,
         answer: Rc::clone(answer),
     }
@@ -258,13 +281,17 @@ fn wire(form: &Form, parent: Option<&gtk::ApplicationWindow>) {
     }
 
     // Which answer a button gives depends on the checkbox, so the widening lives
-    // in one function rather than at four call sites.
-    for (button, choose) in [
+    // in one function rather than at five call sites.
+    let mut answers: Vec<(&gtk::Button, Choose)> = vec![
         (&form.cancel, Choose::Cancel),
         (&form.skip, Choose::Skip),
         (&form.rename, Choose::Rename),
         (&form.replace, Choose::Replace),
-    ] {
+    ];
+    if let Some(newer) = &form.newer {
+        answers.push((newer, Choose::Newer));
+    }
+    for (button, choose) in answers {
         let answer = Rc::clone(&form.answer);
         let window = form.window.clone();
         let every = form.every.clone();
@@ -310,6 +337,7 @@ fn widen(choose: Choose, every: Option<&gtk::CheckButton>) -> Choose {
         Choose::Replace => Choose::ReplaceAll,
         Choose::Rename => Choose::RenameAll,
         Choose::Skip => Choose::SkipAll,
+        Choose::Newer => Choose::NewerAll,
         other => other,
     }
 }
@@ -352,6 +380,31 @@ fn describe(side: &Side) -> String {
     match side.modified {
         Some(when) => format!("{what}, modified {}", format_modified(when)),
         None => what,
+    }
+}
+
+/// The prompt's first line.
+///
+/// A copy of a file that is already here, unchanged, is not a decision about throwing
+/// something away — it is a request to do the same work twice. Saying so is what lets
+/// Skip be the obvious answer rather than a choice between two things that both look
+/// like losing data.
+#[must_use]
+fn headline(conflict: &Conflict, folder: bool) -> String {
+    if conflict.identical {
+        format!(
+            "\u{201c}{}\u{201d} is already in {}, the same size and the same date. \
+             Copying it again would change nothing.",
+            conflict.name,
+            conflict.into.display()
+        )
+    } else {
+        format!(
+            "A {} named \u{201c}{}\u{201d} is already in {}.",
+            if folder { "folder" } else { "file" },
+            conflict.name,
+            conflict.into.display()
+        )
     }
 }
 
@@ -485,6 +538,74 @@ mod tests {
     }
 
     #[test]
+    fn a_newer_file_is_offered_the_answer_that_cannot_lose_work() {
+        crate::ui::tk::ui(|| {
+            let answer = Rc::new(Cell::new(None));
+            let form = compose(
+                None,
+                &Conflict {
+                    newer: true,
+                    ..conflict("notes.txt", 1)
+                },
+                &answer,
+            );
+            find(&form.window, "ufm-conflict-newer")
+                .expect("a newer incoming file offers the newer answer")
+                .downcast::<gtk::Button>()
+                .expect("a button")
+                .emit_clicked();
+            assert_eq!(answer.get(), Some(Choose::Newer));
+        });
+    }
+
+    #[test]
+    fn an_older_file_is_not_offered_it() {
+        crate::ui::tk::ui(|| {
+            let form = compose(None, &conflict("notes.txt", 1), &Rc::new(Cell::new(None)));
+            assert!(
+                find(&form.window, "ufm-conflict-newer").is_none(),
+                "the default collision knows nothing about dates, so the honest \
+                 answer is no answer"
+            );
+        });
+    }
+
+    #[test]
+    fn the_newer_answer_widens_like_every_other_batch_answer() {
+        crate::ui::tk::ui(|| {
+            let form = compose(None, &conflict("notes.txt", 2), &Rc::new(Cell::new(None)));
+            let every = form.every.as_ref().expect("two more are waiting");
+            every.set_active(true);
+            assert_eq!(widen(Choose::Newer, Some(every)), Choose::NewerAll);
+        });
+    }
+
+    #[test]
+    fn a_copy_of_an_identical_file_says_so_instead_of_threatening_to_replace() {
+        crate::ui::tk::ui(|| {
+            let form = compose(
+                None,
+                &Conflict {
+                    identical: true,
+                    ..conflict("report.pdf", 0)
+                },
+                &Rc::new(Cell::new(None)),
+            );
+            let text = find(&form.window, "ufm-conflict-heading")
+                .expect("the heading is in the prompt")
+                .downcast::<gtk::Label>()
+                .expect("a label")
+                .label()
+                .to_string();
+            assert!(text.contains("same size"), "{text}");
+            assert!(
+                !text.starts_with("A file named"),
+                "nothing is being thrown away, so nothing is being warned about: {text}"
+            );
+        });
+    }
+
+    #[test]
     fn a_prompt_that_was_never_answered_cancels_the_paste() {
         crate::ui::tk::ui(|| {
             // The path an `Escape` or a window manager takes: nothing records an
@@ -550,6 +671,8 @@ mod tests {
                 size: 1024,
                 modified: None,
             }),
+            identical: false,
+            newer: false,
             more,
         }
     }

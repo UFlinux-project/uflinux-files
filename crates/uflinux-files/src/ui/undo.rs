@@ -41,6 +41,7 @@ use ufm_core::paths;
 use super::job::Handle;
 use super::jobs::{Brake, Jobs, Kind, Reporter, Unit};
 use super::ops::{self, Outcome, Step};
+use super::transfer;
 
 /// The suffix the specification gives a sidecar.
 const SIDECAR: &str = ".trashinfo";
@@ -60,11 +61,10 @@ pub fn undo(handle: &Handle, jobs: &Jobs) {
     let Some(record) = jobs.take() else { return };
     let rows = record.rows();
     let total = u64::try_from(rows).ok();
-    ops::spawn_job(
+    ops::spawn_transfer(
         handle,
         jobs,
-        Kind::Undo,
-        &ops::count(rows),
+        transfer::Watch::bare(Kind::Undo, &ops::count(rows), jobs),
         total,
         Unit::Rows,
         move |brake, reporter| record.apply(brake, reporter),

@@ -23,6 +23,7 @@
 // `cargo clippy -p uflinux-files --all-targets` to see the list.
 #![allow(dead_code)]
 
+mod chart;
 mod clipboard;
 mod columns;
 mod computer;
@@ -52,6 +53,7 @@ mod recent;
 mod row;
 mod search;
 mod thumb;
+mod transfer;
 mod trash;
 mod undo;
 mod view;
@@ -111,6 +113,10 @@ pub fn run(options: &cli::Ui) -> ExitCode {
         .flags(flags(options))
         .build();
     let open_location = gio::SimpleAction::new("open-location", Some(glib::VariantTy::STRING));
+    // The transfer table's queue, before any window exists that could start a copy:
+    // a job that began before the table was listening would have no dialog to grow
+    // into and no queue left to report to once its window closed.
+    app.connect_startup(|_| transfer::install());
     let weak = app.downgrade();
     open_location.connect_activate(move |_, value| {
         if let (Some(app), Some(path)) = (weak.upgrade(), value.and_then(|v| v.str())) {

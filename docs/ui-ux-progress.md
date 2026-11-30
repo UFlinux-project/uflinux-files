@@ -49,8 +49,20 @@ below is required before calling the full redesign complete.
 - View > Sort By works in every mode; sort controls accept keyboard focus and
   view buttons expose selection. Main-menu Star/Unstar and Bookmark/Remove labels
   follow current state when opened.
-- Operations exposes each job and individual cancellation, alongside Cancel All.
-  Unknown totals pulse instead of showing a fake percentage.
+- Operations exposes each job and individual cancellation, alongside Cancel All and
+  a pause switch that holds every running job. Unknown totals pulse instead of
+  showing a fake percentage.
+- A transfer big enough to watch gets a window: `Copying 3 items from Downloads to
+  Documents`, a percentage, a live throughput readout and area graph, what is being
+  written now, items and time left, and Pause and Cancel that work while it runs. It
+  opens by itself past 256 MiB, 200 rows or 1.5 seconds, and the strip's Details
+  button opens it for anything smaller; it follows the job rather than the folder
+  window, so closing the folder you copied out of costs neither the operation nor its
+  buttons. Fewer Details collapses the three extra rows.
+- A collision over a file that is already there, unchanged, says so and recommends
+  Skip instead of offering to throw away an identical copy; a collision where the
+  arriving file is the newer of the two offers "Overwrite if newer", which cannot lose
+  work in either direction.
 - Loading, empty-folder, no-matches and failure presentations include contextual
   New Folder, Clear Search or Retry actions. Listings have scroll containers.
   Form labels expose field relationships, status labels have a status role and
@@ -71,12 +83,22 @@ below is required before calling the full redesign complete.
 5. Finish the full theme, high-contrast, large-text, scale, compact-window and
    screen-reader review. Further action sensitivity for filesystem permissions
    needs validation against read-only volumes and unavailable shares.
+6. A transfer whose folder window was closed before it finished hands its Undo record
+   to another open window, and is left standing when no window is open: the copy is
+   complete and correct, but there is nobody left to offer putting it back. The dialog
+   says where the Undo went rather than pretending otherwise.
+7. The throughput graph and the dialog's layout have not been reviewed on a compositor:
+   the smoke suite runs headless, so nothing measures the dialog's pixels or its PSS
+   yet. `tests/files-memory-bench.py` has no scenario that opens a window, so the
+   transfer-dialog row in `docs/memory-budget.md` is the budget the design was built
+   to rather than a figure from a run.
 
 ## Verification
 
 - Core location/model suite: 82 tests passed, including trash:// round-tripping.
-- Required-display GTK suite: 414 tests passed with desktop-icons, and 403 tests
-  passed with the default feature set.
+- Required-display GTK suite: 433 tests with desktop-icons and 422 with the default
+  feature set. The three `runner::` share-password tests are timing-sensitive under a
+  loaded machine and pass in isolation; they are unrelated to the file operations.
 - Regression coverage includes native clipboard repeat reads, cut state and
   escaped names, selection identity, individual job cancellation, pagination,
   hidden-filter navigation, duplicate trash origins, and restore collisions and

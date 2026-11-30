@@ -25,6 +25,7 @@
 
 use std::cell::{Cell, RefCell, RefMut};
 use std::fmt;
+use std::sync::{Arc, Condvar, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use gio::prelude::*;
@@ -80,15 +81,32 @@ impl Kind {
             Self::Undo => "Undoing",
         }
     }
+
+    /// The past participle for a dialog that has finished: `3 500 items copied`.
+    /// Only the kinds that finish with rows somewhere need one; the others read
+    /// as what they did rather than as what they left.
+    #[must_use]
+    pub fn past(self) -> &'static str {
+        match self {
+            Self::Copy => "copied",
+            Self::Move => "moved",
+            Self::Trash => "moved to trash",
+            Self::Delete => "deleted",
+            Self::Extract => "extracted",
+            Self::Compress => "compressed",
+            Self::Undo => "undone",
+        }
+    }
 }
 
 /// What a job's `done` and `total` count. The worker knows which one it is before
 /// it writes anything — a paste of plain files has a size for every row already,
 /// a paste containing a folder does not — and the strip cannot guess it, because
 /// `7 of 9` and `7.0 MB of 9.0 MB` are the same two numbers read two ways.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum Unit {
     /// Rows, files, members: things that are counted whole.
+    #[default]
     Rows,
     /// Bytes, spelled as a size on the strip.
     Bytes,
@@ -96,11 +114,22 @@ pub enum Unit {
 
 /// Which job a report belongs to. Opaque on purpose: the id is handed out by
 /// [`Jobs::begin`] and only ever compared, never read.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub struct JobId(u64);
 
-/// The cancel handle for one running job, shared between the window that shows
-/// the button and the worker that watches the flag.
+impl JobId {
+    /// The number the strip's rows and the transfer dialog's buttons use to name this
+    /// job. An id is compared rather than read everywhere else; this is only for
+    /// crossing the boundary where a `u64` is the parameter type, which is what an
+    /// action's target and the table's keys are.
+    #[must_use]
+    pub fn raw(self) -> u64 {
+        self.0
+    }
+}
+
+/// The cancel and pause handles for one running job, shared between the window
+/// that shows the buttons and the worker that watches the flags.
 ///
 /// Two flags behind one handle, because the two halves of the work watch
 /// different ones: `GIO`'s copy and move calls take a [`gio::Cancellable`], and
@@ -109,11 +138,25 @@ pub struct JobId(u64);
 /// handle fires both, so one button stops an operation whichever half it is
 /// currently in. Both halves are cheap to share: `GIO`'s flag is reference
 /// counted and thread safe, and the crate's is an `Arc<AtomicBool>`.
+///
+/// Pause is a third thing, and a gate rather than a flag: a worker that only
+/// polled a boolean would notice it on its own schedule, which for a copy of one
+/// enormous file means whenever `GIO` next feels like reporting. A `Mutex<bool>`
+/// behind a `Condvar` lets the button wake the worker the moment it is pressed,
+/// and the timed wait is the backstop for a wake-up that arrives before the
+/// worker sat down.
 #[derive(Debug, Clone)]
 pub struct Brake {
     gio: gio::Cancellable,
     vfs: Cancel,
+    held: Arc<(Mutex<bool>, Condvar)>,
 }
+
+/// How long [`Brake::wait`] sleeps between looks at the cancel flag. Long enough
+/// that a paused worker costs nothing measurable, short enough that Cancel still
+/// answers promptly if the wake-up from [`Brake::resume`] is the one that was
+/// lost.
+const HOLD_POLL: Duration = Duration::from_millis(100);
 
 impl Brake {
     /// A brake nobody has pulled. Normally handed out by [`Jobs::begin`]; crate
@@ -124,6 +167,7 @@ impl Brake {
         Self {
             gio: gio::Cancellable::new(),
             vfs: Cancel::default(),
+            held: Arc::new((Mutex::new(false), Condvar::new())),
         }
     }
 
@@ -133,6 +177,46 @@ impl Brake {
     pub fn pull(&self) {
         self.gio.cancel();
         self.vfs.cancel();
+        // A worker sitting in the pause gate has to be woken to be told it is
+        // cancelled; without this, Cancel during a pause waits for Resume.
+        self.held.1.notify_all();
+    }
+
+    /// Hold the worker at the next gate. Nothing is undone by this, and nothing
+    /// is promised either: `GIO` is copying a buffer at a time and cannot be
+    /// stopped between two bytes of one, so a pause takes effect at the next
+    /// chunk and the bytes already in flight are written.
+    pub fn pause(&self) {
+        *self.held.0.lock().unwrap_or_else(PoisonError::into_inner) = true;
+    }
+
+    /// Let the worker go.
+    pub fn resume(&self) {
+        *self.held.0.lock().unwrap_or_else(PoisonError::into_inner) = false;
+        self.held.1.notify_all();
+    }
+
+    /// Whether the button is holding the job.
+    #[must_use]
+    pub fn holding(&self) -> bool {
+        *self.held.0.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// Sit in the gate until the job is resumed or pulled.
+    ///
+    /// Called from the worker thread — from a `GIO` progress callback, which runs
+    /// there, and from the loops this module writes itself. Blocking a copy at a
+    /// chunk boundary is what makes Pause mean something in the middle of one
+    /// four-gigabyte file, and it is safe because the callback is allowed to take
+    /// as long as it likes: the only thing waiting on it is the copy itself.
+    pub fn wait(&self) {
+        let (held, wake) = &*self.held;
+        while self.holding() && !self.pulled() {
+            let Ok(guard) = held.lock() else {
+                break; // a poisoned flag says nothing about whether to move
+            };
+            let _ = wake.wait_timeout(guard, HOLD_POLL);
+        }
     }
 
     /// The flag for `GIO` calls. Callers wrap it in `Some` at the argument
@@ -168,7 +252,12 @@ impl Brake {
 /// already knew every size; a paste containing a folder counts rows, because
 /// the size of a tree is not known until it has been walked and inventing one
 /// would make the bar lie.
-#[derive(Debug, Clone)]
+///
+/// A job that counts bytes still knows how many rows that is, and a dialog that
+/// showed only the bytes could not answer "how many files are left", so
+/// [`Progress::items`] travels beside them rather than instead of them. The two
+/// are still never mixed into one bar.
+#[derive(Debug, Clone, Default)]
 pub struct Progress {
     /// Which job this is about. A report for a job that has since finished is
     /// dropped, which is the ordinary end of a job that finished while its last
@@ -186,6 +275,19 @@ pub struct Progress {
     pub total: Option<u64>,
     /// What `done` and `total` count.
     pub unit: Unit,
+    /// Rows finished and rows intended, for the rows a byte total cannot describe.
+    /// `None` for a job that never counted its rows, which is every job that is
+    /// not a paste.
+    pub items: Option<(u64, u64)>,
+    /// Whether the worker is still counting what it is about to write rather than
+    /// writing it. The difference is what the dialog says in its subtitle:
+    /// "Preparing…" while it counts, and a percentage only once there is one to
+    /// have.
+    pub preparing: bool,
+    /// How long the job has been running, stamped by the [`Reporter`] rather than
+    /// by the caller so that every report of one job is measured against the same
+    /// clock. What a dialog does with it is turn a pair of samples into a rate.
+    pub elapsed: Duration,
 }
 
 /// The worker's pen. Reports go down the queue like everything else, and the
@@ -196,23 +298,70 @@ pub struct Progress {
 /// seconds should say so within its first moment, and a job that takes two
 /// hundred milliseconds only ever produces that first one anyway.
 pub struct Reporter {
-    handle: Handle,
+    /// Every queue that wants this job's reports. One for an operation whose only
+    /// reader is the window that started it; two once a transfer dialog is in the
+    /// picture, because the dialog is written to outlive that window and the
+    /// queue it reports through dies with it.
+    sinks: Vec<Handle>,
     id: JobId,
     last: Option<Instant>,
+    started: Instant,
 }
 
 impl Reporter {
     #[must_use]
     pub(crate) fn new(handle: &Handle, id: JobId) -> Self {
         Self {
-            handle: handle.clone(),
+            sinks: vec![handle.clone()],
             id,
             last: None,
+            started: Instant::now(),
         }
+    }
+
+    /// Report to `handle` as well as to the queue already being written to.
+    pub(crate) fn also(&mut self, handle: &Handle) {
+        self.sinks.push(handle.clone());
     }
 
     /// Say where the job has got, unless it said so less than [`THROTTLE`] ago.
     pub fn update(&mut self, detail: &str, done: u64, total: Option<u64>, unit: Unit) {
+        self.publish(Progress {
+            id: self.id,
+            detail: detail.to_string(),
+            done,
+            total,
+            unit,
+            ..Default::default()
+        });
+    }
+
+    /// Say where a paste has got, in the units the job measures itself in, with
+    /// the row count that goes beside a byte total. `preparing` says the worker is
+    /// still counting what it means to write rather than writing it, which is what
+    /// a dialog shows in place of a percentage it does not have yet.
+    pub fn measured(
+        &mut self,
+        detail: &str,
+        done: u64,
+        total: Option<u64>,
+        unit: Unit,
+        items: (u64, u64),
+        preparing: bool,
+    ) {
+        self.publish(Progress {
+            id: self.id,
+            detail: detail.to_string(),
+            done,
+            total,
+            unit,
+            items: Some(items),
+            preparing,
+            elapsed: Duration::ZERO,
+        });
+    }
+
+    fn publish(&mut self, mut report: Progress) {
         let now = Instant::now();
         if self
             .last
@@ -221,15 +370,12 @@ impl Reporter {
             return;
         }
         self.last = Some(now);
-        self.handle.send(Event::Progress {
-            report: Progress {
-                id: self.id,
-                detail: detail.to_string(),
-                done,
-                total,
-                unit,
-            },
-        });
+        report.elapsed = now.duration_since(self.started);
+        for sink in &self.sinks {
+            sink.send(Event::Progress {
+                report: report.clone(),
+            });
+        }
     }
 }
 
@@ -237,19 +383,19 @@ impl Reporter {
 #[derive(Debug)]
 struct Job {
     id: JobId,
-    /// `"Copying"`, `"Extracting"` — see [`Kind`].
-    gerund: &'static str,
+    kind: Kind,
     detail: String,
     done: u64,
     total: Option<u64>,
     unit: Unit,
+    items: Option<(u64, u64)>,
     brakes: Vec<Brake>,
 }
 
 impl Job {
     /// The strip's label: what is happening, to what.
     fn label(&self) -> String {
-        format!("{} {}", self.gerund, self.detail)
+        format!("{} {}", self.kind.gerund(), self.detail)
     }
 
     /// The bar's text: `4 of 9`, or `524 kB of 1.0 MB`. Nothing when the total
@@ -269,6 +415,14 @@ impl Job {
             _ => 0.0,
         }
     }
+
+    /// Whether every brake of this job is being held. A job with one brake is the
+    /// ordinary case; a job that reports on several fronts is held only when all
+    /// of them are, because a Pause button that reads as held while half the work
+    /// runs would be describing the button rather than the job.
+    fn held(&self) -> bool {
+        !self.brakes.is_empty() && self.brakes.iter().all(Brake::holding)
+    }
 }
 
 /// The widgets, once the window has asked for them.
@@ -277,20 +431,35 @@ struct Strip {
     root: gtk::Box,
     banner: adw::Banner,
     bar: gtk::ProgressBar,
+    /// The hold switch. A [`gtk::ToggleButton`] behind a stateful action, which
+    /// is what lets the button read the job's state as well as set it: the strip
+    /// has to be able to say "held" for a pause the dialog started.
+    pause: gtk::ToggleButton,
+    /// Opens the dialog for the job whose words are in the banner.
+    more: gtk::Button,
+    /// The row under the bar, which is where both live while something runs.
+    under: gtk::Box,
+    /// Which job `more` names, so that a repaint of the banner's job moves the
+    /// button's target with it.
+    more_for: Cell<Option<u64>>,
     details: gtk::Box,
     rows: RefCell<std::collections::HashMap<u64, (gtk::Box, gtk::Label, gtk::ProgressBar)>>,
 }
 
 /// What the table can answer about itself at the moment something changed: is
-/// anything running, and is there an operation to put back. Both go out together
-/// because both are read by the same callback, which sets two action sensitivities
-/// and costs one call either way.
+/// anything running, is it being held, and is there an operation to put back. All
+/// three go out together because all three are read by the same callback, which
+/// sets two action sensitivities and a toggle and costs one call either way.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Status {
     /// Whether pulling the cancel button would stop something.
     pub running: bool,
     /// Whether the Undo button has anything to undo.
     pub undoable: bool,
+    /// Whether every running job is being held, which is what the pause switch
+    /// shows. `false` while nothing runs, so the switch is never left reading as
+    /// held over an empty strip.
+    pub paused: bool,
 }
 
 /// What the table calls when the answer to either of those changes.
@@ -325,6 +494,12 @@ pub struct Jobs {
     /// to undo?" changes, which is how the window keeps the two actions sensitive
     /// exactly when pulling them would do something.
     on_change: RefCell<Option<OnChange>>,
+    /// The window's own life, in a form the transfer table can hold on to without
+    /// keeping the window alive. `Jobs` dies with the window's state, so a weak
+    /// handle to this answers "is the folder window that started this copy still
+    /// there?" — which is the question the dialog's Undo button and the hand-back of
+    /// an orphaned record are decided by.
+    alive: Arc<()>,
 }
 
 impl Jobs {
@@ -337,7 +512,17 @@ impl Jobs {
             record: RefCell::new(None),
             strip: RefCell::new(None),
             on_change: RefCell::new(None),
+            alive: Arc::new(()),
         }
+    }
+
+    /// A weak handle to this table's life, which is the window's life. Handed to
+    /// [`super::transfer::set_undo_sink`] and to every [`super::transfer::Watch`],
+    /// both of which have to be able to ask the question after the window may be
+    /// gone.
+    #[must_use]
+    pub fn liveness(&self) -> std::sync::Weak<()> {
+        Arc::downgrade(&self.alive)
     }
 
     /// Build the strip, wire its button to `win.cancel`, and put it under
@@ -391,11 +576,25 @@ impl Jobs {
             .label("Operations")
             .popover(&popover)
             .build();
+        // Pause is a stateful action's toggle rather than a button with a handler:
+        // the widget then reads its own state from the action, which is the only
+        // way the strip can show a pause the transfer dialog started, and the only
+        // way `Escape`-style keyboard focus reaches it without a second binding.
+        let pause = gtk::ToggleButton::new();
+        pause.set_icon_name("media-playback-pause-symbolic");
+        pause.set_tooltip_text(Some("Pause the running operations"));
+        pause.set_action_name(Some("win.pause"));
+        pause.add_css_class("ufm-job-pause");
+        let more = gtk::Button::with_label("Details");
+        more.set_action_name(Some("win.transfer"));
+        more.add_css_class("ufm-job-details");
         let under = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         under.set_margin_start(6);
         under.set_margin_end(6);
         under.set_margin_bottom(6);
         under.append(&bar);
+        under.append(&pause);
+        under.append(&more);
         under.append(&button);
         root.append(&under);
         parent.append(&root);
@@ -403,6 +602,10 @@ impl Jobs {
             root,
             banner,
             bar,
+            pause,
+            more,
+            under,
+            more_for: Cell::new(None),
             details,
             rows: RefCell::new(std::collections::HashMap::new()),
         });
@@ -434,11 +637,12 @@ impl Jobs {
         self.next.set(self.next.get() + 1);
         self.runs.borrow_mut().push(Job {
             id,
-            gerund: kind.gerund(),
+            kind,
             detail: detail.to_string(),
             done: 0,
             total,
             unit,
+            items: None,
             brakes: Vec::new(),
         });
         self.paint();
@@ -464,6 +668,9 @@ impl Jobs {
             job.done = report.done;
             job.total = report.total;
             job.unit = report.unit;
+            if report.items.is_some() {
+                job.items = report.items;
+            }
         }
         self.paint();
     }
@@ -493,6 +700,63 @@ impl Jobs {
                 brake.pull();
             }
         }
+    }
+
+    /// Hold, or let go of, every job this window has running. The switch's
+    /// handler, and the same words the strip's own button uses: one control
+    /// speaks for everything the strip speaks for.
+    ///
+    /// Holding is not a state the table stores. The brakes hold it, which is the
+    /// only way a pause started from the transfer dialog and one started from
+    /// here cannot disagree, and the only way a job that finishes while held
+    /// cannot leave a stale flag behind.
+    pub fn set_paused(&self, paused: bool) {
+        for job in self.runs.borrow().iter() {
+            for brake in &job.brakes {
+                if paused {
+                    brake.pause();
+                } else {
+                    brake.resume();
+                }
+            }
+        }
+        self.paint();
+    }
+
+    /// Hold one job, by the number the strip's own row carries.
+    pub fn set_job_paused(&self, id: u64, paused: bool) {
+        for job in self.runs.borrow().iter().filter(|job| job.id.0 == id) {
+            for brake in &job.brakes {
+                if paused {
+                    brake.pause();
+                } else {
+                    brake.resume();
+                }
+            }
+        }
+        self.paint();
+    }
+
+    /// Whether every running job is being held.
+    #[must_use]
+    pub fn is_paused(&self) -> bool {
+        let runs = self.runs.borrow();
+        !runs.is_empty() && runs.iter().all(Job::held)
+    }
+
+    /// Read the brakes again and repaint the strip. Called when something the table
+    /// does not hear about changes them — a transfer dialog holding a job — because a
+    /// held copy reports nothing and a strip that repaints only on reports would go on
+    /// describing a copy that is standing still.
+    pub fn refresh(&self) {
+        self.paint();
+    }
+
+    /// The id of the job the strip is reporting, which is the one the Details
+    /// button names and the one a keyboard user means by "this operation".
+    #[must_use]
+    pub fn reported(&self) -> Option<u64> {
+        self.runs.borrow().first().map(|job| job.id.0)
     }
 
     /// Whether anything is running — the answer the cancel action mirrors.
@@ -591,6 +855,13 @@ impl Jobs {
             let tally = job.tally();
             strip.bar.set_text(tally.as_deref());
             strip.bar.set_show_text(tally.is_some());
+            // The Details button names the job the banner describes, so that the
+            // button and the words beside it can never point at two operations.
+            let id = job.id.0;
+            if strip.more_for.get() != Some(id) {
+                strip.more_for.set(Some(id));
+                strip.more.set_action_target_value(Some(&id.to_variant()));
+            }
         }
         if let Some(strip) = self.strip.borrow().as_ref() {
             let mut rows = strip.rows.borrow_mut();
@@ -632,6 +903,7 @@ impl Jobs {
         let status = Status {
             running: !runs.is_empty(),
             undoable: self.record.borrow().is_some(),
+            paused: !runs.is_empty() && runs.iter().all(Job::held),
         };
         if let Some(strip) = self.strip.borrow().as_ref() {
             // The banner is revealed by the same rule that shows the strip, so
@@ -639,6 +911,19 @@ impl Jobs {
             // box appearing with its contents already in place.
             strip.banner.set_revealed(status.running);
             strip.root.set_visible(status.running);
+            // The switch reads the brakes rather than a flag of its own, which is
+            // what lets a pause started in the transfer dialog show up here and
+            // one started here show up there.
+            if strip.pause.is_active() != status.paused {
+                strip.pause.set_active(status.paused);
+            }
+            // With no job there is no target to name, and a button that would
+            // activate its action with a missing parameter is worse than one GTK
+            // holds insensitive.
+            if runs.is_empty() && strip.more_for.get().is_some() {
+                strip.more_for.set(None);
+                strip.more.set_action_target_value(None);
+            }
         }
         drop(runs);
         if let Some(on_change) = self.on_change.borrow_mut().as_mut() {
@@ -726,6 +1011,7 @@ mod tests {
                 done: 524_288,
                 total: Some(1_048_576),
                 unit: Unit::Bytes,
+                ..Default::default()
             });
             let (tally, fraction) = jobs.reading();
             assert_eq!(tally.as_deref(), Some("524 kB of 1.0 MB"));
@@ -744,6 +1030,7 @@ mod tests {
                 done: 7,
                 total: None,
                 unit: Unit::Rows,
+                ..Default::default()
             });
             let (tally, fraction) = jobs.reading();
             assert_eq!(tally, None, "an invented total would lie");
@@ -869,6 +1156,7 @@ mod tests {
                 done: 1,
                 total: Some(1),
                 unit: Unit::Rows,
+                ..Default::default()
             });
             assert!(!jobs.shown(), "a stale report does not reopen the strip");
         });

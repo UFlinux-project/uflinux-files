@@ -160,6 +160,23 @@ pub enum Event {
         id: super::jobs::JobId,
         outcome: Outcome,
     },
+    /// A transfer the process should be able to show a window for. The eighth
+    /// variant, and the only one whose destination is the table in
+    /// [`super::transfer`] rather than a window: an operation that is copying
+    /// reports to both the window that started it and this queue, which is what
+    /// lets the dialog follow a job whose folder window has been closed.
+    Began {
+        began: Box<super::transfer::Began>,
+    },
+    /// A transfer is over. The words are the ones the banner got, so that the two
+    /// cannot say different things about one operation, and the record travels only
+    /// when the window that would have offered Undo is gone: see the module note in
+    /// [`super::transfer`] about what Undo needs a window for.
+    Ended {
+        id: u64,
+        message: String,
+        undo: Option<super::undo::Record>,
+    },
 }
 
 /// Closes a file descriptor when the last owner drops it, so a worker that

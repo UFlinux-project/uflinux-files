@@ -71,6 +71,15 @@ gtk4-layer-shell = { version = "0.7", default-features = false }
 gio = { version = "0.21", default-features = false, features = ["v2_78"] }
 glib = { version = "0.21", default-features = false }
 gdk-pixbuf = { version = "0.21", default-features = false }
+# The throughput graph in the transfer dialog (see `ui/chart.rs`). plotters-gtk4
+# draws through plotters into GTK's own render nodes rather than onto a surface, so
+# the graph scales with the monitor and follows the theme; the pangocairo it needs
+# for text is already on the system as part of the GTK stack, which is why the
+# `area_series` and `line_series` features are the only ones asked for — the rest of
+# plotters is image encoders, font discovery and date axes, none of which a graph
+# with no axis labels uses.
+plotters = { version = "0.3", default-features = false, features = ["area_series", "line_series"] }
+plotters-gtk4 = "0.6"
 
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }

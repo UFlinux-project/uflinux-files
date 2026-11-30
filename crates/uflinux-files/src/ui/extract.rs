@@ -28,6 +28,7 @@ use ufm_core::{Error, Location};
 use super::job::{Event, Handle};
 use super::jobs::{Jobs, Kind, Unit};
 use super::ops::{self, Outcome};
+use super::transfer;
 use super::undo::Record;
 
 /// Unpack the container at `location` into a folder beside it, on a worker.
@@ -89,11 +90,16 @@ pub fn extract(handle: &Handle, jobs: &Jobs, location: Location) {
     // report brings it, and a container unpacked by a helper process never brings
     // one at all — the strip says "Extracting" without a tally for that, which is
     // honest where a bar stuck at zero would look like a stall.
-    ops::spawn_job(
+    // The dialog's heading names the folder the new one appears in rather than the
+    // container: the answer a user wants from a window open for a minute is where the
+    // files will be, not which file they came out of.
+    let headed = changed
+        .clone()
+        .unwrap_or_else(|| Location::file(container.clone()));
+    ops::spawn_transfer(
         handle,
         jobs,
-        Kind::Extract,
-        &name,
+        transfer::Watch::into(Kind::Extract, &name, &headed, jobs),
         None,
         Unit::Rows,
         move |brake, reporter| {

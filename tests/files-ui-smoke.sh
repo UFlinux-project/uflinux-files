@@ -478,6 +478,18 @@ if describe cancel | grep -qF '(false'; then
 else
     fail "Cancel is disabled while nothing runs ($(describe cancel))"
 fi
+# The two controls the strip grows when a job arrives: the pause switch, and the
+# button that opens the transfer dialog. Registered with the rest of the window's
+# actions and disabled by the same rule Cancel is, because with no job there is no
+# brake to hold and no job a dialog could describe.
+for pair in "pause:the pause switch" "transfer:the Details button"; do
+    action=${pair%%:*}
+    if describe "$action" | grep -qF '(false'; then
+        ok "${pair#*:} is disabled while nothing runs"
+    else
+        fail "$action is disabled while nothing runs ($(describe $action))"
+    fi
+done
 
 # --- undoing a discard ----------------------------------------------------------
 # The whole feature end to end: a row thrown away, the trash it lands in, the

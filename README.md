@@ -133,9 +133,18 @@ the model over D-Bus and never opens a window.
 - **Progress you can watch and stop**: a copy, move, delete or extract puts a strip
   above the listing naming the item it is on and how far along it is — bytes when every
   source reported a size, rows when one did not — and reports at most ten times a
-  second however many files are moving. The Operations menu offers a Cancel button for each job, while `Cancel All` stops everything running, in the
+  second however many files are moving. A pause switch holds every running job and
+  resumes it from where it stopped. The Operations menu offers a Cancel button for each job, while `Cancel All` stops everything running, in the
   middle of a `GIO` call and in the middle of an archive alike, and a cancelled extract
   leaves no half-built folder behind.
+- **A window for a transfer worth a window**: a big copy opens its own dialog —
+  `Copying 3 items from Downloads to Documents`, how far along, a live throughput readout
+  and area graph, what is being written right now, how many items and roughly how many
+  minutes are left — with Pause and Cancel that work while it runs. It appears by itself
+  past 256 MiB, 200 items, or a second and a half of running, so a copy of one file costs
+  no extra window; the strip's Details button opens the same window for anything smaller.
+  It follows the job rather than the folder you copied out of, so closing that folder
+  costs neither the operation nor its buttons.
 
 ## Layout
 

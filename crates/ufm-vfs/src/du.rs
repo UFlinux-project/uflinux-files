@@ -7,15 +7,18 @@
 //! `read_dir` per directory, `lstat` per entry, symlinks never followed — but
 //! it keeps only three numbers instead of an [`Entry`] per file.
 //!
-//! The walk is bounded three ways, because it runs while the window stays
+//! The walk is bounded four ways, because it runs while the window stays
 //! responsive and a folder of a million files must still cost a bounded amount
 //! of time and none of the heap: a depth cap against a tree that is deeper than
-//! it is wide, an entry cap against a folder that is wider than anything, and a
-//! cancellation flag for the user, who may close the dialog mid-walk. When a
-//! bound stops the walk, [`Tally::partial`] says so and the dialog says "at
-//! least" rather than quoting a number that is quietly wrong.
+//! it is wide, an entry cap against a folder that is wider than anything, a
+//! cancellation flag for the user, who may close the dialog mid-walk, and a
+//! deadline for the caller that is counting a tree in order to promise a
+//! percentage and would rather start copying. When a bound stops the walk,
+//! [`Tally::partial`] says so and the dialog says "at least" rather than quoting
+//! a number that is quietly wrong.
 
 use std::path::Path;
+use std::time::{Duration, Instant};
 
 use crate::Cancel;
 
@@ -58,7 +61,20 @@ impl Tally {
     pub fn is_empty(&self) -> bool {
         self.bytes == 0 && self.files == 0 && self.folders == 0
     }
+
+    /// Rows of both kinds, which is what a progress dialog counts out when it
+    /// cannot count bytes.
+    #[must_use]
+    pub fn items(&self) -> u64 {
+        self.files.saturating_add(self.folders)
+    }
 }
+
+/// How many rows a walk counts between two calls of [`total_until`]'s callback.
+/// One call per row would let the caller report a hundred thousand times for a
+/// tree the user is not watching, and a transfer dialog samples its own text a
+/// few times a second whatever this does.
+const REPORT_EVERY: u64 = 512;
 
 /// Walk `root` and total what is inside it.
 ///
@@ -71,6 +87,29 @@ impl Tally {
 /// checking per file would cost an atomic per file for no visible gain.
 #[must_use]
 pub fn total(root: &Path, cancel: &Cancel) -> Tally {
+    total_until(root, cancel, None, |_| {})
+}
+
+/// [`total`], with the two things a caller that is showing progress needs.
+///
+/// `deadline` stops the walk at a moment the caller picks — a paste that is
+/// counting a tree in order to measure itself would rather start copying than
+/// finish counting — and `on_progress` sees the running total about every
+/// [`REPORT_EVERY`] rows, which is what lets a dialog say how much it has
+/// prepared so far. Both stop the walk the same way the caps do: the total is a
+/// lower bound and [`Tally::partial`] says so, which is the caller's cue to
+/// count rows instead of quoting a number that will be overtaken.
+///
+/// The callback runs on the walking thread, so a caller that wants to be paused
+/// mid-walk blocks inside it. That is the point: a walk that cannot be paused is
+/// a Pause button that does nothing until the tree has been counted.
+#[must_use]
+pub fn total_until(
+    root: &Path,
+    cancel: &Cancel,
+    deadline: Option<Instant>,
+    mut on_progress: impl FnMut(&Tally),
+) -> Tally {
     let mut tally = Tally::default();
     let Ok(meta) = std::fs::symlink_metadata(root) else {
         tally.partial = true;
@@ -86,8 +125,9 @@ pub fn total(root: &Path, cancel: &Cancel) -> Tally {
     // A Vec rather than recursion: a tree deep enough to overflow the stack is
     // exactly the input this walk promises to survive.
     let mut stack = vec![(root.to_path_buf(), 0usize)];
+    let mut since = 0_u64;
     while let Some((dir, depth)) = stack.pop() {
-        if cancel.is_cancelled() {
+        if cancel.is_cancelled() || deadline.is_some_and(|when| Instant::now() >= when) {
             tally.partial = true;
             return tally;
         }
@@ -115,10 +155,22 @@ pub fn total(root: &Path, cancel: &Cancel) -> Tally {
                 tally.bytes = tally.bytes.saturating_add(meta.len());
                 tally.files += 1;
             }
+            since += 1;
+            if since >= REPORT_EVERY {
+                since = 0;
+                on_progress(&tally);
+            }
         }
     }
     tally
 }
+
+/// The longest a caller should let a scan run before it starts the work it was
+/// counting, for a paste that wants a percentage badly enough to wait a moment
+/// for one. Long enough for a home folder's Documents tree on a slow disk, short
+/// enough that a tree of a million files costs the user one blink rather than a
+/// bar that appears to have stalled.
+pub const SCAN_BUDGET: Duration = Duration::from_secs(2);
 
 #[cfg(test)]
 mod tests {
@@ -136,6 +188,16 @@ mod tests {
             fs::create_dir_all(root.join("a/b")).expect("nested dirs");
             fs::write(root.join("top.txt"), b"12345").expect("top file");
             fs::write(root.join("a/b/leaf.txt"), b"67890").expect("leaf file");
+            Self(dir)
+        }
+
+        /// A flat folder of `n` one-byte files: wide enough that a walk of it
+        /// reports more than once and can be stopped by a deadline.
+        fn wide(n: u32) -> Self {
+            let dir = tempfile::tempdir().expect("a temp dir");
+            for index in 0..n {
+                fs::write(dir.path().join(format!("f{index}")), b"x").expect("a file");
+            }
             Self(dir)
         }
     }
@@ -190,6 +252,38 @@ mod tests {
         let tally = total(tree.0.path(), &cancel);
         assert!(tally.partial, "a walk that never ran counted nothing");
         assert!(tally.is_empty());
+    }
+
+    #[test]
+    fn a_scan_that_is_offered_a_callback_sees_the_total_grow() {
+        let tree = Tree::wide(3_000);
+        let mut seen = Vec::new();
+        let tally = total_until(tree.0.path(), &live(), None, |tally| {
+            seen.push(tally.items());
+        });
+        assert_eq!(tally.items(), 3_000);
+        assert!(
+            seen.len() >= 2 && seen.windows(2).all(|pair| pair[1] >= pair[0]),
+            "the caller is told as it goes, and never told less than before: {seen:?}"
+        );
+        assert!(
+            *seen.last().expect("at least one report") <= 3_000,
+            "the last report is a lower bound, not the finished total"
+        );
+    }
+
+    #[test]
+    fn a_deadline_stops_the_walk_and_lets_the_caller_start_work() {
+        let tree = Tree::wide(3_000);
+        let tally = total_until(tree.0.path(), &live(), Some(Instant::now()), |_| {});
+        assert!(
+            tally.partial,
+            "a walk that was never allowed to run is a bound"
+        );
+        assert!(
+            tally.items() < 3_000,
+            "the deadline stopped it, so it cannot have counted everything"
+        );
     }
 
     #[test]

@@ -19,6 +19,7 @@ use ufm_core::{Entry, Location, paths};
 use super::job::Handle;
 use super::jobs::{Brake, Jobs, Kind, Unit};
 use super::ops::{self, Outcome};
+use super::transfer;
 use super::undo::Record;
 
 pub(super) struct Format {
@@ -178,11 +179,10 @@ pub(super) fn document(handle: &Handle, jobs: &Jobs, source: PathBuf, folder: Pa
         return;
     };
     let label = name.clone();
-    ops::spawn_job(
+    ops::spawn_transfer(
         handle,
         jobs,
-        Kind::Copy,
-        &label,
+        transfer::Watch::into(Kind::Copy, &label, &Location::file(folder.clone()), jobs),
         None,
         Unit::Rows,
         move |brake, _| {
@@ -260,7 +260,10 @@ pub(super) fn ask_archive(
             .position(|candidate| candidate.extension == format.extension)
             .unwrap_or(0),
     ));
-    let row = adw::ComboRow::builder().title("Format").model(&formats).build();
+    let row = adw::ComboRow::builder()
+        .title("Format")
+        .model(&formats)
+        .build();
     // The extension is the whole label: `zip`, `7z` and `tar.gz` are what the
     // row shows and what the file ends up called, so there is nothing to
     // translate between. The row's positions are `FORMATS`' positions.
@@ -306,11 +309,15 @@ pub(super) fn ask_archive(
             let format = &FORMATS[chosen.get()];
             let name = format!("{name}{}", format.extension);
             let label = name.clone();
-            ops::spawn_job(
+            ops::spawn_transfer(
                 &handle,
                 &jobs,
-                Kind::Compress,
-                &label,
+                transfer::Watch::into(
+                    Kind::Compress,
+                    &label,
+                    &Location::file(folder.clone()),
+                    &jobs,
+                ),
                 None,
                 Unit::Rows,
                 move |brake, _| {
@@ -351,7 +358,9 @@ fn copy(source: &Path, target: &Path, brake: &Brake) -> Result<(), glib::Error> 
     let from = gio::File::for_path(source);
     let to = gio::File::for_path(target);
     if ops::is_directory(&from, brake) {
-        ops::copy_tree(&from, &to, false, brake)
+        // Nothing measures this copy: it is a step of making one container, and the
+        // job's bar counts the containers, not the bytes inside one of them.
+        ops::copy_tree(&from, &to, false, brake, &mut |_| {})
     } else {
         ops::copy_file(
             &from,
