@@ -188,7 +188,7 @@ on Alpine) and are built by the package recipe. The file manager additionally ne
 libadwaita development files (`libadwaita-dev`), and its window is built against
 libadwaita 1.9, which means a GNOME 50 desktop: 1.9 is the release that GNOME 50
 ships, and it is the version whose split view, banner and view stack the window uses.
-Alpine 3.24 supplies both.
+Alpine 3.25 supplies both.
 
     cargo build --release --workspace
 
@@ -201,9 +201,9 @@ helper trains validation and safe no-op unmounts as an ordinary user, without
 performing real mounts.
 Other architectures also keep the ordinary release build.
 
-Build and install `aports/llvm22-bolt` in the SDK repository first. It provides
-LLVM BOLT and its instrumentation runtime, built against Alpine 3.24's LLVM
-22.1.3. The main recipe installs its remaining build dependencies and installs
+Build and install `aports/llvm23-bolt` in the SDK repository first. It provides
+LLVM BOLT and its instrumentation runtime, built against Alpine 3.25's LLVM
+23.1.6. The main recipe installs its remaining build dependencies and installs
 pinned `cargo-pgo` during `prepare()`. `llvm-profdata` must match rustc's LLVM
 version; update the LLVM build-tool recipes together when upgrading the SDK.
 

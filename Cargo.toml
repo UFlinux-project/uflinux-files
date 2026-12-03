@@ -54,11 +54,12 @@ ufm-search = { path = "crates/ufm-search" }
 ufm-desktop-ipc = { path = "crates/ufm-desktop-ipc" }
 ufm-thumb = { path = "crates/ufm-thumb" }
 
-# gtk4 0.10 rather than 0.11: 0.11 bumps the MSRV to 1.92, which is above the
-# toolchain Alpine packages, and gtk4-layer-shell 0.7 is built against the same
-# gdk4 0.10 / glib 0.21 graph, so the two stay in one dependency set.
+# gtk4 0.10 rather than 0.11: gtk4-layer-shell 0.7 is built against the same
+# gdk4 0.10 / glib 0.21 graph, so the two stay in one dependency set. The MSRV
+# of 1.92 that 0.11 asks for stopped being a reason on its own once Alpine
+# packaged a newer rustc; the binding graph is what holds this line.
 # gnome_49 is the API floor: v4_20 plus gio 2.86, which is the GNOME 50 stack the
-# target image ships (Alpine 3.24 carries gtk4.0 4.22 and libadwaita 1.9).
+# target image ships (Alpine 3.25 carries gtk4.0 4.24 and libadwaita 1.10).
 gtk = { package = "gtk4", version = "0.10", default-features = false, features = ["gnome_49"] }
 # libadwaita 0.8 is the newest binding whose dependency graph matches the gtk4 0.10
 # / glib 0.21 set above; 0.9 needs gtk4 0.11, which the two reasons for staying on
