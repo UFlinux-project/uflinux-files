@@ -44,11 +44,10 @@ use std::time::Duration;
 
 use glib::variant::ToVariant as _;
 
-use ufm_search::{Engine, IndexConfig, Request, Task};
+use ufm_search::{Engine, IndexConfig, Request};
 
 use service::Service;
 use watch::Live;
-use worker::Queue;
 
 /// How often the exit decision and the rescan pass are considered.
 ///
@@ -132,7 +131,6 @@ fn run() -> Result<(), String> {
             // queries and still re-reads on a timer; only the immediate updates are lost.
             eprintln!("uflinux-searchd: live updates unavailable, falling back to polling");
         }
-        bootstrap(&config, &engine, service.queue());
 
         let loop_ = glib::MainLoop::new(None, false);
         attach(&loop_, &service, live.as_ref());
@@ -160,24 +158,6 @@ fn run() -> Result<(), String> {
 struct Held {
     service: Arc<Service>,
     live: Option<Arc<Live>>,
-}
-
-/// Queue the work that should exist before the first question is asked.
-///
-/// A daemon started by bus activation is, almost by definition, about to be asked
-/// something. If the index is empty — first login, or a cache directory that was cleaned
-/// — answering that question with nothing while a crawl happens in the background is worse
-/// than a short wait: the user sees an empty search field and types again. So the initial
-/// crawl is queued here, before the loop is entered, and the first `SearchFiles` is
-/// answered from whatever exists at that moment.
-fn bootstrap(config: &IndexConfig, engine: &Engine, queue: &Queue) {
-    if engine.is_empty() {
-        let _ = queue.push(Task::all(config));
-        let _ = queue.push(Task::Apps);
-    }
-    // Otherwise the index on disk is the answer and nothing is queued. A daemon that
-    // re-crawled the world every time a window opened would spend its life re-reading
-    // files that had not changed, which is what the watcher and the rescan timer are for.
 }
 
 /// Attach the tick and the two signals that mean "stop".

@@ -452,10 +452,18 @@ fn handle(core: &Core, method: &str, parameters: glib::Variant) -> Outcome {
 
     match core.engine.dispatch(&request) {
         Err(error) => refuse(error),
-        Ok(Dispatch::Reply(reply)) => match reply.encode() {
-            Ok(text) => Outcome::Reply(text),
-            Err(error) => refuse(error),
-        },
+        Ok(Dispatch::Reply(reply)) => {
+            if let Some(task) = request
+                .kind()
+                .and_then(|kind| core.engine.request_search(kind))
+            {
+                let _ = core.queue.push(task);
+            }
+            match reply.encode() {
+                Ok(text) => Outcome::Reply(text),
+                Err(error) => refuse(error),
+            }
+        }
         Ok(Dispatch::Index { task }) => {
             // `false` means the queue was full of work nobody will evict. Saying so is
             // truer than accepting the task and never running it, and the depth is in
@@ -574,6 +582,29 @@ mod tests {
             }
             false
         }
+    }
+
+    #[test]
+    fn only_a_file_query_bootstraps_the_file_index() {
+        let fixture = core_over(60);
+        let apps = r#"{"method":"search-apps","text":"editor"}"#;
+        let files = r#"{"method":"search-files","text":"r"}"#;
+        assert!(matches!(fixture.ask("SearchApps", apps), Outcome::Reply(_)));
+        assert!(matches!(fixture.core.queue().take(), Some(Task::Apps)));
+        assert!(fixture.core.queue().is_empty());
+        assert!(matches!(
+            fixture.ask("SearchFiles", files),
+            Outcome::Reply(_)
+        ));
+        assert!(matches!(
+            fixture.core.queue().take(),
+            Some(Task::Crawl { .. })
+        ));
+        assert!(matches!(
+            fixture.ask("SearchFiles", files),
+            Outcome::Reply(_)
+        ));
+        assert!(fixture.core.queue().is_empty());
     }
 
     #[test]

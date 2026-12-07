@@ -127,17 +127,19 @@ impl Live {
         let covered = self.pass();
         let mut queued = false;
         let roots = uncovered(&config.roots, &covered.covered);
-        if !roots.is_empty() {
+        if self.engine.searching(ufm_index::IndexKind::Files) && !roots.is_empty() {
             queued |= self.queue.push(Task::Crawl { roots });
         }
         // The application directories are watched rather than polled — they are a
         // handful of paths, and they change when a package is installed, which is exactly
         // when a start menu wants to know. So if one of them is *not* covered, the
         // application index is the thing that has gone stale.
-        let stale_apps = candidates(&config, self.engine.apps_dirs())
+        let stale_apps = self
+            .engine
+            .apps_dirs()
             .iter()
             .any(|path| !covered.covered.contains(path));
-        if stale_apps {
+        if self.engine.searching(ufm_index::IndexKind::Apps) && stale_apps {
             queued |= self.queue.push(Task::Apps);
         }
         queued
@@ -170,15 +172,30 @@ impl Live {
     /// Drain the watcher and queue a re-read per directory that settled.
     fn on_ready(&self) {
         let config = self.engine.config();
-        for path in self.watcher.ready() {
-            let content = content_for(&config, &path);
-            let _ = self.queue.push(Task::Resync { path, content });
+        let paths = self.watcher.ready();
+        let overflow = self.watcher.take_overflow();
+        if self.engine.searching(ufm_index::IndexKind::Files) {
+            if overflow {
+                let _ = self.queue.push(Task::all(&config));
+            } else {
+                for path in &paths {
+                    if config.roots.iter().any(|root| path.starts_with(&root.path)) {
+                        let content = content_for(&config, path);
+                        let _ = self.queue.push(Task::Resync {
+                            path: path.clone(),
+                            content,
+                        });
+                    }
+                }
+            }
         }
-        if self.watcher.take_overflow() {
-            // Events were dropped, so the set of what changed is unknown rather than
-            // empty. A crawl is the only honest answer, and the queue coalesces it into
-            // one even if an overflow is reported several times.
-            let _ = self.queue.push(Task::all(&config));
+        if self.engine.searching(ufm_index::IndexKind::Apps)
+            && (overflow
+                || paths
+                    .iter()
+                    .any(|path| self.engine.apps_dirs().contains(path)))
+        {
+            let _ = self.queue.push(Task::Apps);
         }
     }
 

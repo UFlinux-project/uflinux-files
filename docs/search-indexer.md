@@ -2,8 +2,10 @@
 
 `uflinux-searchd` is a headless GLib/GIO service that owns two Tantivy indexes
 and answers questions about them over D-Bus. It is activated by the bus on the
-first query and exits after `idle_exit_secs` (120 by default) with no clients, so
-on a machine where nobody searches it costs nothing.
+first indexed query and exits after `idle_exit_secs` (120 by default) with no clients.
+The Start menu can search its local app catalog without activating it. The
+Files filter sends a file query on demand. A cold index starts work only for
+the requested scope.
 
 Two indexes, not one:
 

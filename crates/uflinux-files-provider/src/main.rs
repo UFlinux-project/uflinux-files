@@ -39,31 +39,17 @@ mod scan;
 mod service;
 mod thumb;
 
+use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, Weak};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use ufm_vfs::watch::Watcher;
 
 use service::Service;
 
-/// How often the rescan deadline is checked.
-///
-/// Shorter than [`RESCAN`] so that the deadline is honoured to within a fifth of
-/// itself, and long enough that an idle provider is woken twice a minute rather than
-/// continuously. The same timer is what notices a desktop directory that appeared after
-/// startup, since a directory that did not exist could not be watched.
-const TICK: Duration = Duration::from_secs(20);
-
-/// How often the whole directory is re-read regardless of what the watcher reported.
-///
-/// The watcher covers the common case — anything written under the desktop directory —
-/// so this is only here for what inotify cannot see: a directory that was not there at
-/// startup, a watch that failed on a share that had just been unmounted, an event queue
-/// that overflowed while nobody was looking. Five minutes is how long an icon placed by
-/// another machine can take to appear, which is a delay nobody notices, and a rate at
-/// which re-reading a directory costs nothing.
+const RETRY: Duration = Duration::from_secs(20);
 const RESCAN: Duration = Duration::from_secs(300);
 
 /// Serve desktop icons until asked to stop.
@@ -162,8 +148,8 @@ struct Live {
     /// Held so it can be removed on drop. Dropping a [`glib::SourceId`] leaves the source
     /// armed, and this one returns `Continue` forever.
     source: Mutex<Option<glib::SourceId>>,
-    /// When the next full re-read is due.
-    due: Mutex<Instant>,
+    timer: Mutex<Option<glib::SourceId>>,
+    identity: Mutex<Option<(u64, u64)>>,
 }
 
 impl Live {
@@ -171,15 +157,13 @@ impl Live {
     /// leaves the provider serving from a model that only the rescan timer updates.
     fn start(service: Weak<Service>, desktop: &Path) -> Option<Arc<Self>> {
         let watcher = Watcher::new()?;
-        watcher.watch(desktop);
         let live = Arc::new(Self {
             watcher,
             desktop: desktop.to_path_buf(),
             service,
             source: Mutex::new(None),
-            // Due immediately: the watch may have failed, and the first timer pass is
-            // what notices a directory that was created a moment after startup.
-            due: Mutex::new(Instant::now()),
+            timer: Mutex::new(None),
+            identity: Mutex::new(None),
         });
         // Weak, so the source cannot keep the watcher alive: the source is owned by
         // `live`, and a strong reference in the callback would be a cycle.
@@ -196,40 +180,67 @@ impl Live {
             },
         );
         *live.lock() = Some(source);
+        live.rearm();
         Some(live)
     }
 
-    /// The periodic pass: re-declare the watch, then re-read the directory.
-    ///
-    /// Re-declaring is what makes a desktop directory that appeared after startup become
-    /// watched rather than merely polled, and is free when it is already watched.
-    fn tick(&self) {
-        {
-            let now = Instant::now();
-            let mut due = self.deadline();
-            if now < *due {
-                return;
-            }
-            *due = now + RESCAN;
+    fn rearm(self: &Arc<Self>) {
+        let identity = self.directory_identity();
+        let mut previous = self.identity.lock().unwrap_or_else(PoisonError::into_inner);
+        if *previous != identity {
+            self.watcher.unwatch(&self.desktop);
+            *previous = identity;
         }
-        self.watcher.watch(&self.desktop);
-        self.read();
+        if let Some(parent) = self.desktop.parent() {
+            if parent != self.desktop {
+                self.watcher.watch(parent);
+            }
+        }
+        if identity.is_some() {
+            self.watcher.watch(&self.desktop);
+        }
+
+        let interval = if self.watcher.watched().contains(&self.desktop) {
+            RESCAN
+        } else {
+            RETRY
+        };
+        let mut timer = self.timer.lock().unwrap_or_else(PoisonError::into_inner);
+        if let Some(id) = timer.take() {
+            id.remove();
+        }
+        let weak = Arc::downgrade(self);
+        *timer = Some(glib::timeout_add_local_once(interval, move || {
+            if let Some(live) = weak.upgrade() {
+                live.timer
+                    .lock()
+                    .unwrap_or_else(PoisonError::into_inner)
+                    .take();
+                live.rearm();
+                live.read();
+            }
+        }));
     }
 
-    /// Drain the watcher and re-read whatever settled.
-    fn on_ready(&self) {
-        // The set is drained even when nothing can be done with it, because the pending
-        // changes are what the notify descriptor was written for and leaving them would
-        // leave the descriptor readable forever.
+    fn directory_identity(&self) -> Option<(u64, u64)> {
+        std::fs::metadata(&self.desktop)
+            .ok()
+            .filter(|info| info.is_dir())
+            .map(|info| (info.dev(), info.ino()))
+    }
+
+    fn on_ready(self: &Arc<Self>) {
         let ready = self.watcher.ready();
-        if self.watcher.take_overflow() {
-            // Events were dropped, so the set of what changed is unknown rather than
-            // empty, and re-reading the one directory we care about is cheap enough to be
-            // the standing answer.
+        let changed = self.directory_identity()
+            != *self.identity.lock().unwrap_or_else(PoisonError::into_inner);
+        let overflow = self.watcher.take_overflow();
+        if overflow
+            || changed
+            || (ready.contains(&self.desktop) && !self.watcher.watched().contains(&self.desktop))
+        {
+            self.rearm();
             self.read();
-            return;
-        }
-        if !ready.is_empty() {
+        } else if ready.contains(&self.desktop) {
             self.read();
         }
     }
@@ -244,14 +255,18 @@ impl Live {
     fn lock(&self) -> MutexGuard<'_, Option<glib::SourceId>> {
         self.source.lock().unwrap_or_else(PoisonError::into_inner)
     }
-
-    fn deadline(&self) -> MutexGuard<'_, Instant> {
-        self.due.lock().unwrap_or_else(PoisonError::into_inner)
-    }
 }
 
 impl Drop for Live {
     fn drop(&mut self) {
+        if let Some(id) = self
+            .timer
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .take()
+        {
+            id.remove();
+        }
         // Removing the source first means no callback can run against a watcher whose
         // descriptors have already been closed.
         if let Some(source) = self.lock().take() {
@@ -267,24 +282,16 @@ impl Drop for Live {
 /// which is the intended lifetime. Holding them would only be necessary if the provider
 /// ever learned to restart its loop in place.
 fn attach(loop_: &glib::MainLoop, service: &Arc<Service>, live: Option<&Arc<Live>>) {
-    let _ = {
+    if live.is_none() {
         let service = Arc::downgrade(service);
-        let live = live.map(Arc::downgrade);
-        glib::timeout_add_local(TICK, move || {
-            // The service is checked before anything else. If it is gone the provider is
-            // on its way out and there is nothing left to read.
+        glib::timeout_add_local(RETRY, move || {
             let Some(service) = service.upgrade() else {
                 return glib::ControlFlow::Break;
             };
-            if let Some(live) = live.as_ref().and_then(Weak::upgrade) {
-                live.tick();
-            } else {
-                // No watcher: the timer is the only thing that keeps the model fresh.
-                service.refresh();
-            }
+            service.refresh();
             glib::ControlFlow::Continue
-        })
-    };
+        });
+    }
 
     // Both signals get the same treatment: quit the loop, which lets `serve` drop the
     // service and release the name, rather than exiting with a placement unsaved. The
@@ -410,17 +417,6 @@ mod tests {
             // regression.
             .any(|line| !line.contains("ffi::"));
         assert!(!called, "the closure-based binding is back");
-    }
-
-    #[test]
-    fn the_polling_deadline_is_longer_than_the_timer_that_checks_it() {
-        // The timer only reads a deadline, so a deadline shorter than the interval
-        // would be a deadline that is always overdue and a timer that does nothing.
-        assert!(RESCAN > TICK, "{RESCAN:?} against {TICK:?}");
-        assert!(
-            RESCAN.as_secs() / TICK.as_secs() >= 4,
-            "a deadline checked twice is a deadline that fires late by half itself"
-        );
     }
 
     #[test]

@@ -35,6 +35,7 @@ ufm-desktop-ipc.workspace = true
 # decoded by one component is not decoded again by the other.
 ufm-thumb.workspace = true
 gtk.workspace = true
+gdk4-wayland = "0.10"
 # The widget set, not just the theme: `adw::Application`, `adw::ApplicationWindow`,
 # `adw::OverlaySplitView`, `adw::Dialog` and `adw::StatusPage` each replace code this
 # crate used to write by hand. It is a hard dependency rather than a feature because

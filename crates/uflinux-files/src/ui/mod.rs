@@ -46,6 +46,7 @@ mod jobs;
 mod openwith;
 mod ops;
 mod panel;
+mod picker;
 mod popup;
 mod preview;
 mod props;
@@ -108,29 +109,30 @@ pub fn run(options: &cli::Ui) -> ExitCode {
     // colour — before the first window is mapped. Building a plain GTK
     // application and constructing `adw::` widgets inside it works, but leaves
     // that initialisation to chance.
-    let app = adw::Application::builder()
-        .application_id(APP_ID)
-        .flags(flags(options))
+    let app = glib::Object::builder::<picker::Application>()
+        .property("application-id", APP_ID)
+        .property("flags", flags(options))
+        // Let requests arriving as the last picker closes reuse this instance.
+        .property("inactivity-timeout", 300u32)
         .build();
     let open_location = gio::SimpleAction::new("open-location", Some(glib::VariantTy::STRING));
-    // The transfer table's queue, before any window exists that could start a copy:
-    // a job that began before the table was listening would have no dialog to grow
-    // into and no queue left to report to once its window closed.
-    app.connect_startup(|_| transfer::install());
     let weak = app.downgrade();
     open_location.connect_activate(move |_, value| {
         if let (Some(app), Some(path)) = (weak.upgrade(), value.and_then(|v| v.str())) {
             css::install();
+            transfer::install();
             window::open(&app.upcast(), &[path.to_string()]);
         }
     });
     app.add_action(&open_location);
     app.connect_activate(|app| {
         css::install();
+        transfer::install();
         window::open(&app.clone().upcast(), &[]);
     });
     app.connect_open(|app, files, _hint| {
         css::install();
+        transfer::install();
         // URIs rather than paths: a location that is not a local directory — an
         // archive, a mount root, `computer://` — still has a URI that says what it
         // is, and `Location::parse` is the one place that knows how to read it.

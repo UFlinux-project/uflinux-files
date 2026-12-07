@@ -50,6 +50,8 @@ pub struct Engine {
     /// or a configuration file that had to be replaced with the defaults.
     note: Mutex<Option<String>>,
     busy: AtomicBool,
+    files_requested: AtomicBool,
+    apps_requested: AtomicBool,
     generation: AtomicU64,
     /// Where to look for `.desktop` files, and which session to filter them by.
     /// Both are constructor arguments rather than ambient state so that a test can
@@ -165,6 +167,8 @@ impl Engine {
             config: Mutex::new(config),
             note: Mutex::new(None),
             busy: AtomicBool::new(false),
+            files_requested: AtomicBool::new(false),
+            apps_requested: AtomicBool::new(false),
             generation: AtomicU64::new(0),
             apps_dirs,
             session,
@@ -221,6 +225,28 @@ impl Engine {
     #[must_use]
     pub fn is_empty(&self) -> bool {
         self.files.num_records() == 0 && self.apps.num_records() == 0
+    }
+
+    pub fn searching(&self, kind: IndexKind) -> bool {
+        self.requested(kind).load(Ordering::Acquire)
+    }
+
+    pub fn request_search(&self, kind: IndexKind) -> Option<Task> {
+        if self.requested(kind).swap(true, Ordering::AcqRel) {
+            return None;
+        }
+        match kind {
+            IndexKind::Files if self.files.num_records() == 0 => Some(Task::all(&self.config())),
+            IndexKind::Apps if self.apps.num_records() == 0 => Some(Task::Apps),
+            _ => None,
+        }
+    }
+
+    fn requested(&self, kind: IndexKind) -> &AtomicBool {
+        match kind {
+            IndexKind::Files => &self.files_requested,
+            IndexKind::Apps => &self.apps_requested,
+        }
     }
 
     /// Where desktop entries are read from, for whoever watches those directories.
