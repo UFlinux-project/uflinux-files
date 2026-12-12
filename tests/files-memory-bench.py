@@ -7,12 +7,14 @@ thing a user would do, and reads `/proc/<pid>/smaps_rollup`. It manufactures not
 a number here is a number that was read, and a scenario it could not run says so in
 the report rather than going quiet.
 
-Six scenarios, one per row of the budget table:
+The scenarios cover these workloads.
 
   provider        `uflinux-files-provider`, asked for its model a hundred times.
   cold-window     a window opened on a 2k-entry folder, measured before interaction.
   warm-window     the same window after the folder has been listed and settled.
-  columns-5k      that window switched to Miller columns over 5k entries.
+  dual-pane       the same folder visible in two panes.
+  ten-tabs        the same folder open in ten independent tabs.
+  columns-5k      a second window showing Miller columns over 5k entries.
   search          `uflinux-searchd` over a large index, idle and then queried.
   desktop-model   the provider holding a 200-item desktop, geometry set and read back.
 
@@ -49,8 +51,8 @@ from pathlib import Path
 # because this script has to run against an installed set of binaries, not a build tree.
 # On both interfaces the bus name and the interface name are the same string, which is
 # why one constant serves as `--dest` and as the prefix of the member.
-FILES_NAME = "org.uflinux.FileManager"
-FILES_OBJECT = "/org/uflinux/FileManager"
+FILES_NAME = "org.uflinux.Files"
+FILES_OBJECT = "/org/uflinux/Files"
 PROVIDER_NAME = "org.uflinux.FileManager.Desktop1"
 PROVIDER_OBJECT = "/org/uflinux/FileManager/Desktop"
 SEARCH_NAME = "org.uflinux.Search1"
@@ -162,7 +164,8 @@ def bus_call(dest, obj, method, body=None):
     argv = ["gdbus", "call", "--session", "--dest", dest, "--object-path", obj,
             "--method", method]
     if body is not None:
-        argv.append(f'"{body}"')
+        # Quote the JSON as a GVariant string without stripping its inner quotes.
+        argv.append(json.dumps(body))
     try:
         done = subprocess.run(argv, capture_output=True, text=True, timeout=60,  # noqa: S603
                               check=False)
@@ -181,7 +184,7 @@ def search_call(member, body):
     return bus_call(SEARCH_NAME, SEARCH_OBJECT, f"{SEARCH_NAME}.{member}", body)
 
 
-def activate(action, target=None):
+def activate(action, target=None, window=1):
     """Fire a window action, the way a click or an accelerator would.
 
     The window exports its actions on the session bus, which is how a scenario drives the
@@ -191,9 +194,9 @@ def activate(action, target=None):
     """
     variant = f"[<{target}>]" if target else "[]"
     argv = ["gdbus", "call", "--session", "--dest", FILES_NAME,
-            "--object-path", f"{FILES_OBJECT}/window/1",
+            "--object-path", f"{FILES_OBJECT}/window/{window}",
             "--method", "org.gtk.Actions.Activate", f'"{action}"', variant, "[]"]
-    subprocess.run(argv, capture_output=True, text=True, timeout=60, check=False)  # noqa: S603
+    subprocess.run(argv, capture_output=True, text=True, timeout=60, check=True)  # noqa: S603
 
 
 def bus_has(name):
@@ -300,7 +303,7 @@ class Bench:
         self.cycles = 10 if quick else self.CYCLES
         self.home = self.root / "home"
         self.desktop = self.home / "Desktop"
-        self.config = self.home / ".config" / "uflinux-files"
+        self.config = self.home / ".config" / "uflinux" / "filemanager"
         for path in (self.home, self.root / "xdg", self.desktop, self.config,
                      self.home / ".local" / "share", self.home / ".cache"):
             path.mkdir(parents=True, exist_ok=True)
@@ -362,7 +365,7 @@ class Bench:
         listed, and starting a second one would measure startup twice and the listing
         once. The caller owns the process and has to stop it.
         """
-        folder = make_tree(self.root / "two-k", 1, 200 if self.quick else 2000)
+        folder = make_tree(self.root / "two-k", 1, 200 if self.quick else 2000) / "d0"
         started = time.monotonic()
         proc = Process([self.binary, folder.as_uri()], self.env(),
                        self.root / "window.log", "window")
@@ -382,6 +385,23 @@ class Bench:
                 sample(settled, settled, fds, first_window_ms=cold_ms),
                 sample(settled, warmed, fds))
 
+    def tabs(self, proc):
+        """Measure the same folder in a pair and in ten independent tabs."""
+        settled = proc.mem()
+        activate("new-tab")
+        activate("split")
+        time.sleep(1)
+        pair = sample(settled, proc.mem(), proc.fds())
+        activate("split")
+        for _ in range(8):
+            activate("new-tab")
+        time.sleep(2)
+        tabs = sample(settled, proc.mem(), proc.fds())
+        for _ in range(9):
+            activate("close")
+        time.sleep(1)
+        return pair, tabs
+
     def columns(self, proc):
         """The window already open, switched to Miller columns over 5k entries.
 
@@ -389,23 +409,23 @@ class Bench:
         nobody opens five thousand folders by hand — and it is the one that would show a
         widget tree being rebuilt rather than reused.
         """
-        folder = make_tree(self.root / "five-k", 1, 300 if self.quick else 5000)
+        folder = make_tree(self.root / "five-k", 1, 300 if self.quick else 5000) / "d0"
         # Hand the folder to the running instance over the bus rather than synthesising a
         # click: a second invocation takes the same path a launcher does.
         subprocess.run([self.binary, folder.as_uri()], env=self.env(),
                        capture_output=True, check=False)  # noqa: S603
         time.sleep(3.0)
         settled = proc.mem()
-        activate("mode", "'columns'")
+        activate("mode", "'columns'", window=2)
         time.sleep(3.0)
         exercised = proc.mem()
         warmed = proc.mem()
         before = proc.fds()
         rounds = max(1, self.cycles // 10)
         for _ in range(rounds):
-            activate("mode", "'list'")
+            activate("mode", "'list'", window=2)
             time.sleep(0.2)
-            activate("mode", "'columns'")
+            activate("mode", "'columns'", window=2)
             time.sleep(0.2)
         return measure(proc, settled, exercised, warmed, before, rounds)
 
@@ -430,6 +450,8 @@ class Bench:
         if not wait_for(lambda: bus_has(SEARCH_NAME), 20):
             proc.stop()
             return skipped("the indexer never took its bus name"), skipped("no bus name")
+
+        search_call("Reindex", '{"method":"reindex"}')
 
         def records():
             """How many documents the daemon says it has, or None while it is writing."""
@@ -503,6 +525,8 @@ class Bench:
         proc, cold, warm = self.window()
         out["cold-window"] = cold
         out["warm-window"] = warm
+        if proc:
+            out["dual-pane"], out["ten-tabs"] = self.tabs(proc)
         out["columns-5k"] = self.columns(proc) if proc else skipped("no window to switch")
         if proc is not None:
             proc.stop()

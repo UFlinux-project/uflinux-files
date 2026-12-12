@@ -217,14 +217,18 @@ const SLOT: &str = "ufm-card-id";
 impl ComputerView {
     #[must_use]
     pub fn new() -> Self {
-        Self::build_view(false)
+        Self::build_view(false, false)
     }
 
     pub fn network() -> Self {
-        Self::build_view(true)
+        Self::build_view(true, false)
     }
 
-    fn build_view(network_only: bool) -> Self {
+    pub(super) fn picker() -> Self {
+        Self::build_view(false, true)
+    }
+
+    fn build_view(network_only: bool, picker: bool) -> Self {
         let flow = gtk::FlowBox::new();
         flow.set_homogeneous(true);
         flow.set_max_children_per_line(6);
@@ -268,7 +272,8 @@ impl ComputerView {
         page.append(&heading);
         let shortcuts = gtk::FlowBox::new();
         shortcuts.set_selection_mode(gtk::SelectionMode::None);
-        shortcuts.set_max_children_per_line(9);
+        shortcuts.set_min_children_per_line(1);
+        shortcuts.set_max_children_per_line(8);
         shortcuts.set_column_spacing(8);
         shortcuts.set_row_spacing(8);
         for (name, icon, location) in [
@@ -324,6 +329,9 @@ impl ComputerView {
                 Location::parse("network://").ok(),
             ),
         ] {
+            if picker && name == "Network" {
+                continue;
+            }
             let Some(location) = location else {
                 continue;
             };
@@ -333,10 +341,11 @@ impl ComputerView {
                 continue;
             }
             let button = gtk::Button::new();
+            button.add_css_class("flat");
             button.add_css_class("ufm-shortcut");
             let box_ = gtk::Box::new(gtk::Orientation::Vertical, 6);
             box_.set_valign(gtk::Align::Center);
-            let image = super::symbolic_image(icon, "folder-symbolic", 48);
+            let image = super::symbolic_image(icon, "folder-symbolic", 32);
             box_.append(&image);
             box_.append(&gtk::Label::new(Some(name)));
             button.set_child(Some(&box_));
@@ -352,6 +361,7 @@ impl ComputerView {
         heading.set_visible(!network_only);
         shortcuts.set_visible(!network_only);
         let connect = gtk::Button::with_label("Connect to Server…");
+        connect.add_css_class("suggested-action");
         connect.set_action_name(Some("win.connect"));
         connect.set_halign(gtk::Align::Start);
         connect.set_visible(network_only);
@@ -362,7 +372,11 @@ impl ComputerView {
         page.append(&heading);
         page.append(&flow);
         let scroll = gtk::ScrolledWindow::new();
-        scroll.set_child(Some(&page));
+        let clamp = adw::Clamp::new();
+        clamp.set_maximum_size(920);
+        clamp.set_tightening_threshold(680);
+        clamp.set_child(Some(&page));
+        scroll.set_child(Some(&clamp));
         scroll.set_hexpand(true);
         scroll.set_vexpand(true);
         Self {
@@ -476,6 +490,7 @@ fn card_id(child: &gtk::FlowBoxChild) -> Option<CardId> {
 fn build(card: &Card, hooks: &Rc<Hooks>) -> gtk::FlowBoxChild {
     let body = gtk::Box::new(gtk::Orientation::Horizontal, 10);
     body.add_css_class("ufm-computer");
+    body.add_css_class("card");
     body.add_css_class("ufm-drive");
     let icon = super::symbolic_image(&card.icon, "drive-harddisk-symbolic", 32);
     icon.set_pixel_size(36);
@@ -520,6 +535,7 @@ fn build(card: &Card, hooks: &Rc<Hooks>) -> gtk::FlowBoxChild {
     }
     let can_mount = card.state == Some("Not mounted");
     if let CardId::Device { path, mountpoint } = &card.id
+        && hooks.on_device.borrow().is_some()
         && (can_mount || mountpoint.is_some())
         && mountpoint
             .as_ref()

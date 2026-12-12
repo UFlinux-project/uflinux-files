@@ -466,6 +466,13 @@ pub fn plan(sources: &[Entry], folder: &Location, transfer: Transfer) -> Plan {
                 .push(format!("{}: not a file on disk.", source.name));
             continue;
         }
+        if transfer == Transfer::Copy && source.kind.is_dir() && folder.is_within(from) {
+            plan.skipped.push(format!(
+                "{}: cannot copy a folder into itself.",
+                source.name
+            ));
+            continue;
+        }
         if transfer == Transfer::Move {
             // Moving a row into the folder it is already in is a no-op that
             // `g_file_move` answers with an error; saying so here is both cheaper
@@ -790,7 +797,7 @@ fn run(
     step: &Step,
     transfer: Transfer,
     brake: &Brake,
-    mut progress: Option<&mut dyn FnMut(u64)>,
+    progress: &mut dyn FnMut(u64, &str, bool),
 ) -> Result<(), String> {
     let from = file(&step.from).ok_or("not a file on disk")?;
     let to = file(&step.to).ok_or("not a file on disk")?;
@@ -799,11 +806,10 @@ fn run(
     } else {
         COPY_FLAGS
     };
-    let mut told = |on: u64| {
+    let label = step.label();
+    let mut told = |on: u64, name: &str, child_finished: bool| {
         brake.wait();
-        if let Some(progress) = progress.as_mut() {
-            progress(on);
-        }
+        progress(on, name, child_finished);
     };
     let result = if transfer == Transfer::Move {
         // `g_file_move` renames where it can and falls back to copy-then-delete
@@ -814,7 +820,7 @@ fn run(
         // have had.
         let one_file = !is_directory(&from, brake);
         let mut told_move: &mut dyn FnMut(i64, i64) =
-            &mut |current: i64, _of: i64| told(u64::try_from(current).unwrap_or(0));
+            &mut |current: i64, _of: i64| told(u64::try_from(current).unwrap_or(0), &label, false);
         from.move_(
             &to,
             flags,
@@ -832,7 +838,7 @@ fn run(
             flags,
             brake,
             Some(&mut |current: i64, _of: i64| {
-                told(u64::try_from(current).unwrap_or(0));
+                told(u64::try_from(current).unwrap_or(0), &label, false);
             }),
         )
     };
@@ -886,7 +892,7 @@ pub(super) fn copy_tree(
     to: &gio::File,
     merge: bool,
     brake: &Brake,
-    emit: &mut dyn FnMut(u64),
+    emit: &mut dyn FnMut(u64, &str, bool),
 ) -> Result<(), glib::Error> {
     match to.make_directory(Some(brake.gio())) {
         Ok(()) => {}
@@ -913,13 +919,20 @@ pub(super) fn copy_tree(
         let source = from.child(&child.name);
         let target = to.child(&child.name);
         let base = written;
+        let name = child.name.to_string_lossy();
         if child.dir {
             let mut below = 0_u64;
-            copy_tree(&source, &target, merge, brake, &mut |on: u64| {
-                below = on;
-                emit(base + on);
-            })?;
-            written = base + below;
+            copy_tree(
+                &source,
+                &target,
+                merge,
+                brake,
+                &mut |on: u64, name, finished| {
+                    below = on;
+                    emit(base.saturating_add(on), name, finished);
+                },
+            )?;
+            written = base.saturating_add(below);
         } else {
             let mut of_this = 0_u64;
             copy_file(
@@ -929,15 +942,15 @@ pub(super) fn copy_tree(
                 brake,
                 Some(&mut |current: i64, _of: i64| {
                     of_this = u64::try_from(current).unwrap_or(0);
-                    emit(base + of_this);
+                    emit(base.saturating_add(of_this), &name, false);
                 }),
             )?;
             // A file with nothing to report — empty, or a copy that never called
             // back — still occupies the size the enumeration gave it, and a bar
             // that ignored those rows would finish short.
-            written = base + of_this.max(child.bytes);
+            written = base.saturating_add(of_this.max(child.bytes));
         }
-        emit(written);
+        emit(written, &name, true);
     }
     Ok(())
 }
@@ -1017,25 +1030,8 @@ pub(crate) fn spawn(handle: &Handle, work: impl FnOnce() -> Outcome + Send + 'st
     }
 }
 
-/// Hand a job to a worker: put it on the table first, then let the worker report
-/// into it and strike it off. The registration happens here rather than at the
-/// call sites so that no operation can start without a row in the strip, which
-/// is the difference between a copy the user can watch and one they can only
-/// hope about.
-///
-/// The [`Brake`] is handed to the worker and kept by the table, so the Cancel
-/// button reaches a worker that is halfway through a directory and watching
-/// nothing else. The [`Reporter`] is the worker's only way to speak about
-/// progress, which is what puts the pause between reports somewhere a caller
-/// cannot forget it.
-/// [`spawn_job`], for an operation that moves bytes rather than doing something to
-/// one row: the job is handed to the transfer table as well, which keeps a queue of
-/// its own so that a dialog can follow the job after the window that started it has
-/// been closed.
-///
-/// The table is told before the worker is started, so that a transfer that finishes
-/// in the time it takes to schedule a thread still reports a beginning, a middle and
-/// an end in that order.
+/// Register with the shared hub before spawning, so even a short job has
+/// ordered start, progress and completion events. The hub outlives the window.
 pub(crate) fn spawn_transfer(
     handle: &Handle,
     jobs: &Jobs,
@@ -1046,49 +1042,56 @@ pub(crate) fn spawn_transfer(
 ) {
     let kind = watch.kind;
     let detail = watch.detail.clone();
-    let keep = watch.keep.clone();
+
     let (id, brake) = jobs.begin(kind, &detail, total, unit);
     jobs.add_brake(id, &brake);
-    let mut reporter = Reporter::new(handle, id);
     let hub = transfer::began(transfer::Began {
         id: id.raw(),
         watch,
         brake: brake.clone(),
         total,
         unit,
-    })
-    .map(|hub| {
-        reporter.also(&hub);
-        (hub, keep)
     });
+    // A closed window no longer drains its queue. Keep a single progress
+    // stream in the hub and send only the final listing refresh to the window.
+    let mut reporter = Reporter::new(hub.as_ref().unwrap_or(handle), id);
+    let failure = hub.clone();
     let worker = handle.clone();
     let spawned = thread::Builder::new()
         .stack_size(256 * 1024)
         .spawn(move || {
             let mut outcome = work(&brake, &mut reporter);
-            if let Some((hub, keep)) = hub.as_ref() {
-                // The record of what was done goes to the table only when the window
-                // that would have offered Undo is gone; while that window lives, its
-                // own job table takes the record from the outcome below, and a second
-                // copy of it would be a second claim on the same kept bytes.
-                let undo = if keep.upgrade().is_some() {
-                    None
+            reporter.flush();
+            if let Some(hub) = hub {
+                let status = if brake.pulled() {
+                    transfer::ResultState::Cancelled
+                } else if outcome.ok {
+                    transfer::ResultState::Completed
+                } else if !outcome.changed.is_empty() {
+                    transfer::ResultState::Partial
                 } else {
-                    outcome.undo.take()
+                    transfer::ResultState::Failed
                 };
                 hub.send(Event::Ended {
                     id: id.raw(),
+                    status,
                     message: outcome.message.clone(),
-                    undo,
+                    undo: outcome.undo.take(),
                 });
             }
             worker.send(Event::JobFinished { id, outcome });
         });
     if spawned.is_err() {
-        handle.send(Event::JobFinished {
-            id,
-            outcome: Outcome::failed("cannot start a worker for this operation."),
-        });
+        let outcome = Outcome::failed("Cannot start a worker for this operation.");
+        if let Some(hub) = failure {
+            hub.send(Event::Ended {
+                id: id.raw(),
+                status: transfer::ResultState::Failed,
+                message: outcome.message.clone(),
+                undo: None,
+            });
+        }
+        handle.send(Event::JobFinished { id, outcome });
     }
 }
 
@@ -1123,7 +1126,7 @@ pub(crate) fn spawn_job(
 ///
 /// A job rather than a plain worker: throwing forty rows at the trash is a
 /// second or two of disk work on a slow filesystem, and the rows go away one at
-/// a time, so the strip can count them out and the Cancel button can leave the
+/// a time, so the transfer list can count them out and the Cancel button can leave the
 /// rest where they are.
 pub fn discard(handle: &Handle, jobs: &Jobs, entries: &[Entry], permanent: bool) {
     let picked = entries.to_vec();
@@ -1291,11 +1294,10 @@ pub fn paste(handle: &Handle, jobs: &Jobs, plan: Plan, transfer: Transfer) {
         });
         return;
     }
-    // What the strip is told before the worker has counted anything: rows, unless
-    // every row is a plain file whose size the listing already carried. The worker
-    // counts the folders and may upgrade the job to bytes, and the strip follows
-    // the reports rather than this first answer.
-    let bytes: Option<u64> = steps.iter().map(|step| step.bytes).sum();
+    // The worker can switch from rows to bytes once it finishes counting folders.
+    let bytes = steps
+        .iter()
+        .try_fold(0_u64, |n, step| n.checked_add(step.bytes?));
     let rows = u64::try_from(steps.len()).ok();
     let (total, unit) = match bytes {
         Some(sum) if sum > 0 => (Some(sum), Unit::Bytes),
@@ -1314,13 +1316,23 @@ pub fn paste(handle: &Handle, jobs: &Jobs, plan: Plan, transfer: Transfer) {
             .map(|folder| folder.display())
             .unwrap_or_default()
     };
+    let source = steps
+        .first()
+        .and_then(|step| step.from.parent())
+        .filter(|dir| {
+            steps
+                .iter()
+                .all(|step| step.from.parent().as_ref() == Some(dir))
+        });
     let watch = transfer::Watch {
+        source: source.as_ref().map(ToString::to_string),
+        destination: steps
+            .first()
+            .and_then(|step| step.to.parent())
+            .map(|loc| loc.to_string()),
         kind,
         detail: count(steps.len()),
-        from: steps
-            .first()
-            .map(|step| folder(&step.from))
-            .unwrap_or_default(),
+        from: source.map_or_else(|| "Multiple folders".into(), |s| s.display()),
         to: steps
             .first()
             .map(|step| folder(&step.to))
@@ -1350,14 +1362,18 @@ fn measure(
     brake: &Brake,
     reporter: &mut Reporter,
     rows_total: u64,
+    nested: &mut u64,
 ) -> Option<u64> {
     if steps.iter().all(|step| step.bytes.is_some()) {
-        return Some(steps.iter().map(|step| step.bytes.unwrap_or(0)).sum());
+        return steps
+            .iter()
+            .try_fold(0_u64, |n, step| n.checked_add(step.bytes?));
     }
     let deadline = Instant::now() + du::SCAN_BUDGET;
     let mut whole = 0_u64;
     let mut counted = 0_u64;
     for step in steps.iter_mut() {
+        brake.wait();
         if brake.pulled() {
             return None;
         }
@@ -1372,6 +1388,7 @@ fn measure(
         let path = step.from.as_path()?;
         let detail = format!("Preparing {}", step.label());
         let tally = du::total_until(path, brake.vfs(), Some(deadline), |so_far| {
+            brake.wait();
             reporter.measured(
                 &detail,
                 whole.saturating_add(so_far.bytes),
@@ -1381,14 +1398,58 @@ fn measure(
                 true,
             );
         });
-        if tally.partial {
+        if tally.partial || tally.unreadable > 0 {
             return None;
         }
         counted += 1;
+        if path.is_dir() {
+            *nested = nested.saturating_add(tally.items());
+        }
         step.bytes = Some(tally.bytes);
         whole = whole.saturating_add(tally.bytes);
     }
     Some(whole)
+}
+
+fn replace_file(
+    step: &Step,
+    transfer: Transfer,
+    brake: &Brake,
+    progress: &mut dyn FnMut(u64, &str, bool),
+) -> Result<(), String> {
+    let path = step.to.as_path().ok_or("Missing destination")?;
+    let parent = path.parent().ok_or("Missing destination directory")?;
+    let temp = tempfile::Builder::new()
+        .prefix(".ufm-")
+        .tempdir_in(parent)
+        .map_err(|e| e.to_string())?;
+    let staged = Step::new(step.from.clone(), Location::file(temp.path().join("data")));
+    run(&staged, transfer, brake, progress)?;
+    let source = file(&staged.to).ok_or("Missing temporary file")?;
+    if let Err(error) = source.move_(
+        &gio::File::for_path(path),
+        gio::FileCopyFlags::NONE,
+        NO_CANCEL,
+        None,
+    ) {
+        if transfer == Transfer::Move
+            && source
+                .move_(
+                    &file(&step.from).unwrap(),
+                    gio::FileCopyFlags::NONE,
+                    NO_CANCEL,
+                    None,
+                )
+                .is_err()
+        {
+            return Err(format!(
+                "{error}. Moved file saved in {}",
+                temp.keep().display()
+            ));
+        }
+        return Err(error.to_string());
+    }
+    Ok(())
 }
 
 /// Walk a resolved plan, reporting each row as it lands. Split out of [`paste`]
@@ -1418,14 +1479,30 @@ fn paste_all(
     // counted inside the budget, rows when one was not. A bar that changed units
     // halfway through would read as a job that had lost weight.
     let rows_total = u64::try_from(steps.len()).unwrap_or(u64::MAX);
-    let (unit, total) = match measure(steps, brake, reporter, rows_total) {
+    let mut nested = 0;
+    let (unit, total) = match measure(steps, brake, reporter, rows_total, &mut nested) {
         Some(bytes) if bytes > 0 => (Unit::Bytes, Some(bytes)),
         _ => (Unit::Rows, Some(rows_total)),
     };
+    let count_children = transfer == Transfer::Copy && unit == Unit::Bytes;
+    let item_total = if count_children {
+        rows_total.saturating_add(nested)
+    } else {
+        rows_total
+    };
+    let mut children_done = 0_u64;
     for step in steps {
+        brake.wait();
         if brake.pulled() {
             stopped = true;
             break;
+        }
+        if step.from == step.to {
+            failures.push(format!(
+                "{}: source and destination are the same",
+                step.label()
+            ));
+            continue;
         }
         // Only a step the user answered by replacing can destroy anything, and
         // the bytes it destroys are the only ones nothing can invent again later.
@@ -1436,33 +1513,49 @@ fn paste_all(
         };
         let base = written;
         let rows = (u64::try_from(done).unwrap_or(u64::MAX), rows_total);
-        let mut told = |on: u64| {
-            reporter.measured(&step.label(), base + on, total, unit, rows, false);
+        let mut told = |on: u64, name: &str, child_finished: bool| {
+            let at = if unit == Unit::Bytes {
+                base.saturating_add(on)
+            } else {
+                rows.0
+            };
+            if count_children && child_finished {
+                children_done = children_done.saturating_add(1);
+            }
+            reporter.measured(
+                name,
+                at,
+                total,
+                unit,
+                (rows.0.saturating_add(children_done), item_total),
+                false,
+            );
         };
-        // Only a byte job can use the row's own count: a row job's total is a
-        // number of rows, and a byte count read against it would say a folder of
-        // four files was 90 % done because the first file was large.
-        let inside: Option<&mut dyn FnMut(u64)> = match unit {
-            Unit::Bytes => Some(&mut told),
-            Unit::Rows => None,
+        told(0, &step.label(), false);
+        // A cancelled direct write can leave a partial file in the original's
+        // place. Stage replacements privately and publish only a finished file.
+        let result = if displaced == Displaced::File {
+            if stash.holds(&step.to) {
+                replace_file(step, transfer, brake, &mut told)
+            } else {
+                Err("Could not safely back up the existing file".into())
+            }
+        } else {
+            run(step, transfer, brake, &mut told)
         };
-        if let Err(message) = run(step, transfer, brake, inside) {
-            // A step the user stopped is not a step that failed; saying so per
-            // row would report one error for every row that was never attempted.
+        if let Err(message) = result {
+            if displaced == Displaced::File {
+                stash.return_it(&step.to);
+            }
             if brake.pulled() {
                 stopped = true;
                 break;
-            }
-            // A step that displaced a row and then failed left the folder short
-            // of a file the paste never actually replaced, so it comes back.
-            if displaced != Displaced::Nothing {
-                stash.return_it(&step.to, brake);
             }
             failures.push(format!("{}: {message}", step.label()));
             continue;
         }
         done += 1;
-        written += step.bytes.unwrap_or(0);
+        written = written.saturating_add(step.bytes.unwrap_or(0));
         // A copy that merged into a folder that was already there cannot have its
         // target deleted again: the folder outlives the copy, and the rows inside
         // it that this paste never wrote belong to whoever put them there.
@@ -1495,7 +1588,7 @@ fn paste_all(
             where_about,
             total,
             unit,
-            (u64::try_from(done).unwrap_or(u64::MAX), rows_total),
+            ((done as u64).saturating_add(children_done), item_total),
             false,
         );
     }
@@ -2276,7 +2369,7 @@ mod tests {
             &gio::File::for_path(&target),
             false,
             &Brake::new(),
-            &mut |_| {},
+            &mut |_, _, _| {},
         )
         .expect("a folder should copy");
         assert_eq!(
@@ -2815,15 +2908,15 @@ mod tests {
                     tx.send(typed).expect("the test is still listening");
                 },
             );
+            let parent = adw::Window::new();
+            parent.present();
+            dialog.present(Some(&parent));
             let body = dialog.child().expect("the dialog's body");
             let text = find(&body, "ufm-prompt-text")
                 .expect("the field is in the prompt")
                 .downcast::<adw::EntryRow>()
                 .expect("the field is an entry row");
             text.set_text("Reports");
-            // The button rather than the entry: activating an entry reaches the
-            // default widget only through the key controller, which needs a
-            // mapped window, and no test here has one.
             find(&body, "ufm-prompt-ok")
                 .expect("the button is in the prompt")
                 .downcast::<gtk::Button>()
@@ -2834,6 +2927,7 @@ mod tests {
                     .expect("the callback ran"),
                 "Reports"
             );
+            parent.close();
         });
     }
 

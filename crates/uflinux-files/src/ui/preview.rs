@@ -32,6 +32,7 @@
 //! reading an icon-sized cache entry would paint a 16 px picture at thirty
 //! times its size, and would look like a rendering bug rather than a cache one.
 
+use adw::prelude::AdwDialogExt;
 use std::cell::{Cell, RefCell};
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -47,7 +48,7 @@ use super::thumb::Pipeline;
 
 /// Large enough for the inspector while keeping a decoded image bounded on a
 /// small window. This remains in the thumbnail cache's large band.
-const EDGE: u32 = 320;
+const EDGE: u32 = 512;
 
 /// How much of a text file is read. A preview is not a pager; the opening
 /// kilobytes say whether this is the file the user was looking for, and reading
@@ -86,6 +87,14 @@ thread_local! {
 #[derive(Debug, Clone)]
 pub struct Preview {
     pop: gtk::Popover,
+}
+
+impl Drop for Preview {
+    fn drop(&mut self) {
+        if self.pop.parent().is_some() {
+            self.pop.unparent();
+        }
+    }
 }
 
 impl Preview {
@@ -209,6 +218,8 @@ fn header(entry: &Entry) -> gtk::Box {
     let title = gtk::Label::new(Some(&entry.name));
     title.set_widget_name("ufm-preview-title");
     title.set_wrap(true);
+    title.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+    title.add_css_class("heading");
     title.set_xalign(0.0);
     title.set_selectable(true);
     names.append(&title);
@@ -226,7 +237,7 @@ fn header(entry: &Entry) -> gtk::Box {
 /// the popover instant on a folder of ten thousand rows.
 fn facts(entry: &Entry) -> gtk::Grid {
     let grid = gtk::Grid::new();
-    grid.set_row_spacing(2);
+    grid.set_row_spacing(8);
     grid.set_column_spacing(12);
     // Zipped with a counter of the right type rather than `enumerate`: the grid
     // wants `i32` coordinates and a preview has a handful of rows, so the range
@@ -262,6 +273,8 @@ fn key_label(text: &str) -> gtk::Label {
 fn value_label(text: &str) -> gtk::Label {
     let label = gtk::Label::new(Some(text));
     label.set_widget_name("ufm-preview-fact");
+    label.set_wrap(true);
+    label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
     label.set_xalign(0.0);
     label.set_selectable(true);
     label
@@ -324,7 +337,7 @@ fn text(window: &gtk::ApplicationWindow, handle: &Handle, entry: &Entry) -> Opti
             window: window.as_ptr() as usize,
         });
     });
-    start(handle, token, &path);
+    start(handle, token, &path, false);
     Some(scroll.upcast())
 }
 
@@ -367,22 +380,73 @@ fn textual(mime: &str) -> bool {
 }
 
 /// Read the head of `path` on a worker and report it as [`Event::Preview`].
-fn start(handle: &Handle, token: u64, path: &Path) {
-    let worker = handle.clone();
-    // `to_path_buf` rather than `clone`: on a `&Path` the latter copies the
-    // reference, which is not something a worker may outlive the popover with.
-    let path = path.to_path_buf();
-    let spawned = std::thread::Builder::new()
-        .stack_size(64 * 1024)
-        .spawn(move || {
-            worker.send(Event::Preview {
-                token,
-                text: head(&path),
-            });
-        });
-    if spawned.is_err() {
-        handle.send(Event::Preview { token, text: None });
+fn start(handle: &Handle, token: u64, path: &Path, folder: bool) {
+    // A window can have one read in flight and one replacement. An obsolete
+    // request never enters the blocking pool after a burst of arrow presses.
+    type Read = (u64, PathBuf, Handle, bool);
+    thread_local! {
+        static READS: RefCell<std::collections::HashMap<usize,Option<Read>>> = RefCell::default();
     }
+    let Some(key) = PENDING.with(|p| {
+        p.borrow()
+            .iter()
+            .find(|r| r.token == token)
+            .map(|r| r.window)
+    }) else {
+        return;
+    };
+    let read = (token, path.to_owned(), handle.clone(), folder);
+    if READS.with(|q| q.borrow_mut().insert(key, Some(read)).is_some()) {
+        return;
+    }
+    glib::spawn_future_local(async move {
+        loop {
+            let next = READS.with(|q| q.borrow_mut().get_mut(&key).and_then(Option::take));
+            let Some((token, path, handle, folder)) = next else {
+                READS.with(|q| q.borrow_mut().remove(&key));
+                break;
+            };
+            if !PENDING.with(|p| p.borrow().iter().any(|r| r.token == token)) {
+                continue;
+            }
+            let text = gio::spawn_blocking(move || {
+                if folder {
+                    folder_summary(&path)
+                } else {
+                    head(&path)
+                }
+            })
+            .await
+            .ok()
+            .flatten();
+            handle.send(Event::Preview { token, text });
+        }
+    });
+}
+
+/// Sample a directory without descending into it or querying child metadata.
+fn folder_summary(path: &Path) -> Option<String> {
+    let mut names = Vec::new();
+    let mut more = false;
+    for (i, item) in std::fs::read_dir(path).ok()?.enumerate() {
+        if i >= 64 || names.len() >= 6 {
+            more = true;
+            break;
+        }
+        let name = item.ok()?.file_name().to_string_lossy().into_owned();
+        if !name.starts_with('.') {
+            names.push(name.replace(['\n', '\r'], " "));
+        }
+    }
+    names.sort_unstable();
+    if more {
+        names.push("…".to_string());
+    }
+    Some(if names.is_empty() {
+        "No visible items".to_string()
+    } else {
+        names.join("\n")
+    })
 }
 
 /// The opening bytes of `path`, decoded, or `None` when there is no text to
@@ -448,9 +512,76 @@ pub struct Inspector {
     root: gtk::Box,
     content: gtk::Box,
     video: RefCell<Option<gtk::Video>>,
+    pending: Rc<RefCell<Option<glib::SourceId>>>,
+    pub scroll: gtk::ScrolledWindow,
+    pub expanded: Cell<bool>,
 }
 
 impl Inspector {
+    pub(super) fn expand(
+        &self,
+        window: &gtk::ApplicationWindow,
+        browser: bool,
+        step: impl Fn(bool) + 'static,
+        closed: impl Fn() + 'static,
+    ) {
+        let preview = self;
+        let step = Rc::new(step);
+        let dialog = adw::Dialog::builder()
+            .title("Preview")
+            .content_width(780)
+            .content_height(640)
+            .build();
+        let toolbar = adw::ToolbarView::new();
+        let bar = adw::HeaderBar::new();
+        for (icon, next) in [("go-previous-symbolic", false), ("go-next-symbolic", true)] {
+            let button = gtk::Button::from_icon_name(icon);
+            button.set_tooltip_text(Some(if next { "Next File" } else { "Previous File" }));
+            let step = step.clone();
+            button.connect_clicked(move |_| step(next));
+            bar.pack_start(&button);
+        }
+        if browser {
+            let menu = gio::Menu::new();
+            for (label, action) in [
+                ("Open", "win.open"),
+                ("Open With…", "win.open-with"),
+                ("Properties", "win.properties"),
+            ] {
+                menu.append(Some(label), Some(action));
+            }
+            bar.pack_end(
+                &gtk::MenuButton::builder()
+                    .icon_name("view-more-symbolic")
+                    .menu_model(&menu)
+                    .build(),
+            );
+        }
+        toolbar.add_top_bar(&bar);
+        preview.widget().remove(&preview.scroll);
+        toolbar.set_content(Some(&preview.scroll));
+        dialog.set_child(Some(&toolbar));
+        let keys = gtk::EventControllerKey::new();
+
+        keys.connect_key_pressed(move |_, key, _, _| {
+            if matches!(key, gtk::gdk::Key::Left | gtk::gdk::Key::Right) {
+                step(key == gtk::gdk::Key::Right);
+                glib::Propagation::Stop
+            } else {
+                glib::Propagation::Proceed
+            }
+        });
+        dialog.add_controller(keys);
+        let root = self.root.clone();
+        let scroll = self.scroll.clone();
+        dialog.connect_closed(move |_| {
+            toolbar.set_content(gtk::Widget::NONE);
+            root.append(&scroll);
+            closed();
+        });
+        dialog.present(Some(window));
+    }
+
     pub fn new() -> Self {
         let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
         root.add_css_class("ufm-inspector");
@@ -462,18 +593,42 @@ impl Inspector {
         title.set_margin_top(14);
         title.set_margin_start(14);
         title.set_margin_bottom(8);
-        root.append(&title);
+        let bar = gtk::Box::new(gtk::Orientation::Horizontal, 4);
+        bar.add_css_class("toolbar");
+        title.set_hexpand(true);
+        title.set_margin_top(0);
+        title.set_margin_bottom(0);
+        bar.append(&title);
+        for (icon, label, action) in [
+            ("view-fullscreen-symbolic", "Expand Preview", "win.expand"),
+            ("window-close-symbolic", "Close Preview", "win.preview"),
+        ] {
+            let button = gtk::Button::from_icon_name(icon);
+            button.set_tooltip_text(Some(label));
+            button.set_action_name(Some(action));
+            bar.append(&button);
+        }
+        root.append(&bar);
         let scroll = gtk::ScrolledWindow::new();
         scroll.set_vexpand(true);
         let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
         content.set_margin_start(14);
         content.set_margin_end(14);
-        scroll.set_child(Some(&content));
+        content.set_margin_top(10);
+        content.set_margin_bottom(16);
+        let clamp = adw::Clamp::new();
+        clamp.set_maximum_size(820);
+        clamp.set_child(Some(&content));
+        scroll.set_policy(gtk::PolicyType::Never, gtk::PolicyType::Automatic);
+        scroll.set_child(Some(&clamp));
         root.append(&scroll);
         let inspector = Self {
             root,
             content,
             video: RefCell::new(None),
+            pending: Default::default(),
+            scroll,
+            expanded: Cell::new(false),
         };
         inspector.placeholder("Select a file to preview");
         inspector
@@ -484,6 +639,9 @@ impl Inspector {
     }
 
     pub fn clear(&self, window: &gtk::ApplicationWindow) {
+        if let Some(id) = self.pending.borrow_mut().take() {
+            id.remove();
+        }
         forget(window);
         if let Some(video) = self.video.borrow_mut().take() {
             if let Some(stream) = video.media_stream() {
@@ -497,7 +655,13 @@ impl Inspector {
     }
 
     fn placeholder(&self, message: &str) {
+        let icon = gtk::Image::from_icon_name("view-reveal-symbolic");
+        icon.set_pixel_size(48);
+        icon.set_margin_top(48);
+        icon.add_css_class("dim-label");
+        self.content.append(&icon);
         let label = gtk::Label::new(Some(message));
+        label.set_justify(gtk::Justification::Center);
         label.add_css_class("dim-label");
         label.set_wrap(true);
         label.set_margin_top(24);
@@ -516,11 +680,94 @@ impl Inspector {
             if entries.is_empty() {
                 self.placeholder("Select a file to preview");
             } else {
-                self.placeholder(&format!("{} items selected", entries.len()));
+                let bytes = entries
+                    .iter()
+                    .filter(|e| !e.kind.is_dir())
+                    .fold(0u64, |sum, e| sum.saturating_add(e.size));
+                self.placeholder(&format!(
+                    "{} items selected · {} in files",
+                    entries.len(),
+                    ufm_core::entry::human_size(bytes)
+                ));
             }
             return;
         };
-        self.content.append(&body(window, handle, thumbs, entry));
+        self.scroll.vadjustment().set_value(0.);
+        self.content.set_spacing(12);
+        self.content.append(&header(entry));
+        let details = gtk::Box::new(gtk::Orientation::Vertical, 8);
+        details.add_css_class("card");
+        let facts = facts(entry);
+        facts.set_margin_start(12);
+        facts.set_margin_end(12);
+        facts.set_margin_top(12);
+        facts.set_margin_bottom(12);
+        details.append(&facts);
+        self.content.append(&details);
+        let content = self.content.downgrade();
+        let entry_copy = entry.clone();
+        let weak = window.downgrade();
+        let handle = handle.clone();
+        let thumbs = thumbs.clone();
+        let pending = self.pending.clone();
+        let id = glib::timeout_add_local_once(std::time::Duration::from_millis(75), move || {
+            pending.borrow_mut().take();
+            let (Some(content), Some(window)) = (content.upgrade(), weak.upgrade()) else {
+                return;
+            };
+            let entry = &entry_copy;
+            if entry.kind == ufm_core::EntryKind::Directory
+                && let Some(path) = entry.location.as_path()
+            {
+                let heading = gtk::Label::new(Some("Contents"));
+                heading.set_xalign(0.);
+                heading.add_css_class("heading");
+                content.append(&heading);
+                let label = value_label("Reading…");
+                content.append(&label);
+                let token = NEXT_TOKEN.with(|next| {
+                    let token = next.get();
+                    next.set(token + 1);
+                    token
+                });
+                PENDING.with(|p| {
+                    p.borrow_mut().push(Pending {
+                        token,
+                        label,
+                        window: window.as_ptr() as usize,
+                    })
+                });
+                start(&handle, token, path, true);
+            } else if let Some(image) = picture(&thumbs, entry) {
+                let frame = gtk::Overlay::new();
+                let pic = gtk::Picture::new();
+                pic.set_can_shrink(true);
+                pic.set_alternative_text(Some(&entry.name));
+                pic.set_height_request(180);
+                image
+                    .bind_property("paintable", &pic, "paintable")
+                    .sync_create()
+                    .build();
+                image.set_visible(false);
+                // Keep the facts in place while decoding. A failed image
+                // leaves a useful file inspector without an empty frame.
+                frame.set_visible(false);
+                let weak_frame = frame.downgrade();
+                pic.connect_paintable_notify(move |pic| {
+                    if let Some(frame) = weak_frame.upgrade() {
+                        frame.set_visible(pic.paintable().is_some());
+                    }
+                });
+                frame.set_vexpand(true);
+                frame.set_child(Some(&pic));
+                frame.add_overlay(&image);
+                content.prepend(&frame);
+            } else if let Some(text) = text(&window, &handle, entry) {
+                text.set_vexpand(true);
+                content.prepend(&text);
+            }
+        });
+        *self.pending.borrow_mut() = Some(id);
         if super::trash::is_stored(&entry.location) {
             let details = gtk::Label::new(None);
             details.set_wrap(true);
@@ -550,7 +797,20 @@ impl Inspector {
             play.set_margin_top(12);
             let video = gtk::Video::new();
             video.set_autoplay(false);
-            video.set_size_request(240, 160);
+            video.set_size_request(180, 160);
+            video.set_vexpand(true);
+            let error = value_label("This media cannot be played here.");
+            error.set_visible(false);
+            self.content.append(&error);
+            video.connect_media_stream_notify(move |video| {
+                if let Some(stream) = video.media_stream() {
+                    let error = error.clone();
+                    error.set_visible(stream.error().is_some());
+                    stream.connect_error_notify(move |stream| {
+                        error.set_visible(stream.error().is_some())
+                    });
+                }
+            });
             video.set_visible(false);
             let source = path.to_path_buf();
             let player = video.clone();
@@ -562,8 +822,8 @@ impl Inspector {
                 }
                 button.set_visible(false);
             });
-            self.content.append(&play);
-            self.content.append(&video);
+            self.content.prepend(&play);
+            self.content.prepend(&video);
             *self.video.borrow_mut() = Some(video);
         }
     }
@@ -685,6 +945,23 @@ mod tests {
     }
 
     #[test]
+    fn folder_summary_is_bounded_and_skips_hidden_children() {
+        let root = tempfile::tempdir().unwrap();
+        std::fs::write(root.path().join(".private"), []).unwrap();
+        assert_eq!(
+            folder_summary(root.path()).as_deref(),
+            Some("No visible items")
+        );
+        for i in 0..15 {
+            std::fs::write(root.path().join(i.to_string()), []).unwrap();
+        }
+        let summary = folder_summary(root.path()).unwrap();
+        assert!(!summary.contains(".private"));
+        assert_eq!(summary.lines().count(), 7);
+        assert!(summary.ends_with('…'));
+    }
+
+    #[test]
     fn a_text_head_is_cut_at_the_cap_and_marked() {
         let dir = tempfile::tempdir().expect("a directory to read from");
         let path = dir.path().join("big.txt");
@@ -771,7 +1048,10 @@ mod tests {
         tk::ui(|| {
             let app = gtk::Application::builder()
                 .application_id("org.uflinux.FileManager.preview.text.test")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
                 .build();
+            app.register(None::<&gio::Cancellable>)
+                .expect("test application");
             let window = gtk::ApplicationWindow::new(&app);
             let preview = Preview::install(&window);
             let thumbs = Pipeline::new();
@@ -805,7 +1085,10 @@ mod tests {
         tk::ui(|| {
             let app = gtk::Application::builder()
                 .application_id("org.uflinux.FileManager.preview.toggle.test")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
                 .build();
+            app.register(None::<&gio::Cancellable>)
+                .expect("test application");
             let window = gtk::ApplicationWindow::new(&app);
             let preview = Preview::install(&window);
             let thumbs = Pipeline::new();

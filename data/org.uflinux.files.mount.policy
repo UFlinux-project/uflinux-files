@@ -18,7 +18,7 @@
   companion rules file narrows it to a local seat, so an ssh session does not
   inherit the ability to mount a filesystem on someone else's desktop. See
   docs/mounts.md for why SMB and NFS are the only protocols that need this at
-  all, and why udisks2 is not an option on UFLinux.
+  all, and why udisks2 is not an option on UFlinux.
 -->
 <policyconfig>
 
@@ -26,7 +26,7 @@
     <description>Mount or unmount a network share or local volume</description>
     <description xml:lang="fr">Monter ou démonter un partage réseau</description>
     <description xml:lang="km">តំឡើង ឬដោះតំឡើងការចែករំលែកបណ្ដាញ</description>
-    <message>UFLinux Files needs administrator authorization to mount a share or local volume.</message>
+    <message>UFlinux Files needs administrator authorization to mount a share or local volume.</message>
     <message xml:lang="fr">Files a besoin d'une autorisation d'administrateur pour monter un partage réseau.</message>
     <message xml:lang="km">កម្មវិធី Files ត្រូវការការអនុម័តពីអ្នកគ្រប់គ្រង ដើម្បីតំឡើងការចែករំលែកបណ្ដាញ។</message>
     <icon_name>org.uflinux.Files</icon_name>

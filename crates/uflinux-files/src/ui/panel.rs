@@ -13,13 +13,9 @@
 //! milliseconds, and it keeps the widget free of a model of its own.
 
 use std::cell::RefCell;
-use std::collections::HashMap;
 use std::path::PathBuf;
 use std::rc::Rc;
 
-// The libadwaita prelude re-exports GTK's, so this one glob covers both the
-// `gtk::` widgets below and the `ActionRowExt`/`PreferencesRowExt` traits the
-// rows need — `set_title` belongs to `AdwPreferencesRow`, not `AdwActionRow`.
 use adw::prelude::*;
 
 use ufm_core::Location;
@@ -149,12 +145,10 @@ impl Place {
             | Self::Videos
             | Self::Folder(_)
             | Self::Bookmark(_) => PanelGroup::Folders,
-            Self::Home
-            | Self::Starred
-            | Self::Recent
-            | Self::Trash
-            | Self::Computer
-            | Self::Network => PanelGroup::System,
+            Self::Home | Self::Starred | Self::Recent | Self::Trash | Self::Computer => {
+                PanelGroup::System
+            }
+            Self::Network => PanelGroup::Network,
             Self::Device { icon, .. } if icon.starts_with("network") => PanelGroup::Network,
             Self::Device { .. } => PanelGroup::Local,
             Self::Mount { .. } => PanelGroup::Network,
@@ -174,7 +168,6 @@ impl Place {
             Self::Home,
             Self::Recent,
             Self::Starred,
-            Self::Network,
             Self::Trash,
         ];
         places.extend(
@@ -204,6 +197,7 @@ impl Place {
     pub fn with_bookmarks(bookmarks: &[Bookmark]) -> Vec<Self> {
         let mut places = Self::standard();
         places.extend(bookmarks.iter().cloned().map(Self::Bookmark));
+        places.push(Self::Network);
         places
     }
 
@@ -279,7 +273,6 @@ type Opened = Rc<dyn Fn(&Place)>;
 /// What the right-click handler needs. The place, the widget the press landed on
 /// and the coordinates inside it — the same three the view's menu is built from,
 /// so the window can point the two menus at the same spot.
-type Context = Rc<dyn Fn(&Place, &gtk::Widget, f64, f64)>;
 
 /// The menu for one sidebar row.
 ///
@@ -406,15 +399,13 @@ pub fn menu_for(place: &Place) -> Vec<MenuRow> {
 struct Shared {
     places: RefCell<Vec<Place>>,
     on_open: RefCell<Option<Opened>>,
-    on_context: RefCell<Option<Context>>,
 }
 
 /// The sidebar.
 pub struct Panel {
-    widget: gtk::ScrolledWindow,
-    list: gtk::ListBox,
+    list: adw::Sidebar,
     shared: Rc<Shared>,
-    usage: RefCell<HashMap<Place, Usage>>,
+
     show_hidden: bool,
     sort: SortKey,
 }
@@ -422,37 +413,28 @@ pub struct Panel {
 impl Panel {
     #[must_use]
     pub fn new() -> Self {
-        let list = gtk::ListBox::new();
-        // libadwaita's own sidebar look: it sets the row radius, height, padding
-        // and every hover and selected state, including a `prefers-contrast`
-        // variant, so the pane needs no rules of its own. The background and the
-        // edge between pane and folder come from `.sidebar-pane`, which
-        // `AdwOverlaySplitView` puts on the scrolled window for us.
-        list.add_css_class("navigation-sidebar");
-        list.set_selection_mode(gtk::SelectionMode::Browse);
-        list.set_show_separators(false);
+        Self::build(true)
+    }
 
-        let widget = gtk::ScrolledWindow::new();
-        widget.set_policy(gtk::PolicyType::Never, gtk::PolicyType::Automatic);
-        widget.set_min_content_width(180);
-        widget.set_max_content_width(320);
-        widget.set_child(Some(&list));
+    pub(super) fn picker() -> Self {
+        Self::build(false)
+    }
 
+    fn build(browser: bool) -> Self {
         let panel = Self {
-            widget,
-            list,
+            list: adw::Sidebar::new(),
             shared: Rc::new(Shared::default()),
-            usage: RefCell::new(HashMap::new()),
+
             show_hidden: false,
             sort: SortKey::default(),
         };
-        panel.wire();
+        panel.wire(browser);
         panel
     }
 
     #[must_use]
-    pub fn widget(&self) -> &gtk::ScrolledWindow {
-        &self.widget
+    pub fn widget(&self) -> &adw::Sidebar {
+        &self.list
     }
 
     /// React to the user choosing a place.
@@ -460,80 +442,74 @@ impl Panel {
         *self.shared.on_open.borrow_mut() = Some(Rc::new(f));
     }
 
-    /// React to a right-click on a place's row. The window owns the menu; the
-    /// panel only says which row was pressed and where the pointer was.
-    pub fn on_context<F: Fn(&Place, &gtk::Widget, f64, f64) + 'static>(&self, f: F) {
-        *self.shared.on_context.borrow_mut() = Some(Rc::new(f));
-    }
-
-    /// Rebuild the list. The order is the caller's, so bookmarks stay where the
-    /// user put them; a separator is inserted wherever the group changes.
-    ///
-    /// Separators rather than headings: the outer widget is a plain
-    /// `gtk::ListBox`, which — unlike `AdwPreferencesGroup` — has no header slot
-    /// to draw a group's title in, and a hand-made heading row was never
-    /// reachable here.
+    /// Keep native rows and their focus when a section changes.
     pub fn set_places(&self, places: Vec<Place>) {
-        if *self.shared.places.borrow() == places {
+        let old = self.shared.places.borrow();
+        if *old == places {
             return;
         }
-        self.list.unselect_all();
-        for child in child_widgets(&self.list) {
-            self.list.remove(&child);
-        }
-        let mut last: Option<PanelGroup> = None;
-        for place in &places {
-            let group = place.group();
-            if last.is_some() && last != Some(group) {
-                let separator = gtk::Separator::new(gtk::Orientation::Horizontal);
-                let row = gtk::ListBoxRow::new();
-                row.set_selectable(false);
-                row.set_activatable(false);
-                // `.navigation-sidebar > row` gives every row a 36px minimum
-                // height, which would turn a group break into a gap wider than a
-                // place. The class exists only to take that back and hand the
-                // spacing to the separator itself, which is what libadwaita's own
-                // `.navigation-sidebar > separator` rule does for a bare one.
-                row.add_css_class("ufm-separator");
-                row.set_child(Some(&separator));
-                self.list.append(&row);
+        let mut start = 0;
+        let mut index = 0;
+        while start < places.len() {
+            let group = places[start].group();
+            let end = start
+                + places[start..]
+                    .iter()
+                    .take_while(|p| p.group() == group)
+                    .count();
+            let section = self.list.section(index).unwrap_or_else(|| {
+                let section = adw::SidebarSection::new();
+                self.list.append(section.clone());
+                section
+            });
+            for (i, p) in places[start..end].iter().enumerate() {
+                let item = section.item(i as u32).unwrap_or_else(|| {
+                    let item = adw::SidebarItem::new(&p.label());
+                    section.append(item.clone());
+                    item
+                });
+                item.set_title(Some(&p.label()));
+                let icon = format!("{}-symbolic", p.icon_name().trim_end_matches("-symbolic"));
+                item.set_icon_name(Some(&icon));
+                item.set_drag_motion_activate(false);
+                item.set_tooltip(Some(&glib::markup_escape_text(&p.label())));
+                if matches!(
+                    p,
+                    Place::Mount {
+                        state: MountState::Stale,
+                        ..
+                    }
+                ) {
+                    item.set_suffix(Some(&gtk::Image::from_icon_name("dialog-warning-symbolic")));
+                } else {
+                    item.set_suffix(gtk::Widget::NONE);
+                }
             }
-            last = Some(group);
-            self.list.append(&self.row(place));
+            while let Some(item) = section.item((end - start) as u32) {
+                section.remove(&item);
+            }
+            start = end;
+            index += 1;
         }
+        while let Some(section) = self.list.section(index) {
+            self.list.remove(&section);
+        }
+        drop(old);
         *self.shared.places.borrow_mut() = places;
     }
 
-    /// Attach usage bars to the rows they describe. A place with no row is
-    /// ignored rather than added: the caller decides what the list contains.
-    pub fn set_usage(&self, usage: Vec<Usage>) {
-        let known: Vec<Place> = self.shared.places.borrow().iter().cloned().collect();
-        let mut map = HashMap::new();
-        for entry in usage {
-            if known.contains(&entry.place) {
-                map.insert(entry.place.clone(), entry);
-            }
-        }
-        *self.usage.borrow_mut() = map;
-    }
-
-    /// Highlight the row that matches, so the sidebar agrees with the view.
     pub fn select(&self, place: &Place) {
-        let places = self.shared.places.borrow();
-        match places
-            .iter()
-            .position(|p| p == place)
-            .and_then(|index| place_row(&self.list, index))
-        {
-            Some(row) => self.list.select_row(Some(&row)),
-            None => self.list.unselect_all(),
-        }
+        self.list.set_selected(
+            self.shared
+                .places
+                .borrow()
+                .iter()
+                .position(|p| p == place)
+                .map_or(gtk::INVALID_LIST_POSITION, |i| i as u32),
+        );
     }
-
-    /// Drop the highlight, for a folder that is nowhere in the list. Keeping the
-    /// old row lit would suggest the sidebar and the view disagree.
     pub fn clear_selection(&self) {
-        self.list.unselect_all();
+        self.list.set_selected(gtk::INVALID_LIST_POSITION);
     }
 
     #[must_use]
@@ -546,115 +522,99 @@ impl Panel {
         !self.show_hidden
     }
 
-    /// One place: an `AdwActionRow`, which is a `GtkListBoxRow` subclass and so
-    /// drops into the panel's plain `gtk::ListBox` unchanged.
-    ///
-    /// The hand-rolled box it replaces existed to put an icon beside a label and
-    /// a caption under them; the row does that with a prefix, a title and a
-    /// subtitle, and gets the ellipsisation, the alignment and the labelling of
-    /// the parts for free.
-    fn row(&self, place: &Place) -> adw::ActionRow {
-        let row = adw::ActionRow::new();
-        row.set_title(&place.label());
-        // One line, ellipsised — what the hand-rolled label did. The row's own
-        // title wraps by default, and a wrapping sidebar row pushes every row
-        // below it down the list.
-        row.set_title_lines(1);
-
-        // Not `set_icon_name`: deprecated since 1.3 in favour of a prefix. The
-        // sidebar is chrome, so the icon follows the symbolic-with-themed-fallback
-        // rule the rest of the chrome uses.
-        row.add_prefix(&super::symbolic_image(
-            place.icon_name(),
-            "folder-symbolic",
-            24,
-        ));
-        if let Place::Device {
-            usage,
-            used_per_mille,
+    fn wire(&self, browser: bool) {
+        let shared = self.shared.clone();
+        self.list.connect_activated(move |_, i| {
+            let place = shared.places.borrow().get(i as usize).cloned();
+            let handler = shared.on_open.borrow().clone();
+            if let (Some(p), Some(handler)) = (place, handler) {
+                handler(&p);
+            }
+        });
+        if !browser {
+            return;
+        }
+        let menu = gio::Menu::new();
+        self.list.set_menu_model(Some(&menu));
+        let shared = self.shared.clone();
+        self.list.connect_setup_menu(move |list, item| {
+            menu.remove_all();
+            let Some(item) = item else { return };
+            let Some(i) =
+                (0..list.items().n_items()).find(|i| list.item(*i).as_ref() == Some(item))
+            else {
+                return;
+            };
+            let Some(place) = shared.places.borrow().get(i as usize).cloned() else {
+                return;
+            };
+            let mut rows = menu_for(&place);
+            if browsable(&place) {
+                for (label, action) in [
+                    ("Open in New Tab", "win.place-tab"),
+                    ("Open in Other Pane", "win.place-split"),
+                ] {
+                    rows.push(MenuRow {
+                        label,
+                        action,
+                        target: Some(place.location().to_string()),
+                    });
+                }
+            }
+            for row in rows {
+                menu.append_item(&row.item());
+            }
+            let weak = list.downgrade();
+            glib::idle_add_local_once(move || {
+                if let Some(list) = weak.upgrade() {
+                    super::popup::show_row_icons(list.upcast_ref());
+                }
+            });
+        });
+        use gtk::gdk::{DragAction, FileList};
+        self.list.setup_drop_target(
+            DragAction::COPY | DragAction::MOVE,
+            &[FileList::static_type()],
+        );
+        let shared = self.shared.clone();
+        self.list.connect_drop(move |list, i, value, action| {
+            let Some(place) = shared.places.borrow().get(i as usize).cloned() else {
+                return false;
+            };
+            if !browsable(&place) || !place.location().is_real() {
+                return false;
+            }
+            let Ok(files) = value.get::<FileList>() else {
+                return false;
+            };
+            let uris: Vec<_> = files.files().iter().map(|f| f.uri().to_string()).collect();
+            gtk::prelude::WidgetExt::activate_action(
+                list,
+                "win.drop-files",
+                Some(
+                    &(
+                        place.location().to_string(),
+                        uris,
+                        action == DragAction::MOVE,
+                    )
+                        .to_variant(),
+                ),
+            )
+            .is_ok()
+        });
+    }
+}
+fn browsable(p: &Place) -> bool {
+    !matches!(
+        p,
+        Place::Device {
+            mountpoint: None,
             ..
-        } = place
-        {
-            if let Some(used) = used_per_mille {
-                let bar = gtk::ProgressBar::new();
-                bar.set_fraction(f64::from(*used) / 1000.0);
-                bar.add_css_class("ufm-usage");
-                row.add_suffix(&bar);
-            }
-            row.set_subtitle(usage);
-            row.set_subtitle_lines(1);
+        } | Place::Mount {
+            state: MountState::Absent | MountState::Stale,
+            ..
         }
-
-        if let Some(usage) = self.usage.borrow().get(place) {
-            row.add_suffix(&usage_bar(usage));
-        }
-
-        // The class goes on the row, not a widget inside it: the code that counts
-        // place rows looks at rows. A class on the box would be invisible to it.
-        row.add_css_class("ufm-place");
-        super::dnd::place(&row, place.location());
-        row.set_activatable(true);
-        // Deliberately no `set_activatable_widget`: that call binds the row's
-        // activatable state to the widget's sensitivity, and the widgets above
-        // are read-only meters. Making them the row's activatable widget would
-        // both grey the row out whenever a bar happened to be insensitive and
-        // move activation onto something that cannot be clicked.
-        //
-        // The row is what a screen reader reaches and activates, so the
-        // place's name has to live on the row itself. A name carried only by
-        // the label inside leaves the list item anonymous: assistive tech
-        // announces "list item" with nothing to say, and an AT client
-        // activating the row activates the label, which does nothing.
-        let name = place.label();
-        row.update_property(&[gtk::accessible::Property::Label(&name)]);
-        row.add_controller(self.context_gesture(place));
-        row
-    }
-
-    /// The right-click gesture for one row.
-    ///
-    /// The place travels with the gesture rather than being looked up by index,
-    /// because the index is a fact about the current rebuild.
-    ///
-    /// The row is deliberately *not* selected on press, unlike a row in the view.
-    /// A view's selection is the user's to move; the sidebar's is a rendering of
-    /// which folder the window is standing in, repainted on every navigation. Lit
-    /// up a row the window did not walk into and the two halves of the window
-    /// disagree about where the user is — which is worse than a menu pointing at a
-    /// row that is not lit, especially as the menu is already pointing at it.
-    fn context_gesture(&self, place: &Place) -> gtk::GestureClick {
-        let gesture = gtk::GestureClick::new();
-        gesture.set_button(3);
-        let shared = Rc::clone(&self.shared);
-        let place = place.clone();
-        gesture.connect_pressed(move |controller, n_press, x, y| {
-            if n_press != 1 {
-                return;
-            }
-            let Some(widget) = controller.widget() else {
-                return;
-            };
-            let handler = shared.on_context.borrow().as_ref().map(Rc::clone);
-            if let Some(handler) = handler {
-                handler(&place, &widget, x, y);
-            }
-        });
-        gesture
-    }
-
-    fn wire(&self) {
-        let shared = Rc::clone(&self.shared);
-        self.list.connect_row_activated(move |list, row| {
-            let Some(index) = row_index(list, row) else {
-                return;
-            };
-            let handler = shared.on_open.borrow().as_ref().map(Rc::clone);
-            let place = shared.places.borrow().get(index).cloned();
-            if let (Some(handler), Some(place)) = (handler, place) {
-                handler(&place);
-            }
-        });
-    }
+    )
 }
 
 impl Default for Panel {
@@ -664,82 +624,6 @@ impl Default for Panel {
 }
 
 /// The usage bar and its caption.
-fn usage_bar(usage: &Usage) -> gtk::Box {
-    let box_ = gtk::Box::new(gtk::Orientation::Vertical, 2);
-    box_.add_css_class("ufm-computer");
-    if let Some(fraction) = usage.fraction() {
-        let bar = gtk::LevelBar::new();
-        bar.set_min_value(0.0);
-        bar.set_max_value(1.0);
-        bar.set_value(fraction);
-        bar.set_hexpand(true);
-        bar.add_css_class("ufm-usage");
-        box_.append(&bar);
-    }
-    let detail = usage.detail();
-    if !detail.is_empty() {
-        let label = gtk::Label::new(Some(&detail));
-        label.add_css_class("ufm-meta");
-        label.set_xalign(0.0);
-        box_.append(&label);
-    }
-    box_
-}
-
-/// The direct children of a container, as widgets.
-///
-/// `observe_children` hands back a model whose item type is `GObject` — GTK
-/// does not type it per container — so `iter::<Widget>` panics on the type
-/// check and the objects have to be downcast one by one instead.
-fn child_widgets(list: &gtk::ListBox) -> Vec<gtk::Widget> {
-    list.observe_children()
-        .snapshot()
-        .into_iter()
-        .filter_map(|object| object.downcast::<gtk::Widget>().ok())
-        .collect()
-}
-
-/// The rows of a `ListBox`, headings included.
-fn child_rows(list: &gtk::ListBox) -> Vec<gtk::ListBoxRow> {
-    child_widgets(list)
-        .into_iter()
-        .filter_map(|widget| widget.downcast::<gtk::ListBoxRow>().ok())
-        .collect()
-}
-
-/// The index of a row among the place rows, counting only rows the panel added.
-/// Headings are rows too, so they have to be skipped — hence counting children
-/// rather than trusting `row.index()`, which counts headings as well.
-fn row_index(list: &gtk::ListBox, row: &gtk::ListBoxRow) -> Option<usize> {
-    let mut places_seen = 0_usize;
-    for child in child_rows(list) {
-        if child.has_css_class("ufm-place") {
-            if child == *row {
-                return Some(places_seen);
-            }
-            places_seen += 1;
-        }
-    }
-    None
-}
-
-/// The inverse of [`row_index`]: the row for a place by its index among the
-/// places. The same reason the two exist separately: there is no arithmetic that
-/// turns one index into the other, because the number of headings depends on how
-/// the places are grouped.
-fn place_row(list: &gtk::ListBox, index: usize) -> Option<gtk::ListBoxRow> {
-    let mut places_seen = 0_usize;
-    for child in child_rows(list) {
-        if child.has_css_class("ufm-place") {
-            if places_seen == index {
-                return Some(child);
-            }
-            places_seen += 1;
-        }
-    }
-    None
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1088,10 +972,7 @@ mod tests {
         tk::ui(|| {
             let panel = Panel::new();
             panel.set_places(vec![Place::Home, Place::Computer, Place::Trash]);
-            let places = child_widgets(&panel.list)
-                .iter()
-                .filter(|child| child.has_css_class("ufm-place"))
-                .count();
+            let places = panel.list.items().n_items();
             assert_eq!(places, 3, "one row per place, headings aside");
         });
     }
@@ -1101,11 +982,8 @@ mod tests {
         tk::ui(|| {
             let panel = Panel::new();
             panel.set_places(vec![Place::Home, Place::Trash]);
-            let row = child_rows(&panel.list)
-                .into_iter()
-                .find(|row| row.has_css_class("ufm-place"))
-                .expect("a place row");
-            assert_eq!(row_index(&panel.list, &row), Some(0));
+            panel.select(&Place::Home);
+            assert_eq!(panel.list.selected(), 0);
         });
     }
 }

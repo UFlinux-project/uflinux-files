@@ -53,7 +53,7 @@ use super::job::{Event, Handle, Queue, ReadId};
 use super::jobs::Jobs;
 use super::openwith;
 use super::ops;
-use super::panel::{self, Panel, Place, Usage};
+use super::panel::{Panel, Place};
 use super::popup::{self, Popup};
 use super::preview::{self, Inspector};
 use super::props;
@@ -66,13 +66,14 @@ use super::view::View;
 use super::watch::Live;
 use super::{trash, undo};
 use crate::runner::{Layout, Report, Runner};
+mod tabs;
+use tabs::Deck;
 
 // The windows this process has open. A window leaves the list when it is
 // closed, which is what frees its widgets and the listing they hold. The list is
 // also how a change to a file two windows share reaches both of them: see
 // [`living`].
 thread_local! {
-    static LAST_NOTICE: RefCell<Option<(String, std::time::Instant)>> = const { RefCell::new(None) };
     static DEVICES: RefCell<Vec<Card>> = const { RefCell::new(Vec::new()) };
     static ATTEMPTED: RefCell<std::collections::HashSet<PathBuf>> = RefCell::new(std::collections::HashSet::new());
     static OPEN: RefCell<Vec<Window>> = const { RefCell::new(Vec::new()) };
@@ -83,6 +84,15 @@ thread_local! {
 /// Cloned out rather than visited in place: the callers repaint widgets, and a
 /// repaint can end with a window closing, which would want to take that window
 /// out of the list while it is still being held.
+fn by_slot(slot: &glib::WeakRef<gtk::Box>) -> Option<Ctx> {
+    let slot = slot.upgrade()?;
+    OPEN.with(|o| {
+        o.borrow()
+            .iter()
+            .find(|t| t.ctx.slot == slot)
+            .map(|t| t.ctx.clone())
+    })
+}
 fn living() -> Vec<Ctx> {
     OPEN.with(|open| {
         open.borrow()
@@ -227,7 +237,6 @@ fn edit_prefs(shared: &Shared, edit: impl FnOnce(&mut Preferences)) {
 /// those is the caller's business, and needs a display.
 struct Followed {
     places: Vec<Place>,
-    usages: Vec<Usage>,
     cards: Vec<Card>,
     current: Option<Location>,
     /// The mount points this window believed were shares and no longer are.
@@ -267,7 +276,6 @@ fn follow_mounts(shared: &Rc<Shared>) -> Followed {
     let now = mount_points(shared);
     Followed {
         places: places(shared),
-        usages: usages(shared),
         cards: card_data(shared),
         current: shared.state.borrow().current.clone(),
         lost: was.into_iter().filter(|path| !now.contains(path)).collect(),
@@ -297,7 +305,6 @@ fn tell_windows_about_mounts() {
         let followed = follow_mounts(&other.shared);
         if let Some(panel) = other.panel.upgrade() {
             panel.set_places(followed.places.clone());
-            panel.set_usage(followed.usages.clone());
         }
         paint_cards(&other, &followed.cards);
         if let Some(location) = followed.current.as_ref() {
@@ -338,44 +345,67 @@ fn shared_state(prefs: Preferences, readers: Arc<Readers>, start: &Location) -> 
     })
 }
 
-/// Open a window showing `urls`, or the home folder when given none.
+/// Open a window showing the requested location or the configured start page.
 ///
 /// Each window starts with the configured default view mode.
 pub fn open(app: &gtk::Application, urls: &[String]) {
     let prefs = Preferences::read();
-    let readers = Arc::new(Readers::with_archive(Box::new(
-        ufm_archive::ArchiveReader::new(),
-    )));
     let start = initial(urls, &prefs);
     let mode = prefs.view_mode;
-    let key = prefs.sort_for(&start);
-
-    // An `AdwWindow` rather than a plain `GtkWindow`: it is what gives the header
-    // bar its rounded corners and the window its style-variant handling. Upcast
-    // immediately, because everything downstream — the `WeakRef`, the action map,
-    // the `open` list, every handler in this file — speaks `gtk::ApplicationWindow`,
-    // and an `AdwApplicationWindow` *is* one. The typed binding is kept alongside
-    // the upcast one because `AdwWindow` replaces `GtkWindow`'s child slot with its
-    // own `content` property, and only the typed binding can reach it.
     let adw_window = adw::ApplicationWindow::new(app);
     let window: gtk::ApplicationWindow = adw_window.clone().upcast();
     window.set_default_size(1080, 680);
-    window.set_title(Some(&start.display()));
+    let deck = Deck::new(&window);
+    let Some(ctx) = add_tab(&deck, start, mode) else {
+        return;
+    };
+    build_content(&ctx, &deck.panel, &deck);
+    adw_window.set_content(Some(&deck.overview));
+    wire_jobs(&ctx);
+    wire_close(&window);
+    deck.install();
+    deck.layout();
+    app.add_window(&window);
+    window.present();
+    if let Some(view) = ctx.view.upgrade() {
+        view.focus_listing();
+    }
+    sweep_on_idle(Rc::downgrade(&ctx.shared));
+    glib::timeout_add_local(Duration::from_secs(2), {
+        let deck = Rc::downgrade(&deck);
+        move || {
+            let Some(deck) = deck.upgrade() else {
+                return glib::ControlFlow::Break;
+            };
+            if let Some(ctx) = deck.active()
+                && living()
+                    .first()
+                    .is_some_and(|first| first.window == ctx.window)
+            {
+                show_cards(&ctx);
+            }
+            glib::ControlFlow::Continue
+        }
+    });
+}
 
-    // One menu per window, built before anything can ask for it. Parenting it to
-    // the window is what lets its rows carry `win.` action names, so a menu row is
-    // greyed out in exactly the places the header menu and the keyboard are greyed
-    // out rather than having a second set of rules of its own.
-    let popup = Popup::install(&window);
-    // The inspector lives beside the folder views and follows their selection.
-    let preview = Rc::new(Inspector::new());
-    preview.widget().set_visible(prefs.preview_visible);
-
-    let panel = Rc::new(Panel::new());
-    // One preview pipeline per window: the worker, the queue and the token table
-    // are per-window state, because a window is the unit that has a viewport.
-    let thumbs = Pipeline::new();
-    thumbs.set_enabled(prefs.thumbnails);
+fn add_tab(deck: &Rc<Deck>, start: Location, mode: ViewMode) -> Option<Ctx> {
+    build_tab(
+        deck,
+        start,
+        mode,
+        gtk::Box::new(gtk::Orientation::Vertical, 0),
+    )
+}
+fn build_tab(deck: &Rc<Deck>, start: Location, mode: ViewMode, slot: gtk::Box) -> Option<Ctx> {
+    let window = deck.window.upgrade()?;
+    let prefs = Preferences::read();
+    let key = prefs.sort_for(&start);
+    let readers = deck.readers.clone();
+    let panel = deck.panel.clone();
+    let thumbs = deck.thumbs.clone();
+    let popup = deck.popup.clone();
+    let preview = deck.preview.clone();
     let view = Rc::new(View::new(key, thumbs.clone()));
     view.set_mode(mode);
     let columns = Rc::new(Columns::new(
@@ -403,13 +433,16 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
     let modes = mode_stack(&view, &columns, &computer, &network, mode);
 
     let ctx = Ctx {
+        deck: Rc::downgrade(deck),
+        slot,
+        caption: gtk::Label::new(None),
         window: window.downgrade(),
         panel: Rc::downgrade(&panel),
         view: Rc::downgrade(&view),
         columns: Rc::clone(&columns),
         computer: Rc::clone(&computer),
         network: Rc::clone(&network),
-        devices_loading: Rc::new(Cell::new(false)),
+        devices_loading: deck.devices_loading.clone(),
         modes,
         address,
         mode: Rc::new(Cell::new(mode)),
@@ -425,9 +458,9 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
         popup: Rc::clone(&popup),
         preview: Rc::clone(&preview),
         // Configured by `build_content`, which is where their neighbours exist.
-        sidebar_split: adw::OverlaySplitView::new(),
-        inspector_split: adw::OverlaySplitView::new(),
-        jobs: Rc::new(Jobs::new()),
+        sidebar_split: deck.sidebar.clone(),
+        inspector_split: deck.inspector.clone(),
+        jobs: deck.jobs.clone(),
         thumbs: thumbs.clone(),
         // Filled in right after the queue, because the answer to a change is a
         // re-read and a re-read needs somewhere to report to.
@@ -443,7 +476,7 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
             // Without the wake-up pipe no listing can ever be delivered, so say
             // so in the terminal rather than showing an empty window forever.
             eprintln!("uflinux-files: cannot set up the listing pipe: {error}");
-            return;
+            return None;
         }
     };
     *ctx.handle.borrow_mut() = Some(queue.handle());
@@ -456,35 +489,25 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
     });
     // Previews travel on the same pipe as listings. A second one would be a
     // second fd source waking the main loop to do the same work.
-    thumbs.set_handle(queue.handle());
     let live = watch_for(&ctx);
     wire_find(&ctx);
-
-    build_content(&ctx, &panel, &view);
-    // The folder filter is one of the header's title pages rather than a widget
-    // `header` can build itself, because it is built from the context and the
-    // context is what holds it. `header` moves it into the title stack.
     let filter = folder_filter(&ctx);
-    *ctx.search.borrow_mut() = Some(filter.clone());
-    // `AdwApplicationWindow` has no titlebar slot — `gtk_window_set_titlebar()` is a
-    // fatal warning on one — so the header bar is a bar of a `AdwToolbarView`
-    // instead. That is also what gives the toolbar its style: a bar above the
-    // content is flat and separated by the theme rather than by anything here.
-    let toolbar = adw::ToolbarView::new();
-    toolbar.add_top_bar(&header(&ctx));
-    toolbar.set_content(Some(&ctx.body));
-    adw_window.set_content(Some(&toolbar));
-
+    *ctx.search.borrow_mut() = Some(filter);
+    deck.headers.add_child(&header(&ctx));
+    build_page(&ctx, &view);
+    ctx.slot.append(&ctx.body);
     panel.set_places(places(&shared));
-    panel.set_usage(usages(&shared));
     wire_handlers(&panel, &view, &columns, &ctx);
     for widget in [
         view.widget().upcast_ref::<gtk::Widget>(),
         columns.widget().upcast_ref::<gtk::Widget>(),
     ] {
         super::dnd::source(widget, {
-            let ctx = ctx.clone();
+            let slot = ctx.slot.downgrade();
             move || {
+                let Some(ctx) = by_slot(&slot) else {
+                    return Vec::new();
+                };
                 if ctx
                     .shared
                     .state
@@ -500,53 +523,16 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
             }
         });
         super::dnd::target(widget, {
-            let ctx = ctx.clone();
-            move || target_folder(&ctx).map(|_| String::new())
+            let slot = ctx.slot.downgrade();
+            move || target_folder(&by_slot(&slot)?).map(|loc| loc.to_string())
         });
     }
 
-    wire_actions(app, &window, &ctx);
-    wire_jobs(&ctx);
-    window.clipboard().connect_changed({
-        let window = window.downgrade();
-        move |clipboard| {
-            clipboard::changed(clipboard);
-            if window.upgrade().is_some() {
-                for ctx in living() {
-                    sync_paste(&ctx);
-                    if let Some(view) = ctx.view.upgrade() {
-                        view.rebind();
-                    }
-                    ctx.columns.rebind();
-                }
-            }
-        }
-    });
-    wire_close(&window);
-    glib::timeout_add_local(Duration::from_secs(2), {
-        let ctx = ctx.clone();
-        move || {
-            if ctx.window.upgrade().is_none() {
-                return glib::ControlFlow::Break;
-            }
-            if living()
-                .first()
-                .is_some_and(|first| first.window == ctx.window)
-            {
-                show_cards(&ctx);
-            }
-            glib::ControlFlow::Continue
-        }
-    });
-
-    app.add_window(&window);
-    window.present();
-    navigate(&ctx, start, false);
-    sweep_on_idle(Rc::downgrade(&shared));
     OPEN.with(|open| {
         open.borrow_mut().push(Window {
             top: window,
-            ctx,
+            _deck: deck.clone(),
+            ctx: ctx.clone(),
             _panel: panel,
             _view: view,
             _columns: columns,
@@ -559,6 +545,9 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
             _preview: preview,
         });
     });
+    deck.attach(&ctx);
+    navigate(&ctx, start, false);
+    Some(ctx)
 }
 
 /// The presentations, in a stack that shows whichever one the preferences say
@@ -652,11 +641,16 @@ fn wire_close(window: &gtk::ApplicationWindow) {
     let weak = window.downgrade();
     window.connect_close_request(move |_window| {
         if let Some(window) = weak.upgrade() {
+            if let Some(deck) = living()
+                .into_iter()
+                .find(|c| c.window == weak)
+                .and_then(|c| c.deck.upgrade())
+            {
+                deck.preview.clear(&window);
+            }
             OPEN.with(|open| {
                 let mut open = open.borrow_mut();
-                if let Some(at) = open.iter().position(|w| w.top == window) {
-                    open.remove(at);
-                }
+                open.retain(|w| w.top != window);
             });
         }
         Propagation::Proceed
@@ -670,41 +664,28 @@ fn wire_close(window: &gtk::ApplicationWindow) {
 /// window's own state, and the columns have to be told to stand aside.
 fn wire_find(ctx: &Ctx) {
     ctx.find.on_reply({
-        let ctx = ctx.clone();
-        move |outcome| match outcome {
-            Outcome::Cleared => restored(&ctx),
-            Outcome::Found(page) => found(&ctx, page),
-            Outcome::Failed(message) => show_banner(&ctx, &message),
+        let slot = ctx.slot.downgrade();
+        move |outcome| {
+            let Some(ctx) = by_slot(&slot) else { return };
+            match outcome {
+                Outcome::Cleared => restored(&ctx),
+                Outcome::Found(page) => found(&ctx, page),
+                Outcome::Failed(message) => show_banner(&ctx, &message),
+            }
         }
     });
 }
 
-/// Tie the job strip to the actions that answer for what it reports.
-///
-/// The strip's Cancel button carries `win.cancel`, and the action is registered
-/// disabled. What is left is the rule connecting the two: the button is sensitive
-/// exactly while something runs, which the table reports rather than the window,
-/// because a job can finish on a worker at any moment and the window has no other
-/// way to notice. `win.undo` is on the same callback for the same reason: an
-/// operation is spent the moment it is undone, and that moment is not one the
-/// window chose.
+/// Synchronize window actions with local jobs and the shared transfer hub.
 fn wire_jobs(ctx: &Ctx) {
     let window = ctx.window.clone();
-    let banner = ctx.banner.downgrade();
     ctx.jobs.on_change(move |status| {
-        if let Some(banner) = banner.upgrade() {
-            // The banner's button is the Undo affordance, so the strip reports
-            // undoability by relabelling it rather than by showing a second widget.
-            banner.set_button_label(if status.undoable { Some("Undo") } else { None });
-        }
         if let Some(window) = window.upgrade() {
             enable(&window, "cancel", status.running);
             enable(&window, "undo", status.undoable);
             enable(&window, "pause", status.running);
             enable(&window, "transfer", status.running);
-            // The switch's state is the brakes', not a flag this window keeps: a pause
-            // started in the transfer dialog has to show up on this strip too, and one
-            // started here has to show up there.
+            // Pause changes in the popover and detail dialogs reach this action too.
             state(&window, "pause", status.paused);
         }
     });
@@ -786,7 +767,7 @@ fn remember_preview_width(prefs: &mut Preferences, px: u32) {
 
 /// The window's body: the error strip, the search bar, the sidebar beside the
 /// presentations, and the status line.
-fn build_content(ctx: &Ctx, panel: &Panel, view: &View) {
+fn build_page(ctx: &Ctx, view: &View) {
     let content = &ctx.body;
     content.append(&ctx.banner);
     for (label, action) in [
@@ -802,12 +783,18 @@ fn build_content(ctx: &Ctx, panel: &Panel, view: &View) {
     ctx.trash_actions.set_margin_start(12);
     ctx.trash_actions.set_visible(false);
     content.append(&ctx.trash_actions);
-    // Directly under the error strip, above everything that moves: a job that
-    // takes long enough to need reporting takes long enough that the user is
-    // looking at the folder it is working on, and a strip that pushed the
-    // listing around as it appeared would be a worse interruption than the one it
-    // reports. It is invisible until a job is registered, so it costs nothing.
-    ctx.jobs.install(content);
+    ctx.caption.add_css_class("heading");
+    ctx.caption.set_margin_top(6);
+    ctx.caption.set_margin_bottom(6);
+    ctx.caption.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
+    ctx.caption.set_visible(false);
+    content.append(&ctx.caption);
+    ctx.modes.set_vexpand(true);
+    content.append(&ctx.modes);
+    content.append(&status_bar(ctx, view));
+}
+fn build_content(ctx: &Ctx, panel: &Panel, deck: &Rc<Deck>) {
+    let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
 
     // The inspector is the right-hand pane, so it is the split's *sidebar* even
     // though it is on the end: `AdwOverlaySplitView` calls the pane that can be
@@ -827,9 +814,21 @@ fn build_content(ctx: &Ctx, panel: &Panel, view: &View) {
     files.set_hexpand(true);
     files.set_vexpand(true);
     files.set_sidebar(Some(ctx.preview.widget()));
-    files.set_content(Some(&ctx.modes));
+    files.set_content(Some(&deck.stage));
     files.set_sidebar_position(gtk::PackType::End);
     files.set_show_sidebar(ctx.preview.widget().is_visible());
+    files.connect_show_sidebar_notify({
+        let deck = ctx.deck.clone();
+        move |split| {
+            if !split.shows_sidebar()
+                && let Some(ctx) = deck.upgrade().and_then(|d| d.active())
+                && !ctx.preview.expanded.get()
+                && let Some(window) = ctx.window.upgrade()
+            {
+                ctx.preview.clear(&window);
+            }
+        }
+    });
     files.set_min_sidebar_width(260.0);
     files.set_max_sidebar_width(640.0);
     // Prefs hold device pixels; the widget's default unit is the font-relative
@@ -845,12 +844,30 @@ fn build_content(ctx: &Ctx, panel: &Panel, view: &View) {
     });
 
     let split = &ctx.sidebar_split;
-    split.set_sidebar(Some(panel.widget()));
-    split.set_content(Some(&ctx.inspector_split));
+    let nav = adw::ToolbarView::new();
+    let bar = adw::HeaderBar::new();
+    bar.set_title_widget(Some(&adw::WindowTitle::new("Files", "")));
+    bar.pack_end(
+        &gtk::MenuButton::builder()
+            .icon_name("open-menu-symbolic")
+            .menu_model(&menu())
+            .tooltip_text("Main Menu")
+            .build(),
+    );
+    nav.add_top_bar(&bar);
+    nav.set_content(Some(panel.widget()));
+    split.set_sidebar(Some(&nav));
+    let toolbar = adw::ToolbarView::new();
+    toolbar.add_top_bar(&deck.headers);
+    toolbar.add_top_bar(&deck.bar);
+    content.append(files);
+    toolbar.set_content(Some(&content));
+    split.set_content(Some(&toolbar));
+    deck.overview.set_child(Some(split));
     split.set_sidebar_position(gtk::PackType::Start);
     split.set_show_sidebar(panel.widget().is_visible());
     split.set_min_sidebar_width(160.0);
-    split.set_max_sidebar_width(400.0);
+    split.set_max_sidebar_width(sidebar_px.clamp(200.0, 400.0));
     split.set_sidebar_width_unit(adw::LengthUnit::Px);
     split.set_sidebar_width_fraction(sidebar_fraction(sidebar_px, 1080.0));
     split.connect_sidebar_width_fraction_notify({
@@ -860,37 +877,16 @@ fn build_content(ctx: &Ctx, panel: &Panel, view: &View) {
             persist_sidebar_width(&shared, split, &pending, 160..=400, remember_sidebar_width);
         }
     });
-    // Collapsing is the widget's own decision to make once it is told the
-    // threshold, but the thresholds here are per-pane (the sidebar gives way at
-    // 700px, the inspector at 960px, because the folder is worth more than the
-    // bookmark list), and a single expression cannot express both. What used to
-    // be ~90 lines of reparenting is these four statements.
-    split.connect_notify_local(Some("width"), {
-        let ctx = ctx.clone();
-        move |split, _| {
-            let width = split.width();
-            if width == 0 {
-                return;
-            }
-            ctx.sidebar_split.set_collapsed(width < 700);
-            ctx.inspector_split.set_collapsed(width < 960);
-        }
-    });
-    // Dragging the window back past the threshold is the moment the pane stops
-    // being a temporary thing and belongs to the layout again, so that is when
-    // the recorded preference is applied — the job the old handler's
-    // "un-overlay" branch was doing.
-    ctx.inspector_split.connect_collapsed_notify({
-        let ctx = ctx.clone();
-        move |_| sync_inspector_shown(&ctx)
-    });
     // A pane drawn over the folder is a temporary thing, so Escape puts it away
     // again. When a split is not collapsed the pane is part of the layout and
     // Escape is the folder view's business, exactly as before.
     let escape = gtk::EventControllerKey::new();
     escape.connect_key_pressed({
-        let ctx = ctx.clone();
+        let deck = ctx.deck.clone();
         move |_, key, _, _| {
+            let Some(ctx) = deck.upgrade().and_then(|d| d.active()) else {
+                return Propagation::Proceed;
+            };
             if key != gtk::gdk::Key::Escape {
                 return Propagation::Proceed;
             }
@@ -921,8 +917,6 @@ fn build_content(ctx: &Ctx, panel: &Panel, view: &View) {
         }
     });
     split.add_controller(escape);
-    content.append(&ctx.sidebar_split);
-    content.append(&status_bar(ctx, view));
 }
 
 /// Whether the inspector belongs on screen for the folder now showing.
@@ -935,6 +929,9 @@ fn build_content(ctx: &Ctx, panel: &Panel, view: &View) {
 /// would throw the inspector over the listing each time, on the way to a folder
 /// where it was never wanted.
 fn sync_inspector_shown(ctx: &Ctx) {
+    if !tabs::active(ctx) {
+        return;
+    }
     let virtual_ = ctx
         .shared
         .state
@@ -965,6 +962,9 @@ fn sync_inspector_shown(ctx: &Ctx) {
 /// components, because they outlive the call that installed them.
 #[derive(Clone)]
 struct Ctx {
+    deck: Weak<Deck>,
+    slot: gtk::Box,
+    caption: gtk::Label,
     window: glib::WeakRef<gtk::ApplicationWindow>,
     panel: Weak<Panel>,
     view: Weak<View>,
@@ -986,7 +986,7 @@ struct Ctx {
     /// The presentation the window is showing, kept beside the stack because a
     /// `gtk::Stack` cannot be asked which of its own pages it was configured for.
     mode: Rc<Cell<ViewMode>>,
-    /// The window's vertical body: error strip, search bar, job strip, the splits,
+    /// The window's vertical body: error strip, search bar, the splits,
     /// status line. The child of the `AdwToolbarView`'s content slot.
     body: gtk::Box,
     /// The header bar, stored rather than fetched from the window: an
@@ -1029,11 +1029,7 @@ struct Ctx {
     /// overlaid" flags all go away with it.
     sidebar_split: adw::OverlaySplitView,
     inspector_split: adw::OverlaySplitView,
-    /// The operations this window has running, and the strip that says so.
-    ///
-    /// `Rc` because the handlers that start a job and the strip's own widgets
-    /// both need it, and `Jobs` is not `Clone` — the table inside is one per
-    /// window, which is also the unit a Cancel button speaks for.
+    /// Local actions and undo for the operations this window started.
     jobs: Rc<Jobs>,
     /// The folders this window has on screen, watched. `None` when the kernel
     /// refused an inotify instance, which leaves the window refreshing on
@@ -1170,8 +1166,8 @@ impl State {
 
 /// Where the user has been. A list with a cursor, not a stack: going back must
 /// not forget the forward half of the trip.
-#[derive(Debug, Default)]
-struct History {
+#[derive(Clone, Debug, Default)]
+pub(super) struct History {
     items: Vec<Location>,
     index: usize,
 }
@@ -1188,7 +1184,7 @@ impl History {
     /// then returns early leaves the cursor where it was — so the window shows
     /// the parent folder while the history believes it shows the child, and
     /// `Back` has nowhere to go from the first entry.
-    fn push(&mut self, location: Location) {
+    pub(super) fn push(&mut self, location: Location) {
         if self
             .items
             .get(self.index)
@@ -1201,30 +1197,31 @@ impl History {
         self.index = self.items.len() - 1;
     }
 
-    fn go_back(&mut self) -> Option<Location> {
+    pub(super) fn go_back(&mut self) -> Option<Location> {
         let next = self.index.checked_sub(1)?;
         self.index = next;
         self.items.get(next).cloned()
     }
 
-    fn go_forward(&mut self) -> Option<Location> {
+    pub(super) fn go_forward(&mut self) -> Option<Location> {
         let next = self.index + 1;
         let location = self.items.get(next).cloned()?;
         self.index = next;
         Some(location)
     }
 
-    fn can_back(&self) -> bool {
+    pub(super) fn can_back(&self) -> bool {
         self.index > 0
     }
 
-    fn can_forward(&self) -> bool {
+    pub(super) fn can_forward(&self) -> bool {
         self.index + 1 < self.items.len()
     }
 }
 
 /// The window, held by [`OPEN`] so that closing it is what frees it.
 struct Window {
+    _deck: Rc<Deck>,
     /// Called `top` rather than `window`: a field named after its own struct
     /// reads as a typo, and clippy says so too.
     top: gtk::ApplicationWindow,
@@ -1314,9 +1311,7 @@ fn navigate(ctx: &Ctx, location: Location, record: bool) {
         .set_visible(location.virtual_dir() == Some(VirtualDir::Trash));
     sync_inspector_shown(ctx);
 
-    if let Some(window) = ctx.window.upgrade() {
-        window.set_title(Some(&location.display()));
-    }
+    tabs::title(ctx, &location);
     set_address(ctx, &location);
     tint_header(ctx, &location, None);
     ctx.banner.set_revealed(false);
@@ -1327,7 +1322,9 @@ fn navigate(ctx: &Ctx, location: Location, record: bool) {
     // A preview left open says what one row of the folder being left was, and a
     // text read in flight belongs to a file that may not be on screen a moment
     // later. Closing it is cheaper than tracking whether it still applies.
-    if let Some(window) = ctx.window.upgrade() {
+    if tabs::active(ctx)
+        && let Some(window) = ctx.window.upgrade()
+    {
         ctx.preview.clear(&window);
     }
     // Results describe a query, not this folder, so they leave when the folder
@@ -1363,16 +1360,28 @@ fn navigate(ctx: &Ctx, location: Location, record: bool) {
     sync_watches(ctx);
 }
 
+// Collections and search results have no column chain. Keep the requested
+// mode in the tab so leaving the collection restores its columns.
+fn flat_mode(mode: ViewMode, child: &str) -> ViewMode {
+    if mode == ViewMode::Columns && child == "view" {
+        ViewMode::List
+    } else {
+        mode
+    }
+}
+
 /// Apply the destination's presentation without recording history or reading it.
 fn show_location(ctx: &Ctx, location: &Location, view: &View) {
     let mode = ctx.mode.get();
     let key = ctx.shared.prefs.borrow().sort_for(location);
-    view.set_mode(mode);
+    let child = presentation(location, mode);
+    view.set_mode(flat_mode(mode, child));
     retitle_view_page(ctx);
     view.resort(key);
     ctx.columns.resort(key);
-    let child = presentation(location, mode);
-    if let Some(window) = ctx.window.upgrade() {
+    if tabs::active(ctx)
+        && let Some(window) = ctx.window.upgrade()
+    {
         if let Some(action) = window
             .lookup_action("mode")
             .and_then(|action| action.downcast::<gio::SimpleAction>().ok())
@@ -1394,6 +1403,9 @@ fn show_location(ctx: &Ctx, location: &Location, view: &View) {
 
 /// Highlight the sidebar row a location belongs to, or clear the highlight.
 fn select_place(ctx: &Ctx, location: &Location) {
+    if !tabs::active(ctx) {
+        return;
+    }
     if let Some(panel) = ctx.panel.upgrade() {
         let mounts = mount_rows(&ctx.shared);
         match place_for(&ctx.shared.bookmark_items(), &mounts, location) {
@@ -1405,9 +1417,14 @@ fn select_place(ctx: &Ctx, location: &Location) {
 
 /// Put the current cards on screen, and the count of them in the status bar.
 fn show_cards(ctx: &Ctx) {
-    paint_cards(ctx, &card_data(&ctx.shared));
+    if matches!(
+        ctx.modes.visible_child_name().as_deref(),
+        Some("computer" | "network")
+    ) {
+        paint_cards(ctx, &card_data(&ctx.shared));
+    }
     if !ctx.devices_loading.replace(true) {
-        if let Some(handle) = ctx.handle.borrow().clone() {
+        if let Some(handle) = ctx.deck.upgrade().map(|d| d.queue.handle()) {
             thread::spawn(move || {
                 handle.send(Event::Devices {
                     cards: devices::discover(),
@@ -1626,6 +1643,7 @@ fn spawn_read(ctx: &Ctx, location: Location, cancel: Cancel, view: &View) {
                 cancel: token.clone(),
                 location: location.clone(),
                 final_entries: Vec::new(),
+                initial_limit: usize::MAX,
             };
             match readers.read_streaming(&location, key, show_hidden, None, &token, &mut sink) {
                 Ok(_) if token.is_cancelled() => {}
@@ -1665,7 +1683,11 @@ fn sync_watches(ctx: &Ctx) {
         return;
     };
     let current = ctx.shared.state.borrow().current.clone();
-    live.sync(current.as_ref(), &ctx.columns.pane_locations());
+    if ctx.deck.upgrade().is_some_and(|d| d.visible(ctx)) {
+        live.sync(current.as_ref(), &ctx.columns.pane_locations());
+    } else {
+        live.sync(None, &[]);
+    }
 }
 
 /// Start watching this window's folders, or explain why nothing will be watched.
@@ -1683,19 +1705,22 @@ fn watch_for(ctx: &Ctx) -> Option<Rc<Live>> {
 
 /// The worker's sink: batches go out as they are read, the sorted listing is
 /// kept for the one `Finished` event.
-struct Sink {
-    handle: Handle,
-    read: ReadId,
-    cancel: Cancel,
-    location: Location,
-    final_entries: Vec<Entry>,
+pub(super) struct Sink {
+    pub(super) handle: Handle,
+    pub(super) read: ReadId,
+    pub(super) cancel: Cancel,
+    pub(super) location: Location,
+    pub(super) final_entries: Vec<Entry>,
+    pub(super) initial_limit: usize,
 }
 
 impl ufm_vfs::ListingSink for Sink {
     fn batch(&mut self, entries: &[Entry]) {
-        if self.cancel.is_cancelled() {
+        if self.cancel.is_cancelled() || self.initial_limit == 0 {
             return;
         }
+        let entries = &entries[..entries.len().min(self.initial_limit)];
+        self.initial_limit -= entries.len();
         self.handle.send(Event::Batch {
             read: self.read,
             location: self.location.clone(),
@@ -1747,11 +1772,13 @@ fn apply(ctx: &Ctx, mut event: Event) {
             if !ctx.shared.state.borrow().accepts(read, &location) {
                 return; // the user moved on while this was read
             }
-            // The store currently holds result rows, and appending folder rows
-            // under them would mix two unrelated listings.
-            if ctx.find.is_open() {
+            // Only stream an initial listing. Refreshes keep the old rows
+            // until the final sorted replacement, including on tab switches.
+            let state = ctx.shared.state.borrow();
+            if ctx.find.is_open() || !state.shown.is_empty() || !state.query.is_empty() {
                 return;
             }
+            drop(state);
             view.push_batch(&entries);
         }
         Event::Finished {
@@ -1772,14 +1799,12 @@ fn apply(ctx: &Ctx, mut event: Event) {
             // A clean read hides the strip, unless an operation asked for a
             // message to stay: the read answering that operation would otherwise
             // eat its own report. See [`Shared::spoken`].
-            match ctx.shared.spoken.borrow().as_deref() {
+            match ctx.shared.spoken.borrow_mut().take().as_deref() {
                 Some(message) => show_banner(ctx, message),
                 None => ctx.banner.set_revealed(false),
             }
             tint_header(ctx, &location, hints.map(|hints| hints.remote));
-            if let Some(panel) = ctx.panel.upgrade() {
-                panel.set_usage(usages(&ctx.shared));
-            }
+
             // Index results are on screen rather than this folder's listing, so
             // the rows go into `shown` and wait there: the folder is still the
             // folder, and putting the bar away should show it without a re-read.
@@ -1832,10 +1857,7 @@ fn apply(ctx: &Ctx, mut event: Event) {
         // process's transfer table, whose queue is not this window's, and a window
         // that heard them would have nothing to paint that the strip has not already
         // painted.
-        Event::Progress { .. }
-        | Event::JobFinished { .. }
-        | Event::Began { .. }
-        | Event::Ended { .. } => {}
+        Event::Progress { .. } | Event::JobFinished { .. } | Event::Ended { .. } => {}
         // Not about a folder, so no location to match against the window: the
         // token says which widget asked, and the pipeline knows whether that
         // widget is still showing the file it asked about.
@@ -1931,7 +1953,9 @@ fn apply(ctx: &Ctx, mut event: Event) {
             mounted,
             open_after,
         } => {
-            show_banner(ctx, &message);
+            if !success {
+                show_banner(ctx, &message);
+            }
             if success {
                 if mounted && open_after {
                     navigate(ctx, Location::file(target.clone()), true);
@@ -2026,9 +2050,7 @@ fn changed(shared: &Rc<Shared>, ctx: &Ctx, paths: &[PathBuf], overflowed: bool) 
 
 /// A file operation finished on a worker.
 ///
-/// The message goes up whatever the outcome: an operation that reported nothing
-/// is indistinguishable from one that is still running, and a banner is the only
-/// place a refusal can be explained without interrupting the window.
+/// Only failures need a banner. Undo stays available from the menu and keyboard.
 ///
 /// The folder on screen is re-read rather than patched. A paste adds rows and a
 /// rename reorders them, so the sorted listing the window keeps would have to be
@@ -2038,7 +2060,7 @@ fn changed(shared: &Rc<Shared>, ctx: &Ctx, paths: &[PathBuf], overflowed: bool) 
 /// read one folder twice.
 fn operated(ctx: &Ctx, outcome: ops::Outcome) {
     for other in living() {
-        if other.window != ctx.window
+        if other.slot != ctx.slot
             && other
                 .shared
                 .state
@@ -2109,16 +2131,16 @@ fn operated(ctx: &Ctx, outcome: ops::Outcome) {
     // read answering that navigation would otherwise hide the report again a
     // moment later. Kept in `spoken` so that the read repainting the folder
     // puts the message back rather than eating it. See [`Shared::spoken`].
-    if !outcome.message.is_empty() {
+    if !outcome.ok && !outcome.message.is_empty() {
         *ctx.shared.spoken.borrow_mut() = Some(outcome.message.clone());
         show_banner(ctx, &outcome.message);
     }
-    // Free space moved, and the sidebar shows free space.
-    if let Some(panel) = ctx.panel.upgrade() {
-        panel.set_usage(usages(&ctx.shared));
+    if matches!(
+        ctx.modes.visible_child_name().as_deref(),
+        Some("computer" | "network")
+    ) {
+        show_cards(ctx);
     }
-    // …and so do the cards, which say the same thing about the same filesystems.
-    show_cards(ctx);
 }
 
 /// A share a card's Disconnect asked to be let go, on a worker.
@@ -2136,17 +2158,16 @@ fn unmounted(ctx: &Ctx, report: Report) {
     // an empty directory, and the folder keeps rows read through a share that is
     // gone and cannot serve them.
     tell_windows_about_mounts();
-    // The window may be standing in the share that left, or in a folder that was
-    // under it. Its listing is now a listing of an empty directory, and the only
-    // honest answer is to say what happened and let the user look.
-    show_banner(ctx, &report.message);
+    if !report.ok {
+        show_banner(ctx, &report.message);
+    }
 }
 
 /// The window and the queue, for the handlers that need both. Either can be gone
 /// by the time a handler runs — a window closes and its queue goes with it — and
 /// a command issued to a window that is already gone has nowhere to be reported.
 fn sink_for(ctx: &Ctx) -> Option<(gtk::ApplicationWindow, Handle)> {
-    let handle = ctx.handle.borrow().clone()?;
+    let handle = ctx.deck.upgrade()?.queue.handle();
     let window = ctx.window.upgrade()?;
     Some((window, handle))
 }
@@ -2195,6 +2216,7 @@ fn found(ctx: &Ctx, page: Found) {
     let filtered = filter(&entries, &ctx.shared.state.borrow().query);
     ctx.shared.state.borrow_mut().results = Some(entries);
     ctx.columns.forget();
+    view.set_mode(flat_mode(ctx.mode.get(), "view"));
     ctx.modes.set_visible_child_name("view");
     view.set_entries(filtered);
     view.set_status(Some(&page.status));
@@ -2434,6 +2456,8 @@ fn places(shared: &Rc<Shared>) -> Vec<Place> {
             }
         }))
     });
+    places.retain(|p| !matches!(p, Place::Network));
+    places.push(Place::Network);
     places.extend(mount_rows(shared));
     places
 }
@@ -2471,33 +2495,6 @@ fn mount_place(runner: &Runner, record: &MountRecord) -> Place {
     }
 }
 
-/// Usage bars for the places that have a filesystem behind them.
-fn usages(shared: &Rc<Shared>) -> Vec<Usage> {
-    let state = shared.state.borrow();
-    let mut usages = Vec::new();
-
-    for record in state.runner.table() {
-        let hints = shared.hints(&record.mountpoint);
-        usages.push(Usage {
-            place: mount_place(&state.runner, record),
-            total: hints.total,
-            free: hints.free,
-        });
-    }
-    usages
-}
-
-/// The sidebar row a location belongs to, so the panel can agree with the view.
-///
-/// The bookmarks are searched before anything else, and by location rather than by
-/// name: a folder the user bookmarked has two candidate rows — none, and the
-/// bookmark — and it is the bookmark that should light up, since that is the row
-/// they put there to get back to it. The mount rows come next, for the same
-/// reason: standing in a share's mount point is standing at that share, and a
-/// sidebar that goes blank there looks like it has lost track of the window.
-///
-/// The mount rows are passed in rather than rebuilt here, so that the comparison
-/// below is against the values the panel was handed — see [`mount_rows`].
 fn place_for(bookmarks: &[Bookmark], mounts: &[Place], location: &Location) -> Option<Place> {
     if let Some(bookmark) = bookmarks
         .iter()
@@ -2516,46 +2513,15 @@ fn place_for(bookmarks: &[Bookmark], mounts: &[Place], location: &Location) -> O
 fn show_banner(ctx: &Ctx, message: &str) {
     ctx.banner.set_title(message);
     ctx.banner.set_revealed(true);
-    if message == "Nothing starred yet" {
-        if let Some(view) = ctx.view.upgrade() {
-            view.set_status(Some(message));
-        }
-        return;
-    }
-    let duplicate = LAST_NOTICE.with(|last| {
-        let mut last = last.borrow_mut();
-        if last.as_ref().is_some_and(|(text, time)| {
-            text == message && time.elapsed() < Duration::from_millis(500)
-        }) {
-            return true;
-        }
-        *last = Some((message.to_string(), std::time::Instant::now()));
-        false
-    });
-    if duplicate {
-        return;
-    }
-    if let Some(app) = ctx.window.upgrade().and_then(|w| w.application()) {
-        let notification = gio::Notification::new("Files");
-        notification.set_body(Some(message));
-        notification.set_icon(&gio::ThemedIcon::new("folder-symbolic"));
-        if let Some(location) = ctx.shared.state.borrow().current.as_ref() {
-            notification.set_default_action_and_target_value(
-                "app.open-location",
-                Some(&location.to_string().to_variant()),
-            );
-        }
-        use std::hash::{Hash, Hasher};
-        let mut hash = std::collections::hash_map::DefaultHasher::new();
-        message.hash(&mut hash);
-        app.send_notification(Some(&format!("notice-{}", hash.finish())), &notification);
-    }
 }
 
 /// Enable or disable the navigation buttons to match the history. GTK disables a
 /// button whose action name resolves to a disabled action, so the buttons need no
 /// reference here.
 fn sync_buttons(ctx: &Ctx) {
+    if !tabs::active(ctx) {
+        return;
+    }
     let Some(window) = ctx.window.upgrade() else {
         return;
     };
@@ -2605,6 +2571,17 @@ fn state(window: &gtk::ApplicationWindow, name: &str, on: bool) {
 fn header(ctx: &Ctx) -> adw::HeaderBar {
     let bar = ctx.header.clone();
     bar.set_show_start_title_buttons(true);
+    let sidebar = gtk::Button::from_icon_name("sidebar-show-symbolic");
+    sidebar.set_action_name(Some("win.sidebar"));
+    sidebar.set_tooltip_text(Some("Toggle Sidebar (F9)"));
+    bar.pack_start(&sidebar);
+    if let Some(deck) = ctx.deck.upgrade() {
+        let tabs = adw::TabButton::new();
+        tabs.set_view(Some(&deck.tabs));
+        tabs.set_action_name(Some("win.overview"));
+        tabs.set_tooltip_text(Some("Show All Tabs"));
+        bar.pack_end(&tabs);
+    }
     bar.set_show_end_title_buttons(true);
     for (name, icon, tip) in [
         ("back", "go-previous-symbolic", "Back"),
@@ -2627,6 +2604,11 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
         .tooltip_text("Main menu")
         .build();
     main_menu.update_property(&[gtk::accessible::Property::Label("Main menu")]);
+    ctx.sidebar_split
+        .bind_property("show-sidebar", &main_menu, "visible")
+        .invert_boolean()
+        .sync_create()
+        .build();
     bar.pack_end(&main_menu);
     // Sort order and the per-folder view options live here rather than in the
     // main menu, where they sat behind four other items.
@@ -2642,27 +2624,6 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
     // nothing here has to be kept in step with the view stack by hand, and the
     // group goes away below 900px, where the header has no width to spare —
     // "View and sort" next to it always offers all three modes.
-    let views = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-    views.add_css_class("linked");
-    for mode in [ViewMode::Grid, ViewMode::List, ViewMode::Columns] {
-        let button = gtk::ToggleButton::new();
-        button.set_icon_name(mode.icon_name());
-        button.set_action_name(Some("win.mode"));
-        button.set_action_target_value(Some(&mode_name(mode).to_variant()));
-        button.set_tooltip_text(Some(mode.label()));
-        button.update_property(&[gtk::accessible::Property::Label(mode.label())]);
-        views.append(&button);
-    }
-    bar.pack_end(&views);
-    watch_width(ctx, {
-        let views = views.downgrade();
-        move |width| {
-            if let Some(views) = views.upgrade() {
-                views.set_visible(width >= 900);
-            }
-        }
-    });
-
     let search_button = gtk::Button::from_icon_name("system-search-symbolic");
     search_button.set_tooltip_text(Some("Search files"));
     search_button.set_action_name(Some("win.find"));
@@ -2673,31 +2634,10 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
     entry.set_max_width_chars(12);
     entry.update_property(&[gtk::accessible::Property::Label("Address")]);
 
-    let edit = gio::SimpleAction::new("location", None);
-    edit.connect_activate({
-        let ctx = ctx.clone();
-        let entry = entry.clone();
-        let title = ctx.title.clone();
-        move |_, _| {
-            // Both fields hide themselves when cleared, and the title stack
-            // follows them, so closing a search brings the address back.
-            ctx.find.clear();
-            if let Some(filter) = ctx.search.borrow().as_ref()
-                && filter.get_visible()
-            {
-                filter.emit_by_name::<()>("stop-search", &[]);
-            }
-            title.set_visible_child_name("address");
-            entry.grab_focus();
-            entry.select_region(0, -1);
-        }
-    });
-    if let Some(window) = ctx.window.upgrade() {
-        window.add_action(&edit);
-    }
     entry.connect_activate({
-        let ctx = ctx.clone();
+        let slot = ctx.slot.downgrade();
         move |entry| {
+            let Some(ctx) = by_slot(&slot) else { return };
             let input = entry.text();
             let input = if input == "~" {
                 paths::home().display().to_string()
@@ -2711,7 +2651,9 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
                     entry.remove_css_class("error");
                     entry.set_tooltip_text(None);
                     navigate(&ctx, location, true);
-                    ctx.modes.child_focus(gtk::DirectionType::TabForward);
+                    if let Some(view) = ctx.view.upgrade() {
+                        view.focus_listing();
+                    }
                 }
                 Err(error) => {
                     entry.add_css_class("error");
@@ -2722,8 +2664,11 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
     });
     let keys = gtk::EventControllerKey::new();
     keys.connect_key_pressed({
-        let ctx = ctx.clone();
+        let slot = ctx.slot.downgrade();
         move |_, key, _, _| {
+            let Some(ctx) = by_slot(&slot) else {
+                return Propagation::Proceed;
+            };
             if key == gtk::gdk::Key::Escape {
                 if let Some(location) = ctx.shared.state.borrow().current.as_ref() {
                     set_address(&ctx, location);
@@ -2741,6 +2686,9 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
     let title = &ctx.title;
     let filter = ctx.search.borrow().clone();
     title.set_hexpand(true);
+    let crumbs = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+    crumbs.add_css_class("linked");
+    title.add_named(&crumbs, Some("crumbs"));
     title.add_named(&entry, Some("address"));
     if let Some(filter) = filter.as_ref() {
         title.add_named(filter, Some("filter"));
@@ -2750,11 +2698,20 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
     // so the widest page has to be measured while it is still on screen. Without
     // this the header narrows every time a search opens.
     let pages: Vec<gtk::Widget> = std::iter::once(entry.upcast_ref::<gtk::Widget>())
-        .chain(filter.as_ref().map(gio::prelude::Cast::upcast_ref::<gtk::Widget>))
-        .chain(std::iter::once(ctx.find.widget().upcast_ref::<gtk::Widget>()))
+        .chain(
+            filter
+                .as_ref()
+                .map(gio::prelude::Cast::upcast_ref::<gtk::Widget>),
+        )
+        .chain(std::iter::once(
+            ctx.find.widget().upcast_ref::<gtk::Widget>(),
+        ))
         .cloned()
         .collect();
-    let shown: Vec<bool> = pages.iter().map(gtk::prelude::WidgetExt::get_visible).collect();
+    let shown: Vec<bool> = pages
+        .iter()
+        .map(gtk::prelude::WidgetExt::get_visible)
+        .collect();
     for page in &pages {
         page.set_visible(true);
     }
@@ -2767,12 +2724,17 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
     for (page, shown) in pages.iter().zip(&shown) {
         page.set_visible(*shown);
     }
-    title.set_visible_child_name("address");
+    title.set_visible_child_name("crumbs");
     // The fields hide themselves — the filter when its search stops, the find
     // bar when it is cleared — and the stack follows them back to the address,
     // so nothing has to remember to switch pages.
     for (widget, name) in [
-        (filter.as_ref().map(gio::prelude::Cast::upcast_ref::<gtk::Widget>), "filter"),
+        (
+            filter
+                .as_ref()
+                .map(gio::prelude::Cast::upcast_ref::<gtk::Widget>),
+            "filter",
+        ),
         (Some(ctx.find.widget().upcast_ref::<gtk::Widget>()), "find"),
     ] {
         let Some(widget) = widget else { continue };
@@ -2785,7 +2747,7 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
             if widget.get_visible() {
                 title.set_visible_child_name(name);
             } else if title.visible_child_name().as_deref() == Some(name) {
-                title.set_visible_child_name("address");
+                title.set_visible_child_name("crumbs");
             }
         });
     }
@@ -2819,8 +2781,9 @@ fn folder_filter(ctx: &Ctx) -> gtk::SearchEntry {
     search.set_width_chars(12);
     search.set_max_width_chars(12);
     search.connect_search_changed({
-        let ctx = ctx.clone();
+        let slot = ctx.slot.downgrade();
         move |entry| {
+            let Some(ctx) = by_slot(&slot) else { return };
             if !entry.get_visible() {
                 return;
             }
@@ -2843,8 +2806,9 @@ fn folder_filter(ctx: &Ctx) -> gtk::SearchEntry {
         }
     });
     search.connect_stop_search({
-        let ctx = ctx.clone();
+        let slot = ctx.slot.downgrade();
         move |entry| {
+            let Some(ctx) = by_slot(&slot) else { return };
             entry.set_text("");
             entry.set_visible(false);
             let shown = ctx.shared.state.borrow().base().to_vec();
@@ -2864,7 +2828,17 @@ fn folder_filter(ctx: &Ctx) -> gtk::SearchEntry {
 fn menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let window = gio::Menu::new();
-    window.append(Some("Hide Sidebar"), Some("win.sidebar"));
+    for (label, action) in [
+        ("New Tab", "win.new-tab"),
+        ("Show All Tabs", "win.overview"),
+        ("Restore Closed Tab", "win.restore-tab"),
+        ("Split View", "win.split"),
+    ] {
+        window.append(Some(label), Some(action));
+    }
+    window.append(Some("Keyboard Shortcuts"), Some("win.shortcuts"));
+    window.append(Some("Undo"), Some("win.undo"));
+    window.append(Some("Sidebar"), Some("win.sidebar"));
     window.append(Some("Preview Pane"), Some("win.preview"));
     let create = gio::Menu::new();
     create.append(Some("New Folder"), Some("win.new-folder"));
@@ -2941,8 +2915,14 @@ fn mode_named(name: &str) -> Option<ViewMode> {
 /// context and reaches the component it writes to through a weak reference.
 fn wire_handlers(panel: &Rc<Panel>, view: &Rc<View>, columns: &Rc<Columns>, ctx: &Ctx) {
     panel.on_open({
-        let ctx = ctx.clone();
+        let deck = ctx.deck.clone();
         move |place| {
+            let Some(ctx) = deck.upgrade().and_then(|d| d.active()) else {
+                return;
+            };
+            if ctx.sidebar_split.is_collapsed() {
+                ctx.sidebar_split.set_show_sidebar(false);
+            }
             if let Place::Device {
                 path,
                 mountpoint: None,
@@ -2956,36 +2936,50 @@ fn wire_handlers(panel: &Rc<Panel>, view: &Rc<View>, columns: &Rc<Columns>, ctx:
         }
     });
     view.on_activate({
-        let ctx = ctx.clone();
-        move |row| activate(&ctx, row)
+        let slot = ctx.slot.downgrade();
+        move |row| {
+            let Some(ctx) = by_slot(&slot) else { return };
+            activate(&ctx, row)
+        }
     });
     view.install_headers({
-        let ctx = ctx.clone();
-        move |sort| resort(&ctx, sort)
+        let slot = ctx.slot.downgrade();
+        move |sort| {
+            let Some(ctx) = by_slot(&slot) else { return };
+            resort(&ctx, sort)
+        }
     });
     // The columns report an `Entry` rather than a row: a pane's rows are its own
     // widgets, and the entry underneath them is the part the window understands.
     columns.on_open({
-        let ctx = ctx.clone();
-        move |entry| activate_entry(&ctx, entry)
+        let slot = ctx.slot.downgrade();
+        move |entry| {
+            let Some(ctx) = by_slot(&slot) else { return };
+            activate_entry(&ctx, entry)
+        }
     });
     columns.on_up({
-        let ctx = ctx.clone();
-        move || go_up(&ctx)
+        let slot = ctx.slot.downgrade();
+        move || {
+            let Some(ctx) = by_slot(&slot) else { return };
+            go_up(&ctx)
+        }
     });
     // Extract is the one command that has to hear about the selection: whether it
     // applies depends on what the row under the keyboard *is*, and moving that row
     // fires no navigation and changes no clipboard.
     view.on_selection({
-        let ctx = ctx.clone();
+        let slot = ctx.slot.downgrade();
         move || {
+            let Some(ctx) = by_slot(&slot) else { return };
             sync_ops(&ctx);
             sync_inspector(&ctx);
         }
     });
     columns.on_selection({
-        let ctx = ctx.clone();
+        let slot = ctx.slot.downgrade();
         move || {
+            let Some(ctx) = by_slot(&slot) else { return };
             sync_ops(&ctx);
             sync_inspector(&ctx);
         }
@@ -2996,58 +2990,53 @@ fn wire_handlers(panel: &Rc<Panel>, view: &Rc<View>, columns: &Rc<Columns>, ctx:
     // [`super::columns::build`] — so the menu is built from the selection like
     // every other command is.
     let on_context = {
-        let ctx = ctx.clone();
+        let slot = ctx.slot.downgrade();
         move |widget: &gtk::Widget, target: popup::Target, x: f64, y: f64| {
+            let Some(ctx) = by_slot(&slot) else { return };
             show_context_menu(&ctx, widget, target, x, y);
         }
     };
     view.on_context(on_context.clone());
     columns.on_context(on_context);
-    // The sidebar answers for itself as well, but only the rows that have anything
-    // to say: [`panel::menu_for`] returns nothing for a derived place, and
-    // [`Popup::show_rows`] opens nothing at all when handed no rows, so a
-    // right-click on `Home` costs one call and shows no popover.
-    //
-    // The row is not selected first, which the view and the panes both do. The
-    // sidebar's selection is a rendering of the folder the window is standing in,
-    // so lighting a row the window did not walk into would leave the sidebar and
-    // the title bar disagreeing about where the user is.
-    panel.on_context({
-        let ctx = ctx.clone();
-        move |place, widget, x, y| {
-            let Some(window) = ctx.window.upgrade() else {
-                return;
-            };
-            ctx.popup
-                .show_rows(&window, &panel::menu_for(place), Some((widget, x, y)));
+    ctx.network.on_open({
+        let slot = ctx.slot.downgrade();
+        move |id| {
+            let Some(ctx) = by_slot(&slot) else { return };
+            open_card(&ctx, id)
         }
     });
-    // The cards answer for themselves rather than through a row: a card names a
-    // folder or a share, and the only two things worth doing with either are
-    // walking into it and letting go of it.
-    ctx.network.on_open({
-        let ctx = ctx.clone();
-        move |id| open_card(&ctx, id)
-    });
     ctx.network.on_unmount({
-        let ctx = ctx.clone();
-        move |id| unmount_card(&ctx, &id)
+        let slot = ctx.slot.downgrade();
+        move |id| {
+            let Some(ctx) = by_slot(&slot) else { return };
+            unmount_card(&ctx, &id)
+        }
     });
     ctx.computer.on_open({
-        let ctx = ctx.clone();
-        move |id| open_card(&ctx, id)
+        let slot = ctx.slot.downgrade();
+        move |id| {
+            let Some(ctx) = by_slot(&slot) else { return };
+            open_card(&ctx, id)
+        }
     });
     ctx.computer.on_shortcut({
-        let ctx = ctx.clone();
-        move |location| navigate(&ctx, location, true)
+        let slot = ctx.slot.downgrade();
+        move |location| {
+            let Some(ctx) = by_slot(&slot) else { return };
+            navigate(&ctx, location, true)
+        }
     });
     ctx.computer.on_device({
-        let ctx = ctx.clone();
-        move |device, mountpoint| device_action(&ctx, device, mountpoint)
+        let slot = ctx.slot.downgrade();
+        move |device, mountpoint| {
+            let Some(ctx) = by_slot(&slot) else { return };
+            device_action(&ctx, device, mountpoint)
+        }
     });
     ctx.computer.on_connect({
-        let ctx = ctx.clone();
+        let slot = ctx.slot.downgrade();
         move || {
+            let Some(ctx) = by_slot(&slot) else { return };
             if let Some(window) = ctx.window.upgrade() {
                 if let Err(error) =
                     gtk::prelude::WidgetExt::activate_action(&window, "win.connect", None)
@@ -3058,8 +3047,11 @@ fn wire_handlers(panel: &Rc<Panel>, view: &Rc<View>, columns: &Rc<Columns>, ctx:
         }
     });
     ctx.computer.on_unmount({
-        let ctx = ctx.clone();
-        move |id| unmount_card(&ctx, &id)
+        let slot = ctx.slot.downgrade();
+        move |id| {
+            let Some(ctx) = by_slot(&slot) else { return };
+            unmount_card(&ctx, &id)
+        }
     });
 }
 
@@ -3243,6 +3235,11 @@ fn wire_actions(app: &gtk::Application, window: &gtk::ApplicationWindow, ctx: &C
     }
     install_accels(app);
     sync_buttons(ctx);
+    enable(window, "undo", ctx.jobs.is_undoable());
+    for name in ["cancel", "pause", "transfer"] {
+        enable(window, name, ctx.jobs.is_running());
+    }
+    state(window, "pause", ctx.jobs.is_paused());
 }
 
 /// The four commands a mount row's menu offers, each about the share the row names
@@ -3384,7 +3381,9 @@ fn forget_share(ctx: &Ctx, id: &str) {
     // nothing was unmounted, so no fact about a filesystem changed, and what is
     // paid for is one `statvfs` each for the places the sidebar shows.
     tell_windows_about_mounts();
-    show_banner(ctx, &report.message);
+    if !report.ok {
+        show_banner(ctx, &report.message);
+    }
 }
 
 /// Flip whether a share connects at login, from the sidebar row that named it.
@@ -3407,25 +3406,12 @@ fn set_share_autostart(ctx: &Ctx, id: &str) {
             .get(id)
             .is_some_and(|record| record.autostart)
     };
-    let changed = {
-        let mut state = ctx.shared.state.borrow_mut();
-        state.runner.set_autostart(id, wanted)
-    };
-    // Repaint either way, and in every window. The rows are built from the table,
-    // so a press that found the share gone — forgotten in another window — has to
-    // drop the row rather than leave it offering a menu for a share that is not
-    // listed.
+    ctx.shared
+        .state
+        .borrow_mut()
+        .runner
+        .set_autostart(id, wanted);
     tell_windows_about_mounts();
-    let message = match (changed, wanted) {
-        (true, true) => "this share will connect at login",
-        (true, false) => "this share will no longer connect at login",
-        // Either the share is not listed or it already said this. Both read as
-        // "nothing changed", which is the honest answer and not a failure: the
-        // state the user asked for is the state the table is in.
-        (false, true) => "this share already connects at login",
-        (false, false) => "this share does not connect at login",
-    };
-    show_banner(ctx, message);
 }
 
 /// Where the window can go: back, forward, up, and a re-read of where we are.
@@ -3491,22 +3477,11 @@ fn nav_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
     // `close` rather than a request: this asks the window to close, which runs the
     // close handler that drops it from `OPEN`, and a handler that came back
     // `Propagation::Stop` would leave the window on screen with no way to say so.
-    let close = gio::SimpleAction::new("close", None);
-    close.connect_activate({
-        let window = ctx.window.clone();
-        move |_action, _parameter| {
-            if let Some(window) = window.upgrade() {
-                window.close();
-            }
-        }
-    });
-
     vec![
         Rc::new(back),
         Rc::new(forward),
         Rc::new(up),
         Rc::new(refresh),
-        Rc::new(close),
     ]
 }
 
@@ -3531,9 +3506,11 @@ fn view_actions(app: &gtk::Application, ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>>
             } else {
                 Location::parse(&destination).ok().filter(Location::is_real)
             };
-            let (Some(folder), Some(window), Some(handle)) =
-                (folder, ctx.window.upgrade(), ctx.handle.borrow().clone())
-            else {
+            let (Some(folder), Some(window), Some(handle)) = (
+                folder,
+                ctx.window.upgrade(),
+                ctx.deck.upgrade().map(|d| d.queue.handle()),
+            ) else {
                 return;
             };
             let readers = ctx.shared.readers.clone();
@@ -3577,7 +3554,7 @@ fn view_actions(app: &gtk::Application, ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>>
     restore.connect_activate({
         let ctx = ctx.clone();
         move |_, _| {
-            let Some(handle) = ctx.handle.borrow().clone() else {
+            let Some(handle) = ctx.deck.upgrade().map(|d| d.queue.handle()) else {
                 return;
             };
             let picked = targets(&ctx);
@@ -3675,10 +3652,16 @@ fn view_actions(app: &gtk::Application, ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>>
             edit_prefs(&ctx.shared, |prefs| prefs.thumbnails = on);
             action.set_state(&on.to_variant());
             ctx.thumbs.set_enabled(on);
-            if let Some(view) = ctx.view.upgrade() {
-                view.rebind();
+            for tab in living().into_iter().filter(|tab| tab.window == ctx.window) {
+                tab.shared.prefs.borrow_mut().thumbnails = on;
+                if tab.deck.upgrade().is_some_and(|deck| deck.visible(&tab))
+                    && let Some(view) = tab.view.upgrade()
+                {
+                    view.rebind();
+                }
+                tab.columns.rebind();
             }
-            ctx.columns.rebind();
+            sync_inspector(&ctx);
         }
     });
 
@@ -3695,8 +3678,10 @@ fn view_actions(app: &gtk::Application, ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>>
     connect_server.connect_activate({
         let ctx = ctx.clone();
         move |_action, _parameter| {
-            let (Some(window), Some(handle)) = (ctx.window.upgrade(), ctx.handle.borrow().clone())
-            else {
+            let (Some(window), Some(handle)) = (
+                ctx.window.upgrade(),
+                ctx.deck.upgrade().map(|d| d.queue.handle()),
+            ) else {
                 return;
             };
             connect::open(&window, &handle);
@@ -3718,12 +3703,7 @@ fn mode_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
     let mode = gio::SimpleAction::new_stateful(
         "mode",
         Some(glib::VariantTy::STRING),
-        &mode_name(
-            ctx.view
-                .upgrade()
-                .map_or(ViewMode::Grid, |view| view.mode()),
-        )
-        .to_variant(),
+        &mode_name(ctx.mode.get()).to_variant(),
     );
     mode.connect_activate({
         let ctx = ctx.clone();
@@ -3737,10 +3717,6 @@ fn mode_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
             ctx.mode.set(mode);
             let columns = mode == ViewMode::Columns;
             let was_columns = columns_on(&ctx);
-            if let Some(view) = ctx.view.upgrade() {
-                view.set_mode(mode);
-            }
-            retitle_view_page(&ctx);
             let here = ctx.shared.state.borrow().current.clone();
             let child = here.as_ref().map_or_else(
                 || if columns { "columns" } else { "view" },
@@ -3751,6 +3727,10 @@ fn mode_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
             } else {
                 child
             };
+            if let Some(view) = ctx.view.upgrade() {
+                view.set_mode(flat_mode(mode, child));
+            }
+            retitle_view_page(&ctx);
             ctx.modes.set_visible_child_name(child);
             if child != "columns" {
                 ctx.columns.forget();
@@ -3896,7 +3876,7 @@ fn op_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
     unpack.connect_activate({
         let ctx = ctx.clone();
         move |_action, _parameter| {
-            let Some(handle) = ctx.handle.borrow().clone() else {
+            let Some(handle) = ctx.deck.upgrade().map(|d| d.queue.handle()) else {
                 return;
             };
             let Some(container) = extract_target(&ctx) else {
@@ -3925,15 +3905,8 @@ fn op_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
     // See [`undo_action`].
     let undo = undo_action(ctx);
 
-    // The strip's pause switch, and the transfer dialog's Pause button. Stateful
-    // rather than plain because the two widgets are views of one answer, and the
-    // answer is held by the brakes rather than remembered by either widget: the table's
-    // change callback states it, exactly as it enables `cancel` beside it.
-    let pause = gio::SimpleAction::new_stateful(
-        "pause",
-        Some(glib::VariantTy::BOOLEAN),
-        &false.to_variant(),
-    );
+    // The shared brakes hold the state across all transfer controls.
+    let pause = gio::SimpleAction::new_stateful("pause", None, &false.to_variant());
     pause.set_enabled(false);
     pause.connect_change_state({
         let jobs = Rc::clone(&ctx.jobs);
@@ -3943,10 +3916,7 @@ fn op_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
             action.set_state(&held.to_variant());
         }
     });
-    // The transfer dialog, named by the id of the job the strip is describing. The
-    // dialog belongs to the process rather than to this window, so this action is the
-    // door back to a copy this window started — or to one that outlived it and is being
-    // watched by a window that did not start it.
+    // Transfer ids remain valid across windows.
     let details = gio::SimpleAction::new("transfer", Some(glib::VariantTy::UINT64));
     details.set_enabled(false);
     details.connect_activate(|_action, value| {
@@ -4116,7 +4086,7 @@ fn undo_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
     undo.connect_activate({
         let ctx = ctx.clone();
         move |_action, _parameter| {
-            let Some(handle) = ctx.handle.borrow().clone() else {
+            let Some(handle) = ctx.deck.upgrade().map(|d| d.queue.handle()) else {
                 return;
             };
             undo::undo(&handle, &ctx.jobs);
@@ -4187,6 +4157,9 @@ fn in_trash(ctx: &Ctx) -> bool {
 }
 
 fn sync_ops(ctx: &Ctx) {
+    if !tabs::active(ctx) {
+        return;
+    }
     if let Some(window) = ctx.window.upgrade() {
         let in_trash = ctx
             .shared
@@ -4213,6 +4186,19 @@ fn sync_ops(ctx: &Ctx) {
         enable(&window, "delete", local_selection);
         enable(&window, "cut", !in_trash && local_selection);
         enable(&window, "copy", local_selection);
+        let other = ctx
+            .deck
+            .upgrade()
+            .and_then(|d| d.other(ctx))
+            .and_then(|c| target_folder(&c));
+        for name in ["copy-other", "move-other"] {
+            enable(
+                &window,
+                name,
+                local_selection && !in_trash && other.as_ref().is_some_and(Location::is_real),
+            );
+        }
+        enable(&window, "expand", picked.len() == 1);
         enable(
             &window,
             "new-folder",
@@ -4234,6 +4220,9 @@ fn sync_ops(ctx: &Ctx) {
 /// for another. So the command needs a real folder — `computer://` and the two
 /// collections are not places a later window can be pointed at.
 fn sync_bookmark(ctx: &Ctx) {
+    if !tabs::active(ctx) {
+        return;
+    }
     let Some(window) = ctx.window.upgrade() else {
         return;
     };
@@ -4272,7 +4261,7 @@ fn bookmark_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
             let name = folder
                 .file_name()
                 .map_or_else(|| folder.display(), ToString::to_string);
-            let Some(message) = edit_bookmarks(&ctx.shared, |bookmarks| {
+            let Some(_) = edit_bookmarks(&ctx.shared, |bookmarks| {
                 let message = if bookmarks.find(&folder).is_some() {
                     bookmarks.remove(&folder);
                     format!("Bookmark removed for {name}")
@@ -4289,7 +4278,6 @@ fn bookmark_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
             }) else {
                 return;
             };
-            show_banner(&ctx, &message);
         }
     });
     Rc::new(action)
@@ -4359,10 +4347,9 @@ fn rename_bookmark_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
                         .rename(&location, Some(typed))
                         .then_some("Bookmark renamed")
                 });
-                show_banner(
-                    &worker,
-                    renamed.unwrap_or("That bookmark is no longer in the sidebar"),
-                );
+                if renamed.is_none() {
+                    show_banner(&worker, "That bookmark is no longer in the sidebar");
+                }
             });
         }
     });
@@ -4384,7 +4371,7 @@ fn shift_bookmark_action(name: &'static str, up: bool, ctx: &Ctx) -> Rc<gio::Sim
             let Some(location) = bookmark_named(parameter) else {
                 return;
             };
-            let Some(message) = edit_bookmarks(&ctx.shared, |bookmarks| {
+            let Some(_) = edit_bookmarks(&ctx.shared, |bookmarks| {
                 let at = bookmarks.find(&location)?;
                 let name = bookmarks.items[at].display();
                 let to = if up {
@@ -4398,7 +4385,6 @@ fn shift_bookmark_action(name: &'static str, up: bool, ctx: &Ctx) -> Rc<gio::Sim
             }) else {
                 return;
             };
-            show_banner(&ctx, &message);
         }
     });
     Rc::new(action)
@@ -4418,7 +4404,7 @@ fn remove_bookmark_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
             let Some(location) = bookmark_named(parameter) else {
                 return;
             };
-            let Some(message) = edit_bookmarks(&ctx.shared, |bookmarks| {
+            let Some(_) = edit_bookmarks(&ctx.shared, |bookmarks| {
                 // Already gone — removed in another window while this menu was open.
                 // Nothing to write, and no message claiming a row was taken out.
                 let at = bookmarks.find(&location)?;
@@ -4428,7 +4414,6 @@ fn remove_bookmark_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
             }) else {
                 return;
             };
-            show_banner(&ctx, &message);
         }
     });
     Rc::new(action)
@@ -4450,7 +4435,6 @@ fn remove_bookmark_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
 fn repaint_places(ctx: &Ctx) {
     if let Some(panel) = ctx.panel.upgrade() {
         panel.set_places(places(&ctx.shared));
-        panel.set_usage(usages(&ctx.shared));
     }
     let current = ctx.shared.state.borrow().current.clone();
     if let Some(location) = current {
@@ -4461,9 +4445,11 @@ fn repaint_places(ctx: &Ctx) {
 
 /// Enable or disable the star. Any row can be starred, and any number of them
 /// together, so the condition is the simplest of the row commands: there has to
-/// be a row. Starring the folder in the title bar is what the sidebar row and
-/// <kbd>Ctrl</kbd>T are for instead.
+/// be a row.
 fn sync_star(ctx: &Ctx) {
+    if !tabs::active(ctx) {
+        return;
+    }
     let Some(window) = ctx.window.upgrade() else {
         return;
     };
@@ -4494,10 +4480,18 @@ fn sync_preview(ctx: &Ctx) {
 }
 
 fn sync_inspector(ctx: &Ctx) {
-    if !ctx.preview.widget().is_visible() {
+    if !tabs::active(ctx) {
         return;
     }
-    let (Some(window), Some(handle)) = (ctx.window.upgrade(), ctx.handle.borrow().clone()) else {
+    if !ctx.preview.expanded.get()
+        && (!ctx.preview.widget().is_visible() || !ctx.inspector_split.shows_sidebar())
+    {
+        return;
+    }
+    let (Some(window), Some(handle)) = (
+        ctx.window.upgrade(),
+        ctx.deck.upgrade().map(|d| d.queue.handle()),
+    ) else {
         return;
     };
     ctx.preview
@@ -4549,7 +4543,7 @@ fn discard_action(name: &'static str, permanent: bool, ctx: &Ctx) -> Rc<gio::Sim
     action.connect_activate({
         let ctx = ctx.clone();
         move |_action, _parameter| {
-            let Some(handle) = ctx.handle.borrow().clone() else {
+            let Some(handle) = ctx.deck.upgrade().map(|d| d.queue.handle()) else {
                 return;
             };
             let picked = if name == "empty-trash" {
@@ -4616,6 +4610,9 @@ fn pickup_action(name: &'static str, transfer: ops::Transfer, ctx: &Ctx) -> Rc<g
 /// the menu is where a user looks for the command that is missing, and a
 /// greyed-out row explains itself where an absent one does not.
 fn sync_paste(ctx: &Ctx) {
+    if !tabs::active(ctx) {
+        return;
+    }
     let Some(window) = ctx.window.upgrade() else {
         return;
     };
@@ -4645,6 +4642,19 @@ fn can_paste(ctx: &Ctx) -> bool {
 /// a menu of edits only. `context-menu` is the keyboard's and the test harness's
 /// way of opening the same popover without a pointer to follow.
 fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
+    let send = gio::SimpleAction::new("send-bluetooth", None);
+    send.connect_activate({
+        let ctx = ctx.clone();
+        move |_, _| {
+            let entries = targets(&ctx);
+            let Some(paths) = bluetooth_paths(&entries) else { return };
+            let mut args = vec![std::ffi::OsStr::new("uflinux-settings"), std::ffi::OsStr::new("--bluetooth-send")];
+            args.extend(paths.iter().map(|p| p.as_os_str()));
+            if let Err(error) = gio::Subprocess::newv(&args, gio::SubprocessFlags::NONE) {
+                show_banner(&ctx, &error.to_string());
+            }
+        }
+    });
     let open = gio::SimpleAction::new("open", None);
     open.connect_activate({
         let ctx = ctx.clone();
@@ -4687,7 +4697,7 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
             {
                 return;
             }
-            let visible = !ctx.preview.widget().is_visible();
+            let visible = !ctx.inspector_split.shows_sidebar();
             ctx.preview.widget().set_visible(visible);
             ctx.inspector_split.set_show_sidebar(visible);
             // Both panes overlaid means the two of them would cover the folder
@@ -4698,6 +4708,9 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
                 ctx.sidebar_split.set_show_sidebar(false);
             }
             edit_prefs(&ctx.shared, |prefs| prefs.preview_visible = visible);
+            for tab in living().into_iter().filter(|tab| tab.window == ctx.window) {
+                tab.shared.prefs.borrow_mut().preview_visible = visible;
+            }
             if visible {
                 sync_inspector(&ctx);
             } else if let Some(window) = ctx.window.upgrade() {
@@ -4766,6 +4779,7 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
         }
     });
     vec![
+        Rc::new(send),
         Rc::new(open),
         Rc::new(menu),
         Rc::new(preview),
@@ -4773,6 +4787,20 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
         Rc::new(document),
         Rc::new(compress),
     ]
+}
+
+fn bluetooth_paths(entries: &[Entry]) -> Option<Vec<&Path>> {
+    if entries.is_empty() || entries.len() > 64 {
+        return None;
+    }
+    entries.iter().map(|entry| {
+        if entry.kind != ufm_core::EntryKind::File || entry.flags.contains(EntryFlags::SYMLINK) {
+            return None;
+        }
+        let path = entry.location.as_path()?;
+        path.to_str()?;
+        Some(path)
+    }).collect()
 }
 
 fn show_context_menu(ctx: &Ctx, widget: &gtk::Widget, target: popup::Target, x: f64, y: f64) {
@@ -4804,10 +4832,21 @@ fn open_context(
         starred: all_starred(picked),
         bookmarked: current_bookmarked(ctx),
     };
-    let model = popup::model(&popup::rows_for(picked, scope));
-    if !in_trash(ctx) && create::source_folder(picked).is_some() {
+    let model = popup::compact(
+        picked,
+        scope,
+        in_trash(ctx),
+        create::source_folder(picked).is_some(),
+    );
+    if !in_trash(ctx) && bluetooth_paths(picked).is_some()
+        && Path::new("/etc/uflinux/bluetooth-enabled").exists()
+        && std::env::var("UFLINUX_RDS_SESSION").as_deref() != Ok("1")
+        && std::fs::read_dir("/sys/class/bluetooth").into_iter().flatten().flatten().any(|entry| {
+            entry.file_name().to_string_lossy().strip_prefix("hci").is_some_and(|id| id.parse::<u32>().is_ok())
+        })
+    {
         let section = gio::Menu::new();
-        section.append_submenu(Some("Compress"), &create::formats());
+        section.append(Some("Send via Bluetooth…"), Some("win.send-bluetooth"));
         model.append_section(None, &section);
     }
     if picked.is_empty()
@@ -4818,6 +4857,7 @@ fn open_context(
         let show_hidden = ctx.shared.prefs.borrow().show_hidden;
         let section = gio::Menu::new();
         model.append_section(None, &section);
+        let popup = Rc::downgrade(&ctx.popup);
         glib::spawn_future_local(async move {
             let scanned = gio::spawn_blocking(move || {
                 let info = gio::File::for_path(folder).query_info(
@@ -4836,7 +4876,14 @@ fn open_context(
             if let Ok(templates) = scanned
                 && !templates.is_empty()
             {
-                section.append_submenu(Some("New Document"), &create::template_menu(&templates));
+                section.append_item(&popup::submenu(
+                    "New Document",
+                    &create::template_menu(&templates),
+                    "document-new-symbolic",
+                ));
+                if let Some(popup) = popup.upgrade() {
+                    popup.refresh_icons();
+                }
             }
         });
     }
@@ -4860,9 +4907,7 @@ fn install_accels(app: &gtk::Application) {
     app.set_accels_for_action("win.location", &["<Ctrl>L"]);
     app.set_accels_for_action("win.search", &["<Ctrl>F"]);
     app.set_accels_for_action("win.find", &["<Ctrl><Shift>F"]);
-    // The star. `<Ctrl>T` rather than a letter with a tradition elsewhere: `T` is
-    // the initial of the only word the command has, and the chord is free.
-    app.set_accels_for_action("win.star", &["<Ctrl>T"]);
+    app.set_accels_for_action("win.star", &["<Ctrl><Shift>S"]);
     // The bookmark. `<Ctrl>D` is what the browsers and the GNOME files use for it,
     // and unlike the star there is a tradition to follow rather than invent. In an
     // entry the key deletes forward, which the entry's own controller keeps — the
@@ -4957,7 +5002,7 @@ fn sweep_on_idle(shared: Weak<Shared>) {
 
 /// The path shown in place of a title: ellipsised in the middle, so a long path
 /// still shows the folder the user is in.
-fn address_text(location: &Location) -> String {
+pub(super) fn address_text(location: &Location) -> String {
     match location {
         Location::File { path } if path.to_str().is_some_and(|text| text.trim() == text) => {
             path.to_string_lossy().into_owned()
@@ -4970,6 +5015,58 @@ fn set_address(ctx: &Ctx, location: &Location) {
     ctx.address.set_text(&address_text(location));
     ctx.address.remove_css_class("error");
     ctx.address.set_tooltip_text(None);
+    let Some(crumbs) = ctx.title.child_by_name("crumbs").and_downcast::<gtk::Box>() else {
+        return;
+    };
+    let slot = ctx.slot.downgrade();
+    breadcrumbs(&crumbs, location, move |loc| {
+        if let Some(c) = by_slot(&slot) {
+            navigate(&c, loc, true)
+        }
+    });
+    ctx.title.set_visible_child_name("crumbs");
+}
+
+pub(super) fn breadcrumbs(crumbs: &gtk::Box, location: &Location, go: impl Fn(Location) + 'static) {
+    let go = Rc::new(go);
+    while let Some(child) = crumbs.first_child() {
+        crumbs.remove(&child);
+    }
+    let mut path = vec![location.clone()];
+    while path.len() < 3
+        && let Some(parent) = path.last().and_then(Location::parent)
+    {
+        if path.contains(&parent)
+            || path.last().and_then(Location::as_path) == Some(paths::home().as_path())
+        {
+            break;
+        }
+        path.push(parent);
+    }
+    for (i, loc) in path.into_iter().enumerate().rev() {
+        let full = loc.display();
+        let short = full.rsplit('/').find(|s| !s.is_empty()).unwrap_or(&full);
+        let label = gtk::Label::new(Some(if short == "~" { "Home" } else { short }));
+        label.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
+        label.set_max_width_chars(if i == 0 { 24 } else { 12 });
+        let btn = gtk::Button::new();
+        btn.set_child(Some(&label));
+        btn.set_tooltip_text(Some(&full));
+        btn.add_css_class("flat");
+        if i == 0 {
+            label.add_css_class("heading");
+            btn.set_action_name(Some("win.location"));
+            btn.set_hexpand(true);
+        } else {
+            label.add_css_class("dim-label");
+            let go = go.clone();
+            btn.connect_clicked(move |_| go(loc.clone()));
+        }
+        crumbs.append(&btn);
+        if i != 0 {
+            crumbs.append(&gtk::Image::from_icon_name("go-next-symbolic"));
+        }
+    }
 }
 
 fn tint_header(ctx: &Ctx, location: &Location, remote: Option<bool>) {
@@ -4996,11 +5093,8 @@ fn tint_header(ctx: &Ctx, location: &Location, remote: Option<bool>) {
 fn banner_bar() -> adw::Banner {
     let banner = adw::Banner::new("");
     banner.set_revealed(false);
-    // The button is the Undo affordance; `wire_jobs` gives it a label exactly
-    // while there is something to undo, and the actionable name means the banner
-    // itself never needs to know what a job is.
-    banner.set_action_name(Some("win.undo"));
-    banner.set_button_label(None);
+    banner.set_button_label(Some("Dismiss"));
+    banner.connect_button_clicked(|banner| banner.set_revealed(false));
     banner
 }
 
@@ -5015,19 +5109,6 @@ fn status_bar(ctx: &Ctx, view: &View) -> gtk::Box {
     let box_ = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     box_.set_margin_start(6);
     box_.set_margin_end(6);
-    let sidebar = gtk::Button::from_icon_name("sidebar-show-symbolic");
-    sidebar.set_action_name(Some("win.sidebar"));
-    sidebar.set_tooltip_text(Some("Show or hide sidebar (F9)"));
-    sidebar.set_visible(false);
-    watch_width(ctx, {
-        let sidebar = sidebar.downgrade();
-        move |width| {
-            if let Some(sidebar) = sidebar.upgrade() {
-                sidebar.set_visible(width < 700);
-            }
-        }
-    });
-    box_.append(&sidebar);
     let status = view.status_label();
     status.set_hexpand(true);
     status.set_xalign(0.0);
@@ -5037,7 +5118,7 @@ fn status_bar(ctx: &Ctx, view: &View) -> gtk::Box {
     more.set_visible(true);
     let (_, button_height, _, _) = more.measure(gtk::Orientation::Vertical, -1);
     more.set_visible(false);
-    box_.set_size_request(-1, button_height);
+    box_.set_size_request(-1, button_height.min(28));
     let search_status = ctx.find.status_label();
     search_status.set_hexpand(true);
     search_status.set_xalign(0.0);
@@ -5128,6 +5209,77 @@ mod tests {
     }
 
     #[test]
+    fn tabs_retain_pair_history_and_focus() {
+        super::super::tk::ui(|| {
+            with_navigation_window(|ctx, _| {
+                let deck = ctx.deck.upgrade().unwrap();
+                let window = ctx.window.upgrade().unwrap();
+                let run = |action| {
+                    gtk::prelude::WidgetExt::activate_action(&window, action, None).unwrap()
+                };
+                run("win.new-tab");
+                let second = deck.active().unwrap();
+                assert_ne!(ctx.slot, second.slot);
+                navigate(&second, Location::parse("network://").unwrap(), true);
+                run("win.split");
+                assert!(deck.visible(ctx) && deck.visible(&second));
+                run("win.focus-other");
+                assert!(tabs::active(ctx));
+                run("win.new-tab");
+                assert_eq!(deck.tabs.n_pages(), 3);
+                assert!(!deck.visible(ctx) && !deck.visible(&second));
+                run("win.previous-tab");
+                assert!(deck.visible(ctx) && deck.visible(&second));
+                run("win.close");
+                assert_eq!(deck.tabs.n_pages(), 2);
+                assert!(deck.other(ctx).is_none());
+                run("win.restore-tab");
+                assert_eq!(deck.tabs.n_pages(), 3);
+                assert_eq!(
+                    deck.active().unwrap().shared.state.borrow().current,
+                    Some(Location::parse("network://").unwrap())
+                );
+                run("win.back");
+                assert_eq!(
+                    deck.active().unwrap().shared.state.borrow().current,
+                    Some(Location::computer())
+                );
+            })
+        });
+    }
+
+    #[test]
+    fn transferring_a_paired_tab_preserves_its_location_and_history() {
+        super::super::tk::ui(|| {
+            with_navigation_window(|ctx, _| {
+                let source = ctx.deck.upgrade().unwrap();
+                let window = ctx.window.upgrade().unwrap();
+                gtk::prelude::WidgetExt::activate_action(&window, "win.new-tab", None).unwrap();
+                let tab = source.active().unwrap();
+                navigate(&tab, Location::parse("network://").unwrap(), true);
+                gtk::prelude::WidgetExt::activate_action(&window, "win.split", None).unwrap();
+                open(&window.application().unwrap(), &[]);
+                let dest = OPEN.with(|o| o.borrow().last().unwrap()._deck.clone());
+                let page = source.tabs.selected_page().unwrap();
+                source.tabs.transfer_page(&page, &dest.tabs, 0);
+                dest.tabs.set_selected_page(&page);
+                let target = dest.window.upgrade().unwrap();
+                let moved = dest
+                    .active()
+                    .map(|c| c.shared.state.borrow().current.clone());
+                gtk::prelude::WidgetExt::activate_action(&target, "win.back", None).unwrap();
+                let back = dest
+                    .active()
+                    .map(|c| c.shared.state.borrow().current.clone());
+                target.close();
+                assert!(source.other(ctx).is_none());
+                assert_eq!(moved, Some(Some(Location::parse("network://").unwrap())));
+                assert_eq!(back, Some(Some(Location::computer())));
+            });
+        });
+    }
+
+    #[test]
     fn navigation_restores_destination_presentations_preferences_and_history() {
         super::super::tk::ui(|| {
             with_navigation_window(|ctx, view| {
@@ -5171,6 +5323,7 @@ mod tests {
                 navigate(ctx, folder.clone(), true);
                 assert!(columns_on(ctx));
                 navigate(ctx, Location::parse("recent://").unwrap(), true);
+                assert_eq!(view.mode(), ViewMode::List);
                 assert_eq!(ctx.modes.visible_child_name().as_deref(), Some("view"));
                 assert!(!ctx.shared.reading.get());
                 navigate(ctx, folder.clone(), true);
@@ -5220,7 +5373,7 @@ mod tests {
         super::super::tk::ui(|| {
             with_navigation_window(|ctx, _| {
                 let window = ctx.window.upgrade().unwrap();
-                assert_eq!(ctx.title.visible_child_name().as_deref(), Some("address"));
+                assert_eq!(ctx.title.visible_child_name().as_deref(), Some("crumbs"));
                 for (action, page) in [("win.search", "filter"), ("win.find", "find")] {
                     gtk::prelude::WidgetExt::activate_action(&window, action, None).unwrap();
                     assert_eq!(
@@ -6009,5 +6162,38 @@ mod tests {
             again.lost.is_empty(),
             "and having just picked it up, the window has nothing to let go of"
         );
+    }
+}
+fn expand_preview(ctx: &Ctx) {
+    let Some(window) = ctx.window.upgrade() else {
+        return;
+    };
+    if targets(ctx).len() != 1 || ctx.preview.expanded.replace(true) {
+        return;
+    }
+    if !ctx.inspector_split.shows_sidebar() {
+        sync_inspector(ctx)
+    }
+    let step = ctx.clone();
+    let closed = ctx.clone();
+    ctx.preview.expand(
+        &window,
+        true,
+        move |next| step_preview(&step, next),
+        move || {
+            closed.preview.expanded.set(false);
+            if !closed.inspector_split.shows_sidebar()
+                && let Some(w) = closed.window.upgrade()
+            {
+                closed.preview.clear(&w);
+            }
+        },
+    );
+}
+fn step_preview(ctx: &Ctx, next: bool) {
+    if columns_on(ctx) {
+        ctx.columns.step(next);
+    } else if let Some(view) = ctx.view.upgrade() {
+        view.step(next);
     }
 }

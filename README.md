@@ -1,5 +1,7 @@
 # UFLinux Files
 
+When Bluetooth is enabled on UFLinux, select up to 64 local files and choose **Send via Bluetooth**. Settings opens a paired-device chooser and manages the transfer.
+
 A file manager for [UFLinux](https://github.com/UFlinux-project/uflinux): GTK4 on
 libadwaita, written in Rust, laid out like GNOME Nautilus and modelled on the
 `nautilus-my-computer` view for everything that is not a folder.
@@ -28,13 +30,16 @@ the model over D-Bus and never opens a window.
   volumes can be mounted through the polkit helper and safely unmounted when
   mounted by Files. Volumes mounted elsewhere open normally; encrypted volumes
   are shown as locked.
-- **More than one window**: a second invocation opens a window in the instance
-  already running rather than a second copy of the program, and `<Ctrl>W` closes
-  the one you are looking at. Each window keeps its own folder, view mode and
-  history; the star list, the bookmarks and the preferences are shared, and a
-  change made in one window is applied to what those files say at that moment
-  rather than to the copy another window loaded when it opened.
-- **Stars**: `<Ctrl>T` puts a star on the selected rows and takes it off the ones
+- **Tabs and windows**. Files opens on Computer by default. Ctrl+T opens the
+  current location in a new tab. Ctrl+W closes the active tab and closes the
+  window when it was the last tab. Ctrl+Shift+T restores a closed tab with its
+  navigation history. Ctrl+Shift+O opens the searchable tab overview.
+- **Two panes**. Right-click a second tab and choose **Show Beside Current Tab**.
+  F3 pairs the current tab with the most recently used alternative, creating
+  a tab when needed. F6 changes focus. Selecting a third tab shows it alone.
+  Selecting either paired tab brings the pair back. F3 separates the tabs.
+  A narrow window temporarily shows just the focused pane.
+- **Stars**. Ctrl+Shift+S puts a star on the selected rows and takes it off the ones
   that already have one. The list is a file, not an extended attribute — nothing
   on disk says a row was starred — so the badge on an icon is drawn from it and
   `starred://` is assembled from it, most recent first. A star whose folder is
@@ -127,24 +132,22 @@ the model over D-Bus and never opens a window.
   with an empty dialog. It works on a member of an archive too: the one member is
   written out to a cache that forgets what is a week old, and the program is handed
   that.
-- **A right preview pane** that follows the selected row and is toggled with `Space` from the file view. It reuses the bounded image and text preview paths; audio
-  and video playback starts only after pressing Play. Its visibility and width are
-  remembered, and multi-selection shows a count instead of loading every file.
-- **Progress you can watch and stop**: a copy, move, delete or extract puts a strip
-  above the listing naming the item it is on and how far along it is — bytes when every
-  source reported a size, rows when one did not — and reports at most ten times a
-  second however many files are moving. A pause switch holds every running job and
-  resumes it from where it stopped. The Operations menu offers a Cancel button for each job, while `Cancel All` stops everything running, in the
-  middle of a `GIO` call and in the middle of an archive alike, and a cancelled extract
-  leaves no half-built folder behind.
-- **A window for a transfer worth a window**: a big copy opens its own dialog —
-  `Copying 3 items from Downloads to Documents`, how far along, a live throughput readout
-  and area graph, what is being written right now, how many items and roughly how many
-  minutes are left — with Pause and Cancel that work while it runs. It appears by itself
-  past 256 MiB, 200 items, or a second and a half of running, so a copy of one file costs
-  no extra window; the strip's Details button opens the same window for anything smaller.
-  It follows the job rather than the folder you copied out of, so closing that folder
-  costs neither the operation nor its buttons.
+- **Live preview**. Space toggles the inspector. It overlays the listing at
+  narrow widths. Ctrl+Space expands a selection and the arrow keys move between
+  files. Pictures and text load after selection settles. A folder shows a
+  short sample of visible names. Selecting several items shows the count and
+  total file size. Audio and video start on Play.
+- **File operations** appear in the header as a pie showing combined byte progress.
+  Open it to pause, resume or cancel individual jobs. Select an operation to see
+  its speed graph, current file, folders and estimated time remaining. Closing
+  the details window or the browser keeps the operation running. Reopen Files
+  to manage it again.
+- **The XDG file picker** shares the adaptive sidebar, Computer page, grid and
+  list views, thumbnails and inspector. Use Ctrl+L for a location, Ctrl+F to
+  filter names, Space to preview and Ctrl+Space to expand a preview. Recent
+  and Starred link to real files. Mounted drives and connected shares are
+  available through their filesystem paths. Each request has its own view
+  and selection, with the requesting app’s filters and save options.
 
 ## Layout
 
@@ -264,6 +267,9 @@ when available. Supported unencrypted USB volumes mount automatically while File
 is running, including volumes present at startup, without replacing the current
 folder. Failed or cancelled attempts can be retried by clicking the volume.
 Mount support requires the `uflinux-files-mount-helper` package, installed with
-Files. Operation results appear in the window and are also sent as desktop notifications.
+Files. Routine operations finish quietly. Ctrl+Z remains available for undo.
+Errors appear in the window. A copy or move of at least 256 MiB sends a single
+desktop notification when it completes or fails while Files is in the background.
+Cancelled transfers stay quiet.
 Progress, individual cancellation, and Cancel All stay in the window. Indexed
 search offers Load More for further results in the status bar.

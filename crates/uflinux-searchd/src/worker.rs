@@ -219,7 +219,15 @@ fn run(engine: Arc<Engine>, queue: Arc<Queue>, sink: Sink) {
             let sink = Arc::clone(&sink);
             move |progress: &Progress| sink(Event::Progress(progress.clone()))
         };
-        match engine.run(&task, &mut report) {
+        let result = engine.run(&task, &mut report);
+        // Index merges leave large free arenas behind on glibc. Release unused
+        // pages after a bulk crawl, outside the per-directory watch path.
+        #[cfg(all(target_os = "linux", target_env = "gnu"))]
+        if !is_resync(&task) && queue.is_empty() {
+            // SAFETY: malloc_trim is thread-safe and takes only a padding amount.
+            unsafe { libc::malloc_trim(0) };
+        }
+        match result {
             Ok(changed) => sink(Event::Changed(changed)),
             Err(e) => sink(Event::Failed {
                 kind,

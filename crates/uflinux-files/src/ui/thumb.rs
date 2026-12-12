@@ -233,10 +233,32 @@ impl Pipeline {
         let Ok(mut queue) = inner.mail.queue.lock() else {
             return;
         };
-        if queue.len() >= QUEUE_DEPTH {
-            queue.pop_front();
+        let mut pending = inner.pending.borrow_mut();
+        if request.job.size > 256 {
+            queue.retain(|req| {
+                if req.job.size > 256 {
+                    pending.remove(&req.token);
+                    false
+                } else {
+                    true
+                }
+            });
+            queue.push_front(request);
+        } else {
+            let first = usize::from(queue.front().is_some_and(|r| r.job.size > 256));
+            if queue.len() >= QUEUE_DEPTH
+                && let Some(old) = queue.remove(first)
+            {
+                pending.remove(&old.token);
+            }
+            queue.push_back(request);
         }
-        queue.push_back(request);
+        if queue.len() > QUEUE_DEPTH
+            && let Some(old) = queue.pop_back()
+        {
+            pending.remove(&old.token);
+        }
+        drop(pending);
         drop(queue);
         if !inner.started.get() {
             inner.started.set(true);

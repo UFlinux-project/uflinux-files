@@ -217,11 +217,17 @@ impl Record {
             Effect::Moved(pairs) => back_from_move(pairs, &mut undoing, brake, reporter),
             Effect::Created(made) => take_away(made, &mut undoing, brake, reporter),
         } || restore(&replaced, &mut undoing, brake, reporter);
-        let outcome = undoing.into_outcome(&effect, stopped);
-        // The kept bytes have either gone back or been given up on; either way
-        // this is the last moment anything could ask for them.
-        if let Some(dir) = &stash {
-            let _ = fs::remove_dir_all(dir);
+        let mut outcome = undoing.into_outcome(&effect, stopped);
+        // Only an empty directory may be discarded here. A cancelled or failed
+        // restore can leave the user's only copy inside.
+        if let Some(dir) = stash
+            && let Err(error) = fs::remove_dir(&dir)
+            && error.kind() != std::io::ErrorKind::NotFound
+        {
+            outcome.ok = false;
+            outcome
+                .message
+                .push_str(&format!(" Check {} for unrestored files.", dir.display()));
         }
         outcome
     }
@@ -489,23 +495,38 @@ impl Stash {
         }
     }
 
+    pub fn holds(&self, to: &Location) -> bool {
+        self.kept.iter().any(|(home, _)| home == to)
+    }
+
     /// A step that failed after displacing a row: put the row back rather than
     /// leave the folder short of a file the operation never actually replaced.
-    pub fn return_it(&mut self, to: &Location, brake: &Brake) {
+    pub fn return_it(&mut self, to: &Location) {
         let Some(at) = self.kept.iter().position(|(home, _)| home == to) else {
             return;
         };
         let (home, kept) = self.kept.remove(at);
-        if carry(&kept, &home, brake).is_err() {
-            // Still in the stash, so the record can still try.
-            self.kept.push((home, kept));
+        if let Err(error) = carry(&kept, &home, &Brake::new()) {
+            // Never sweep a backup that could not be restored.
+            self.lost.push(format!(
+                "Could not restore {} ({error}). Original saved at {}",
+                home.display(),
+                kept.display()
+            ));
+            self.dir = None;
         }
     }
 
     /// What to write into a [`Record`]: the rows kept, the rows given up on, and
     /// the directory to sweep when the record is done with.
     pub fn into_parts(self) -> (Vec<(Location, Location)>, Vec<String>, Option<PathBuf>) {
-        (self.kept, self.lost, self.dir)
+        let mut dir = self.dir;
+        if self.kept.is_empty()
+            && let Some(empty) = dir.take()
+        {
+            let _ = fs::remove_dir(empty);
+        }
+        (self.kept, self.lost, dir)
     }
 
     /// The stash directory, made if this is the first row kept. Made late so that
@@ -514,8 +535,14 @@ impl Stash {
         if let Some(dir) = &self.dir {
             return Some(dir.clone());
         }
-        let dir = paths::undone_dir();
-        fs::create_dir_all(&dir).ok()?;
+        let root = paths::undone_dir();
+        fs::create_dir_all(&root).ok()?;
+        // Each record sweeps only its own displaced files, even across windows.
+        let dir = tempfile::Builder::new()
+            .prefix("transfer-")
+            .tempdir_in(root)
+            .ok()?
+            .keep();
         self.dir = Some(dir.clone());
         Some(dir)
     }
@@ -978,6 +1005,29 @@ mod tests {
     }
 
     #[test]
+    fn cancelling_undo_preserves_the_original_and_reports_its_location() {
+        let root = tempfile::tempdir().unwrap();
+        let stash = root.path().join("undone");
+        fs::create_dir(&stash).unwrap();
+        let kept = stash.join("note.txt");
+        let target = root.path().join("note.txt");
+        fs::write(&kept, b"old").unwrap();
+        fs::write(&target, b"new").unwrap();
+        let record = Record {
+            effect: Effect::Created(vec![Location::file(&target)]),
+            replaced: vec![(Location::file(&target), Location::file(&kept))],
+            stash: Some(stash.clone()),
+        };
+        let (_queue, brake, mut reporter) = worker();
+        brake.pull();
+        let outcome = record.apply(&brake, &mut reporter);
+        assert!(!outcome.ok);
+        assert!(outcome.message.contains(stash.to_str().unwrap()));
+        assert_eq!(fs::read(kept).unwrap(), b"old");
+        assert_eq!(fs::read(target).unwrap(), b"new");
+    }
+
+    #[test]
     fn a_displaced_file_is_set_aside_and_can_be_handed_back() {
         let _guard = env();
         let root = tempfile::tempdir().expect("a folder to replace inside");
@@ -1006,11 +1056,12 @@ mod tests {
             "the name is free for the step that replaces it"
         );
         assert!(
-            stash.join("note.txt").exists(),
+            store.dir.as_ref().unwrap().join("note.txt").exists(),
             "the old bytes are held until the record is spent"
         );
-        // The step fails, so the row it moved out of the way comes back.
-        store.return_it(&step.to, &brake);
+        // Recovery works even after the original GIO token was cancelled.
+        brake.pull();
+        store.return_it(&step.to);
         assert!(
             dir.join("note.txt").exists(),
             "a step that failed must not leave the folder short"
@@ -1018,7 +1069,8 @@ mod tests {
         let (kept, lost, held) = store.into_parts();
         assert!(kept.is_empty(), "handing a row back spends it");
         assert!(lost.is_empty(), "nothing was given up on");
-        assert_eq!(held, Some(stash));
+        assert!(held.is_none());
+        assert_eq!(fs::read_dir(stash).unwrap().count(), 0);
         unset_env("UFLINUX_FILES_UNDONE_DIR");
     }
 
@@ -1075,7 +1127,7 @@ mod tests {
         let (_queue, brake, _reporter) = worker();
         let mut store = Stash::default();
         assert_eq!(store.keep(&step, &brake), Displaced::Nothing);
-        store.return_it(&step.to, &brake);
+        store.return_it(&step.to);
         let (kept, lost, held) = store.into_parts();
         assert!(kept.is_empty() && lost.is_empty() && held.is_none());
     }

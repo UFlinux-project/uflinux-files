@@ -30,12 +30,7 @@
 //!
 //! # What is deliberately missing
 //!
-//! A marquee selection, keyboard navigation, a drag image, a drag from one
-//! monitor to another, and a live view of the directory behind the grid. Each is
-//! a feature of a renderer rather than of a fallback, and the keyboard is out for
-//! a reason the compositor decides: a background layer surface is given no focus,
-//! so Enter on an icon has nowhere to arrive. What is here is the set that makes
-//! the desktop not blank.
+//! The fallback omits marquee selection, cross-monitor drags and drag images.
 
 // The prose in this module names the bus, the protocol's method names, and the
 // bindings' type names — `GetModel`, `CamelCase`, `GdkEvent` — which
@@ -163,6 +158,7 @@ impl Screen {
 /// a rename should not invalidate.
 #[derive(Clone)]
 struct Painted {
+    writable: bool,
     button: gtk::Button,
     image: gtk::Image,
     label: gtk::Label,
@@ -545,9 +541,8 @@ fn build(inner: &Rc<Inner>) -> bool {
         ] {
             window.set_anchor(edge, true);
         }
-        // No keyboard, ever. A desktop that can be focused is a desktop that can
-        // steal it, and a background surface is not going to be given it anyway.
-        window.set_keyboard_mode(layer_shell::KeyboardMode::None);
+        // Accept focus on interaction without claiming it at startup.
+        window.set_keyboard_mode(layer_shell::KeyboardMode::OnDemand);
         window.set_namespace(Some(NAMESPACE));
         view.screens.push(Screen {
             window,
@@ -731,8 +726,9 @@ fn redraw(inner: &Rc<Inner>) {
                 continue;
             };
             let painted = match old.get(&item.id) {
-                Some(painted) => painted.clone(),
-                None => cell_widget(
+                Some(painted) if painted.writable == model.writable => painted.clone(),
+                _ => cell_widget(
+                    model.writable,
                     item,
                     i32::try_from(edge).unwrap_or(i32::MAX),
                     reserve,
@@ -771,6 +767,7 @@ fn redraw(inner: &Rc<Inner>) {
 /// `send` closure is the only way out, which is what keeps a widget from needing
 /// to know that a bus exists.
 fn cell_widget(
+    writable: bool,
     item: &ipc::Item,
     edge: i32,
     reserve: u32,
@@ -797,7 +794,7 @@ fn cell_widget(
     let button = gtk::Button::new();
     button.set_child(Some(&tile));
     button.set_has_frame(false);
-    button.set_can_focus(false);
+    button.set_can_focus(true);
     button.set_tooltip_text(item.tooltip.as_deref());
     button.add_css_class("ufm-cell");
     // The cell's width and not its height: the grid positions the button and the
@@ -810,6 +807,7 @@ fn cell_widget(
     // selected, and there is no `GestureMultiPress` at this version of the
     // bindings to get it any other way.
     let click = gtk::GestureClick::new();
+    click.set_button(1);
     {
         let send = Rc::clone(&send);
         let id = item.id.clone();
@@ -819,17 +817,23 @@ fn cell_widget(
             }
         });
     }
-    let menu = gtk::GestureClick::new();
-    menu.set_button(3);
-    {
-        let send = Rc::clone(&send);
-        let id = item.id.clone();
-        menu.connect_pressed(move |_, n_press, _, _| {
-            if n_press == 1 {
-                send(ipc::Request::ContextMenu { id: id.clone() });
-            }
+    let id = item.id.clone();
+    let launch = send.clone();
+    let item_id = id.clone();
+    button.connect_activate(move |_| {
+        launch(ipc::Request::Launch {
+            id: item_id.clone(),
+        })
+    });
+    let action = send.clone();
+    icon_menu(button.upcast_ref(), writable, move |index| {
+        let id = id.clone();
+        action(match index {
+            0 => ipc::Request::Launch { id },
+            1 => ipc::Request::Reveal { id },
+            _ => ipc::Request::Trash { id },
         });
-    }
+    });
     let drag = gtk::GestureDrag::new();
     let origin: Rc<StdCell<(f64, f64)>> = Rc::new(StdCell::new((0.0, 0.0)));
     {
@@ -875,9 +879,10 @@ fn cell_widget(
         });
     }
     button.add_controller(click);
-    button.add_controller(menu);
+
     button.add_controller(drag);
     Painted {
+        writable,
         button,
         image,
         label,
@@ -1166,6 +1171,83 @@ fn slot_of(geometry: &ipc::Geometry, x: f64, y: f64) -> Option<DesktopSlot> {
     geometry.fits(slot).then_some(slot)
 }
 
+// Render on demand. Only the open menu owns a popup, regardless of icon count.
+fn icon_menu(anchor: &gtk::Widget, writable: bool, activate: impl Fn(usize) + 'static) {
+    thread_local! {
+        static OPEN: std::cell::RefCell<glib::WeakRef<gtk::Popover>> = Default::default();
+    }
+    let activate = Rc::new(activate);
+    let weak = anchor.downgrade();
+    let show = move || {
+        let Some(anchor) = weak.upgrade() else { return };
+        if let Some(old) = OPEN.with(|slot| slot.borrow().upgrade()) {
+            old.popdown();
+        }
+        anchor.grab_focus();
+        let menu = gtk::Popover::new();
+        OPEN.with(|slot| slot.replace(menu.downgrade()));
+        let rows = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        for (index, label) in ["Open", "Show in Files", "Move to Trash"]
+            .iter()
+            .enumerate()
+        {
+            let button = gtk::Button::with_label(label);
+            button.add_css_class("flat");
+            button.set_sensitive(index != 2 || writable);
+            let popup = menu.downgrade();
+            let action = activate.clone();
+            button.connect_clicked(move |_| {
+                if let Some(menu) = popup.upgrade() {
+                    menu.popdown();
+                    action(index);
+                }
+            });
+            rows.append(&button);
+        }
+        menu.set_child(Some(&rows));
+        menu.set_parent(&anchor);
+        menu.connect_closed(|menu| {
+            let popup = menu.clone();
+            glib::idle_add_local_once(move || {
+                if popup.parent().is_some() {
+                    popup.unparent();
+                }
+            });
+        });
+        menu.popup();
+    };
+    let click = gtk::GestureClick::new();
+    click.set_button(3);
+    let pointer = show.clone();
+    click.connect_pressed(move |_, n, _, _| {
+        if n == 1 {
+            pointer();
+        }
+    });
+    anchor.add_controller(click);
+    let keys = gtk::EventControllerKey::new();
+    keys.connect_key_pressed(move |_, key, _, mods| {
+        if key == gtk::gdk::Key::Menu
+            || (key == gtk::gdk::Key::F10 && mods.contains(gtk::gdk::ModifierType::SHIFT_MASK))
+        {
+            show();
+            return glib::Propagation::Stop;
+        }
+        glib::Propagation::Proceed
+    });
+    anchor.add_controller(keys);
+    anchor.connect_unmap(|widget| {
+        if let Some(menu) = OPEN.with(|slot| slot.borrow().upgrade())
+            && menu.parent().as_ref() == Some(widget)
+        {
+            menu.popdown();
+            if menu.parent().is_some() {
+                menu.unparent();
+            }
+        }
+    });
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1374,6 +1456,7 @@ mod tests {
                 Rc::new(move |request| sent.borrow_mut().push(request))
             };
             let painted = cell_widget(
+                true,
                 &item,
                 i32::try_from(THUMB_MIN).unwrap(),
                 grid_reserve(THUMB_MIN).0,
@@ -1390,8 +1473,8 @@ mod tests {
             );
             assert!(painted.button.has_css_class("ufm-cell"));
             assert!(
-                !painted.button.can_focus(),
-                "a surface that cannot be focused should not offer a widget that can"
+                painted.button.can_focus(),
+                "desktop icons must support keyboard menus"
             );
             assert_eq!(painted.button.tooltip_text().as_deref(), Some("a note"));
             assert_eq!(

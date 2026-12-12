@@ -163,11 +163,12 @@ pub struct View {
     root: gtk::Overlay,
     stack: gtk::Stack,
     store: gio::ListStore,
-    selection: gtk::MultiSelection,
+    selection: gtk::SelectionModel,
     grid: gtk::GridView,
     list: gtk::ColumnView,
     icon_size: Rc<Cell<i32>>,
     mode: Cell<ViewMode>,
+    suspended: Cell<Option<f64>>,
     key: RefCell<SortKey>,
     activators: Activators,
     status: Rc<Status>,
@@ -180,8 +181,21 @@ pub struct View {
 impl View {
     #[must_use]
     pub fn new(key: SortKey, thumbs: Pipeline) -> Self {
+        Self::with_selection(key, thumbs, true)
+    }
+
+    pub(super) fn with_selection(key: SortKey, thumbs: Pipeline, multiple: bool) -> Self {
         let store = gio::ListStore::new::<Row>();
-        let selection = gtk::MultiSelection::new(Some(store.clone()));
+        let selection: gtk::SelectionModel = if multiple {
+            gtk::MultiSelection::new(Some(store.clone())).upcast()
+        } else {
+            gtk::SingleSelection::builder()
+                .model(&store)
+                .autoselect(false)
+                .can_unselect(true)
+                .build()
+                .upcast()
+        };
         let icon_size = Rc::new(Cell::new(GRID_ICON));
         let contexts = Listeners::new();
         // A right-click on a row that is not the selected one selects it first, so
@@ -212,15 +226,14 @@ impl View {
             )),
         );
         grid.set_single_click_activate(false);
-        grid.set_enable_rubberband(true);
-        // Bound the natural-width calculation: u32::MAX overflows GTK's
-        // measurement through a scrolled window. 64 cells covers an 8K display.
-        grid.set_max_columns(64);
+        grid.set_enable_rubberband(multiple);
+        // GTK preallocates rows based on this bound even in narrow panes.
+        grid.set_max_columns(24);
         grid.add_css_class("ufm-grid");
 
-        let list = gtk::ColumnView::new(Some(selection.clone()));
-        list.set_enable_rubberband(true);
-        list.set_show_row_separators(true);
+        let list = gtk::ColumnView::new(None::<gtk::MultiSelection>);
+        list.set_enable_rubberband(multiple);
+        list.set_show_row_separators(false);
         list.set_show_column_separators(false);
         list.set_reorderable(false);
         list.add_css_class("ufm-list");
@@ -247,8 +260,23 @@ impl View {
         grid_scroll.set_child(Some(&grid));
         let list_scroll = gtk::ScrolledWindow::new();
         list_scroll.set_child(Some(&list));
+        let adaptive = adw::BreakpointBin::new();
+        use adw::prelude::BreakpointBinExt;
+        adaptive.set_child(Some(&list_scroll));
+        adaptive.set_size_request(160, 100);
+        for (limit, hidden) in [(620, vec![2]), (490, vec![2, 3]), (340, vec![1, 2, 3])] {
+            let bp = adw::Breakpoint::new(
+                adw::BreakpointCondition::parse(&format!("max-width: {limit}sp")).unwrap(),
+            );
+            for index in hidden {
+                if let Some(col) = list.columns().item(index) {
+                    bp.add_setter(&col, "visible", Some(&false.to_value()));
+                }
+            }
+            adaptive.add_breakpoint(bp);
+        }
         stack.add_named(&grid_scroll, Some("grid"));
-        stack.add_named(&list_scroll, Some("list"));
+        stack.add_named(&adaptive, Some("list"));
         stack.set_hexpand(true);
         stack.set_vexpand(true);
 
@@ -261,6 +289,7 @@ impl View {
         // has nothing to do with which presentation is in use.
         let empty_button = gtk::Button::new();
         empty_button.set_visible(false);
+        empty_button.set_halign(gtk::Align::Center);
         let empty = StatusPage::builder()
             .icon_name("folder-symbolic")
             .title("Loading…")
@@ -278,6 +307,7 @@ impl View {
             list,
             icon_size,
             mode: Cell::new(ViewMode::Grid),
+            suspended: Cell::new(None),
             key: RefCell::new(key),
             activators: Rc::new(RefCell::new(Vec::new())),
             status,
@@ -368,6 +398,11 @@ impl View {
         self.status.report();
     }
 
+    pub(super) fn set_sort_key(&self, key: SortKey) {
+        *self.key.borrow_mut() = key;
+        self.paint_headers();
+    }
+
     /// Re-order the rows already on screen without touching the disk.
     pub fn resort(&self, key: SortKey) {
         let selected = self.selected();
@@ -385,10 +420,13 @@ impl View {
         self.paint_headers();
     }
 
-    fn restore_selection(&self, entries: &[Entry]) {
+    pub(super) fn restore_selection(&self, entries: &[Entry]) {
         let selected: std::collections::HashSet<_> =
             entries.iter().map(|entry| &entry.location).collect();
         self.selection.unselect_all();
+        if selected.is_empty() {
+            return;
+        }
         for position in 0..self.store.n_items() {
             if self
                 .row_at(position)
@@ -409,6 +447,7 @@ impl View {
     /// presentation here so a view used as a pane is consistent with itself.
     pub fn set_mode(&self, mode: ViewMode) {
         self.mode.set(mode);
+        self.sync_models();
         match mode {
             ViewMode::Grid => self.stack.set_visible_child_name("grid"),
             ViewMode::List | ViewMode::Columns => self.stack.set_visible_child_name("list"),
@@ -419,6 +458,67 @@ impl View {
             LIST_ICON
         };
         self.set_icon_size(icon);
+    }
+
+    // Keep selection and rows in the model. Only visible presentations need
+    // GTK's pool of cell widgets, event controllers and thumbnail bindings.
+    fn sync_models(&self) {
+        let selection = &self.selection;
+        let visible = self.suspended.get().is_none();
+        let grid = (visible && self.mode.get() == ViewMode::Grid).then_some(selection);
+        let list = (visible && self.mode.get() == ViewMode::List).then_some(selection);
+        if self.grid.model().as_ref() != grid {
+            self.grid.set_model(grid);
+        }
+        if self.list.model().as_ref() != list {
+            self.list.set_model(list);
+        }
+    }
+
+    pub fn set_presented(&self, visible: bool) -> bool {
+        if visible == self.suspended.get().is_none() {
+            return false;
+        }
+        let adjustment = if self.mode.get() == ViewMode::Grid {
+            self.grid.vadjustment()
+        } else {
+            self.list.vadjustment()
+        };
+        if !visible {
+            self.suspended
+                .set(Some(adjustment.map_or(0., |a| a.value())));
+            self.sync_models();
+            return false;
+        }
+        let offset = self.suspended.take().unwrap_or_default();
+        self.sync_models();
+        if offset > 0.
+            && let Some(adj) = adjustment
+        {
+            self.root.add_tick_callback(move |_, _| {
+                adj.set_value(offset);
+                gtk::glib::ControlFlow::Break
+            });
+        }
+        true
+    }
+
+    pub fn overview_thumbnail(&self, open: bool) {
+        if self.suspended.get().is_none() {
+            return;
+        }
+        if !open {
+            self.sync_models();
+            return;
+        }
+        // The overview only needs a small sample of a background listing.
+        let slice = gtk::SliceListModel::new(Some(self.store.clone()), 0, 32);
+        let sample = gtk::NoSelection::new(Some(slice));
+        match self.mode.get() {
+            ViewMode::Grid => self.grid.set_model(Some(&sample)),
+            ViewMode::List => self.list.set_model(Some(&sample)),
+            ViewMode::Columns => {}
+        }
     }
 
     #[must_use]
@@ -467,17 +567,27 @@ impl View {
 
     #[must_use]
     pub fn selected_rows(&self) -> Vec<Row> {
-        (0..self.store.n_items())
-            .filter(|position| self.selection.is_selected(*position))
-            .filter_map(|position| self.row_at(position))
+        let bits = self.selection.selection();
+        (0..bits.size() as u32)
+            .filter_map(|i| self.row_at(bits.nth(i)))
             .collect()
     }
-
-    #[must_use]
     pub fn selected_count(&self) -> usize {
-        (0..self.store.n_items())
-            .filter(|position| self.selection.is_selected(*position))
-            .count()
+        self.selection.selection().size() as usize
+    }
+    pub fn step(&self, next: bool) {
+        let bits = self.selection.selection();
+        if bits.is_empty() {
+            return;
+        }
+        let pos = if next {
+            bits.minimum().saturating_add(1)
+        } else {
+            bits.minimum().saturating_sub(1)
+        };
+        if pos < self.store.n_items() {
+            self.select_position(pos);
+        }
     }
 
     #[must_use]
@@ -487,9 +597,25 @@ impl View {
             .and_then(|object| object.downcast::<Row>().ok())
     }
 
+    pub fn focus_listing(&self) {
+        if self.mode.get() == ViewMode::Grid {
+            self.grid.grab_focus();
+        } else {
+            self.list.grab_focus();
+        }
+    }
+
     pub fn select_first(&self) {
         if self.store.n_items() > 0 {
             self.selection.select_item(0, true);
+        }
+    }
+
+    pub(super) fn clear_selection(&self) {
+        if let Some(single) = self.selection.downcast_ref::<gtk::SingleSelection>() {
+            single.set_selected(gtk::INVALID_LIST_POSITION);
+        } else {
+            self.selection.unselect_all();
         }
     }
 
@@ -560,7 +686,9 @@ impl View {
                     false
                 };
                 key.field = column.field();
-                on_sort(*key);
+                let value = *key;
+                drop(key);
+                on_sort(value);
             });
             headers.borrow_mut().push((column, button.clone()));
             item.set_child(Some(&button));
@@ -622,18 +750,10 @@ impl View {
 
     fn wire_selection(&self) {
         let status = Rc::clone(&self.status);
-        let selection = self.selection.clone();
-        // The store, not the selection model: `GtkSelectionModel` has no
-        // `n-items`, and the count it would report is the store's anyway.
-        let store = self.store.clone();
         let selections = Rc::clone(&self.selections);
         self.selection
-            .connect_selection_changed(move |_selection, _position, _n| {
-                status.selected.set(
-                    (0..store.n_items())
-                        .filter(|position| selection.is_selected(*position))
-                        .count(),
-                );
+            .connect_selection_changed(move |selection, _, _| {
+                status.selected.set(selection.selection().size() as usize);
                 status.report();
                 fire_selection(&selections);
             });
@@ -679,6 +799,7 @@ pub(super) fn grid_factory(
         };
         let cell = gtk::Box::new(gtk::Orientation::Vertical, 4);
         cell.add_css_class("ufm-cell");
+        cell.set_width_request(106);
         let image = gtk::Image::new();
         image.set_pixel_size(size.get());
         image.set_halign(gtk::Align::Center);
@@ -885,6 +1006,7 @@ fn name_label() -> gtk::Label {
     let label = gtk::Label::new(None);
     label.set_wrap(true);
     label.set_lines(2);
+    label.set_wrap_mode(pango::WrapMode::WordChar);
     label.set_ellipsize(pango::EllipsizeMode::End);
     label.set_max_width_chars(24);
     label.add_css_class("ufm-name");

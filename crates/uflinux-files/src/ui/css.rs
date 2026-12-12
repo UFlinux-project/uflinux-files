@@ -32,7 +32,7 @@ pub const CSS: &str = r"
 }
 button.ufm-shortcut {
     min-width: 88px;
-    min-height: 92px;
+    min-height: 66px;
     padding: 10px;
     border-radius: 10px;
 }
@@ -41,12 +41,11 @@ button.ufm-shortcut:hover {
 }
 
 box.ufm-drive {
-    min-width: 250px;
+    min-width: 204px;
     min-height: 76px;
     padding: 12px;
     border-radius: 10px;
-    background-color: alpha(currentColor, 0.035);
-    border: 1px solid alpha(currentColor, 0.09);
+
 }
 
 .ufm-cell:hover {
@@ -63,19 +62,6 @@ box.ufm-drive {
 }
 .ufm-list row {
     padding: 2px 6px;
-}
-/* Nothing here styles the sidebar's rows any more. They are `AdwActionRow`s in
-   a `.navigation-sidebar` list, and libadwaita's own rules set their radius,
-   padding, margins and every hover and selected state — including a
-   `prefers-contrast` variant, which the hand-written rules never had. The one
-   thing that has to be taken back is the 36px minimum height that rule puts on
-   *every* row, which a group break does not want. */
-row.ufm-separator {
-    min-height: 0;
-    padding: 0;
-}
-row.ufm-separator separator {
-    margin: 6px;
 }
 button.ufm-header {
     padding: 4px 10px;
@@ -121,34 +107,8 @@ scrolledwindow.ufm-pane {
 scrolledwindow.ufm-columns {
     background-color: alpha(currentColor, 0.02);
 }
-headerbar.ufm-archive-header {
-    background-image: none;
-    background-color: mix(@theme_bg_color, #e5a50a, 0.34);
-}
-headerbar.ufm-remote-header {
-    background-image: none;
-    background-color: mix(@theme_bg_color, #9141ac, 0.34);
-}
-/* Context menus. `GTK` 4.22 rebuilt `GtkPopoverMenu` on a widget tree that puts
-   the rows in a scroller, and the scroller arrives with a minimum height of its
-   own — tall enough to need arrows. That is why a menu of five rows had to be
-   scrolled to be read. Taking the minimum away lets a short menu be exactly as
-   tall as its rows; a long one still caps, because the popover is confined to the
-   window and the scroller is what the overflow needs. The descendant selector is
-   deliberate: the tree in between is GTK's, not ours, and it has already changed
-   once. */
-popover.background.ufm-context-menu scrolledwindow {
-    min-height: 0px;
-}
-/* The job strip: an `AdwBanner` carrying the status line and the Cancel All
-   button, over the progress bar and the Operations popover. The banner brings its
-   own background and its own slide-in, so what is left to style is the row under
-   it. The bar is given a width of its own rather than left to expand, so a window
-   that is very wide still shows a bar that reads as one bar rather than as a rule
-   across the page. */
-box.ufm-jobs {
-    border-bottom: 1px solid alpha(currentColor, 0.12);
-    background-color: alpha(currentColor, 0.03);
+headerbar.ufm-archive-header .heading, headerbar.ufm-remote-header .heading {
+    color: @accent_color;
 }
 label.ufm-mono {
     font-family: monospace;
@@ -171,17 +131,6 @@ label.ufm-transfer-speed {
     border-radius: 6px;
     background-color: alpha(currentColor, 0.03);
     min-height: 76px;
-}
-/* A held transfer: the switch stays pressed, and saying so with the accent rather
-   than with a second label keeps the row one line tall paused or running. */
-togglebutton.ufm-transfer-pause:checked {
-    background-color: alpha(@accent_bg_color, 0.18);
-}
-/* The strip's pause switch, beside the banner's own button. The theme gives an icon
-   button a narrower box than a text one, which makes the row twitch when the Details
-   button arrives with a second job. */
-button.ufm-job-pause {
-    min-width: 34px;
 }
 /* The preview popover. A minimum width so a short name does not make the whole
    popover a narrow column of facts. There is no maximum here because `GTK4`
@@ -229,6 +178,10 @@ pub fn install() {
     let Some(display) = gtk::gdk::Display::default() else {
         return;
     };
+    thread_local! {static INSTALLED:std::cell::Cell<bool>=const{std::cell::Cell::new(false)};}
+    if INSTALLED.with(|v| v.replace(true)) {
+        return;
+    }
     let provider = gtk::CssProvider::new();
     provider.load_from_string(CSS);
     gtk::style_context_add_provider_for_display(
@@ -258,22 +211,17 @@ mod tests {
             "ufm-meta",
             "ufm-starred",
             "ufm-status",
-            "ufm-separator",
             "ufm-place",
             "ufm-computer",
             "ufm-usage",
             "ufm-pane",
             "ufm-columns",
-            "ufm-context-menu",
             "ufm-archive-header",
             "ufm-remote-header",
-            "ufm-jobs",
-            "ufm-job-pause",
             "ufm-transfer",
             "ufm-transfer-bar",
             "ufm-transfer-speed",
             "ufm-transfer-graph",
-            "ufm-transfer-pause",
             "ufm-mono",
             "ufm-preview",
             "ufm-inspector",

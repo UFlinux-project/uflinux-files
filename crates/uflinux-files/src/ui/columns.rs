@@ -412,7 +412,7 @@ impl Columns {
             | Event::JobFinished { .. }
             // A transfer's beginning and end belong to the process's transfer table
             // and to the dialog it grows; a pane has no word to say about either.
-            | Event::Began { .. }
+
             | Event::Ended { .. } => {}
             Event::Finished {
                 read,
@@ -479,8 +479,9 @@ impl Columns {
         let Some(pane) = panes.get(self.inner.active.get()) else {
             return Vec::new();
         };
-        (0..pane.store.n_items())
-            .filter(|i| pane.selection.is_selected(*i))
+        let bits = pane.selection.selection();
+        (0..bits.size() as u32)
+            .map(|i| bits.nth(i))
             .filter_map(|i| pane.store.item(i).and_then(|o| o.downcast::<Row>().ok()))
             .map(|row| row.entry())
             .collect()
@@ -494,6 +495,30 @@ impl Columns {
             .borrow()
             .get(self.inner.active.get())
             .map(|p| p.location.clone())
+    }
+
+    pub fn step(&self, next: bool) {
+        let Some((sel, len)) = self
+            .inner
+            .panes
+            .borrow()
+            .get(self.inner.active.get())
+            .map(|p| (p.selection.clone(), p.store.n_items()))
+        else {
+            return;
+        };
+        let bits = sel.selection();
+        if bits.is_empty() {
+            return;
+        }
+        let pos = if next {
+            bits.minimum().saturating_add(1)
+        } else {
+            bits.minimum().saturating_sub(1)
+        };
+        if pos < len {
+            sel.select_item(pos, true);
+        }
     }
 
     pub fn pane_locations(&self) -> Vec<Location> {

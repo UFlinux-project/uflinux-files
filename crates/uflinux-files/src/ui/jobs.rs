@@ -1,52 +1,24 @@
-//! The record of what the window has running, and the strip that says so.
-//!
-//! A copy that takes four seconds used to report once, at the end, which made a
-//! working program and a hung one look identical from the outside. This module is
-//! the answer to that: an operation that can take a while registers a [`Job`]
-//! here before it starts, reports into it as it goes, and is struck off when it
-//! reports its outcome. The strip is the visible half. The table underneath is
-//! also what a later undo will read, which is the other reason the record lives
-//! here rather than inside whichever widget started the work.
-//!
-//! The table is main-thread state, and that is a decision rather than an
-//! accident. The conflict prompt can block a paste inside a nested main loop
-//! (see [`super::conflict`]), so a record kept on the worker would be written
-//! from two places at once; instead a worker only ever sends [`Progress`]
-//! reports down the queue, and the main thread folds them in. The one thing that
-//! does cross threads is the [`Brake`], because a button has to be able to stop
-//! a worker that is listening to nothing else — `GIO`'s cancellable and the
-//! crate's own [`ufm_vfs::Cancel`] flag are both cheap to share, and a worker
-//! already knows how to watch the second.
-//!
-//! The widgets are built by [`Jobs::install`] rather than by [`Jobs::new`], so
-//! that the record exists on its own: an operation started before a window has
-//! drawn anything still gets a row in the table, and a test of the bookkeeping
-//! needs no display.
+//! Window-local cancellation and undo. The shared transfer hub owns progress UI.
 
-use std::cell::{Cell, RefCell, RefMut};
+use std::cell::{RefCell, RefMut};
 use std::fmt;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Condvar, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use gio::prelude::*;
-use gtk::prelude::*;
+
 use ufm_core::entry::human_size;
 use ufm_vfs::Cancel;
 
 use super::job::{Event, Handle};
 use super::undo::Record;
 
-/// How often a worker may report. The queue behind a report is a self-pipe — one
-/// event costs a write and a main-loop wake-up — so a copy of a hundred thousand
-/// files would spend more on announcements than on copying if every chunk of
-/// every file produced one. A report dropped for timing is not lost: the strip
-/// keeps showing the last one that arrived, and the finish report always gets
-/// through.
+/// Bound main-loop wakeups during a transfer. Phase changes and completion
+/// flush the latest report even inside the throttle interval.
 const THROTTLE: Duration = Duration::from_millis(100);
 
-/// What a running job is doing, in the one word the strip needs. The record
-/// keeps the word rather than the kind, so the strip can paint without knowing
-/// what an operation was — only what it should be called.
+/// The operation named in progress and completion messages.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
     /// Copying rows to a new folder.
@@ -60,15 +32,12 @@ pub enum Kind {
     /// Unpacking a container.
     Extract,
     Compress,
-    /// Putting the last operation back. Its own kind rather than a reuse of
-    /// `Move`, because restoring from the trash moves rows that were not moved
-    /// out in the first place and the strip's word has to match what the bar is
-    /// counting.
+    /// Putting the last operation back.
     Undo,
 }
 
 impl Kind {
-    /// The present-tense word for the strip.
+    /// The present-tense word for a running operation.
     #[must_use]
     pub fn gerund(self) -> &'static str {
         match self {
@@ -99,16 +68,14 @@ impl Kind {
     }
 }
 
-/// What a job's `done` and `total` count. The worker knows which one it is before
-/// it writes anything — a paste of plain files has a size for every row already,
-/// a paste containing a folder does not — and the strip cannot guess it, because
-/// `7 of 9` and `7.0 MB of 9.0 MB` are the same two numbers read two ways.
+/// The unit of both counters. A folder transfer can switch to bytes when
+/// the worker has counted the tree.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum Unit {
     /// Rows, files, members: things that are counted whole.
     #[default]
     Rows,
-    /// Bytes, spelled as a size on the strip.
+    /// Bytes, displayed as a human-readable size.
     Bytes,
 }
 
@@ -118,10 +85,7 @@ pub enum Unit {
 pub struct JobId(u64);
 
 impl JobId {
-    /// The number the strip's rows and the transfer dialog's buttons use to name this
-    /// job. An id is compared rather than read everywhere else; this is only for
-    /// crossing the boundary where a `u64` is the parameter type, which is what an
-    /// action's target and the table's keys are.
+    /// Numeric target used by transfer controls and window actions.
     #[must_use]
     pub fn raw(self) -> u64 {
         self.0
@@ -143,20 +107,13 @@ impl JobId {
 /// polled a boolean would notice it on its own schedule, which for a copy of one
 /// enormous file means whenever `GIO` next feels like reporting. A `Mutex<bool>`
 /// behind a `Condvar` lets the button wake the worker the moment it is pressed,
-/// and the timed wait is the backstop for a wake-up that arrives before the
-/// worker sat down.
+/// with the same lock protecting both the predicate and its wake-up.
 #[derive(Debug, Clone)]
 pub struct Brake {
     gio: gio::Cancellable,
     vfs: Cancel,
     held: Arc<(Mutex<bool>, Condvar)>,
 }
-
-/// How long [`Brake::wait`] sleeps between looks at the cancel flag. Long enough
-/// that a paused worker costs nothing measurable, short enough that Cancel still
-/// answers promptly if the wake-up from [`Brake::resume`] is the one that was
-/// lost.
-const HOLD_POLL: Duration = Duration::from_millis(100);
 
 impl Brake {
     /// A brake nobody has pulled. Normally handed out by [`Jobs::begin`]; crate
@@ -177,9 +134,7 @@ impl Brake {
     pub fn pull(&self) {
         self.gio.cancel();
         self.vfs.cancel();
-        // A worker sitting in the pause gate has to be woken to be told it is
-        // cancelled; without this, Cancel during a pause waits for Resume.
-        self.held.1.notify_all();
+        self.resume();
     }
 
     /// Hold the worker at the next gate. Nothing is undone by this, and nothing
@@ -211,12 +166,11 @@ impl Brake {
     /// as long as it likes: the only thing waiting on it is the copy itself.
     pub fn wait(&self) {
         let (held, wake) = &*self.held;
-        while self.holding() && !self.pulled() {
-            let Ok(guard) = held.lock() else {
-                break; // a poisoned flag says nothing about whether to move
-            };
-            let _ = wake.wait_timeout(guard, HOLD_POLL);
-        }
+        let guard = held.lock().unwrap_or_else(PoisonError::into_inner);
+        drop(
+            wake.wait_while(guard, |paused| *paused && !self.pulled())
+                .unwrap_or_else(PoisonError::into_inner),
+        );
     }
 
     /// The flag for `GIO` calls. Callers wrap it in `Some` at the argument
@@ -243,20 +197,8 @@ impl Brake {
     }
 }
 
-/// One word from a worker about a job it is running: what it is touching now,
-/// how far along it is, and how far along it expects to be.
-///
-/// `done` and `total` count bytes for a byte job and rows for a row job, and
-/// which one this is is the worker's business — the strip prints them the way
-/// the worker said. A paste of plain files counts bytes, because the listing
-/// already knew every size; a paste containing a folder counts rows, because
-/// the size of a tree is not known until it has been walked and inventing one
-/// would make the bar lie.
-///
-/// A job that counts bytes still knows how many rows that is, and a dialog that
-/// showed only the bytes could not answer "how many files are left", so
-/// [`Progress::items`] travels beside them rather than instead of them. The two
-/// are still never mixed into one bar.
+/// Progress counters and current item reported by a worker. For a transfer
+/// measured in bytes, track the item count independently.
 #[derive(Debug, Clone, Default)]
 pub struct Progress {
     /// Which job this is about. A report for a job that has since finished is
@@ -268,10 +210,7 @@ pub struct Progress {
     pub detail: String,
     /// How much has been written, or how many rows are done.
     pub done: u64,
-    /// The whole, when it is knowable ahead of time. `None` is the honest answer
-    /// for a folder whose contents have not been listed, and for a helper
-    /// command doing the work out of sight; the strip shows a moving bar for
-    /// those rather than a percentage that would be invented.
+    /// An unknown total selects indeterminate progress.
     pub total: Option<u64>,
     /// What `done` and `total` count.
     pub unit: Unit,
@@ -298,13 +237,11 @@ pub struct Progress {
 /// seconds should say so within its first moment, and a job that takes two
 /// hundred milliseconds only ever produces that first one anyway.
 pub struct Reporter {
-    /// Every queue that wants this job's reports. One for an operation whose only
-    /// reader is the window that started it; two once a transfer dialog is in the
-    /// picture, because the dialog is written to outlive that window and the
-    /// queue it reports through dies with it.
-    sinks: Vec<Handle>,
+    sink: Handle,
     id: JobId,
     last: Option<Instant>,
+    phase: Option<(Unit, Option<u64>, bool)>,
+    pending: Option<Progress>,
     started: Instant,
 }
 
@@ -312,28 +249,28 @@ impl Reporter {
     #[must_use]
     pub(crate) fn new(handle: &Handle, id: JobId) -> Self {
         Self {
-            sinks: vec![handle.clone()],
+            sink: handle.clone(),
             id,
             last: None,
+            phase: None,
+            pending: None,
             started: Instant::now(),
         }
     }
 
-    /// Report to `handle` as well as to the queue already being written to.
-    pub(crate) fn also(&mut self, handle: &Handle) {
-        self.sinks.push(handle.clone());
-    }
-
     /// Say where the job has got, unless it said so less than [`THROTTLE`] ago.
     pub fn update(&mut self, detail: &str, done: u64, total: Option<u64>, unit: Unit) {
-        self.publish(Progress {
-            id: self.id,
-            detail: detail.to_string(),
-            done,
-            total,
-            unit,
-            ..Default::default()
-        });
+        self.publish(
+            detail,
+            Progress {
+                id: self.id,
+                detail: String::new(),
+                done,
+                total,
+                unit,
+                ..Default::default()
+            },
+        );
     }
 
     /// Say where a paste has got, in the units the job measures itself in, with
@@ -349,33 +286,45 @@ impl Reporter {
         items: (u64, u64),
         preparing: bool,
     ) {
-        self.publish(Progress {
-            id: self.id,
-            detail: detail.to_string(),
-            done,
-            total,
-            unit,
-            items: Some(items),
-            preparing,
-            elapsed: Duration::ZERO,
-        });
+        self.publish(
+            detail,
+            Progress {
+                id: self.id,
+                detail: String::new(),
+                done,
+                total,
+                unit,
+                items: Some(items),
+                preparing,
+                elapsed: Duration::ZERO,
+            },
+        );
     }
 
-    fn publish(&mut self, mut report: Progress) {
+    fn publish(&mut self, detail: &str, mut report: Progress) {
         let now = Instant::now();
-        if self
-            .last
-            .is_some_and(|then| now.duration_since(then) < THROTTLE)
-        {
-            return;
+        let phase = (report.unit, report.total, report.preparing);
+        let immediate = self.phase != Some(phase)
+            || self.last.is_none_or(|t| now.duration_since(t) >= THROTTLE);
+        self.phase = Some(phase);
+        if let Some(old) = self.pending.take() {
+            report.detail = old.detail;
+            report.detail.clear();
         }
-        self.last = Some(now);
+        report.detail.push_str(detail);
         report.elapsed = now.duration_since(self.started);
-        for sink in &self.sinks {
-            sink.send(Event::Progress {
-                report: report.clone(),
-            });
+        self.pending = Some(report);
+        if immediate {
+            self.flush();
         }
+    }
+
+    pub(crate) fn flush(&mut self) {
+        let Some(report) = self.pending.take() else {
+            return;
+        };
+        self.last = Some(Instant::now());
+        self.sink.send(Event::Progress { report });
     }
 }
 
@@ -393,7 +342,7 @@ struct Job {
 }
 
 impl Job {
-    /// The strip's label: what is happening, to what.
+    /// Summary of the current operation.
     fn label(&self) -> String {
         format!("{} {}", self.kind.gerund(), self.detail)
     }
@@ -425,27 +374,6 @@ impl Job {
     }
 }
 
-/// The widgets, once the window has asked for them.
-#[derive(Debug)]
-struct Strip {
-    root: gtk::Box,
-    banner: adw::Banner,
-    bar: gtk::ProgressBar,
-    /// The hold switch. A [`gtk::ToggleButton`] behind a stateful action, which
-    /// is what lets the button read the job's state as well as set it: the strip
-    /// has to be able to say "held" for a pause the dialog started.
-    pause: gtk::ToggleButton,
-    /// Opens the dialog for the job whose words are in the banner.
-    more: gtk::Button,
-    /// The row under the bar, which is where both live while something runs.
-    under: gtk::Box,
-    /// Which job `more` names, so that a repaint of the banner's job moves the
-    /// button's target with it.
-    more_for: Cell<Option<u64>>,
-    details: gtk::Box,
-    rows: RefCell<std::collections::HashMap<u64, (gtk::Box, gtk::Label, gtk::ProgressBar)>>,
-}
-
 /// What the table can answer about itself at the moment something changed: is
 /// anything running, is it being held, and is there an operation to put back. All
 /// three go out together because all three are read by the same callback, which
@@ -456,9 +384,7 @@ pub struct Status {
     pub running: bool,
     /// Whether the Undo button has anything to undo.
     pub undoable: bool,
-    /// Whether every running job is being held, which is what the pause switch
-    /// shows. `false` while nothing runs, so the switch is never left reading as
-    /// held over an empty strip.
+    /// True when at least one job is running and all are paused.
     pub paused: bool,
 }
 
@@ -469,27 +395,12 @@ pub struct Status {
 /// closure is for.
 type OnChange = Box<dyn FnMut(Status)>;
 
-/// The table of running jobs and the strip that shows them. One per window,
-/// owned by the window's handlers the way the popup and the preview are.
+/// Per-window job state backing window actions and one level of undo.
 pub struct Jobs {
-    next: Cell<u64>,
-    /// In the order they started, which is the order the strip prefers: the
-    /// oldest job is the one the user is still waiting for. A handful of entries
-    /// at most — only the operations that spawn a worker register here — so a
-    /// `Vec` beats a map and keeps the choice deterministic.
+    /// The oldest running job is the default target for keyboard actions.
     runs: RefCell<Vec<Job>>,
-    /// The last operation that can be put back, one deep. Kept here rather than
-    /// on the window because the table is already the thing that hears about
-    /// operations finishing, and already the thing the strip's sensitivity is
-    /// read from.
-    ///
-    /// One rather than a stack: each new record sweeps the previous one's stash,
-    /// so what a session holds is bounded by the last operation's displaced files
-    /// rather than by everything the window has done since it opened.
+    /// Each new record sweeps the previous operation’s displaced files.
     record: RefCell<Option<Record>>,
-    /// `None` until [`Jobs::install`], which is what lets the record exist in a
-    /// program with no window, and in a test with no display.
-    strip: RefCell<Option<Strip>>,
     /// Called whenever the answer to "is anything running?" or "is there anything
     /// to undo?" changes, which is how the window keeps the two actions sensitive
     /// exactly when pulling them would do something.
@@ -503,128 +414,31 @@ pub struct Jobs {
 }
 
 impl Jobs {
-    /// An empty table with no strip. Nothing runs until [`Jobs::begin`].
+    /// An empty table. Nothing runs until [`Jobs::begin`].
     #[must_use]
     pub fn new() -> Self {
         Self {
-            next: Cell::new(1),
             runs: RefCell::new(Vec::new()),
             record: RefCell::new(None),
-            strip: RefCell::new(None),
             on_change: RefCell::new(None),
             alive: Arc::new(()),
         }
     }
 
-    /// A weak handle to this table's life, which is the window's life. Handed to
-    /// [`super::transfer::set_undo_sink`] and to every [`super::transfer::Watch`],
-    /// both of which have to be able to ask the question after the window may be
-    /// gone.
+    /// A weak owner token for the transfer hub to route undo records.
     #[must_use]
     pub fn liveness(&self) -> std::sync::Weak<()> {
         Arc::downgrade(&self.alive)
     }
 
-    /// Build the strip, wire its button to `win.cancel`, and put it under
-    /// `parent`. Where in the window it goes is the window's decision; the strip
-    /// only knows it is hidden while nothing is running.
-    ///
-    /// The button names the action rather than carrying a handler, so that the
-    /// keyboard, the menu and the mouse all reach the cancellation by the same
-    /// door and the button's sensitivity is `GTK`'s to maintain.
-    pub fn install(&self, parent: &gtk::Box) {
-        let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        root.add_css_class("ufm-jobs");
-        root.set_visible(false);
-        // The status line is an `AdwBanner`: the ellipsised single line, the
-        // button at its end, and the way it slides in and out are all things this
-        // widget already gets right, and the title is a plain string, so a job
-        // that renames itself mid-flight cannot leave the layout behind.
-        let banner = adw::Banner::new("");
-        banner.set_button_label(Some("Cancel All"));
-        banner.set_action_name(Some("win.cancel"));
-        root.append(&banner);
-        let bar = gtk::ProgressBar::new();
-        bar.add_css_class("ufm-usage");
-        bar.set_size_request(120, -1);
-        bar.set_halign(gtk::Align::Start);
-        bar.set_valign(gtk::Align::Center);
-        glib::timeout_add_local(Duration::from_millis(100), {
-            let bar = bar.downgrade();
-            move || {
-                let Some(bar) = bar.upgrade() else {
-                    return glib::ControlFlow::Break;
-                };
-                if bar.is_mapped() && !bar.shows_text() {
-                    bar.pulse();
-                }
-                glib::ControlFlow::Continue
-            }
-        });
-        let details = gtk::Box::new(gtk::Orientation::Vertical, 8);
-        details.set_margin_top(8);
-        details.set_margin_bottom(8);
-        details.set_margin_start(8);
-        details.set_margin_end(8);
-        let scroll = gtk::ScrolledWindow::new();
-        scroll.set_max_content_height(320);
-        scroll.set_propagate_natural_height(true);
-        scroll.set_child(Some(&details));
-        let popover = gtk::Popover::new();
-        popover.set_child(Some(&scroll));
-        let button = gtk::MenuButton::builder()
-            .label("Operations")
-            .popover(&popover)
-            .build();
-        // Pause is a stateful action's toggle rather than a button with a handler:
-        // the widget then reads its own state from the action, which is the only
-        // way the strip can show a pause the transfer dialog started, and the only
-        // way `Escape`-style keyboard focus reaches it without a second binding.
-        let pause = gtk::ToggleButton::new();
-        pause.set_icon_name("media-playback-pause-symbolic");
-        pause.set_tooltip_text(Some("Pause the running operations"));
-        pause.set_action_name(Some("win.pause"));
-        pause.add_css_class("ufm-job-pause");
-        let more = gtk::Button::with_label("Details");
-        more.set_action_name(Some("win.transfer"));
-        more.add_css_class("ufm-job-details");
-        let under = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-        under.set_margin_start(6);
-        under.set_margin_end(6);
-        under.set_margin_bottom(6);
-        under.append(&bar);
-        under.append(&pause);
-        under.append(&more);
-        under.append(&button);
-        root.append(&under);
-        parent.append(&root);
-        *self.strip.borrow_mut() = Some(Strip {
-            root,
-            banner,
-            bar,
-            pause,
-            more,
-            under,
-            more_for: Cell::new(None),
-            details,
-            rows: RefCell::new(std::collections::HashMap::new()),
-        });
-        self.paint();
-    }
-
-    /// Hear about the strip going empty and non-empty and about the last
-    /// operation becoming available to undo, which is how the window keeps
-    /// `win.cancel` and `win.undo` sensitive exactly when pulling them would do
-    /// something.
+    /// Keep window actions synchronized with running jobs and undo state.
     pub fn on_change(&self, on_change: impl FnMut(Status) + 'static) {
         *self.on_change.borrow_mut() = Some(Box::new(on_change));
     }
 
     /// Register a job about to run and hand out its id and its brake.
     ///
-    /// The caller must eventually report [`Event::JobFinished`] for the id — the
-    /// table has no other way to learn that a job is over, and a strip left on
-    /// screen after its job died is worse than no strip at all.
+    /// The caller must eventually report [`Event::JobFinished`] for the id.
     #[must_use]
     pub fn begin(
         &self,
@@ -633,8 +447,8 @@ impl Jobs {
         total: Option<u64>,
         unit: Unit,
     ) -> (JobId, Brake) {
-        let id = JobId(self.next.get());
-        self.next.set(self.next.get() + 1);
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        let id = JobId(NEXT.fetch_add(1, Ordering::Relaxed));
         self.runs.borrow_mut().push(Job {
             id,
             kind,
@@ -650,7 +464,7 @@ impl Jobs {
     }
 
     /// Register the brake so the button can reach the job. A job with several
-    /// brakes is stopped by pulling any of them, so the strip pulls them all.
+    /// brakes is stopped by pulling any of them, so cancel pulls them all.
     pub fn add_brake(&self, id: JobId, brake: &Brake) {
         if let Some(mut job) = self.find_mut(id) {
             job.brakes.push(brake.clone());
@@ -682,10 +496,7 @@ impl Jobs {
         self.paint();
     }
 
-    /// Pull every brake of every running job. The action behind the button, and
-    /// honest about its name: one button stops everything this window started,
-    /// because a strip that shows one job while another runs behind it would
-    /// have to say which one the button means.
+    /// Cancel one job by its process-wide id.
     pub fn pull(&self, id: u64) {
         for job in self.runs.borrow().iter().filter(|job| job.id.0 == id) {
             for brake in &job.brakes {
@@ -702,14 +513,7 @@ impl Jobs {
         }
     }
 
-    /// Hold, or let go of, every job this window has running. The switch's
-    /// handler, and the same words the strip's own button uses: one control
-    /// speaks for everything the strip speaks for.
-    ///
-    /// Holding is not a state the table stores. The brakes hold it, which is the
-    /// only way a pause started from the transfer dialog and one started from
-    /// here cannot disagree, and the only way a job that finishes while held
-    /// cannot leave a stale flag behind.
+    /// Pause or resume every job started by this window.
     pub fn set_paused(&self, paused: bool) {
         for job in self.runs.borrow().iter() {
             for brake in &job.brakes {
@@ -723,7 +527,7 @@ impl Jobs {
         self.paint();
     }
 
-    /// Hold one job, by the number the strip's own row carries.
+    /// Pause or resume one job by id.
     pub fn set_job_paused(&self, id: u64, paused: bool) {
         for job in self.runs.borrow().iter().filter(|job| job.id.0 == id) {
             for brake in &job.brakes {
@@ -744,16 +548,12 @@ impl Jobs {
         !runs.is_empty() && runs.iter().all(Job::held)
     }
 
-    /// Read the brakes again and repaint the strip. Called when something the table
-    /// does not hear about changes them — a transfer dialog holding a job — because a
-    /// held copy reports nothing and a strip that repaints only on reports would go on
-    /// describing a copy that is standing still.
+    /// Recompute action state when the popover or details dialog changes a brake.
     pub fn refresh(&self) {
         self.paint();
     }
 
-    /// The id of the job the strip is reporting, which is the one the Details
-    /// button names and the one a keyboard user means by "this operation".
+    /// Default target for a keyboard request for transfer details.
     #[must_use]
     pub fn reported(&self) -> Option<u64> {
         self.runs.borrow().first().map(|job| job.id.0)
@@ -794,42 +594,22 @@ impl Jobs {
         self.record.borrow().is_some()
     }
 
-    /// What the strip's status line says right now. Empty when there is no strip
-    /// or no job. For tests, and for nothing that has to be fast.
-    #[must_use]
-    pub fn label_text(&self) -> String {
-        self.strip
+    #[cfg(test)]
+    fn label_text(&self) -> String {
+        self.runs
             .borrow()
-            .as_ref()
-            .map_or_else(String::new, |strip| strip.banner.title().to_string())
+            .first()
+            .map(Job::label)
+            .unwrap_or_default()
     }
 
-    /// The bar's text and fraction, for a test that wants to check what a report
-    /// did without reaching into the table. The text is only reported while the bar
-    /// is showing one, which is the same rule the widget is under.
-    #[must_use]
-    pub fn reading(&self) -> (Option<String>, f64) {
-        let strip = self.strip.borrow();
-        match strip.as_ref() {
-            Some(strip) => {
-                let text = if strip.bar.shows_text() {
-                    strip.bar.text().map(|text| text.to_string())
-                } else {
-                    None
-                };
-                (text, strip.bar.fraction())
-            }
-            None => (None, 0.0),
-        }
-    }
-
-    /// Whether the strip is on screen.
-    #[must_use]
-    pub fn shown(&self) -> bool {
-        self.strip
+    #[cfg(test)]
+    fn reading(&self) -> (Option<String>, f64) {
+        self.runs
             .borrow()
-            .as_ref()
-            .is_some_and(|strip| strip.root.get_visible())
+            .first()
+            .map(|j| (j.tally(), j.fraction()))
+            .unwrap_or_default()
     }
 
     fn find_mut(&self, id: JobId) -> Option<RefMut<'_, Job>> {
@@ -840,91 +620,13 @@ impl Jobs {
         Some(RefMut::map(runs, |jobs| &mut jobs[index]))
     }
 
-    /// Repaint the strip from the table and announce any change in what the two
-    /// actions can do. The oldest job wins the label: it is the one the user asked
-    /// for first, and the one most likely to be why the window feels slow.
     fn paint(&self) {
         let runs = self.runs.borrow();
-        if let (Some(strip), Some(job)) = (self.strip.borrow().as_ref(), runs.first()) {
-            strip.banner.set_title(&if runs.len() > 1 {
-                format!("{} · {} operations running", job.label(), runs.len())
-            } else {
-                job.label()
-            });
-            strip.bar.set_fraction(job.fraction());
-            let tally = job.tally();
-            strip.bar.set_text(tally.as_deref());
-            strip.bar.set_show_text(tally.is_some());
-            // The Details button names the job the banner describes, so that the
-            // button and the words beside it can never point at two operations.
-            let id = job.id.0;
-            if strip.more_for.get() != Some(id) {
-                strip.more_for.set(Some(id));
-                strip.more.set_action_target_value(Some(&id.to_variant()));
-            }
-        }
-        if let Some(strip) = self.strip.borrow().as_ref() {
-            let mut rows = strip.rows.borrow_mut();
-            rows.retain(|id, (row, _, _)| {
-                let keep = runs.iter().any(|job| job.id.0 == *id);
-                if !keep {
-                    strip.details.remove(row);
-                }
-                keep
-            });
-            for job in runs.iter() {
-                let (_, label, bar) = rows.entry(job.id.0).or_insert_with(|| {
-                    let row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-                    let label = gtk::Label::new(None);
-                    label.set_max_width_chars(40);
-                    label.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
-                    label.set_hexpand(true);
-                    let bar = gtk::ProgressBar::new();
-                    bar.set_width_request(100);
-                    let cancel = gtk::Button::with_label("Cancel");
-                    cancel.set_action_name(Some("win.cancel-job"));
-                    cancel.set_action_target_value(Some(&job.id.0.to_variant()));
-                    row.append(&label);
-                    row.append(&bar);
-                    row.append(&cancel);
-                    strip.details.append(&row);
-                    (row, label, bar)
-                });
-                label.set_text(&job.label());
-                if job.total.is_some() {
-                    bar.set_fraction(job.fraction());
-                } else {
-                    bar.pulse();
-                }
-                bar.set_text(job.tally().as_deref());
-                bar.set_show_text(job.total.is_some());
-            }
-        }
         let status = Status {
             running: !runs.is_empty(),
             undoable: self.record.borrow().is_some(),
             paused: !runs.is_empty() && runs.iter().all(Job::held),
         };
-        if let Some(strip) = self.strip.borrow().as_ref() {
-            // The banner is revealed by the same rule that shows the strip, so
-            // that the widget's own slide-in is what the user sees rather than a
-            // box appearing with its contents already in place.
-            strip.banner.set_revealed(status.running);
-            strip.root.set_visible(status.running);
-            // The switch reads the brakes rather than a flag of its own, which is
-            // what lets a pause started in the transfer dialog show up here and
-            // one started here show up there.
-            if strip.pause.is_active() != status.paused {
-                strip.pause.set_active(status.paused);
-            }
-            // With no job there is no target to name, and a button that would
-            // activate its action with a missing parameter is worse than one GTK
-            // holds insensitive.
-            if runs.is_empty() && strip.more_for.get().is_some() {
-                strip.more_for.set(None);
-                strip.more.set_action_target_value(None);
-            }
-        }
         drop(runs);
         if let Some(on_change) = self.on_change.borrow_mut().as_mut() {
             on_change(status);
@@ -956,13 +658,10 @@ mod tests {
     use std::rc::Rc;
     use ufm_core::Location;
 
-    /// A table with its strip built, which is what a window has and what most of
-    /// these assertions are about.
-    fn installed() -> (Jobs, gtk::Box) {
-        let jobs = Jobs::new();
-        let parent = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        jobs.install(&parent);
-        (jobs, parent)
+    #[test]
+    fn concurrent_windows_do_not_share_ids() {
+        let begin = || Jobs::new().begin(Kind::Copy, "x", None, Unit::Bytes).0;
+        assert_ne!(begin(), begin());
     }
 
     #[test]
@@ -978,32 +677,32 @@ mod tests {
     }
 
     #[test]
-    fn the_record_needs_no_display_and_says_nothing_until_installed() {
+    fn the_record_needs_no_display() {
         let jobs = Jobs::new();
         let (id, _) = jobs.begin(Kind::Copy, "report.pdf", Some(9), Unit::Rows);
         assert!(jobs.is_running(), "the job is on the books");
-        assert!(!jobs.shown(), "and there is no strip to show");
+        assert!(jobs.is_running());
         jobs.finish(id);
         assert!(!jobs.is_running());
     }
 
     #[test]
-    fn a_running_job_shows_the_strip_and_names_itself() {
+    fn a_running_job_names_itself() {
         tk::ui(|| {
-            let (jobs, _parent) = installed();
+            let jobs = Jobs::new();
             let (id, brake) = jobs.begin(Kind::Copy, "report.pdf", Some(9), Unit::Rows);
-            assert!(jobs.shown(), "the strip says so");
+            assert!(jobs.is_running(), "the job is registered");
             assert_eq!(jobs.label_text(), "Copying report.pdf");
             assert!(!brake.pulled());
             jobs.finish(id);
-            assert!(!jobs.shown(), "and it goes away when the job does");
+            assert!(!jobs.is_running(), "and it goes away when the job does");
         });
     }
 
     #[test]
     fn a_report_moves_the_bar_and_a_byte_total_is_spelled_as_size() {
         tk::ui(|| {
-            let (jobs, _parent) = installed();
+            let jobs = Jobs::new();
             let (id, _) = jobs.begin(Kind::Copy, "movie.mp4", Some(1_048_576), Unit::Bytes);
             jobs.apply(&Progress {
                 id,
@@ -1022,7 +721,7 @@ mod tests {
     #[test]
     fn a_job_with_no_known_total_shows_no_tally_and_stays_at_zero() {
         tk::ui(|| {
-            let (jobs, _parent) = installed();
+            let jobs = Jobs::new();
             let (id, _) = jobs.begin(Kind::Extract, "bundle.zip", None, Unit::Rows);
             jobs.apply(&Progress {
                 id,
@@ -1035,14 +734,14 @@ mod tests {
             let (tally, fraction) = jobs.reading();
             assert_eq!(tally, None, "an invented total would lie");
             assert!(fraction < f64::EPSILON, "a bar with no total is empty");
-            assert!(jobs.shown(), "and the strip still says the job is running");
+            assert!(jobs.is_running(), "the job is still running");
         });
     }
 
     #[test]
-    fn pulling_the_strip_stops_everything_and_the_brake_notices() {
+    fn pulling_all_stops_everything_and_the_brake_notices() {
         tk::ui(|| {
-            let (jobs, _parent) = installed();
+            let jobs = Jobs::new();
             let (id, brake) = jobs.begin(Kind::Trash, "3 items", Some(3), Unit::Rows);
             jobs.add_brake(id, &brake);
             jobs.pull_all();
@@ -1056,20 +755,20 @@ mod tests {
     }
 
     #[test]
-    fn the_second_job_keeps_the_strip_and_the_first_job_keeps_the_label() {
+    fn the_first_job_keeps_the_label_when_the_second_finishes() {
         tk::ui(|| {
-            let (jobs, _parent) = installed();
+            let jobs = Jobs::new();
             let (first, _) = jobs.begin(Kind::Copy, "a.txt", Some(1), Unit::Rows);
             let (second, _) = jobs.begin(Kind::Move, "b.txt", Some(1), Unit::Rows);
             jobs.finish(second);
-            assert!(jobs.shown(), "one is still running");
+            assert!(jobs.is_running(), "one is still running");
             assert_eq!(
                 jobs.label_text(),
                 "Copying a.txt",
                 "the label names the oldest job, which is the one still owed an answer"
             );
             jobs.finish(first);
-            assert!(!jobs.shown());
+            assert!(!jobs.is_running());
         });
     }
 
@@ -1147,7 +846,7 @@ mod tests {
     #[test]
     fn a_report_for_a_finished_job_is_dropped() {
         tk::ui(|| {
-            let (jobs, _parent) = installed();
+            let jobs = Jobs::new();
             let (id, _) = jobs.begin(Kind::Copy, "late.txt", Some(1), Unit::Rows);
             jobs.finish(id);
             jobs.apply(&Progress {
@@ -1158,12 +857,12 @@ mod tests {
                 unit: Unit::Rows,
                 ..Default::default()
             });
-            assert!(!jobs.shown(), "a stale report does not reopen the strip");
+            assert!(!jobs.is_running(), "a stale report cannot restart the job");
         });
     }
 
     #[test]
-    fn the_reporter_speaks_once_and_then_waits() {
+    fn the_reporter_flushes_the_last_measurement_inside_the_throttle() {
         tk::ui(|| {
             let queue = Queue::without_source().expect("a pipe can be made");
             let jobs = Jobs::new();
@@ -1171,6 +870,7 @@ mod tests {
             let mut reporter = Reporter::new(&queue.handle(), id);
             reporter.update("slow.bin", 1, Some(2), Unit::Bytes);
             reporter.update("slow.bin", 2, Some(2), Unit::Bytes);
+            reporter.flush();
             let reports: Vec<Progress> = queue
                 .take()
                 .into_iter()
@@ -1179,7 +879,8 @@ mod tests {
                     _ => None,
                 })
                 .collect();
-            assert_eq!(reports.len(), 1, "the second report was inside the pause");
+            assert_eq!(reports.len(), 2);
+            assert_eq!(reports[1].done, 2);
             assert_eq!(reports[0].done, 1);
             assert_eq!(reports[0].id, id);
             assert_eq!(

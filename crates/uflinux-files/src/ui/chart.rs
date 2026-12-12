@@ -28,7 +28,7 @@ use plotters::style::{Color, RGBAColor};
 /// without pushing the details out of the window, tall enough that a curve has
 /// somewhere to curve and a stall is a visible flat run rather than a rounding
 /// error.
-pub(crate) const HEIGHT: i32 = 76;
+pub(crate) const HEIGHT: i32 = 116;
 
 /// The width the curve is drawn at. A picture scales this to whatever the dialog's
 /// allocation is, so the number is only the resolution the curve is planned at: wide

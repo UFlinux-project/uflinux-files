@@ -35,6 +35,8 @@ BUDGETS = {
     "provider": (10 * MIB, "uflinux-files-provider: GLib and GIO only, no GTK, no widget tree"),
     "cold-window": (90 * MIB, "one window on a 2k-entry folder, before interaction"),
     "warm-window": (90 * MIB, "one window, one 2k-entry folder, listed and settled"),
+    "dual-pane": (120 * MIB, "two visible tabs in a split window"),
+    "ten-tabs": (130 * MIB, "ten tabs over the same 2k-entry folder"),
     "columns-5k": (120 * MIB, "column view plus thumbnails, at peak"),
     "search": (24 * MIB, "uflinux-searchd idle: an index and a searcher, no writer"),
     "search-query": (64 * MIB, "uflinux-searchd at work: tantivy's writer floor included"),

@@ -448,7 +448,15 @@ fn app_row(app: &gio::AppInfo, uri: &str, status: &gtk::Label) -> adw::ActionRow
         row.set_tooltip_text(Some(&format!("{name}: {comment}")));
     }
 
-    row.connect_activated({
+    let launch = gtk::Button::from_icon_name("go-next-symbolic");
+    launch.add_css_class("flat");
+    launch.set_valign(gtk::Align::Center);
+    let label = format!("Open with {name}");
+    launch.set_tooltip_text(Some(&label));
+    launch.update_property(&[gtk::accessible::Property::Label(&label)]);
+    row.add_suffix(&launch);
+    row.set_activatable_widget(Some(&launch));
+    launch.connect_clicked({
         let app = app.clone();
         let uri = uri.to_string();
         let status = status.clone();

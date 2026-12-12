@@ -74,7 +74,8 @@ const FORMATS: &[Format] = &[
 pub(super) fn formats() -> gio::Menu {
     let menu = gio::Menu::new();
     for format in FORMATS {
-        let item = gio::MenuItem::new(Some(format.label), None);
+        let item =
+            super::popup::menu_item(format.label, "win.compress", "package-x-generic-symbolic");
         item.set_action_and_target_value(
             Some("win.compress"),
             Some(&format.extension.to_variant()),
@@ -155,10 +156,18 @@ pub(super) fn template_menu(templates: &[Template]) -> gio::Menu {
     for template in templates {
         match template {
             Template::Folder(name, children) => {
-                menu.append_submenu(Some(&name.replace('_', "__")), &template_menu(children));
+                menu.append_item(&super::popup::submenu(
+                    &name.replace('_', "__"),
+                    &template_menu(children),
+                    "folder-symbolic",
+                ));
             }
             Template::File(name, path) => {
-                let item = gio::MenuItem::new(Some(&name.replace('_', "__")), None);
+                let item = super::popup::menu_item(
+                    &name.replace('_', "__"),
+                    "win.new-document",
+                    "document-new-symbolic",
+                );
                 let uri = gio::File::for_path(path).uri();
                 item.set_action_and_target_value(
                     Some("win.new-document"),
@@ -360,7 +369,7 @@ fn copy(source: &Path, target: &Path, brake: &Brake) -> Result<(), glib::Error> 
     if ops::is_directory(&from, brake) {
         // Nothing measures this copy: it is a step of making one container, and the
         // job's bar counts the containers, not the bytes inside one of them.
-        ops::copy_tree(&from, &to, false, brake, &mut |_| {})
+        ops::copy_tree(&from, &to, false, brake, &mut |_, _, _| {})
     } else {
         ops::copy_file(
             &from,

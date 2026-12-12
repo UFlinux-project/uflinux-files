@@ -1,34 +1,4 @@
-//! The transfer dialog: the window a copy opens when it is worth a window.
-//!
-//! The strip at the top of a folder window says that something is running. That is
-//! the right amount of information for a copy of two files and the wrong amount for
-//! a copy of a directory tree: a user who starts a copy of 40 GB and gets a bar with
-//! no number on it cannot tell a copy that is working from one that is waiting for a
-//! disk, or either from one that finished four minutes ago. The dialog answers those:
-//! how far along, how fast, how much is left, what is being written right now, and
-//! two buttons that work while it runs.
-//!
-//! Two things about its lifetime are the point of the design.
-//!
-//! It is written to outlive the folder window it was started from. The table below
-//! is per process rather than per window, and every transfer reports to both queues,
-//! so closing the folder you copied out of — which is what people do — costs a strip
-//! and not the operation, its Pause button, or its answer.
-//!
-//! And it opens by itself only for a transfer big enough to want it ([`should_open`]),
-//! because a window that appears for a copy of one file is a window the user has to
-//! close, and because the strip's Details button opens it for anything at all. The
-//! strip stays the compact summary; the dialog is the same job with room to speak.
-//!
-//! Undo has one documented limit. A transfer's record normally goes to the window
-//! that started it, which is where the Undo button lives; when that window is gone by
-//! the time the job finishes, the record is handed to whichever folder window is
-//! still open, and when none is, the bytes a replacement had been kept in are swept
-//! and the copy simply stands. The operation itself is finished and correct in every
-//! case; only the ability to put it back depends on a window still being there.
-//!
-//! The graph is in [`super::chart`], together with the history of measurements that
-//! the speed readout and the estimate are computed from.
+//! Process-wide transfer progress and on-demand details.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -43,7 +13,7 @@ use ufm_core::entry::human_size;
 
 use super::chart::{self, Frame, History};
 use super::job::{Event, Handle, Queue};
-use super::jobs::{Brake, Jobs, Kind, Progress, Unit};
+use super::jobs::{Brake, Jobs, Kind, Unit};
 use super::ops;
 use super::undo::Record;
 
@@ -53,8 +23,10 @@ use super::undo::Record;
 /// job has an id and a brake to go with them.
 #[derive(Debug)]
 pub(crate) struct Watch {
+    pub(crate) source: Option<String>,
+    pub(crate) destination: Option<String>,
     pub(crate) kind: Kind,
-    /// `3 items` — the same words the strip uses, from [`ops::count`].
+    /// Stable summary, independent of the current file name.
     pub(crate) detail: String,
     /// The folder the rows are read from, for "from Downloads".
     pub(crate) from: String,
@@ -76,6 +48,8 @@ impl Watch {
             detail: detail.to_string(),
             from: String::new(),
             to: String::new(),
+            source: None,
+            destination: None,
             keep: jobs.liveness(),
         }
     }
@@ -89,6 +63,8 @@ impl Watch {
             detail: detail.to_string(),
             from: String::new(),
             to: folder.display(),
+            source: None,
+            destination: Some(folder.to_string()),
             keep: jobs.liveness(),
         }
     }
@@ -101,588 +77,543 @@ pub(crate) struct Began {
     pub(crate) watch: Watch,
     /// The handle the worker's Pause and Cancel buttons drive. Cloned, because the
     /// dialog has to be able to hold a job whose window is gone, and the brake is the
-    /// one object both the strip and the dialog and the worker agree on.
+    /// shared state for the popover, dialog and worker.
     pub(crate) brake: Brake,
     pub(crate) total: Option<u64>,
     pub(crate) unit: Unit,
 }
 
-/// What a running transfer looks like to anything that is not the worker doing it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum ResultState {
+    Completed,
+    Partial,
+    Cancelled,
+    Failed,
+}
+
+struct Ended {
+    message: String,
+    status: ResultState,
+}
+
 struct Mirror {
     id: u64,
+    source: Option<String>,
+    destination: Option<String>,
     kind: Kind,
     detail: String,
+    current: String,
     from: String,
     to: String,
-    /// Where the job has got and what its whole is: the same pair the strip reads, in
-    /// the same units, so that the two widgets cannot quote different numbers about
-    /// one operation.
     done: u64,
     total: Option<u64>,
     unit: Unit,
     items: Option<(u64, u64)>,
     preparing: bool,
-    /// The worker's brake, read for the hold state rather than remembered, so that
-    /// pausing from the strip and pausing from here are the same act.
     brake: Brake,
-    /// When the job started: the clock the history is measured against.
     started: Instant,
-    history: Rc<RefCell<History>>,
-    /// What the job ended with, once it has. `None` while it runs.
+    history: History,
     ended: Option<Ended>,
-    /// Whether the window that started this is alive: the job table's token, which
-    /// dies with the window. It is what `Ask` is routed by, and what decides whether a
-    /// finished transfer's record is worth keeping at all.
     keep: Weak<()>,
+    hold: Option<gio::ApplicationHoldGuard>,
+    dialog: Option<Rc<Dialog>>,
+    paused: bool,
+    last_sample: Duration,
 }
 
-/// How a transfer finished. The words are the ones the originating window's banner
-/// got, so the two cannot say different things about one operation.
-struct Ended {
-    message: String,
-    /// Whether the record of what was done went to a different window than the one
-    /// the copy started in, which is what makes the dialog say where Undo is. False
-    /// when the originating window still has it, and when there was nothing to undo.
-    elsewhere: bool,
+impl Mirror {
+    fn sample(&mut self) {
+        if self.ended.is_some() || self.preparing || self.brake.pulled() {
+            return;
+        }
+        let paused = self.brake.holding();
+        if self.paused != paused {
+            self.paused = paused;
+            if !paused {
+                self.reset_rate();
+            }
+        }
+        let at = self.started.elapsed();
+        if !paused && at.saturating_sub(self.last_sample) >= Duration::from_millis(90) {
+            self.last_sample = at;
+            self.history.add(at, self.done);
+        }
+    }
+
+    fn reset_rate(&mut self) {
+        self.history = History::default();
+        self.started = Instant::now();
+        self.last_sample = Duration::ZERO;
+        self.history.add(Duration::ZERO, self.done);
+    }
+
+    fn rate(&self) -> Option<String> {
+        if self.preparing || self.ended.is_some() || self.brake.holding() || self.brake.pulled() {
+            return None;
+        }
+        let rate = self.history.rate()?;
+        Some(match self.unit {
+            Unit::Rows => format!("{rate:.1} items/s"),
+            Unit::Bytes => format!("{}/s", human_size(rate as u64)),
+        })
+    }
+
+    fn eta(&self) -> Option<String> {
+        if self.rate().is_none() || self.history.rate()? < 0.1 {
+            return None;
+        }
+        let remaining = self.total?.checked_sub(self.done)?;
+        if remaining == 0 {
+            return None;
+        }
+        self.history.eta(remaining).map(human_left)
+    }
+
+    fn fraction(&self) -> Option<f64> {
+        if self
+            .ended
+            .as_ref()
+            .is_some_and(|e| e.status == ResultState::Completed)
+        {
+            return Some(1.0);
+        }
+        if self.preparing {
+            return None;
+        }
+        Some((self.done as f64 / self.total.filter(|&n| n > 0)? as f64).min(0.999))
+    }
 }
 
-/// Every transfer this process can show a window for, and the one window it has.
+#[derive(Default)]
 struct Hub {
     runs: Vec<Mirror>,
-    dialog: Option<Rc<Dialog>>,
-    /// Which job `dialog` describes. The dialog is reused rather than rebuilt: a
-    /// second transfer joining the first should not move a window the user has
-    /// already positioned.
-    shown: Cell<Option<u64>>,
-    /// The repaint clock, running only while the dialog is on screen and its job is
-    /// still writing.
-    ticking: RefCell<Option<glib::SourceId>>,
-    /// Every folder window that is willing to receive a finished transfer's Undo
-    /// record and to repaint its strip when the dialog changes a brake. Windows
-    /// register themselves when they build a job table and drop out when their token
-    /// dies, which is the only reason the table can tell a closed window from an
-    /// open one.
-    witnesses: RefCell<Vec<Witness>>,
+    ticking: Option<glib::SourceId>,
+    witnesses: Vec<Witness>,
+    indicators: Vec<std::rc::Weak<Indicator>>,
 }
 
-/// What the table can ask of a folder window that is still open.
 pub(crate) enum Ask {
-    /// Take the record of a finished transfer so its own Undo button can offer it
-    /// back. Sent when the window that started the operation is gone: see the
-    /// module's note on Undo.
     Undo(Record),
-    /// Read the brakes and repaint the strip. Sent when the dialog holds or releases
-    /// a job, because a paused copy sends no reports and a strip that only repaints
-    /// on reports would keep saying "Copying" over a copy that is standing still.
     Refresh,
 }
-
-/// One folder window's standing offer to answer [`Ask`], and the token that says
-/// whether the window is still there to answer it.
 struct Witness {
     keep: Weak<()>,
     ask: Rc<dyn Fn(Ask)>,
 }
 
-impl Hub {
-    const fn new() -> Self {
-        Self {
-            runs: Vec::new(),
-            dialog: None,
-            shown: Cell::new(None),
-            ticking: RefCell::new(None),
-            witnesses: RefCell::new(Vec::new()),
-        }
-    }
-
-    /// The window that started a job holding `keep`, if it is still open.
-    fn ask_of(&self, keep: &Weak<()>) -> Option<Rc<dyn Fn(Ask)>> {
-        self.witnesses
-            .borrow()
-            .iter()
-            .find(|witness| Weak::ptr_eq(&witness.keep, keep) && witness.keep.upgrade().is_some())
-            .map(|witness| Rc::clone(&witness.ask))
-    }
-
-    /// Any window that is open, for a record whose own window is not.
-    fn any(&self) -> Option<Rc<dyn Fn(Ask)>> {
-        self.witnesses
-            .borrow()
-            .iter()
-            .find(|witness| witness.keep.upgrade().is_some())
-            .map(|witness| Rc::clone(&witness.ask))
-    }
-
-    /// Forget the windows that have closed. Registration is rare — one per window —
-    /// so pruning there rather than on every use keeps the reads above straight.
-    fn prune(&self) {
-        self.witnesses
-            .borrow_mut()
-            .retain(|witness| witness.keep.upgrade().is_some());
-    }
-
-    fn find(&self, id: u64) -> Option<&Mirror> {
-        self.runs.iter().find(|job| job.id == id)
-    }
-
-    /// The job on screen, if the dialog is showing one.
-    fn shown_job(&self) -> Option<&Mirror> {
-        self.shown.get().and_then(|id| self.find(id))
-    }
-
-    /// Whether the clock has anything left to do: a dialog on screen, and the job it
-    /// shows still writing.
-    fn ticking(&self) -> bool {
-        self.shown_job().is_some_and(|job| job.ended.is_none())
-            && self
-                .dialog
-                .as_ref()
-                .is_some_and(|dialog| dialog.window.is_mapped())
-    }
-}
-
 thread_local! {
-    static HUB: RefCell<Hub> = const { RefCell::new(Hub::new()) };
-    /// The pipe workers report through, and the queue that owns its descriptor. Both
-    /// live for the whole process: a worker that outlives every window still has
-    /// somewhere to report, which is the case this module exists for.
-    static PIPE: std::sync::OnceLock<Handle> = const { std::sync::OnceLock::new() };
+    static HUB: RefCell<Hub> = RefCell::default();
     static QUEUE: RefCell<Option<Queue>> = const { RefCell::new(None) };
 }
 
-/// A transfer big enough, or slow enough, to be worth a window of its own.
-///
-/// A quarter of a gigabyte is more than a folder of documents and less than a folder
-/// of video; two hundred rows is a folder nobody counted; a second and a half is how
-/// long a bar in the strip can be watched before it stops answering the question the
-/// user is actually asking. Any one of the three is enough, because each is a
-/// different way of being worth a window.
 const BIG: u64 = 256 << 20;
-
-/// See [`BIG`].
-const MANY: u64 = 200;
-
-/// See [`BIG`].
-const SLOW: Duration = Duration::from_millis(1_500);
-
-/// How often the dialog is repainted while it is on screen. Reports arrive at ten to
-/// the second and the numbers in them are smoothed over a second anyway; four repaints
-/// a second is enough to watch a bar and a curve move, and a paused copy costs a
-/// comparison rather than a walk of the disk.
 const REPAINT: Duration = Duration::from_millis(250);
 
-/// Start the table's queue: called once, from the application's startup, before any
-/// window can start a transfer. Without it every operation behaves exactly as it did
-/// before this module existed, which is what lets the tests and the desktop shell run
-/// without one.
 pub(crate) fn install() {
-    QUEUE.with(|queue| {
-        if queue.borrow().is_some() {
-            return;
+    QUEUE.with_borrow_mut(|q| {
+        if q.is_none() {
+            *q = Queue::new(apply).ok();
         }
-        let Ok(built) = Queue::new(apply) else {
-            return; // no pipe: the strip is there, and it is enough
-        };
-        PIPE.with(|pipe| pipe.set(built.handle()).ok());
-        *queue.borrow_mut() = Some(built);
     });
 }
 
-/// The queue a transfer reports to in addition to the window that started it.
-fn pipe() -> Option<Handle> {
-    PIPE.with(|pipe| pipe.get().cloned())
-}
-
-/// Hand a started transfer to the table and return the queue its reports should also
-/// go down, so that a dialog can follow a job whose window has been closed. `None`
-/// when the table was never installed.
 pub(crate) fn began(began: Began) -> Option<Handle> {
-    let handle = pipe()?;
-    handle.send(Event::Began {
-        began: Box::new(began),
+    let handle = QUEUE.with_borrow(|q| q.as_ref().map(Queue::handle))?;
+    // Acquire the application hold synchronously, before the worker starts.
+    let Began {
+        id,
+        watch,
+        brake,
+        total,
+        unit,
+    } = began;
+    HUB.with_borrow_mut(|hub| {
+        hub.runs.push(Mirror {
+            id,
+            source: watch.source,
+            destination: watch.destination,
+            kind: watch.kind,
+            current: watch.detail.clone(),
+            detail: watch.detail,
+            from: watch.from,
+            to: watch.to,
+            done: 0,
+            total,
+            unit,
+            items: None,
+            preparing: matches!(watch.kind, Kind::Copy | Kind::Move) && unit == Unit::Rows,
+            brake,
+            started: Instant::now(),
+            history: History::default(),
+            ended: None,
+            keep: watch.keep,
+            hold: gio::Application::default().map(|app| app.hold()),
+            dialog: None,
+            paused: false,
+            last_sample: Duration::ZERO,
+        });
+        if hub.ticking.is_none() {
+            hub.ticking = Some(glib::timeout_add_local(REPAINT, || {
+                HUB.with_borrow_mut(|hub| {
+                    for j in &mut hub.runs {
+                        if j.ended.is_none() {
+                            j.sample();
+                            if let Some(dialog) = &j.dialog
+                                && dialog.window.is_mapped()
+                            {
+                                dialog.paint(j);
+                            }
+                        }
+                    }
+                    hub.paint_indicators();
+                });
+                glib::ControlFlow::Continue
+            }));
+        }
     });
     Some(handle)
 }
 
-/// The window that shows `id`, opened by the strip's Details button.
-pub(crate) fn open(id: u64) {
-    with(|hub| {
-        if hub.find(id).is_none() {
-            return;
-        }
-        hub.shown.set(Some(id));
-        show(hub);
-        paint(hub);
-    });
-}
-
-/// Register a folder window as able to answer [`Ask`]. `keep` is the window's job
-/// table token, which dies with the window; registering the same window again
-/// replaces its offer, and a window that has closed is forgotten here rather than
-/// asked and found missing.
-pub(crate) fn witness(keep: Weak<()>, ask: impl Fn(Ask) + 'static) {
-    let ask: Rc<dyn Fn(Ask)> = Rc::new(ask);
-    with(|hub| {
-        let mut witnesses = hub.witnesses.borrow_mut();
-        witnesses.retain(|witness| {
-            witness.keep.upgrade().is_some() && !Weak::ptr_eq(&witness.keep, &keep)
+impl Hub {
+    fn paint_indicators(&mut self) {
+        let active: Vec<_> = self.runs.iter().filter(|j| j.ended.is_none()).collect();
+        self.indicators.retain(|weak| {
+            let Some(indicator) = weak.upgrade() else {
+                return false;
+            };
+            indicator.paint(&active);
+            true
         });
-        witnesses.push(Witness { keep, ask });
+        if active.is_empty()
+            && let Some(source) = self.ticking.take()
+        {
+            source.remove()
+        }
+    }
+
+    fn recipient(&self, keep: &Weak<()>, fallback: bool) -> Option<Rc<dyn Fn(Ask)>> {
+        let mut live = self.witnesses.iter().filter(|w| w.keep.strong_count() > 0);
+        live.clone()
+            .find(|w| Weak::ptr_eq(&w.keep, keep))
+            .or_else(|| if fallback { live.next() } else { None })
+            .map(|w| w.ask.clone())
+    }
+}
+
+pub(crate) fn open(id: u64) {
+    let window = HUB.with_borrow_mut(|hub| {
+        let job = hub.runs.iter_mut().find(|j| j.id == id)?;
+        if job.dialog.is_none() {
+            job.dialog = Some(Rc::new(Dialog::new(job)));
+        }
+        let dialog = job.dialog.as_ref()?;
+        dialog.paint(job);
+        Some(dialog.window.clone())
+    });
+    if let Some(window) = window {
+        window.present();
+    }
+}
+
+pub(crate) fn witness(keep: Weak<()>, ask: impl Fn(Ask) + 'static) {
+    HUB.with_borrow_mut(|hub| {
+        hub.witnesses
+            .retain(|w| w.keep.strong_count() > 0 && !Weak::ptr_eq(&w.keep, &keep));
+        hub.witnesses.push(Witness {
+            keep,
+            ask: Rc::new(ask),
+        });
     });
 }
 
-/// Tell the window that started `id` to look at its brakes again. A held copy reports
-/// nothing at all, so a strip that repainted only on reports would go on describing a
-/// copy that has stopped; the dialog asks for one repaint instead of trusting a timer.
-pub(crate) fn refresh(id: u64) {
-    let ask = with_return(|hub| hub.find(id).and_then(|job| hub.ask_of(&job.keep)));
+fn control(id: u64, cancel: bool) {
+    let ask = HUB.with_borrow_mut(|hub| {
+        let job = hub
+            .runs
+            .iter_mut()
+            .find(|j| j.id == id && j.ended.is_none())?;
+        if cancel {
+            job.brake.pull()
+        } else if job.brake.holding() {
+            job.brake.resume()
+        } else {
+            job.brake.pause()
+        }
+        job.sample();
+        let keep = job.keep.clone();
+        if let Some(d) = &job.dialog {
+            d.controls(job);
+        }
+        hub.paint_indicators();
+        hub.recipient(&keep, false)
+    });
     if let Some(ask) = ask {
-        ask(Ask::Refresh);
+        ask(Ask::Refresh)
     }
 }
 
-/// Put the record of a finished transfer in the hands of a window that can offer it
-/// back. See the module's note on Undo.
-fn give(hub: &Hub, keep: &Weak<()>, record: Record) {
-    hub.prune();
-    match hub.ask_of(keep).or_else(|| hub.any()) {
-        // A window is open, so the operation can still be put back and the record is
-        // worth keeping: it goes to that window's job table, which is what lights its
-        // Undo button up.
-        Some(ask) => ask(Ask::Undo(record)),
-        // Nobody could show the result of putting it back. The bytes a replacement had
-        // been kept in are swept rather than left behind.
-        None => record.sweep(),
-    }
-}
-
-/// One call, one borrow of the table. Every entry point goes through here so that no
-/// handler can be handed the table twice.
-fn with(run: impl FnOnce(&mut Hub)) {
-    HUB.with(|hub| run(&mut hub.borrow_mut()));
-}
-
-/// Fold one event into the table and repaint whatever is showing.
 fn apply(event: Event) {
-    with(|hub| match event {
-        Event::Began { began } => {
-            let Began {
-                id,
-                watch,
-                brake,
-                total,
-                unit,
-            } = *began;
-            hub.runs.push(Mirror {
-                id,
-                kind: watch.kind,
-                detail: watch.detail,
-                from: watch.from,
-                to: watch.to,
-                done: 0,
-                total,
-                unit,
-                items: None,
-                preparing: false,
-                brake,
-                started: Instant::now(),
-                history: Rc::default(),
-                ended: None,
-                keep: watch.keep,
-            });
-            paint(hub);
-        }
-        Event::Progress { report } => {
-            fold(hub, &report);
-            paint(hub);
-        }
+    match event {
+        Event::Progress { report } => HUB.with_borrow_mut(|hub| {
+            let Some(job) = hub
+                .runs
+                .iter_mut()
+                .find(|j| j.id == report.id.raw() && j.ended.is_none())
+            else {
+                return;
+            };
+            let reset = job.preparing != report.preparing || job.unit != report.unit;
+            job.done = report.done;
+            job.total = report.total;
+            job.unit = report.unit;
+            job.current = report.detail;
+            job.items = report.items.or(job.items);
+            job.preparing = report.preparing;
+            if reset {
+                job.reset_rate();
+            } else {
+                job.sample();
+            }
+        }),
         Event::Ended {
             id,
+            status,
             message,
-            mut undo,
+            undo,
         } => {
-            // The record of what was done arrives only when the window that started
-            // the copy is gone; while that window lives, its own queue brings the
-            // record and its own banner offers the undo.
-            let mut hand = None;
-            if let Some(job) = hub.runs.iter_mut().find(|job| job.id == id) {
-                job.ended = Some(Ended {
-                    message,
-                    elsewhere: undo.is_some(),
-                });
+            let recipient = HUB.with_borrow_mut(|hub| {
+                let job = hub
+                    .runs
+                    .iter_mut()
+                    .find(|j| j.id == id && j.ended.is_none())?;
+                if status != ResultState::Cancelled
+                    && let Some(app) =
+                        gio::Application::default().and_downcast::<gtk::Application>()
+                    && should_notify(
+                        job,
+                        app.windows()
+                            .iter()
+                            .any(gtk::prelude::GtkWindowExt::is_active),
+                    )
+                {
+                    let notice = gio::Notification::new("Files");
+                    notice.set_body(Some(&message));
+                    if let Some(dest) = &job.destination {
+                        notice.set_default_action_and_target_value(
+                            "app.open-location",
+                            Some(&dest.to_variant()),
+                        );
+                    }
+                    app.send_notification(Some(&format!("transfer-{id}")), &notice);
+                }
+                let keep = job.keep.clone();
                 job.preparing = false;
-                hand = undo.take().map(|record| (job.keep.clone(), record));
-            }
-            // A transfer the user was never shown a window for leaves nothing behind;
-            // one that has a dialog stays until the dialog is closed, because the
-            // dialog's last line is the answer to the question it was opened to ask.
-            if hub.shown.get() != Some(id) {
-                hub.runs.retain(|job| job.id != id);
-            }
-            paint(hub);
-            if let Some((keep, record)) = hand {
-                give(hub, &keep, record);
-            } else if let Some(record) = undo {
-                // A record for a job this table no longer has — its window closed
-                // before it finished and no dialog was ever opened for it — has
-                // nowhere to be offered. Swept here rather than left behind, which is
-                // the same answer `give` reaches when no window is open.
-                record.sweep();
-            }
-        }
-        // Everything else — listings, thumbnails, mounts — goes to the window that
-        // asked for it and is not this queue's business.
-        _ => {}
-    });
-}
-
-/// Fold one progress report into the job it is about, and open the dialog if the job
-/// has grown into wanting one.
-fn fold(hub: &mut Hub, report: &Progress) {
-    let Some(job) = hub.runs.iter_mut().find(|job| job.id == report.id.raw()) else {
-        return; // a report for a job that is already over, which is the usual end
-    };
-    job.done = report.done;
-    job.total = report.total;
-    job.unit = report.unit;
-    job.preparing = report.preparing;
-    if report.items.is_some() {
-        job.items = report.items;
-    }
-    if hub.shown.get().is_none() && should_open(job) {
-        hub.shown.set(Some(job.id));
-        show(hub);
-    }
-}
-
-/// Whether `job` has become worth a window. See [`BIG`].
-fn should_open(job: &Mirror) -> bool {
-    if let Some(total) = job.total {
-        let worth_it = match job.unit {
-            Unit::Bytes => total >= BIG,
-            Unit::Rows => total >= MANY,
-        };
-        if worth_it {
-            return true;
-        }
-    }
-    job.items.is_some_and(|(_, whole)| whole >= MANY) || job.started.elapsed() >= SLOW
-}
-
-/// The dialog for the job the table has decided to show, built on first use.
-fn show(hub: &mut Hub) {
-    if hub.dialog.is_none() {
-        let dialog = Rc::new(Dialog::new());
-        let weak = Rc::downgrade(&dialog);
-        dialog.window.connect_close_request(move |_| {
-            if let Some(dialog) = weak.upgrade() {
-                dialog.retire();
-            }
-            glib::Propagation::Proceed
-        });
-        hub.dialog = Some(dialog);
-    }
-    if let Some(dialog) = &hub.dialog {
-        dialog.window.present();
-    }
-}
-
-/// Repaint the dialog from the job it is showing, and settle the repaint clock.
-fn paint(hub: &mut Hub) {
-    let dialog = hub.dialog.clone();
-    match (dialog, hub.shown_job()) {
-        (Some(dialog), Some(job)) => dialog.paint(job),
-        (Some(dialog), None) => {
-            dialog.retire();
-            hub.dialog = None;
-            hub.shown.set(None);
-        }
-        (None, _) => {}
-    }
-    settle(hub);
-}
-
-/// Start or stop the repaint clock.
-fn settle(hub: &mut Hub) {
-    let want = hub.ticking();
-    let have = hub.ticking.borrow().is_some();
-    if want == have {
-        return;
-    }
-    if want {
-        let id = glib::timeout_add_local(REPAINT, || {
-            let keep = with_return(|hub| {
-                sample(hub);
-                paint(hub);
-                hub.ticking()
+                job.ended = Some(Ended { message, status });
+                job.hold.take();
+                if let Some(dialog) = &job.dialog {
+                    dialog.paint(job);
+                }
+                hub.runs
+                    .retain(|job| job.ended.is_none() || job.dialog.is_some());
+                hub.paint_indicators();
+                hub.recipient(&keep, true)
             });
-            if keep {
-                glib::ControlFlow::Continue
-            } else {
-                HUB.with(|hub| hub.borrow_mut().ticking.borrow_mut().take());
-                glib::ControlFlow::Break
+            if let Some(record) = undo {
+                if let Some(ask) = recipient {
+                    ask(Ask::Undo(record))
+                } else {
+                    record.sweep();
+                }
             }
-        });
-        *hub.ticking.borrow_mut() = Some(id);
-    } else if let Some(id) = hub.ticking.borrow_mut().take() {
-        id.remove();
+        }
+        _ => {}
     }
 }
 
-/// [`with`] for a caller that has to answer a question as it goes.
-fn with_return<T>(run: impl FnOnce(&mut Hub) -> T) -> T {
-    HUB.with(|hub| run(&mut hub.borrow_mut()))
+fn should_notify(job: &Mirror, foreground: bool) -> bool {
+    !foreground
+        && job.ended.is_none()
+        && !job.brake.pulled()
+        && matches!(job.kind, Kind::Copy | Kind::Move)
+        && job.unit == Unit::Bytes
+        && job.total.is_some_and(|size| size >= BIG)
 }
 
-/// Take one measurement of the job on screen.
-///
-/// Sampling happens on the clock rather than on reports, which is what makes a stalled
-/// or paused copy read as stalled: the bytes stop and the clock does not, and a rate
-/// computed from that pair is zero rather than the average of the last good second.
-fn sample(hub: &mut Hub) {
-    let Some(job) = hub.shown_job() else { return };
-    if job.ended.is_some() || job.preparing {
-        return;
+fn aggregate(jobs: &[&Mirror]) -> Option<f64> {
+    let (mut done, mut total) = (0u128, 0u128);
+    for j in jobs {
+        if j.unit != Unit::Bytes || j.preparing {
+            return None;
+        }
+        let n = j.total.filter(|&n| n > 0)?;
+        total += u128::from(n);
+        done += u128::from(j.done.min(n));
     }
-    job.history
-        .borrow_mut()
-        .add(job.started.elapsed(), job.done);
+    (total > 0).then(|| (done as f64 / total as f64).min(0.999))
 }
 
-/// The dialog itself.
+mod indicator;
+pub(crate) use indicator::Indicator;
 struct Dialog {
     window: adw::Window,
-    heading: adw::WindowTitle,
+    progress: gtk::Label,
     bar: gtk::ProgressBar,
     speed: gtk::Label,
+    scale: gtk::Label,
     graph: gtk::Picture,
-    pause: gtk::ToggleButton,
+    pause: gtk::Button,
     cancel: gtk::Button,
     current: gtk::Label,
     items: gtk::Label,
     eta: gtk::Label,
     details: gtk::Revealer,
-    more: gtk::ToggleButton,
-    /// The completion state: what happened, and where its Undo button ended up.
-    over: gtk::Box,
-    over_label: gtk::Label,
-    /// The job whose numbers are on screen, shared with the graph's draw func so that
-    /// the curve can be read at paint time rather than remembered.
-    shown: Rc<Cell<Option<u64>>>,
-    /// Set while the dialog is being painted. Syncing the pause switch to the brake
-    /// fires the switch's own handler, and that handler asks the table for the thing
-    /// the table is in the middle of doing — from inside the paint, the table is
-    /// already borrowed, so the ask would be a second borrow of it.
-    syncing: Rc<Cell<bool>>,
+    result: gtk::Label,
 }
 
 impl Dialog {
-    fn new() -> Self {
-        let heading = adw::WindowTitle::new("", "");
+    fn new(job: &Mirror) -> Self {
+        let id = job.id;
+        let heading = adw::WindowTitle::new(&title(job), "");
+        let header = adw::HeaderBar::new();
+        header.set_title_widget(Some(&heading));
+        let progress = gtk::Label::builder()
+            .halign(gtk::Align::Start)
+            .hexpand(true)
+            .build();
+        progress.add_css_class("title-2");
         let bar = gtk::ProgressBar::new();
         bar.add_css_class("ufm-transfer-bar");
+        let pause = gtk::Button::new();
+        pause.connect_clicked(move |_| control(id, false));
+        let cancel = gtk::Button::from_icon_name("process-stop-symbolic");
+        cancel.set_tooltip_text(Some("Cancel transfer"));
+        cancel.connect_clicked(move |_| control(id, true));
+        let top = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        for b in [&pause, &cancel] {
+            b.add_css_class("flat");
+            b.add_css_class("circular");
+        }
+        top.append(&progress);
+        top.append(&pause);
+        top.append(&cancel);
 
-        let speed = gtk::Label::new(Some(""));
+        let speed = gtk::Label::builder().hexpand(true).xalign(0.).build();
+        speed.add_css_class("heading");
         speed.add_css_class("ufm-transfer-speed");
-        speed.add_css_class("title-2");
-        speed.set_halign(gtk::Align::Start);
-
+        let scale = gtk::Label::new(None);
+        scale.add_css_class("caption");
+        scale.add_css_class("dim-label");
+        let stats = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        stats.append(&speed);
+        stats.append(&scale);
         let graph = gtk::Picture::new();
-        graph.add_css_class("ufm-transfer-graph");
-        // The curve is the only widget in the dialog with no words of its own, so it
-        // is named once rather than read out as "image": the numbers it is a picture
-        // of are the label above it, which a screen reader reaches on its own.
-        graph.set_accessible_role(gtk::AccessibleRole::Img);
-        graph.set_property("accessible-label", "Throughput of this transfer");
-        graph.set_tooltip_text(Some(
-            "How fast this transfer is writing, newest at the right edge.",
-        ));
+        graph.set_alternative_text(Some("Transfer speed over time, newest on the right"));
         graph.set_content_fit(gtk::ContentFit::Fill);
-        graph.set_vexpand(true);
-        graph.set_size_request(280, chart::HEIGHT);
-
+        graph.set_size_request(240, chart::HEIGHT);
+        graph.add_css_class("ufm-transfer-graph");
+        graph.set_visible(false);
+        let rows = gtk::Grid::builder()
+            .row_spacing(6)
+            .column_spacing(16)
+            .build();
         let current = detail_label("");
         let items = detail_label("");
         let eta = detail_label("");
-
-        let rows = gtk::Grid::new();
-        rows.set_row_spacing(4);
-        rows.set_column_spacing(16);
-        rows.set_margin_top(6);
-        attach_row(&rows, "Writing:", &current, 0);
-        attach_row(&rows, "Items left:", &items, 1);
-        attach_row(&rows, "Time left:", &eta, 2);
-
-        let details = gtk::Revealer::new();
-        details.set_transition_type(gtk::RevealerTransitionType::SlideDown);
-        details.set_reveal_child(true);
-        details.set_child(Some(&rows));
-
-        let more = gtk::ToggleButton::with_label("Fewer Details");
-        more.set_active(true);
-        more.set_valign(gtk::Align::Center);
-
-        let pause = gtk::ToggleButton::with_label("Pause");
-        pause.add_css_class("ufm-transfer-pause");
-        let cancel = gtk::Button::with_label("Cancel");
-        cancel.add_css_class("destructive-action");
-
-        // The last line the dialog says, and the only one that is not a number. The
-        // record of what was done is not kept here: Undo lives in a folder window,
-        // where the folders it names are on screen. See the module's note on Undo.
-        let over_label = gtk::Label::new(None);
-        over_label.set_wrap(true);
-        over_label.set_xalign(0.5);
-        over_label.set_max_width_chars(52);
-        over_label.add_css_class("caption");
-        let over = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-        over.set_margin_top(6);
-        over.set_halign(gtk::Align::Center);
-        over.append(&over_label);
-        over.set_visible(false);
-
-        let body = gtk::Box::new(gtk::Orientation::Vertical, 8);
-        body.set_margin_top(12);
-        body.set_margin_bottom(12);
-        body.set_margin_start(18);
-        body.set_margin_end(18);
+        attach_row(&rows, "Name", &current, 0);
+        attach_row(&rows, "Items left", &items, 1);
+        attach_row(&rows, "Time left", &eta, 2);
+        for (i, key, folder, target) in [
+            (3, "From", &job.from, &job.source),
+            (4, "To", &job.to, &job.destination),
+        ] {
+            if let Some(target) = target {
+                let button = gtk::Button::builder()
+                    .child(&detail_label(folder))
+                    .halign(gtk::Align::Start)
+                    .tooltip_text(target)
+                    .build();
+                button.add_css_class("flat");
+                button.set_action_target_value(Some(&target.to_variant()));
+                button.set_action_name(Some("app.open-location"));
+                attach_row(&rows, key, &button, i);
+            }
+        }
+        let extra = gtk::Box::new(gtk::Orientation::Vertical, 8);
+        extra.append(&stats);
+        extra.append(&graph);
+        extra.append(&rows);
+        let details = gtk::Revealer::builder()
+            .child(&extra)
+            .reveal_child(true)
+            .build();
+        let more = gtk::ToggleButton::builder()
+            .label("Fewer Details")
+            .active(true)
+            .halign(gtk::Align::Start)
+            .build();
+        more.add_css_class("flat");
+        more.connect_toggled({
+            let details = details.clone();
+            move |b| {
+                details.set_reveal_child(b.is_active());
+                b.set_label(if b.is_active() {
+                    "Fewer Details"
+                } else {
+                    "More Details"
+                });
+            }
+        });
+        let result = gtk::Label::builder()
+            .wrap(true)
+            .max_width_chars(50)
+            .xalign(0.)
+            .selectable(true)
+            .build();
+        let body = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(12)
+            .margin_start(20)
+            .margin_end(20)
+            .margin_top(12)
+            .margin_bottom(12)
+            .build();
+        body.append(&top);
         body.append(&bar);
-        body.append(&speed);
-        body.append(&graph);
-        body.append(&over);
-
-        let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-        buttons.set_halign(gtk::Align::Center);
-        buttons.set_margin_bottom(12);
-        buttons.append(&pause);
-        buttons.append(&cancel);
-        buttons.append(&more);
-
-        let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        content.append(&body);
-        content.append(&details);
-        content.append(&buttons);
-
-        let header = adw::HeaderBar::new();
-        header.set_title_widget(Some(&heading));
+        body.append(&details);
+        body.append(&result);
+        body.append(&more);
         let view = adw::ToolbarView::new();
         view.add_top_bar(&header);
-        view.set_content(Some(&content));
-
-        let window = adw::Window::builder()
-            .default_width(420)
-            .hide_on_close(true)
+        let scroll = gtk::ScrolledWindow::builder()
+            .hscrollbar_policy(gtk::PolicyType::Never)
+            .propagate_natural_height(true)
+            .child(&body)
             .build();
-        window.set_content(Some(&view));
+        view.set_content(Some(&scroll));
+        let window = adw::Window::builder()
+            .title(title(job))
+            .default_width(480)
+            .content(&view)
+            .build();
+        if let Some(app) = gio::Application::default().and_downcast::<gtk::Application>() {
+            window.set_application(Some(&app));
+        }
         window.add_css_class("ufm-transfer");
-
-        let shown: Rc<Cell<Option<u64>>> = Rc::default();
-        let syncing: Rc<Cell<bool>> = Rc::default();
-        let dialog = Self {
+        window.connect_close_request(move |_| {
+            HUB.with_borrow_mut(|hub| {
+                if let Some(job) = hub.runs.iter_mut().find(|j| j.id == id) {
+                    job.dialog = None;
+                }
+                hub.runs.retain(|j| j.id != id || j.ended.is_none());
+            });
+            glib::Propagation::Proceed
+        });
+        Self {
             window,
-            heading,
+            progress,
             bar,
             speed,
+            scale,
             graph,
             pause,
             cancel,
@@ -690,179 +621,81 @@ impl Dialog {
             items,
             eta,
             details,
-            more,
-            over,
-            over_label,
-            shown: Rc::clone(&shown),
-            syncing: Rc::clone(&syncing),
-        };
-        dialog.wire(&shown, &syncing);
-        dialog
+            result,
+        }
     }
 
-    /// The buttons. Each acts on the job the dialog is showing, through the table:
-    /// the brake it drives is the same object the worker is watching, which is what
-    /// lets a dialog whose window has gone still hold and stop its transfer.
-    fn wire(&self, shown: &Rc<Cell<Option<u64>>>, syncing: &Rc<Cell<bool>>) {
-        self.pause.connect_toggled({
-            let shown = Rc::clone(shown);
-            let syncing = Rc::clone(syncing);
-            move |button| {
-                if syncing.get() {
-                    return; // this is the paint telling us the state, not a click
-                }
-                let held = button.is_active();
-                button.set_label(if held { "Resume" } else { "Pause" });
-                let id = with_return(|hub| {
-                    shown.get().and_then(|id| {
-                        let job = hub.find(id)?;
-                        if held {
-                            job.brake.pause();
-                        } else {
-                            job.brake.resume();
-                        }
-                        Some(job.id)
-                    })
-                });
-                // The strip reads its own pause state from the same brake, and a held
-                // copy sends no report to make it repaint, so it is asked directly.
-                if let Some(id) = id {
-                    refresh(id);
-                }
-            }
-        });
-        self.cancel.connect_clicked({
-            let shown = Rc::clone(shown);
-            move |_| {
-                with(|hub| {
-                    if let Some(job) = shown.get().and_then(|id| hub.find(id)) {
-                        job.brake.pull();
-                    }
-                });
-            }
-        });
-        self.more.connect_toggled({
-            let details = self.details.clone();
-            let more = self.more.clone();
-            move |button| {
-                details.set_reveal_child(button.is_active());
-                more.set_label(if button.is_active() {
-                    "Fewer Details"
-                } else {
-                    "More Details"
-                });
-            }
-        });
-    }
-
-    /// Repaint from one job.
-    fn paint(&self, job: &Mirror) {
-        self.shown.set(Some(job.id));
-        self.heading.set_title(&title(job));
-        self.heading
-            .set_subtitle(subtitle(job).as_deref().unwrap_or("Finished"));
-        let fraction = match job.total {
-            Some(total) if total > 0 => (job.done as f64 / total as f64).clamp(0.0, 1.0),
-            _ => 0.0,
-        };
-        self.bar.set_fraction(fraction);
-        let tally = tally(job);
-        self.bar.set_text(tally.as_deref());
-        self.bar.set_show_text(tally.is_some());
-        let history = job.history.borrow();
-        let unit = rate_unit(job);
-        let frame = Frame {
-            points: history.points(unit),
-            ceiling: history.ceiling(unit),
-        };
-        let eta = match (
-            job.total,
-            history.eta(job.total.unwrap_or(0).saturating_sub(job.done)),
-        ) {
-            (Some(total), Some(left)) if total > 0 && !job.preparing => human_left(left),
-            _ => String::new(),
-        };
-        let rate = if job.ended.is_some() {
-            None
-        } else if job.preparing {
-            Some("Preparing…".to_string())
+    fn controls(&self, job: &Mirror) {
+        let held = job.brake.holding();
+        self.pause.set_icon_name(if held {
+            "media-playback-start-symbolic"
         } else {
-            history
-                .rate()
-                .map(|rate| format!("Speed: {}/s", human_size(rate.max(0.0) as u64)))
-        };
-        drop(history);
-        self.speed.set_text(&rate.unwrap_or_else(|| {
-            // A job that is writing but has not been measured long enough to have a
-            // rate says so, rather than showing a number it has not earned.
-            if job.ended.is_none() && !frame.points.is_empty() {
-                "Measuring…".to_string()
+            "media-playback-pause-symbolic"
+        });
+        self.pause
+            .set_tooltip_text(Some(if held { "Resume" } else { "Pause" }));
+        for b in [&self.pause, &self.cancel] {
+            b.set_visible(job.ended.is_none());
+            b.set_sensitive(!job.brake.pulled());
+        }
+        self.progress.set_text(&subtitle(job).unwrap_or_default());
+    }
+
+    fn paint(&self, job: &Mirror) {
+        self.controls(job);
+        if let Some(f) = job.fraction() {
+            self.bar.set_fraction(f)
+        } else if job.ended.is_none() && !job.brake.holding() {
+            self.bar.pulse()
+        }
+        let count = tally(job);
+        self.bar.set_text(count.as_deref());
+        self.bar.set_show_text(count.is_some());
+        self.result.set_visible(job.ended.is_some());
+        if let Some(ended) = &job.ended {
+            self.result.set_text(&ended.message);
+        }
+        self.current.set_text(&job.current);
+        self.current.set_tooltip_text(Some(&job.current));
+        self.items.set_text(
+            &job.items
+                .map(|(done, total)| ops::count(total.saturating_sub(done) as usize))
+                .unwrap_or_else(|| "—".into()),
+        );
+        self.eta.set_text(&job.eta().unwrap_or_else(|| "—".into()));
+        self.speed.set_text(&job.rate().unwrap_or_else(|| {
+            if job.ended.is_some() || job.brake.holding() {
+                "Transfer speed".into()
             } else {
-                String::new()
+                "Measuring speed…".into()
             }
         }));
-        // The curve is rebuilt rather than updated: one node tree per repaint, four
-        // to the second, which is cheaper than the bookkeeping it would take to keep
-        // one alive and is why the graph can never disagree with the words beside it.
-        match chart::plot(&frame) {
-            Some(paintable) => {
-                self.graph.set_paintable(Some(&paintable));
-                self.graph.set_visible(true);
-            }
-            None => self.graph.set_visible(false),
+        self.speed.set_visible(
+            (job.ended.is_none() && !job.brake.holding()) || self.graph.paintable().is_some(),
+        );
+        if !self.details.reveals_child() || job.brake.holding() && self.graph.paintable().is_some()
+        {
+            return;
         }
-        self.current.set_text(&job.detail);
-        self.items.set_text(&match job.items {
-            Some((done, whole)) => {
-                ops::count(usize::try_from(whole.saturating_sub(done)).unwrap_or(usize::MAX))
-            }
-            None => String::new(),
-        });
-        self.eta.set_text(&eta);
-        let held = job.brake.holding();
-        if self.pause.is_active() != held {
-            self.syncing.set(true);
-            self.pause.set_active(held);
-            self.syncing.set(false);
+        let unit = rate_unit(job);
+        let frame = Frame {
+            points: job.history.points(unit),
+            ceiling: job.history.ceiling(unit),
+        };
+        if let Some(image) = chart::plot(&frame) {
+            self.graph.set_paintable(Some(&image));
+            self.graph.set_visible(true);
+            self.speed.set_visible(true);
+            self.scale.set_text(&format!(
+                "{:.1} {}/s",
+                frame.ceiling,
+                if job.unit == Unit::Bytes {
+                    "MB"
+                } else {
+                    "items"
+                }
+            ));
         }
-        // The switch says what pressing it would do, which over a held job is the
-        // opposite of what it says over a running one.
-        self.pause.set_label(if held { "Resume" } else { "Pause" });
-        let over = job.ended.as_ref();
-        self.pause.set_visible(over.is_none());
-        self.cancel.set_visible(over.is_none());
-        self.over.set_visible(over.is_some());
-        if let Some(ended) = over {
-            let message = if ended.elsewhere {
-                format!("{} · Undo is in the folder window.", ended.message)
-            } else {
-                ended.message.clone()
-            };
-            self.over_label.set_text(&message);
-        }
-    }
-
-    /// The window is closed. A finished transfer leaves with it — its record was
-    /// already handed to a folder window when the job ended — and a running one stays
-    /// in the table, still reporting, with the strip as its only witness until the user
-    /// opens this window again.
-    fn retire(&self) {
-        let id = self.shown.get();
-        with(|hub| {
-            let running = hub
-                .find(id.unwrap_or_default())
-                .is_some_and(|job| job.ended.is_none());
-            if running {
-                return;
-            }
-            hub.runs
-                .retain(|job| Some(job.id) != id && job.ended.is_none());
-            hub.dialog = None;
-            hub.shown.set(None);
-            if let Some(source) = hub.ticking.borrow_mut().take() {
-                source.remove();
-            }
-        });
     }
 }
 
@@ -905,16 +738,30 @@ fn title(job: &Mirror) -> String {
 /// The dialog's subtitle, the one line that answers "how far along": a percentage
 /// when there is a total to have one, and an honest substitute when there is not.
 fn subtitle(job: &Mirror) -> Option<String> {
-    if job.ended.is_some() {
-        return None;
+    if let Some(end) = &job.ended {
+        return Some(
+            match end.status {
+                ResultState::Completed => "100% complete",
+                ResultState::Cancelled => "Cancelled",
+                ResultState::Partial => "Partially completed",
+                ResultState::Failed => "Transfer failed",
+            }
+            .into(),
+        );
+    }
+    if job.brake.pulled() {
+        return Some("Cancelling…".into());
+    }
+    if job.preparing && job.brake.holding() {
+        return Some("Paused".into());
     }
     if job.preparing {
         return Some("Preparing…".to_string());
     }
     let percent = job.total.filter(|total| *total > 0).map(|total| {
         ((job.done as f64 / total as f64) * 100.0)
-            .clamp(0.0, 100.0)
-            .round() as u32
+            .clamp(0.0, 99.0)
+            .floor() as u32
     });
     // A job that counts rows says so in rows: quoting bytes for a job whose whole
     // measure is files would be the one number on screen that is not true.
@@ -977,6 +824,8 @@ mod tests {
 
     fn job(total: Option<u64>, unit: Unit, age: Duration) -> Mirror {
         Mirror {
+            source: None,
+            destination: None,
             id: 1,
             kind: Kind::Copy,
             detail: "3 items".to_string(),
@@ -989,7 +838,12 @@ mod tests {
             preparing: false,
             brake: Brake::new(),
             started: Instant::now().checked_sub(age).unwrap(),
-            history: Rc::default(),
+            history: History::default(),
+            current: String::new(),
+            dialog: None,
+            hold: None,
+            paused: false,
+            last_sample: Duration::ZERO,
             ended: None,
             // No window: what the helpers below ask about is the job's own words and
             // numbers, not who is watching.
@@ -998,32 +852,121 @@ mod tests {
     }
 
     #[test]
-    fn a_big_copy_opens_a_window_and_a_small_one_does_not() {
-        assert!(should_open(&job(Some(BIG), Unit::Bytes, Duration::ZERO)));
-        assert!(!should_open(&job(
-            Some(BIG / 100),
-            Unit::Bytes,
-            Duration::ZERO
-        )));
+    fn concurrent_dialogs_route_controls_and_retire_independently() {
+        crate::ui::tk::ui(|| {
+            install();
+            let start = |jobs: &Jobs| {
+                let (id, brake) = jobs.begin(Kind::Copy, "large.bin", Some(BIG), Unit::Bytes);
+                began(Began {
+                    id: id.raw(),
+                    brake: brake.clone(),
+                    watch: Watch::bare(Kind::Copy, "large.bin", jobs),
+                    total: Some(BIG),
+                    unit: Unit::Bytes,
+                })
+                .unwrap();
+                (id.raw(), brake)
+            };
+            let (a, first) = start(&Jobs::new());
+            let (b, second) = start(&Jobs::new());
+            assert_ne!(a, b);
+            HUB.with_borrow(|h| assert!(h.runs.iter().all(|j| j.dialog.is_none())));
+            open(a);
+            open(b);
+            let dialog = |id| {
+                HUB.with_borrow(|h| {
+                    h.runs
+                        .iter()
+                        .find(|j| j.id == id)
+                        .unwrap()
+                        .dialog
+                        .clone()
+                        .unwrap()
+                })
+            };
+            let d = dialog(a);
+            d.pause.emit_clicked();
+            assert!(first.holding() && !second.holding());
+            d.window.close();
+            open(a);
+            assert_ne!(dialog(a).window, d.window);
+            dialog(a).cancel.emit_clicked();
+            assert!(first.pulled() && !second.pulled());
+            for (id, status) in [(a, ResultState::Cancelled), (b, ResultState::Completed)] {
+                apply(Event::Ended {
+                    id,
+                    status,
+                    message: "done".into(),
+                    undo: None,
+                });
+                let d = dialog(id);
+                assert!(!d.cancel.get_visible());
+                d.window.close();
+            }
+            HUB.with_borrow(|h| assert!(h.ticking.is_none() && h.runs.is_empty()));
+        });
     }
 
     #[test]
-    fn a_folder_of_many_rows_opens_one_too() {
-        assert!(should_open(&job(Some(MANY), Unit::Rows, Duration::ZERO)));
-        assert!(!should_open(&job(
-            Some(MANY / 10),
-            Unit::Rows,
-            Duration::ZERO
-        )));
+    fn only_large_background_transfers_notify_once() {
+        let mut transfer = job(Some(BIG), Unit::Bytes, Duration::ZERO);
+        assert!(should_notify(&transfer, false));
+        assert!(!should_notify(&transfer, true));
+        transfer.kind = Kind::Trash;
+        assert!(!should_notify(&transfer, false));
+        transfer.kind = Kind::Move;
+        assert!(should_notify(&transfer, false));
+        transfer.ended = Some(Ended {
+            message: String::new(),
+            status: ResultState::Completed,
+        });
+        assert!(!should_notify(&transfer, false));
+        transfer.ended = None;
+        transfer.brake.pull();
+        assert!(!should_notify(&transfer, false));
+        for (total, unit) in [
+            (None, Unit::Bytes),
+            (Some(BIG - 1), Unit::Bytes),
+            (Some(BIG), Unit::Rows),
+        ] {
+            assert!(!should_notify(&job(total, unit, Duration::ZERO), false));
+        }
     }
 
     #[test]
-    fn anything_that_takes_long_enough_is_worth_explaining() {
-        assert!(should_open(&job(Some(10), Unit::Rows, SLOW)));
-        assert!(
-            !should_open(&job(Some(10), Unit::Rows, Duration::from_millis(200))),
-            "a copy that finishes inside a blink should not have opened a window"
-        );
+    fn pie_weights_by_bytes_and_waits_for_unknown_totals() {
+        let mut a = job(Some(10), Unit::Bytes, Duration::ZERO);
+        let mut b = job(Some(90), Unit::Bytes, Duration::ZERO);
+        a.done = 10;
+        assert_eq!(aggregate(&[&a, &b]), Some(0.1));
+        assert_eq!(subtitle(&a).unwrap(), "99% complete");
+        b.preparing = true;
+        assert_eq!(aggregate(&[&a, &b]), None);
+    }
+
+    #[test]
+    fn actual_dialog_and_header_can_render_progress() {
+        crate::ui::tk::ui(|| {
+            let mut j = job(Some(BIG), Unit::Bytes, Duration::ZERO);
+            let d = Dialog::new(&j);
+            let indicator = Indicator::new();
+            for i in 0..15 {
+                j.done = i * 10000;
+                j.history.add(Duration::from_millis(i * 250), j.done);
+            }
+            indicator.paint(&[&j]);
+            d.paint(&j);
+            assert!(d.graph.paintable().is_some());
+            assert!(d.speed.text().contains("/s"));
+            j.brake.pause();
+            d.paint(&j);
+            assert!(d.progress.text().starts_with("Paused"));
+            j.brake.pull();
+            d.paint(&j);
+            assert_eq!(d.progress.text(), "Cancelling…");
+            d.window.destroy();
+            indicator.paint(&[]);
+        });
     }
 
     #[test]

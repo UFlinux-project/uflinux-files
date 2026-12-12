@@ -16,6 +16,8 @@ below is a consequence of a decision already made elsewhere, not a wish:
 | Process | Budget | Why it is that size |
 | --- | --- | --- |
 | `uflinux-files`, one window, 2k-entry folder | **≤90 MiB PSS** | GTK4 + a widget per *visible* row. `GtkGridView`/`GtkColumnView` build widgets lazily, so the cost is the viewport, not the directory. |
+| Two panes of the 2k-entry folder | ≤120 MiB | Both listings are interactive and share the window’s preview and thumbnail worker. |
+| Ten tabs of the 2k-entry folder | ≤130 MiB | Background tabs keep their models and release GTK cell widgets. |
 | same, column view + thumbnails, peak | ≤120 MiB | up to 6 columns of widgets plus at most 64 previews in flight, each one encoded `PNG` of the cell's own size. |
 | same, with one transfer dialog open | +≤2 MiB, not yet measured | one `AdwWindow` and its widgets, a 120-sample ring per running job (about 1 kB), and one render-node tree for the throughput curve, rebuilt per repaint at four a second with the previous one freed as the new one is built. Nothing is kept for a job that has finished, and nothing at all is spent while the dialog is closed — which is the state it is in for every copy under 256 MiB that the user does not ask to watch. |
 | `uflinux-files-provider` | **≤10 MiB PSS** | GLib and GIO only, in a binary of its own. No window, no widget tree, no CSS provider, no GTK. This is the process that makes desktop icons cost something, so it is the one worth keeping small — and the reason it is a separate program rather than a mode of the file manager. See [Why the provider is its own binary](#why-the-provider-is-its-own-binary). |

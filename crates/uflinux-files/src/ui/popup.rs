@@ -261,6 +261,31 @@ impl Command {
         }
     }
 
+    fn item(self) -> gio::MenuItem {
+        let icon = match self {
+            Self::Open => "document-open-symbolic",
+            Self::OpenWith => "application-x-executable-symbolic",
+            Self::NewFolder => "folder-new-symbolic",
+            Self::Star => "non-starred-symbolic",
+            Self::Unstar => "starred-symbolic",
+            Self::Bookmark => "bookmark-new-symbolic",
+            Self::Unbookmark => "list-remove-symbolic",
+            Self::Rename => "document-edit-symbolic",
+            Self::Trash => "user-trash-symbolic",
+            Self::Delete => "edit-delete-symbolic",
+            Self::Copy => "edit-copy-symbolic",
+            Self::Cut => "edit-cut-symbolic",
+            Self::Paste => "edit-paste-symbolic",
+            Self::Extract => "folder-download-symbolic",
+            Self::Properties => "document-properties-symbolic",
+        };
+        let row = menu_item(self.label(), self.action(), icon);
+        if self == Self::Open {
+            row.set_attribute_value("accel", Some(&"Return".to_variant()));
+        }
+        row
+    }
+
     fn section(self) -> Section {
         match self {
             Self::Open | Self::OpenWith => Section::Open,
@@ -494,7 +519,7 @@ pub fn model(rows: &[Command]) -> gio::Menu {
         let mut count = 0;
         for row in rows {
             if row.section() == section {
-                part.append(Some(row.label()), Some(row.action()));
+                part.append_item(&row.item());
                 count += 1;
             }
         }
@@ -522,6 +547,28 @@ pub struct MenuRow {
     pub target: Option<String>,
 }
 
+impl MenuRow {
+    pub fn item(&self) -> gio::MenuItem {
+        let icon = match self.action {
+            "win.rename-bookmark" => "document-edit-symbolic",
+            "win.bookmark-up" => "go-up-symbolic",
+            "win.bookmark-down" => "go-down-symbolic",
+            "win.remove-bookmark" | "win.forget-share" => "list-remove-symbolic",
+            "win.disconnect" => "media-eject-symbolic",
+            "win.reconnect" => "view-refresh-symbolic",
+            "win.autostart-share" => "system-run-symbolic",
+            "win.place-tab" => "tab-new-symbolic",
+            "win.place-split" => "view-dual-symbolic",
+            _ => "document-open-symbolic",
+        };
+        let item = menu_item(self.label, self.action, icon);
+        if let Some(target) = &self.target {
+            item.set_action_and_target_value(Some(self.action), Some(&target.to_variant()));
+        }
+        item
+    }
+}
+
 /// The menu model for rows that carry their own target: one section, in the order
 /// handed over. No grouping, because these menus are four rows about one thing and
 /// a separator between `Move Up` and `Move Down` would say they are different
@@ -531,13 +578,7 @@ pub fn model_for(rows: &[MenuRow]) -> gio::Menu {
     let menu = gio::Menu::new();
     let part = gio::Menu::new();
     for row in rows {
-        let item = gio::MenuItem::new(Some(row.label), Some(row.action));
-        if let Some(target) = &row.target {
-            item.set_action_and_target_value(
-                Some(row.action),
-                Some(&glib::Variant::from(target.clone())),
-            );
-        }
+        let item = row.item();
         part.append_item(&item);
     }
     menu.append_section(None, &part);
@@ -639,6 +680,12 @@ impl Popup {
     /// Close it. Opening a menu over another row closes the old one on its own;
     /// this is for the points where the menu would otherwise go stale — after
     /// navigation, or when a row activates.
+    pub(super) fn detach(&self) {
+        self.hide();
+        if self.menu.parent().is_some() {
+            self.menu.unparent();
+        }
+    }
     pub fn hide(&self) {
         self.menu.popdown();
     }
@@ -679,6 +726,10 @@ impl Popup {
         self.show_model(window, &model(rows), spot);
     }
 
+    pub fn refresh_icons(&self) {
+        show_row_icons(self.menu.upcast_ref());
+    }
+
     pub fn show_model(
         &self,
         window: &gtk::ApplicationWindow,
@@ -690,14 +741,24 @@ impl Popup {
             return;
         }
         self.menu.set_menu_model(Some(model));
-        // The press is passed on and nothing else is: GTK picks the side with room
-        // for the menu it was just given, and it only scrolls when the menu really
-        // does not fit the monitor. Choosing the side by hand instead measures the
-        // rows against the window, so a press low in a short window handed the
-        // popover a few pixels of room and GTK answered by putting the rows behind
-        // a scrollbar — a menu of five items that had to be scrolled to be read.
-        self.menu.set_pointing_to(pointing_to(window, spot).as_ref());
+        self.refresh_icons();
+        // A tall menu may fit neither above nor below a central click.
+        // Anchor beside it so GTK can use the full height of the work area.
+        self.menu.set_position(gtk::PositionType::Right);
+        self.menu
+            .set_pointing_to(pointing_to(window, spot).as_ref());
         self.menu.popup();
+        // GTK styles section separators on map. A reused model can otherwise
+        // get the pre-map height and clip its last command by one separator.
+        let menu = self.menu.downgrade();
+        glib::idle_add_local_once(move || {
+            if let Some(menu) = menu.upgrade()
+                && menu.is_mapped()
+            {
+                menu.queue_resize();
+                menu.present();
+            }
+        });
     }
 
     /// Open the menu with rows that carry their own target. The same popover, for
@@ -748,6 +809,131 @@ fn pointing_to(
         1,
         1,
     ))
+}
+
+/// GTK creates the GMenu icon but hides it in labelled rows. Reveal only
+/// icon-bearing menu items, leaving GTK in charge of focus and activation.
+pub(super) fn show_row_icons(widget: &gtk::Widget) {
+    let row = widget.accessible_role() == gtk::AccessibleRole::MenuItem;
+    let mut child = widget.first_child();
+    while let Some(w) = child {
+        child = w.next_sibling();
+        if row
+            && let Some(image) = w.downcast_ref::<gtk::Image>()
+            && image.gicon().is_some()
+        {
+            image.set_margin_end(10);
+            image.set_visible(true);
+        } else {
+            show_row_icons(&w);
+        }
+    }
+}
+
+pub(super) fn menu_item(label: &str, action: &str, icon: &str) -> gio::MenuItem {
+    let item = gio::MenuItem::new(Some(label), Some(action));
+    item.set_icon(&gio::ThemedIcon::new(icon));
+    item
+}
+
+pub(super) fn submenu(label: &str, menu: &gio::Menu, icon: &str) -> gio::MenuItem {
+    let item = gio::MenuItem::new_submenu(Some(label), menu);
+    item.set_icon(&gio::ThemedIcon::new(icon));
+    item
+}
+
+/// Keep the selection menu short by leaving folder commands on the background
+/// and grouping less frequent operations in More Actions.
+pub fn compact(entries: &[Entry], scope: Scope, trash: bool, compress: bool) -> gio::Menu {
+    use Command::*;
+    let menu = gio::Menu::new();
+    if trash {
+        if entries.is_empty() {
+            menu.append_item(&menu_item(
+                "Empty Trash…",
+                "win.empty-trash",
+                "user-trash-full-symbolic",
+            ));
+        } else {
+            menu.append_item(&menu_item(
+                "Restore",
+                "win.restore-trash",
+                "edit-undo-symbolic",
+            ));
+            menu.append_item(&Delete.item());
+        }
+        return menu;
+    }
+    let rows = rows_for(entries, scope);
+    if entries.is_empty() {
+        return model(&rows);
+    }
+    if entries.len() == 1 || rows.contains(&Extract) {
+        let open = gio::Menu::new();
+        if entries.len() == 1 {
+            open.append_item(&Open.item());
+            if rows.contains(&Open) {
+                open.append_item(&menu_item(
+                    "Open in New Tab",
+                    "win.folder-tab",
+                    "tab-new-symbolic",
+                ));
+                open.append_item(&menu_item(
+                    "Open in Other Pane",
+                    "win.folder-split",
+                    "view-dual-symbolic",
+                ));
+            }
+        }
+        for command in [OpenWith, Extract] {
+            if rows.contains(&command) {
+                open.append_item(&command.item());
+            }
+        }
+        menu.append_section(None, &open);
+    }
+
+    let clipboard = gio::Menu::new();
+    for command in [Cut, Copy, star_row(scope.starred)] {
+        clipboard.append_item(&command.item());
+    }
+    menu.append_section(None, &clipboard);
+
+    let changes = gio::Menu::new();
+    for command in [Rename, Trash] {
+        if rows.contains(&command) {
+            changes.append_item(&command.item());
+        }
+    }
+    let more = gio::Menu::new();
+    if compress {
+        more.append_item(&submenu(
+            "Compress",
+            &super::create::formats(),
+            "package-x-generic-symbolic",
+        ));
+    }
+    for (label, action, icon) in [
+        ("Copy to Other Pane", "win.copy-other", "edit-copy-symbolic"),
+        ("Move to Other Pane", "win.move-other", "go-jump-symbolic"),
+    ] {
+        let item = menu_item(label, action, icon);
+        item.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
+        more.append_item(&item);
+    }
+    more.append_item(&Delete.item());
+    changes.append_item(&submenu(
+        "More Actions",
+        &more,
+        "view-more-horizontal-symbolic",
+    ));
+    menu.append_section(None, &changes);
+    if rows.contains(&Properties) {
+        let info = gio::Menu::new();
+        info.append_item(&Properties.item());
+        menu.append_section(None, &info);
+    }
+    menu
 }
 
 #[cfg(test)]
@@ -812,6 +998,74 @@ mod tests {
         bookmarked: false,
     };
 
+    #[test]
+    fn selection_menu_uses_vertical_sections_and_symbolic_icons() {
+        fn check_icons(model: &gio::MenuModel) {
+            assert!(model.n_items() > 0);
+            for i in 0..model.n_items() {
+                assert!(
+                    model
+                        .item_attribute_value(i, "display-hint", None)
+                        .is_none()
+                );
+                if let Some(section) = model.item_link(i, "section") {
+                    check_icons(&section);
+                    continue;
+                }
+                let icon = model
+                    .item_attribute_value(i, "icon", None)
+                    .expect("row icon");
+                assert!(icon.to_string().contains("-symbolic"));
+                if let Some(submenu) = model.item_link(i, "submenu") {
+                    check_icons(&submenu);
+                }
+            }
+        }
+        let menu = compact(&[folder("Documents")], HERE, false, true);
+        assert_eq!(
+            sections(&menu),
+            vec![
+                vec!["Open", "Open in New Tab", "Open in Other Pane"],
+                vec!["Cut", "Copy", "Star"],
+                vec!["Rename", "Move to Trash", "More Actions"],
+                vec!["Properties"],
+            ]
+        );
+        let starred = Scope {
+            starred: true,
+            ..HERE
+        };
+        let multiple = compact(&[file("one"), file("two")], starred, false, true);
+        assert_eq!(sections(&multiple)[0], ["Cut", "Copy", "Unstar"]);
+        for model in [
+            menu,
+            multiple,
+            compact(
+                &[],
+                Scope {
+                    pastable: true,
+                    ..HERE
+                },
+                false,
+                false,
+            ),
+            compact(&[], HERE, true, false),
+            compact(&[file("one")], HERE, true, false),
+            compact(
+                &[archive("example.zip")],
+                Scope {
+                    extracting: true,
+                    openable: true,
+                    ..HERE
+                },
+                false,
+                true,
+            ),
+        ] {
+            check_icons(model.upcast_ref());
+        }
+    }
+
     /// Fire a gesture's `pressed` by hand. The harness has no pointer, so a
     /// synthetic emit is the only way to test what a press does without one.
     fn press(gesture: &gtk::GestureClick, n_press: i32, x: f64, y: f64) {
@@ -836,7 +1090,10 @@ mod tests {
     fn window() -> gtk::ApplicationWindow {
         let app = gtk::Application::builder()
             .application_id("org.uflinux.FileManager.popup.test")
+            .flags(gio::ApplicationFlags::NON_UNIQUE)
             .build();
+        app.register(None::<&gio::Cancellable>)
+            .expect("test application");
         gtk::ApplicationWindow::new(&app)
     }
 

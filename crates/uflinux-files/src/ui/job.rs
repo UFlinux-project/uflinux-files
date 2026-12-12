@@ -160,20 +160,10 @@ pub enum Event {
         id: super::jobs::JobId,
         outcome: Outcome,
     },
-    /// A transfer the process should be able to show a window for. The eighth
-    /// variant, and the only one whose destination is the table in
-    /// [`super::transfer`] rather than a window: an operation that is copying
-    /// reports to both the window that started it and this queue, which is what
-    /// lets the dialog follow a job whose folder window has been closed.
-    Began {
-        began: Box<super::transfer::Began>,
-    },
-    /// A transfer is over. The words are the ones the banner got, so that the two
-    /// cannot say different things about one operation, and the record travels only
-    /// when the window that would have offered Undo is gone: see the module note in
-    /// [`super::transfer`] about what Undo needs a window for.
+    /// Terminal result, delivered even if the initiating window closed.
     Ended {
         id: u64,
+        status: super::transfer::ResultState,
         message: String,
         undo: Option<super::undo::Record>,
     },
@@ -204,6 +194,10 @@ impl Handle {
     /// cancellation check, so there is nothing to report here.
     pub fn send(&self, event: Event) {
         self.out.lock().map(|mut q| q.push(event)).ok();
+        self.wake();
+    }
+
+    fn wake(&self) {
         let byte: [u8; 1] = [1];
         // SAFETY: `write` is a valid, open descriptor for the pipe.
         let written = unsafe { libc::write(self.write.0, byte.as_ptr().cast(), byte.len()) };
@@ -229,7 +223,11 @@ impl Queue {
     /// events that were queued since the last wake-up.
     pub fn new(mut on_event: impl FnMut(Event) + 'static) -> io::Result<Self> {
         let (read, write, out) = pipe()?;
-        let watched = Arc::clone(&out);
+        let watched = Handle {
+            out: Arc::clone(&out),
+            write: Arc::clone(&write),
+        };
+        let mut pending = std::collections::VecDeque::new();
         let watched_fd = Arc::clone(&read);
         let source = unix_fd_add_local(read.0, glib::IOCondition::IN, move |_fd, _condition| {
             // Drain the pipe so the source does not fire again immediately, and
@@ -237,10 +235,18 @@ impl Queue {
             let mut buf = [0_u8; 64];
             // SAFETY: `watched_fd` is a valid, open descriptor.
             while unsafe { libc::read(watched_fd.0, buf.as_mut_ptr().cast(), buf.len()) } > 0 {}
-            let queued: Vec<Event> =
-                mem::take(&mut *watched.lock().unwrap_or_else(PoisonError::into_inner));
-            for event in queued {
+            // Leave time for input and frame updates during a burst of batches.
+            // Finish the older batch before taking any newer events.
+            let started = std::time::Instant::now();
+            pending.extend(mem::take(
+                &mut *watched.out.lock().unwrap_or_else(PoisonError::into_inner),
+            ));
+            while let Some(event) = pending.pop_front() {
                 on_event(event);
+                if !pending.is_empty() && started.elapsed() >= std::time::Duration::from_millis(8) {
+                    watched.wake();
+                    break;
+                }
             }
             ControlFlow::Continue
         });

@@ -1,14 +1,21 @@
 //! FileChooser UI for the UFLinux portal. The portal frontend exports selected
 //! documents to its sandbox; this process only returns the user's selection.
+mod actions;
+mod browser;
 use super::{
+    computer::{self, CardId, ComputerView},
+    job::{Event, Queue, ReadId},
     panel::{Panel, Place},
+    popup::{self, Popup},
+    preview::Inspector,
     thumb::Pipeline,
     view::View,
+    window::{self, History},
 };
-use adw::prelude::{AdwApplicationWindowExt, AdwDialogExt, AlertDialogExt};
-use gio::prelude::*;
+use adw::prelude::*;
+
 use glib::variant::{ObjectPath, ToVariant};
-use gtk::prelude::*;
+
 use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, HashSet};
 use std::ffi::{OsStr, OsString};
@@ -16,13 +23,14 @@ use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::path::{Component, Path, PathBuf};
 use std::rc::Rc;
 use ufm_core::{
-    Location,
-    config::{Bookmarks, ViewMode},
+    Location, Starred,
+    config::{Bookmarks, Preferences, ViewMode},
     entry::Entry,
+    location::VirtualDir,
     paths,
-    sort::SortKey,
+    sort::SortField,
 };
-use ufm_vfs::{Readers, read_all};
+use ufm_vfs::{Cancel, Readers};
 
 const BACKEND: &str = "org.freedesktop.impl.portal.desktop.uflinux";
 const PATH: &str = "/org/uflinux/Files/Picker";
@@ -160,7 +168,7 @@ impl Service {
                     let Some(owner) = owner.filter(|owner| Some(owner.as_str()) == sender) else {
                         invocation.return_dbus_error(
                             "org.freedesktop.DBus.Error.AccessDenied",
-                            "Only the UFLinux portal can use the picker",
+                            "Only the UFlinux portal can use the picker",
                         );
                         return;
                     };
@@ -277,7 +285,29 @@ struct Picker {
     patterns: Vec<(Filter, gtk::FileFilter)>,
     filter: gtk::DropDown,
     choices: Vec<ChoiceField>,
-    show_hidden: gtk::ToggleButton,
+    show_hidden: gio::SimpleAction,
+    hidden: Cell<bool>,
+    history: RefCell<History>,
+    location: RefCell<Location>,
+    queue: Queue,
+    read: Cell<Option<ReadId>>,
+    read_sort: Cell<ufm_core::sort::SortKey>,
+    cancel_read: RefCell<Cancel>,
+    filter_task: RefCell<Option<glib::SourceId>>,
+    thumbs: Pipeline,
+    split: adw::OverlaySplitView,
+    sidebar: Panel,
+    places: RefCell<Vec<Place>>,
+    preview: adw::OverlaySplitView,
+    inspector: Inspector,
+    stage: gtk::Stack,
+    computer: ComputerView,
+    popup: Rc<Popup>,
+    location_bar: gtk::Stack,
+    crumbs: gtk::Box,
+    search: gtk::SearchEntry,
+    initial_file: RefCell<Option<PathBuf>>,
+    revision: Cell<u64>,
     files: Vec<OsString>,
     entries: RefCell<Vec<Entry>>,
     generation: Cell<u64>,
@@ -345,8 +375,8 @@ impl Picker {
         let window = adw::ApplicationWindow::builder()
             .application(app)
             .title(title)
-            .default_width(740)
-            .default_height(530)
+            .default_width(1040)
+            .default_height(680)
             .modal(option(&options, "modal").unwrap_or(true))
             .build();
         if let Some(token) = option::<String>(&options, "activation_token") {
@@ -357,7 +387,7 @@ impl Picker {
             .show_end_title_buttons(false)
             .build();
         let subtitle = if app_id.is_empty() {
-            "UFLinux Files"
+            "UFlinux Files"
         } else {
             app_id
         };
@@ -377,61 +407,199 @@ impl Picker {
         header.pack_end(&accept);
         toolbar.add_top_bar(&header);
 
-        let whole = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        let navigation = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-        navigation.set_margin_start(8);
-        navigation.set_margin_end(8);
-        navigation.set_margin_top(8);
-        navigation.set_margin_bottom(8);
-        let up = gtk::Button::from_icon_name("go-up-symbolic");
-        up.set_tooltip_text(Some("Parent folder"));
-        navigation.append(&up);
-        let address = gtk::Entry::builder()
-            .hexpand(true)
-            .placeholder_text("Folder location")
-            .build();
-        navigation.append(&address);
-        let show_hidden = gtk::ToggleButton::builder()
-            .icon_name("view-reveal-symbolic")
-            .tooltip_text("Show hidden files")
-            .build();
-        navigation.append(&show_hidden);
-        if matches!(mode, Mode::Save | Mode::SaveMany | Mode::Folder) {
-            let new_folder = gtk::Button::from_icon_name("folder-new-symbolic");
-            new_folder.set_detailed_action_name("win.new-folder");
-            new_folder.set_tooltip_text(Some("New folder"));
-            navigation.append(&new_folder);
-        }
-        whole.append(&navigation);
-
-        let body = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-        let sidebar = Panel::new();
+        let prefs = Preferences::load(&Preferences::path()).unwrap_or_default();
+        let multiple = matches!(mode, Mode::Open | Mode::Folder)
+            && option(&options, "multiple").unwrap_or(false);
+        let thumbs = Pipeline::new();
+        let recipient = Rc::new(RefCell::new(std::rc::Weak::<Picker>::new()));
+        let target = recipient.clone();
+        let queue = Queue::new(move |event| {
+            if let Some(p) = target.borrow().upgrade() {
+                p.event(event)
+            }
+        })
+        .expect("picker event queue");
+        thumbs.set_handle(queue.handle());
+        thumbs.set_enabled(prefs.thumbnails);
+        let view = View::with_selection(
+            prefs.sort_for(&Location::file(folder.clone())),
+            thumbs.clone(),
+            multiple,
+        );
+        view.set_mode(if prefs.view_mode == ViewMode::Grid {
+            ViewMode::Grid
+        } else {
+            ViewMode::List
+        });
+        let popup = Popup::install(window.upcast_ref());
+        let sidebar = Panel::picker();
+        let computer = ComputerView::picker();
         let places = Place::with_bookmarks(
             &Bookmarks::load(&Bookmarks::path())
                 .unwrap_or_default()
                 .items,
         )
         .into_iter()
-        .filter(|place| place.location().as_path().is_some())
-        .collect();
-        sidebar.set_places(places);
-        sidebar.widget().set_width_request(165);
-        body.append(sidebar.widget());
-        body.append(&gtk::Separator::new(gtk::Orientation::Vertical));
-        let thumbs = Pipeline::new();
-        thumbs.set_enabled(false);
-        let view = View::new(SortKey::default(), thumbs);
-        view.set_mode(ViewMode::List);
-        view.widget().set_hexpand(true);
-        view.widget().set_vexpand(true);
-        body.append(view.widget());
-        whole.append(&body);
-
+        .filter(|place| {
+            matches!(place, Place::Computer | Place::Recent | Place::Starred)
+                || place.location().is_real() && browser::allowed(&place.location())
+        })
+        .collect::<Vec<_>>();
+        sidebar.set_places(places.clone());
+        let split = adw::OverlaySplitView::builder()
+            .sidebar(sidebar.widget())
+            .min_sidebar_width(180.)
+            .max_sidebar_width(280.)
+            .sidebar_width_fraction(0.23)
+            .build();
+        let inspector = Inspector::new();
+        let stage = gtk::Stack::builder()
+            .hexpand(true)
+            .vexpand(true)
+            .hhomogeneous(false)
+            .vhomogeneous(false)
+            .build();
+        stage.add_named(view.widget(), Some("files"));
+        stage.add_named(computer.widget(), Some("computer"));
+        let preview = adw::OverlaySplitView::builder()
+            .sidebar(inspector.widget())
+            .content(&stage)
+            .sidebar_position(gtk::PackType::End)
+            .min_sidebar_width(260.)
+            .max_sidebar_width(460.)
+            .sidebar_width_fraction(0.34)
+            .show_sidebar(false)
+            .pin_sidebar(true)
+            .build();
+        let browser = adw::ToolbarView::new();
+        browser.set_content(Some(&preview));
+        split.set_content(Some(&browser));
+        toolbar.set_content(Some(&split));
+        let navigation = gtk::Box::new(gtk::Orientation::Horizontal, 4);
+        navigation.add_css_class("toolbar");
+        let nav = |icon: &str, label: &str, action: &str| {
+            let button = gtk::Button::from_icon_name(icon);
+            button.set_tooltip_text(Some(label));
+            button.set_action_name(Some(action));
+            navigation.append(&button);
+            button
+        };
+        nav(
+            "sidebar-show-symbolic",
+            "Toggle Sidebar (F9)",
+            "win.sidebar",
+        );
+        nav("go-previous-symbolic", "Back (Alt+Left)", "win.back");
+        nav("go-next-symbolic", "Forward (Alt+Right)", "win.forward");
+        let up = nav("go-up-symbolic", "Parent Folder (Alt+Up)", "win.up");
+        let address = gtk::Entry::builder()
+            .hexpand(true)
+            .placeholder_text("Folder location")
+            .build();
+        address.set_width_chars(8);
+        let search = gtk::SearchEntry::builder()
+            .hexpand(true)
+            .placeholder_text("Search this folder")
+            .build();
+        search.set_width_chars(8);
+        let crumbs = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        let location_bar = gtk::Stack::builder()
+            .hexpand(true)
+            .hhomogeneous(false)
+            .build();
+        location_bar.add_named(&crumbs, Some("crumbs"));
+        location_bar.add_named(&address, Some("address"));
+        location_bar.add_named(&search, Some("search"));
+        navigation.append(&location_bar);
+        nav("system-search-symbolic", "Search (Ctrl+F)", "win.search");
+        nav("view-reveal-symbolic", "Preview (Space)", "win.preview");
+        let menu = gio::Menu::new();
+        for (text, action, icon) in [
+            ("Grid View", "win.grid", "view-grid-symbolic"),
+            ("List View", "win.list", "view-list-symbolic"),
+            (
+                "Sort by Name",
+                "win.sort-name",
+                "view-sort-ascending-symbolic",
+            ),
+            (
+                "Sort by Size",
+                "win.sort-size",
+                "view-sort-descending-symbolic",
+            ),
+            (
+                "Sort by Type",
+                "win.sort-kind",
+                "view-sort-ascending-symbolic",
+            ),
+            (
+                "Sort by Date",
+                "win.sort-date",
+                "view-sort-descending-symbolic",
+            ),
+            ("Show Hidden Files", "win.hidden", "view-reveal-symbolic"),
+            ("Refresh", "win.refresh", "view-refresh-symbolic"),
+        ] {
+            menu.append_item(&popup::menu_item(text, action, icon));
+        }
+        let menu_button = gtk::MenuButton::builder()
+            .menu_model(&menu)
+            .icon_name("view-sort-ascending-symbolic")
+            .tooltip_text("View and Sort")
+            .build();
+        navigation.append(&menu_button);
+        if mode != Mode::Open {
+            nav(
+                "folder-new-symbolic",
+                "New Folder (Ctrl+Shift+N)",
+                "win.new-folder",
+            );
+        }
+        browser.add_top_bar(&navigation);
+        window.connect_realize({
+            let split = split.downgrade();
+            let preview = preview.downgrade();
+            move |w| {
+                let (Some(surface), Some(split), Some(preview)) =
+                    (w.surface(), split.upgrade(), preview.upgrade())
+                else {
+                    return;
+                };
+                let (split, preview, up) = (split.downgrade(), preview.downgrade(), up.downgrade());
+                surface.connect_layout(move |_, width, _| {
+                    if let (Some(s), Some(p), Some(u)) =
+                        (split.upgrade(), preview.upgrade(), up.upgrade())
+                    {
+                        s.set_collapsed(width < 730);
+                        p.set_collapsed(width < 990);
+                        u.set_visible(width >= 560);
+                    }
+                });
+            }
+        });
+        let show_hidden =
+            gio::SimpleAction::new_stateful("hidden", None, &prefs.show_hidden.to_variant());
+        window.add_action(&show_hidden);
         let bottom = gtk::Box::new(gtk::Orientation::Vertical, 6);
         bottom.set_margin_start(8);
         bottom.set_margin_end(8);
         bottom.set_margin_top(8);
         bottom.set_margin_bottom(8);
+        if mode == Mode::SaveMany {
+            let count = files.len();
+            let text = if count == 1 {
+                "Save 1 file in the current folder".into()
+            } else {
+                format!("Save {count} files in the current folder")
+            };
+            let info = gtk::Label::builder()
+                .label(text)
+                .xalign(0.)
+                .wrap(true)
+                .build();
+            info.add_css_class("dim-label");
+            bottom.append(&info);
+        }
         if mode == Mode::Save {
             let row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
             let label = gtk::Label::with_mnemonic("File _name");
@@ -461,6 +629,7 @@ impl Picker {
             .map(|(filter, _)| filter.0.as_str())
             .collect();
         let filter = gtk::DropDown::from_strings(&names);
+        filter.set_hexpand(true);
         let default = option::<Filter>(&options, "current_filter");
         filter.set_selected(
             patterns
@@ -474,7 +643,8 @@ impl Picker {
             row.append(&filter);
             bottom.append(&row);
         }
-        let choices = option::<Vec<Choice>>(&options, "choices")
+        let extras = gtk::Box::new(gtk::Orientation::Vertical, 8);
+        let choices: Vec<_> = option::<Vec<Choice>>(&options, "choices")
             .unwrap_or_default()
             .into_iter()
             .take(32)
@@ -482,7 +652,7 @@ impl Picker {
                 if values.is_empty() {
                     let button = gtk::CheckButton::with_label(&label);
                     button.set_active(active == "true");
-                    bottom.append(&button);
+                    extras.append(&button);
                     ChoiceField::Toggle(key, button)
                 } else {
                     let labels: Vec<_> = values.iter().map(|(_, label)| label.as_str()).collect();
@@ -496,20 +666,40 @@ impl Picker {
                     let row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
                     row.append(&gtk::Label::new(Some(&label)));
                     row.append(&menu);
-                    bottom.append(&row);
+                    extras.append(&row);
                     ChoiceField::Menu(key, values.into_iter().map(|(key, _)| key).collect(), menu)
                 }
             })
             .collect();
+        if !choices.is_empty() {
+            let scroll = gtk::ScrolledWindow::builder()
+                .child(&extras)
+                .propagate_natural_height(true)
+                .max_content_height(320)
+                .min_content_width(260)
+                .build();
+            let popover = gtk::Popover::builder().child(&scroll).build();
+            bottom.append(
+                &gtk::MenuButton::builder()
+                    .label("Options")
+                    .popover(&popover)
+                    .halign(gtk::Align::Start)
+                    .build(),
+            );
+        }
         let error = gtk::Label::builder()
             .xalign(0.0)
             .wrap(true)
             .visible(false)
             .build();
         error.add_css_class("error");
-        bottom.append(&error);
-        whole.append(&bottom);
-        toolbar.set_content(Some(&whole));
+        bottom.set_visible(
+            matches!(mode, Mode::Save | Mode::SaveMany)
+                || !patterns.is_empty()
+                || !choices.is_empty(),
+        );
+        toolbar.add_bottom_bar(&bottom);
+        browser.add_top_bar(&error);
         window.set_content(Some(&toolbar));
         window.set_default_widget(Some(&accept));
         let picker = Rc::new(Self {
@@ -518,7 +708,29 @@ impl Picker {
             view,
             readers: RefCell::new(Some(std::sync::Arc::new(Readers::local_only()))),
             mode,
-            multiple: option(&options, "multiple").unwrap_or(false),
+            multiple,
+            hidden: Cell::new(prefs.show_hidden),
+            history: RefCell::default(),
+            location: RefCell::new(Location::file(folder.clone())),
+            queue,
+            read: Cell::new(None),
+            read_sort: Cell::default(),
+            cancel_read: RefCell::default(),
+            filter_task: RefCell::default(),
+            split,
+            sidebar,
+            places: RefCell::new(places),
+            thumbs,
+            preview,
+            inspector,
+            stage,
+            computer,
+            popup,
+            location_bar,
+            crumbs,
+            search,
+            initial_file: RefCell::new(current_file),
+            revision: Cell::new(0),
             path: RefCell::new(folder.clone()),
             address,
             name,
@@ -536,7 +748,10 @@ impl Picker {
             checking: Cell::new(false),
             finish: RefCell::new(Some(Box::new(finish))),
         });
-        picker.wire(cancel, up, sidebar);
+        recipient.replace(Rc::downgrade(&picker));
+        picker.wire(cancel);
+        picker.actions();
+        picker.discover();
         super::css::install();
         if let Some(parent) = parent
             .strip_prefix("wayland:")
@@ -559,7 +774,7 @@ impl Picker {
         picker
     }
 
-    fn wire(self: &Rc<Self>, cancel: gtk::Button, up: gtk::Button, sidebar: Panel) {
+    fn wire(self: &Rc<Self>, cancel: gtk::Button) {
         let weak = Rc::downgrade(self);
         cancel.connect_clicked(move |_| {
             if let Some(p) = weak.upgrade() {
@@ -572,54 +787,6 @@ impl Picker {
                 p.finish(1, Options::new());
             }
             glib::Propagation::Stop
-        });
-        let weak = Rc::downgrade(self);
-        let keys = gtk::EventControllerKey::new();
-        keys.set_propagation_phase(gtk::PropagationPhase::Capture);
-        keys.connect_key_pressed(move |_, key, _, _| {
-            if let Some(p) = weak.upgrade() {
-                if key == gtk::gdk::Key::Escape && p.window.visible_dialog().is_none() {
-                    p.finish(1, Options::new());
-                    return glib::Propagation::Stop;
-                }
-            }
-            glib::Propagation::Proceed
-        });
-        self.window.add_controller(keys);
-        if matches!(self.mode, Mode::Save | Mode::SaveMany | Mode::Folder) {
-            let new_folder = gio::SimpleAction::new("new-folder", None);
-            let weak = Rc::downgrade(self);
-            new_folder.connect_activate(move |_, _| {
-                if let Some(picker) = weak.upgrade() {
-                    picker.new_folder();
-                }
-            });
-            self.window.add_action(&new_folder);
-        }
-        let weak = Rc::downgrade(self);
-        up.connect_clicked(move |_| {
-            if let Some(p) = weak.upgrade() {
-                let parent = p.path.borrow().parent().map(Path::to_path_buf);
-                if let Some(parent) = parent {
-                    p.navigate(parent);
-                }
-            }
-        });
-        let weak = Rc::downgrade(self);
-        self.address.connect_activate(move |entry| {
-            if let Some(p) = weak.upgrade() {
-                if let Ok(location) = Location::parse(entry.text().as_str()) {
-                    if let Some(path) = location.as_path() {
-                        p.navigate(path.to_path_buf());
-                    }
-                }
-            }
-        });
-        let weak = Rc::downgrade(self);
-        sidebar.on_open(move |place| {
-            if let (Some(p), Some(path)) = (weak.upgrade(), place.location().as_path()) {
-                p.navigate(path.to_path_buf());
-            }
         });
         let weak = Rc::downgrade(self);
         self.view.on_activate(move |row| {
@@ -640,11 +807,13 @@ impl Picker {
         self.view.on_selection(move || {
             if let Some(p) = weak.upgrade() {
                 p.update_accept();
+                p.refresh_preview();
             }
         });
         let weak = Rc::downgrade(self);
         self.name.connect_changed(move |_| {
             if let Some(p) = weak.upgrade() {
+                p.revision.set(p.revision.get().wrapping_add(1));
                 p.update_accept();
             }
         });
@@ -661,101 +830,41 @@ impl Picker {
             }
         });
         let weak = Rc::downgrade(self);
-        self.show_hidden.connect_toggled(move |_| {
+        self.show_hidden.connect_activate(move |action, _| {
             if let Some(p) = weak.upgrade() {
+                let show = !p.hidden.get();
+                action.set_state(&show.to_variant());
+                p.hidden.set(show);
                 p.render();
             }
         });
     }
 
-    fn navigate(self: &Rc<Self>, path: PathBuf) {
-        self.generation.set(self.generation.get().wrapping_add(1));
-        let generation = self.generation.get();
-        self.loading.set(true);
-        self.update_accept();
-        self.error.set_visible(false);
-        self.address.set_text(&path.to_string_lossy());
-        let Some(readers) = self.readers.borrow().clone() else {
-            return;
-        };
-        let location = Location::file(path.clone());
-        let weak = Rc::downgrade(self);
-        glib::spawn_future_local(async move {
-            let result = gio::spawn_blocking(move || {
-                read_all(readers.local(), &location, SortKey::default(), true, None)
-            })
-            .await;
-            let Some(picker) = weak.upgrade().filter(|p| p.generation.get() == generation) else {
-                return;
-            };
-            picker.loading.set(false);
-            match result {
-                Ok(Ok(entries)) => {
-                    picker.valid_dir.set(true);
-                    picker.path.replace(path);
-                    picker.entries.replace(entries);
-                    picker.render();
-                }
-                _ => {
-                    picker
-                        .address
-                        .set_text(&picker.path.borrow().to_string_lossy());
-                    picker.error.set_label("Could not read this folder");
-                    picker.error.set_visible(true);
-                    picker.update_accept();
-                }
-            }
-        });
-    }
-
-    fn render(&self) {
-        let filter = self
-            .patterns
-            .get(self.filter.selected() as usize)
-            .map(|(_, f)| f);
-        let entries = self
-            .entries
-            .borrow()
-            .iter()
-            .filter(|entry| {
-                if entry.hidden() && !self.show_hidden.is_active() {
-                    return false;
-                }
-                if entry.kind.is_dir() {
-                    return true;
-                }
-                if matches!(self.mode, Mode::Folder | Mode::SaveMany) {
-                    return false;
-                }
-                filter.is_none_or(|filter| {
-                    let info = gio::FileInfo::new();
-                    info.set_display_name(&entry.name);
-                    if let Some(mime) = &entry.mime {
-                        info.set_content_type(mime);
-                    }
-                    filter.match_(&info)
-                })
-            })
-            .cloned()
-            .collect();
-        self.view.set_entries(entries);
-        self.update_accept();
-    }
-
     fn update_accept(&self) {
+        let selected = self.view.selected();
+        let real = self.location.borrow().is_real();
         let valid = match self.mode {
-            Mode::Open => {
-                let selected = self.view.selected();
-                !selected.is_empty()
-                    && (self.multiple || selected.len() == 1)
-                    && selected.iter().all(|e| !e.kind.is_dir())
+            Mode::Open | Mode::Folder => {
+                let folder = self.mode == Mode::Folder;
+                if selected.is_empty() {
+                    folder && real
+                } else {
+                    (self.multiple || selected.len() == 1)
+                        && selected.iter().all(|e| {
+                            e.kind.is_dir() == folder
+                                && e.location.is_real()
+                                && e.location.as_path().is_some_and(Path::is_absolute)
+                        })
+                }
             }
-            Mode::Save => basename(OsStr::new(self.name.text().as_str())),
-            Mode::Folder | Mode::SaveMany => true,
+            Mode::Save => real && basename(OsStr::new(self.name.text().as_str())),
+            Mode::SaveMany => real,
         };
-        self.accept.set_sensitive(
-            valid && self.valid_dir.get() && !self.loading.get() && !self.checking.get(),
-        );
+        let ready = self.valid_dir.get() && !self.loading.get() && !self.checking.get();
+        self.accept.set_sensitive(valid && ready);
+        self.enable("new-folder", real && ready);
+        self.enable("expand", selected.len() == 1);
+        self.enable("properties", selected.len() == 1);
     }
 
     fn accept(self: &Rc<Self>) {
@@ -788,6 +897,7 @@ impl Picker {
                 self.success(paths, false);
             }
             Mode::Save | Mode::SaveMany => {
+                let revision = self.revision.get();
                 let mode = self.mode;
                 let path = folder.join(self.name.text().as_str());
                 let files = self.files.clone();
@@ -814,6 +924,9 @@ impl Picker {
                     let Some(picker) = weak.upgrade() else { return };
                     picker.checking.set(false);
                     picker.update_accept();
+                    if revision != picker.revision.get() {
+                        return;
+                    }
                     match result {
                         Ok(Ok((paths, false))) => picker.success(paths, false),
                         Ok(Ok((paths, true))) => picker.confirm_overwrite(paths),
@@ -830,7 +943,8 @@ impl Picker {
     }
 
     fn new_folder(self: &Rc<Self>) {
-        if self.loading.get() || !self.valid_dir.get() {
+        if self.loading.get() || !self.valid_dir.get() || self.location.borrow().as_path().is_none()
+        {
             return;
         }
         let dialog = adw::AlertDialog::new(Some("New Folder"), None);
@@ -860,12 +974,13 @@ impl Picker {
             if !basename(OsStr::new(name.as_str())) {
                 return;
             }
+            let generation = picker.generation.get();
             let folder = picker.path.borrow().join(name.as_str());
             let owner = Rc::downgrade(&picker);
             glib::spawn_future_local(async move {
                 let target = folder.clone();
                 let result = gio::spawn_blocking(move || std::fs::create_dir(target)).await;
-                if let Some(picker) = owner.upgrade() {
+                if let Some(picker) = owner.upgrade().filter(|p| p.generation.get() == generation) {
                     if matches!(result, Ok(Ok(()))) {
                         picker.navigate(folder);
                     } else {
@@ -890,17 +1005,21 @@ impl Picker {
         alert.set_default_response(Some("cancel"));
         alert.set_close_response("cancel");
         let weak = Rc::downgrade(self);
+        let revision = self.revision.get();
         alert.connect_response(None, move |_, response| {
-            if response == "replace" {
-                if let Some(picker) = weak.upgrade() {
-                    picker.success(paths.clone(), false);
-                }
+            if response == "replace"
+                && let Some(picker) = weak.upgrade().filter(|p| p.revision.get() == revision)
+            {
+                picker.success(paths.clone(), false);
             }
         });
         alert.present(Some(&self.window));
     }
 
     fn success(&self, paths: Vec<PathBuf>, writable: bool) {
+        if paths.iter().any(|p| !p.is_absolute()) {
+            return;
+        }
         let mut results = Options::new();
         let uris: Vec<_> = paths
             .iter()
@@ -937,6 +1056,10 @@ impl Picker {
 
     fn finish(&self, code: u32, results: Options) {
         if let Some(finish) = self.finish.take() {
+            self.cancel_read.borrow().cancel();
+            self.stop_filter();
+            self.inspector.clear(self.window.upcast_ref());
+            self.popup.detach();
             self.readers.take();
             self.window.destroy();
             finish(code, results);
@@ -1000,6 +1123,105 @@ fn allocate_paths(folder: &Path, names: &[OsString]) -> std::io::Result<Vec<Path
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn settle(p: &Picker) {
+        let t = std::time::Instant::now();
+        while p.loading.get() || p.checking.get() {
+            assert!(t.elapsed().as_secs() < 5, "Picker did not finish loading");
+            glib::MainContext::default().iteration(false);
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+    }
+
+    #[test]
+    fn only_files_and_supported_collections_can_be_visited() {
+        assert!(!browser::allowed(&Location::Virtual(VirtualDir::Trash)));
+        assert!(!browser::allowed(
+            &Location::parse("archive:///tmp/x.zip!/").unwrap()
+        ));
+        assert!(browser::allowed(&Location::computer()));
+        assert!(browser::allowed(&Location::file("/tmp")));
+    }
+
+    #[test]
+    fn picker_isolates_selection_preview_search_and_navigation() {
+        crate::ui::tk::ui(|| {
+            let app = adw::Application::builder()
+                .application_id("org.uflinux.TestPicker")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build();
+            app.register(gio::Cancellable::NONE).unwrap();
+            let root = tempfile::tempdir().unwrap();
+            for name in ["apple.txt", "banana.txt", "image.png"] {
+                std::fs::write(root.path().join(name), b"test").unwrap();
+            }
+            let mut folder = root.path().as_os_str().as_bytes().to_vec();
+            folder.push(0);
+            let mut opts = Options::new();
+            opts.insert("current_folder".into(), folder.to_variant());
+            let filters: Vec<Filter> = vec![("Text".into(), vec![(0, "*.txt".into())])];
+            opts.insert("filters".into(), filters.to_variant());
+            let response = Rc::new(RefCell::new(None));
+            let out = response.clone();
+            let p = Picker::new(
+                &app,
+                String::new(),
+                Mode::Open,
+                "",
+                "",
+                "",
+                opts,
+                vec![],
+                move |code, opts| {
+                    out.replace(Some((code, opts)));
+                },
+            );
+            let activate = |name| ActionGroupExt::activate_action(&p.window, name, None);
+            for name in ["new-tab", "split", "trash", "cut", "new-folder"] {
+                assert!(!p.window.has_action(name));
+            }
+            settle(&p);
+            assert_eq!(p.view.len(), 2);
+            assert!(!p.accept.is_sensitive());
+            p.view.select_position(0);
+            activate("list");
+            assert_eq!(p.view.selected_count(), 1);
+            activate("preview");
+            assert!(p.preview.shows_sidebar());
+            activate("expand");
+            assert!(p.inspector.expanded.get());
+            p.window.visible_dialog().unwrap().force_close();
+            activate("search");
+            p.search.set_text("banana");
+            p.search.emit_by_name::<()>("search-changed", &[]);
+            settle(&p);
+            assert_eq!(p.view.len(), 1);
+            let stale = ReadId::new();
+            p.visit(Location::computer(), true);
+            p.event(Event::Failed {
+                read: stale,
+                location: Location::file(root.path()),
+                message: "stale".into(),
+            });
+            assert!(!p.error.get_visible());
+            assert!(!p.accept.is_sensitive());
+            activate("back");
+            settle(&p);
+            assert_eq!(p.view.len(), 2);
+            p.view.select_position(1);
+            p.accept();
+            let (code, result) = response.take().unwrap();
+            assert_eq!(code, 0);
+            assert_eq!(
+                option::<Vec<String>>(&result, "uris").unwrap(),
+                vec![
+                    gio::File::for_path(root.path().join("banana.txt"))
+                        .uri()
+                        .to_string()
+                ]
+            );
+        });
+    }
+
     #[test]
     fn save_many_rejects_traversal_and_preserves_non_utf8_names() {
         for name in ["", ".", "..", "a/b", "/absolute", "a/"] {
