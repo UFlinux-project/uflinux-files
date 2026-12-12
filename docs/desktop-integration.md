@@ -1,6 +1,6 @@
 # Desktop icons
 
-UFLinux already has one resident GTK4 process that owns the wallpaper and the
+UFlinux already has one resident GTK4 process that owns the wallpaper and the
 panel: `uflinux-desktop` (`org.uflinux.Desktop`, started `--daemon`). A second
 full-screen process drawing an icon grid on top of it would cost a compositor's
 worth of surfaces to paint a dozen icons. So the work is split along the line
@@ -116,16 +116,18 @@ and given back in `Drop`. `uflinux-searchd` does the same for the same reason, a
 both are pinned by a test that reads their own source, because the failure only
 appears when a session ends.
 
-## The renderer patch in `uflinux-desktop`
+## The renderer in `uflinux-desktop`
 
 `uflinux-desktop` claims `org.uflinux.FileManager.Desktop.Renderer` and uses
 the wallpaper surfaces already mapped on each output:
 
 1. Send `SetGeometry` for the allocated space above the panel, updating it as screens change.
 2. Fetch `GetModel` and render the icons above the wallpaper.
-3. Forward `Place` after a drag within the same monitor, `Launch` on double-click
-   or Enter, and `ContextMenu` on a right-click. The provider currently opens the
-   Desktop folder for `ContextMenu`. Request thumbnails for displayed icons only.
+3. Send `Place` after a drag on a writable desktop and `Launch` on double-click or
+   Enter. Right-click, Menu and Shift+F10 open a local popup. Open, Show in Files
+   and Move to Trash send `Launch`, `Reveal` and `Trash` respectively. Escape
+   closes the popup without a request. Read-only desktops disable Move to Trash.
+   The provider retains `ContextMenu` for older clients.
 4. Fetch the model again on `Changed`. Re-register geometry when the provider restarts.
 
 Thumbnails are **off by default on targets with 512 MiB or less**, where the model
@@ -146,7 +148,7 @@ feature works on any compositor while the default install pays nothing for it. R
 exits `2` rather than opening an ordinary window and looking like it worked.
 
 The fallback opens one background window per monitor with all four anchors and
-`KeyboardMode::None`. It checks the provider version and waits two seconds
+`KeyboardMode::OnDemand`. Clicking an icon gives it keyboard focus. It checks the provider version and waits two seconds
 before trying to claim the renderer name. It exits if the resident desktop
 already owns the name or takes it over while the fallback is running.
 Grids are reported from each surface's own
@@ -156,16 +158,10 @@ panel's exclusive zone subtract itself for free, and they are recomputed on
 cap separately; they differ by eight times, because a screen is wide and short, and one
 cap for both would report a grid the provider is entitled to refuse.
 
-Input is what a background surface can actually receive: double-click `Launch`,
-right-click `ContextMenu`, drag-end `Place` inside the monitor the drag started on.
-`Changed` is the only signal subscribed to, and a generation already drawn is ignored;
-`Progress` is left alone, since a spinner needs a focusable surface and this one has
-none. Thumbnails are asked for every icon drawn rather than only the visible ones, which
-is the one place the fallback is lazier-looking than the contract asks for — the reason
-is that it has no scrolling, so "visible" and "drawn" are the same set here. What it does
-not have: marquee selection, keyboard navigation, a drag image, cross-monitor drag, or a
-live view. The keyboard is out because a surface that never takes focus receives no
-key events, and pretending otherwise would mean stealing focus from the panel.
+The fallback uses the same item menu and shortcuts as the shell. It listens for
+`Changed` and ignores generations it already drew. All icons on the grid are
+visible because the grid does not scroll. Dragging stays on the current monitor.
+Read-only grids skip the drag controller entirely.
 
 The 2 s figure is a timeout and not a poll: the provider starts on the bus's demand, and
 a shell that is still starting should win without the file manager having committed to

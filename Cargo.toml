@@ -42,7 +42,7 @@ edition = "2024"
 rust-version = "1.88"
 license = "GPL-3.0-only"
 repository = "https://github.com/UFlinux-project/uflinux-files"
-authors = ["UFLinux contributors <noreply@example.invalid>"]
+authors = ["UFlinux contributors <noreply@example.invalid>"]
 
 [workspace.dependencies]
 ufm-core = { path = "crates/ufm-core" }

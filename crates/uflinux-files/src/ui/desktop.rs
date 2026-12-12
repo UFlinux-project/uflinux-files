@@ -834,53 +834,58 @@ fn cell_widget(
             _ => ipc::Request::Trash { id },
         });
     });
-    let drag = gtk::GestureDrag::new();
-    let origin: Rc<StdCell<(f64, f64)>> = Rc::new(StdCell::new((0.0, 0.0)));
-    {
-        let origin = Rc::clone(&origin);
-        drag.connect_drag_begin(move |_, x, y| origin.set((x, y)));
-    }
-    {
-        let send = Rc::clone(&send);
-        let id = item.id.clone();
-        let screen = Rc::clone(&screen);
-        drag.connect_drag_end(move |gesture, dx, dy| {
-            let Some(button) = gesture
-                .widget()
-                .and_then(|widget| widget.downcast::<gtk::Button>().ok())
-            else {
-                return;
-            };
-            let Some(grid) = button
-                .parent()
-                .and_then(|parent| parent.downcast::<gtk::Fixed>().ok())
-            else {
-                return;
-            };
-            // The gesture's coordinates are the button's own, and `GdkEvent` has no
-            // root coordinates at this version, so the drop point is built from
-            // where the button sits in the grid. That is also why a drag cannot
-            // cross a monitor: there is nothing here to say which one the pointer
-            // is over once it has left.
-            let (x, y) = grid.child_position(&button);
-            let (start_x, start_y) = origin.get();
-            let Some(geometry) = grids.borrow().get(screen.get()).copied() else {
-                return;
-            };
-            let Some(slot) = slot_of(&geometry, x + start_x + dx, y + start_y + dy) else {
-                return;
-            };
-            send(ipc::Request::Place {
-                id: id.clone(),
-                monitor: geometry.monitor,
-                col: slot.col,
-                row: slot.row,
-            });
-        });
-    }
     button.add_controller(click);
+    if writable {
+        let drag = gtk::GestureDrag::new();
+        let origin: Rc<StdCell<(f64, f64)>> = Rc::new(StdCell::new((0.0, 0.0)));
+        {
+            let origin = Rc::clone(&origin);
+            drag.connect_drag_begin(move |_, x, y| origin.set((x, y)));
+        }
+        {
+            let send = Rc::clone(&send);
+            let id = item.id.clone();
+            let screen = Rc::clone(&screen);
+            drag.connect_drag_end(move |gesture, dx, dy| {
+                if dx.abs().max(dy.abs()) < 8.0 {
+                    return;
+                }
+                let Some(button) = gesture
+                    .widget()
+                    .and_then(|widget| widget.downcast::<gtk::Button>().ok())
+                else {
+                    return;
+                };
+                let Some(grid) = button
+                    .parent()
+                    .and_then(|parent| parent.downcast::<gtk::Fixed>().ok())
+                else {
+                    return;
+                };
+                // The gesture's coordinates are the button's own, and `GdkEvent` has no
+                // root coordinates at this version, so the drop point is built from
+                // where the button sits in the grid. That is also why a drag cannot
+                // cross a monitor: there is nothing here to say which one the pointer
+                // is over once it has left.
+                let (x, y) = grid.child_position(&button);
+                let (start_x, start_y) = origin.get();
+                let Some(geometry) = grids.borrow().get(screen.get()).copied() else {
+                    return;
+                };
+                let Some(slot) = slot_of(&geometry, x + start_x + dx, y + start_y + dy) else {
+                    return;
+                };
+                send(ipc::Request::Place {
+                    id: id.clone(),
+                    monitor: geometry.monitor,
+                    col: slot.col,
+                    row: slot.row,
+                });
+            });
+        }
 
-    button.add_controller(drag);
+        button.add_controller(drag);
+    }
     Painted {
         writable,
         button,
