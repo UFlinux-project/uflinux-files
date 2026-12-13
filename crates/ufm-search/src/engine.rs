@@ -387,6 +387,16 @@ impl Engine {
     /// [`acquire`](Self::acquire) will be told the index is busy rather than
     /// deadlocking on the lock.
     pub fn run(&self, task: &Task, progress: &mut dyn FnMut(&Progress)) -> Result<Changed> {
+        self.run_with_cleanup(task, progress, || {})
+    }
+
+    /// Keep the engine busy until the caller has released the crawl's scratch memory.
+    pub fn run_with_cleanup(
+        &self,
+        task: &Task,
+        progress: &mut dyn FnMut(&Progress),
+        cleanup: impl FnOnce(),
+    ) -> Result<Changed> {
         let guard = self
             .acquire()
             .ok_or_else(|| Error::Search("a crawl is already running".to_string()))?;
@@ -395,6 +405,7 @@ impl Engine {
             Task::Resync { path, content } => self.resync(path, *content, progress),
             Task::Apps => self.crawl_apps(progress),
         };
+        cleanup();
         drop(guard);
         outcome
     }
@@ -671,7 +682,7 @@ mod tests {
         let task = read(&fixture.root);
         let changed = fixture
             .engine
-            .run(&task, &mut |_| {})
+            .run_with_cleanup(&task, &mut |_| {}, || assert!(fixture.engine.is_busy()))
             .expect("a crawl of the fixture tree");
         assert_eq!(changed.kind, "files");
         assert_eq!(changed.generation, 1);

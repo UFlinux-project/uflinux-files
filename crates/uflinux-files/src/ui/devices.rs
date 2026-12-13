@@ -134,13 +134,15 @@ fn visit(
         .is_some_and(|p| p.eq_ignore_ascii_case("c12a7328-f81f-11d2-ba4b-00a0c93ec93b"));
     let standalone_disk = kind == "disk" && count_children == 0;
     if path.is_empty()
+        || path.starts_with("/dev/loop")
         || path.starts_with("/dev/ram")
         || path.starts_with("/dev/zram")
         || efi
         || fstype == "swap"
         || !(optical
             || standalone_disk
-            || (matches!(kind, "part" | "lvm" | "disk") && !fstype.is_empty()))
+            || (matches!(kind, "part" | "lvm" | "disk" | "crypt" | "raid1" | "raid0")
+                && !fstype.is_empty()))
     {
         return;
     }
@@ -181,7 +183,10 @@ fn visit(
         .map(|p| fs.hints(p))
         .unwrap_or_default();
     let state = if mountpoint.is_some() {
-        None
+        node.get("ro")
+            .and_then(Value::as_bool)
+            .unwrap_or(false)
+            .then_some("Read-only")
     } else {
         Some(match fstype {
             "" if optical && size == 0 => "No disc",
@@ -194,9 +199,9 @@ fn visit(
         })
     };
     let usage = match (hints.free, hints.total) {
-        (Some(free), Some(total)) => format!(
-            "{} used of {}",
-            ufm_core::entry::human_size(total.saturating_sub(free)),
+        (Some(free), Some(total)) if total > 0 => format!(
+            "{} free of {}",
+            ufm_core::entry::human_size(free.min(total)),
             ufm_core::entry::human_size(total)
         ),
         _ if size > 0 && !(optical && fstype.is_empty()) => ufm_core::entry::human_size(size),
@@ -208,7 +213,11 @@ fn visit(
             mountpoint: mountpoint.clone(),
         },
         label: label.into(),
-        detail: model.map_or_else(|| path.into(), |model| format!("{model} · {path}")),
+        detail: [model, (!fstype.is_empty()).then_some(fstype), Some(path)]
+            .into_iter()
+            .flatten()
+            .collect::<Vec<_>>()
+            .join(" · "),
         icon: icon.into(),
         fraction: hints.used_fraction(),
         usage,
@@ -265,7 +274,7 @@ mod tests {
             visit(node, &FsInfo::new(), &mut cards, false, None);
         }
         assert_eq!(cards.len(), 2);
-        assert_eq!(cards[0].detail, "Internal SSD · /dev/sda1");
+        assert_eq!(cards[0].detail, "Internal SSD · ext4 · /dev/sda1");
         assert_eq!(cards[1].detail, "External SSD · /dev/sdb");
         assert_eq!(cards[1].usage, "250 GB");
         assert_eq!(cards[1].state, Some("Unformatted"));

@@ -17,6 +17,7 @@ pub(super) struct Deck {
     pub inspector: adw::OverlaySplitView,
     pub panel: Rc<Panel>,
     pub preview: Rc<Inspector>,
+    pub templates: Rc<create::Templates>,
     pub popup: Rc<Popup>,
     pub jobs: Rc<Jobs>,
     transfers: Rc<transfer::Indicator>,
@@ -102,7 +103,7 @@ impl Deck {
         thumbs.set_handle(queue.handle());
         thumbs.set_enabled(prefs.thumbnails);
         let preview = Rc::new(Inspector::new());
-        preview.widget().set_visible(prefs.preview_visible);
+        preview.widget().set_visible(false);
         let headers = gtk::Stack::new();
         headers.set_hhomogeneous(false);
         Rc::new(Self {
@@ -115,6 +116,7 @@ impl Deck {
             queue,
             thumbs,
             preview,
+            templates: Rc::default(),
             headers,
             sidebar: adw::OverlaySplitView::new(),
             inspector: adw::OverlaySplitView::new(),
@@ -251,8 +253,13 @@ impl Deck {
         }
         self.sidebar
             .set_collapsed(width < 700 || (paired && width < 1000));
-        self.inspector
-            .set_collapsed(width < 960 || (paired && width < 1400));
+        let collapsed = width < 960 || (paired && width < 1400);
+        if self.inspector.is_collapsed() != collapsed
+            || self.headers.visible_child().as_ref() != Some(ctx.header.upcast_ref())
+        {
+            self.preview.manual.set(None);
+        }
+        self.inspector.set_collapsed(collapsed);
         self.bar.set_visible(width >= 700);
         self.transfers.attach(&ctx.header);
         self.headers.set_visible_child(&ctx.header);

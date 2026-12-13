@@ -65,12 +65,11 @@ the model over D-Bus and never opens a window.
   plus extract; no write-back.
 - **Network shares as folders**: SMB, NFS, SFTP, WebDAV and FTP are *mounted*
   rather than spoken, under `$XDG_RUNTIME_DIR/ufm`, so every view, thumbnail and
-  file operation works on them without remote special-casing. A share's sidebar row
-  row right-clicks into whatever its state allows: Disconnect while it is up,
-  Reconnect once it is down and its password is already saved, Forget when the
-  row itself should go, and Connect at Login on any of them — which is one
-  boolean in the mount table, acted on by `--connect-at-login`. A share that
-  fails to come back says why, in the window and beside the record.
+  file operation works on them. Right-click a share to disconnect, reconnect
+  or forget it. Every manual NFS or SMB connection asks for your local account
+  password through UFlinux Desktop. Saved SMB credentials are separate.
+  Disconnecting your managed share needs no extra password. Login skips
+  connections that need approval. Use Network to reconnect them.
 - **Search** over filenames, metadata and application entries, served by a
   D-Bus-activated indexer that exits when it has been idle. The same interface
   is what a start menu will use instead of its own application catalog.
@@ -132,8 +131,10 @@ the model over D-Bus and never opens a window.
   with an empty dialog. It works on a member of an archive too: the one member is
   written out to a cache that forgets what is a week old, and the program is handed
   that.
-- **Live preview**. Space toggles the inspector. It overlays the listing at
-  narrow widths. Ctrl+Space expands a selection and the arrow keys move between
+- **Live preview**. Selecting a file or folder opens the inspector when
+  there is room. Turn off **Automatic Preview** in the three-dot menu to
+  open it manually. Space toggles the inspector, including as an overlay
+  in narrow windows. The picker shares this setting. Ctrl+Space expands a selection and the arrow keys move between
   files. Pictures and text load after selection settles. A folder shows a
   short sample of visible names. Selecting several items shows the count and
   total file size. Audio and video start on Play.
@@ -198,7 +199,7 @@ Alpine 3.25 supplies both.
 Alpine packages on `x86_64` and `aarch64` build all four executables with PGO and
 BOLT through `cargo-pgo` 0.3.0. Each architecture needs a native worker: the
 build trains the instrumented GUI under a private D-Bus session and headless
-labwc, then checks the final rewritten executable before packaging it. The
+pila, then checks the final rewritten executable before packaging it. The
 provider and search daemon train through private D-Bus sessions. The mount
 helper trains validation and safe no-op unmounts as an ordinary user, without
 performing real mounts.
@@ -211,7 +212,7 @@ pinned `cargo-pgo` during `prepare()`. `llvm-profdata` must match rustc's LLVM
 version; update the LLVM build-tool recipes together when upgrading the SDK.
 
 To run the same pipeline manually on native x86_64 or aarch64 Linux, install the
-GTK development dependencies, `cargo-auditable`, `labwc`, D-Bus (`gdbus` and
+GTK development dependencies, `cargo-auditable`, `pila`, D-Bus (`gdbus` and
 `dbus-run-session`), `timeout`, Python 3, and LLVM BOLT with its runtime and `merge-fdata`:
 
 ```sh

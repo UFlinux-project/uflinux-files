@@ -134,11 +134,13 @@ impl Observer {
     /// mount root reached through a symlink is still the same filesystem.
     #[must_use]
     pub fn find(&self, mountpoint: &Path) -> Option<&MountPoint> {
+        // Avoid a filesystem round trip to a remote server for an exact match.
+        if let Some(point) = self.points.iter().find(|p| p.path == mountpoint) {
+            return Some(point);
+        }
         let resolved =
             std::fs::canonicalize(mountpoint).unwrap_or_else(|_| mountpoint.to_path_buf());
-        self.points
-            .iter()
-            .find(|point| point.path == mountpoint || point.path == resolved)
+        self.points.iter().find(|point| point.path == resolved)
     }
 
     /// The state of one mount point.

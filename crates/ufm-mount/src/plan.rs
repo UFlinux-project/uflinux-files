@@ -14,7 +14,7 @@
 use std::ffi::OsStr;
 use std::fs::Permissions;
 use std::io;
-use std::os::unix::fs::PermissionsExt;
+use std::os::unix::fs::{DirBuilderExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 
 use ufm_core::error::{Error, Result};
@@ -291,6 +291,13 @@ fn describe_failure(command: &Command, output: &std::process::Output) -> String 
         // Killed by a signal: an OOM, or a timeout we imposed.
         return format!("{name} was killed");
     };
+    if name == "pkexec" {
+        match code {
+            126 => return "Authentication cancelled. You can try again.".into(),
+            127 => return "Could not authorize the mount. Check your local account password and desktop permissions.".into(),
+            _ => {}
+        }
+    }
     if !first.is_empty() {
         return format!("{name}: {first}");
     }
@@ -362,6 +369,9 @@ impl Plan {
             Privilege::User => self.command.clone(),
             Privilege::Root => {
                 let mut out = Command::new(pkexec);
+                if pkexec == Path::new(PKEXEC) && self.command.program() == Path::new(HELPER) {
+                    out = out.arg("--disable-internal-agent");
+                }
                 for arg in self.command.argv() {
                     out = out.arg(arg);
                 }
@@ -389,29 +399,42 @@ impl Plan {
                 point.display()
             ))
         };
-        if let Err(e) = std::fs::create_dir(point) {
-            if e.kind() == io::ErrorKind::AlreadyExists {
-                return std::fs::set_permissions(point, Permissions::from_mode(0o700))
-                    .map_err(|e| failed("resetting the mount point", &e));
+        let root = point
+            .parent()
+            .ok_or_else(|| Error::Mount(format!("{} has no parent", point.display())))?;
+        // A volume mounted first can leave ufm/ at the session's default
+        // mode. Only repair an existing parent for the managed runtime path.
+        let runtime = PathBuf::from(format!("/run/user/{}/ufm", ufm_core::paths::uid()));
+        let protect = |path: &Path| -> io::Result<()> {
+            use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
+            let dir = std::fs::File::options()
+                .read(true)
+                .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW)
+                .open(path)?;
+            let meta = dir.metadata()?;
+            if meta.uid() != ufm_core::paths::uid() {
+                return Err(io::ErrorKind::PermissionDenied.into());
             }
-            if e.kind() != io::ErrorKind::NotFound {
-                return Err(failed("creating the mount point", &e));
+            if meta.mode() & 0o777 != 0o700 {
+                dir.set_permissions(Permissions::from_mode(0o700))?;
             }
-            // The first mount of the session: the mount root does not exist yet.
-            let root = point
-                .parent()
-                .ok_or_else(|| Error::Mount(format!("{} has no parent", point.display())))?;
-            std::fs::create_dir_all(root).map_err(|e| failed("creating the mount root", &e))?;
-            std::fs::set_permissions(root, Permissions::from_mode(0o700))
-                .map_err(|e| failed("protecting the mount root", &e))?;
-            std::fs::create_dir(point).map_err(|e| failed("creating the mount point", &e))?;
+            Ok(())
+        };
+        let mut builder = std::fs::DirBuilder::new();
+        builder.mode(0o700);
+        if root == runtime || !root.exists() {
+            builder
+                .recursive(true)
+                .create(root)
+                .map_err(|e| failed("creating the mount root", &e))?;
+            protect(root).map_err(|e| failed("protecting the mount root", &e))?;
         }
-        // `create_dir` applies the umask, so a fresh directory is `0755` for an
-        // instant before this line. It is empty in that instant, and the helper's
-        // refusal is what turns leaving it that way into a failed mount rather
-        // than an open one.
-        std::fs::set_permissions(point, Permissions::from_mode(0o700))
-            .map_err(|e| failed("protecting the mount point", &e))
+        if let Err(e) = builder.recursive(false).create(point)
+            && e.kind() != io::ErrorKind::AlreadyExists
+        {
+            return Err(failed("creating the mount point", &e));
+        }
+        protect(point).map_err(|e| failed("protecting the mount point", &e))
     }
 }
 
@@ -529,7 +552,7 @@ mod tests {
     }
 
     #[test]
-    fn a_root_plan_is_wrapped_in_the_action_id() {
+    fn a_root_plan_requests_the_desktop_agent_and_the_installed_helper() {
         let inner = helper_argv(
             "mount",
             "cifs",
@@ -544,8 +567,9 @@ mod tests {
         assert_eq!(plan.privilege(), Privilege::Root);
         let run = plan.run(Path::new(PKEXEC));
         assert_eq!(run.program(), Path::new(PKEXEC));
-        assert_eq!(run.arguments()[0], HELPER);
-        assert_eq!(run.arguments()[1], "mount");
+        assert_eq!(run.arguments()[0], "--disable-internal-agent");
+        assert_eq!(run.arguments()[1], HELPER);
+        assert_eq!(run.arguments()[2], "mount");
         assert_eq!(
             run.secret_use(),
             SecretUse::File,
@@ -661,6 +685,25 @@ mod tests {
                 0o700
             );
         }
+    }
+
+    #[test]
+    fn prepare_never_resets_the_permissions_of_a_symlink_destination() {
+        let dir = tempfile::tempdir().unwrap();
+        let other = dir.path().join("other");
+        std::fs::create_dir(&other).unwrap();
+        std::fs::set_permissions(&other, Permissions::from_mode(0o755)).unwrap();
+        let target = dir.path().join("link");
+        std::os::unix::fs::symlink(&other, &target).unwrap();
+        assert!(
+            Plan::user(Command::new("/bin/true"), &target)
+                .prepare()
+                .is_err()
+        );
+        assert_eq!(
+            std::fs::metadata(other).unwrap().permissions().mode() & 0o777,
+            0o755
+        );
     }
 
     #[test]

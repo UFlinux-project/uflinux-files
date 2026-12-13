@@ -76,7 +76,7 @@ pub fn data_dirs() -> Vec<PathBuf> {
 /// The session names used for `OnlyShowIn`/`NotShowIn`, as `XDG_CURRENT_DESKTOP`
 /// holds them: a colon-separated list, since a session may advertise itself as part
 /// of another one. The desktop this daemon ships with exports
-/// `XDG_CURRENT_DESKTOP=labwc`; outside a session there is none, and then an entry
+/// `XDG_CURRENT_DESKTOP=pila`; outside a session there is none, and then an entry
 /// with a restriction is kept rather than dropped, because dropping it would hide an
 /// application because of a missing environment variable.
 #[must_use]
@@ -310,7 +310,7 @@ fn visible_for(fields: &BTreeMap<String, String>, session: Option<&str>) -> bool
 }
 
 /// Session names compare case-insensitively, and `XDG_CURRENT_DESKTOP` is a
-/// colon-separated list, so `labwc:GNOME` is excluded by `NotShowIn=GNOME`.
+/// colon-separated list, so `pila:GNOME` is excluded by `NotShowIn=GNOME`.
 fn matches_session(listed: &str, session: &str) -> bool {
     listed.eq_ignore_ascii_case(session)
         || session
@@ -540,7 +540,7 @@ Terminal=false
     }
 
     fn parse_ok(text: &str) -> AppEntry {
-        AppEntry::parse(&path_for("org.gnome.baob"), text, Some("labwc"))
+        AppEntry::parse(&path_for("org.gnome.baob"), text, Some("pila"))
             .expect("the entry should be indexed")
     }
 
@@ -587,7 +587,7 @@ Terminal=false
         for key in ["Hidden", "NoDisplay"] {
             let text = format!("{BAOB}{key}=true\n");
             assert_eq!(
-                AppEntry::parse(&path_for("x"), &text, Some("labwc")),
+                AppEntry::parse(&path_for("x"), &text, Some("pila")),
                 Err(Skip::NotDisplayed),
                 "{key}=true should take the entry out of the index"
             );
@@ -595,29 +595,29 @@ Terminal=false
         // Only an explicit `true` counts; the spec has no other truthy value.
         let text = format!("{BAOB}NoDisplay=false\n");
         assert!(
-            AppEntry::parse(&path_for("x"), &text, Some("labwc")).is_ok(),
+            AppEntry::parse(&path_for("x"), &text, Some("pila")).is_ok(),
             "NoDisplay=false is the default and must not hide the entry"
         );
     }
 
     #[test]
     fn the_show_in_rules_are_applied_against_the_session() {
-        let excluded = format!("{BAOB}NotShowIn=labwc;\n");
+        let excluded = format!("{BAOB}NotShowIn=pila;\n");
         assert_eq!(
-            AppEntry::parse(&path_for("x"), &excluded, Some("labwc")),
+            AppEntry::parse(&path_for("x"), &excluded, Some("pila")),
             Err(Skip::WrongSession)
         );
         let other = format!("{BAOB}NotShowIn=GNOME;KDE\n");
-        assert!(AppEntry::parse(&path_for("x"), &other, Some("labwc")).is_ok());
+        assert!(AppEntry::parse(&path_for("x"), &other, Some("pila")).is_ok());
         let only = format!("{BAOB}OnlyShowIn=GNOME;\n");
         assert_eq!(
-            AppEntry::parse(&path_for("x"), &only, Some("labwc")),
+            AppEntry::parse(&path_for("x"), &only, Some("pila")),
             Err(Skip::WrongSession)
         );
         // `XDG_CURRENT_DESKTOP` is a list, so a compound session is excluded by
         // any name in it.
         assert_eq!(
-            AppEntry::parse(&path_for("x"), &other, Some("labwc:GNOME")),
+            AppEntry::parse(&path_for("x"), &other, Some("pila:GNOME")),
             Err(Skip::WrongSession),
             "a session that names GNOME is excluded by NotShowIn=GNOME"
         );
@@ -631,13 +631,13 @@ Terminal=false
     fn an_entry_whose_program_is_gone_is_not_indexed() {
         let text = format!("{BAOB}TryExec=/usr/bin/a-program-that-is-not-here\n");
         assert_eq!(
-            AppEntry::parse(&path_for("x"), &text, Some("labwc")),
+            AppEntry::parse(&path_for("x"), &text, Some("pila")),
             Err(Skip::TryExecMissing),
             "a stale entry would be found by search and then fail to start"
         );
         // Something that always exists, so the check itself is shown to work.
         let text = format!("{BAOB}TryExec=/bin/sh\n");
-        assert!(AppEntry::parse(&path_for("x"), &text, Some("labwc")).is_ok());
+        assert!(AppEntry::parse(&path_for("x"), &text, Some("pila")).is_ok());
     }
 
     #[test]
@@ -832,12 +832,12 @@ Terminal=false
         let as_gnome =
             AppCrawler::with_session(vec![dir.path().to_path_buf()], Some("GNOME".to_string()))
                 .crawl();
-        let as_labwc =
-            AppCrawler::with_session(vec![dir.path().to_path_buf()], Some("labwc".to_string()))
+        let as_pila =
+            AppCrawler::with_session(vec![dir.path().to_path_buf()], Some("pila".to_string()))
                 .crawl();
         assert_eq!(as_gnome.len(), 1, "GNOME is the session it asks to run in");
         assert!(
-            as_labwc.is_empty(),
+            as_pila.is_empty(),
             "and an entry that excludes GNOME is not offered here"
         );
     }

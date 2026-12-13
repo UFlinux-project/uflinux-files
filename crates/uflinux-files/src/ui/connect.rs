@@ -267,7 +267,11 @@ fn wire(form: &Form, handle: Option<Handle>) {
             password.set_text("");
             let result = mount(handle, parsed.share, secret, remember.is_active());
             button.set_sensitive(false);
-            status.set_text("Connecting…");
+            status.set_text(if protocol.requires_authorization() {
+                "Connecting… Enter your local account password when prompted."
+            } else {
+                "Connecting…"
+            });
             status.set_visible(true);
             let window = window.downgrade();
             let status = status.clone();

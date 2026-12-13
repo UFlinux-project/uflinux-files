@@ -229,7 +229,7 @@ exactly the bug that check exists for.
 A scenario the bench could not run is reported as skipped and the gate prints
 `not measured — no budget evaluated` rather than treating it as a pass. The four window
 scenarios need a compositor: run the bench inside a Wayland session, or let it start a
-private bus and a headless `labwc` the way `files-ui-smoke.sh` does.
+private bus and a headless `pila` the way `files-ui-smoke.sh` does.
 
 ```sh
 cargo build --release -p uflinux-files -p uflinux-files-provider -p uflinux-searchd

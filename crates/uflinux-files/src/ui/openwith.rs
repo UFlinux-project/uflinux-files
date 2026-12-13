@@ -308,6 +308,12 @@ fn refused(message: &str) -> Outcome {
 /// Build the chooser without showing it, so the widget tests can read a list
 /// without an application to attach it to.
 fn build(name: &str, kind: &str, apps: &[gio::AppInfo], uri: &str) -> adw::Dialog {
+    let dialog = adw::Dialog::builder()
+        .title("Open With")
+        .content_width(460)
+        .content_height(460)
+        .build();
+    dialog.set_widget_name("ufm-open-with");
     let status = gtk::Label::new(None);
     status.set_widget_name("ufm-open-with-status");
     status.set_wrap(true);
@@ -326,7 +332,7 @@ fn build(name: &str, kind: &str, apps: &[gio::AppInfo], uri: &str) -> adw::Dialo
         list.add(&nothing_registered(kind));
     } else {
         for app in apps {
-            list.add(&app_row(app, uri, &status));
+            list.add(&app_row(app, uri, &status, &dialog));
         }
     }
 
@@ -338,32 +344,10 @@ fn build(name: &str, kind: &str, apps: &[gio::AppInfo], uri: &str) -> adw::Dialo
     page.add(&about);
     page.add(&list);
 
-    let close = gtk::Button::with_mnemonic("_Close");
-    close.set_widget_name("ufm-open-with-close");
-    let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-    buttons.set_halign(gtk::Align::End);
-    buttons.append(&close);
-
-    // The bottom bar is the toolkit's, so the separator, the margins and the
-    // wide-sheet layout are no longer this dialog's business.
     let view = adw::ToolbarView::new();
+    view.add_top_bar(&adw::HeaderBar::new());
     view.set_content(Some(&page));
-    view.add_bottom_bar(&buttons);
-
-    let dialog = adw::Dialog::builder()
-        .title("Open With")
-        .content_width(460)
-        .content_height(420)
-        .child(&view)
-        .default_widget(&close)
-        .build();
-    dialog.set_widget_name("ufm-open-with");
-    close.connect_clicked({
-        let dialog = dialog.clone();
-        move |_| {
-            dialog.close();
-        }
-    });
+    dialog.set_child(Some(&view));
     dialog
 }
 
@@ -417,29 +401,36 @@ fn nothing_registered(kind: &str) -> gtk::Box {
 }
 
 /// One candidate: its icon, its name, and the launch itself.
-fn app_row(app: &gio::AppInfo, uri: &str, status: &gtk::Label) -> adw::ActionRow {
+fn app_row(
+    app: &gio::AppInfo,
+    uri: &str,
+    status: &gtk::Label,
+    dialog: &adw::Dialog,
+) -> adw::ActionRow {
     let name = app.display_name().to_string();
     let row = adw::ActionRow::builder()
         .title(&name)
+        .use_markup(false)
         .activatable(true)
         .build();
     row.set_widget_name("ufm-open-with-app");
 
-    // The icon the desktop file names, or a generic one: an entry built from a
-    // keyfile has no `Icon=` line, and a row with no picture at all reads as
-    // broken rather than as an entry that did not say.
-    let icon_name = app
+    // Keep GFileIcon and fallback names intact, including non-symbolic icons.
+    let theme = gtk::IconTheme::for_display(&row.display());
+    let icon = app
         .icon()
-        .and_downcast::<gio::ThemedIcon>()
-        .and_then(|icon| icon.names().first().cloned());
-    let icon = super::symbolic_image(
-        icon_name
-            .as_deref()
-            .unwrap_or("application-x-executable-symbolic"),
-        "application-x-executable-symbolic",
-        24,
-    );
-    icon.set_pixel_size(24);
+        .filter(|icon| {
+            if let Some(file) = icon.downcast_ref::<gio::FileIcon>() {
+                return file.file().is_native();
+            }
+            theme.has_gicon(icon)
+        })
+        .map_or_else(
+            || gtk::Image::from_icon_name("application-x-executable-symbolic"),
+            |icon| gtk::Image::from_gicon(&icon),
+        );
+    icon.set_pixel_size(36);
+    icon.set_widget_name("ufm-app-icon");
     row.add_prefix(&icon);
     // The row's title is its accessible name, which is one thing the hand-rolled
     // button had to state by hand.
@@ -448,27 +439,35 @@ fn app_row(app: &gio::AppInfo, uri: &str, status: &gtk::Label) -> adw::ActionRow
         row.set_tooltip_text(Some(&format!("{name}: {comment}")));
     }
 
+    let app = app.clone();
+    let uri = uri.to_owned();
+    let status = status.clone();
+    let dialog = dialog.downgrade();
     let launch = gtk::Button::from_icon_name("go-next-symbolic");
     launch.add_css_class("flat");
     launch.set_valign(gtk::Align::Center);
-    let label = format!("Open with {name}");
-    launch.set_tooltip_text(Some(&label));
-    launch.update_property(&[gtk::accessible::Property::Label(&label)]);
+    launch.set_tooltip_text(Some(&format!("Open with {name}")));
+    launch.update_property(&[gtk::accessible::Property::Label(&name)]);
     row.add_suffix(&launch);
     row.set_activatable_widget(Some(&launch));
-    launch.connect_clicked({
-        let app = app.clone();
-        let uri = uri.to_string();
-        let status = status.clone();
-        let name = name.clone();
-        move |_| {
-            match app.launch_uris(&[&uri], None::<&gio::AppLaunchContext>) {
-                Ok(()) => status.set_label(&format!("Started {name}.")),
-                Err(error) => {
-                    status.set_label(&format!("Cannot open with {name}: {error}"));
-                }
+    launch.connect_clicked(move |row| {
+        let Some(dialog) = dialog.upgrade() else {
+            return;
+        };
+        if !dialog.is_sensitive() {
+            return;
+        }
+        dialog.set_sensitive(false);
+        let context = row.display().app_launch_context();
+        match app.launch_uris(&[&uri], Some(&context)) {
+            Ok(()) => {
+                dialog.close();
             }
-            status.set_visible(true);
+            Err(error) => {
+                dialog.set_sensitive(true);
+                status.set_label(&format!("Cannot open with {name}: {error}"));
+                status.set_visible(true);
+            }
         }
     });
     row
@@ -771,8 +770,8 @@ mod tests {
             assert_eq!(row.title(), "Probe Editor");
             assert!(row.is_activatable(), "activating the row launches it");
             assert!(
-                find(&body, "ufm-open-with-close").is_some(),
-                "the chooser should be closable from itself"
+                find(&body, "ufm-app-icon").is_some(),
+                "the chooser should show an application icon"
             );
         });
     }

@@ -117,49 +117,27 @@ fixture asserts:
 - **no credential ever appears in `/proc/*/cmdline`** for any child spawned — scanned
   from a loop while the mount child is alive, not after it exits, because the exposure
   being ruled out is the window in which the child runs;
-- `pass=`, a group-readable password file, a symlink mount point, and a mount point
-  belonging to somebody else are each refused before anything runs, and mounting over a
-  live mount says so instead of hiding the old one;
-- unmounting detaches, and doing it again is a no-op rather than an error;
+- The helper rejects a password in the arguments, a group-readable password
+  file and a symlink target. It refuses to attach over or detach the shim's
+  unrelated tmpfs mount. Disconnecting an absent share succeeds.
 - a stale mountpoint is swept by `--sweep-mounts` and a live one is not, that the
   report's claims all actually happened, that the table on disk then matches what is
   mounted, that a non-empty orphan is reported but kept, and that `--idle-after` detaches
   an idle FUSE share with no privilege escalation and takes its mount point with it;
-- **`--connect-at-login` gives each marked share the right answer, end to end.**
-  Four records are written by hand — one NFS share that mounts, one whose mount
-  the shim refuses, one SMB share with no stored password, and one unmarked share
-  — and the run is then checked against the kernel, the table, the network
-  directory and a `pkexec` stub: the three answers `mounted`/`failed`/`skipped`
-  each appear, the unmarked share is not mentioned at all, `not_mounted` counts
-  two, the helper's own words reach the report, the mount really appears in
-  `/proc/self/mountinfo`, the share that connected is symlinked into the network
-  directory, `mounted_at` is stored and `last_error` cleared on the one that
-  worked while the failure's reason is stored beside the record that did not, and
-  the elevation carries the action id `data/org.uflinux.files.mount.policy`
-  declares plus the helper's argv in position. Running it again reports `already`
-  for the live share, retries the failure, and asks for root once more rather
-  than twice; a table with nothing marked prints `nothing marked connect at
-  login` instead of nothing.
+- `--connect-at-login` skips the three marked kernel shares without creating
+  any mount points and leaves the unmarked share out of its report.
 
 The stale mount is real: `sshfs` against a local `sshd`, then `kill -9` on the daemon,
 which leaves the kernel entry and makes the mount point answer `ENOTCONN`. That is the
 state a sweep exists to notice and the reason this file cannot be faked with a synthetic
 mount table.
 
-The `pkexec` stub is a four-line script that records its argv, drops the action
-id and execs the helper, so the login checks certify the whole chain from
-`mounts.json` to a kernel entry while standing in for polkit itself. It is
-installed only for that section and only after the sweep has run, which is why
-the sweep's own detach still goes through the helper directly: the claim being
-certified there is that an idle FUSE share needs no privilege at all.
-
-What this does **not** certify: that a real SMB server accepts the options, or that a
-real `davfs2` setuid helper works with the group and config on the target image. Those
-are open items in the plan and need the installed image, not a fixture. `sshfs` is
-tested against a real `sshd` on localhost, which proves the plumbing and not the
-server. No check runs the login path through real `pkexec` and a real polkit, as
-neither runs in the test container; the unit tests cover the argv `pkexec` would
-be handed, and the fixture covers the action id it would be handed under.
+Verify interactive authorization separately in a logged-in desktop session.
+Use a test NFS export and SMB share. Connect to each with your local password,
+read a file, disconnect and reconnect. Expect one authentication prompt per
+connection and none for disconnect. Check that cancelling the prompt leaves
+the target unmounted. The fixture itself uses a mount shim and cannot test
+the desktop agent.
 
 ## The desktop-icons bus
 
@@ -229,11 +207,11 @@ been asked", which is the whole of what the fallback can act on.
 
 ## UI
 
-`tests/files-ui-smoke.sh` brings up its own headless `labwc` (headless backend, pixman
+`tests/files-ui-smoke.sh` brings up its own headless `pila` (headless backend, software EGL
 renderer — no GPU, no X) and its own session bus, and runs the real binary under it. The
 binary is the first argument; if a `uflinux-searchd` sits beside it, or is named in
 `UFLINUX_SEARCHD_BIN`, the indexer is exercised too, and if a `uflinux-files-provider`
-sits beside it the desktop is exercised too. Anything missing — `labwc`, `grim`,
+sits beside it the desktop is exercised too. Anything missing — `pila`, `grim`,
 `gdbus`, the AT-SPI typelib — makes it print a `SKIP` line and exit 0, so a build host
 with no compositor is not read as a broken program.
 
@@ -285,17 +263,12 @@ total; the `context-menu` action opens a menu over the selected row whose rows a
 exactly the set that selection and that folder allow, each carrying the accelerator of
 the command it names, pressing one runs that command and closes the menu, and
 navigating away closes an open one; `Describe` reports `open-with` disabled with a
-folder as the one selection and enabled with a plain file, the chooser it opens is a
-window of its own that lists the program the desktop database registers for that type,
-pressing its row really starts that program and hands it the file that was selected,
-and its `Close` dismisses it; the `preview` action is enabled for a folder as well as
-for a plain file, the popover it opens shows the file's own bytes and the mode bits
-`stat` gives for it, the same key closes it again, and a picture preview lands in the
-cache's `large` band rather than the `normal` one the row icons share; the search action
-opens a field, the window's outer geometry is unchanged by that — the field lives in a
-second bar of the header rather than in an overlay laid over the listing, so opening it
-costs the listing no rows — and the field takes typed
-text; `star` writes the selected row into `$XDG_CONFIG_HOME/uflinux/filemanager/starred.json`,
+folder as the one selection and enabled with a plain file. The chooser lists
+registered apps and closes automatically after the selected app launches.
+On a wide display the inspector follows selection and shows the file's opening
+text and mode bits. Space hides it and Ctrl+Space expands it. The search
+field replaces the path in the header without changing the window geometry.
+The action `star` writes the selected row into `$XDG_CONFIG_HOME/uflinux/filemanager/starred.json`,
 a window opened on `starred://` shows that row and says how many rows it holds, the same
 action on the same row takes the star back out of the file, and a collection with nothing
 in it says so in a banner rather than showing an empty pane; `bookmark` writes the
@@ -650,7 +623,7 @@ Three things about reading the result. It has to be a **release** build; `--quic
 the fixtures to check the plumbing and is not a measurement; and a scenario the bench
 could not run is reported as skipped and the gate prints `not measured` rather than
 counting it as a pass. The four window scenarios need a compositor — run the bench inside
-a Wayland session, or let it start a private bus and a headless `labwc` the way
+a Wayland session, or let it start a private bus and a headless `pila` the way
 `files-ui-smoke.sh` does — so on a host without either, the two rows that matter most go
 unevaluated rather than wrong.
 

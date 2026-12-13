@@ -61,6 +61,7 @@ const SYSTEM_DIRS: &[&str] = &[
 #[derive(Debug, Clone)]
 pub struct Paths {
     dirs: Vec<PathBuf>,
+    system: bool,
 }
 
 impl Paths {
@@ -72,7 +73,7 @@ impl Paths {
             .unwrap_or_default();
         dirs.extend(SYSTEM_DIRS.iter().map(PathBuf::from));
         dirs.retain(|d| !d.as_os_str().is_empty());
-        Self { dirs }
+        Self { dirs, system: true }
     }
 
     /// Look only inside `dir`, which is what a test wants: a helper cannot be
@@ -81,6 +82,7 @@ impl Paths {
     pub fn only(dir: impl Into<PathBuf>) -> Self {
         Self {
             dirs: vec![dir.into()],
+            system: false,
         }
     }
 
@@ -198,13 +200,19 @@ impl Backend {
                 })
         };
         let helper = || -> Result<PathBuf> {
-            paths.find("uflinux-files-mount").ok_or_else(|| {
-                Error::Mount(format!(
-                    "{}: the mount helper {} is missing; install uflinux-files-mount-helper",
-                    share.protocol.label(),
+            paths
+                .find(if paths.system {
                     crate::plan::HELPER
-                ))
-            })
+                } else {
+                    "uflinux-files-mount"
+                })
+                .ok_or_else(|| {
+                    Error::Mount(format!(
+                        "{}: the mount helper {} is missing; install uflinux-files-mount-helper",
+                        share.protocol.label(),
+                        crate::plan::HELPER
+                    ))
+                })
         };
         match share.protocol {
             Protocol::Smb => helper().map(|helper| Self::Cifs { helper }),

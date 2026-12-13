@@ -108,6 +108,11 @@ impl Picker {
             self.initial_file.take();
         }
         self.location.replace(location.clone());
+        self.inspector.manual.set(None);
+        self.preview.set_show_sidebar(false);
+        if let Some(nav) = self.location_bar.parent() {
+            nav.remove_css_class("ufm-remote-navigation");
+        }
         if push {
             self.history.borrow_mut().push(location.clone());
         }
@@ -215,11 +220,15 @@ impl Picker {
             };
             if !cancel.is_cancelled() {
                 stars.stamp(&mut entries);
+                let hints = location.as_path().map(|path| ufm_vfs::FsHints {
+                    remote: ufm_vfs::fsinfo::is_remote_mount(path),
+                    ..Default::default()
+                });
                 handle.send(Event::Finished {
                     read,
                     location,
                     entries,
-                    hints: None,
+                    hints,
                 });
             }
         });
@@ -241,7 +250,17 @@ impl Picker {
                     .collect();
                 self.view.push_batch(&batch);
             }
-            Event::Finished { read, entries, .. } if self.read.get() == Some(read) => {
+            Event::Finished {
+                read,
+                entries,
+                hints,
+                ..
+            } if self.read.get() == Some(read) => {
+                if hints.is_some_and(|h| h.remote)
+                    && let Some(nav) = self.location_bar.parent()
+                {
+                    nav.add_css_class("ufm-remote-navigation");
+                }
                 self.read.set(None);
                 self.valid_dir.set(true);
                 self.entries.replace(entries);

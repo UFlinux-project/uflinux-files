@@ -27,8 +27,6 @@ export XDG_CACHE_HOME="$scratch/cache"
 export UFLINUX_FILES_CONFIG_DIR="$scratch/config/uflinux/filemanager"
 export UFLINUX_FILES_INDEX_DIR="$scratch/cache/index"
 export XDG_DATA_DIRS="$scratch/data"
-export WAYLAND_DISPLAY=wayland-0
-export WLR_BACKENDS=headless WLR_RENDERER=pixman
 export GDK_BACKEND=wayland GSK_RENDERER=cairo GTK_A11Y=none
 mkdir -p "$XDG_RUNTIME_DIR" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME" \
     "$scratch/home" "$scratch/tree/small" "$scratch/tree/large/subfolder"
@@ -44,17 +42,9 @@ cp "$(dirname -- "$0")/archive-fixtures/nested.tar" "$scratch/tree/bundle.tar"
 # A valid thumbnail fixture, with no external image-generation dependency.
 printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=' \
     | base64 -d >"$scratch/tree/large/000-picture.png"
-env HOME="$scratch/home" labwc -C "$XDG_CONFIG_HOME" >"$scratch/compositor.log" 2>&1 &
-compositor=$!
-i=0
-while [ ! -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]; do
-    i=$((i + 1))
-    if [ "$i" -ge 100 ] || ! kill -0 "$compositor" 2>/dev/null; then
-        cat "$scratch/compositor.log" >&2
-        exit 1
-    fi
-    sleep 0.1
-done
+# shellcheck disable=SC1091
+. /usr/libexec/pila-headless.sh
+pila_headless_start "" "$scratch/compositor.log"
 window=/org/uflinux/Files/window/1
 call() {
     method=$1

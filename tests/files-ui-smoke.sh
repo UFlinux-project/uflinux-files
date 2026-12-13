@@ -15,10 +15,9 @@
 #   cargo build -p uflinux-files
 #   tests/files-ui-smoke.sh target/debug/uflinux-files
 #
-# It brings up its own headless `labwc` and its own session bus, so it leaves nothing
-# attached to a running desktop and works in a container. It needs `labwc`, `grim`,
-# `gdbus`, `dbus-run-session` and `wtype` (all in the SDK image; `labwc`/`grim` from the wlroots
-# and wayland packages, the rest from `glib-tools`), and Python 3 with the AT-SPI
+# It brings up its own headless `pila` and its own session bus, so it leaves nothing
+# attached to a running desktop and works in a container. It needs `pila`, `grim`,
+# `gdbus`, `dbus-run-session` and `wtype`, and Python 3 with the AT-SPI
 # typelib for reading the tree. Any of those missing makes it exit 0 with a SKIP line
 # rather than fail: a build host with no compositor is not a broken program.
 #
@@ -29,7 +28,7 @@
 set -eu
 
 BIN=${1:-target/debug/uflinux-files}
-HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+HERE=$(CDPATH="" cd -- "$(dirname -- "$0")" && pwd)
 A11Y="$HERE/files-ui-a11y.py"
 
 skip() {
@@ -40,7 +39,7 @@ skip() {
 
 # Everything the compositor and the tree reader need, checked up front so the script
 # can decline cleanly instead of failing halfway through with a message about a socket.
-for tool in labwc grim gdbus dbus-run-session python3 wtype; do
+for tool in pila grim gdbus dbus-run-session python3 wtype; do
     command -v "$tool" >/dev/null || { skip "need $tool"; }
 done
 python3 -c 'import gi; gi.require_version("Atspi", "2.0")' 2>/dev/null || {
@@ -62,18 +61,14 @@ fi
 
 ROOT=$(mktemp -d)
 trap 'rm -rf "$ROOT"' EXIT INT TERM
-# The runtime directory is where `labwc` puts the Wayland socket and where the app looks
+# The runtime directory is where `pila` puts the Wayland socket and where the app looks
 # for it. Overriding the one the bus provided is deliberate: both halves read the same
 # variable, so they agree without anything being passed along.
 XDG_RUNTIME_DIR=$ROOT/xdg
 mkdir -p "$XDG_RUNTIME_DIR"
 chmod 700 "$XDG_RUNTIME_DIR"
 export XDG_RUNTIME_DIR
-WAYLAND_DISPLAY=wayland-0
-WLR_BACKENDS=headless
-WLR_RENDERER=pixman
-GDK_BACKEND=wayland
-export WAYLAND_DISPLAY WLR_BACKENDS WLR_RENDERER GDK_BACKEND
+export GDK_BACKEND=wayland GSK_RENDERER=cairo
 
 # A home of our own, so the sidebar and the indexer see a fixture rather than the
 # machine's real files. The tree under it is what the window is pointed at.
@@ -134,21 +129,10 @@ PACK=$ROOT/pack
 mkdir -p "$PACK"
 cp "$HERE/archive-fixtures/nested.tar" "$PACK/bundle.tar"
 
-# labwc on the headless backend, pixman renderer: no GPU, no DRM, no X. The Xwayland
-# complaints it prints are noise and are not treated as failure.
-labwc >"$ROOT/labwc.log" 2>&1 &
-LAB=$!
-# Wait for the socket rather than a fixed delay; a slow machine is not a broken one.
-i=0
-while [ "$i" -lt 100 ] && [ ! -S "$XDG_RUNTIME_DIR/wayland-0" ]; do
-    i=$((i + 1))
-    sleep 0.1
-done
-[ -S "$XDG_RUNTIME_DIR/wayland-0" ] || {
-    echo "FAIL labwc never created a Wayland socket"
-    sed 's/^/     labwc: /' "$ROOT/labwc.log" | grep -iv xwayland | head -10 || :
-    exit 1
-}
+# shellcheck disable=SC1091
+. /usr/libexec/pila-headless.sh
+pila_headless_start "" "$ROOT/pila.log"
+LAB=${compositor:?}
 
 APP_LOG=$ROOT/app.log
 # The primary instance, opened on the fixture. Later plain invocations reach this
@@ -854,7 +838,7 @@ else
 fi
 act properties "[]" "[]"
 has_dialog "Properties" "Properties opens a dialog of its own"
-has_named "Location" "the dialog says where the thing lives"
+has_named "Parent Folder" "the dialog says where the thing lives"
 has_named "Permissions" "the dialog reports the mode bits"
 # The mode string itself, read off the fixture rather than hard-coded: the umask
 # of whoever ran the script decides whether a folder is 755 or 750, and a check
@@ -1087,15 +1071,10 @@ else
                 fail "the program is handed the file that was selected (got: $handed)"
             fi
         fi
-        # The dialog is closed again rather than left open: the frame count that
-        # `--new-window` is checked against below is taken from this same bus, and
-        # a chooser still on screen would be counted as a window the program
-        # opened on its own.
-        python3 "$A11Y" press Close "Open With" >/dev/null 2>&1 || :
         if wait_no_dialog "Open With"; then
-            ok "the chooser closes when its Close button is pressed"
+            ok "the chooser closes automatically after launch"
         else
-            fail "the chooser closes when its Close button is pressed"
+            fail "the chooser closes automatically after launch"
         fi
     fi
 fi
@@ -1179,6 +1158,23 @@ else
     fi
     act preview "[]" "[]"
     has_named "preview-head-line" "Space reopens the preview pane"
+    act automatic-preview "[]" "[]"
+    if describe automatic-preview | grep -qF '[<false>]'; then
+        ok "Automatic Preview can be disabled"
+    else
+        fail "Automatic Preview can be disabled"
+    fi
+    refresh
+    if printf '%s\n' "$DUMP" | grep -qF "$(printf '\tpreview-head-line\t')"; then
+        fail "disabling Automatic Preview hides the inspector"
+    else
+        ok "disabling Automatic Preview hides the inspector"
+    fi
+    act preview "[]" "[]"
+    has_named "preview-head-line" "Space still works with Automatic Preview off"
+    act automatic-preview "[]" "[]"
+    describe automatic-preview | grep -qF '[<true>]' || fail "Automatic Preview can be re-enabled"
+
 fi
 
 # A picture preview asks the thumbnail pipeline for the largest size it allows,
@@ -1668,7 +1664,7 @@ else
 fi
 # The count includes every visible storage card. Device inventory depends on
 # the host running this test, so derive the expected count from the card roles.
-CARDS=$(printf '%s\n' "$CFRAME" | awk -F '\t' '$1 == "label" && $2 == "Storage" { storage=1; count=0 } storage && $1 == "table cell" { count++ } END { print count+0 }')
+CARDS=$(printf '%s\n' "$CFRAME" | awk -F '\t' '$1 == "label" && $2 == "Storage" { storage=1; count=0 } storage && $1 == "list item" { count++ } $1 == "status bar" { exit } END { print count+0 }')
 case $CARDS in
     1) STORAGE_COUNT="1 item" ;;
     *) STORAGE_COUNT="$CARDS items" ;;
@@ -1707,7 +1703,7 @@ fi
 # "System / 0.86545 134 GB free of 998 GB" — the capacity read out twice,
 # the fraction read out as a number, and no way to tell two drives apart before
 # the sentence ended. An exact-name match is what says the label won.
-if printf '%s\n' "$PFRAME" | grep -qF "$(printf 'table cell\tSystem\t')"; then
+if printf '%s\n' "$PFRAME" | grep -qF "$(printf 'list item\tSystem\t')"; then
     ok "a card is named for its drive rather than for every label inside it"
 else
     fail "a card is named for its drive rather than for every label inside it"
@@ -1875,7 +1871,9 @@ if printf '%s\n' "$NFRAME" | grep -qF "$(printf 'table cell\tvideos2024\t')"; th
 else
     ok "forgetting a share removes its card from the other Network window"
 fi
-if printf '%s\n' "$NFRAME" | grep -qF "$(printf '\t0 items\t')"; then
+# Other connected shares on the test machine remain on Network.
+NETWORK_COUNT=$(printf '%s\n' "$NFRAME" | awk -F '\t' '$1 == "label" && $2 == "Network" { count=0 } $1 == "table cell" { count++ } $1 == "status bar" { exit } END { print count+0, count == 1 ? "item" : "items" }')
+if printf '%s\n' "$NFRAME" | grep -qF "$(printf 'status bar\t%s\t' "$NETWORK_COUNT")"; then
     ok "the Network count follows the removed share"
 else
     fail "the Network count follows the removed share"

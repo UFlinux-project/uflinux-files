@@ -24,8 +24,8 @@ processes: PSS measured against a process that answered a previous scenario is n
 same measurement, and the difference is exactly the leak the cycle counts exist to find.
 
 Run it inside a Wayland session, or let it bring up its own — with no
-`WAYLAND_DISPLAY` it starts a private bus and a headless `labwc`, the arrangement
-`files-ui-smoke.sh` uses. Without `labwc` it still runs the scenarios that need no
+`WAYLAND_DISPLAY` it starts a private bus and a headless `pila`, the arrangement
+`files-ui-smoke.sh` uses. Without `pila` it still runs the scenarios that need no
 display and marks the rest skipped, which the gate reads as "not evaluated" rather
 than "passed".
 
@@ -583,12 +583,12 @@ def environment(compositor, renderer, note):
 
 def compositor_version():
     try:
-        done = subprocess.run(["labwc", "--version"], capture_output=True, text=True,  # noqa: S603
+        done = subprocess.run(["pila", "--version"], capture_output=True, text=True,  # noqa: S603
                               timeout=10, check=False)
     except (OSError, subprocess.TimeoutExpired):
-        return "labwc"
+        return "pila"
     lines = (done.stdout + done.stderr).strip().splitlines()
-    return lines[0] if lines else "labwc"
+    return lines[0] if lines else "pila"
 
 
 def own_bus():
@@ -607,32 +607,34 @@ def own_bus():
 
 
 def own_compositor(root):
-    """A headless `labwc` on a private display, or None if it will not come up.
+    """A headless `pila` on a private display, or None if it will not come up.
 
     Its output goes to a file rather than to the bit bucket: a compositor that refuses to
     start takes the four window scenarios with it, and a report that says only "no
     compositor" leaves the reader to guess whether that means an absent package or a
     broken one.
     """
-    if not shutil.which("labwc"):
+    if not shutil.which("pila"):
         return None
     env = dict(os.environ)
     env["XDG_RUNTIME_DIR"] = str(root / "xdg")
-    env["WLR_BACKENDS"] = "headless"
-    env["WLR_RENDERER"] = "pixman"
-    env["WAYLAND_DISPLAY"] = "wayland-0"
+    env["PILA_HEADLESS_DEVICE"] = "software"
+    config = root / "pila.toml"
+    config.write_text('autostart=[]\ntool-configs=false\n[xwayland]\nenabled=false\n')
     # The runtime directory has to exist and be 0700 before the compositor starts: it
     # creates the socket there and refuses to create the directory itself, which reads as
     # a compositor that starts and then does not answer.
     (root / "xdg").mkdir(exist_ok=True)
     (root / "xdg").chmod(0o700)
-    with open(root / "labwc.log", "wb") as log_file:
-        lab = subprocess.Popen(["labwc"], env=env,  # noqa: S603
+    with open(root / "pila.log", "wb") as log_file:
+        lab = subprocess.Popen(["pila", "--backend", "headless", "--config", str(config)], env=env,  # noqa: S603
                                stdout=log_file, stderr=subprocess.STDOUT,
                                start_new_session=True)
-        if not wait_for(lambda: (Path(env["XDG_RUNTIME_DIR"]) / "wayland-0").exists(), 20):
+        if not wait_for(lambda: any((root / "xdg").glob("wayland-*.control")), 20):
             lab.terminate()
+            lab.wait(timeout=5)
             return None
+    env["WAYLAND_DISPLAY"] = next((root / "xdg").glob("wayland-*.control")).stem
     os.environ.update(env)
     return lab
 
@@ -665,13 +667,13 @@ def main():
     lab = None if had_display else own_compositor(root)
     if lab:
         compositor = compositor_version()
-        note = "headless labwc, pixman renderer, no GPU"
+        note = "headless pila, software EGL, no GPU"
     elif had_display:
         compositor = "the running session"
         note = "measured against a running desktop"
     else:
         compositor = "none"
-        note = ("no compositor: no WAYLAND_DISPLAY and labwc would not start — the four "
+        note = ("no compositor: no WAYLAND_DISPLAY and pila would not start — the four "
                 "window scenarios need one")
     if args.quick:
         note += "; QUICK MODE — fixtures shrunk, not a budget measurement"
@@ -684,7 +686,7 @@ def main():
 
     report = {"version": 1,
               "environment": environment(compositor,
-                                         os.environ.get("WLR_RENDERER", "unknown"), note),
+                                         os.environ.get("PILA_HEADLESS_DEVICE", os.environ.get("UFLINUX_RENDERER", "unknown")), note),
               "sessions": sessions}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")

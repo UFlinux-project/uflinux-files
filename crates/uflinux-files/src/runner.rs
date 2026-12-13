@@ -36,6 +36,18 @@ use ufm_mount::sweep::{Action, Options as SweepOptions, Sweep, SweepItem};
 use ufm_mount::table::{MountRecord, MountTable};
 use ufm_mount::uri::Share;
 
+/// Called on the connection worker before creating temporary credentials.
+/// Only the desktop talks to PAM. This call carries no passwords or share data.
+fn ensure_authorization_agent() -> std::result::Result<(), String> {
+    let bus = gio::bus_get_sync(gio::BusType::Session, None::<&gio::Cancellable>)
+        .map_err(|_| "The desktop session bus is unavailable. Sign in again.".to_string())?;
+    bus.call_sync(Some("org.uflinux.Desktop"), "/org/uflinux/Desktop/Authorization",
+        "org.uflinux.Desktop.Authorization1", "EnsureAuthorizationAgent",
+        None, Some(glib::VariantTy::UNIT), gio::DBusCallFlags::NO_AUTO_START,
+        5000, None::<&gio::Cancellable>)
+        .map(|_| ()).map_err(|_| "The desktop authentication agent is unavailable. Check that UFlinux Desktop is running and try again.".to_owned())
+}
+
 /// The idle limit for the auto-unmount that runs when the last window closes.
 ///
 /// Long enough that stepping away for a phone call does not drop a share, short
@@ -465,10 +477,7 @@ impl Runner {
     /// The point of this run is that nobody is asked anything: it happens from a
     /// session starter, before a window exists, so a share that would need a
     /// password or a polkit prompt is left alone rather than started and watched
-    /// fail. That
-    /// is the same test [`Self::can_reconnect`] makes for a Reconnect row, for the
-    /// same reason — an attempt known in advance to fail costs a mount point and a
-    /// confusing error, and buys nothing.
+    /// fail. Manual reconnect may still request local authorization.
     ///
     /// A share already mounted is reported and left as it is. Two windows, or a
     /// session starter and a late `--connect-at-login`, will both ask; the second
@@ -513,6 +522,11 @@ impl Runner {
                     false,
                     false,
                     format!("{label} needs a password that was never remembered"),
+                ),
+                MountState::Absent if share.protocol.requires_authorization() => (
+                    false,
+                    false,
+                    format!("{label} needs desktop authentication. Reconnect from Network."),
                 ),
                 MountState::Absent => {
                     let report = self.mount(&share, None);
@@ -662,6 +676,21 @@ impl Runner {
         let cred = self.layout.credential_dir.clone();
         let target = MountTarget::new(share, mountpoint, &cred);
         let plan = backend.mount(&target, secret).map_err(|e| text(&e))?;
+        if plan.privilege() == ufm_mount::plan::Privilege::Root
+            && self.layout.pkexec == Path::new(PKEXEC)
+        {
+            ensure_authorization_agent()?;
+        }
+        // Never prepare a detach. Changing permissions on an already mounted
+        // directory would change the remote server's root directory.
+        self.observer.reload();
+        if self.observer.state(mountpoint) != MountState::Absent {
+            return Err(format!(
+                "{} is already mounted. Disconnect it first.",
+                share.label()
+            ));
+        }
+        plan.prepare().map_err(|e| text(&e))?;
         self.execute(&backend, &target, &plan, secret)?;
         self.observer.reload();
         match self.observer.state(mountpoint) {
@@ -687,7 +716,7 @@ impl Runner {
             .map_err(Error::Mount)
     }
 
-    /// Prepare the mount point, write the credential file the plan asks for, run
+    /// Write the credential file the plan asks for, run
     /// the plan, and remove the file again — including when the plan fails, which
     /// is the part a caller cannot redo afterwards.
     ///
@@ -701,7 +730,6 @@ impl Runner {
         plan: &Plan,
         secret: Option<&Secret>,
     ) -> std::result::Result<(), String> {
-        plan.prepare().map_err(|e| text(&e))?;
         let path = target.credential_path();
         let mut written = false;
         if let Some(password) = secret.filter(|_| plan.secret_use().wanted()) {
@@ -1659,46 +1687,33 @@ mod tests {
             !target.exists(),
             "a mount point is not spent on an attempt known to fail"
         );
-        // With the password remembered, the same share is worth attempting.
         runner
             .remember(&share, Some(Secret::from("hunter2")))
             .expect("store");
         let login = runner.connect_at_login();
-        assert_eq!(login.attempts().first().expect("one").verb(), "mounted");
+        assert_eq!(login.attempts()[0].verb(), "skipped");
+        assert!(
+            login.attempts()[0]
+                .message
+                .contains("desktop authentication")
+        );
+        assert!(!target.exists());
     }
 
     #[test]
-    fn a_marked_share_that_is_not_mounted_gets_mounted_and_a_refusal_is_a_failure() {
+    fn login_does_not_prompt_for_a_network_mount() {
         let fixture = Fixture::new();
-        let up = share("nfs://srv/export");
-        let target = point(&fixture, &up);
+        let share = share("nfs://srv/export");
+        let target = point(&fixture, &share);
         fixture.kernel_helper(&target, "nfs");
         let mut runner = fixture.runner();
-        let id = runner.list(&up).id.clone();
+        let id = runner.list(&share).id.clone();
         runner.set_autostart(&id, true);
         let login = runner.connect_at_login();
-        let attempt = login.attempts().first().expect("one attempt");
-        assert!(attempt.attempted, "the share was not already there");
-        assert_eq!(attempt.verb(), "mounted");
-        assert_eq!(runner.state(&id), MountState::Mounted);
-        assert_eq!(login.not_mounted(), 0);
-
-        // The same share on a box whose helper mounts nothing: the run says so.
-        let broken = Fixture::new();
-        let down = share("nfs://srv/export");
-        let mut runner = broken.runner();
-        let id = runner.list(&down).id.clone();
-        runner.set_autostart(&id, true);
-        let login = runner.connect_at_login();
-        let attempt = login.attempts().first().expect("one attempt");
-        assert_eq!(attempt.verb(), "failed");
-        assert!(attempt.attempted, "the command was run and did not work");
-        assert_eq!(login.not_mounted(), 1);
-        assert!(
-            attempt.message.contains(&down.label()),
-            "the message names the share: {}",
-            attempt.message
-        );
+        assert!(!login.attempts()[0].attempted);
+        assert_eq!(login.attempts()[0].verb(), "skipped");
+        assert!(!target.exists());
+        assert!(runner.reconnect(&id).ok);
     }
 
     #[test]
@@ -1723,13 +1738,9 @@ mod tests {
             vec![mounted.slug(), skipped.slug()],
             "one row per marked share, in table order"
         );
-        assert_eq!(
-            login.not_mounted(),
-            1,
-            "the password-less share is not mounted"
-        );
+        assert_eq!(login.not_mounted(), 2);
         let summary = login.summary();
-        assert!(summary.contains("mounted\t"), "{summary}");
+        assert!(summary.contains("desktop authentication"), "{summary}");
         assert!(summary.contains("skipped\t"), "{summary}");
         assert!(summary.contains(&skipped.label()), "{summary}");
     }

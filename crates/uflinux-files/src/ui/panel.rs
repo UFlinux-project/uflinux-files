@@ -67,15 +67,13 @@ pub enum Place {
     /// row's identity rather than riding beside it: the row's menu is read off
     /// them, so a share that went stale or lost its password has to become a
     /// different row, not the same row offering different rows in its menu.
-    /// `autostart` is the third such answer, for the same reason: it decides
-    /// whether the menu says "Connect at Login" or "Do Not Connect at Login", and
-    /// a row that got it wrong would offer the user the row they just pressed.
+    /// `None` hides the login action for shares needing manual approval.
     Mount {
         id: String,
         label: String,
         state: MountState,
         can_reconnect: bool,
-        autostart: bool,
+        autostart: Option<bool>,
     },
 }
 
@@ -341,52 +339,26 @@ pub fn menu_for(place: &Place) -> Vec<MenuRow> {
                 action,
                 target: Some(id.clone()),
             };
-            let forget = || row("Forget", "win.forget-share");
-            // The one row in this menu about the next session rather than this
-            // one, which is why it appears in every state: a share that is dead,
-            // or not mounted, or connected right now is a share the user may
-            // equally want mounted tomorrow. It reads as a label that flips rather
-            // than a ticked box because every other row here is a command, and a
-            // single checked row among plain ones reads as a setting for the menu
-            // rather than for the share.
-            let login = if *autostart {
-                row("Do Not Connect at Login", "win.autostart-share")
-            } else {
-                row("Connect at Login", "win.autostart-share")
-            };
-            match state {
-                // Connected: only letting go. Reconnect would be a no-op and
-                // Forget would strand a live mount, so neither is offered —
-                // disconnect first, from here or from the card.
-                MountState::Mounted => vec![row("Disconnect", "win.disconnect"), login],
-                // The point exists and is dead, so the useful row is the one that
-                // detaches it; `mount` over a dead endpoint cannot succeed, which
-                // is why there is no Reconnect here even though the share is
-                // anything but connected. Detaching a stale point is what
-                // Disconnect does, and what the sweep does on a timer.
-                MountState::Stale => {
-                    vec![row("Disconnect", "win.disconnect"), login, forget()]
-                }
-                // Nothing mounted and nothing in the way: mount it again, or stop
-                // listing it. No Disconnect row, because there is nothing to
-                // detach. A share that would have to be asked for a password has
-                // no Reconnect row either — reconnecting is deliberately the row
-                // that costs one click, and a share needing an answer is a share
-                // to open the Connect dialog for, where the answer can be given.
-                // The login row is offered anyway, because `--connect-at-login`
-                // refuses such a share and says why in its report: the row is
-                // honest about a preference, where a Reconnect row would promise a
-                // mount.
-                MountState::Absent => {
-                    let mut rows = Vec::new();
-                    if *can_reconnect {
-                        rows.push(row("Reconnect", "win.reconnect"));
-                    }
-                    rows.push(login);
-                    rows.push(forget());
-                    rows
-                }
+            let mut rows = Vec::new();
+            if *state != MountState::Absent {
+                rows.push(row("Disconnect", "win.disconnect"));
+            } else if *can_reconnect {
+                rows.push(row("Reconnect", "win.reconnect"));
             }
+            if let Some(enabled) = autostart {
+                rows.push(row(
+                    if *enabled {
+                        "Do Not Connect at Login"
+                    } else {
+                        "Connect at Login"
+                    },
+                    "win.autostart-share",
+                ));
+            }
+            if *state != MountState::Mounted {
+                rows.push(row("Forget", "win.forget-share"));
+            }
+            rows
         }
         _ => Vec::new(),
     }
@@ -564,12 +536,7 @@ impl Panel {
             for row in rows {
                 menu.append_item(&row.item());
             }
-            let weak = list.downgrade();
-            glib::idle_add_local_once(move || {
-                if let Some(list) = weak.upgrade() {
-                    super::popup::show_row_icons(list.upcast_ref());
-                }
-            });
+            super::popup::show_row_icons(list.upcast_ref());
         });
         use gtk::gdk::{DragAction, FileList};
         self.list.setup_drop_target(
@@ -639,7 +606,7 @@ mod tests {
                 label: "nas/filmy".into(),
                 state: MountState::Mounted,
                 can_reconnect: true,
-                autostart: false,
+                autostart: Some(false),
             }
             .label(),
             "nas/filmy"
@@ -767,7 +734,7 @@ mod tests {
             label: "nas/filmy".into(),
             state,
             can_reconnect,
-            autostart: false,
+            autostart: Some(false),
         };
         let labels = |state, can_reconnect| -> Vec<&'static str> {
             menu_for(&mount(state, can_reconnect))
@@ -832,7 +799,7 @@ mod tests {
             label: "nas/filmy".into(),
             state: MountState::Mounted,
             can_reconnect: true,
-            autostart,
+            autostart: Some(autostart),
         };
         let login = |autostart| {
             menu_for(&mount(autostart))
@@ -861,6 +828,21 @@ mod tests {
     }
 
     #[test]
+    fn interactive_connections_only_offer_manual_reconnect() {
+        let place = Place::Mount {
+            id: "nas".into(),
+            label: "Share".into(),
+            state: MountState::Absent,
+            can_reconnect: true,
+            autostart: None,
+        };
+        assert_eq!(
+            menu_for(&place).iter().map(|r| r.label).collect::<Vec<_>>(),
+            ["Reconnect", "Forget"]
+        );
+    }
+
+    #[test]
     fn a_share_marked_for_login_is_a_different_row_than_the_same_share_unmarked() {
         // The panel matches a usage bar, a selection, and a menu to a row by
         // comparing `Place` values, so a field that changes what the menu offers
@@ -871,7 +853,7 @@ mod tests {
             label: "nas/filmy".into(),
             state: MountState::Mounted,
             can_reconnect: true,
-            autostart,
+            autostart: Some(autostart),
         };
         assert_ne!(place(true), place(false));
         // And the name does not change with it, or the row would jump.
@@ -903,7 +885,7 @@ mod tests {
                 label: "x".into(),
                 state: MountState::Absent,
                 can_reconnect: false,
-                autostart: false,
+                autostart: Some(false),
             },
         ];
         for place in places {
@@ -919,7 +901,7 @@ mod tests {
             label: "nas/filmy".into(),
             state: MountState::Mounted,
             can_reconnect: true,
-            autostart: false,
+            autostart: Some(false),
         };
         assert_eq!(place.group(), PanelGroup::Network);
         assert!(place.location().is_real());

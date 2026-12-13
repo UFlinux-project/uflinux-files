@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-files
 pkgver=0.1.0
-pkgrel=15
+pkgrel=17
 pkgdesc="UFLinux file manager: GTK4 browsing, archives, mounts and search"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux-files}"
 arch="x86_64 aarch64 ppc64le s390x riscv64"
@@ -30,7 +30,7 @@ makedepends="cargo cargo-auditable gtk4.0-dev gtk4-layer-shell-dev libadwaita-de
 # Training executes the target binary, so these builds run on native workers.
 case "$CARCH" in
 	x86_64|aarch64)
-		makedepends="$makedepends llvm23 llvm23-bolt labwc coreutils python3"
+		makedepends="$makedepends llvm23 llvm23-bolt pila font-dejavu coreutils python3"
 		_pgo=true
 		;;
 	*) _pgo=false ;;
@@ -157,5 +157,5 @@ mount_helper() {
 # Filled in by scripts/files-source.py --update; empty here so the recipe still
 # parses as shell before a bundle has been generated.
 sha512sums="
-747144346d5d1bd478a463286deeff5b38da647c98047049cb4e2932e6a9da2c6d2ea1f8e605d442f9b0480053a24b35ad0653fd2e5122e2fad502764fe03f62  uflinux-files-0.1.0.tar
+42e515a9d7dbf3de5e82de9e60c7109cf6e6de589bc8a5357d21930607ce1e4aa9b94a66008400d923db5175966999e8ab4392966e2e1063a56bb2147c72af53  uflinux-files-0.1.0.tar
 "

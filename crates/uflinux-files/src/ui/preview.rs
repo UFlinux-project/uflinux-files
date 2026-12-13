@@ -506,6 +506,45 @@ fn pointing_to(window: &gtk::ApplicationWindow) -> Option<gtk::gdk::Rectangle> {
     ))
 }
 
+// Keep the menu checkmark synchronized across existing browser and picker
+// windows without retaining a closed window or polling the preferences file.
+thread_local! {
+    static AUTO_ACTIONS: RefCell<Vec<glib::WeakRef<gio::SimpleAction>>> = const { RefCell::new(Vec::new()) };
+}
+
+fn automatic_action() -> gio::SimpleAction {
+    use ufm_core::config::Preferences;
+    let read = || Preferences::load(&Preferences::path()).unwrap_or_default();
+    let action = gio::SimpleAction::new_stateful(
+        "automatic-preview",
+        None,
+        &read().automatic_preview.to_variant(),
+    );
+    action.connect_change_state(move |_, value| {
+        let Some(on) = value.and_then(|v| v.get::<bool>()) else {
+            return;
+        };
+        let mut prefs = read();
+        prefs.automatic_preview = on;
+        let _ = prefs.save(&Preferences::path());
+        AUTO_ACTIONS.with_borrow_mut(|actions| {
+            actions.retain(|weak| {
+                if let Some(action) = weak.upgrade() {
+                    action.set_state(&on.to_variant());
+                    true
+                } else {
+                    false
+                }
+            })
+        });
+    });
+    AUTO_ACTIONS.with_borrow_mut(|actions| {
+        actions.retain(|a| a.upgrade().is_some());
+        actions.push(action.downgrade());
+    });
+    action
+}
+
 /// Selection inspector embedded beside the listing. The older popover above is
 /// retained for its existing widget tests, but windows use this pane.
 pub struct Inspector {
@@ -515,9 +554,18 @@ pub struct Inspector {
     pending: Rc<RefCell<Option<glib::SourceId>>>,
     pub scroll: gtk::ScrolledWindow,
     pub expanded: Cell<bool>,
+    pub automatic: gio::SimpleAction,
+    pub manual: Cell<Option<bool>>,
 }
 
 impl Inspector {
+    pub fn auto_enabled(&self) -> bool {
+        self.automatic
+            .state()
+            .and_then(|v| v.get::<bool>())
+            .unwrap_or(true)
+    }
+
     pub(super) fn expand(
         &self,
         window: &gtk::ApplicationWindow,
@@ -629,6 +677,8 @@ impl Inspector {
             pending: Default::default(),
             scroll,
             expanded: Cell::new(false),
+            automatic: automatic_action(),
+            manual: Cell::new(None),
         };
         inspector.placeholder("Select a file to preview");
         inspector

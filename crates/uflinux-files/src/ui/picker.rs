@@ -484,14 +484,13 @@ impl Picker {
             navigation.append(&button);
             button
         };
+        nav("go-previous-symbolic", "Back (Alt+Left)", "win.back");
+        nav("go-next-symbolic", "Forward (Alt+Right)", "win.forward");
         nav(
             "sidebar-show-symbolic",
             "Toggle Sidebar (F9)",
             "win.sidebar",
         );
-        nav("go-previous-symbolic", "Back (Alt+Left)", "win.back");
-        nav("go-next-symbolic", "Forward (Alt+Right)", "win.forward");
-        let up = nav("go-up-symbolic", "Parent Folder (Alt+Up)", "win.up");
         let address = gtk::Entry::builder()
             .hexpand(true)
             .placeholder_text("Folder location")
@@ -503,6 +502,7 @@ impl Picker {
             .build();
         search.set_width_chars(8);
         let crumbs = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        crumbs.add_css_class("ufm-path");
         let location_bar = gtk::Stack::builder()
             .hexpand(true)
             .hhomogeneous(false)
@@ -511,8 +511,9 @@ impl Picker {
         location_bar.add_named(&address, Some("address"));
         location_bar.add_named(&search, Some("search"));
         navigation.append(&location_bar);
+        let up = nav("go-up-symbolic", "Parent Folder (Alt+Up)", "win.up");
         nav("system-search-symbolic", "Search (Ctrl+F)", "win.search");
-        nav("view-reveal-symbolic", "Preview (Space)", "win.preview");
+        window.add_action(&inspector.automatic);
         let menu = gio::Menu::new();
         for (text, action, icon) in [
             ("Grid View", "win.grid", "view-grid-symbolic"),
@@ -537,6 +538,11 @@ impl Picker {
                 "win.sort-date",
                 "view-sort-descending-symbolic",
             ),
+            (
+                "Automatic Preview",
+                "win.automatic-preview",
+                "view-reveal-symbolic",
+            ),
             ("Show Hidden Files", "win.hidden", "view-reveal-symbolic"),
             ("Refresh", "win.refresh", "view-refresh-symbolic"),
         ] {
@@ -544,7 +550,7 @@ impl Picker {
         }
         let menu_button = gtk::MenuButton::builder()
             .menu_model(&menu)
-            .icon_name("view-sort-ascending-symbolic")
+            .icon_name("view-more-symbolic")
             .tooltip_text("View and Sort")
             .build();
         navigation.append(&menu_button);
@@ -804,10 +810,27 @@ impl Picker {
             }
         });
         let weak = Rc::downgrade(self);
+        self.inspector.automatic.connect_state_notify(move |_| {
+            if let Some(p) = weak.upgrade() {
+                p.inspector.manual.set(None);
+                p.sync_preview();
+            }
+        });
+        let weak = Rc::downgrade(self);
+        self.preview.connect_collapsed_notify(move |_| {
+            if let Some(p) = weak.upgrade() {
+                p.inspector.manual.set(None);
+                p.sync_preview();
+            }
+        });
+        let weak = Rc::downgrade(self);
         self.view.on_selection(move || {
             if let Some(p) = weak.upgrade() {
                 p.update_accept();
-                p.refresh_preview();
+                if p.inspector.manual.get() == Some(false) || p.view.selected_count() == 0 {
+                    p.inspector.manual.set(None);
+                }
+                p.sync_preview();
             }
         });
         let weak = Rc::downgrade(self);
@@ -1185,7 +1208,9 @@ mod tests {
             p.view.select_position(0);
             activate("list");
             assert_eq!(p.view.selected_count(), 1);
-            activate("preview");
+            if !p.preview.shows_sidebar() {
+                activate("preview");
+            }
             assert!(p.preview.shows_sidebar());
             activate("expand");
             assert!(p.inspector.expanded.get());

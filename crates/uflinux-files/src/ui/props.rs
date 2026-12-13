@@ -60,8 +60,14 @@ thread_local! {
 }
 
 /// Show the properties of `entry`.
-pub fn show(parent: &gtk::ApplicationWindow, handle: &Handle, entry: &Entry) {
-    let (dialog, size) = build(entry);
+pub fn show(
+    parent: &gtk::ApplicationWindow,
+    handle: &Handle,
+    entry: &Entry,
+    thumbs: &super::thumb::Pipeline,
+    navigate: impl Fn(Location) + 'static,
+) {
+    let (dialog, size) = properties(entry, Some(thumbs), navigate);
     // Presenting over the window is what makes it a transient: the dialog
     // follows the window's position, hides with it, and never appears in the
     // taskbar on its own.
@@ -154,92 +160,123 @@ fn start(handle: &Handle, path: &Path, cancel: &Cancel) -> bool {
 ///
 /// The second value is the size row when it is one that a walk will rewrite —
 /// that is, when `entry` is a folder the kernel can see — and `None` otherwise.
+#[cfg(test)]
 fn build(entry: &Entry) -> (adw::Dialog, Option<gtk::Label>) {
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    content.append(&header(entry));
+    properties(entry, None, |_| {})
+}
 
-    // The facts themselves are a preferences page: it is a list of labelled
-    // values, which is what libadwaita's rows are drawn for, and it is what
-    // gives the form its headings, its row heights and its scrolling for free.
-    let page = adw::PreferencesPage::new();
+fn group(page: &adw::PreferencesPage) -> Form {
     let group = adw::PreferencesGroup::new();
-    let live = add_rows(&mut Form::new(&group), entry);
     page.add(&group);
-    content.append(&page);
+    Form::new(&group)
+}
 
-    let close = gtk::Button::with_mnemonic("_Close");
-    close.set_widget_name("ufm-props-close");
-    let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-    buttons.set_halign(gtk::Align::End);
-    buttons.append(&close);
+fn page(nav: &adw::NavigationView, title: &str) -> (adw::NavigationPage, adw::PreferencesPage) {
+    let page = adw::PreferencesPage::new();
+    let toolbar = adw::ToolbarView::new();
+    toolbar.add_top_bar(&adw::HeaderBar::new());
+    toolbar.set_content(Some(&page));
+    let child = adw::NavigationPage::new(&toolbar, title);
+    nav.add(&child);
+    (child, page)
+}
 
-    // The bottom bar replaces the hand-rolled box, separator and margins: the
-    // toolkit decides where actions sit, how they space, and when to split them
-    // across the corners on a wide sheet.
-    let view = adw::ToolbarView::new();
-    view.set_content(Some(&content));
-    view.add_bottom_bar(&buttons);
-
+fn properties(
+    entry: &Entry,
+    thumbs: Option<&super::thumb::Pipeline>,
+    navigate: impl Fn(Location) + 'static,
+) -> (adw::Dialog, Option<gtk::Label>) {
+    let nav = adw::NavigationView::new();
     let dialog = adw::Dialog::builder()
         .title("Properties")
         .content_width(460)
-        .content_height(420)
-        .child(&view)
-        .default_widget(&close)
+        .content_height(600)
+        .child(&nav)
         .build();
     dialog.set_widget_name("ufm-props");
-    close.connect_clicked({
-        let dialog = dialog.clone();
-        move |_| {
-            dialog.close();
-        }
-    });
-    (dialog, live)
-}
-
-/// The icon, the name and what it is, across the top.
-fn header(entry: &Entry) -> gtk::Box {
-    let box_ = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-    box_.set_margin_top(18);
-    box_.set_margin_start(18);
-    box_.set_margin_end(18);
-
-    let icon = super::symbolic_image(entry.kind.icon_name(), "text-x-generic-symbolic", 32);
+    let (_, main) = page(&nav, "Properties");
+    let summary = gtk::Box::new(gtk::Orientation::Vertical, 5);
+    let icon = if entry.kind.is_dir() {
+        gtk::Image::from_icon_name("folder")
+    } else if let Some(mime) = &entry.mime {
+        gtk::Image::from_gicon(&gio::content_type_get_icon(mime))
+    } else {
+        gtk::Image::from_icon_name(entry.kind.icon_name())
+    };
+    icon.set_pixel_size(88);
     icon.set_widget_name("ufm-props-icon");
-    icon.set_pixel_size(48);
-    icon.set_valign(gtk::Align::Start);
-    box_.append(&icon);
-
-    let names = gtk::Box::new(gtk::Orientation::Vertical, 3);
-    names.set_valign(gtk::Align::Center);
-    names.set_hexpand(true);
-
-    let title = gtk::Label::new(Some(&entry.name));
-    title.set_widget_name("ufm-props-title");
-    title.set_wrap(true);
-    title.set_xalign(0.0);
-    title.set_selectable(true);
-    names.append(&title);
-
-    let kind = gtk::Label::new(Some(&entry.kind_label()));
-    kind.set_widget_name("ufm-props-kind");
-    kind.set_xalign(0.0);
-    kind.add_css_class("dim-label");
-    names.append(&kind);
-
-    box_.append(&names);
-    box_
-}
-
-/// The form itself: one row per fact the entry has room to say.
-///
-/// A row is added only when there is something to put in it, which is what makes
-/// a file on a filesystem with no mode bits read as a short form rather than as
-/// a form with holes in it.
-fn add_rows(form: &mut Form, entry: &Entry) -> Option<gtk::Label> {
-    form.add("type", "Type", &entry.kind_label());
+    if let Some(thumbs) = thumbs {
+        thumbs.request(&icon, &super::row::Row::new(entry.clone()), 88);
+    }
+    summary.append(&icon);
+    let text = |name: &str, value: &str, class: &str| {
+        let label = gtk::Label::builder()
+            .label(value)
+            .wrap(true)
+            .wrap_mode(gtk::pango::WrapMode::WordChar)
+            .selectable(name != "title")
+            .justify(gtk::Justification::Center)
+            .build();
+        label.set_widget_name(&format!("ufm-props-{name}"));
+        label.add_css_class(class);
+        summary.append(&label);
+        label
+    };
+    text("title", &entry.name, "title-2");
+    let kind = entry
+        .mime
+        .as_ref()
+        .map(|mime| gio::content_type_get_description(mime).to_string())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| entry.kind_label().to_string());
+    text("kind", &kind, "dim-label");
+    let live = if entry.kind.is_dir() && entry.location.is_real() {
+        Some(text("size", COUNTING, "heading"))
+    } else {
+        text("size", &human_size(entry.size), "heading");
+        None
+    };
+    let hero = adw::PreferencesGroup::new();
+    hero.add(&summary);
+    main.add(&hero);
+    let mut form = group(&main);
     if let Some(folder) = container_of(entry) {
-        form.add("location", "Location", &folder);
+        let row = adw::ActionRow::builder()
+            .title(if entry.location.is_real() {
+                "Parent Folder"
+            } else {
+                "Archive"
+            })
+            .build();
+        let label = gtk::Label::new(Some(&folder));
+        label.set_widget_name("ufm-props-location");
+        label.set_selectable(true);
+        label.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
+        label.set_max_width_chars(22);
+        label.set_tooltip_text(Some(&folder));
+        row.add_suffix(&label);
+        let copy = gtk::Button::from_icon_name("edit-copy-symbolic");
+        copy.add_css_class("flat");
+        copy.set_valign(gtk::Align::Center);
+        copy.set_tooltip_text(Some("Copy Location"));
+        copy.connect_clicked(move |b| b.clipboard().set_text(&folder));
+        row.add_suffix(&copy);
+        if let Some(parent) = entry.location.parent() {
+            let open = gtk::Button::from_icon_name("folder-open-symbolic");
+            open.set_tooltip_text(Some("Open Parent Folder"));
+            open.set_valign(gtk::Align::Center);
+            open.add_css_class("flat");
+            let weak = dialog.downgrade();
+            open.connect_clicked(move |_| {
+                if let Some(dialog) = weak.upgrade() {
+                    dialog.close();
+                }
+                navigate(parent.clone());
+            });
+            row.add_suffix(&open);
+            row.set_activatable_widget(Some(&open));
+        }
+        form.group.add(&row);
     }
     if let Some(inner) = entry
         .location
@@ -248,25 +285,21 @@ fn add_rows(form: &mut Form, entry: &Entry) -> Option<gtk::Label> {
     {
         form.add("inside", "Inside archive", inner);
     }
-    let live = if entry.kind.is_dir() && entry.location.is_real() {
-        let label = form.add("size", "Size", COUNTING);
-        Some(label)
-    } else {
-        form.add("size", "Size", &human_size(entry.size));
-        None
-    };
-    if let Some(allocated) = entry.allocated.filter(|on| *on != entry.size) {
+    if let Some(allocated) = entry
+        .allocated
+        .filter(|on| !entry.kind.is_dir() && *on != entry.size)
+    {
         form.add("allocated", "On disk", &human_size(allocated));
     }
-    if entry.kind.is_dir() {
-        form.add(
-            "contents",
-            "Contents",
-            &entry
-                .child_count
-                .map_or_else(|| "\u{2014}".to_string(), |n| format_items(u64::from(n))),
-        );
+    if entry.kind.is_dir()
+        && let Some(n) = entry.child_count
+    {
+        form.add("contents", "Contents", &format_items(u64::from(n)));
     }
+    if let Some(mime) = entry.mime.as_deref().filter(|mime| !mime.is_empty()) {
+        form.add("mime", "MIME type", mime);
+    }
+    let mut form = group(&main);
     for (name, key, when) in [
         ("modified", "Modified", entry.modified),
         ("accessed", "Accessed", entry.accessed),
@@ -276,19 +309,64 @@ fn add_rows(form: &mut Form, entry: &Entry) -> Option<gtk::Label> {
             form.add(name, key, &moment(when));
         }
     }
-    if let Some(mode) = entry.permissions() {
-        form.add_mono("permissions", "Permissions", &mode);
+    if entry.permissions().is_some() || entry.owner().is_some() || entry.group().is_some() {
+        let (permissions, details) = page(&nav, "Permissions");
+        let mut access = group(&details);
+        let row = adw::ActionRow::builder()
+            .title("Permissions")
+            .activatable(true)
+            .build();
+        if let Some(mode) = entry.permissions() {
+            let label = gtk::Label::new(Some(&mode));
+            label.set_widget_name("ufm-props-permissions");
+            label.add_css_class("ufm-mono");
+            row.add_suffix(&label);
+            for (i, key) in ["Owner access", "Group access", "Others"]
+                .into_iter()
+                .enumerate()
+            {
+                if let Some(bits) = mode.get(1 + i * 3..4 + i * 3) {
+                    let rights = [
+                        "Read",
+                        "Write",
+                        if entry.kind.is_dir() {
+                            "Enter"
+                        } else {
+                            "Execute"
+                        },
+                    ]
+                    .into_iter()
+                    .zip(bits.chars())
+                    .filter_map(|(name, bit)| {
+                        matches!(bit, 'r' | 'w' | 'x' | 's' | 't').then_some(name)
+                    })
+                    .collect::<Vec<_>>()
+                    .join(", ");
+                    access.add(
+                        &format!("access-{i}"),
+                        key,
+                        if rights.is_empty() { "None" } else { &rights },
+                    );
+                }
+            }
+        }
+        let mut who = group(&details);
+        if let Some(owner) = entry.owner() {
+            who.add("owner", "Owner", &owner);
+        }
+        if let Some(group) = entry.group() {
+            who.add("group", "Group", &group);
+        }
+        row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
+        let weak = nav.downgrade();
+        row.connect_activated(move |_| {
+            if let Some(nav) = weak.upgrade() {
+                nav.push(&permissions);
+            }
+        });
+        group(&main).group.add(&row);
     }
-    if let Some(owner) = entry.owner() {
-        form.add("owner", "Owner", &owner);
-    }
-    if let Some(group) = entry.group() {
-        form.add("group", "Group", &group);
-    }
-    if let Some(mime) = entry.mime.as_deref().filter(|mime| !mime.is_empty()) {
-        form.add("mime", "MIME type", mime);
-    }
-    live
+    (dialog, live)
 }
 
 /// The folder that holds `entry`, spelled out. A virtual location has none, and
@@ -364,16 +442,10 @@ impl Form {
 
     /// One row, its value selectable so a path can be copied out of it.
     fn add(&mut self, name: &str, key: &str, text: &str) -> gtk::Label {
-        self.field(name, key, text, false)
+        self.field(name, key, text)
     }
 
-    /// One row whose value is fixed-width, for a mode string whose columns are
-    /// the information.
-    fn add_mono(&mut self, name: &str, key: &str, text: &str) -> gtk::Label {
-        self.field(name, key, text, true)
-    }
-
-    fn field(&mut self, name: &str, key: &str, text: &str, mono: bool) -> gtk::Label {
+    fn field(&mut self, name: &str, key: &str, text: &str) -> gtk::Label {
         // The key is the row's own title rather than a label of ours: an
         // `AdwActionRow` draws it, ellipsizes it and pairs it with the value
         // the way the rest of libadwaita does, which is one less widget here
@@ -382,18 +454,14 @@ impl Form {
 
         let value = gtk::Label::new(Some(text));
         value.set_widget_name(&format!("ufm-props-{name}"));
-        value.set_xalign(0.0);
-        value.set_valign(gtk::Align::Start);
+        value.set_xalign(1.0);
+        value.set_hexpand(true);
+        value.set_valign(gtk::Align::Center);
         value.set_selectable(true);
-        value.set_wrap(true);
+        value.set_wrap(text.chars().count() > 20);
         value.set_justify(gtk::Justification::Right);
-        if mono {
-            // A style class rather than a property: `GTK4` puts the monospace
-            // font on `TextView`, and a label's font is the stylesheet's call —
-            // see the `ufm-mono` rule in [`super::css`].
-            value.add_css_class("ufm-mono");
-        }
-
+        value.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+        value.set_max_width_chars(28);
         row.add_suffix(&value);
         self.group.add(&row);
         value
@@ -608,7 +676,6 @@ mod tests {
             let window = dialog.child().expect("the dialog's body");
             for (name, expected) in [
                 ("ufm-props-title", "notes.txt"),
-                ("ufm-props-kind", "text/plain"),
                 ("ufm-props-location", "/srv/data"),
                 ("ufm-props-mime", "text/plain"),
             ] {

@@ -645,6 +645,7 @@ fn label_of(model: &gio::MenuModel, index: i32) -> Option<String> {
 #[derive(Debug, Clone)]
 pub struct Popup {
     menu: gtk::PopoverMenu,
+    pending: Rc<RefCell<Option<glib::SourceId>>>,
 }
 
 impl Popup {
@@ -669,7 +670,10 @@ impl Popup {
             }
             glib::Propagation::Proceed
         });
-        Rc::new(Self { menu })
+        Rc::new(Self {
+            menu,
+            pending: Rc::default(),
+        })
     }
 
     #[must_use]
@@ -687,6 +691,9 @@ impl Popup {
         }
     }
     pub fn hide(&self) {
+        if let Some(id) = self.pending.take() {
+            id.remove();
+        }
         self.menu.popdown();
     }
 
@@ -736,29 +743,35 @@ impl Popup {
         model: &gio::Menu,
         spot: Option<(&gtk::Widget, f64, f64)>,
     ) {
-        self.menu.popdown();
+        self.hide();
         if model.n_items() == 0 {
             return;
         }
         self.menu.set_menu_model(Some(model));
         self.refresh_icons();
-        // A tall menu may fit neither above nor below a central click.
-        // Anchor beside it so GTK can use the full height of the work area.
-        self.menu.set_position(gtk::PositionType::Right);
+        // Anchor the leading corner to the pointer. GTK can flip or slide
+        // the surface at a monitor edge. Finish all model changes before map.
+        self.menu.set_position(gtk::PositionType::Bottom);
+        self.menu.set_halign(if spot.is_some() {
+            gtk::Align::Start
+        } else {
+            gtk::Align::Center
+        });
         self.menu
             .set_pointing_to(pointing_to(window, spot).as_ref());
-        self.menu.popup();
-        // GTK styles section separators on map. A reused model can otherwise
-        // get the pre-map height and clip its last command by one separator.
+        // GTK adds the section separators in an idle callback. Map once,
+        // after their height is known, so the last row fits on the first frame.
         let menu = self.menu.downgrade();
-        glib::idle_add_local_once(move || {
+        let pending = self.pending.clone();
+        let id = glib::idle_add_local_once(move || {
+            pending.take();
             if let Some(menu) = menu.upgrade()
-                && menu.is_mapped()
+                && menu.root().is_some()
             {
-                menu.queue_resize();
-                menu.present();
+                menu.popup();
             }
         });
+        self.pending.replace(Some(id));
     }
 
     /// Open the menu with rows that carry their own target. The same popover, for
@@ -1085,11 +1098,9 @@ mod tests {
         gestures[0].clone()
     }
 
-    /// A window to hang a popover off. Not shown: nothing here asserts on screen,
-    /// only on what the menu was told to hold.
-    fn window() -> gtk::ApplicationWindow {
+    fn window(id: &str) -> gtk::ApplicationWindow {
         let app = gtk::Application::builder()
-            .application_id("org.uflinux.FileManager.popup.test")
+            .application_id(id)
             .flags(gio::ApplicationFlags::NON_UNIQUE)
             .build();
         app.register(None::<&gio::Cancellable>)
@@ -1466,7 +1477,7 @@ mod tests {
     #[test]
     fn a_menu_shows_the_rows_it_was_given_and_nothing_otherwise() {
         tk::ui(|| {
-            let window = window();
+            let window = window("org.uflinux.FileManager.popup.test");
             let popup = Popup::install(&window);
             assert!(popup.rows().is_empty(), "a fresh menu holds nothing");
             popup.show(&window, &[], None);
@@ -1484,6 +1495,49 @@ mod tests {
             );
             popup.hide();
             assert!(!popup.is_visible(), "hide should close it");
+        });
+    }
+
+    #[test]
+    fn compact_menu_maps_at_the_pointer_with_all_sections_already_measured() {
+        tk::ui(|| {
+            let window = window("org.uflinux.FileManager.popup.geometry");
+            window.set_default_size(850, 600);
+            let area = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+            window.set_child(Some(&area));
+            let popup = Popup::install(&window);
+            window.present();
+            let settle = || {
+                let loop_ = glib::MainLoop::new(None, false);
+                let quit = loop_.clone();
+                glib::timeout_add_local_once(std::time::Duration::from_millis(100), move || {
+                    quit.quit();
+                });
+                loop_.run();
+            };
+            settle();
+            let model = compact(&[folder("folder")], HERE, false, true);
+            let show = || popup.show_model(&window, &model, Some((area.upcast_ref(), 80., 60.)));
+            show();
+            popup.hide();
+            settle();
+            assert!(!popup.is_visible());
+            show();
+            settle();
+            assert!(popup.is_visible());
+            assert_eq!(popup.menu.halign(), gtk::Align::Start);
+            let height = popup.menu.height();
+            let scroll = popup
+                .menu
+                .child()
+                .and_downcast::<gtk::ScrolledWindow>()
+                .unwrap();
+            let adjustment = scroll.vadjustment();
+            assert!(adjustment.upper() <= adjustment.page_size() + 1.);
+            settle();
+            assert_eq!(popup.menu.height(), height);
+            popup.detach();
+            window.close();
         });
     }
 

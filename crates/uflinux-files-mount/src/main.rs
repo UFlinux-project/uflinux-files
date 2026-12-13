@@ -395,14 +395,86 @@ fn split_options(raw: &str) -> Result<Vec<String>, String> {
         .collect()
 }
 
-/// Everything that needs the filesystem, the caller's uid, or both. Returns the
-/// request unchanged so the caller can chain it into [`run`].
+/// Only the options produced by the network planner cross the privilege boundary.
+fn check_options(request: &Request, owner: u32) -> Result<(), String> {
+    let mut keys = std::collections::HashSet::new();
+    for option in &request.options {
+        let (key, value) = option
+            .split_once('=')
+            .map_or((option.as_str(), None), |(k, v)| (k, Some(v)));
+        let allowed = match (request.fstype, key, value) {
+            (_, "ro", None) | ("nfs", "noatime", None) | ("cifs", "guest", None) => true,
+            ("nfs", "proto", Some("tcp" | "udp" | "tcp6" | "udp6" | "rdma")) => true,
+            (_, "vers", Some(v)) => {
+                !v.is_empty() && v.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'.')
+            }
+            ("cifs", "uid", Some(id)) => id.parse::<u32>() == Ok(owner),
+            ("cifs", "username" | "domain", Some(v)) => !v.is_empty(),
+            ("cifs", "credentials", Some(v)) => Path::new(v).is_absolute(),
+            ("cifs", "dir_mode", Some("0700")) | ("cifs", "file_mode", Some("0600")) => true,
+            _ => false,
+        };
+        if !allowed || !keys.insert(key) || request.verb != Verb::Mount {
+            return Err(format!("Invalid or repeated mount option {key}"));
+        }
+    }
+    if request.fstype == "cifs"
+        && request.verb == Verb::Mount
+        && keys.contains("guest") == keys.contains("credentials")
+    {
+        return Err("Choose SMB guest access or provide credentials".into());
+    }
+    Ok(())
+}
+
+fn matches_mount(request: &Request, point: &ufm_mount::monitor::MountPoint) -> bool {
+    let same_type =
+        request.fstype == point.fstype || (request.fstype == "nfs" && point.fstype == "nfs4");
+    same_type
+        && request.source.trim_end_matches('/') == point.source.trim_end_matches('/')
+        && request.target == point.path
+}
+
 fn check(request: &Request, owner: u32) -> Result<Request, String> {
     check_source(request)?;
-    check_target(request, owner)?;
+    check_options(request, owner)?;
+    let root = PathBuf::from(format!("/run/user/{owner}/ufm"));
+    if request.target.parent() != Some(root.as_path())
+        || request
+            .target
+            .file_name()
+            .is_none_or(|name| name == "devices")
+        || std::fs::canonicalize(&root).as_ref().ok() != Some(&root)
+    {
+        return Err("Choose a mount point in your private Files runtime directory".into());
+    }
+    let meta = std::fs::symlink_metadata(&root).map_err(|e| e.to_string())?;
+    if !meta.is_dir() || meta.uid() != owner || meta.mode() & 0o077 != 0 {
+        return Err("The Files mount directory must be private to your account".into());
+    }
+    // A mounted export's owner and permissions belong to the server. Validate
+    // the local parent and the kernel entry instead of statting the export.
+    let observer = ufm_mount::monitor::Observer::new();
+    let mut matches = observer
+        .points()
+        .iter()
+        .filter(|point| point.path == request.target);
+    if let Some(point) = matches.next() {
+        if matches.next().is_some() || !matches_mount(request, point) {
+            return Err("The mounted filesystem does not match this network share".into());
+        }
+    } else {
+        check_target(request, owner)?;
+    }
     check_credentials(request, owner)?;
     check_password_channel(request)?;
-    Ok(request.clone())
+    let mut checked = request.clone();
+    if request.verb == Verb::Mount {
+        checked
+            .options
+            .extend(["nosuid".to_string(), "nodev".to_string()]);
+    }
+    Ok(checked)
 }
 
 /// The source has to be the shape that filesystem expects, and must not be
@@ -422,7 +494,7 @@ fn check_source(request: &Request) -> Result<(), String> {
         "cifs" if !source.starts_with("//") => Err(format!(
             "a SMB source looks like //server/share, not {source:?}"
         )),
-        "nfs" if !source.contains(':') || source.starts_with('/') => Err(format!(
+        "nfs" if !source.contains(":/") || source.starts_with(['/', ':']) => Err(format!(
             "an NFS source looks like server:/export, not {source:?}"
         )),
         _ => Ok(()),
@@ -1133,6 +1205,37 @@ mod tests {
 
     fn uid() -> u32 {
         ufm_core::paths::uid()
+    }
+
+    #[test]
+    fn only_planned_options_and_matching_mounts_are_allowed() {
+        let path = Path::new("/run/user/1000/ufm/server");
+        let mut r = request(
+            Verb::Mount,
+            "nfs",
+            "server:/export",
+            path,
+            "vers=4.2,proto=tcp,noatime,ro",
+        );
+        check_options(&r, 1000).unwrap();
+        for bad in ["nosuid,suid", "ro,ro", "uid=0", "proto=unknown"] {
+            r.options = split_options(bad).unwrap();
+            assert!(check_options(&r, 1000).is_err());
+        }
+        let mut point = ufm_mount::monitor::MountPoint {
+            path: path.into(),
+            source: r.source.clone(),
+            fstype: "nfs4".into(),
+            read_only: true,
+        };
+        assert!(matches_mount(&r, &point));
+        point.source = "another:/export".into();
+        assert!(!matches_mount(&r, &point));
+        point.source.clone_from(&r.source);
+        point.fstype = "tmpfs".into();
+        assert!(!matches_mount(&r, &point));
+        let bad = request(Verb::Mount, "cifs", "//server/share", path, "guest,uid=0");
+        assert!(check_options(&bad, 1000).is_err());
     }
 
     #[test]

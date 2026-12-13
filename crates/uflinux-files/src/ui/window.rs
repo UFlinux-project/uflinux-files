@@ -424,8 +424,8 @@ fn build_tab(deck: &Rc<Deck>, start: Location, mode: ViewMode, slot: gtk::Box) -
     // The cards for `computer://`, built empty. The window is what fills them in,
     // because the mount table and the capacities live in the window's state.
     let computer = Rc::new(ComputerView::new());
-    DEVICES.with(|devices| computer.set_devices(devices.borrow().clone()));
     let network = Rc::new(ComputerView::network());
+    DEVICES.with(|devices| network.set_devices(devices.borrow().clone()));
 
     let shared = shared_state(prefs, readers, &start);
 
@@ -456,6 +456,8 @@ fn build_tab(deck: &Rc<Deck>, start: Location, mode: ViewMode, slot: gtk::Box) -
         shared: Rc::clone(&shared),
         handle: Rc::new(RefCell::new(None)),
         popup: Rc::clone(&popup),
+        writable: Rc::new(Cell::new(false)),
+        writable_query: Rc::default(),
         preview: Rc::clone(&preview),
         // Configured by `build_content`, which is where their neighbours exist.
         sidebar_split: deck.sidebar.clone(),
@@ -814,6 +816,16 @@ fn build_content(ctx: &Ctx, panel: &Panel, deck: &Rc<Deck>) {
     files.set_hexpand(true);
     files.set_vexpand(true);
     files.set_sidebar(Some(ctx.preview.widget()));
+    ctx.preview.automatic.connect_state_notify({
+        let weak = ctx.deck.clone();
+        move |_| {
+            if let Some(ctx) = weak.upgrade().and_then(|d| d.active()) {
+                ctx.preview.manual.set(None);
+                sync_inspector_shown(&ctx);
+                sync_inspector(&ctx);
+            }
+        }
+    });
     files.set_content(Some(&deck.stage));
     files.set_sidebar_position(gtk::PackType::End);
     files.set_show_sidebar(ctx.preview.widget().is_visible());
@@ -849,7 +861,7 @@ fn build_content(ctx: &Ctx, panel: &Panel, deck: &Rc<Deck>) {
     bar.set_title_widget(Some(&adw::WindowTitle::new("Files", "")));
     bar.pack_end(
         &gtk::MenuButton::builder()
-            .icon_name("open-menu-symbolic")
+            .icon_name("view-more-symbolic")
             .menu_model(&menu())
             .tooltip_text("Main Menu")
             .build(),
@@ -896,6 +908,7 @@ fn build_content(ctx: &Ctx, panel: &Panel, deck: &Rc<Deck>) {
                 closed = true;
             }
             if ctx.inspector_split.is_collapsed() && ctx.inspector_split.shows_sidebar() {
+                ctx.preview.manual.set(None);
                 ctx.inspector_split.set_show_sidebar(false);
                 // Hidden rather than merely unhitched: the pane stays closed
                 // until the user asks for it again, which is what the old
@@ -919,43 +932,33 @@ fn build_content(ctx: &Ctx, panel: &Panel, deck: &Rc<Deck>) {
     split.add_controller(escape);
 }
 
-/// Whether the inspector belongs on screen for the folder now showing.
-///
-/// The rule is the same one the width handler used to repeat every time it
-/// un-overlaid the pane: the cards have nothing to inspect, and a window that
-/// remembers a hidden inspector keeps it hidden. It lives here rather than inline
-/// because both navigation and the split's own collapse have to apply it, and a
-/// collapsed split must not be shown the pane on every folder change — that
-/// would throw the inspector over the listing each time, on the way to a folder
-/// where it was never wanted.
+fn show_inspector(ctx: &Ctx, visible: bool) {
+    ctx.preview.widget().set_visible(visible);
+    ctx.inspector_split.set_show_sidebar(visible);
+}
+
 fn sync_inspector_shown(ctx: &Ctx) {
+    if !tabs::active(ctx) || ctx.preview.expanded.get() {
+        return;
+    }
+    let has_selection = !targets(ctx).is_empty();
+    let auto = ctx.preview.auto_enabled() && !ctx.inspector_split.is_collapsed();
+    show_inspector(
+        ctx,
+        has_selection && ctx.preview.manual.get().unwrap_or(auto),
+    );
+}
+
+fn selection_changed(ctx: &Ctx) {
     if !tabs::active(ctx) {
         return;
     }
-    let virtual_ = ctx
-        .shared
-        .state
-        .borrow()
-        .current
-        .as_ref()
-        .is_some_and(|location| {
-            matches!(
-                location.virtual_dir(),
-                Some(VirtualDir::Computer | VirtualDir::Network)
-            )
-        });
-    let shown = !virtual_ && ctx.shared.prefs.borrow().preview_visible;
-    if ctx.inspector_split.is_collapsed() && shown {
-        // Overlaid, whether the pane is on screen is the user's temporary
-        // decision — Escape puts it away, Space or the header button brings it
-        // back — and changing folder is not the moment to overrule that. The old
-        // code got the same result for free: the pane was an overlay child the
-        // width handler had hidden, so its parent was no longer the paned box the
-        // test here looked at.
-        return;
+    sync_ops(ctx);
+    if ctx.preview.manual.get() == Some(false) || targets(ctx).is_empty() {
+        ctx.preview.manual.set(None);
     }
-    ctx.preview.widget().set_visible(shown);
-    ctx.inspector_split.set_show_sidebar(shown);
+    sync_inspector_shown(ctx);
+    sync_inspector(ctx);
 }
 
 /// Everything a handler touches, by value or weakly. Handlers cannot borrow the
@@ -1016,6 +1019,8 @@ struct Ctx {
     /// owned by widgets inside the window, and the menu is parented to that window,
     /// so nothing else in the tree would keep it alive.
     popup: Rc<Popup>,
+    writable: Rc<Cell<bool>>,
+    writable_query: Rc<RefCell<Option<gio::Cancellable>>>,
     /// The right-hand selection inspector.
     preview: Rc<Inspector>,
     /// The sidebar beside the presentations, and the inspector beside those.
@@ -1309,8 +1314,12 @@ fn navigate(ctx: &Ctx, location: Location, record: bool) {
     }
     ctx.trash_actions
         .set_visible(location.virtual_dir() == Some(VirtualDir::Trash));
-    sync_inspector_shown(ctx);
+    if tabs::active(ctx) {
+        ctx.preview.manual.set(None);
+        show_inspector(ctx, false);
+    }
 
+    prepare_folder_menu(ctx, &location);
     tabs::title(ctx, &location);
     set_address(ctx, &location);
     tint_header(ctx, &location, None);
@@ -1572,7 +1581,17 @@ fn card_data(shared: &Rc<Shared>) -> Vec<Card> {
     computer::cards(
         state.runner.table(),
         |id| state.runner.state(id),
-        |path| shared.hints(path),
+        |path| {
+            if path == std::path::Path::new("/") || path == paths::home() {
+                shared.hints(path)
+            } else {
+                shared
+                    .readers
+                    .local()
+                    .cached_mount(path)
+                    .unwrap_or_default()
+            }
+        },
     )
 }
 
@@ -1929,6 +1948,7 @@ fn apply(ctx: &Ctx, mut event: Event) {
             }
             for other in living() {
                 other.computer.set_devices(cards.clone());
+                other.network.set_devices(cards.clone());
                 update_card_count(&other);
                 repaint_places(&other);
                 let current = other.shared.state.borrow().current.clone();
@@ -2491,7 +2511,9 @@ fn mount_place(runner: &Runner, record: &MountRecord) -> Place {
         label: record.share.label(),
         state: runner.state(&record.id),
         can_reconnect: runner.can_reconnect(&record.share),
-        autostart: record.autostart,
+        // Let users turn off an existing mark, including one from a previous release.
+        autostart: (record.autostart || !record.share.protocol.requires_authorization())
+            .then_some(record.autostart),
     }
 }
 
@@ -2571,16 +2593,17 @@ fn state(window: &gtk::ApplicationWindow, name: &str, on: bool) {
 fn header(ctx: &Ctx) -> adw::HeaderBar {
     let bar = ctx.header.clone();
     bar.set_show_start_title_buttons(true);
+    let controls = gtk::Box::new(gtk::Orientation::Horizontal, 6);
     let sidebar = gtk::Button::from_icon_name("sidebar-show-symbolic");
     sidebar.set_action_name(Some("win.sidebar"));
     sidebar.set_tooltip_text(Some("Toggle Sidebar (F9)"));
-    bar.pack_start(&sidebar);
+
     if let Some(deck) = ctx.deck.upgrade() {
         let tabs = adw::TabButton::new();
         tabs.set_view(Some(&deck.tabs));
         tabs.set_action_name(Some("win.overview"));
         tabs.set_tooltip_text(Some("Show All Tabs"));
-        bar.pack_end(&tabs);
+        controls.prepend(&tabs);
     }
     bar.set_show_end_title_buttons(true);
     for (name, icon, tip) in [
@@ -2594,12 +2617,9 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
         bar.pack_start(&button);
     }
 
-    let preview = gtk::Button::from_icon_name("view-reveal-symbolic");
-    preview.set_tooltip_text(Some("Show or hide preview pane (Space)"));
-    preview.set_action_name(Some("win.preview"));
-    bar.pack_end(&preview);
+    bar.pack_start(&sidebar);
     let main_menu = gtk::MenuButton::builder()
-        .icon_name("open-menu-symbolic")
+        .icon_name("view-more-symbolic")
         .menu_model(&menu())
         .tooltip_text("Main menu")
         .build();
@@ -2609,7 +2629,7 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
         .invert_boolean()
         .sync_create()
         .build();
-    bar.pack_end(&main_menu);
+    controls.prepend(&main_menu);
     // Sort order and the per-folder view options live here rather than in the
     // main menu, where they sat behind four other items.
     let view_menu = gtk::MenuButton::builder()
@@ -2618,20 +2638,15 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
         .tooltip_text("View and sort")
         .build();
     view_menu.update_property(&[gtk::accessible::Property::Label("View and sort")]);
-    bar.pack_end(&view_menu);
-    // The three presentations as one linked group of toggle buttons. GTK draws
-    // the pressed one from the state of the stateful `win.mode` action, so
-    // nothing here has to be kept in step with the view stack by hand, and the
-    // group goes away below 900px, where the header has no width to spare —
-    // "View and sort" next to it always offers all three modes.
+    controls.prepend(&view_menu);
     let search_button = gtk::Button::from_icon_name("system-search-symbolic");
     search_button.set_tooltip_text(Some("Search files"));
     search_button.set_action_name(Some("win.find"));
-    bar.pack_end(&search_button);
+    controls.prepend(&search_button);
     let entry = ctx.address.clone();
     entry.set_hexpand(true);
     entry.set_width_chars(12);
-    entry.set_max_width_chars(12);
+    entry.set_max_width_chars(60);
     entry.update_property(&[gtk::accessible::Property::Label("Address")]);
 
     entry.connect_activate({
@@ -2687,43 +2702,16 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
     let filter = ctx.search.borrow().clone();
     title.set_hexpand(true);
     let crumbs = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-    crumbs.add_css_class("linked");
+    crumbs.add_css_class("ufm-path");
     title.add_named(&crumbs, Some("crumbs"));
     title.add_named(&entry, Some("address"));
     if let Some(filter) = filter.as_ref() {
         title.add_named(filter, Some("filter"));
     }
     title.add_named(ctx.find.widget(), Some("find"));
-    // GTK ignores hidden pages when measuring a stack, even a homogeneous one,
-    // so the widest page has to be measured while it is still on screen. Without
-    // this the header narrows every time a search opens.
-    let pages: Vec<gtk::Widget> = std::iter::once(entry.upcast_ref::<gtk::Widget>())
-        .chain(
-            filter
-                .as_ref()
-                .map(gio::prelude::Cast::upcast_ref::<gtk::Widget>),
-        )
-        .chain(std::iter::once(
-            ctx.find.widget().upcast_ref::<gtk::Widget>(),
-        ))
-        .cloned()
-        .collect();
-    let shown: Vec<bool> = pages
-        .iter()
-        .map(gtk::prelude::WidgetExt::get_visible)
-        .collect();
-    for page in &pages {
-        page.set_visible(true);
-    }
-    let (min_width, _, _, _) = title.measure(gtk::Orientation::Horizontal, -1);
-    let (min_height, _, _, _) = title.measure(gtk::Orientation::Vertical, min_width);
-    title.set_size_request(min_width, min_height);
-    // Each page goes back to the state it was in, not all to hidden: the address
-    // field is the page on screen, and a visible child of a stack that is itself
-    // hidden leaves the header with an empty slot.
-    for (page, shown) in pages.iter().zip(&shown) {
-        page.set_visible(*shown);
-    }
+    title.set_hhomogeneous(false);
+    title.set_halign(gtk::Align::Fill);
+    bar.set_centering_policy(adw::CenteringPolicy::Loose);
     title.set_visible_child_name("crumbs");
     // The fields hide themselves — the filter when its search stops, the find
     // bar when it is cleared — and the stack follows them back to the address,
@@ -2751,7 +2739,11 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
             }
         });
     }
-    bar.set_title_widget(Some(title));
+    // Put the browsing controls in one expanding title slot. This keeps
+    // the path next to navigation instead of centering it between unequal
+    // button groups.
+    controls.prepend(title);
+    bar.set_title_widget(Some(&controls));
     bar
 }
 
@@ -2839,7 +2831,7 @@ fn menu() -> gio::Menu {
     window.append(Some("Keyboard Shortcuts"), Some("win.shortcuts"));
     window.append(Some("Undo"), Some("win.undo"));
     window.append(Some("Sidebar"), Some("win.sidebar"));
-    window.append(Some("Preview Pane"), Some("win.preview"));
+    window.append(Some("Automatic Preview"), Some("win.automatic-preview"));
     let create = gio::Menu::new();
     create.append(Some("New Folder"), Some("win.new-folder"));
     let show = gio::Menu::new();
@@ -2972,16 +2964,14 @@ fn wire_handlers(panel: &Rc<Panel>, view: &Rc<View>, columns: &Rc<Columns>, ctx:
         let slot = ctx.slot.downgrade();
         move || {
             let Some(ctx) = by_slot(&slot) else { return };
-            sync_ops(&ctx);
-            sync_inspector(&ctx);
+            selection_changed(&ctx);
         }
     });
     columns.on_selection({
         let slot = ctx.slot.downgrade();
         move || {
             let Some(ctx) = by_slot(&slot) else { return };
-            sync_ops(&ctx);
-            sync_inspector(&ctx);
+            selection_changed(&ctx);
         }
     });
     // One subscriber for both presentations, so that a right-click answers with the
@@ -3033,6 +3023,7 @@ fn wire_handlers(panel: &Rc<Panel>, view: &Rc<View>, columns: &Rc<Columns>, ctx:
             device_action(&ctx, device, mountpoint)
         }
     });
+    DEVICES.with(|devices| ctx.computer.set_devices(devices.borrow().clone()));
     ctx.computer.on_connect({
         let slot = ctx.slot.downgrade();
         move || {
@@ -3928,8 +3919,15 @@ fn op_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
     let star = star_action(ctx);
     let bookmark = bookmark_action(ctx);
 
-    let facts = one_row_action("properties", ctx, |window, handle, entry| {
-        props::show(&window, &handle, entry);
+    let slot = ctx.slot.downgrade();
+    let facts = one_row_action("properties", ctx, move |window, handle, entry| {
+        let Some(c) = by_slot(&slot) else { return };
+        let slot = slot.clone();
+        props::show(&window, &handle, entry, &c.thumbs, move |loc| {
+            if let Some(c) = by_slot(&slot) {
+                navigate(&c, loc, true);
+            }
+        });
     });
 
     let chooser = one_row_action("open-with", ctx, |window, handle, entry| {
@@ -4647,8 +4645,13 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
         let ctx = ctx.clone();
         move |_, _| {
             let entries = targets(&ctx);
-            let Some(paths) = bluetooth_paths(&entries) else { return };
-            let mut args = vec![std::ffi::OsStr::new("uflinux-settings"), std::ffi::OsStr::new("--bluetooth-send")];
+            let Some(paths) = bluetooth_paths(&entries) else {
+                return;
+            };
+            let mut args = vec![
+                std::ffi::OsStr::new("uflinux-settings"),
+                std::ffi::OsStr::new("--bluetooth-send"),
+            ];
             args.extend(paths.iter().map(|p| p.as_os_str()));
             if let Err(error) = gio::Subprocess::newv(&args, gio::SubprocessFlags::NONE) {
                 show_banner(&ctx, &error.to_string());
@@ -4707,10 +4710,7 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
             if visible && ctx.inspector_split.is_collapsed() && ctx.sidebar_split.is_collapsed() {
                 ctx.sidebar_split.set_show_sidebar(false);
             }
-            edit_prefs(&ctx.shared, |prefs| prefs.preview_visible = visible);
-            for tab in living().into_iter().filter(|tab| tab.window == ctx.window) {
-                tab.shared.prefs.borrow_mut().preview_visible = visible;
-            }
+            ctx.preview.manual.set(Some(visible));
             if visible {
                 sync_inspector(&ctx);
             } else if let Some(window) = ctx.window.upgrade() {
@@ -4783,6 +4783,7 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
         Rc::new(open),
         Rc::new(menu),
         Rc::new(preview),
+        Rc::new(ctx.preview.automatic.clone()),
         Rc::new(sidebar),
         Rc::new(document),
         Rc::new(compress),
@@ -4793,14 +4794,18 @@ fn bluetooth_paths(entries: &[Entry]) -> Option<Vec<&Path>> {
     if entries.is_empty() || entries.len() > 64 {
         return None;
     }
-    entries.iter().map(|entry| {
-        if entry.kind != ufm_core::EntryKind::File || entry.flags.contains(EntryFlags::SYMLINK) {
-            return None;
-        }
-        let path = entry.location.as_path()?;
-        path.to_str()?;
-        Some(path)
-    }).collect()
+    entries
+        .iter()
+        .map(|entry| {
+            if entry.kind != ufm_core::EntryKind::File || entry.flags.contains(EntryFlags::SYMLINK)
+            {
+                return None;
+            }
+            let path = entry.location.as_path()?;
+            path.to_str()?;
+            Some(path)
+        })
+        .collect()
 }
 
 fn show_context_menu(ctx: &Ctx, widget: &gtk::Widget, target: popup::Target, x: f64, y: f64) {
@@ -4814,6 +4819,37 @@ fn show_context_menu(ctx: &Ctx, widget: &gtk::Widget, target: popup::Target, x: 
         &picked,
         target.in_current(),
         Some((widget, x, y)),
+    );
+}
+
+fn prepare_folder_menu(ctx: &Ctx, location: &Location) {
+    ctx.writable.set(false);
+    if let Some(old) = ctx.writable_query.take() {
+        old.cancel();
+    }
+    let Some(path) = location.as_path() else {
+        return;
+    };
+    if let Some(deck) = ctx.deck.upgrade() {
+        deck.templates
+            .prepare(ctx.shared.prefs.borrow().show_hidden);
+    }
+    let cancel = gio::Cancellable::new();
+    ctx.writable_query.replace(Some(cancel.clone()));
+    let writable = Rc::downgrade(&ctx.writable);
+    let token = cancel.clone();
+    gio::File::for_path(path).query_info_async(
+        "access::can-write",
+        gio::FileQueryInfoFlags::NONE,
+        glib::Priority::DEFAULT,
+        Some(&cancel),
+        move |result| {
+            if !token.is_cancelled()
+                && let Some(writable) = writable.upgrade()
+            {
+                writable.set(result.is_ok_and(|info| info.boolean("access::can-write")));
+            }
+        },
     );
 }
 
@@ -4838,54 +4874,43 @@ fn open_context(
         in_trash(ctx),
         create::source_folder(picked).is_some(),
     );
-    if !in_trash(ctx) && bluetooth_paths(picked).is_some()
+    if !in_trash(ctx)
+        && bluetooth_paths(picked).is_some()
         && Path::new("/etc/uflinux/bluetooth-enabled").exists()
         && std::env::var("UFLINUX_RDS_SESSION").as_deref() != Ok("1")
-        && std::fs::read_dir("/sys/class/bluetooth").into_iter().flatten().flatten().any(|entry| {
-            entry.file_name().to_string_lossy().strip_prefix("hci").is_some_and(|id| id.parse::<u32>().is_ok())
-        })
+        && std::fs::read_dir("/sys/class/bluetooth")
+            .into_iter()
+            .flatten()
+            .flatten()
+            .any(|entry| {
+                entry
+                    .file_name()
+                    .to_string_lossy()
+                    .strip_prefix("hci")
+                    .is_some_and(|id| id.parse::<u32>().is_ok())
+            })
     {
         let section = gio::Menu::new();
-        section.append(Some("Send via Bluetooth…"), Some("win.send-bluetooth"));
+        section.append_item(&popup::menu_item(
+            "Send via Bluetooth…",
+            "win.send-bluetooth",
+            "bluetooth-symbolic",
+        ));
         model.append_section(None, &section);
     }
     if picked.is_empty()
         && in_current
-        && let Some(folder) =
-            target_folder(ctx).and_then(|location| location.as_path().map(Path::to_path_buf))
+        && ctx.writable.get()
+        && let Some(deck) = ctx.deck.upgrade()
+        && let Some(menu) = deck.templates.snapshot()
     {
-        let show_hidden = ctx.shared.prefs.borrow().show_hidden;
         let section = gio::Menu::new();
+        section.append_item(&popup::submenu(
+            "New Document",
+            &menu,
+            "document-new-symbolic",
+        ));
         model.append_section(None, &section);
-        let popup = Rc::downgrade(&ctx.popup);
-        glib::spawn_future_local(async move {
-            let scanned = gio::spawn_blocking(move || {
-                let info = gio::File::for_path(folder).query_info(
-                    "access::can-write",
-                    gio::FileQueryInfoFlags::NONE,
-                    None::<&gio::Cancellable>,
-                );
-                if info.is_ok_and(|info| info.boolean("access::can-write")) {
-                    create::templates_root()
-                        .map_or_else(Vec::new, |root| create::templates(&root, show_hidden, 0))
-                } else {
-                    Vec::new()
-                }
-            })
-            .await;
-            if let Ok(templates) = scanned
-                && !templates.is_empty()
-            {
-                section.append_item(&popup::submenu(
-                    "New Document",
-                    &create::template_menu(&templates),
-                    "document-new-symbolic",
-                ));
-                if let Some(popup) = popup.upgrade() {
-                    popup.refresh_icons();
-                }
-            }
-        });
     }
     ctx.popup.show_model(window, &model, spot);
 }
@@ -5033,7 +5058,7 @@ pub(super) fn breadcrumbs(crumbs: &gtk::Box, location: &Location, go: impl Fn(Lo
         crumbs.remove(&child);
     }
     let mut path = vec![location.clone()];
-    while path.len() < 3
+    while path.len() < 128
         && let Some(parent) = path.last().and_then(Location::parent)
     {
         if path.contains(&parent)
@@ -5042,6 +5067,43 @@ pub(super) fn breadcrumbs(crumbs: &gtk::Box, location: &Location, go: impl Fn(Lo
             break;
         }
         path.push(parent);
+    }
+    if path.len() > 3 {
+        let older = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        let popup = gtk::Popover::new();
+        let scroll = gtk::ScrolledWindow::builder()
+            .child(&older)
+            .hscrollbar_policy(gtk::PolicyType::Never)
+            .propagate_natural_height(true)
+            .max_content_height(320)
+            .build();
+        popup.set_child(Some(&scroll));
+        for ancestor in path.drain(2..).rev() {
+            let item = gtk::Button::with_label(&ancestor.display());
+            item.add_css_class("flat");
+            if let Some(label) = item.child().and_downcast::<gtk::Label>() {
+                label.set_xalign(0.);
+                label.set_max_width_chars(38);
+                label.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
+            }
+            let go = go.clone();
+            let pop = popup.downgrade();
+            item.connect_clicked(move |_| {
+                if let Some(pop) = pop.upgrade() {
+                    pop.popdown();
+                }
+                go(ancestor.clone());
+            });
+            older.append(&item);
+        }
+        let overflow = gtk::MenuButton::builder()
+            .icon_name("view-more-horizontal-symbolic")
+            .tooltip_text("Parent folders")
+            .popover(&popup)
+            .build();
+        overflow.add_css_class("flat");
+        crumbs.append(&overflow);
+        crumbs.append(&gtk::Image::from_icon_name("go-next-symbolic"));
     }
     for (i, loc) in path.into_iter().enumerate().rev() {
         let full = loc.display();
@@ -5057,6 +5119,7 @@ pub(super) fn breadcrumbs(crumbs: &gtk::Box, location: &Location, go: impl Fn(Lo
             label.add_css_class("heading");
             btn.set_action_name(Some("win.location"));
             btn.set_hexpand(true);
+            label.set_xalign(0.);
         } else {
             label.add_css_class("dim-label");
             let go = go.clone();
@@ -5691,7 +5754,7 @@ mod tests {
             label: "filmy".to_string(),
             state: MountState::Mounted,
             can_reconnect: true,
-            autostart: false,
+            autostart: None,
         };
         let point = mount.location();
         let found = place_for(&[], &[mount], &point);
@@ -6127,7 +6190,7 @@ mod tests {
             followed.places.iter().any(|place| matches!(
                 place,
                 Place::Mount {
-                    autostart: true,
+                    autostart: Some(true),
                     ..
                 }
             )),

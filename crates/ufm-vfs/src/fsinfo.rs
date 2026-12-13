@@ -110,11 +110,14 @@ impl FsInfo {
     #[must_use]
     pub fn hints(&self, path: &Path) -> FsHints {
         let key = mount_for(path).map_or_else(|| PathBuf::from("/"), |m| m.path);
-        let mut cache = self.lock();
+        let cache = self.lock();
         if let Some(h) = cache.get(&key) {
             return *h;
         }
+        // An unavailable remote mount must not hold up unrelated local probes.
+        drop(cache);
         let h = probe(path);
+        let mut cache = self.lock();
         // Bounded: one entry is a path and four integers, and a session that
         // touches more than 64 devices is unusual enough that dropping the whole
         // table is cheaper than tracking ages.
@@ -123,6 +126,12 @@ impl FsInfo {
         }
         cache.insert(key, h);
         h
+    }
+
+    /// Read a known mount's cached capacity without resolving or statting it.
+    #[must_use]
+    pub fn cached_mount(&self, mount: &Path) -> Option<FsHints> {
+        self.lock().get(mount).copied()
     }
 
     pub fn invalidate(&self, path: &Path) {

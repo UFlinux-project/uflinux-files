@@ -48,9 +48,6 @@ box.ufm-drive {
 
 }
 
-.ufm-cell:hover {
-    background-color: alpha(currentColor, 0.07);
-}
 /* The folder listing's rows. The theme gives a selected row no corner at all,
    so it reads as a square block; the listing rounds it, as it does the grid
    cell, and gives it the horizontal padding the theme's 2px does not. Scoped to
@@ -107,9 +104,20 @@ scrolledwindow.ufm-pane {
 scrolledwindow.ufm-columns {
     background-color: alpha(currentColor, 0.02);
 }
-headerbar.ufm-archive-header .heading, headerbar.ufm-remote-header .heading {
-    color: @accent_color;
+headerbar.ufm-archive-header {
+    background-image: none;
+    background-color: mix(@theme_bg_color, #e5a50a, 0.34);
 }
+headerbar.ufm-remote-header, .ufm-remote-navigation {
+    background-image: none;
+    background-color: mix(@theme_bg_color, #9141ac, 0.34);
+}
+.ufm-path {
+    border-radius: 9px;
+    background-color: alpha(currentColor, 0.055);
+    padding: 0 3px;
+}
+.ufm-path button { padding: 3px 6px; }
 label.ufm-mono {
     font-family: monospace;
 }

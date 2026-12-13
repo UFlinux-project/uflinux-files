@@ -155,7 +155,7 @@ fn share_card(share: &Share) -> Card {
 /// The capacity line, or `None` when the filesystem reports no size at all.
 fn capacity(hints: &FsHints) -> Option<String> {
     let total = hints.total?;
-    let free = hints.free.unwrap_or(0).min(total);
+    let free = hints.free?.min(total);
     Some(format!(
         "{} free of {}",
         human_size(free),
@@ -199,7 +199,7 @@ impl Hooks {
 /// tracking which card moved.
 pub struct ComputerView {
     scroll: gtk::ScrolledWindow,
-    network_only: bool,
+    volumes: Option<[Volumes; 2]>,
     flow: gtk::FlowBox,
     count: Cell<usize>,
     hooks: Rc<Hooks>,
@@ -210,6 +210,174 @@ pub struct ComputerView {
 /// The widget name every card carries, so a test can find a card without
 /// depending on how a card happens to be laid out today.
 const CARD: &str = "ufm-card";
+
+struct Volumes {
+    section: gtk::Box,
+    list: gtk::ListBox,
+    rows: Rc<RefCell<Vec<VolumeRow>>>,
+}
+
+impl Volumes {
+    fn new(page: &gtk::Box, name: &str, hooks: &Rc<Hooks>) -> Self {
+        let section = gtk::Box::new(gtk::Orientation::Vertical, 8);
+        let title = gtk::Label::new(Some(name));
+        title.set_xalign(0.);
+        title.add_css_class("heading");
+        section.append(&title);
+        let list = gtk::ListBox::new();
+        list.add_css_class("boxed-list");
+        list.set_selection_mode(gtk::SelectionMode::None);
+        section.append(&list);
+        section.set_visible(false);
+        page.append(&section);
+        let rows = Rc::new(RefCell::new(Vec::<VolumeRow>::new()));
+        let current = rows.clone();
+        let hooks = hooks.clone();
+        list.connect_row_activated(move |_, row| {
+            let id = current
+                .borrow()
+                .iter()
+                .find(|r| r.root == *row && r.card.can_open)
+                .map(|r| r.card.id.clone());
+            if let Some(id) = id {
+                hooks.open(id);
+            }
+        });
+        Self {
+            section,
+            list,
+            rows,
+        }
+    }
+
+    fn sync(&self, cards: &[&Card], hooks: &Rc<Hooks>) {
+        self.section.set_visible(!cards.is_empty());
+        let mut rows = self.rows.borrow_mut();
+        rows.retain(|row| {
+            if cards
+                .iter()
+                .any(|c| c.id == row.card.id && c.state == row.card.state)
+            {
+                true
+            } else {
+                self.list.remove(&row.root);
+                false
+            }
+        });
+        for (index, card) in cards.iter().enumerate() {
+            if let Some(row) = rows.iter_mut().find(|r| r.card.id == card.id) {
+                if &row.card != *card {
+                    row.update(card);
+                }
+            } else {
+                let row = VolumeRow::new(card, hooks);
+                self.list.insert(&row.root, index as i32);
+                rows.push(row);
+            }
+        }
+    }
+}
+
+struct VolumeRow {
+    root: gtk::ListBoxRow,
+    card: Card,
+    name: gtk::Label,
+    info: gtk::Label,
+    bar: gtk::ProgressBar,
+}
+
+impl VolumeRow {
+    fn new(card: &Card, hooks: &Rc<Hooks>) -> Self {
+        let root = gtk::ListBoxRow::builder()
+            .activatable(card.can_open)
+            .build();
+        root.set_widget_name(CARD);
+        let body = gtk::Box::new(gtk::Orientation::Horizontal, 14);
+        body.set_margin_start(14);
+        body.set_margin_end(14);
+        body.set_margin_top(12);
+        body.set_margin_bottom(12);
+        body.append(&super::symbolic_image(
+            &card.icon,
+            "drive-harddisk-symbolic",
+            32,
+        ));
+        let lines = gtk::Box::new(gtk::Orientation::Vertical, 5);
+        lines.set_hexpand(true);
+        let name = named(&card.label);
+        name.add_css_class("heading");
+        name.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        let info = meta(&card.usage, gtk::pango::EllipsizeMode::End);
+        let bar = gtk::ProgressBar::new();
+        bar.add_css_class("ufm-usage");
+        lines.append(&name);
+        lines.append(&info);
+        lines.append(&bar);
+        body.append(&lines);
+        if let CardId::Device { path, mountpoint } = &card.id
+            && hooks.on_device.borrow().is_some()
+            && (card.state == Some("Not mounted")
+                || mountpoint
+                    .as_ref()
+                    .is_some_and(|p| p.starts_with(paths::mount_root().join("devices"))))
+        {
+            let button = if mountpoint.is_some() {
+                let b = gtk::Button::from_icon_name("media-eject-symbolic");
+                b.add_css_class("flat");
+                b.set_tooltip_text(Some("Safely Unmount"));
+                b
+            } else {
+                gtk::Button::with_label("Mount")
+            };
+            button.set_valign(gtk::Align::Center);
+            let (hooks, path, mount) = (hooks.clone(), path.clone(), mountpoint.clone());
+            button.connect_clicked(move |_| {
+                if let Some(callback) = hooks.on_device.borrow().as_ref() {
+                    callback(path.clone(), mount.clone());
+                }
+            });
+            body.append(&button);
+        } else if card.can_open {
+            body.append(&gtk::Image::from_icon_name("go-next-symbolic"));
+        }
+        root.set_child(Some(&body));
+        let mut row = Self {
+            root,
+            card: card.clone(),
+            name,
+            info,
+            bar,
+        };
+        row.update(card);
+        row
+    }
+
+    fn update(&mut self, card: &Card) {
+        self.card.clone_from(card);
+        self.root.set_tooltip_text(Some(&card.detail));
+        self.name.set_label(&card.label);
+        let low = card.fraction.is_some_and(|used| used >= 0.9);
+        let mut details = vec![card.usage.as_str()];
+        if let Some(state) = card.state.filter(|s| *s != card.usage) {
+            details.push(state);
+        }
+        if low {
+            details.push("Low space");
+            self.bar.add_css_class("error");
+        } else {
+            self.bar.remove_css_class("error");
+        }
+        if card.detail != card.usage {
+            details.push(&card.detail);
+        }
+        self.info.set_label(&details.join(" · "));
+        self.bar.set_visible(card.fraction.is_some());
+        self.bar
+            .set_fraction(card.fraction.unwrap_or_default().clamp(0., 1.));
+        self.root
+            .update_property(&[gtk::accessible::Property::Label(&card.label)]);
+    }
+}
 
 /// The key a card's id is stored under.
 const SLOT: &str = "ufm-card-id";
@@ -366,11 +534,23 @@ impl ComputerView {
         connect.set_halign(gtk::Align::Start);
         connect.set_visible(network_only);
         page.append(&connect);
-        let heading = gtk::Label::new(Some(if network_only { "Network" } else { "Storage" }));
-        heading.add_css_class("heading");
-        heading.set_xalign(0.0);
-        page.append(&heading);
-        page.append(&flow);
+        let volumes = if network_only {
+            let heading = gtk::Label::new(Some("Network"));
+            heading.add_css_class("heading");
+            heading.set_xalign(0.);
+            page.append(&heading);
+            page.append(&flow);
+            None
+        } else {
+            let title = gtk::Label::new(Some("Storage"));
+            title.add_css_class("title-3");
+            title.set_xalign(0.);
+            page.append(&title);
+            Some([
+                Volumes::new(&page, "Internal", &hooks),
+                Volumes::new(&page, "Removable", &hooks),
+            ])
+        };
         let scroll = gtk::ScrolledWindow::new();
         let clamp = adw::Clamp::new();
         clamp.set_maximum_size(920);
@@ -381,7 +561,7 @@ impl ComputerView {
         scroll.set_vexpand(true);
         Self {
             scroll,
-            network_only,
+            volumes,
             flow,
             count: Cell::new(0),
             hooks,
@@ -424,28 +604,48 @@ impl ComputerView {
     }
 
     fn render(&self) {
-        self.flow.remove_all();
         let base = self.base.borrow();
         let devices = self.devices.borrow();
-        let root_found = devices.iter().any(|card| {
-            matches!(&card.id, CardId::Device { mountpoint: Some(path), .. } if path == Path::new("/"))
-        });
-        let shown = base
-            .iter()
-            .filter(|card| {
-                if self.network_only {
-                    matches!(card.id, CardId::Mount(_))
-                } else {
-                    matches!(&card.id, CardId::Local(path) if path == Path::new("/") && !root_found)
-                }
-            })
-            .chain(devices.iter().filter(|_| !self.network_only));
-        let mut count = 0;
-        for card in shown {
-            self.flow.append(&build(card, &self.hooks));
-            count += 1;
+        let Some([internal, removable]) = self.volumes.as_ref() else {
+            self.flow.remove_all();
+            let mut count = 0;
+            for card in base
+                .iter()
+                .filter(|c| matches!(c.id, CardId::Mount(_)))
+                .chain(devices.iter().filter(|c| c.icon.starts_with("network-")))
+            {
+                self.flow.append(&build(card, &self.hooks));
+                count += 1;
+            }
+            self.count.set(count);
+            return;
+        };
+        let mut fixed = Vec::new();
+        let mut portable = Vec::new();
+        let mut root = None;
+        for card in devices.iter() {
+            if card.icon.starts_with("network-") {
+                continue;
+            }
+            if matches!(&card.id, CardId::Device {mountpoint: Some(path), ..} if path == Path::new("/"))
+            {
+                root.get_or_insert(card);
+            } else if card.icon == "drive-removable-media" || card.icon.starts_with("media-optical")
+            {
+                portable.push(card);
+            } else {
+                fixed.push(card);
+            }
         }
-        self.count.set(count);
+        if let Some(system) = root.or_else(|| {
+            base.iter()
+                .find(|c| matches!(&c.id, CardId::Local(path) if path == Path::new("/")))
+        }) {
+            fixed.insert(0, system);
+        }
+        internal.sync(&fixed, &self.hooks);
+        removable.sync(&portable, &self.hooks);
+        self.count.set(fixed.len() + portable.len());
     }
 
     /// What happens when a card is activated. The window navigates.
@@ -533,39 +733,11 @@ fn build(card: &Card, hooks: &Rc<Hooks>) -> gtk::FlowBoxChild {
         actions.set_menu_model(Some(&menu));
         body.append(&actions);
     }
-    let can_mount = card.state == Some("Not mounted");
-    if let CardId::Device { path, mountpoint } = &card.id
-        && hooks.on_device.borrow().is_some()
-        && (can_mount || mountpoint.is_some())
-        && mountpoint
-            .as_ref()
-            .is_none_or(|p| p.starts_with(paths::mount_root().join("devices")))
-    {
-        let button = gtk::Button::with_label(if mountpoint.is_some() {
-            "Eject"
-        } else {
-            "Mount"
-        });
-        let hooks = Rc::clone(hooks);
-        let path = path.clone();
-        let mountpoint = mountpoint.clone();
-        button.connect_clicked(move |_| {
-            if let Some(callback) = hooks.on_device.borrow().as_ref() {
-                callback(path.clone(), mountpoint.clone());
-            }
-        });
-        body.append(&button);
-    }
-
     let child = gtk::FlowBoxChild::new();
     child.set_widget_name(CARD);
     child.set_child(Some(&body));
     child.set_tooltip_text(Some(&card.detail));
-    child.set_sensitive(
-        card.can_open
-            || matches!(card.id, CardId::Mount(_))
-            || (matches!(card.id, CardId::Device { .. }) && can_mount),
-    );
+    child.set_sensitive(card.can_open || matches!(card.id, CardId::Mount(_)));
     // Same reason as the sidebar rows: the flow child is the thing a screen
     // reader lands on and activates, and a card whose name lives only on the
     // label inside it is an anonymous list item. The label property is the
@@ -769,7 +941,7 @@ mod tests {
             // Repainting replaces rather than accumulates: the set changes under a
             // view that stays open, and a card left behind would still be clickable.
             view.set_cards(&[card.clone(), card]);
-            assert_eq!(view.card_count(), 2);
+            assert_eq!(view.card_count(), 1, "only one system volume");
             view.set_cards(&[]);
             assert_eq!(view.card_count(), 0);
         });

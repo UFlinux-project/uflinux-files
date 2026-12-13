@@ -117,25 +117,19 @@ UFLinux has no udisks2. The alternative precedent in the distro is the
 `org.uflinux.Settings.System1` D-Bus helper, whose rule is "no shell commands and
 no arbitrary paths". The mount helper follows the same rule.
 
-`data/org.uflinux.files.mount.policy` registers one action,
-`org.uflinux.files.mount`, annotated with
-`org.freedesktop.policykit.exec.path` pointing at
-`/usr/libexec/uflinux-files-mount`. That annotation is what makes pkexec run
-*that* binary rather than whatever the caller names, so the action cannot be
-reused to run something else as root. One action covers mount and unmount:
-splitting them means a user allowed to attach a share can be refused when they
-try to leave, stranding a mountpoint until the next sweep.
+The policy matches the installed helper path and its first argument.
+Network mount, network unmount, device mount and device unmount each have
+their own action. For a manual NFS or SMB connection, Files asks
+`org.uflinux.Desktop.Authorization1.EnsureAuthorizationAgent` on the session
+bus to confirm that the desktop agent has registered. It then invokes
+`pkexec --disable-internal-agent` on the worker. The active user's network
+mount action requires `auth_self` on every connection. Saved SMB credentials
+are for the server and cannot satisfy this prompt.
 
-`data/50-uflinux-files.rules` narrows the action to the owner of a local seat.
-`allow_active` alone would nearly do it, but under greetd + cage whether the one
-session counts as *active* depends on how logind marked it, and a session that is
-local but not flagged active would get a prompt from an agent that belongs to
-the session being questioned — a failure that looks like a broken file manager
-rather than a polkit problem. Everything else falls through to `auth_admin`.
-
-Authorising the action grants no capability that FUSE does not already give the
-same user: they can already mount a share unprivileged with `sshfs` or `davfs2`.
-The action exists only so the two kernel filesystems can reach `mount(2)`.
+The seat rule allows an active local user to detach a managed share without
+authenticating again. It also covers the two local device actions. It never
+approves a new network mount. A failed or cancelled prompt leaves the share
+available for a manual retry.
 
 The helper's argv is fixed in shape and shared with the planner
 (`ufm_mount::plan::helper_argv`), so the two cannot drift:
@@ -149,15 +143,13 @@ shell. Every argument it passes on is built from its own literals, so the only
 arguments beginning with `-` are `-t` and `-o`; a source or an option list that
 starts with a dash is refused rather than re-read by `mount(8)` as a flag.
 
-The target has to be absolute, contain no `.` or `..`, not be a symlink, be a
-directory, be owned by the caller and be `0700`, and for a mount be empty. That
-stands in for "inside the mount root", which the helper cannot check: `pkexec`
-replaces the environment, so `$XDG_RUNTIME_DIR` — where the root is derived from
-— is not available to a root-run program. Ownership and mode say the same thing
-more directly: a directory somebody else owns, or one group can read, was not
-made by this file manager for this mount. The file manager creates the target at
-`0700` before asking, because creating it as root inside a location the user
-controls invites a race.
+Files prepares an empty, private directory under `/run/user/UID/ufm`.
+The helper derives the UID from `PKEXEC_UID` and checks the caller's ownership,
+permissions and directory path. The `devices` subdirectory is reserved for
+local volumes. The helper validates the options for each protocol and adds
+`nosuid,nodev`. On disconnect it compares the requested type, source and
+mount point with the kernel's entry. It never resets permissions on the
+mounted directory.
 
 `credentials=` is verified before `mount.cifs` sees it: absolute, owned by the
 caller, `0600`, and its contents are read once and discarded, so a file pointing
@@ -309,30 +301,19 @@ short-lived process rather than something to keep resident.
 
 What runs it is not this package's business, and the reason is worth recording
 here because it rules the obvious answer out. UFlinux 3 is OpenRC, greetd and
-labwc: there is no systemd in the image at all as init or userspace — the only
+pila: there is no systemd in the image at all as init or userspace — the only
 package with that name is `systemd-boot`, the EFI bootloader — so there is no
 user unit to drop in and `--connect-at-login` is not a `.service` waiting to be
 enabled. The hook that does exist is `/usr/libexec/uflinux-autostart`, the shell
-script the distro's own `uflinux` package runs once a labwc session is up; it is
+script the distro's own `uflinux` package runs once a pila session is up; it is
 the file that launches `uflinux-desktop --supervise` and the rest of the session,
 and it is the file a line calling this command would go into. That file is the
 distro's to ship, so this project ships the command and the answers, and not the
 trigger.
 
-The row is a label that says the opposite of the current answer ("Connect at
-Login" on a share that does not, "Do Not Connect at Login" on one that does)
-and an action that toggles, rather than a check button carrying a boolean. That
-keeps `panel::MenuRow` the same `{label, action, target}` triple it is for the
-other three rows, and the label is itself the feedback about what state the
-press found. `Runner::set_autostart` reports whether the answer *changed*, so the
-banner can distinguish "now it will" from "it already did".
-
-`--connect-at-login` is a separate mode from `--sweep-mounts`, and the two
-refuse to be combined in one invocation, because they do opposite things: one
-detaches what is dead, the other mounts what is wanted. Run sweep first and
-connect second and the second run finds clean mount points. It is a separate
-mode rather than a flag on sweep for the same reason — a session starter should
-not be able to ask for both at once and get an order nobody specified.
+The sidebar offers **Connect at Login** for protocols that can connect
+without polkit. Existing marks on NFS or SMB shares can be switched off.
+Run the sweep before the login command to clear stale mounts.
 
 The run asks nobody anything, since it happens before a window exists. Each
 marked share gets one of four answers, and two of them are not failures:
@@ -342,10 +323,8 @@ marked share gets one of four answers, and two of them are not failures:
 - `already` — the share was already connected, so nothing was run. Two windows,
   or a session starter and a late manual run, will both ask; the second should be
   a no-op and not a "device or resource busy" to interpret
-- `skipped` — nothing was attempted: the mount point is `Stale` (mounting over a
-  dead endpoint cannot work, and detaching it is sweep's job, which is why the
-  runs are separate), or the protocol takes a password that was never remembered
-  (`Runner::can_reconnect`, the same question the Reconnect row asks)
+- `skipped` — the mount point is stale, credentials are missing or an
+  NFS or SMB connection needs manual authorization
 - `failed` — the command ran and the kernel did not confirm a mount; the
   backend's reason is recorded in `last_error` beside the record, as it is for
   any other failure

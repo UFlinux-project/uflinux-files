@@ -133,8 +133,8 @@ pub struct Preferences {
     /// The switch lives here rather than only in the view so that a second window
     /// and the desktop provider can be told the same thing.
     pub thumbnails: bool,
-    /// Whether the selection inspector is requested in wide windows.
-    pub preview_visible: bool,
+    /// Reveal the selection inspector automatically when it fits.
+    pub automatic_preview: bool,
     pub preview_width_px: u32,
     pub sidebar_width_px: u32,
     pub panel_mode: PanelMode,
@@ -184,7 +184,7 @@ impl Default for Preferences {
             show_hidden: false,
             show_toolbar: true,
             thumbnails: true,
-            preview_visible: true,
+            automatic_preview: true,
             preview_width_px: 320,
             sidebar_width_px: 220,
             panel_mode: PanelMode::Visible,

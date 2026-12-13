@@ -135,6 +135,7 @@ impl Picker {
             let action = match key {
                 Key::Escape => {
                     if p.preview.is_collapsed() && p.preview.shows_sidebar() {
+                        p.inspector.manual.set(None);
                         p.preview.set_show_sidebar(false)
                     } else if p.split.is_collapsed() && p.split.shows_sidebar() {
                         p.split.set_show_sidebar(false)
@@ -229,13 +230,31 @@ impl Picker {
             }
             "grid" => self.view.set_mode(ViewMode::Grid),
             "list" => self.view.set_mode(ViewMode::List),
-            "preview" => self.preview.set_show_sidebar(!self.preview.shows_sidebar()),
+            "preview" => {
+                let show = !self.preview.shows_sidebar();
+                self.inspector.manual.set(Some(show));
+                if show && self.split.is_collapsed() {
+                    self.split.set_show_sidebar(false);
+                }
+                self.preview.set_show_sidebar(show);
+            }
             "expand" => self.expand(),
             "new-folder" => self.new_folder(),
             "confirm" => self.accept(),
             "properties" => {
                 if let [entry] = self.view.selected().as_slice() {
-                    super::super::props::show(self.window.upcast_ref(), &self.queue.handle(), entry)
+                    let weak = Rc::downgrade(self);
+                    super::super::props::show(
+                        self.window.upcast_ref(),
+                        &self.queue.handle(),
+                        entry,
+                        &self.thumbs,
+                        move |loc| {
+                            if let Some(p) = weak.upgrade() {
+                                p.visit(loc, true);
+                            }
+                        },
+                    )
                 }
             }
             "copy-location" => {
@@ -344,6 +363,19 @@ impl Picker {
             }
         }
         self.popup.show_model(self.window.upcast_ref(), &menu, spot);
+    }
+
+    pub(super) fn sync_preview(&self) {
+        let show =
+            self.view.selected_count() > 0
+                && self.inspector.manual.get().unwrap_or_else(|| {
+                    self.inspector.auto_enabled() && !self.preview.is_collapsed()
+                });
+        if self.inspector.expanded.get() || self.preview.shows_sidebar() == show {
+            self.refresh_preview();
+        } else {
+            self.preview.set_show_sidebar(show);
+        }
     }
 
     pub(super) fn refresh_preview(&self) {

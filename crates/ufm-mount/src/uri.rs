@@ -146,6 +146,12 @@ impl Protocol {
         }
     }
 
+    /// Attaching a kernel share requires an interactive desktop prompt.
+    #[must_use]
+    pub const fn requires_authorization(self) -> bool {
+        matches!(self, Self::Nfs | Self::Smb)
+    }
+
     /// Whether a password is meaningful. SFTP authenticates with a key or the
     /// agent, and NFS with the client's identity.
     #[must_use]

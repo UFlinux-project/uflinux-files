@@ -133,15 +133,16 @@ impl Status {
             // The page's title is the whole message, so it is the same string the
             // status bar gets. StatusPage wraps and centres it for us.
             page.set_title(&text);
-            let action = if text == "Empty folder" {
-                Some(("New Folder", "win.new-folder"))
-            } else if text.starts_with("No matches") {
+            // The empty illustration passes pointer events to the underlying
+            // folder. Actionable error/search pages still handle button clicks.
+            let action = if text.starts_with("No matches") {
                 Some(("Clear Search", "win.clear-search"))
             } else if text.starts_with("Could not load") {
                 Some(("Retry", "win.refresh"))
             } else {
                 None
             };
+            page.set_can_target(action.is_some());
             button.set_visible(action.is_some());
             if let Some((label, action)) = action {
                 button.set_label(label);

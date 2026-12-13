@@ -1,6 +1,6 @@
 //! New documents from templates and archives from a file selection.
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Read, Write};
 use std::os::unix::ffi::OsStrExt;
@@ -110,12 +110,93 @@ pub(super) fn templates_root() -> Option<PathBuf> {
     (root.is_absolute() && root != paths::home()).then_some(root)
 }
 
+// A menu already on screen owns an immutable snapshot. Invalidation only
+// replaces the snapshot used by subsequent openings.
+#[derive(Default)]
+pub(super) struct Templates {
+    menu: RefCell<Option<gio::Menu>>,
+    monitors: RefCell<Vec<gio::FileMonitor>>,
+    loading: Cell<bool>,
+    dirty: Cell<bool>,
+    hidden: Cell<Option<bool>>,
+}
+
+impl Templates {
+    pub(super) fn prepare(self: &Rc<Self>, hidden: bool) {
+        if self.hidden.replace(Some(hidden)) == Some(hidden) && !self.dirty.get() {
+            return;
+        }
+        self.dirty.set(true);
+        if self.loading.replace(true) {
+            return;
+        }
+        let weak = Rc::downgrade(self);
+        gtk::glib::spawn_future_local(async move {
+            while let Some(cache) = weak.upgrade() {
+                let hidden = cache.hidden.get().unwrap_or_default();
+                cache.dirty.set(false);
+                let result = gio::spawn_blocking(move || {
+                    let root = templates_root()?;
+                    let mut dirs = Vec::new();
+                    let items = scan_templates(&root, hidden, 0, &mut dirs);
+                    Some((items, dirs))
+                })
+                .await;
+                if cache.dirty.get() {
+                    continue;
+                }
+                cache.monitors.borrow_mut().clear();
+                cache.menu.take();
+                if let Ok(Some((items, dirs))) = result {
+                    if !items.is_empty() {
+                        cache.menu.replace(Some(template_menu(&items)));
+                    }
+                    for path in dirs {
+                        if let Ok(monitor) = gio::File::for_path(path).monitor_directory(
+                            gio::FileMonitorFlags::NONE,
+                            None::<&gio::Cancellable>,
+                        ) {
+                            let weak = weak.clone();
+                            monitor.connect_changed(move |_, _, _, _| {
+                                if let Some(cache) = weak.upgrade() {
+                                    cache.dirty.set(true);
+                                    cache.prepare(cache.hidden.get().unwrap_or_default());
+                                }
+                            });
+                            cache.monitors.borrow_mut().push(monitor);
+                        }
+                    }
+                }
+                cache.loading.set(false);
+                break;
+            }
+        });
+    }
+
+    pub(super) fn snapshot(&self) -> Option<gio::Menu> {
+        self.menu.borrow().clone()
+    }
+}
+
 pub(super) enum Template {
     File(String, PathBuf),
     Folder(String, Vec<Template>),
 }
 
-pub(super) fn templates(dir: &Path, show_hidden: bool, depth: u8) -> Vec<Template> {
+#[cfg(test)]
+fn templates(dir: &Path, show_hidden: bool, depth: u8) -> Vec<Template> {
+    scan_templates(dir, show_hidden, depth, &mut Vec::new())
+}
+
+fn scan_templates(
+    dir: &Path,
+    show_hidden: bool,
+    depth: u8,
+    dirs: &mut Vec<PathBuf>,
+) -> Vec<Template> {
+    if dirs.len() < 64 {
+        dirs.push(dir.to_owned());
+    }
     let Ok(entries) = fs::read_dir(dir) else {
         return Vec::new();
     };
@@ -142,7 +223,7 @@ pub(super) fn templates(dir: &Path, show_hidden: bool, depth: u8) -> Vec<Templat
             if kind.is_file() {
                 Some(Template::File(name, path))
             } else if kind.is_dir() && depth < 5 {
-                let children = templates(&path, show_hidden, depth + 1);
+                let children = scan_templates(&path, show_hidden, depth + 1, dirs);
                 (!children.is_empty()).then_some(Template::Folder(name, children))
             } else {
                 None

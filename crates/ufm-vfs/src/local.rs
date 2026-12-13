@@ -67,6 +67,12 @@ impl LocalReader {
         self.fsinfo.hints(path)
     }
 
+    /// Capacity already collected by a worker, without touching a remote mount.
+    #[must_use]
+    pub fn cached_mount(&self, path: &Path) -> Option<FsHints> {
+        self.fsinfo.cached_mount(path)
+    }
+
     /// Forget what is cached about one folder: its own listing, the listings of
     /// its parents, and the listings below it.
     ///
