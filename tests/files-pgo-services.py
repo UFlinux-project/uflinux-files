@@ -117,22 +117,27 @@ def serve(binary, root, workload):
                     process.wait()
 
 
-def mount(binary, root):
-    if os.geteuid() == 0:
+def mount(binary, _root):
+    uid = os.geteuid()
+    if uid == 0:
         raise RuntimeError('mount training must run as an ordinary user')
-    target = root / 'mountpoint'
-    target.mkdir(mode=0o700)
+
     def run(args, expected):
         result = subprocess.run([binary, *args], capture_output=True, text=True, timeout=10)
         assert result.returncode == expected, (args, result.returncode, result.stderr)
+
     run(['--help'], 0)
     run([], 2)
-    for kind, source in [('nfs', 'localhost:/training'), ('cifs', '//localhost/training')]:
-        args = ['unmount', '--type', kind, '--source', source, '--target', str(target), '--options', '']
-        run(args, 0)  # Absent mount: validates everything without executing umount.
-        run(args[:-1] + ['password=forbidden'], 2)
-        run(args + ['--type', kind], 2)
-        run(['mount', '--type', kind, '--source', '-invalid', '--target', str(target), '--options', ''], 2)
+    # The helper resolves the caller's mount root independently of XDG_RUNTIME_DIR.
+    mount_root = Path('/run/user') / str(uid) / 'ufm'
+    mount_root.mkdir(mode=0o700, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='pgo-', dir=mount_root) as target:
+        for kind, source in [('nfs', 'localhost:/training'), ('cifs', '//localhost/training')]:
+            args = ['unmount', '--type', kind, '--source', source, '--target', target, '--options', '']
+            run(args, 0)  # Absent mount: validates everything without executing umount.
+            run(args[:-1] + ['password=forbidden'], 2)
+            run(args + ['--type', kind], 2)
+            run(['mount', '--type', kind, '--source', '-invalid', '--target', target, '--options', ''], 2)
     run(['device-mount'], 2)
 
 
