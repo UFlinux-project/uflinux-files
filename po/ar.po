@@ -38,108 +38,130 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — تصفح الملفات والأرشيفات ومشاركات الشبكة\n"
+"\n"
+"طريقة الاستخدام:\n"
+"  uflinux-files [PATH|URL ...]          افتح نافذة، تبويبًا واحدًا لكل موقع\n"
+"  uflinux-files --sweep-mounts          تنظيف التركيبات المعطلة والملفات المتبقية\n"
+"  uflinux-files --connect-at-login      تركيب المشاركات المحددة للاتصال عند تسجيل الدخول\n"
+"  uflinux-files --desktop-icons         رسم سطح المكتب، إذا لم يكن هناك shell يرسمه\n"
+"  uflinux-files --version\n"
+"\n"
+"خيارات --sweep-mounts:\n"
+"  --idle-after SECONDS   افصل أيضًا عن المشاركات غير المستخدمة منذ هذه المدة على الأقل\n"
+"  --json                 أبلغ عما تم إنجازه ككائن JSON واحد\n"
+"\n"
+"خيارات --connect-at-login:\n"
+"  --json                 أبلغ عما تم محاولة إنجازه ككائن JSON واحد\n"
+"\n"
+"خيارات أخرى:\n"
+"  --new-window           افتح نافذة جديدة بدلاً من التركيز على نافذة مفتوحة\n"
+"  -h, --help             اعرض هذا النص\n"
+"  --version              اطبع الإصدار\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "حافلة جلسة سطح المكتب غير متاحة. سجّل الدخول مرة أخرى."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"وكيل المصادقة لسطح المكتب غير متاح. تحقق من أن UFlinux Desktop قيد التشغيل "
+"وحاول مرة أخرى."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "هناك عملية شبكة أخرى قيد التنفيذ. حاول مرة أخرى بعد قليل."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} مُركَّب بالفعل. اقطع الاتصال به أولاً."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "هذه المشاركة غير متصلة."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} غير متصل."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} ما زال مُركَّبًا لأنه قيد الاستخدام."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "لم تعد هذه المشاركة مدرجة."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} كان متصلاً بالفعل."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
+msgstr "{share} مُركَّب لكن لا يوجد رد هناك، لذا نظّفه أولاً."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} يحتاج إلى كلمة سر لم يتم تذكرها قط."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} يحتاج إلى مصادقة سطح المكتب. أعد الاتصال من الشبكة."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} ما زال متصلاً. اقطع الاتصال به أولاً."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "المشاركة ما زالت مُركَّبة."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} لم يعد مدرجًا."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
+msgstr "تعذر قراءة مجلد الخادوم. تحقق من العنوان وتسجيل الدخول والصلاحيات."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} مُركَّب لكنه غير مستجيب."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "لم يتم تركيب {share}."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "تعذّر تجهيز كلمة سر الخادوم."
 
 msgid "A password is required."
-msgstr ""
+msgstr "تُطلب كلمة سر."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "طريقة المصادقة غير مدعومة."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} متصل."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "تعذّرت قراءة ملفات الحافظة."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "لا يمكن بدء قارئ."
 
 msgid "Read-only"
-msgstr ""
+msgstr "قراءة فقط"
 
 msgid "Format…"
-msgstr ""
+msgstr "هيّء…"
 
 msgid "Mount"
-msgstr ""
+msgstr "ركّب"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "المجلدات المفضّلة"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "اتصل بخادوم…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -154,27 +176,27 @@ msgid "Disconnect"
 msgstr "اقطع الاتصال"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "أعد الاتصال"
 
 msgid "Forget"
-msgstr ""
+msgstr "انسَ"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "استبدل الملف في المجلد فقط إذا كان الملف الذي تنسخه أحدث."
 
 msgid "Server type"
-msgstr ""
+msgstr "نوع الخادوم"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "كلمة السر"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "استخدم اتصالاً آمنًا"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "تذكّر هذه كلمة السر"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -189,127 +211,127 @@ msgid "Connect to Server"
 msgstr "اتصل بخادوم"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "جارٍ الاتصال… Enter كلمة سر حسابك المحلي عند الطلب."
 
 msgid "Connecting…"
 msgstr "جارٍ الاتصال…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "توقّف عامل الاتصال. حاول مرة أخرى."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "هيّء"
 
 msgid "Unmount"
-msgstr ""
+msgstr "فصل"
 
 msgid "Eject"
-msgstr ""
+msgstr "إخراج"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "الخصائص"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "تعذّر فتح أقراص GNOME."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "تغيّر القرص أو لم يعد متاحًا."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
-msgstr ""
+msgstr "يشارك هذا القرص الطاقة مع أقراص أخرى. افصل أحجامه بشكل منفصل."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "لا يمكن إخراج هذا القرص. افصل أحجامه بشكل منفصل."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "تعذّر فصل الحجم."
 
 msgid "Open With"
-msgstr ""
+msgstr "افتح بـ"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "لا يوجد تطبيق مسجّل لهذا الملف."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "لا يوجد ما يُلصق."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "يُطلب اسم."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "عنصر {count}"
+msgstr[1] "عنصران {count}"
+msgstr[2] "عناصر {count}"
+msgstr[3] "عنصرًا {count}"
+msgstr[4] "عنصرًا {count}"
+msgstr[5] "عنصرًا {count}"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "إعادة الاتصال…"
 
 msgid "File name"
-msgstr ""
+msgstr "اسم الملف"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "أ_لغِ"
 
 msgid "Folder location"
-msgstr ""
+msgstr "موقع المجلد"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "ابحث في هذا المجلد"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "عرض وفرز"
 
 msgid "File _name"
-msgstr ""
+msgstr "اسم _الملف"
 
 msgid "File type"
-msgstr ""
+msgstr "نوع الملف"
 
 msgid "Options"
-msgstr ""
+msgstr "خيارات"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "اختر اسم ملف أو مجلدًا مختلفًا"
 
 msgid "Folder name"
-msgstr ""
+msgstr "اسم المجلد"
 
 msgid "Create"
-msgstr ""
+msgstr "أنشئ"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "تعذّر إنشاء المجلد"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "استبدل"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Enter مسار مطلق أو URI لملف محلي"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "اختر مجلدًا محليًا أو وحدة تخزين متصلة"
 
 msgid "Loading…"
-msgstr ""
+msgstr "جارٍ التحميل…"
 
 msgid "Folder unavailable"
 msgstr "المجلد غير متاح"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "افتح في الطرفية"
 
 msgid "No visible items"
-msgstr ""
+msgstr "لا توجد عناصر مرئية"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -320,16 +342,16 @@ msgid "Contents"
 msgstr "المحتويات"
 
 msgid "Reading…"
-msgstr ""
+msgstr "جارٍ القراءة…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "شغّل المعاينة"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "لا يمكن تشغيل هذا الوسائط هنا."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "انسخ الموقع"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -340,63 +362,64 @@ msgid "Permissions"
 msgstr "التصاريح"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "لم يتمكّن من قراءة أي شيء"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "ابحث في الملفات والتطبيقات"
 
 msgid "Where to look"
-msgstr ""
+msgstr "مكان البحث"
 
 msgid "Search scope"
-msgstr ""
+msgstr "نطاق البحث"
 
 msgid "Load More"
-msgstr ""
+msgstr "حمّل المزيد"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "يبحث…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "هذا البحث طويل جدًا بحيث لا يمكن إرساله."
 
 msgid "No matches"
-msgstr ""
+msgstr "لا توجد تطابقات"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"لم يبدأ البحث. ابدأ uflinux-searchd، أو سجّل الخروج ثم الدخول مرة أخرى."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "استغرق البحث وقتًا طويلاً للرد. حاول مرة أخرى."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "جارٍ إعادة بناء الفهرس. حاول مرة أخرى بعد لحظات."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "هناك تطابقات كثيرة جدًا لعرضها دفعة واحدة. ضيّق نطاق البحث."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "رفض فهرس البحث هذا الاستعلام."
 
 msgid "Files"
-msgstr ""
+msgstr "الملفات"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "إلغاء النقل"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "سرعة النقل مع مرور الوقت، الأحدث على اليمين"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "الاسم"
 
 msgid "Items left"
-msgstr ""
+msgstr "العناصر المتبقية"
 
 msgid "Time left"
-msgstr ""
+msgstr "الوقت المتبقي"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -407,123 +430,123 @@ msgid "To"
 msgstr "إلى"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "تفاصيل أقل"
 
 msgid "More Details"
-msgstr ""
+msgstr "تفاصيل أكثر"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
 msgstr "استكمل"
 
 msgid "Pause"
-msgstr ""
+msgstr "إيقاف مؤقت"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "سرعة النقل"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "جارٍ قياس السرعة…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% c مكتمل"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "أُلغِيَ"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "مكتمل جزئيًا"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "فشل النقل"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "جارٍ الإلغاء…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "أُلبِث"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "جارٍ التحضير…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "متوقف مؤقتًا · {percent}% c مكتمل"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% c مكتمل"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "متوقف مؤقتًا · تم كتابة {written}"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} حتى الآن"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "عمليات الملفات"
 
 msgid "Pause All"
-msgstr ""
+msgstr "إيقاف الكل مؤقتًا"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "إلغاء الكل"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "إظهار تفاصيل النقل"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "تم إيقاف التراجع"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "مجلد فارغ"
 
 msgid "Columns"
-msgstr ""
+msgstr "الأعمدة"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "استعادة المحدد"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "إفراغ سلة المهملات…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "القائمة الرئيسية"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "تعذر بدء تحميل هذا المجموعة."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "سلة المهملات فارغة"
 
 msgid "No recent files"
 msgstr "لا توجد ملفات حديثة"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "لا توجد عناصر مميزة بعد"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} غير متاح"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "تعذر تحميل هذا الموقع. اضغط F5 لإعادة المحاولة."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "استعد هذا العنصر من سلة المهملات قبل فتحه."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "تبديل الشريط الجانبي (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "إظهار جميع الألسنة"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -534,22 +557,22 @@ msgid "Forward"
 msgstr "إلى الأمام"
 
 msgid "Main menu"
-msgstr ""
+msgstr "القائمة الرئيسية"
 
 msgid "View and sort"
-msgstr ""
+msgstr "عرض وفرز"
 
 msgid "Search files"
-msgstr ""
+msgstr "البحث عن الملفات"
 
 msgid "Address"
-msgstr ""
+msgstr "العنوان"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "تصفية الأسماء في هذا المجلد"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "لا توجد تطابقات. امسح البحث لإظهار جميع العناصر."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -564,20 +587,20 @@ msgid "Sidebar"
 msgstr "الشريط الجانبي"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "معاينة تلقائية"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
 msgstr "مجلّد جديد"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "إظهار الملفات المخفية"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "معاينات الصور"
 
 msgid "New window"
-msgstr ""
+msgstr "نافذة جديدة"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -588,46 +611,46 @@ msgid "Type"
 msgstr "النوع"
 
 msgid "Date modified"
-msgstr ""
+msgstr "تاريخ التعديل"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "ترتيب عكسي"
 
 msgid "View"
-msgstr ""
+msgstr "عرض"
 
 msgid "Sort By"
-msgstr ""
+msgstr "فرز حسب"
 
 msgid "This volume cannot be opened."
-msgstr ""
+msgstr "لا يمكن فتح هذا القرص."
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "تم إخراج القرص."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "فشل تشغيل القرص."
 
 msgid "The mount point is in use."
-msgstr ""
+msgstr "نقطة التركيب قيد الاستخدام."
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "تم تركيب الوحدة"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "الوحدة آمنة للإزالة"
 
 msgid "Could not change the volume mount"
-msgstr ""
+msgstr "تعذر تغيير تركيب الوحدة"
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "اقطع الاتصال بالمشاركة القديمة قبل إعادة الاتصال."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "تعذر حفظ تفضيل تسجيل الدخول. حاول مرة أخرى بعد قليل."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "لا يمكن إسقاط سوى الملفات المحلية والمشاركات المركبة."
 
 msgid "Could not read the dropped files."
 msgstr "تعذّرت قراءة الملفات المُفلَتة."
@@ -643,76 +666,155 @@ msgstr "أُضيفت علامة مرجعية إلى {name}"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "هل تريد حذف {count} عنصر نهائيًا؟"
+msgstr[1] "هل تريد حذف {count} عنصر نهائيًا؟"
+msgstr[2] "هل تريد حذف {count} عنصرين نهائيًا؟"
+msgstr[3] "هل تريد حذف {count} عناصر نهائيًا؟"
+msgstr[4] "هل تريد حذف {count} عنصرًا نهائيًا؟"
+msgstr[5] "هل تريد حذف {count} عنصر نهائيًا؟"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "لا يمكن استعادة هذه العناصر من سلة المهملات."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "حذف نهائي"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "يُطلب أمر rar لإنشاء أرشيفات RAR."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "هذا المجلد غير متاح."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "تعذر فتح الطرفية."
 
 msgid "Send via Bluetooth…"
 msgstr "أرسل عبر بلوتوث…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "المجلدات الأم"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "تجاهل"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "تبويب جديد (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "مدير الملفات"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "تصفح الملفات والأرشيفات ومشاركات الشبكة"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "مجلد;مدير;استكشاف;قرص;مستند;أرشيف;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "نافذة جديدة"
 
 msgid "My Computer"
-msgstr ""
+msgstr "حاسوبي"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "اتصل بمشترك شبكة"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "أدخل كلمة مرور حسابك المحلي للاتصال بالمجلد المشترك على الشبكة."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "اقطع الاتصال بمشترك شبكة مُدار"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "اقطع الاتصال بمشترك شبكة مُدار."
 
 msgid "Mount a local volume"
-msgstr ""
+msgstr "ركّب وحدة تخزين محلية"
 
 msgid "Mount a local volume."
-msgstr ""
+msgstr "ركّب وحدة تخزين محلية."
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "فكّ تركيب وحدة تخزين محلية بأمان"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "فكّ تركيب وحدة تخزين محلية بأمان."
+
+
+msgid "Rename"
+msgstr "إعادة تسمية"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Save or cancel the current edit first."
+msgstr "احفظ التعديل الحالي أولاً أو ألغِه."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "وضع المسؤول يدعم المجلدات المحلية فقط."
+
+msgid "Working…"
+msgstr "جارٍ التشغيل…"
+
+msgid "Could not complete the operation"
+msgstr "تعذّر إتمام العملية"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "اتصال المسؤول قد أُغلق. اخرج وحاول مرة أخرى."
+
+msgid "Select a file or folder first."
+msgstr "حدد ملفًا أو مجلدًا أولاً."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "هل تريد حذف {path} نهائيًا وكل محتوياته؟"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "أدخل مسار الوجهة الكامل، بما في ذلك الاسم الجديد."
+
+msgid "Invalid name or path"
+msgstr "اسم أو مسار غير صالح"
+
+msgid "Paired tab"
+msgstr "تبويب مقترن"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "سجّل الدخول لإدارة الملفات المحمية في هذا التبويب."
+
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} الحجم"
+
+msgid "Enter Administrator Mode"
+msgstr "الدخول إلى وضع المسؤول"
+
+msgid "Administrator Mode"
+msgstr "وضع المسؤول"
+
+msgid "Exit"
+msgstr "الخروج"
+
+msgid "Exit Administrator Mode"
+msgstr "الخروج من وضع المسؤول"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "تم إلغاء مصادقة المسؤول أو فشلت."
+
+msgid "Absolute path"
+msgstr "المسار المطلق"
+
+msgid "Parent Folder"
+msgstr "المجلد الأب"
+
+msgid "Reload"
+msgstr "إعادة التحميل"
+
+msgid "New File"
+msgstr "ملف جديد"
+
+msgid "Copy To…"
+msgstr "نسخ إلى…"
+
+msgid "Move To…"
+msgstr "نقل إلى…"

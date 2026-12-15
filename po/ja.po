@@ -37,108 +37,128 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — ファイル、アーカイブ、ネットワーク共有を閲覧します\n"
+"\n"
+"使用方法:\n"
+"  uflinux-files [PATH|URL ...]          ウィンドウを開き、各場所ごとにタブを作成します\n"
+"  uflinux-files --sweep-mounts          無効なマウントと残存ファイルをクリーンアップします\n"
+"  uflinux-files --connect-at-login      ログイン時に接続とマークされた共有をマウントします\n"
+"  uflinux-files --desktop-icons         シェルが描画していない場合、デスクトップを描画します\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts のオプション:\n"
+"  --idle-after SECONDS   この時間以上未使用の共有も切り離します\n"
+"  --json                 実行内容を1つのJSONオブジェクトとして報告します\n"
+"\n"
+"--connect-at-login のオプション:\n"
+"  --json                 試行内容を1つのJSONオブジェクトとして報告します\n"
+"\n"
+"その他のオプション:\n"
+"  --new-window           既存のウィンドウにフォーカスする代わりに新しいウィンドウを開きます\n"
+"  -h, --help             このテキストを表示します\n"
+"  --version              バージョンを表示します\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "デスクトップセッションバスが利用できません。再度サインインしてください。"
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
-msgstr ""
+msgstr "デスクトップ認証エージェントが利用できません。UFlinux Desktop が実行されていることを確認して、もう一度お試しください。"
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "別のネットワーク操作が進行中です。しばらくしてからもう一度お試しください。"
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} は既にマウントされています。先に切断してください。"
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "その共有は接続されていません。"
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} は切断されました。"
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} は使用中のため、まだマウントされています。"
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "その共有はリストに表示されなくなりました。"
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} は既に接続されていました。"
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
+msgstr "{share} はマウントされていますが、応答がないため、先にクリーンアップしてください。"
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} には、以前に記憶されたことのないパスワードが必要です。"
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} にはデスクトップ認証が必要です。ネットワークから再接続してください。"
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} はまだ接続されています。先に切断してください。"
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "その共有はまだマウントされています。"
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} はリストに表示されなくなりました。"
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
+msgstr "サーバーフォルダーを読み取れません。アドレス、ログイン情報、権限を確認してください。"
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} はマウントされていますが、応答がありません。"
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} はマウントされませんでした。"
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "サーバーパスワードを準備できませんでした。"
 
 msgid "A password is required."
-msgstr ""
+msgstr "パスワードが必要です。"
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "サポートされていない認証方法です。"
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} が接続されています。"
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "クリップボードのファイルを読み取れませんでした。"
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "リーダーを開始できません。"
 
 msgid "Read-only"
-msgstr ""
+msgstr "読み取り専用"
 
 msgid "Format…"
-msgstr ""
+msgstr "書式…"
 
 msgid "Mount"
-msgstr ""
+msgstr "マウント"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "優先フォルダー"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "サーバーへ接続…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -152,27 +172,27 @@ msgid "Disconnect"
 msgstr "切断"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "再接続"
 
 msgid "Forget"
-msgstr ""
+msgstr "削除"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "コピーしている方が新しい場合のみ、フォルダー内のファイルを置き換えます。"
 
 msgid "Server type"
-msgstr ""
+msgstr "サーバーの種類"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "パスワード"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "安全な接続を使用する"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "このパスワードを記憶する"
 
 msgid "Cancel"
 msgstr "キャンセル"
@@ -186,92 +206,92 @@ msgid "Connect to Server"
 msgstr "サーバーへ接続"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "接続中… 求められたら、ローカルアカウントのパスワードを入力してください。"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "接続中…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "接続ワーカーが停止しました。もう一度お試しください。"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "書式"
 
 msgid "Unmount"
-msgstr ""
+msgstr "アンマウント"
 
 msgid "Eject"
-msgstr ""
+msgstr "取り出し"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "プロパティ"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME ディスクを開けませんでした。"
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "ドライブが変更されたか、利用できなくなりました。"
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
-msgstr ""
+msgstr "このドライブは他のドライブと電力を共有しています。そのボリュームを個別にアンマウントしてください。"
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "このドライブは取り出せません。そのボリュームを個別にアンマウントしてください。"
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "ボリュームをアンマウントできませんでした。"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "開くアプリを選択"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "このファイル用にアプリケーションが登録されていません。"
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "貼り付け可能なものはありません。"
 
 msgid "A name is needed."
-msgstr ""
+msgstr "名前が必要です。"
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
+msgstr[0] "{count} 項目"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "再接続…"
 
 msgid "File name"
-msgstr ""
+msgstr "ファイル名"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "キャンセル(_C)"
 
 msgid "Folder location"
-msgstr ""
+msgstr "フォルダーの場所"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "このフォルダーを検索"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "表示と並び替え"
 
 msgid "File _name"
-msgstr ""
+msgstr "ファイル_名"
 
 msgid "File type"
-msgstr ""
+msgstr "ファイルの種類"
 
 msgid "Options"
-msgstr ""
+msgstr "オプション"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "別のファイル名またはフォルダーを選択"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
@@ -281,29 +301,29 @@ msgid "Create"
 msgstr "作成(_R)"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "フォルダーを作成できませんでした"
 
 msgid "Replace"
-msgstr ""
+msgstr "上書き"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Enter 絶対パスまたはローカルファイルURI"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "ローカルフォルダーまたは接続されたドライブを選択"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "読み込み中…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "フォルダーが利用できません"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "ターミナルで開く"
 
 msgid "No visible items"
-msgstr ""
+msgstr "表示可能な項目がありません"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -314,82 +334,82 @@ msgid "Contents"
 msgstr "内容"
 
 msgid "Reading…"
-msgstr ""
+msgstr "読み込み中…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "プレビューを再生"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "このメディアはここで再生できません。"
 
 msgid "Copy Location"
-msgstr ""
+msgstr "場所をコピー"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
 msgstr "親フォルダーを開く"
 
 msgid "Permissions"
-msgstr ""
+msgstr "権限"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "読み取れるものがありません"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "ファイルとアプリを検索"
 
 msgid "Where to look"
-msgstr ""
+msgstr "検索対象"
 
 msgid "Search scope"
-msgstr ""
+msgstr "検索範囲"
 
 msgid "Load More"
-msgstr ""
+msgstr "さらに読み込む"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "検索中…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "その検索は送信するには長すぎます。"
 
 msgid "No matches"
-msgstr ""
+msgstr "一致なし"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
+msgstr "検索が実行されていません。uflinux-searchd を開始するか、ログアウトして再度ログインしてください。"
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "検索の応答に時間がかかりすぎました。もう一度お試しください。"
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "インデックスの再構築中です。しばらくしてからもう一度お試しください。"
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "一度に表示できる一致数が多すぎます。検索を絞り込んでください。"
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "検索インデックスがこのクエリを拒否しました。"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "ファイル"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "転送をキャンセル"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "時間経過による転送速度（右が最新）"
 
 msgid "Name"
 msgstr "名前"
 
 msgid "Items left"
-msgstr ""
+msgstr "残り項目数"
 
 msgid "Time left"
-msgstr ""
+msgstr "残り時間"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -400,10 +420,10 @@ msgid "To"
 msgstr "終了"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "詳細を減らす"
 
 msgid "More Details"
-msgstr ""
+msgstr "詳細を増やす"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -414,110 +434,110 @@ msgid "Pause"
 msgstr "一時停止"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "転送速度"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "速度を測定中…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% c完了"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "キャンセルしました"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "部分的に完了"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "転送に失敗しました"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "キャンセル中…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "一時停止"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "準備中…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "一時停止中 · {percent}% c完了"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% c完了"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "一時停止中 · {written} 書き込み済み"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} まで"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "ファイルの操作"
 
 msgid "Pause All"
-msgstr ""
+msgstr "すべて一時停止"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "すべてキャンセル"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "転送の詳細を表示"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "元に戻す処理を停止しました"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "空のフォルダー"
 
 msgid "Columns"
-msgstr ""
+msgstr "列"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "選択した項目を復元"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "ゴミ箱を空にする…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "メインメニュー"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "このコレクションの読み込みを開始できませんでした。"
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "ゴミ箱は空です"
 
 msgid "No recent files"
-msgstr ""
+msgstr "最近のファイルはありません"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "まだスター付きの項目はありません"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} 利用不可"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "この場所を読み込めませんでした。F5 キーを押して再試行してください。"
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "開く前に、この項目をゴミ箱から復元してください。"
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "サイドバーの表示を切り替え (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "すべてのタブを表示"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -528,23 +548,23 @@ msgid "Forward"
 msgstr "進む"
 
 msgid "Main menu"
-msgstr ""
+msgstr "メインメニュー"
 
 msgid "View and sort"
-msgstr ""
+msgstr "表示と並べ替え"
 
 msgid "Search files"
-msgstr ""
+msgstr "ファイルを検索"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "アドレス"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "このフォルダー内の名前を絞り込む"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "一致する項目がありません。検索をクリアしてすべての項目を表示します。"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -559,7 +579,7 @@ msgid "Sidebar"
 msgstr "サイドバー"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "自動プレビュー"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -570,140 +590,219 @@ msgid "Show hidden files"
 msgstr "隠しファイルを表示する"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "画像のプレビュー"
 
 msgid "New window"
-msgstr ""
+msgstr "新しいウィンドウ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
 msgstr "サイズ"
 
 msgid "Type"
-msgstr ""
+msgstr "種類"
 
 msgid "Date modified"
-msgstr ""
+msgstr "変更日"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "逆順"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "ビュー"
 
 msgid "Sort By"
-msgstr ""
+msgstr "並べ替え"
 
 msgid "This volume cannot be opened."
-msgstr ""
+msgstr "このボリュームを開くことができません。"
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "ドライブが取り出されました。"
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "ドライブの操作に失敗しました。"
 
 msgid "The mount point is in use."
-msgstr ""
+msgstr "マウントポイントが使用中です。"
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "ボリュームがマウントされました"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "ボリュームの取り外しが安全です"
 
 msgid "Could not change the volume mount"
-msgstr ""
+msgstr "ボリュームのマウントを変更できませんでした"
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "再接続する前に、古い共有を切断してください。"
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "ログイン設定を保存できませんでした。しばらくしてからもう一度お試しください。"
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "ローカルファイルとマウントされた共有のみをドロップできます。"
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "ドロップされたファイルを読み取れませんでした。"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "{name} のブックマークを削除しました"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "{name} をブックマークしました"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
+msgstr[0] "{count} 項目を完全に削除しますか？"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "これらの項目はゴミ箱から復元できません。"
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "完全に削除"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR アーカイブの作成には rar コマンドが必要です。"
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "このフォルダーは利用できません。"
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "ターミナルを開けませんでした。"
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Bluetooth で送信…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "親フォルダー"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Dismiss"
 msgstr "消す"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "新しいタブ (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "ファイルマネージャー"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "ファイル、アーカイブ、ネットワーク共有を閲覧"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "フォルダー;管理;参照;ディスク;文書;アーカイブ;"
 
 msgid "New Window"
-msgstr ""
+msgstr "新しいウィンドウ"
 
 msgid "My Computer"
-msgstr ""
+msgstr "マイコンピュータ"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "ネットワーク共有に接続"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "Enter ローカルアカウントのパスワードを入力して、ネットワーク共有に接続します。"
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "管理対象のネットワーク共有を切断"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "管理対象のネットワーク共有を切断します。"
 
 msgid "Mount a local volume"
-msgstr ""
+msgstr "ローカルボリュームのマウント"
 
 msgid "Mount a local volume."
-msgstr ""
+msgstr "ローカルボリュームのマウントします。"
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "ローカルボリュームの安全なアンマウント"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "ローカルボリュームを安全にアンマウントします。"
+
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "Save"
+msgstr "保存(_S)"
+
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} ボリューム"
+
+msgid "Enter Administrator Mode"
+msgstr "管理者モードに入る"
+
+msgid "Administrator Mode"
+msgstr "管理者モード"
+
+msgid "Exit"
+msgstr "終了"
+
+msgid "Exit Administrator Mode"
+msgstr "管理者モードを終了"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "管理者認証がキャンセルされたか、失敗しました。"
+
+msgid "Absolute path"
+msgstr "アブソリュートパス"
+
+msgid "Parent Folder"
+msgstr "親フォルダー"
+
+msgid "Reload"
+msgstr "再読み込み"
+
+msgid "New File"
+msgstr "新規ファイル"
+
+msgid "Copy To…"
+msgstr "〜にコピー"
+
+msgid "Move To…"
+msgstr "〜に移動"
+
+msgid "Save or cancel the current edit first."
+msgstr "まず現在の編集を保存するかキャンセルしてください。"
+
+msgid "Administrator Mode only supports local folders."
+msgstr "管理者モードはローカルフォルダーのみサポートしています。"
+
+msgid "Working…"
+msgstr "実行中…"
+
+msgid "Could not complete the operation"
+msgstr "操作を完了できませんでした"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "管理者接続が閉じられました。終了してからもう一度お試しください。"
+
+msgid "Select a file or folder first."
+msgstr "まずファイルまたはフォルダーを選択してください。"
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path}とそのすべての内容を永久に削除しますか？"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "新しい名前を含めた完全な宛先パスを入力してください。"
+
+msgid "Invalid name or path"
+msgstr "無効な名前またはパスです"
+
+msgid "Paired tab"
+msgstr "ペアになっているタブ"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "このタブ内の保護されたファイルを管理するには認証してください。"

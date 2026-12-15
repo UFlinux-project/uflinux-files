@@ -61,19 +61,11 @@ impl Picker {
             cards.sort_by_key(|c| c.icon.starts_with("network"));
             let mut places = p.places.borrow_mut();
             places.retain(|p| !matches!(p, Place::Device { .. }));
-            for card in &cards {
-                if let CardId::Device { path, mountpoint } = &card.id {
-                    places.push(Place::Device {
-                        volume: None,
-                        path: path.clone(),
-                        mountpoint: mountpoint.clone(),
-                        label: card.label.clone(),
-                        icon: card.icon.clone(),
-                        usage: card.usage.clone(),
-                        used_per_mille: card.fraction.map(|f| (1000. * f) as u16),
-                    });
-                }
-            }
+            places.extend(
+                cards
+                    .iter()
+                    .filter_map(|card| devices::sidebar_place(card, false)),
+            );
             p.sidebar.set_places(places.clone());
             drop(places);
             p.highlight();

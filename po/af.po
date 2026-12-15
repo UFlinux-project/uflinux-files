@@ -39,140 +39,146 @@ msgid ""
 msgstr ""
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Die skryfbordsessiebus is nie beskikbaar nie. Meld weer aan."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Die skryfbordautentifikasieagent is nie beskikbaar nie. Kontroleer dat "
+"UFlinux Skryfbord loop en probeer weer."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Nog 'n netwerkoperasie is in progress. Probeer binnekort weer."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} is reeds gemonteer. Koppel dit eers los."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Daardie gedeel is nie gekoppel nie."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} is ontkoppel."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} is steeds gemonteer omdat dit in gebruik is."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Daardie gedeel word nie meer gelys nie."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} was reeds gekoppel."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} is gemonteer, maar niks antwoord daar nie, so maak dit eers skoon."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} het 'n wagwoord nodig wat nooit onthou is nie."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} het skryfbordautentifikasie nodig. Herkoppel vanaf Netwerk."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} is steeds gekoppel. Koppel dit eers los."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Die gedeel word steeds gemonteer."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} word nie meer gelys nie."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Kan die serverlêergids nie lees nie. Kontroleer die adres, aanmelding en "
+"toestemmings."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} is gemonteer maar reageer nie."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} is nie gemonteer nie."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Kon die serverspaswoord nie voorberei nie."
 
 msgid "A password is required."
-msgstr ""
+msgstr "'n Paswoord is vereis."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Ongesteunde autentifikasiemetode."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} is gekoppel."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Kon die klipbordlêers nie lees nie."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Kan geen leser begin nie."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Lees-alleen"
 
 msgid "Format…"
-msgstr ""
+msgstr "Formaat…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Monteer"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Voorkeur-lêergroepe"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Verbind met server…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "Netwerk"
 
 msgid "Storage"
-msgstr ""
+msgstr "Opslag"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Disconnect"
 msgstr "Ontkoppel"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Herstel verbinding"
 
 msgid "Forget"
-msgstr ""
+msgstr "Vergeet"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"Vervang die lêer in die lêergroep slegs as dié wat jy kopieer, nuwer is."
 
 msgid "Server type"
-msgstr ""
+msgstr "Servertipe"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Wagwoord"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Gebruik 'n veilige verbinding"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Onthou hierdie wagwoord"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -187,65 +193,67 @@ msgid "Connect to Server"
 msgstr "Koppel aan bediener"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Verbind… Voer jou plaaslike rekeningwagwoord in wanneer gevra word."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Verbind tans…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Die verbindingswerker het gestaak. Probeer weer."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Formateer"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Ontheg"
 
 msgid "Eject"
-msgstr ""
+msgstr "Uitskiet"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Eienskappe"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Kon GNOME Disks nie oopmaak nie."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Die skyf het verander of is nie meer beskikbaar nie."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Hierdie skyf deel krag met ander skywe. Ontmonteer sy volumes afsonderlik."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"Hierdie skyf kan nie uitgetrek word nie. Ontmonteer sy volumes afsonderlik."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Kon die volume nie ontmonteer nie."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "Open met"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Geen toepassing is vir hierdie lêer geregistreer nie."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Niks om in te plak nie."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "'n Naam is nodig."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} item"
+msgstr[1] "{count} items"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Herkoppel…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File name"
@@ -256,25 +264,25 @@ msgid "_Cancel"
 msgstr "_Kanselleer"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Liggingsadres van lêergids"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Soek in hierdie lêergids"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Bekyk en sorteer"
 
 msgid "File _name"
-msgstr ""
+msgstr "Lêer _name"
 
 msgid "File type"
-msgstr ""
+msgstr "Lêertipe"
 
 msgid "Options"
-msgstr ""
+msgstr "Opsies"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Kies 'n ander lêernaam of lêergids"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
@@ -285,116 +293,119 @@ msgid "Create"
 msgstr "Skep"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Kon die lêergids nie skep nie"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "Vervang"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Voer 'n absolute pad of 'n plaaslike lêer-URI in"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Kies 'n plaaslike lêergids of 'n gekoppelde skyf"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "Laai tans…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Lêergids is nie beskikbaar nie"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Oopmaak in Terminal"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Geen sigbare items nie"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
 msgstr "Voorskou"
 
 msgid "Contents"
-msgstr ""
+msgstr "Inhoud"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Lees…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Vooruitsig speel"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Hierdie media kan hier nie afgespeel word nie."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Ligging kopieer"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "Ouerlêer oopmaak"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "Toegangsregte"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Niets kon gelees word nie"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Lêers en toepassings soek"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Waar om te soek"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Soekspektrum"
 
 msgid "Load More"
-msgstr ""
+msgstr "Meer laai"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Soek tans…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Daardie soektog is te lank om te stuur."
 
 msgid "No matches"
-msgstr ""
+msgstr "Geen ooreenstemmings nie"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Die soektog loop nie. Begin uflinux-searchd, of maak aanmelding uit en weer "
+"aan."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Die soektog het te lank geneem om te antwoord. Probeer weer."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Die indeks word herbou. Probeer oomblik later weer."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Daar is te veel ooreenkomste om op 'n slag te wys. Verwyd die soektog nie."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Die soekindeks het hierdie navraag verwerp."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Lêers"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Oordrag kanselleer"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Oordragspoed oor tyd, nuutste regs"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "Naam"
 
 msgid "Items left"
-msgstr ""
+msgstr "Itemme oor"
 
 msgid "Time left"
-msgstr ""
+msgstr "Tyd oor"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -405,120 +416,120 @@ msgid "To"
 msgstr "Tot"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Minder besonderhede"
 
 msgid "More Details"
-msgstr ""
+msgstr "Meer besonderhede"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
 msgstr "Hervat"
 
 msgid "Pause"
-msgstr ""
+msgstr "Pouseer"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Oordragspoed"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Spoed meet…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cvoltooi"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "Kanselleer"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Gedeeltelik voltooi"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Oordrag het misluk"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Verwydering…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "Wagtend"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Voorbereiding…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Pouseer · {percent}% cvoltooi"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cvoltooi"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Pouseer · {written} geskryf"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} tot dusver"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Lêeroperasies"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Alles pouseer"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Alles verwyder"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Oordragbesonderhede toon"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Terugdraaiing is gestaak"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "Leë lêergids"
 
 msgid "Columns"
-msgstr ""
+msgstr "Kolomme"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Herstel Geselekteer"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Leë Asblik…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Hoofkieslys"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Kon hierdie versameling nie begin laai nie."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Die asblik is leeg"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Geen onlangse lêers nie"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Nog niks is met 'n ster gemerk nie"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} onbeskikbaar"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "Kon hierdie ligging nie laai nie. Druk F5 om opnuut te probeer."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Herstel hierdie item uit die Asblik voordat jy dit oopmaak."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Sybalk omskakel (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Alle blaaie wys"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -529,23 +540,23 @@ msgid "Forward"
 msgstr "Vorentoe"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Hoofmenu"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Besigtig en sorteer"
 
 msgid "Search files"
-msgstr ""
+msgstr "Lêers soek"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Adres"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Name in hierdie lêergids filter"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "Geen ooreenkomste nie. Vee die soektog uit om alle items te wys."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -556,144 +567,145 @@ msgid "Undo"
 msgstr "Ontdoen"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "Sybalk"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Outomatiese voorbeeld"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
 msgstr "Nuwe gids"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "Versteekte lêers wys"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Prente-voorbeelde"
 
 msgid "New window"
-msgstr ""
+msgstr "Nuwe venster"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
 msgstr "Grootte"
 
 msgid "Type"
-msgstr ""
+msgstr "Soort"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Datum gewysig"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Omgekeerde volgorde"
 
 msgid "View"
-msgstr ""
+msgstr "Bekyk"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sorteer volgens"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Stasie onttrek."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Stasie-operasie het misluk."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Volume gemonteer"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Volume is veilig om te verwyder"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Koppel die verouderde gedeelde af voordat jy weer koppel."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "Kon die aanmeldvoorkeur nie stoor nie. Probeer binnekort weer."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "Slegs plaaslike lêers en gemonteerde gedeelde kan weggegooi word."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Kon die verlore lêers nie lees nie."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Blaaibalje verwyder vir {name}"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Aan blaaibalje toegevoeg {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Vervang permanent {count} item?"
+msgstr[1] "Vervang permanent {count} items?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Hierdie items kan nie uit die Asblik herstel word nie."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Permanently verwysig"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "Die rar-opdrag is nodig om RAR-argiewe te skep."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Hierdie lêergids is nie beskikbaar nie."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Kon die Terminaal nie oopmaak nie."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Stuur via Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Ouer lêergidsse"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Verwyder"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Nuwe tab (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Lêerbestuurder"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Blaai deur lêers, argiewe en netwerkdele"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "lêergids;bestuurder;verken;skijf;dokument;argief;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Nuwe venster"
 
 msgid "My Computer"
-msgstr ""
+msgstr "My Rekenaar"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Verbind met 'n netwerkdeel"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Voer jou plaaslike rekeningwagwoord in om met die netwerkdeel te verbind."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Ontkoppel 'n beheerde netwerkdeel"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Ontkoppel 'n beheerde netwerkdeel."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -702,7 +714,82 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Maak 'n plaaslike volume veilig ontmonteer"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Maak 'n plaaslike volume veilig ontmonteer."
+
+
+msgid "Rename"
+msgstr "Hernoem"
+
+msgid "Save"
+msgstr "Stoor"
+
+msgid "Enter Administrator Mode"
+msgstr "Gaan na Bestuurdermodus"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Authentifiseer om beskermde lêers op hierdie bladsy te bestuur."
+
+msgid "Exit Administrator Mode"
+msgstr "Verlaat Administrateurmodus"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Die administrateur-verifikasie is geannuleer of het misluk."
+
+msgid "Absolute path"
+msgstr "Absoluut pad"
+
+msgid "Parent Folder"
+msgstr "Ouerlêer"
+
+msgid "Reload"
+msgstr "Herlaai"
+
+msgid "New File"
+msgstr "Nuwe lêer"
+
+msgid "Copy To…"
+msgstr "Kopieer na…"
+
+msgid "Move To…"
+msgstr "Verskuif na…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Stoor of kanselleer eers die huidige wysiging."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Administrateurmodus ondersteun slegs plaaslike lêers."
+
+msgid "Working…"
+msgstr "Werk…"
+
+msgid "Could not complete the operation"
+msgstr "Kon die operasie nie voltooi nie"
+
+msgid "Administrator Mode"
+msgstr "Bestuurdermodus"
+
+msgid "Exit"
+msgstr "Uit"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Bestuurderverbinding gesluit. Verlaat en probeer weer."
+
+msgid "Select a file or folder first."
+msgstr "Kies eers 'n lêer of lêergids."
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Voer die volledige bestemmingspad in, insluitend die nuwe naam."
+
+msgid "Invalid name or path"
+msgstr "Ongeldige naam of pad"
+
+msgid "Paired tab"
+msgstr "Gepaarde tab"
+
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Permanent verwyder {path} en al sy inhoud?"

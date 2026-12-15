@@ -39,142 +39,146 @@ msgid ""
 msgstr ""
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Töölauaseansi bus pole saadaval. Logi uuesti sisse."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Töölaua autentimisagent pole saadaval. Kontrolli, et UFlinux töölaud töötab,"
+" ja proovi uuesti."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Mõni teine võrgutoiming on pooleli. Proovi varsti uuesti."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} on juba monteeritud. Eemalda see esmalt ühendusest."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "See jagatud ressurss pole ühendatud."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} on ühendusest lahutatud."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} on endiselt monteeritud, sest seda kasutatakse."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Seda jagatud ressurssi ei ole enam loetletud."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} oli juba ühendatud."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} on monteeritud, kuid seal ei vasta keegi, seega puhasta see esmalt."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} vajab parooli, mida pole kunagi meeles peetud."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} vajab töölaua autentimist. Ühenda uuesti võrgu kaudu."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} on endiselt ühendatud. Eralda see kõigepealt."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Jagatud kaust on endiselt monteeritud."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} ei ole enam loetletud."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Serveri kausta ei saa lugeda. Kontrolli aadressi, sisselogimist ja õigusi."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} on monteeritud, kuid ei reageeri."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} ei monteerunud."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Serveri parooli ei õnnestunud ette valmistada."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Parool on nõutav."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Mitte toetatud autentimismeetod."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} on ühendatud."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Lõikelaual olevaid faile ei õnnestunud lugeda."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Lugejat ei saa käivitada."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Ainult lugemine"
 
 msgid "Format…"
-msgstr ""
+msgstr "Vorminda…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Kinnita"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Eelistatud kaustad"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Ühenda serveriga…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "Võrk"
 
 msgid "Storage"
-msgstr ""
+msgstr "Salvestusruum"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Katkesta ühendus"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Ühendu uuesti"
 
 msgid "Forget"
-msgstr ""
+msgstr "Unusta"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "Asenda kaustas olev fail ainult siis, kui kopeeritav fail on uuem."
 
 msgid "Server type"
-msgstr ""
+msgstr "Serveri tüüp"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Parool"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Kasuta turvalist ühendust"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Jäta see parool meelde"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Loobu"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -185,332 +189,336 @@ msgid "Connect to Server"
 msgstr "Ühendumine serveriga"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Ühendamine… Sisesta nõutud juhul oma kohaliku konto parool."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Ühendamine…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Ühendustöötaja peatus. Proovi uuesti."
 
 msgid "Format"
-msgstr ""
+msgstr "Vorminda"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Mahamonteerimine"
 
 msgid "Eject"
-msgstr ""
+msgstr "Väljasta"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Omadused"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disksi ei õnnestunud avada."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Kett muutus või pole enam saadaval."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"See kett jagab energiat teiste kettaga. Mahamonteeri selle ketta ketad "
+"eraldi."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"Seda ketta ei saa välja tõmmata. Mahamonteeri selle ketta ketad eraldi."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Ketast ei õnnestunud mahamonteerida."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "Avamine rakendusega"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Selle faili jaoks pole rakendust registreeritud."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Pole midagi kleepida."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Nimi on vajalik."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} üksus"
+msgstr[1] "{count} üksused"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Ühenda uuesti…"
 
 msgid "File name"
-msgstr ""
+msgstr "Failinimi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Loobu"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Kausta asukoht"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Otsi selles kaustas"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Vaata ja sorteeri"
 
 msgid "File _name"
-msgstr ""
+msgstr "Faili _nimi"
 
 msgid "File type"
-msgstr ""
+msgstr "Failitüüp"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Options"
 msgstr "Valikud"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Vali teine failinimi või kaust"
 
 msgid "Folder name"
-msgstr ""
+msgstr "Kausta nimi"
 
 msgid "Create"
-msgstr ""
+msgstr "Loo"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Kausta ei õnnestunud luua"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "Asenda"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Sisesta absoluutne tee või kohalik faili URI"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Vali kohalik kaust või ühendatud ketas"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "Laadimine…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Kaust pole saadaval"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Ava terminalis"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Nähtavaid elemente pole"
 
 msgid "Preview"
-msgstr ""
+msgstr "Eelvaatlemine"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Sisu"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Loen…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Esitus eelvaade"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Seda meediat ei saa siin esitada."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Koopia asukoht"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "Ava ülemkaust"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "Õigused"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Midagi ei õnnestunud lugeda"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Otsi faile ja rakendusi"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Kust otsida"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Otsingu ulatus"
 
 msgid "Load More"
-msgstr ""
+msgstr "Laadi rohkem"
 
 msgid "Searching…"
-msgstr ""
+msgstr "Otsimine…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "See otsing on liiga pikk, et seda saata."
 
 msgid "No matches"
-msgstr ""
+msgstr "Vastuseid ei leitud"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Otsing ei tööta. Alusta uflinux-searchd või logi välja ja sisse uuesti."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Otsingu vastamine võttis liiga kaua aega. Proovi uuesti."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Indeksit ehitatakse ümber. Proovi hetke pärast uuesti."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "Korraga on näidata liiga palju vastuseid. Piira otsingut."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Otsinguindeks lükkas selle päringu tagasi."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Failid"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Tühista ülekanne"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Ülekande kiirus ajas, uusim paremal"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "Nimi"
 
 msgid "Items left"
-msgstr ""
+msgstr "Jäänud üksused"
 
 msgid "Time left"
-msgstr ""
+msgstr "Jäänud aeg"
 
 msgid "From"
-msgstr ""
+msgstr "Alates"
 
 msgid "To"
-msgstr ""
+msgstr "Kuni"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Vähem üksikasju"
 
 msgid "More Details"
-msgstr ""
+msgstr "Rohkem üksikasju"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
 msgstr "Jätka"
 
 msgid "Pause"
-msgstr ""
+msgstr "Paus"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Ülekandekiirus"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Mõõtmiskiirus…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% clõpetatud"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "Tühistatud"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Osaliselt lõpetatud"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Ülekandmine ebaõnnestus"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Tühistatakse…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "Pausitud"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Valmistub…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Pausis · {percent}% clõpetatud"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% clõpetatud"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Pausitud · {written} kirjutatud"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} seni"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Failioperatsioonid"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Kõik pausida"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Kõik tühistada"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Näita ülekande üksikasju"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Tagasivõtmine peatatud"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "Tühi kaust"
 
 msgid "Columns"
-msgstr ""
+msgstr "Veerud"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Valitud taastada"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Tühjenda prügikast…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Peamenüü"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Selle kogumi laadimine ei alustunud."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Prügikast on tühi"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Hiljutisi faile pole"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Midagi pole veel tähega märgitud"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} pole saadaval"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "Seda asukohta ei õnnestunud laadida. Korrata saamiseks vajuta F5."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Taasta see üksus prügikastist enne selle avamist."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Lülita külgriba sisse/välja (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Näita kõiki vahekaarte"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -521,23 +529,23 @@ msgid "Forward"
 msgstr "Edasi"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Põhimenüü"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Vaata ja sorteeri"
 
 msgid "Search files"
-msgstr ""
+msgstr "Otsi faile"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Aadress"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Filtri nimed selles kaustas"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "Vastuseid pole. Tühjenda otsing, et kõik üksused näha."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -548,22 +556,22 @@ msgid "Undo"
 msgstr "Võta tagasi"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "Külgriba"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Automaatne eelvaade"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Uus kaust"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "Näita peidetud faile"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Piltide eelvaated"
 
 msgid "New window"
-msgstr ""
+msgstr "Uus aken"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -574,118 +582,119 @@ msgid "Type"
 msgstr "Liik"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Muudetud kuupäev"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Pööratud järjekord"
 
 msgid "View"
-msgstr ""
+msgstr "Vaata"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sorteeri järgi"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Draiv välja visatud."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Draivi toiming ebaõnnestus."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Ketas monteeritud"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Ketast saab ohutult eemaldada"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Eemalda aegunud jagamine enne uuesti ühendamist."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"Sisselogimise eelistust ei õnnestunud salvestada. Proovi varsti uuesti."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "Välja visata saab ainult kohalikke faile ja monteeritud jagamisi."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Välja visatud faile ei õnnestunud lugeda."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Järjehoidja eemaldatud {name} jaoks"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Järjehoidjasse lisatud {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Kustuta {count} üksus püsivalt?"
+msgstr[1] "Kustuta {count} üksus püsivalt?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Neid üksusi ei saa prügikastist taastada."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Kustuta püsivalt"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR-arhiivide loomiseks on vajalik rar-käsk."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "See kaust ei ole saadaval."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Terminali ei õnnestunud avada."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Saada Bluetooth kaudu…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Ülemkaustad"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Sulge"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Uus vahekaart (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Failihaldur"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Sirvi faile, arhiive ja võrguressursse"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "kaust;haldur;uurimine;ketas;dokument;arhiiv;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Uus aken"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Minu arvuti"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Ühenda võrguressursiga"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "Sisesta oma kohaliku konto parool, et võrguressursiga ühenduda."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Lahuta hallatav võrguressurss ühendusest"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Lahuta hallatav võrguressurss ühendusest."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -694,7 +703,85 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Mahalaadige kohalik ketas turvaliselt"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Lahusta kohalik maht turvaliselt."
+
+
+msgid "Rename"
+msgstr "Nimeta ümber"
+
+msgid "Save"
+msgstr "Salvesta"
+
+msgid "Enter Administrator Mode"
+msgstr "Sisesta administraatori režiim"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Ketas"
+
+msgid "Administrator Mode"
+msgstr "Administraatori režiim"
+
+msgid "Exit"
+msgstr "Välju"
+
+msgid "Exit Administrator Mode"
+msgstr "Välju administraatori režiimist"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Administraatori autentimine tühistati või ebaõnnestus."
+
+msgid "Absolute path"
+msgstr "Absoluutne tee"
+
+msgid "Parent Folder"
+msgstr "Ülemkaust"
+
+msgid "Reload"
+msgstr "Laadi uuesti"
+
+msgid "New File"
+msgstr "Uus fail"
+
+msgid "Copy To…"
+msgstr "Kopeeri siia…"
+
+msgid "Move To…"
+msgstr "Liiguta siia…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Salvesta või tühista esmalt praegune muudatus."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Administraatori režiim toetab ainult kohalikke kaustu."
+
+msgid "Working…"
+msgstr "Töötatakse…"
+
+msgid "Could not complete the operation"
+msgstr "Toimingut ei õnnestunud lõpule viia"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Administraatori ühendus on suletud. Välju ja proovi uuesti."
+
+msgid "Select a file or folder first."
+msgstr "Vali esmalt fail või kaust."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Kustuta {path} ja kogu selle sisu püsivalt?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Sisesta täielik sihttee, sealhulgas uus nimi."
+
+msgid "Invalid name or path"
+msgstr "Vigane nimi või tee"
+
+msgid "Paired tab"
+msgstr "Paaritud vahekaart"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Autentige end, et sellel vahekaardil kaitstud faile hallata."

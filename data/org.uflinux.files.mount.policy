@@ -28,17 +28,17 @@
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/uflinux-files-mount</annotate>
     <annotate key="org.freedesktop.policykit.exec.argv1">unmount</annotate>
   </action>
-  <action id="org.uflinux.files.device-mount">
-    <description>Mount a local volume</description>
-    <message>Mount a local volume.</message>
+  <action id="org.uflinux.files.admin">
+    <description>Enter Administrator Mode</description>
+    <message>Authenticate to manage protected files in this tab.</message>
     <icon_name>org.uflinux.Files</icon_name>
     <defaults>
-      <allow_any>auth_admin</allow_any>
-      <allow_inactive>auth_admin</allow_inactive>
-      <allow_active>auth_self_keep</allow_active>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
     </defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/uflinux-files-mount</annotate>
-    <annotate key="org.freedesktop.policykit.exec.argv1">device-mount</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">admin-session</annotate>
   </action>
   <action id="org.uflinux.files.device-unmount">
     <description>Safely unmount a local volume</description>

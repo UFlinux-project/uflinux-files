@@ -3,13 +3,15 @@
 use super::*;
 
 type SavedTab = (Location, ViewMode, History);
+type MovingTab = (gtk::Box, SavedTab, Option<Rc<admin::Session>>);
 thread_local! {
-    static MOVING:RefCell<Option<(gtk::Box,SavedTab)>> = const{RefCell::new(None)};
+    static MOVING:RefCell<Option<MovingTab>> = const{RefCell::new(None)};
 }
 pub(super) struct Deck {
     pub window: glib::WeakRef<gtk::ApplicationWindow>,
     pub tabs: adw::TabView,
     pub bar: adw::TabBar,
+    pub toolbar: adw::ToolbarView,
     pub overview: adw::TabOverview,
     pub headers: gtk::Stack,
     pub stage: gtk::Stack,
@@ -42,7 +44,11 @@ pub(super) fn active(ctx: &Ctx) -> bool {
     })
 }
 pub(super) fn title(ctx: &Ctx, location: &Location) {
-    let label = location.display();
+    let label = if ctx.admin.borrow().is_some() {
+        crate::tr("Administrator Mode")
+    } else {
+        location.display()
+    };
     ctx.caption
         .set_label(if label == "~" { "Home" } else { &label });
     if let Some(deck) = ctx.deck.upgrade()
@@ -79,6 +85,9 @@ impl Deck {
         plus.set_tooltip_text(Some(&crate::tr("New Tab (Ctrl+T)")));
         plus.add_css_class("flat");
         bar.set_end_action_widget(Some(&plus));
+        let toolbar = adw::ToolbarView::new();
+        toolbar.add_css_class("ufm-main-toolbar");
+        toolbar.set_top_bar_style(adw::ToolbarStyle::Raised);
         let overview = adw::TabOverview::new();
         overview.set_view(Some(&tabs));
         overview.set_enable_new_tab(true);
@@ -110,6 +119,7 @@ impl Deck {
             window: window.downgrade(),
             tabs,
             bar,
+            toolbar,
             overview,
             stage,
             split,
@@ -229,9 +239,18 @@ impl Deck {
                 .as_ref()
                 .is_some_and(|(a, b)| a == &c.slot || b == &c.slot);
             if let Some(page) = self.page(c) {
-                let icon = gio::ThemedIcon::new("view-dual-symbolic");
-                page.set_indicator_icon(member.then_some(&icon));
-                page.set_indicator_tooltip("Paired tab");
+                let elevated = c.admin.borrow().is_some();
+                let icon = gio::ThemedIcon::new(if elevated {
+                    "security-high-symbolic"
+                } else {
+                    "view-dual-symbolic"
+                });
+                page.set_indicator_icon((member || elevated).then_some(&icon));
+                page.set_indicator_tooltip(&if elevated {
+                    crate::tr("Administrator Mode")
+                } else {
+                    crate::tr("Paired tab")
+                });
             }
             c.caption.set_visible(paired && member);
             if active(c) {
@@ -262,7 +281,13 @@ impl Deck {
         self.inspector.set_collapsed(collapsed);
         self.bar.set_visible(width >= 700);
         self.transfers.attach(&ctx.header);
-        self.headers.set_visible_child(&ctx.header);
+        let elevated = ctx.admin.borrow().is_some();
+        self.headers.set_visible_child(if elevated {
+            &ctx.admin_header
+        } else {
+            &ctx.header
+        });
+        self.update_header_tint(&ctx);
         self.recent.borrow_mut().retain(|slot| slot != &ctx.slot);
         self.recent.borrow_mut().push(ctx.slot.clone());
         if let Some(app) = window.application() {
@@ -271,8 +296,12 @@ impl Deck {
         let loc = current(&ctx);
         title(&ctx, &loc);
         select_place(&ctx, &loc);
-        sync_inspector_shown(&ctx);
-        sync_inspector(&ctx);
+        if elevated {
+            self.inspector.set_show_sidebar(false);
+        } else {
+            sync_inspector_shown(&ctx);
+            sync_inspector(&ctx);
+        }
         for c in &all {
             sync_watches(c);
             if let Some(view) = c.view.upgrade() {
@@ -284,7 +313,8 @@ impl Deck {
                 view.overview_thumbnail(self.overview.is_open());
             }
         }
-        if !self.overview.is_open()
+        if !elevated
+            && !self.overview.is_open()
             && ctx.modes.visible_child_name().as_deref() == Some("view")
             && let Some(view) = ctx.view.upgrade()
         {
@@ -292,6 +322,30 @@ impl Deck {
         }
         self.changing.set(false);
     }
+
+    pub fn update_header_tint(&self, ctx: &Ctx) {
+        if !active(ctx) {
+            return;
+        }
+        let tint = if ctx.admin.borrow().is_some() {
+            self.toolbar.add_css_class("ufm-admin-header");
+            None
+        } else {
+            self.toolbar.remove_css_class("ufm-admin-header");
+            ctx.header_tint.get()
+        };
+        for (kind, class) in [
+            (HeaderTint::Archive, "ufm-archive-header"),
+            (HeaderTint::Remote, "ufm-remote-header"),
+        ] {
+            if tint == Some(kind) {
+                self.toolbar.add_css_class(class);
+            } else {
+                self.toolbar.remove_css_class(class);
+            }
+        }
+    }
+
     fn pair(&self, a: &Ctx, b: &Ctx) {
         self.unslot();
         *self.pair.borrow_mut() = Some((a.slot.clone(), b.slot.clone()));
@@ -307,7 +361,15 @@ impl Deck {
         };
         let other = self.other(&c);
         let target = self.context.upgrade().or_else(|| self.tabs.selected_page());
+        if let Some(session) = c.admin.borrow().as_ref() {
+            match name {
+                "location" => return session.focus(),
+                "folder-tab" | "folder-split" | "copy-other" | "move-other" | "expand" => return,
+                _ => {}
+            }
+        }
         match name {
+            "admin" => admin::toggle(&c),
             "new-tab" => {
                 add_tab(self, current(&c), c.mode.get());
             }
@@ -387,7 +449,7 @@ impl Deck {
                     && let Some(p) = self.page(&b)
                 {
                     self.tabs.set_selected_page(&p);
-                    b.modes.child_focus(gtk::DirectionType::TabForward);
+                    b.body.child_focus(gtk::DirectionType::TabForward);
                 }
             }
             "folder-tab" | "folder-split" => {
@@ -535,6 +597,7 @@ impl Deck {
             }
         });
         for (name, key) in [
+            ("admin", ""),
             ("location", "<Ctrl>L"),
             ("new-tab", "<Ctrl>t"),
             ("previous-tab", "<Ctrl>Page_Up"),
@@ -615,12 +678,16 @@ impl Deck {
             .connect_create_window(move |_| weak.upgrade()?.new_window());
         let weak = Rc::downgrade(self);
         self.tabs.connect_page_attached(move |_, page, _| {
-            let moved = MOVING.with(|m| m.borrow_mut().take_if(|(slot, _)| slot == &page.child()));
-            if let Some((slot, (loc, mode, history))) = moved
+            let moved =
+                MOVING.with(|m| m.borrow_mut().take_if(|(slot, _, _)| slot == &page.child()));
+            if let Some((slot, (loc, mode, history), session)) = moved
                 && let Some(deck) = weak.upgrade()
                 && let Some(c) = build_tab(&deck, loc, mode, slot)
             {
                 c.shared.state.borrow_mut().history = history;
+                if let Some(s) = session {
+                    admin::attach(&c, s);
+                }
                 deck.layout();
             }
         });
@@ -638,9 +705,10 @@ impl Deck {
                         c.mode.get(),
                         c.shared.state.borrow().history.clone(),
                     );
+                    let session = admin::take(&c);
                     if tabs.is_transferring_page() {
                         c.slot.remove(&c.body);
-                        MOVING.with(|m| *m.borrow_mut() = Some((c.slot.clone(), saved)));
+                        MOVING.with(|m| *m.borrow_mut() = Some((c.slot.clone(), saved, session)));
                     } else {
                         closed.push(saved);
                     }
@@ -653,6 +721,7 @@ impl Deck {
                         cancel.cancel();
                     }
                     d.headers.remove(&c.header);
+                    d.headers.remove(&c.admin_header);
                     OPEN.with(|o| o.borrow_mut().retain(|t| t.ctx.slot != c.slot));
                 }
                 if tabs.n_pages() == 0 {

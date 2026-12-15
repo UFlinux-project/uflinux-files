@@ -37,7 +37,7 @@ use ufm_mount::uri::Share;
 
 /// Called on the connection worker before creating temporary credentials.
 /// Only the desktop talks to PAM. This call carries no passwords or share data.
-fn ensure_authorization_agent() -> std::result::Result<(), String> {
+pub(crate) fn ensure_authorization_agent() -> std::result::Result<(), String> {
     let bus = gio::bus_get_sync(gio::BusType::Session, None::<&gio::Cancellable>)
         .map_err(|_| tr("The desktop session bus is unavailable. Sign in again."))?;
     bus.call_sync(Some("org.uflinux.Desktop"), "/org/uflinux/Desktop/Authorization",

@@ -37,108 +37,136 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — böngészse fájlokat, archívumokat és hálózati megosztásokat\n"
+"\n"
+"Használat:\n"
+"  uflinux-files [PATH|URL ...]          nyisson egy ablakot, egy tabot minden helyszínhez\n"
+"  uflinux-files --sweep-mounts          tisztítsa meg a meghibásodott meghúzásokat és a maradék fájlokat\n"
+"  uflinux-files --connect-at-login      húzza fel a login során connect jelöléssel ellátott megosztásokat\n"
+"  uflinux-files --desktop-icons         rajzolja meg a asztalot, ha nincs shell, amely rajzolja meg azt\n"
+"  uflinux-files --version\n"
+"\n"
+"Lehetőségek --sweep-mounts:\n"
+"  --idle-after SECONDS   továbbá válassza le a megosztásokat, amelyek legalább ezt az időtartamot nem használtak\n"
+"  --json                 jelentse egy JSON tárgyként, hogy mit tettünk\n"
+"\n"
+"Lehetőségek --connect-at-login:\n"
+"  --json                 jelentse egy JSON tárgyként, hogy mit próbáltunk\n"
+"\n"
+"Egyéb lehetőségek:\n"
+"  --new-window           nyisson egy új ablakot azzal, hogy helyette egy megnyitott ablakra összpontosítunk\n"
+"  -h, --help             mutassa meg ezt a szöveget\n"
+"  --version              nyomtassa ki a verziót\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "A asztali session busz nem elérhető. Ismét regisztráljon be."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Az asztali hitelesítési eszköz nem elérhető. Ellenőrizze, hogy a UFlinux "
+"Asztal fut-e, és próbálja meg újra."
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
+"Egy másik hálózati művelet folyamatban van. Kicsit később próbálja meg újra."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "A {share} már behelyezett. Először válassza le azt."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Azon partíció nem csatlakoztatva."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "A {share} leválasztva."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "A {share} továbbra is behelyezve van, mert használják."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Azon partíció már nem szerepel."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "A {share} már csatlakoztatva volt."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"A {share} behelyezett, de ott semmi nem válaszol, ezért először tisztítsa "
+"meg."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "A {share} egy olyan jelszót igényel, amelyet soha nem említettek fel."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"A {share} asztali hitelesítést igényel. Ismét csatlakoztassa a Hálózatról."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} még csatlakoztatva van. Először válassza le."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "A közös mappa még beállítva van."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} már nem szerepel a listán."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Nem lehet olvasni a szervermappát. Ellenőrizze az adatot, belépési adatokat "
+"és engedélyeket."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} beállítva van, de nem válaszol."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} nem lett beállítva."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Nem sikerült előkészíteni a szerverjelszót."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Jelszó szükséges."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Támogatatlan hitelesítési módszer."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} csatlakoztatva van."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Nem sikerült olvasni a kijelölődozsi fájlokat."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Nem lehet indítani olvasót."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Csak olvasható"
 
 msgid "Format…"
-msgstr ""
+msgstr "Formázás…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Működtesse be"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Előnyben részesített mappák"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Kapcsolódás a szerverhez…"
 
 msgid "Network"
 msgstr "Hálózat"
@@ -147,30 +175,32 @@ msgid "Storage"
 msgstr "Háttértár"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Bontás"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Újraböngészés"
 
 msgid "Forget"
-msgstr ""
+msgstr "Elfelejtés"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"Cserélje ki a fájlt a mappában csak akkor, ha az átvételre kerülő fájl "
+"újabb."
 
 msgid "Server type"
-msgstr ""
+msgstr "Szerver típusa"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Jelszó"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Használjon biztonságos kapcsolatot"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Tartsa meg ezt a jelszót"
 
 msgid "Cancel"
 msgstr "Mégse"
@@ -184,92 +214,94 @@ msgid "Connect to Server"
 msgstr "Kapcsolódás kiszolgálóhoz"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Kapcsolódás… Adja meg a helyi fiókjának jelszavát, amikor kérésre."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Csatlakozás…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "A kapcsolódási munkagép leállt. Próbálja újra."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Formátum"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Leválasztás"
 
 msgid "Eject"
-msgstr ""
+msgstr "Kiadás"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Tulajdonságok"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Nem lehetett megnyitni a GNOME Disks-t."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "A tárhely megváltozott vagy már nem elérhető."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Ez a tárhely más tárhelyekkel osztja meg az áramellátást. Külön lefoglalja a"
+" tárolói területeit."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "Ez a tárhely nem tölthető ki. Külön lefoglalja a tárolói területeit."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Nem sikerült lefoglalni a tárolót."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "Megnyitás ezzel"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Nincs regisztrált alkalmazás erre a fájlra."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Semmi sem van ahhoz, amit beilleszteni kellene."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Nevezetűre van szükség."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "(számlálás: 1) {count} elem"
+msgstr[1] "(számlálás: 0, 2, 3, 4, 5, 6, 7, 8) {count} elem"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Ismét csatlakoztasson…"
 
 msgid "File name"
-msgstr ""
+msgstr "Fájlnév"
 
 msgid "_Cancel"
 msgstr "_Mégse"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Könyvtárhely"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Keresze ezt a könyvtárat"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Megjelenítés és rendezés"
 
 msgid "File _name"
-msgstr ""
+msgstr "Fájl _név"
 
 msgid "File type"
-msgstr ""
+msgstr "File típus"
 
 msgid "Options"
-msgstr ""
+msgstr "Beállítások"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Válassz egy másik fájlnévet vagy mappát"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
@@ -279,29 +311,29 @@ msgid "Create"
 msgstr "Lét_rehozás"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Nem sikerült létrehozni a mappát"
 
 msgid "Replace"
-msgstr ""
+msgstr "Cserélje ki"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Írja be egy abszolút útvonalat vagy helyi fájl URI-t"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Válassz egy helyi mappát vagy kapcsolódó meghajtót"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "Betöltés…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "A mappa nem elérhető"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Nyissa meg a Terminálban"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Nincs látható elemm"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -312,16 +344,16 @@ msgid "Contents"
 msgstr "Tartalom"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Olvasás…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Játssza le a betekintést"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Ez a médium itt nem játszható."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Kopíálási hely"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -332,63 +364,67 @@ msgid "Permissions"
 msgstr "Jogosultságok"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Semmi sem volt olvasható"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Keresd fájlokat és alkalmazásokat"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Hol keresni"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Keresési terület"
 
 msgid "Load More"
-msgstr ""
+msgstr "Töltsd fel többet"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Keresés…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "A keresés túl hosszú ahhoz, hogy elküldjük."
 
 msgid "No matches"
-msgstr ""
+msgstr "Nincs találat"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"A keresés nem fut. Indítsd el uflinux-searchd, vagy távolítsd el a jelszót, "
+"majd ismét lépj be."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "A keresés túl sok időt vett igénybe a válaszadásra. Próbálj meg újra."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Az index újraépül. Egy pillanat múlva próbálj meg újra."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Túl sok találat van ahhoz, hogy egyszerre megmutassuk őket. Szűkítsd a "
+"keresést."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "A keresési index elutasította ezt a kérését."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Fájlok"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Törölje a tranzferst"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "A tranzfersebesség idővel, a legújabb jobbra"
 
 msgid "Name"
 msgstr "Név"
 
 msgid "Items left"
-msgstr ""
+msgstr "Hátra maradt elemek"
 
 msgid "Time left"
-msgstr ""
+msgstr "Hátra maradt idő"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -399,10 +435,10 @@ msgid "To"
 msgstr "Eddig"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Kevesebb részletek"
 
 msgid "More Details"
-msgstr ""
+msgstr "Több részlet"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -413,135 +449,137 @@ msgid "Pause"
 msgstr "Szüneteltetés"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Tranzfersebesség"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Mérési sebesség…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cteljesítve"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "Megszakítva"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "részben teljesítve"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "A tranzfer sikertelen volt"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Törölés…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "Szüneteltetve"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Előkészítés…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Leállítva · {percent}% cteljesítve"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cteljesítve"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Leállítva · {written} írva"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} eddig"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Fájlműveletek"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Leállítás Mind"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Elutasítás Mind"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Megjeleníti átadási részleteket"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Visszavonás leállítva"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Üres mappa"
 
 msgid "Columns"
-msgstr ""
+msgstr "Oszlopok"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Visszaállítás Kiválasztott"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Üres műanyagmappa…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Főmenü"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Nem tudtam elkezdeni ezt a gyűjteményt betölteni."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "A múltból származó fájlok üresek."
 
 msgid "No recent files"
-msgstr ""
+msgstr "Nem voltak friss fájlok."
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Még semmi csillagozott elemet."
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} nem elérhető"
 
 msgid "Could not load this location. Press F5 to retry."
 msgstr ""
+"Nem tudtam betölteni ezt a helyet. Nyomja meg F5, hogy újrapróbálkozz."
 
 msgid "Restore this item from Trash before opening it."
 msgstr ""
+"Visszaállítsd ezt az elemet a múltból származó fájlokból, mielőtt megnyitod."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Kapcsold át a oldalsávot (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Mutasd minden ablakot"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "Vissza"
 
 msgid "Forward"
-msgstr ""
+msgstr "Előre"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Főmenü"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Megjelenítés és rendezés"
 
 msgid "Search files"
-msgstr ""
+msgstr "Keresd fájlokat"
 
 msgid "Address"
 msgstr "Honlap"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Filterálja ebben a mappában lévő neveket"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "Nincs találat. Törölje a keresést, hogy megmutassa minden elemet."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -556,7 +594,7 @@ msgid "Sidebar"
 msgstr "Oldalsáv"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Automatikus előnézet"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -567,10 +605,10 @@ msgid "Show hidden files"
 msgstr "Rejtett fájlok megjelenítése"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Kép előnézetek"
 
 msgid "New window"
-msgstr ""
+msgstr "Új ablak"
 
 msgid "Size"
 msgstr "Méret"
@@ -579,129 +617,217 @@ msgid "Type"
 msgstr "Típus"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Módosítás dátuma"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Visszafelé sorrend"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "Nézet"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sorsolás szerint"
 
 msgid "This volume cannot be opened."
-msgstr ""
+msgstr "Ez a kötet nem nyitható meg."
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Meghajtó kiszabadult."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "A meghajtó működése kudarcot vallott."
 
 msgid "The mount point is in use."
-msgstr ""
+msgstr "A csatlakoztatási pont használatban van."
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Volumen lementve"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Volumen biztonságosan eltávolítható"
 
 msgid "Could not change the volume mount"
-msgstr ""
+msgstr "Nem tudtam megváltoztatni a volumenlemezhez csatlakoztatást"
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr ""
+"Függetlenítsd el a régi kölcsönös hozzáférési területet, mielőtt újra "
+"csatlakozol."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"Nem tudtam menteni a bejelentkezési beállítást. Kísérld meg újra hamarosan."
 
 msgid "Only local files and mounted shares can be dropped."
 msgstr ""
+"Csak helyi fájlok és lementett kölcsönös hozzáférési területek kerülhetnek "
+"eltávolításra."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Nem tudtam olvasni az eltávolított fájlokat."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "A {name} jegyzeteléshez hozzáadott könyvjelzőt törölték"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "A {name} jegyzetelték"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
+msgstr[0] "(számlálás: 1) Véglegesen töröld {count} elemet?"
 msgstr[1] ""
+"(számlálás: 0, 2, 3, 4, 5, 6, 7, 8) Véglegesen töröld {count} elemeket?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Ezeket az elemeket nem lehet visszanyerni a múltból."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Tartós törlés"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "A RAR archívumok létrehozásához szükséges a rar parancs."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Ez a könyvtár nem elérhető."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Nem lehetett megnyitni a terminált."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Küldés Bluetooth-on keresztül…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Apakönyvtárak"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Dismiss"
 msgstr "Eltüntetés"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Új aba (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Fájlkezelő"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Keresd meg fájlokat, archívumokat és hálózati közös meghajtókat"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "könyvtár;kezelő;feltárás;diszk;docümént;archívum;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Új ablak"
 
 msgid "My Computer"
-msgstr ""
+msgstr "A számítógépem"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Kapcsolódás egy hálózati közös meghajtóhoz"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Adja meg a helyi fiókjának jelszavát a hálózati közös meghajtóhoz való "
+"kapcsolódáshoz."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Függetlenítés egy kezelt hálózati közös meghajtótól"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Függetlenítsük a kezelt hálózati közös mappát."
 
 msgid "Mount a local volume"
-msgstr ""
+msgstr "Hozzuk fel helyi tárolót"
 
 msgid "Mount a local volume."
-msgstr ""
+msgstr "Hozzuk fel helyi tárolót."
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Biztonságosan távolítsuk el a helyi tárolót"
 
 msgid "Safely unmount a local volume."
+msgstr "Biztonságosan távolítsuk el a helyi tárolót."
+
+
+msgid "Rename"
+msgstr "Átnevezés"
+
+msgid "Save"
+msgstr "_Mentés"
+
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Térfogat"
+
+msgid "Enter Administrator Mode"
+msgstr "Belépés az adminisztrátori módba"
+
+msgid "Administrator Mode"
+msgstr "Adminisztrátori mód"
+
+msgid "Exit"
+msgstr "Kilépés"
+
+msgid "Exit Administrator Mode"
+msgstr "Kilépés az adminisztrátori móból"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Az adminisztrátor-hitelesítés megszüntetésre került vagy meghiúsult."
+
+msgid "Absolute path"
+msgstr "Abszolút útvonal"
+
+msgid "Parent Folder"
+msgstr "Szülőmappa"
+
+msgid "Reload"
+msgstr "Újratöltés"
+
+msgid "New File"
+msgstr "Új fájl"
+
+msgid "Copy To…"
+msgstr "Másolás…"
+
+msgid "Move To…"
+msgstr "Áthelyezés…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Mentsd el először a jelenlegi szerkesztést, vagy töröld el."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Az Adminisztrátori mód csak helyi mappákat támogat."
+
+msgid "Working…"
+msgstr "Dolgozik…"
+
+msgid "Could not complete the operation"
+msgstr "A műveletet nem sikerült elvégezni"
+
+msgid "Administrator connection closed. Exit and try again."
 msgstr ""
+"Az adminisztrátori kapcsolat lezárult. Hagyd abba, és próbáld meg újra."
+
+msgid "Select a file or folder first."
+msgstr "Válassz először egy fájlt vagy mappát."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Véglegesen törölni szeretnéd {path}-t és minden tartalmát?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Adjad meg a teljes célpályát, beleértve az új nevet is."
+
+msgid "Invalid name or path"
+msgstr "Érvénytelen név vagy pálya"
+
+msgid "Paired tab"
+msgstr "Párosított lap"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Hitelesítsd magad, hogy kezelhesd a védett fájlokat ezen a lapon."

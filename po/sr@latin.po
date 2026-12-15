@@ -10,20 +10,16 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
-">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
 "Usage:\n"
 "  uflinux-files [PATH|URL ...]          open a window, one tab per location\n"
-"  uflinux-files --sweep-mounts          clean up dead mounts and leftover "
-"files\n"
-"  uflinux-files --connect-at-login      mount the shares marked connect at "
-"login\n"
-"  uflinux-files --desktop-icons         draw the desktop, if no shell is "
-"drawing it\n"
+"  uflinux-files --sweep-mounts          clean up dead mounts and leftover files\n"
+"  uflinux-files --connect-at-login      mount the shares marked connect at login\n"
+"  uflinux-files --desktop-icons         draw the desktop, if no shell is drawing it\n"
 "  uflinux-files --version\n"
 "\n"
 "Options for --sweep-mounts:\n"
@@ -40,106 +36,111 @@ msgid ""
 msgstr ""
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Autobus sesije radne površine nije dostupan. Ponovo se prijavite."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Agent za autentifikaciju radne površine nije dostupan. Proverite da li "
+"UFlinux Radna površina radi i pokušajte ponovo."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Druga mrežna operacija je u toku. Pokušajte ponovo uskoro."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} je već montiran. Prvo ga odspojite."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Ta zajednička resursa nije povezana."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} je odspojen."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} je i dalje montiran jer se koristi."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Ta zajednička resursa više nije navedena."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} je već bio povezan."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
+msgstr "{share} je montiran, ali tamo ništa ne odgovara, pa ga prvo očistite."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} zahteva lozinku koja se nikada nije zapamtila."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} zahteva autentifikaciju radne površine. Ponovo se povežite preko "
+"mreže."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} je još uvek povezan. Prvo ga isključi."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Folder za deljenje je još uvek montiran."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} se više ne navodi."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Ne može se pročitati serverski folder. Proveri adresu, prijavu i dozvole."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} je montiran, ali ne odgovara."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} nije montiran."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Nije bilo moguće pripremiti lozinku servera."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Potrebna je lozinka."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Ne podržan metoda autentifikacije."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} je povezan."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Nije bilo moguće pročitati datoteke iz klipborda."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Ne može se pokrenti čitač."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Samo za čitanje"
 
 msgid "Format…"
-msgstr ""
+msgstr "Formatiraj…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Montiraj"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Preferirani folderi"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Poveži se sa serverom…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -153,27 +154,27 @@ msgid "Disconnect"
 msgstr "Prekini vezu"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Ponovo se poveži"
 
 msgid "Forget"
-msgstr ""
+msgstr "Zaboravi"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "Zameni datoteku u folderu samo ako je ona koju kopiraš novija."
 
 msgid "Server type"
-msgstr ""
+msgstr "Tip servera"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Lozinka"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Koristi bezbednu vezu"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Zapamti ovaj lozinku"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -188,108 +189,111 @@ msgid "Connect to Server"
 msgstr "Poveži se sa serverom"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Povezivanje… Unesi lozinku za svoj lokalni nalog kada te se zatraži."
 
 msgid "Connecting…"
 msgstr "Povezivanje…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Radnik za vezu je zaustavljen. Pokušaj ponovo."
 
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Otkači"
 
 msgid "Eject"
-msgstr ""
+msgstr "Izbaci"
 
 msgid "Properties"
-msgstr ""
+msgstr "Svojstva"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Nije bilo moguće otvoriti GNOME Disks."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Drajv se promenio ili više nije dostupan."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Ovaj drajv deli struju sa drugim drajvovima. Demontirajte njegove volumene "
+"posebno."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"Ovaj drajv se ne može izvaditi. Demontirajte njegove volumene posebno."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Nije bilo moguće demontirati volumen."
 
 msgid "Open With"
-msgstr ""
+msgstr "Otvori pomoću"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Za ovaj fajl nije registrovana nijedna aplikacija."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Nema šta da se umetne."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Potrebno je ime."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} stavke"
+msgstr[1] "{count} stavke"
+msgstr[2] "{count} stavke"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Ponovo poveži…"
 
 msgid "File name"
-msgstr ""
+msgstr "Ime fajla"
 
 msgid "_Cancel"
-msgstr ""
+msgstr "_Otkaži"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Lokacija foldera"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Pretraži ovaj folder"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Prikaz i sortiranje"
 
 msgid "File _name"
-msgstr ""
+msgstr "Datoteka _name"
 
 msgid "File type"
-msgstr ""
+msgstr "Tip datoteke"
 
 msgid "Options"
-msgstr ""
+msgstr "Opcije"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Izaberite drugačiji naziv datoteke ili foldera"
 
 msgid "Folder name"
-msgstr ""
+msgstr "Naziv fascikle"
 
 msgid "Create"
-msgstr ""
+msgstr "Napravi"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Nije bilo moguće kreirati folder"
 
 msgid "Replace"
-msgstr ""
+msgstr "Zameni"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Unesite apsolutan put ili lokalni URI datoteke"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Izaberite lokalni folder ili povezani drajv"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
@@ -299,10 +303,10 @@ msgid "Folder unavailable"
 msgstr "Fascikla nije dostupna"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Otvori u Terminalu"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Nema vidljivih stavki"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -313,82 +317,86 @@ msgid "Contents"
 msgstr "Sadržaji"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Čitanje…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Predviđanje puštanja"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Ovaj medij se ne može pustiti ovde."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Kopiraj lokaciju"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
 msgstr "Otvori roditeljsku fasciklu"
 
 msgid "Permissions"
-msgstr ""
+msgstr "Ovlašćenja"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Ništa se nije moglo pročitati"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Pretraži datoteke i aplikacije"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Gde da tražiš"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Obim pretrage"
 
 msgid "Load More"
-msgstr ""
+msgstr "Učitaj više"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Tražim…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Ta pretraga je previše dugačka za slanje."
 
 msgid "No matches"
-msgstr ""
+msgstr "Nema rezultata"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Pretraga se ne izvršava. Pokreni uflinux-searchd, ili se isključi i ponovo "
+"uđi."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Pretragi je trebalo previše vremena da odgovori. Pokušaj ponovo."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Indeks se ponovo gradi. Pokušajte ponovo za trenutak."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Previše je pronađenih rezultata da bi se prikazali odjednom. Sužite "
+"pretragu."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Indeks pretrage je odbio ovaj upit."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Datoteke"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Otkaži prenos"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Brzina prenosa tokom vremena, najnoviji sa desne strane"
 
 msgid "Name"
-msgstr ""
+msgstr "Ime"
 
 msgid "Items left"
-msgstr ""
+msgstr "Preostali predmeti"
 
 msgid "Time left"
-msgstr ""
+msgstr "Preostalo vreme"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -399,10 +407,10 @@ msgid "To"
 msgstr "Do"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Manje detalja"
 
 msgid "More Details"
-msgstr ""
+msgstr "Više detalja"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -413,109 +421,110 @@ msgid "Pause"
 msgstr "Zaustavi"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Brzina prenosa"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Merenje brzine…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% czavršeno"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "Otkazano"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Delimično završeno"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Prenos nije uspeo"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Otkazivanje…"
 
 msgid "Paused"
-msgstr ""
+msgstr "Pauzirano"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Priprema…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Pauzirano · {percent}% czavrši"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% czavrši"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Pauzirano · {written} napisano"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} do sada"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Radnje nad datotekama"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pauziraj sve"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Otkini sve"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Prikaži detalje prenosa"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Opoziv je zaustavljen"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Prazna fascikla"
 
 msgid "Columns"
-msgstr ""
+msgstr "Kolone"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Obnovi izabrano"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Oprazni korpu…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Glavni meni"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Nije bilo moguće pokrenti učitavanje ove kolekcije."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Korpa je prazna"
 
 msgid "No recent files"
 msgstr "Nema nedavnih datoteka"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Još ništa nije označeno zvezdicom"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} nedostupno"
 
 msgid "Could not load this location. Press F5 to retry."
 msgstr ""
+"Nije bilo moguće učitati ovu lokaciju. Pritisnite F5 da ponovo pokušate."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Obnovite ovaj element iz korpe pre nego što ga otvorite."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Prebaci bočnu traku (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Prikaži sve kartice"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -526,37 +535,37 @@ msgid "Forward"
 msgstr "Napred"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Glavno meni"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Prikaz i sortiranje"
 
 msgid "Search files"
-msgstr ""
+msgstr "Pretraga datoteka"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Adresa"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Filtriraj imena u ovoj folderi"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "Nema podudaranja. Očisti pretragu da bi se prikazale sve stavke."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
 msgstr "Prečice tastature"
 
 msgid "Undo"
-msgstr ""
+msgstr "Opozovi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Sidebar"
 msgstr "Bočna površ"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Automatski uvid"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -567,10 +576,10 @@ msgid "Show hidden files"
 msgstr "Prikazuje skrivene datoteke"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Uvidi u slike"
 
 msgid "New window"
-msgstr ""
+msgstr "Novi prozor"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -581,47 +590,48 @@ msgid "Type"
 msgstr "Vrsta"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Datum izmene"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Obrnuti redosled"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "Prikaz"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sortiraj po"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Drajv je izbačen."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Operacija sa drajvom je propala."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Volumen je montiran."
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Volumen se može bezbedno ukloniti."
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Isključite zastareli šer pre ponovnog povezivanja."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"Nije bilo moguće sačuvati podešavanje prijavljivanja. Pokušajte kasnije."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "Mogu se odbaciti samo lokalni fajlovi i montirani šerovi."
 
 msgid "Could not read the dropped files."
 msgstr "Nije moguće pročitati prevučene datoteke."
@@ -637,65 +647,66 @@ msgstr "Dodata je oznaka za {name}"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Da li da trajno obrišete {count} stavke?"
+msgstr[1] "Da li da trajno obrišete {count} stavke?"
+msgstr[2] "Da li da trajno obrišete {count} stavke?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Ove stavke se ne mogu obnoviti iz Korpe."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Trajno obriši"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "Komanda rar je neophodna za kreiranje RAR arhiva."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Ova foldera nije dostupna."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Nije bilo moguće otvoriti Terminal."
 
 msgid "Send via Bluetooth…"
 msgstr "Pošalji preko Bluetootha…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Roditeljske foldere"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Dismiss"
 msgstr "Odbaci"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Nova kartica (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Menadžer datoteka"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Pregledajte datoteke, arhive i mrežne resurse"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "folder;menadžer;istraži;disk;dokument;arhiva;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Novi prozor"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Moj računar"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Povežite se na mrežni resurs"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Unesite lozinku za svoj lokalni nalog da biste se povezali na mrežni resurs."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Odspojite upravljani mrežni resurs"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Odspojite upravljani mrežni resurs."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -704,7 +715,86 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Bezbedno odmauntujte lokalni volumen"
 
 msgid "Safely unmount a local volume."
+msgstr "Bezbedno demontirajte lokalni volumen."
+
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volumen"
+
+msgid "Enter Administrator Mode"
+msgstr "Uđite u režim administratora"
+
+msgid "Administrator Mode"
+msgstr "Režim administratora"
+
+msgid "Exit"
+msgstr "Izađi"
+
+msgid "Exit Administrator Mode"
+msgstr "Izađi iz režima administratora"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Autentifikacija administratora je otkazana ili nije uspela."
+
+msgid "Absolute path"
+msgstr "Apsolutni put"
+
+msgid "Parent Folder"
+msgstr "Roditeljska foldera"
+
+msgid "Reload"
+msgstr "Ponovo učitaj"
+
+msgid "New File"
+msgstr "Novi fajl"
+
+msgid "Copy To…"
+msgstr "Kopiraj u…"
+
+msgid "Move To…"
+msgstr "Premesti u…"
+
+msgid "Rename"
+msgstr "Preimenuj"
+
+msgid "Save"
+msgstr "Sačuvaj"
+
+msgid "Save or cancel the current edit first."
+msgstr "Prvo sačuvaj ili otkaži trenutnu izmenu."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Režim administratora podržava samo lokalne foldere."
+
+msgid "Working…"
+msgstr "Radi…"
+
+msgid "Could not complete the operation"
+msgstr "Nije bilo moguće završiti operaciju"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Veza administratora je zatvorena. Izađi i pokušaj ponovo."
+
+msgid "Select a file or folder first."
+msgstr "Prvo izaberi fajl ili folder."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Da li da trajno obrišeš {path} i sve njegove sadržaje?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Unesi pun putanju odredišta, uključujući novo ime."
+
+msgid "Invalid name or path"
+msgstr "Nevažeće ime ili putanja"
+
+msgid "Paired tab"
+msgstr "Parna kartica"
+
+msgid "Authenticate to manage protected files in this tab."
 msgstr ""
+"Autentifikujte se da biste upravljali zaštićenim datotekama na ovoj kartici."

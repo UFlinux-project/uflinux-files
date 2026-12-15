@@ -38,108 +38,132 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — sfoglia file, archivi e condivisioni di rete\n"
+"\n"
+"Uso:\n"
+"  uflinux-files [PERCORSO|URL ...]          apre una finestra, una scheda per posizione\n"
+"  uflinux-files --sweep-mounts          pulisce i mount non validi e i file residui\n"
+"  uflinux-files --connect-at-login      monta le condivisioni contrassegnate come connesse all'accesso\n"
+"  uflinux-files --desktop-icons         disegna il desktop, se non lo sta facendo un shell\n"
+"  uflinux-files --version\n"
+"\n"
+"Opzioni per --sweep-mounts:\n"
+"  --idle-after SECONDI   stacca anche le condivisioni non utilizzate da almeno questo tempo\n"
+"  --json                 riporta ciò che è stato fatto come un singolo oggetto JSON\n"
+"\n"
+"Opzioni per --connect-at-login:\n"
+"  --json                 riporta ciò che è stato tentato come un singolo oggetto JSON\n"
+"\n"
+"Altre opzioni:\n"
+"  --new-window           apre una nuova finestra invece di portare in primo piano una finestra aperta\n"
+"  -h, --help             mostra questo testo\n"
+"  --version              stampa la versione\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Il bus della sessione desktop non è disponibile. Accedi di nuovo."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"L'agente di autenticazione desktop non è disponibile. Verifica che UFlinux "
+"Desktop sia in esecuzione e riprova."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Un'altra operazione di rete è in corso. Riprova tra poco."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} è già montato. Disconnettilo prima."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Quella condivisione non è connessa."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} è disconnesso."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} è ancora montato perché è in uso."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Quella condivisione non è più elencata."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} era già connesso."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
+msgstr "{share} è montato ma non risponde, quindi puliscilo prima."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} richiede una password che non è mai stata memorizzata."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} richiede l'autenticazione desktop. Riconnetti da Rete."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} è ancora connesso. Disconnettilo prima."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "La condivisione è ancora montata."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} non è più elencato."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Impossibile leggere la cartella del server. Verifica l'indirizzo, l'accesso "
+"e i permessi."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} è montato ma non risponde."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} non è stato montato."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Impossibile preparare la password del server."
 
 msgid "A password is required."
-msgstr ""
+msgstr "È richiesta una password."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Metodo di autenticazione non supportato."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} è connesso."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Impossibile leggere i file negli appunti."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Impossibile avviare un lettore."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Sola lettura"
 
 msgid "Format…"
-msgstr ""
+msgstr "Formatta…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Monta"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Cartelle preferite"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Connetti al server…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -154,26 +178,28 @@ msgid "Disconnect"
 msgstr "Disconnetti"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Riconnetti"
 
 msgid "Forget"
-msgstr ""
+msgstr "Dimentica"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"Sostituisci il file nella cartella solo se quello che stai copiando è più "
+"recente."
 
 msgid "Server type"
-msgstr ""
+msgstr "Tipo di server"
 
 msgid "Password"
-msgstr ""
+msgstr "Password"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Usa una connessione sicura"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Ricorda questa password"
 
 msgid "Cancel"
 msgstr "Annulla"
@@ -188,92 +214,96 @@ msgstr "Connetti al server"
 
 msgid "Connecting… Enter your local account password when prompted."
 msgstr ""
+"Connessione… Enter la password del tuo account locale quando richiesto."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Connessione…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Il worker di connessione si è arrestato. Riprova."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Formato"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Smonta"
 
 msgid "Eject"
-msgstr ""
+msgstr "Espelli"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Proprietà"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Impossibile aprire GNOME Disks."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "L'unità è stata modificata o non è più disponibile."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Questa unità condivide l'alimentazione con altre unità. Smonta i suoi volumi"
+" separatamente."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"Questa unità non può essere espulsa. Smonta i suoi volumi separatamente."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Impossibile smontare il volume."
 
 msgid "Open With"
-msgstr ""
+msgstr "Apri con"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Nessuna applicazione è registrata per questo file."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Niente da incollare."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "È necessario un nome."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} elemento"
+msgstr[1] "{count} elementi"
+msgstr[2] "{count} elementi"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Riconnetti…"
 
 msgid "File name"
-msgstr ""
+msgstr "Nome file"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "A_nnulla"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Posizione cartella"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Cerca in questa cartella"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Visualizza e ordina"
 
 msgid "File _name"
-msgstr ""
+msgstr "_Nome file"
 
 msgid "File type"
-msgstr ""
+msgstr "Tipo di file"
 
 msgid "Options"
-msgstr ""
+msgstr "Opzioni"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Scegli un nome file o una cartella diversi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
@@ -283,29 +313,29 @@ msgid "Create"
 msgstr "Crea"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Impossibile creare la cartella"
 
 msgid "Replace"
-msgstr ""
+msgstr "Sostituisci"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Enter un percorso assoluto o un URI di file locale"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Scegli una cartella locale o un'unità connessa"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "Caricamento…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Cartella non disponibile"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Apri nel terminale"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Nessun elemento visibile"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -316,16 +346,16 @@ msgid "Contents"
 msgstr "Contenuto"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Lettura…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Riproduci anteprima"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Questo supporto non può essere riprodotto qui."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Copia posizione"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -336,63 +366,67 @@ msgid "Permissions"
 msgstr "Permessi"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Nessun dato leggibile"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Cerca file e app"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Dove cercare"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Ambito di ricerca"
 
 msgid "Load More"
-msgstr ""
+msgstr "Carica altro"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Ricerca…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Quella ricerca è troppo lunga da inviare."
 
 msgid "No matches"
-msgstr ""
+msgstr "Nessuna corrispondenza"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"La ricerca non è in esecuzione. Avvia uflinux-searchd oppure effettua il "
+"logout e di nuovo il login."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "La ricerca ha impiegato troppo tempo per rispondere. Riprova."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "L'indice è in fase di ricostruzione. Riprova tra un momento."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Ci sono troppe corrispondenze da mostrare in una volta. Restringi la "
+"ricerca."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "L'indice di ricerca ha rifiutato questa query."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "File"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Annulla trasferimento"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Velocità di trasferimento nel tempo, la più recente a destra"
 
 msgid "Name"
 msgstr "Nome"
 
 msgid "Items left"
-msgstr ""
+msgstr "Elementi rimanenti"
 
 msgid "Time left"
-msgstr ""
+msgstr "Tempo rimanente"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -403,10 +437,10 @@ msgid "To"
 msgstr "Alle"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Meno dettagli"
 
 msgid "More Details"
-msgstr ""
+msgstr "Più dettagli"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -417,110 +451,110 @@ msgid "Pause"
 msgstr "Metti in pausa"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Velocità di trasferimento"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Misurazione velocità…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% completato"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "Annullato"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Completato parzialmente"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Trasferimento non riuscito"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Annullamento…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "In pausa"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Preparazione…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "In pausa · {percent}% completato"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% completato"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "In pausa · {written} scritti"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} finora"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Operazioni sui file"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Metti in pausa tutto"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Annulla tutto"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Mostra dettagli del trasferimento"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Annullamento interrotto"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Cartella vuota"
 
 msgid "Columns"
-msgstr ""
+msgstr "Colonne"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Ripristina selezionati"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Svuota cestino…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Menù principale"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Impossibile avviare il caricamento di questa raccolta."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Il cestino è vuoto"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Nessun file recente"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Nessuna voce contrassegnata"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} non disponibile"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "Impossibile caricare questa posizione. Premi F5 per riprovare."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Ripristina questo elemento dal cestino prima di aprirlo."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Mostra/nascondi barra laterale (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Mostra tutte le schede"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -531,23 +565,24 @@ msgid "Forward"
 msgstr "Avanti"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Menu principale"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Visualizza e ordina"
 
 msgid "Search files"
-msgstr ""
+msgstr "Cerca file"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Indirizzo"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Filtra i nomi in questa cartella"
 
 msgid "No matches. Clear the search to show all items."
 msgstr ""
+"Nessuna corrispondenza. Cancella la ricerca per mostrare tutti gli elementi."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -562,7 +597,7 @@ msgid "Sidebar"
 msgstr "Barra laterale"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Anteprima automatica"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -573,10 +608,10 @@ msgid "Show hidden files"
 msgstr "Mostra file nascosti"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Anteprime delle immagini"
 
 msgid "New window"
-msgstr ""
+msgstr "Nuova finestra"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -587,129 +622,206 @@ msgid "Type"
 msgstr "Tipo"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Data di modifica"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Ordine inverso"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "Vista"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Ordina per"
 
 msgid "This volume cannot be opened."
-msgstr ""
+msgstr "Non è possibile aprire questo volume."
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Unità espulsa."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "L'operazione sull'unità non è riuscita."
 
 msgid "The mount point is in use."
-msgstr ""
+msgstr "Il punto di montaggio è in uso."
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Volume montato"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Volume sicuro da rimuovere"
 
 msgid "Could not change the volume mount"
-msgstr ""
+msgstr "Non è stato possibile modificare il montaggio del volume"
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Disconnetti la condivisione non valida prima di riconnetterti."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "Impossibile salvare la preferenza di accesso. Riprova tra poco."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "È possibile trascinare solo file locali e condivisioni montate."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Impossibile leggere i file trascinati."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Segnalibro rimosso per {name}"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Aggiunto segnalibro a {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Eliminare definitivamente {count} elemento?"
+msgstr[1] "Eliminare definitivamente {count} elementi?"
+msgstr[2] "Eliminare definitivamente {count} elementi?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Questi elementi non possono essere recuperati dal Cestino."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Elimina definitivamente"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "Il comando rar è richiesto per creare archivi RAR."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Questa cartella non è disponibile."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Impossibile aprire il Terminale."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Invia tramite Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Cartelle superiori"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Ignora"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Nuova scheda (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Gestore file"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Sfoglia file, archivi e condivisioni di rete"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "cartella;gestore;esplora;disco;documento;archivio;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Nuova finestra"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Il mio computer"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Connetti a una condivisione di rete"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Enter la password del tuo account locale per connetterti alla condivisione "
+"di rete."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Disconnetti una condivisione di rete gestita"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Disconnetti una condivisione di rete gestita."
 
 msgid "Mount a local volume"
-msgstr ""
+msgstr "Monta un volume locale"
 
 msgid "Mount a local volume."
-msgstr ""
+msgstr "Monta un volume locale."
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Smonta in modo sicuro un volume locale"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Disconnetti in modo sicuro un volume locale."
+
+msgid "{size} Volume"
+msgstr "Volume da {size}"
+
+msgid "Enter Administrator Mode"
+msgstr "Attiva modalità amministratore"
+
+msgid "Administrator Mode"
+msgstr "Modalità amministratore"
+
+msgid "Exit"
+msgstr "Esci"
+
+msgid "Exit Administrator Mode"
+msgstr "Esci dalla modalità amministratore"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Autenticazione amministratore annullata o non riuscita."
+
+msgid "Absolute path"
+msgstr "Percorso assoluto"
+
+msgid "Parent Folder"
+msgstr "Cartella superiore"
+
+msgid "Reload"
+msgstr "Ricarica"
+
+msgid "New File"
+msgstr "Nuovo file"
+
+msgid "Copy To…"
+msgstr "Copia in…"
+
+msgid "Move To…"
+msgstr "Sposta in…"
+
+msgid "Rename"
+msgstr "Rinomina"
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Save or cancel the current edit first."
+msgstr "Prima salvare o annullare le modifiche."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "La modalità amministratore supporta solo le cartelle locali."
+
+msgid "Working…"
+msgstr "In corso…"
+
+msgid "Could not complete the operation"
+msgstr "Impossibile completare l’operazione"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Connessione amministratore chiusa. Uscire dalla modalità e riprovare."
+
+msgid "Select a file or folder first."
+msgstr "Selezionare prima un file o una cartella."
+
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Eliminare definitivamente {path} e tutto il suo contenuto?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Inserire il percorso di destinazione completo, incluso il nuovo nome."
+
+msgid "Invalid name or path"
+msgstr "Nome o percorso non valido"
+
+msgid "Paired tab"
+msgstr "Scheda associata"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Autenticarsi per gestire i file protetti in questa scheda."

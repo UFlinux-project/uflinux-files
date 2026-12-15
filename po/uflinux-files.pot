@@ -206,10 +206,17 @@ msgstr ""
 msgid "Properties"
 msgstr ""
 
+#, rust-format
+msgid "{size} Volume"
+msgstr ""
+
 msgid "Could not open GNOME Disks."
 msgstr ""
 
 msgid "The drive changed or is no longer available."
+msgstr ""
+
+msgid "Could not unmount the volume."
 msgstr ""
 
 msgid ""
@@ -217,9 +224,6 @@ msgid ""
 msgstr ""
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
-
-msgid "Could not unmount the volume."
 msgstr ""
 
 msgid "Open With"
@@ -491,7 +495,13 @@ msgstr ""
 msgid "Could not load this location. Press F5 to retry."
 msgstr ""
 
+msgid "Enter Administrator Mode"
+msgstr ""
+
 msgid "Restore this item from Trash before opening it."
+msgstr ""
+
+msgid "Dismiss"
 msgstr ""
 
 msgid "Toggle Sidebar (F9)"
@@ -566,25 +576,16 @@ msgstr ""
 msgid "Sort By"
 msgstr ""
 
-msgid "This volume cannot be opened."
-msgstr ""
-
 msgid "Drive ejected."
 msgstr ""
 
 msgid "Drive operation failed."
 msgstr ""
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr ""
 
 msgid "Volume safe to remove"
-msgstr ""
-
-msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
@@ -634,10 +635,74 @@ msgstr ""
 msgid "Parent folders"
 msgstr ""
 
-msgid "Dismiss"
+msgid "Administrator Mode"
+msgstr ""
+
+msgid "Exit"
+msgstr ""
+
+msgid "Exit Administrator Mode"
+msgstr ""
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr ""
+
+msgid "Absolute path"
+msgstr ""
+
+msgid "Parent Folder"
+msgstr ""
+
+msgid "Reload"
+msgstr ""
+
+msgid "New File"
+msgstr ""
+
+msgid "Copy To…"
+msgstr ""
+
+msgid "Move To…"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Save or cancel the current edit first."
+msgstr ""
+
+msgid "Administrator Mode only supports local folders."
+msgstr ""
+
+msgid "Working…"
+msgstr ""
+
+msgid "Could not complete the operation"
+msgstr ""
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr ""
+
+msgid "Select a file or folder first."
+msgstr ""
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr ""
+
+msgid "Enter the full destination path, including the new name."
+msgstr ""
+
+msgid "Invalid name or path"
 msgstr ""
 
 msgid "New Tab (Ctrl+T)"
+msgstr ""
+
+msgid "Paired tab"
 msgstr ""
 
 msgid "File Manager"
@@ -667,10 +732,7 @@ msgstr ""
 msgid "Disconnect a managed network share."
 msgstr ""
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
+msgid "Authenticate to manage protected files in this tab."
 msgstr ""
 
 msgid "Safely unmount a local volume"

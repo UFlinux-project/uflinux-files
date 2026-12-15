@@ -38,108 +38,134 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — праглядзваць файлы, архівы і сеткавыя спалучэнні\n"
+"\n"
+"Выкарыстанне:\n"
+"  uflinux-files [PATH|URL ...]          адкрываць акно, адно табло для кожнага месца\n"
+"  uflinux-files --sweep-mounts          выдаляць мёртвыя мапы і паслясяленыя файлы\n"
+"  uflinux-files --connect-at-login      мапіраваць спалучэнні, пазначаныя connect пры ўваходзе\n"
+"  uflinux-files --desktop-icons         адлюстраваць працоўны стол, калі ніводная шэль не адлюстроўвае яго\n"
+"  uflinux-files --version\n"
+"\n"
+"Параметры для --sweep-mounts:\n"
+"  --idle-after SECONDS   таксама аддзяляць спалучэнні, якія не выкарыстоўваюцца прынамсі да гэтага часу\n"
+"  --json                 паведамляць пра тое, што было зроблена, у форме аднаго JSON-аб'екта\n"
+"\n"
+"Параметры для --connect-at-login:\n"
+"  --json                 паведамляць пра тое, што былі спробы зрабіць, у форме аднаго JSON-аб'екта\n"
+"\n"
+"Астатнія параметры:\n"
+"  --new-window           адкрываць новое акно замест фокусавання на адкрытае\n"
+"  -h, --help             паказаць гэты тэкст\n"
+"  --version              выдаць версію\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Бус адсяжнасці працоўнага стала недаступны. Увайдзіце зноў."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Агент аўтэнтыфікацыі працоўнага стала недаступны. Праверце, што UFlinux "
+"працоўны стол працуе, і паспрабуйце зноў."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Праходзіць іншая сеткавая аперацыя. Паспрабуйце зноў неадкладна."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} ужо мантаваны. Спачатку адлучыце яго."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Гэты спарэднік не падключаны."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} адлучаны."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} ўсё яшчэ мантаваны, бо выкарыстоўваецца."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Гэты спарэднік больш не ў спісе."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} ужо быў падключаны."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} мантаваны, але там нічога не адказвае, таму спачатку выдаліце яго."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} патрабуе пароля, які ніколі не быў запамятаны."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} патрабуе аўтэнтыфікацыі працоўнага стала. Падключыцеся зноў з сеткі."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} па-ранейшаму злучаны. Спачатку адлучыць яго."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Дыскавая сумесь па-ранейшаму усталявана."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} больш не ў спісе."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Немагчыма прачытаць папку сервера. Праверце адрас, уліковы запіс і правы "
+"доступу."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} усталявана, але не рэагуе."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} не ўсталявалася."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Не ўдалося падрыхтаваць пароль сервера."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Патрабуецца пароль."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Непадтрыманы метад аўтэнтыфікацыі."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} злучаны."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Не ўдалося прачытаць файлы буферу абмену."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Немагчыма запусціць чытач."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Толькі для чытання"
 
 msgid "Format…"
-msgstr ""
+msgstr "Фарматаваць…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Монтаж"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Пераважныя папкі"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Злучэнне з серверам…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -150,30 +176,30 @@ msgid "Storage"
 msgstr "Сховішча"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Адлучыцца"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Перазлучыцца"
 
 msgid "Forget"
-msgstr ""
+msgstr "Забыць"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "Замяніць файл у папцы толькі калі файл, які вы капіюеце, новышы."
 
 msgid "Server type"
-msgstr ""
+msgstr "Тып сервера"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Пароль"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Выкарыстоўваць бяспечнае злучэнне"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Памятайце гэты пароль"
 
 msgid "Cancel"
 msgstr "Скасаваць"
@@ -188,124 +214,125 @@ msgstr "Злучыцца з серверам"
 
 msgid "Connecting… Enter your local account password when prompted."
 msgstr ""
+"Злучэнне… Увядзіце пароль вашага лакальнага акаўнта, калі будзе запытана."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Злучэнне…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Рабочы прылады злучэння спыніліся. Паспрабуйце яшчэ раз."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Фарматаванне"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Адмантаваць"
 
 msgid "Eject"
-msgstr ""
+msgstr "Выняць"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Уласцівасці"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Не ўдалося адкрыць GNOME Disks."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Дыск змяніўся або больш не даступны."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
-msgstr ""
+msgstr "Гэты дыск размяшчае сілку з іншымі дыскамі. Адзаляй яго томы асобна."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "Гэты дыск нельга выняць. Адзаляй яго томы асобна."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Не ўдалося адзаляць том."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "Адкрыць праз"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Для гэтага файла не рэгістравана ніводная праграма."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Няма чаго ўставіць."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Патрэбны назва."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "(колькасць 1, 21, 31, 41, 51, 61, 71, 81) {count} элементы"
+msgstr[1] "(колькасць 2, 3, 4, 22, 23, 24, 32, 33) {count} элементы"
+msgstr[2] "(колькасць 0, 5, 6, 7, 8, 9, 10, 11) {count} элементы"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Перазапусціць злучэнне…"
 
 msgid "File name"
-msgstr ""
+msgstr "Назва файла"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Скасаваць"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Месцазнаходжанне папкі"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Пошукаць гэтую папку"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Прагляд і сартаванне"
 
 msgid "File _name"
-msgstr ""
+msgstr "Назва файла (_N)"
 
 msgid "File type"
-msgstr ""
+msgstr "Тып файла"
 
 msgid "Options"
-msgstr ""
+msgstr "Параметры"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Выберыце іншую назву файла або папку"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
 msgstr "Назва папкі"
 
 msgid "Create"
-msgstr ""
+msgstr "Стварыць"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Не ўдалося стварыць папку"
 
 msgid "Replace"
-msgstr ""
+msgstr "Замяніць"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Увядзіце абсалютны шлях або лакальны URI файла"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Выберыце лакальную папку або злучаны дыск"
 
 msgid "Loading…"
-msgstr ""
+msgstr "Загрузка…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Папка недаступная"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Адкрыць у Термінале"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Няма бачных элементаў"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -316,16 +343,16 @@ msgid "Contents"
 msgstr "Змесціва"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Чытанне…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Прайграць прагляд"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Гэты медыяфайл не можна прайграць тут."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Капіраванне месцазнаходжання"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -336,63 +363,66 @@ msgid "Permissions"
 msgstr "Дазволы"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Нічога не можна было прачытаць"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Пашукай файлы і праграмы"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Дзе шукаць"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Аб'ём пошуку"
 
 msgid "Load More"
-msgstr ""
+msgstr "Завярні больш"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Пошук…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Гэта пошук занадта доўгі, каб адправіць."
 
 msgid "No matches"
-msgstr ""
+msgstr "Няма адпаведных падачы"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Пошук не працуе. Пачаць uflinux-searchd або выйсці ў логі і зноў увайсці."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Пошук зацягнуўся занадта доўга, каб адказаць. Паспрабуй зноў."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Індэкс будзе перабудоўвацца. Паспрабуй праз некаторы час зноў."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Адпаведных падачы занадта шмат, каб паказаць адначасова. Змяні параметры "
+"пошуку."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Індэкс пошуку адхіліў гэтую запытанне."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Файлы"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Скасаваць перадачу"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Хуткасць перадачы з часам, найноўшая справа"
 
 msgid "Name"
 msgstr "Імя"
 
 msgid "Items left"
-msgstr ""
+msgstr "Залішаныя элементы"
 
 msgid "Time left"
-msgstr ""
+msgstr "Час да канца"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -403,10 +433,10 @@ msgid "To"
 msgstr "Да"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Менш дэталяў"
 
 msgid "More Details"
-msgstr ""
+msgstr "Больш дэталяў"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -417,110 +447,111 @@ msgid "Pause"
 msgstr "Прыпыніць"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Хуткасць перадачы"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Вымярэнне хуткасці…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cпоўны"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "Скасаваны"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Часткова завершана"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Перадача не ўдалася"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Скасаванне…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "Прыпынена"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Падрыхтоўка…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Паўзапынена · {percent}% cдаволеная"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cдаволеная"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Паўзапынена · {written} напісана"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} пакуль што"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Аперацыі з файламі"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Паўзапыненне ўсё"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Скасаваць усё"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Паказаць дэталі перадачы"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Адмяніць спыненае"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Пустая папка"
 
 msgid "Columns"
-msgstr ""
+msgstr "Столбцы"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Вярнуць выбранае"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Пустыя смецці…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Галоўнае меню"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Не ўдалося пачаць загрузку гэтага збору."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Смецці пустыя"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Няма нядаўніх файлаў"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Пакуль нічога не выдзелена зоркай"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} недаступныя"
 
 msgid "Could not load this location. Press F5 to retry."
 msgstr ""
+"Не ўдалося загрузіць гэтае месца. Націсніце F5, каб паспрабаваць яшчэ раз."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Вярніце гэтую прадметную частку з смецця перад адкрыццём яе."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Пераключыць бакавую панэль (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Паказаць усе ўкладкі"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -531,23 +562,23 @@ msgid "Forward"
 msgstr "Наперад"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Галоўнае меню"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Прагляд і сартаванне"
 
 msgid "Search files"
-msgstr ""
+msgstr "Пошук файлаў"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Адрас"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Фільтраваць імёны ў гэтым папцы"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "Няма адпаведных элементаў. Ачысціць пошук, каб паказаць усе элементы."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -562,7 +593,7 @@ msgid "Sidebar"
 msgstr "Бакавая панэль"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Аўтаматычная праглядка"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -573,10 +604,10 @@ msgid "Show hidden files"
 msgstr "Паказваць схаваныя файлы"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Прагляды выяў"
 
 msgid "New window"
-msgstr ""
+msgstr "Новая акно"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -587,129 +618,214 @@ msgid "Type"
 msgstr "Тып"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Дата змянення"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Зваротны парадак"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "Выгляд"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Сартаваць па"
 
 msgid "This volume cannot be opened."
-msgstr ""
+msgstr "Гэты том нельга адкрыць."
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Назва дыска вынята."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Праблема з аперацыяй дыска."
 
 msgid "The mount point is in use."
-msgstr ""
+msgstr "Пункт мантажу выкарыстоўваецца."
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Дыскавая папка мантуецца"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Дыскавая папка бяспечная для выдалення"
 
 msgid "Could not change the volume mount"
-msgstr ""
+msgstr "Не ўдалося змяніць мантаж дыскавай папкі"
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Адлучыце старую спадарожную рэсурсу перад паўторным падключэннем."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "Не ўдалося захаваць прапорцыю ўваходу. Паспрабуйце зноў неадкладна."
 
 msgid "Only local files and mounted shares can be dropped."
 msgstr ""
+"Можна выдаліць толькі лакальныя файлы і мантуемыя спадарожныя рэсурсы."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Не ўдалося прачытаць выдаленыя файлы."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Закладка выдалена для {name}"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "{name} закладзена"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] ""
+"(колькасць 1, 21, 31, 41, 51, 61, 71, 81) Пастаянна выдаліць {count} "
+"элементы?"
 msgstr[1] ""
+"(колькасць 2, 3, 4, 22, 23, 24, 32, 33) Пастаянна выдаліць {count} элементы?"
 msgstr[2] ""
+"(колькасць 0, 5, 6, 7, 8, 9, 10, 11) Пастаянна выдаліць {count} элементы?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Гэтыя элементы не можна аднавіць з Куле."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Пастаянна выдаліць"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "Каманда rar неабходная для стварэння RAR-архіўнаў."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Гэтая папка недаступная."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Не ўдалося адкрыць Термінал."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Пераслаць праз Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Паралельныя папкі"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Завяршыць"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Новая старонка (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Менеджар файлаў"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Перагляд файлаў, архіўнаў і сеткавых падзяляльнікаў"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "папка;менеджар;прагляд;дыск;дакумент;архіў;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Новае акно"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Мой камп'ютар"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Злучэнне з сеткавым падзяляльнікам"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Увядзіце сваю лакальную парольную сістэму для злучэння з сеткавым "
+"спамаўненнем."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Адлучыць кіраваны сеткавы спамаўненне"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Адлучыць кіраваны сеткавы спамаўненне."
 
 msgid "Mount a local volume"
-msgstr ""
+msgstr "Монтуе лакальны том"
 
 msgid "Mount a local volume."
-msgstr ""
+msgstr "Монтуе лакальны том."
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Бяспечна размонтуе лакальны том"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Бяспечна размонтуе лакальны том."
+
+
+msgid "Rename"
+msgstr "Перайменаваць"
+
+msgid "Save"
+msgstr "_Захаваць"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Аўтэнтыфікуйцеся, каб кіраваць абароненымі файламі на гэтай укладцы."
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Аб'ём"
+
+msgid "Enter Administrator Mode"
+msgstr "Увайсці ў рэжым адміністратара"
+
+msgid "Administrator Mode"
+msgstr "Рэжым адміністратара"
+
+msgid "Exit"
+msgstr "Выйсці"
+
+msgid "Exit Administrator Mode"
+msgstr "Выйсці з рэжыму адміністратара"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Аўтэнтыфікацыя адміністратара была скасавана або правалена."
+
+msgid "Absolute path"
+msgstr "Абсалютны шлях"
+
+msgid "Parent Folder"
+msgstr "Бацькоўская папка"
+
+msgid "Reload"
+msgstr "Перазагрузіць"
+
+msgid "New File"
+msgstr "Новы файл"
+
+msgid "Copy To…"
+msgstr "Скапіраваць у…"
+
+msgid "Move To…"
+msgstr "Перайсці да…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Спачатку захавайце цяперашнюю правку або скасуйце яе."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Рэжым адміністратара падтрымлівае толькі лакальныя папкі."
+
+msgid "Working…"
+msgstr "Выкананне…"
+
+msgid "Could not complete the operation"
+msgstr "Не ўдалося завяршыць аперацыю"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Злучэнне адміністратара закрыта. Выйдзіце і паспрабуйце зноў."
+
+msgid "Select a file or folder first."
+msgstr "Спачатку выберыце файл або папку."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Безвяртна выдаліць {path} і ўсё яго змесціва?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Увядзіце поўны шлях прызначэння, уключаючы новую назву."
+
+msgid "Invalid name or path"
+msgstr "Няправільная назва або шлях"
+
+msgid "Paired tab"
+msgstr "Папарнае ўкладка"

@@ -19,6 +19,25 @@ desktop icon model that `uflinux-desktop` draws.
 Desktop icons are served by a separate program, `uflinux-files-provider`, which holds
 the model over D-Bus and never opens a window.
 
+## Volumes and protected files
+
+Open Computer to mount a local volume. Files asks UDisks to mount it and
+shows the returned directory in the sidebar. Network keeps saved shares even
+while they are disconnected. For legacy NFS locking, the mount helper starts
+rpcbind and rpc.statd on demand.
+
+Choose **Enter Administrator Mode** from the window menu and authenticate.
+A red header marks the focused administrator tab. Its own file list lets you
+browse local directories, create, copy, move, rename and permanently delete
+files or folders. Open a UTF-8 text file up to 1 MiB to edit it in place.
+Copy and move require the full destination path and never replace an existing
+item. Symbolic links and special files are excluded from this view.
+
+Each authenticated tab owns a separate helper process. Other tabs, external
+applications and terminals keep your normal permissions. Choose **Exit** or
+close the tab to end its access. Reopening a closed tab requires fresh
+authentication.
+
 ## What it does
 
 - **Three views** of the same folder: icon grid, list with columns, and macOS
@@ -160,7 +179,7 @@ the model over D-Bus and never opens a window.
 | `crates/ufm-index` | Tantivy schema, writer, crawler, query builder, `.desktop` parser |
 | `crates/ufm-search` | The `org.uflinux.Search1` wire format, index config, `Exec` expansion |
 | `crates/ufm-desktop-ipc` | The `org.uflinux.FileManager.Desktop1` protocol and desktop model |
-| `crates/uflinux-files-mount` | The privileged mount helper `pkexec` runs as root |
+| `crates/uflinux-files-mount` | Polkit helper for mounts and authenticated file operations |
 | `crates/ufm-thumb` | The thumbnail cache: key, freshness rule, decode. GLib and GdkPixbuf, no GTK |
 | `crates/uflinux-files` | The GTK4 UI and the mount runner |
 | `crates/uflinux-files-provider` | The desktop-icons provider: GLib and GIO, no GTK |

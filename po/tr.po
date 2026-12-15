@@ -37,108 +37,136 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — dosyaları, arşivleri ve ağ paylaşımlarını gözden geçir\n"
+"\n"
+"Kullanım:\n"
+"  uflinux-files [PATH|URL ...]          bir pencere açar, her konum için bir sekme\n"
+"  uflinux-files --sweep-mounts          ölü mount'ları ve artakalan dosyaları temizler\n"
+"  uflinux-files --connect-at-login      girişte connect işaretiyle işaretlenen paylaşımları mount eder\n"
+"  uflinux-files --desktop-icons         masaüstünü çizer, eğer bir shell masaüstünü çizmiyorsa\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts için seçenekler:\n"
+"  --idle-after SECONDS   ayrıca en az bu kadar süredir kullanılmayan paylaşımları ayır\n"
+"  --json                 yapılanları tek bir JSON nesnesi olarak raporlar\n"
+"\n"
+"--connect-at-login için seçenekler:\n"
+"  --json                 denenenleri tek bir JSON nesnesi olarak raporlar\n"
+"\n"
+"Diğer seçenekler:\n"
+"  --new-window           açık bir pencereye odaklanmak yerine yeni bir pencere açar\n"
+"  -h, --help             bu metni göster\n"
+"  --version              sürümü yazdır\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Masaüstü oturum arabirimi kullanılamıyor. Tekrar giriş yap."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Masaüstü kimlik doğrulama aracı kullanılamıyor. UFlinux Masaüstünün "
+"çalıştığını kontrol et ve tekrar dene."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Başka bir ağ işlemi devam ediyor. Birazdan tekrar dene."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} zaten bağlanmış durumda. Önce onu bağlantısından ayır."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "O paylaşım bağlı değil."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} bağlantısı kesildi."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} kullanılıyor olduğu için hâlâ bağlanmış durumda."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "O paylaşım artık listelenmiyor."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} zaten bağlanmıştı."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} bağlanmış durumda ancak orada hiçbir şey yanıt vermiyor, bu yüzden "
+"önce temizle onu."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share}'ın asla hatırlanmamış bir şifresi gerekiyor."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} masaüstü kimlik doğrulamasına ihtiyaç duyuyor. Ağ üzerinden yeniden "
+"bağlan."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} hâlâ bağlı. Önce onu kopar."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Paylaşım hâlâ takılı."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} artık listelenmiyor."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Sunucu klasörünü okuyamıyoruz. Adresi, giriş bilgisini ve izinleri kontrol "
+"et."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} takılı ama yanıt vermiyor."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} takılmadı."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Sunucu şifresini hazırlayamadık."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Bir şifre gerekiyor."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Desteklenmeyen kimlik doğrulama yöntemi."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} bağlı."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Panoya kaydedilen dosyaları okuyamadık."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Okuyucu başlatılamıyor."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Salt Okunur"
 
 msgid "Format…"
-msgstr ""
+msgstr "Biçimlendir…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Kurulum"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Tercih Edilen Klasörler"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Sunucuya Bağlan…"
 
 msgid "Network"
 msgstr "Ağ"
@@ -151,27 +179,28 @@ msgid "Disconnect"
 msgstr "Bağlantıyı Kes"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Yeniden bağlan"
 
 msgid "Forget"
-msgstr ""
+msgstr "Unut"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"Kopyaladığınız dosya daha yeni ise sadece klasördeki dosyayı değiştirin."
 
 msgid "Server type"
-msgstr ""
+msgstr "Sunucu türü"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Parola"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Güvenli bağlantı kullanın"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Bu parolayı hatırla"
 
 msgid "Cancel"
 msgstr "İptal"
@@ -185,92 +214,93 @@ msgid "Connect to Server"
 msgstr "Sunucuya Bağlan"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Bağlanıyor… Gerekirse yerel hesap parolanızı girin."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Bağlanıyor…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Bağlantı işlemcisi durdu. Tekrar deneyin."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Biçim"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Ayır"
 
 msgid "Eject"
-msgstr ""
+msgstr "Çıkart"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Özellikler"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disks açılamadı."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Sürücü değişti veya artık kullanılamıyor."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Bu sürücü diğer sürücülerle güç paylaşır. Volumlarını ayrı ayrı çıkar."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "Bu sürücü dışarı atılamaz. Volumlarını ayrı ayrı çıkar."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Volüm çıkarılamadı."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "Birlikte Aç"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Bu dosya için kayıtlı hiçbir uygulama yok."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Yerleştirilecek bir şey yok."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Bir ad gerekiyor."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "(sayı 1) {count} öğe"
+msgstr[1] "(sayılar 0, 2, 3, 4, 5, 6, 7, 8) {count} öğe"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Yeniden bağla…"
 
 msgid "File name"
-msgstr ""
+msgstr "Dosya adı"
 
 msgid "_Cancel"
 msgstr "İ_ptal"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Klasör konumu"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Bu klasörü ara"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Görüntüle ve Sırala"
 
 msgid "File _name"
-msgstr ""
+msgstr "Dosya _adı"
 
 msgid "File type"
-msgstr ""
+msgstr "Dosya türü"
 
 msgid "Options"
-msgstr ""
+msgstr "Seçenekler"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Farklı bir dosya adı veya klasör seç"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
@@ -280,29 +310,29 @@ msgid "Create"
 msgstr "_Oluştur"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Klasör oluşturulamadı"
 
 msgid "Replace"
-msgstr ""
+msgstr "Değiştir"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Mutlak bir yol veya yerel dosya URI'si gir"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Yerel bir klasör veya bağlı sürücü seç"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "Yükleniyor…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Klasör mevcut değil"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Terminal'de aç"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Görünür öğeler yok"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -313,16 +343,16 @@ msgid "Contents"
 msgstr "İçerik"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Okuma…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Ön izleme oynat"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Bu medya burada oynatılamaz"
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Konumu Kopyala"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -333,64 +363,66 @@ msgid "Permissions"
 msgstr "İzinler"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Hiçbir şey okunamadı"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Dosyaları ve uygulamaları ara"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Nereye bakmalı"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Arama kapsamı"
 
 msgid "Load More"
-msgstr ""
+msgstr "Daha Fazlasını Yükle"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Aranıyor…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Bu arama göndermek için çok uzun."
 
 msgid "No matches"
-msgstr ""
+msgstr "Eşleşme yok"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Arama çalışmıyor. uflinux-searchd'ı başlat veya giriş yapıp tekrar giriş "
+"yap."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Aramanın yanıtlanması çok uzun sürdü. Tekrar dene."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "İndeks yeniden oluşturuluyor. Birazdan tekrar dene."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "Aynı anda gösterilecek kadar çok eşleşme var. Aramayı daralt."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Arama indeksi bu sorguyu reddetti."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Dosyalar"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Aktarımı iptal et"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Zaman içindeki aktarım hızı, sağda en yeni olan"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "Ad"
 
 msgid "Items left"
-msgstr ""
+msgstr "Kalan öğeler"
 
 msgid "Time left"
-msgstr ""
+msgstr "Kalan süre"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -401,10 +433,10 @@ msgid "To"
 msgstr "Şu Zamana"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Daha az ayrıntı"
 
 msgid "More Details"
-msgstr ""
+msgstr "Daha fazla ayrıntı"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -415,109 +447,109 @@ msgid "Pause"
 msgstr "Duraklat"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Aktarım hızı"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Ölçüm hızı…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% ctamamlandı"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "İptal Edildi"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Kısmen tamamlandı"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Aktarım başarısız oldu"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "İptal ediliyor…"
 
 msgid "Paused"
-msgstr ""
+msgstr "Duraklatıldı"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Hazırlanıyor…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Duraklatıldı · {percent}% ctamamla"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% ctamamla"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Duraklatıldı · {written} yazıldı"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "Şimdiye kadar {written}"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Dosya işlemleri"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Tümü Duraklat"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Tümünü İptal Et"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Transfer detaylarını Göster"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Durdurulanları Geri Al"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Boş klasör"
 
 msgid "Columns"
-msgstr ""
+msgstr "Sütunlar"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Seçiliyi Geri Yükle"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Boş Çöp…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Ana Menü"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Bu koleksiyonu yüklemeye başlanamadı."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Çöp boş"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Yakın zamanda oluşturulmuş dosya yok"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Henüz yıldızlandırılmış hiçbir şey yok"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} kullanılamıyor"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "Bu konumu yükleyemedi. Tekrar denemek için F5'e basın."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Açmadan önce bu öğeyi Çöp'ten geri getirin."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Yan paneli değiştir (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Tüm sekmelere bak"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -528,22 +560,22 @@ msgid "Forward"
 msgstr "İleri"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Ana menü"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Görüntüle ve sırala"
 
 msgid "Search files"
-msgstr ""
+msgstr "Dosyaları ara"
 
 msgid "Address"
 msgstr "Adres"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Bu klasördeki isimleri filtrele"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "Uyum yok. Tüm öğeleri göstermek için aramayı temizle."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -558,7 +590,7 @@ msgid "Sidebar"
 msgstr "Kenar Çubuğu"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Otomatik Ön İzleme"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -569,10 +601,10 @@ msgid "Show hidden files"
 msgstr "Gizli dosyaları göster"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Resim ön izlemeleri"
 
 msgid "New window"
-msgstr ""
+msgstr "Yeni pencere"
 
 msgid "Size"
 msgstr "Boyut"
@@ -581,128 +613,208 @@ msgid "Type"
 msgstr "Tür"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Değiştirilme tarihi"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Ters sıra"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "Görünüm"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sırala"
 
 msgid "This volume cannot be opened."
-msgstr ""
+msgstr "Bu cihaz açılamıyor."
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Disk çıkarıldı."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Disk işlemi başarısız oldu."
 
 msgid "The mount point is in use."
-msgstr ""
+msgstr "Bağlama noktası kullanılıyor."
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Volume takıldı"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Volume çıkarmak güvenli"
 
 msgid "Could not change the volume mount"
-msgstr ""
+msgstr "Volume takılıyken değiştirilemedi"
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Yeniden bağlanmadan önce eski paylaşımı kopar."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "Giriş tercihlerini kaydedemedi. Birazdan tekrar dene."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "Yalnızca yerel dosyalar ve takılan paylaşımlar atılabilir."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Atılan dosyaları okuyamadı."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "{name} için kitapçık kaldırıldı"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Kitapçıklandı {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
+msgstr[0] "(sayı 1) {count} öğeyi kalıcı olarak sil?"
 msgstr[1] ""
+"(sayılar 0, 2, 3, 4, 5, 6, 7, 8) {count} öğeleri kalıcı olarak sil?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Bu öğeler Çöp'ten geri getirilemez."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Kalıcı olarak sil"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR arşivleri oluşturmak için rar komutu gereklidir."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Bu klasör kullanılamıyor."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Terminal açılamadı."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Bluetooth üzerinden gönder"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Ana klasörler"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Kapat"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Yeni Sekme (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Dosya Yöneticisi"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Dosyaları, arşivleri ve ağ paylaşımlarını gözden geçir"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "klasör;yönetici;incele;disk;belge;arşiv;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Yeni Pencere"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Bilgisayarım"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Bir ağ paylaşımına bağlan"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "Ağ paylaşımına bağlanmak için yerel hesap şifrenizi girin."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Yönetilen bir ağ paylaşımını bağlantısından ayır"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Yönetilen bir ağ paylaşımını bağlantısından ayır."
 
 msgid "Mount a local volume"
-msgstr ""
+msgstr "Yerel bir disk bölümünü monte et."
 
 msgid "Mount a local volume."
-msgstr ""
+msgstr "Yerel bir disk bölümünü monte et."
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Yerel bir disk bölümünü güvenli bir şekilde çıkar."
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Yerel bir disk bölümünü güvenli bir şekilde çıkar."
+
+
+msgid "Rename"
+msgstr "Yeniden Adlandır"
+
+msgid "Save"
+msgstr "_Kaydet"
+
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Hacim"
+
+msgid "Enter Administrator Mode"
+msgstr "Yönetici Moduna Gir"
+
+msgid "Administrator Mode"
+msgstr "Yönetici Modu"
+
+msgid "Exit"
+msgstr "Çık"
+
+msgid "Exit Administrator Mode"
+msgstr "Yönetici Modundan Çık"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Yönetici kimlik doğrulaması iptal edildi veya başarısız oldu."
+
+msgid "Absolute path"
+msgstr "Mutlak yol"
+
+msgid "Parent Folder"
+msgstr "Üst Klasör"
+
+msgid "Reload"
+msgstr "Yeniden Yükle"
+
+msgid "New File"
+msgstr "Yeni Dosya"
+
+msgid "Copy To…"
+msgstr "…'ye Kopyala"
+
+msgid "Move To…"
+msgstr "…'ye Taşı"
+
+msgid "Save or cancel the current edit first."
+msgstr "Önce mevcut düzenlemeyi kaydet veya iptal et."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Yönetici Modu yalnızca yerel klasörleri destekler."
+
+msgid "Working…"
+msgstr "Çalışılıyor…"
+
+msgid "Could not complete the operation"
+msgstr "İşlem tamamlanamadı"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Yönetici bağlantısı kapatıldı. Çık ve tekrar dene."
+
+msgid "Select a file or folder first."
+msgstr "Önce bir dosya veya klasör seç."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} ve tüm içeriğini kalıcı olarak sil?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Yeni ad dahil olmak üzere tam hedef yolunu gir."
+
+msgid "Invalid name or path"
+msgstr "Geçersiz ad veya yol"
+
+msgid "Paired tab"
+msgstr "Eşleştirilmiş sekme"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Bu sekmedeki korumalı dosyaları yönetmek için kimlik doğrula."

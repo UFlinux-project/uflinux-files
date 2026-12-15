@@ -37,108 +37,133 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — tarkista tiedostot, arkistot ja verkkosijoitetiedostot\n"
+"\n"
+"Käyttö:\n"
+"  uflinux-files [PATH|URL ...]          avaa ikkuna, yksi luukku kullekin sijainnille\n"
+"  uflinux-files --sweep-mounts          poista kuolleet asennukset ja jääneet tiedostot\n"
+"  uflinux-files --connect-at-login      asenna sijoitetiedostot, joihin on merkitty connect käyttäjän kutsun yhteydessä\n"
+"  uflinux-files --desktop-icons         piirrä työpöytä, jos ei shell piirra sitä\n"
+"  uflinux-files --version\n"
+"\n"
+"Valitsukset --sweep-mounts:\n"
+"  --idle-after SECONDS   myös irrota sijoitetiedostot, joita ei käytetä vähintään tällä ajanjaksolla\n"
+"  --json                 raportoi, mitä on tehty, yhdellä JSON-objektilla\n"
+"\n"
+"Valitsukset --connect-at-login:\n"
+"  --json                 raportoi, mitä on yritetty, yhdellä JSON-objektilla\n"
+"\n"
+"Muut valitsukset:\n"
+"  --new-window           avaa uusi ikkuna sen sijaan, että keskitytään jo avoimeen ikkunaan\n"
+"  -h, --help             näytä tämä teksti\n"
+"  --version              tulosta versio\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Työpöydän sessiobus ei ole käytettävissä. Kirjaudu uudelleen."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Työpöydän tunnistusagentti ei ole käytettävissä. Varmista, että UFlinux "
+"Työpöytä on käynnissä, ja yritä uudelleen."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Toinen verkkotoiminta on käynnissä. Yritä uudelleen pian."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} on jo asennettu. Poista se ensin liitäntä."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Se jakelu ei ole liitetty."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} on irrotettu."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} on edelleen asennettuna, koska se käytetään."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Se jakelu ei ole enää luettelossa."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} oli jo liitetty."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} on asennettu, mutta siellä ei vastaa mitään, joten puhdista se "
+"ensin."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} tarvitsee salasanan, jota ei ole koskaan muistettu."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} tarvitsee työpöydän tunnistuksen. Liitä uudelleen verkkoon."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} on edelleen liitetty. Poista se ensin liitäntä."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Jakelu on edelleen asennettu."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} ei ole enää luettelossa."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Ei voida lukea serverin kansioa. Tarkista osoite, tunnustulo ja oikeudet."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} on asennettu mutta ei vastaa."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} ei ole asennettu."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Ei voitu valmistaa serverin salasanaa."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Tarvitaan salasana."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Tuki ei ole oleva tunnistusmenetelmä."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} on liitetty."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Ei voitu lukea työpöydälahjepakettitiedostoja."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Ei voida käynnistää lukijaa."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Vain luku"
 
 msgid "Format…"
-msgstr ""
+msgstr "Alusta…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Asenna"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Suositellut kaapit"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Yhdistä palvelimeen…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -153,27 +178,27 @@ msgid "Disconnect"
 msgstr "Katkaise yhteys"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Yhdistä uudelleen"
 
 msgid "Forget"
-msgstr ""
+msgstr "Unohda"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "Korvaa tiedosto kaapissa vain, jos kopioitava on uudempi."
 
 msgid "Server type"
-msgstr ""
+msgstr "Palvelimen tyyppi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Salasana"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Käytä turvallista yhteyttä"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Muista tämä salasana"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -188,125 +213,129 @@ msgid "Connect to Server"
 msgstr "Yhdistä palvelimeen"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Yhdistyminen… Syötä paikallisen tilin salasana, kun sitä pyydetään."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Yhteys muodostetaan…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Yhteystyöjärjestelmä pysähtyi. Yritä uudelleen."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Muoto"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Irrota"
 
 msgid "Eject"
-msgstr ""
+msgstr "Irrota"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Ominaisuudet"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Ei voitu avata GNOME Disks."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Kiekko muuttui tai se ei ole enää saatavilla."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Tämä kiinnike jakaa virran muihin kiinnekkeihin. Poista tiedostot tämän "
+"kiinnikkeen levyt erikseen."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"Tätä kiinnikettä ei voi työntää ulos. Poista tiedostot tämän kiinnikkeen "
+"levyt erikseen."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Levyn poistaminen ei onnistunut."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "Avaa sovelluksella"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Tälle tiedostolle ei ole rekisteröity sovellusta."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Ei mitään liitettävää."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Tarvitaan nimi."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "(kertaa 1) {count} kohde"
+msgstr[1] "(kertaa 0, 2, 3, 4, 5, 6, 7, 8) {count} kohteet"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Liitä uudelleen…"
 
 msgid "File name"
-msgstr ""
+msgstr "Tiedostonimi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Peru"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Sisällönsäilytyksen sijainti"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Etsi tämä sivusto"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Näytä ja järjestä"
 
 msgid "File _name"
-msgstr ""
+msgstr "Tiedostonimi (_N)"
 
 msgid "File type"
-msgstr ""
+msgstr "Failityyppi"
 
 msgid "Options"
-msgstr ""
+msgstr "Valitsimet"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Valitse toinen tiedostonimi tai kaappi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
 msgstr "Kansion nimi"
 
 msgid "Create"
-msgstr ""
+msgstr "Luo"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Kaappia ei voitu luoda"
 
 msgid "Replace"
-msgstr ""
+msgstr "Korvaa"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Syötä absoluuttinen polku tai paikallinen tiedoston URI"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Valitse paikallinen kaappi tai yhteydessä oleva kiintolevy"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "Ladataan…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Kaappi ei ole saatavilla"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Avaa Terminaalissa"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Ei näkyviä kohteita"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -317,16 +346,16 @@ msgid "Contents"
 msgstr "Sisältö"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Luku…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Näytä esikatselu"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Tätä mediaa ei voida soittaa tässä."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Kopioida sijainti"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -337,64 +366,66 @@ msgid "Permissions"
 msgstr "Oikeudet"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Ei ollut mitään luettavissa"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Etsi tiedostoja ja sovelluksia"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Missä etsiä"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Etuskaalaus"
 
 msgid "Load More"
-msgstr ""
+msgstr "Lataa lisää"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Etsitään…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Tämä etsintä on liian pitkä lähettämiseen."
 
 msgid "No matches"
-msgstr ""
+msgstr "Ei osumia"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Etsintä ei käynnisty. Aloita uflinux-searchd, tai poista kirjanne ja "
+"kirjaudu takaisin sisään."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Etsinnässä kesti liian kauan vastaamiseen. Yritä uudelleen."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Indeksi rakennetaan uudelleen. Yritä hetken päästä uudelleen."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "On liian monta yhtymäkohtaa näyttää kerralla. Kohdista etsintä."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Etsinnän indeksi hylkäsi tämän kyselyn."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Tiedostot"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Peruuta siirto"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Siirtoteho ajan myötä, uusin oikealla"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "Nimi"
 
 msgid "Items left"
-msgstr ""
+msgstr "Jääneet kohteet"
 
 msgid "Time left"
-msgstr ""
+msgstr "Jäänyt aika"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -405,10 +436,10 @@ msgid "To"
 msgstr "Päättyy"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Vähemmän yksityiskohtia"
 
 msgid "More Details"
-msgstr ""
+msgstr "Lisää yksityiskohtia"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -419,110 +450,110 @@ msgid "Pause"
 msgstr "Keskeytä"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Siirtoteho"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Mittausteho…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% ckokonaan valmis"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "Peruttu"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Osittain valmis"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Siirto epäonnistui"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Peruuttaminen…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "Pysäytetty"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Valmistelu…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Pysäytetty · {percent}% cvalmis"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cvalmis"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Pysäytetty · {written} kirjoitettu"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} tähän asti"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Tiedostotoiminnot"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pysäyttää kaikki"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Poistaa kaikki"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Näytä siirtoyksityiskohdat"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Poistaa pysäytetty"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Tyhjä kansio"
 
 msgid "Columns"
-msgstr ""
+msgstr "Välilehdet"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Palauttaa valitut"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Tyhjä roskakori…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Päävalikko"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Ei voitu aloittaa tämän kokoelman lataaminen."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Roisku on tyhjä"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Ei viimeaikaisia tiedostoja"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Ei vielä mitään merkittyjä"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} ei saatavilla"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "Ei voitu ladata tämä sijainti. Napsauta F5 uudelleenpyyntöä varten."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Palauta tämä kohde roiskuun ennen sen avaamista."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Kääntää sivupalkin (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Näytä kaikki valikot"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -533,23 +564,23 @@ msgid "Forward"
 msgstr "Eteenpäin"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Päävalikko"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Näyttö ja järjestäminen"
 
 msgid "Search files"
-msgstr ""
+msgstr "Tiedostojen etsintä"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Osoite"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Suodata nimet tässä kansissa"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "Ei yhtymäkohtia. Poista haku näyttämään kaikki kohteet."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -564,7 +595,7 @@ msgid "Sidebar"
 msgstr "Sivupaneeli"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Automaattinen esikatselu"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -575,10 +606,10 @@ msgid "Show hidden files"
 msgstr "Näytä piilotetut tiedostot"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Kuvien esikatselut"
 
 msgid "New window"
-msgstr ""
+msgstr "Uusi ikkuna"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -589,129 +620,208 @@ msgid "Type"
 msgstr "Tyyppi"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Muokatun päivämäärä"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Peruutuksessa järjestys"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "Näytä"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Järjestä kohti"
 
 msgid "This volume cannot be opened."
-msgstr ""
+msgstr "Tämä levy ei voi avautua."
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Asema poistettu."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Aseman käyttö epäonnistui."
 
 msgid "The mount point is in use."
-msgstr ""
+msgstr "Kiinnityspiste on käytössä."
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Levyt on asennettu"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Levyt ovat turvallisia poistaa"
 
 msgid "Could not change the volume mount"
-msgstr ""
+msgstr "Ei voitu muuttaa levyn asennusta"
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Katkaise vanhentunut jakelu ennen uudelleenliittämistä."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "Ei voitu tallentaa sisäänkirjautumisasetuksia. Yritä uudelleen pian."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "Poistaa vain paikalliset tiedostot ja asennetut jakelut."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Ei voitu lukea poistettuja tiedostoja."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Markkeri poistettu {name}-kohdalle"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Markkerattu {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "(kertaa 1) Poista {count} kohde pysyvästi?"
+msgstr[1] "(kertaa 0, 2, 3, 4, 5, 6, 7, 8) Poista {count} kohteet pysyvästi?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Nämä kohteet eivät voida palauttaa roskakoriin."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Poista pysyvästi"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR-komento on tarpeen RAR-arhivaalien luomiseksi."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Tämä kansio ei ole käytettävissä."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Terminali ei onnistunut avaamiseen."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Viesti Bluetooth… välilehteen"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Isäkansiot"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Dismiss"
 msgstr "Hylkää"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Uusi luukku (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Asiakirjamanageri"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Tarkista tiedostot, arkistot ja verkkosijoitetut tiedostot"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "kansio;manager;explore;disk;document;archive;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Uusi ikkuna"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Minun tietokoneeni"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Liitä verkko-asiakirjaan"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "Kirjoita paikallisen tilin salasana verkko-asiakirjaan liittymiseksi."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Poista hallitut verkko-asiakirjat"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Katkaise hallittu verkkosyöte."
 
 msgid "Mount a local volume"
-msgstr ""
+msgstr "Asenna paikallinen kokonaisuus"
 
 msgid "Mount a local volume."
-msgstr ""
+msgstr "Asenna paikallinen kokonaisuus."
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Poista paikallinen kokonaisuus turvallisesti"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Poista paikallinen kokonaisuus turvallisesti."
+
+
+msgid "Rename"
+msgstr "Nimeä uudelleen"
+
+msgid "Save"
+msgstr "Tallenna"
+
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Kokoa"
+
+msgid "Enter Administrator Mode"
+msgstr "Siirry hallintatilaan"
+
+msgid "Administrator Mode"
+msgstr "Hallintatila"
+
+msgid "Exit"
+msgstr "Poistu"
+
+msgid "Exit Administrator Mode"
+msgstr "Poistu hallintatilasta"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Hallintatunnistautuminen peruttiin tai epäonnistui."
+
+msgid "Absolute path"
+msgstr "Absoluuttinen polku"
+
+msgid "Parent Folder"
+msgstr "Isohakemisto"
+
+msgid "Reload"
+msgstr "Lataa uudelleen"
+
+msgid "New File"
+msgstr "Uusi tiedosto"
+
+msgid "Copy To…"
+msgstr "Kopioi…"
+
+msgid "Move To…"
+msgstr "Siirrä…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Tallenna tai perua ensin nykyinen muokkaus."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Hallintatila tukee vain paikallisia kansioita."
+
+msgid "Working…"
+msgstr "Työskentelee…"
+
+msgid "Could not complete the operation"
+msgstr "Toimintoa ei voitu suorittaa loppuun."
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Hallinnan yhteys suljettiin. Lopeta ja yritä uudelleen."
+
+msgid "Select a file or folder first."
+msgstr "Valitse ensin tiedosto tai kansio."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Poista {path} pysyvästi ja kaikki sen sisältö?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Syötä koko kohdepolku, mukaan lukien uusi nimi."
+
+msgid "Invalid name or path"
+msgstr "Virheellinen nimi tai polku"
+
+msgid "Paired tab"
+msgstr "Kytketty välilehti"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Todenna hallitaksesi suojattuja tiedostoja tässä välilehdessä."

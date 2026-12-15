@@ -39,138 +39,148 @@ msgid ""
 msgstr ""
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Автобуси сессияи десктоп дастрас нест. Боз ворид шавед."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Агенти аутентификатсияи десктоп дастрас нест. Санҷед, ки UFlinux Десктоп кор"
+" мекунад, ва боз кӯшиш кунед."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Амалиёти дигари шабакавӣ ҷараён дорад. Ба зудӣ боз кӯшиш кунед."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} аллакай маунт шудааст. Аввал онро ҷудо кунед."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Он шеринг пайваст нашудааст."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} ҷудо шудааст."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} ҳанӯз маунт аст, зеро истифода мешавад."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Он шеринг дигар дар рӯйхат нест."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} аллакай пайваст буд."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} маунт аст, вале дар он ҷо ҳеҷ чиз ҷавоб намедиҳад, бинобар ин аввал "
+"онро тоза кунед."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr ""
+"{share} ба рамзи пардоз, ки ҳеҷ гоҳ ба ёд гирифта нашудааст, ниёз дорад."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} ба аутентификатсияи десктоп ниёз дорад. Аз Шабака аз нав пайваст "
+"шавед."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} ҳанӯз пайваст аст. Аввал онро ҷудо кунед."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Маҳалли муштарак ҳанӯз монтаж шудааст."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} дигар дар рӯйхат намеояд."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Наметавонам папкаи серверро хонам. Суроға, воридшавӣ ва иҷозатҳоро санҷед."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} монтаж шудааст, аммо ҷавоб намедиҳад."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} монтаж нашуд."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Натавонистам рамзи гузарвории серверро омода кунам."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Рамзи гузарворӣ лозим аст."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Усули аутентификатсияи дастгирӣнашаванда."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} пайваст аст."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Натавонистам файлҳои клипбордро хонам."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Наметавонам хонандаро оғоз кунам."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Танҳо барои хондан"
 
 msgid "Format…"
-msgstr ""
+msgstr "Формат…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Монтаҷ"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Папкаҳои афзалиятнок"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Пайваст шудан ба сервер…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "Шабака"
 
 msgid "Storage"
-msgstr ""
+msgstr "Ҳифзкунӣ"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Аз пайвасткунӣ"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Аз нав пайваст шудан"
 
 msgid "Forget"
-msgstr ""
+msgstr "Фаромӯш кардан"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"Файлро дар папка танҳо дар сурате иваз кунед, ки файлие, ки шумо "
+"нусхабардорӣ мекунед, навтар бошад."
 
 msgid "Server type"
-msgstr ""
+msgstr "Навъи сервер"
 
 msgid "Password"
-msgstr ""
+msgstr "Ниҳонвожа"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Истифодаи пайвасти бехатар"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Ин паролро ба ёд доред"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -186,122 +196,127 @@ msgstr "Пайваст шудан ба сервер"
 
 msgid "Connecting… Enter your local account password when prompted."
 msgstr ""
+"Пайваст шудан… Ҳангоми даъват, пароли ҳисоби маҳаллии худро ворид кунед."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Пайвастшавӣ…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Коргари пайвастшавӣ қатъ шуд. Боз кӯшиш кунед."
 
 msgid "Format"
-msgstr ""
+msgstr "Формат"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Аз пайванд ҷудо кардан"
 
 msgid "Eject"
-msgstr ""
+msgstr "Баровардан"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Хусусиятҳо"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disks-ро кушодан мумкин нашуд."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Диск тағйир ёфт ё дигар дастрас нест."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Ин диск бо дискҳои дигар қувваи барқро муштарак мекунад. Объектҳои "
+"нигаҳдории онро алоҳида аз пайванд ҷудо кунед."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"Ин дискро берун кашидан мумкин нест. Объектҳои нигаҳдории онро алоҳида аз "
+"пайванд ҷудо кунед."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Объекти нигаҳдориро аз пайванд ҷудо кардан мумкин нашуд."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "Кушодан бо"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Барои ин файл ҳеҷ барнома ба қайд гирифта нашудааст."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Чизе барои часпондан нест."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Ном лозим аст."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} ашё"
+msgstr[1] "{count} ашё"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Аз нав пайваст кун…"
 
 msgid "File name"
-msgstr ""
+msgstr "Номи файл"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Бекор кардан"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Ҷойгиршавии папка"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Дар ин папка ҷустуҷӯ кун"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Намоиш ва мураттабсозӣ"
 
 msgid "File _name"
-msgstr ""
+msgstr "Файл _name"
 
 msgid "File type"
-msgstr ""
+msgstr "Навъи файл"
 
 msgid "Options"
-msgstr ""
+msgstr "Гузинаҳо"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Номи файл ё папкаи дигарро интихоб кун"
 
 msgid "Folder name"
-msgstr ""
+msgstr "Номи папка"
 
 msgid "Create"
-msgstr ""
+msgstr "Эҷод кардан"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Имкони сохтани папка вуҷуд надошт"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "Ҷойгузин кардан"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Роҳи мутлақ ё URI-и маҳаллии файлро ворид кун"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Папкаи маҳаллӣ ё дискҳои пайвастшударо интихоб кун"
 
 msgid "Loading…"
-msgstr ""
+msgstr "Боргирӣ…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Папка дастрас нест"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Дар Терминал кушоед"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Айтемҳои намоён нестанд"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -312,204 +327,209 @@ msgid "Contents"
 msgstr "Мӯҳтаво"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Хондан…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Пешнамоиши пахшро пахш кунед"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Ин медиа дар ин ҷо пахш карда намешавад."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Маконро нусхабардорӣ кунед"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "Папкаи волидиро кушоед"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "Иҷозатҳо"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Ҳеҷ чиз хонда нашуд"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Файлҳо ва барномаҳоро ҷустуҷӯ кунед"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Куҷо ҷустуҷӯ кунем"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Доираи ҷустуҷӯ"
 
 msgid "Load More"
-msgstr ""
+msgstr "Бештар бор кун"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Дар ҳоли ҷустуҷӯ…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Ин ҷустуҷӯ барои фиристодан хеле дароз аст."
 
 msgid "No matches"
-msgstr ""
+msgstr "Ҳеҷ мувофиқат нест"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Ҷустуҷӯ иҷро намешавад. Оғоз кун uflinux-searchd, ё аз ҳисоб баромада боз "
+"ворид шав."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Ҷустуҷӯ барои додани ҷавоб хеле тӯлонӣ гирифт. Боз кӯшиш кун."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Индекс аз нав сохта мешавад. Каме баъд боз кӯшиш кун."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Шумораи ҷавобҳои мувофиқ барои якбора нишон додан хеле зиёд аст. Доираи "
+"ҷустуҷӯро танг кун."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Индекси ҷустуҷӯ ин пурсишро рад кард."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Файлҳо"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Интиқолро бекор кун"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Суръати интиқол дар тӯли вақт, навтаринҳо дар тарафи рост"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "Ном"
 
 msgid "Items left"
-msgstr ""
+msgstr "Ашёи боқимонда"
 
 msgid "Time left"
-msgstr ""
+msgstr "Вақти боқимонда"
 
 msgid "From"
-msgstr ""
+msgstr "Аз"
 
 msgid "To"
-msgstr ""
+msgstr "Ба"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Маълумоти камтар"
 
 msgid "More Details"
-msgstr ""
+msgstr "Маълумоти бештар"
 
 msgid "Resume"
-msgstr ""
+msgstr "Идома"
 
 msgid "Pause"
-msgstr ""
+msgstr "Таваққуф"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Суръати интиқол"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Суръати ченкунӣ…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cпурра"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "Бекор карда шуд"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Қисман анҷом дода шуд"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Интиқол ноком шуд"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Бекор кардан…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "Таваққуфшуда"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Омодасозӣ…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Боздошта шуд · {percent}% cпурра"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cпурра кунед"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Боздошта шуд · {written} навишта шуд"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} то ҳол"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Амалҳои файл"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Ҳамаашро боздор"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Ҳамаашро бекун"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Тафсилоти интиқолро нишон деҳ"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Бозгардонидан қатъ шуд"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "Папкаи холӣ"
 
 msgid "Columns"
-msgstr ""
+msgstr "Сутунҳо"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Интихобшударо барқарор кун"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Сабади холиро холӣ кун…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Менюи асосӣ"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Натавонистам боркунии ин маҷмӯаро оғоз кунам."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Сабад холӣ аст"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Файлҳои охирин нестанд"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Ҳанӯз чизе бо ситорача қайд нашудааст"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} дастрас нест"
 
 msgid "Could not load this location. Press F5 to retry."
 msgstr ""
+"Натавонистам ин ҷойро бор кунам. Барои аз нав кӯшиш кардан F5-ро пахш кунед."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Ин элементро пеш аз кушодан аз Сабад барқарор кунед."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Панели паҳлӯиро иваз кунед (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Ҳамаи табҳоро нишон диҳед"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -520,23 +540,24 @@ msgid "Forward"
 msgstr "Ба пеш"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Менюи асосӣ"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Намоиш ва мураттабсозӣ"
 
 msgid "Search files"
-msgstr ""
+msgstr "Ҷустуҷӯи файлҳо"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Суроға"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Филтркунии номҳо дар ин папка"
 
 msgid "No matches. Clear the search to show all items."
 msgstr ""
+"Мувофиқате нест. Ҷустуҷӯро тоза кунед, то ҳамаи элементҳо нишон дода шаванд."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -547,74 +568,75 @@ msgid "Undo"
 msgstr "Ботил сохтан"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "Панели паҳлӯӣ"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Пешнамоиши худкор"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Папкаи нав"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "Нишон додани файлҳои пинҳон"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Пешнамоишҳои тасвирҳо"
 
 msgid "New window"
-msgstr ""
+msgstr "Тирезаи нав"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
 msgstr "Андоза"
 
 msgid "Type"
-msgstr ""
+msgstr "Намуд"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Санаи тағйирёфт"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Тартиби баръакс"
 
 msgid "View"
-msgstr ""
+msgstr "Намоиш"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Тартиб додан бо"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Драйв хориҷ карда шуд."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Амалиёти драйв ноком шуд."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Ҳаҷм насб шудааст"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Ҳаҷмро бехатар аст хориҷ кардан"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Пеш аз аз нав пайваст кардан, шери кӯҳнаро ҷудо кунед."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"Танзимоти воридшавиро захира кардан мумкин нашуд. Ба зудӣ боз кӯшиш кунед."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "Танҳо файлҳои маҳаллӣ ва шерҳои насбшударо партофтан мумкин аст."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Файлҳои партофташударо хондан мумкин нашуд."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -622,68 +644,70 @@ msgstr ""
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "{name} ба қайдгузории китобҳо илова шуд"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} ашёро ба таври доимӣ нест кардан?"
+msgstr[1] "{count} ашёро ба таври доимӣ нест кардан?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Ин ашёро аз Партов барқарор кардан мумкин нест."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Ба таври доимӣ нест кун"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "Барои сохтани архивҳои RAR фармони rar зарур аст."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Ин папка дастрас нест."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Терминалро кушодан мумкин нашуд."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Тавассути Bluetooth ирсол кун…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Папкаҳои волид"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Пӯшидан"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Таби нав (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Менеҷери файлҳо"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Баррасии файлҳо, архивҳо ва шарҳои шабакавӣ"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "папка;менеҷер;баррасӣ;диск;ҳуҷҷат;архив;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Равзанаи нав"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Компютери ман"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Ба шари шабакавӣ пайваст шавед"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Барои пайваст шудан ба шари шабакавӣ рамзи ҳисоби маҳаллии худро ворид "
+"кунед."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Шари шабакавии идорашавандаро ҷудо кунед"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Шари шабакавии идорашавандаро ҷудо кунед."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -692,7 +716,86 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Ҳаҷми маҳаллиро бехатар аз монтаж хориҷ кунед"
 
 msgid "Safely unmount a local volume."
+msgstr "Ҳаҷми маҳаллиро бехатар аз монтаж хориҷ кунед."
+
+
+msgid "Rename"
+msgstr "Тағйири ном"
+
+msgid "Save"
+msgstr "Захира кардан"
+
+msgid "Enter Administrator Mode"
+msgstr "Ба режими мудир ворид шавед"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Объекти нигаҳдорӣ"
+
+msgid "Authenticate to manage protected files in this tab."
 msgstr ""
+"Барои идора кардани файлҳои муҳофизатшуда дар ин таб аутентификатсия шавед."
+
+msgid "Administrator Mode"
+msgstr "Ҳолати мудир"
+
+msgid "Exit"
+msgstr "Баромад"
+
+msgid "Exit Administrator Mode"
+msgstr "Аз ҳолати мудир баромад"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Аутентификатсияи мудир бекор карда шуд ё ноком гардид."
+
+msgid "Absolute path"
+msgstr "Роҳи мутлақ"
+
+msgid "Parent Folder"
+msgstr "Папкаи волид"
+
+msgid "Reload"
+msgstr "Аз нав бор кардан"
+
+msgid "New File"
+msgstr "Файли нав"
+
+msgid "Copy To…"
+msgstr "Нусхабардорӣ ба…"
+
+msgid "Move To…"
+msgstr "Кӯчонидан ба…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Аввал таҳрири ҷориро захира кунед ё бекор кунед."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Ҳолати мудири система танҳо папкаҳои маҳаллиро дастгирӣ мекунад."
+
+msgid "Working…"
+msgstr "Дар ҷараён аст…"
+
+msgid "Could not complete the operation"
+msgstr "Амалиётро анҷом додан мумкин нашуд"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Пайвасти мудири система қатъ шуд. Берун шавед ва боз кӯшиш кунед."
+
+msgid "Select a file or folder first."
+msgstr "Аввал файл ё папкаро интихоб кунед."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} ва тамоми мундариҷаи онро ба таври доимӣ нест кунед?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Роҳи пурраи таъинотро, аз ҷумла номи нав, ворид кунед."
+
+msgid "Invalid name or path"
+msgstr "Ном ё роҳи нодуруст"
+
+msgid "Paired tab"
+msgstr "Таби ҷуфтшуда"

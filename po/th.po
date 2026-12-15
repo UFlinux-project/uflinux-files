@@ -39,106 +39,109 @@ msgid ""
 msgstr ""
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "บัสเซสชันเดสก์ท็อปไม่พร้อมใช้งาน โปรดเข้าสู่ระบบอีกครั้ง"
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"เอเจนต์การยืนยันตัวตนเดสก์ท็อปไม่พร้อมใช้งาน ตรวจสอบว่า UFlinux "
+"เดสก์ท็อปกำลังทำงานอยู่ แล้วลองอีกครั้ง"
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "มีการดำเนินการเครือข่ายอื่นอยู่ โปรดลองอีกครั้งในไม่ช้า"
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} ถูกเมานต์อยู่แล้ว โปรดถอนการเชื่อมต่อก่อน"
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "แชร์นั้นยังไม่ได้เชื่อมต่อ"
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} ถูกถอนการเชื่อมต่อ"
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} ยังคงถูกเมานต์อยู่เนื่องจากกำลังถูกใช้งานอยู่"
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "แชร์นั้นไม่ปรากฏในรายการอีกต่อไป"
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} เคยเชื่อมต่ออยู่แล้ว"
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} ถูกเมานต์อยู่ แต่ไม่มีอะไรตอบกลับที่นั่น ดังนั้นโปรดทำความสะอาดก่อน"
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} ต้องการรหัสผ่านที่ไม่เคยถูกจดจำไว้"
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} ต้องการการยืนยันตัวตนเดสก์ท็อป โปรดเชื่อมต่อใหม่จากเครือข่าย"
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} ยังเชื่อมต่ออยู่ ให้ถอนการเชื่อมต่อก่อน"
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "แชร์ยังเมานต์อยู่"
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} ไม่ปรากฏในรายการอีกต่อไป"
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
+msgstr "อ่านโฟลเดอร์เซิร์ฟเวอร์ไม่ได้ ตรวจสอบที่อยู่ การเข้าสู่ระบบ และสิทธิ์"
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} เมานต์อยู่แต่ไม่ตอบสนอง"
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} ไม่ได้เมานต์"
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "เตรียมรหัสผ่านเซิร์ฟเวอร์ไม่สำเร็จ"
 
 msgid "A password is required."
-msgstr ""
+msgstr "จำเป็นต้องใช้รหัสผ่าน"
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "วิธีการยืนยันตัวตนไม่รองรับ"
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} เชื่อมต่ออยู่"
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "อ่านไฟล์ในคลิปบอร์ดไม่ได้"
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "เริ่มโปรแกรมอ่านไม่ได้"
 
 msgid "Read-only"
-msgstr ""
+msgstr "อ่านอย่างเดียว"
 
 msgid "Format…"
-msgstr ""
+msgstr "ฟอร์แมต…"
 
 msgid "Mount"
-msgstr ""
+msgstr "ติดตั้ง"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "โฟลเดอร์ที่ต้องการ"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "เชื่อมต่อกับเซิร์ฟเวอร์…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -153,27 +156,28 @@ msgid "Disconnect"
 msgstr "ตัดการเชื่อมต่อ"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "เชื่อมต่อใหม่"
 
 msgid "Forget"
-msgstr ""
+msgstr "ลืม"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"แทนที่ไฟล์ในโฟลเดอร์ก็ต่อเมื่อไฟล์ที่คุณกำลังคัดลอกมีเวอร์ชันใหม่กว่าเท่านั้น"
 
 msgid "Server type"
-msgstr ""
+msgstr "ประเภทเซิร์ฟเวอร์"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "รหัสผ่าน"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "ใช้การเชื่อมต่อที่ปลอดภัย"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "จดจำรหัสผ่านนี้ไว้"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -188,123 +192,124 @@ msgid "Connect to Server"
 msgstr "เชื่อมต่อไปยังเซิร์ฟเวอร์"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "กำลังเชื่อมต่อ… กรอกรหัสผ่านบัญชีในเครื่องของคุณเมื่อมีการร้องขอ"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "กำลังเชื่อมต่อ…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "โปรแกรมทำงานการเชื่อมต่อหยุดทำงานแล้ว โปรดลองอีกครั้ง"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "รูปแบบ"
 
 msgid "Unmount"
-msgstr ""
+msgstr "เลิกเมานท์"
 
 msgid "Eject"
-msgstr ""
+msgstr "เ_อาสื่อออก"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "คุณสมบัติ"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "ไม่สามารถเปิด GNOME Disks ได้"
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "ไดรฟ์เปลี่ยนไปหรือไม่พร้อมใช้งานอีกต่อไป"
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"ไดรฟ์นี้แบ่งปันพลังงานกับไดรฟ์อื่น ๆ ให้ถอดเมานต์โวลุ่มของไดรฟ์นี้แยกกัน"
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "ไม่สามารถดึงไดรฟ์นี้ออกได้ ให้ถอดเมานต์โวลุ่มของไดรฟ์นี้แยกกัน"
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "ไม่สามารถถอดเมานต์โวลุ่มได้"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "เปิดด้วย"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "ไม่มีแอปพลิเคชันที่ลงทะเบียนสำหรับไฟล์นี้"
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "ไม่มีข้อความให้วาง"
 
 msgid "A name is needed."
-msgstr ""
+msgstr "ต้องมีชื่อ"
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
+msgstr[0] "{count} รายการ"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "เชื่อมต่อใหม่…"
 
 msgid "File name"
-msgstr ""
+msgstr "ชื่อไฟล์"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_ยกเลิก"
 
 msgid "Folder location"
-msgstr ""
+msgstr "ตำแหน่งโฟลเดอร์"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "ค้นหาในโฟลเดอร์นี้"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "ดูและเรียงลำดับ"
 
 msgid "File _name"
-msgstr ""
+msgstr "ไฟล์ _name"
 
 msgid "File type"
-msgstr ""
+msgstr "ประเภทไฟล์"
 
 msgid "Options"
-msgstr ""
+msgstr "ตัวเลือก"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "เลือกชื่อไฟล์หรือโฟลเดอร์อื่น"
 
 msgid "Folder name"
-msgstr ""
+msgstr "ชื่อโฟลเดอร์"
 
 msgid "Create"
-msgstr ""
+msgstr "สร้าง"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "ไม่สามารถสร้างโฟลเดอร์ได้"
 
 msgid "Replace"
-msgstr ""
+msgstr "แทนที่"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "ป้อนพาธแบบสัมบูรณ์หรือ URI ของไฟล์ในเครื่อง"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "เลือกโฟลเดอร์ในเครื่องหรือไดรฟ์ที่เชื่อมต่อ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "กำลังโหลด…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "โฟลเดอร์ไม่พร้อมใช้งาน"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "เปิดใน Terminal"
 
 msgid "No visible items"
-msgstr ""
+msgstr "ไม่มีรายการที่มองเห็น"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -315,82 +320,82 @@ msgid "Contents"
 msgstr "เนื้อหา"
 
 msgid "Reading…"
-msgstr ""
+msgstr "การอ่าน…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "แสดงตัวอย่างการเล่น"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "ไม่สามารถเล่นสื่อนี้ที่นี่ได้"
 
 msgid "Copy Location"
-msgstr ""
+msgstr "คัดลอกตำแหน่ง"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
 msgstr "เปิดโฟลเดอร์แม่"
 
 msgid "Permissions"
-msgstr ""
+msgstr "สิทธิ์"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "ไม่สามารถอ่านอะไรได้"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "ค้นหาไฟล์และแอป"
 
 msgid "Where to look"
-msgstr ""
+msgstr "ควรค้นหาที่ใด"
 
 msgid "Search scope"
-msgstr ""
+msgstr "ขอบเขตการค้นหา"
 
 msgid "Load More"
-msgstr ""
+msgstr "โหลดเพิ่มเติม"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "กำลังค้นหา…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "การค้นหานั้นยาวเกินไปสำหรับการส่ง"
 
 msgid "No matches"
-msgstr ""
+msgstr "ไม่พบผลลัพธ์ที่ตรงกัน"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
+msgstr "การค้นหายังไม่ทำงาน เริ่ม uflinux-searchd หรือออกจากระบบแล้วเข้าใหม่"
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "การค้นหาใช้เวลานานเกินไปในการตอบกลับ โปรดลองอีกครั้ง"
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "กำลังสร้างดัชนีใหม่ โปรดลองอีกครั้งในอีกสักครู่"
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "มีผลลัพธ์ที่ตรงกันมากเกินไปที่จะแสดงพร้อมกัน โปรดจำกัดขอบเขตการค้นหา"
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "ดัชนีการค้นหาปฏิเสธคำค้นนี้"
 
 msgid "Files"
-msgstr ""
+msgstr "ไฟล์"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "ยกเลิกการถ่ายโอน"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "ความเร็วในการถ่ายโอนตามเวลา ล่าสุดอยู่ทางขวา"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "ชื่อ"
 
 msgid "Items left"
-msgstr ""
+msgstr "จำนวนรายการที่เหลือ"
 
 msgid "Time left"
-msgstr ""
+msgstr "เวลาที่เหลือ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -401,10 +406,10 @@ msgid "To"
 msgstr "ถึง"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "รายละเอียดน้อยลง"
 
 msgid "More Details"
-msgstr ""
+msgstr "รายละเอียดเพิ่มเติม"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -415,147 +420,147 @@ msgid "Pause"
 msgstr "พัก"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "ความเร็วในการถ่ายโอน"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "กำลังวัดความเร็ว…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cเสร็จสมบูรณ์"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "ยกเลิกแล้ว"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "เสร็จสมบูรณ์บางส่วน"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "การโอนล้มเหลว"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "กำลังยกเลิก…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "หยุดพัก"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "กำลังเตรียม…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "หยุดชั่วคราว · {percent}% cเสร็จสมบูรณ์"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cเสร็จสมบูรณ์"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "หยุดชั่วคราว · {written} เขียนแล้ว"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} จนถึงตอนนี้"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "การกระทำกับไฟล์"
 
 msgid "Pause All"
-msgstr ""
+msgstr "หยุดทั้งหมด"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "ยกเลิกทั้งหมด"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "แสดงรายละเอียดการโอน"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "การยกเลิกหยุดแล้ว"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "โฟลเดอร์เปล่า"
 
 msgid "Columns"
-msgstr ""
+msgstr "คอลัมน์"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "คืนสิ่งที่เลือก"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "ล้างถังขยะ…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "เมนูหลัก"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "ไม่สามารถเริ่มโหลดคอลเลกชันนี้ได้"
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "ถังขยะว่างเปล่า"
 
 msgid "No recent files"
-msgstr ""
+msgstr "ไม่มีไฟล์ล่าสุด"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "ยังไม่มีรายการใดถูกทำเครื่องหมายดาว"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} ใช้งานไม่ได้"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "ไม่สามารถโหลดตำแหน่งนี้ได้ กด F5 เพื่อลองอีกครั้ง"
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "คืนรายการนี้จากถังขยะก่อนเปิด"
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "เปิด/ปิดแถบด้านข้าง (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "แสดงแท็บทั้งหมด"
 
 msgid "Back"
-msgstr ""
+msgstr "ถอยกลับ"
 
 msgid "Forward"
-msgstr ""
+msgstr "ต่อไป"
 
 msgid "Main menu"
-msgstr ""
+msgstr "เมนูหลัก"
 
 msgid "View and sort"
-msgstr ""
+msgstr "ดูและเรียงลำดับ"
 
 msgid "Search files"
-msgstr ""
+msgstr "ค้นหาไฟล์"
 
 msgid "Address"
-msgstr ""
+msgstr "ที่อยู่"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "กรองชื่อในโฟลเดอร์นี้"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "ไม่พบผลลัพธ์ ล้างการค้นหาเพื่อแสดงรายการทั้งหมด"
 
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "ปุ่มลัด"
 
 msgid "Undo"
-msgstr ""
+msgstr "เรียกคืน"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Sidebar"
 msgstr "แถบด้านข้าง"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "แสดงตัวอย่างอัตโนมัติ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -566,10 +571,10 @@ msgid "Show hidden files"
 msgstr "แสดงแฟ้มซ่อน"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "ตัวอย่างรูปภาพ"
 
 msgid "New window"
-msgstr ""
+msgstr "หน้าต่างใหม่"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -580,95 +585,95 @@ msgid "Type"
 msgstr "ชนิด"
 
 msgid "Date modified"
-msgstr ""
+msgstr "วันที่แก้ไข"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "ลำดับย้อนกลับ"
 
 msgid "View"
-msgstr ""
+msgstr "ดู"
 
 msgid "Sort By"
-msgstr ""
+msgstr "เรียงตาม"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "ไดรฟ์ถูกดึงออก"
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "การทำงานของไดรฟ์ล้มเหลว"
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "โวลุ่มถูกเมานต์"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "โวลุ่มสามารถถอดออกได้อย่างปลอดภัย"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "ถอนการเชื่อมต่อแชร์ที่หมดอายุก่อนเชื่อมต่อใหม่"
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "ไม่สามารถบันทึกการตั้งค่าการเข้าสู่ระบบได้ โปรดลองอีกครั้งในไม่ช้า"
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "สามารถลบได้เฉพาะไฟล์ในเครื่องและแชร์ที่เมานต์อยู่เท่านั้น"
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "ไม่สามารถอ่านไฟล์ที่ถูกลบได้"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "บุ๊กมาร์กถูกลบสำหรับ {name}"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "บุ๊กมาร์ก {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
+msgstr[0] "ลบ {count} รายการอย่างถาวรหรือไม่?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "รายการเหล่านี้ไม่สามารถกู้คืนจากถังขยะได้"
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "ลบอย่างถาวร"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "ต้องใช้คำสั่ง rar เพื่อสร้างไฟล์เก็บถาวร RAR"
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "โฟลเดอร์นี้ไม่พร้อมใช้งาน"
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "เปิด Terminal ไม่สำเร็จ"
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "ส่งผ่าน Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "โฟลเดอร์แม่"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "ปิด"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "แท็บใหม่ (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "ตัวจัดการไฟล์"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "เรียกดูไฟล์ ไฟล์เก็บถาวร และแชร์เครือข่าย"
 
 msgid "folder;manager;explore;disk;document;archive;"
 msgstr ""
@@ -678,19 +683,19 @@ msgid "New Window"
 msgstr "หน้าต่างใหม่"
 
 msgid "My Computer"
-msgstr ""
+msgstr "คอมพิวเตอร์ของฉัน"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "เชื่อมต่อกับแชร์เครือข่าย"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "ป้อนรหัสผ่านบัญชีภายในเครื่องของคุณเพื่อเชื่อมต่อกับแชร์เครือข่าย"
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "ตัดการเชื่อมต่อจากแชร์เครือข่ายที่จัดการอยู่"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "ถอนการเชื่อมต่อแชร์เครือข่ายที่จัดการ"
 
 msgid "Mount a local volume"
 msgstr ""
@@ -699,7 +704,85 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "ถอดการเมานต์ไวลด์โลคัลอย่างปลอดภัย"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "ถอดการเมานต์ไวลด์โลคัลอย่างปลอดภัย"
+
+
+msgid "Rename"
+msgstr "เปลี่ยนชื่อ"
+
+msgid "Save"
+msgstr "บันทึก"
+
+msgid "Enter Administrator Mode"
+msgstr "เข้าสู่โหมดผู้ดูแลระบบ"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} ระดับเสียง"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "ยืนยันตัวตนเพื่อจัดการไฟล์ที่ได้รับการปกป้องในแท็บนี้"
+
+msgid "Administrator Mode"
+msgstr "โหมดผู้ดูแลระบบ"
+
+msgid "Exit"
+msgstr "ออก"
+
+msgid "Exit Administrator Mode"
+msgstr "ออกจากโหมดผู้ดูแลระบบ"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "การยืนยันตัวตนของผู้ดูแลระบบถูกยกเลิกหรือล้มเหลว"
+
+msgid "Absolute path"
+msgstr "พาธแบบสัมบูรณ์"
+
+msgid "Parent Folder"
+msgstr "โฟลเดอร์แม่"
+
+msgid "Reload"
+msgstr "โหลดใหม่"
+
+msgid "New File"
+msgstr "ไฟล์ใหม่"
+
+msgid "Copy To…"
+msgstr "คัดลอกไปยัง…"
+
+msgid "Move To…"
+msgstr "ย้ายไปยัง…"
+
+msgid "Save or cancel the current edit first."
+msgstr "บันทึกหรือยกเลิกการแก้ไขปัจจุบันก่อน"
+
+msgid "Administrator Mode only supports local folders."
+msgstr "โหมดผู้ดูแลระบบรองรับเฉพาะโฟลเดอร์ภายในเครื่องเท่านั้น"
+
+msgid "Working…"
+msgstr "กำลังทำงาน…"
+
+msgid "Could not complete the operation"
+msgstr "ไม่สามารถดำเนินการให้เสร็จสมบูรณ์ได้"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "การเชื่อมต่อของผู้ดูแลระบบถูกปิดแล้ว ออกแล้วลองอีกครั้ง"
+
+msgid "Select a file or folder first."
+msgstr "เลือกไฟล์หรือโฟลเดอร์ก่อน"
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "ลบ {path} และเนื้อหาทั้งหมดอย่างถาวรหรือไม่?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "ป้อนพาธจุดหมายปลายทางแบบเต็ม รวมถึงชื่อใหม่"
+
+msgid "Invalid name or path"
+msgstr "ชื่อหรือพาธไม่ถูกต้อง"
+
+msgid "Paired tab"
+msgstr "แท็บคู่"

@@ -94,13 +94,28 @@ scrolledwindow.ufm-pane {
 scrolledwindow.ufm-columns {
     background-color: alpha(currentColor, 0.02);
 }
-headerbar.ufm-archive-header {
-    background-image: none;
-    background-color: mix(@theme_bg_color, #e5a50a, 0.34);
+/* The toolbar paints the header, tab strip and the spacing around them. */
+.ufm-main-toolbar > .top-bar {
+    box-shadow: none;
 }
-headerbar.ufm-remote-header, .ufm-remote-navigation {
-    background-image: none;
-    background-color: mix(@theme_bg_color, #9141ac, 0.34);
+.ufm-main-toolbar.ufm-admin-header > .top-bar {
+    --headerbar-bg-color: #a51d2d;
+    --headerbar-fg-color: white;
+    --headerbar-backdrop-color: #8d1b29;
+    background-color: var(--headerbar-bg-color);
+    color: var(--headerbar-fg-color);
+}
+.ufm-admin-pane {
+    border-top: 3px solid #e01b24;
+    padding: 6px;
+}
+.ufm-main-toolbar.ufm-archive-header > .top-bar {
+    --headerbar-bg-color: mix(@theme_bg_color, #e5a50a, 0.34);
+    --headerbar-backdrop-color: var(--headerbar-bg-color);
+}
+.ufm-main-toolbar.ufm-remote-header > .top-bar {
+    --headerbar-bg-color: mix(@theme_bg_color, #9141ac, 0.34);
+    --headerbar-backdrop-color: var(--headerbar-bg-color);
 }
 .ufm-path {
     border-radius: 9px;
@@ -213,6 +228,9 @@ mod tests {
             "ufm-usage",
             "ufm-pane",
             "ufm-columns",
+            "ufm-main-toolbar",
+            "ufm-admin-header",
+            "ufm-admin-pane",
             "ufm-archive-header",
             "ufm-remote-header",
             "ufm-transfer",

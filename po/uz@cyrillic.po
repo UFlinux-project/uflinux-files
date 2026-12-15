@@ -126,7 +126,7 @@ msgid "Cannot start a reader."
 msgstr ""
 
 msgid "Read-only"
-msgstr ""
+msgstr "Фақат ўқишга"
 
 msgid "Format…"
 msgstr ""
@@ -145,10 +145,10 @@ msgid "Network"
 msgstr "Тармоқ"
 
 msgid "Storage"
-msgstr ""
+msgstr "Сақлаш"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Алоқани узиш"
 
 msgid "Reconnect"
 msgstr ""
@@ -189,7 +189,7 @@ msgid "Connecting… Enter your local account password when prompted."
 msgstr ""
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Уланиш…"
 
 msgid "The connection worker stopped. Try again."
 msgstr ""
@@ -239,8 +239,8 @@ msgstr ""
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} элемент"
+msgstr[1] "{count} элементлар"
 
 msgid "Reconnect…"
 msgstr ""
@@ -267,7 +267,7 @@ msgid "File type"
 msgstr ""
 
 msgid "Options"
-msgstr ""
+msgstr "Вариантлар"
 
 msgid "Choose a different file name or folder"
 msgstr ""
@@ -276,7 +276,7 @@ msgid "Folder name"
 msgstr ""
 
 msgid "Create"
-msgstr ""
+msgstr "Яратиш"
 
 msgid "Could not create the folder"
 msgstr ""
@@ -291,7 +291,7 @@ msgid "Choose a local folder or a connected drive"
 msgstr ""
 
 msgid "Loading…"
-msgstr ""
+msgstr "Юкланмоқда…"
 
 msgid "Folder unavailable"
 msgstr ""
@@ -400,10 +400,10 @@ msgid "More Details"
 msgstr ""
 
 msgid "Resume"
-msgstr ""
+msgstr "Давом эттириш"
 
 msgid "Pause"
-msgstr ""
+msgstr "Пауза"
 
 msgid "Transfer speed"
 msgstr ""
@@ -509,7 +509,7 @@ msgid "Show All Tabs"
 msgstr ""
 
 msgid "Back"
-msgstr ""
+msgstr "Орқага"
 
 msgid "Forward"
 msgstr ""
@@ -693,3 +693,10 @@ msgstr ""
 
 msgid "Safely unmount a local volume."
 msgstr ""
+
+
+msgid "Rename"
+msgstr "Номини ўзгартириш"
+
+msgid "Save"
+msgstr "Сақлаш"

@@ -39,106 +39,106 @@ msgid ""
 msgstr ""
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "데스크톱 세션 버스가 사용할 수 없습니다. 다시 로그인하세요."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
-msgstr ""
+msgstr "데스크톱 인증 에이전트가 사용할 수 없습니다. UFlinux 데스크톱이 실행 중인지 확인하고 다시 시도하세요."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "다른 네트워크 작업이 진행 중입니다. 곧 다시 시도하세요."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share}는 이미 마운트되어 있습니다. 먼저 연결을 끊으세요."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "그 공유가 연결되어 있지 않습니다."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share}가 연결이 끊겼습니다."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share}는 사용 중이므로 여전히 마운트되어 있습니다."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "그 공유는 더 이상 목록에 없습니다."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share}는 이미 연결된 상태였습니다."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
+msgstr "{share}는 마운트되어 있지만 거기서 아무것도 응답하지 않으므로 먼저 정리하세요."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share}에는 결코 기억되지 않았던 비밀번호가 필요합니다."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share}에는 데스크톱 인증이 필요합니다. 네트워크에서 다시 연결하세요."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share}는 여전히 연결되어 있습니다. 먼저 연결을 끊으십시오."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "공유가 여전히 마운트되어 있습니다."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share}는 더 이상 목록에 나타나지 않습니다."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
+msgstr "서버 폴더를 읽을 수 없습니다. 주소, 로그인 및 권한을 확인하십시오."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share}는 마운트되었지만 반응이 없습니다."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share}는 마운트되지 않았습니다."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "서버 비밀번호를 준비할 수 없었습니다."
 
 msgid "A password is required."
-msgstr ""
+msgstr "비밀번호가 필요합니다."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "지원되지 않는 인증 방법입니다."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share}는 연결되어 있습니다."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "클립보드 파일을 읽을 수 없었습니다."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "리더기를 시작할 수 없습니다."
 
 msgid "Read-only"
-msgstr ""
+msgstr "읽기 전용"
 
 msgid "Format…"
-msgstr ""
+msgstr "포맷…"
 
 msgid "Mount"
-msgstr ""
+msgstr "마운트"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "선호 폴더"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "서버에 연결…"
 
 msgid "Network"
 msgstr "네트워크"
@@ -147,30 +147,30 @@ msgid "Storage"
 msgstr "저장장치"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "연결 끊기"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "다시 연결"
 
 msgid "Forget"
-msgstr ""
+msgstr "잊기"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "복사 중인 파일이 더 최신이라면 해당 폴더의 파일만 교체하십시오."
 
 msgid "Server type"
-msgstr ""
+msgstr "서버 유형"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "비밀번호"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "안전한 연결 사용"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "이 비밀번호를 기억하십시오"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -185,122 +185,122 @@ msgid "Connect to Server"
 msgstr "서버에 연결"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "연결 중… 요청 시 로컬 계정 비밀번호를 입력하십시오."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "연결 중…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "연결 작업자가 중단되었습니다. 다시 시도하십시오."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "포맷"
 
 msgid "Unmount"
-msgstr ""
+msgstr "마운트 해제"
 
 msgid "Eject"
-msgstr ""
+msgstr "꺼내기"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "속성"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disks를 열 수 없습니다."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "드라이브가 변경되었거나 더 이상 사용할 수 없습니다."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
-msgstr ""
+msgstr "이 드라이브는 다른 드라이브들과 전력을 공유합니다. 볼륨을 별도로 마운트 해제하십시오."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "이 드라이브는 꺼낼 수 없습니다. 볼륨을 별도로 마운트 해제하십시오."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "볼륨을 마운트 해제할 수 없었습니다."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "다른 프로그램으로 열기"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "이 파일에 대해 등록된 애플리케이션이 없습니다."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "붙여넣을 내용이 없습니다."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "이름이 필요합니다."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
+msgstr[0] "(개수 0, 1, 2, 3, 4, 5, 6, 7) {count} 개체"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "재연결 중…"
 
 msgid "File name"
-msgstr ""
+msgstr "파일 이름"
 
 msgid "_Cancel"
 msgstr "취소（_C）"
 
 msgid "Folder location"
-msgstr ""
+msgstr "폴더 위치"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "이 폴더를 검색하십시오"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "보기 및 정렬"
 
 msgid "File _name"
-msgstr ""
+msgstr "파일 _명"
 
 msgid "File type"
-msgstr ""
+msgstr "파일 유형"
 
 msgid "Options"
-msgstr ""
+msgstr "옵션"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "다른 파일 이름 또는 폴더를 선택하세요"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
 msgstr "폴더 이름"
 
 msgid "Create"
-msgstr ""
+msgstr "만들기"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "폴더를 만들 수 없었습니다"
 
 msgid "Replace"
-msgstr ""
+msgstr "대체"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "절대 경로 또는 로컬 파일 URI를 입력하세요"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "로컬 폴더 또는 연결된 드라이브를 선택하세요"
 
 msgid "Loading…"
-msgstr ""
+msgstr "불러오는 중…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "폴더 이용 불가"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "터미널에서 열기"
 
 msgid "No visible items"
-msgstr ""
+msgstr "표시되는 항목 없음"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -311,16 +311,16 @@ msgid "Contents"
 msgstr "내용"
 
 msgid "Reading…"
-msgstr ""
+msgstr "읽는 중…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "미리보기 재생"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "이 미디어는 여기에서 재생할 수 없습니다."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "위치 복사"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -331,63 +331,63 @@ msgid "Permissions"
 msgstr "권한"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "읽을 수 있는 것은 없음"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "파일과 앱 검색"
 
 msgid "Where to look"
-msgstr ""
+msgstr "어디서 찾아야 할까"
 
 msgid "Search scope"
-msgstr ""
+msgstr "검색 범위"
 
 msgid "Load More"
-msgstr ""
+msgstr "더 로드"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "검색하는 중…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "그 검색은 보내기에는 너무 길다."
 
 msgid "No matches"
-msgstr ""
+msgstr "일치 항목 없음"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "검색에 응답하는 데 너무 오래 걸렸습니다. 다시 시도해 보세요."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "인덱스가 재구축 중입니다. 잠시 후 다시 시도해 보세요."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "한 번에 표시할 수 있는 일치 항목이 너무 많습니다. 검색 범위를 좁히세요."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "검색 인덱스가 이 쿼리를 거부했습니다."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "파일"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "전송 취소"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "시간에 따른 전송 속도, 오른쪽에 가장 최신 내용"
 
 msgid "Name"
 msgstr "이름"
 
 msgid "Items left"
-msgstr ""
+msgstr "남은 항목"
 
 msgid "Time left"
-msgstr ""
+msgstr "남은 시간"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -398,10 +398,10 @@ msgid "To"
 msgstr "끝"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "더 적은 세부 정보"
 
 msgid "More Details"
-msgstr ""
+msgstr "더 많은 세부 정보"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -412,110 +412,110 @@ msgid "Pause"
 msgstr "일시 중지"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "전송 속도"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "측정 속도…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% c완료"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "취소함"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "부분 완료"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "전송 실패"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "취소 중…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "일시 정지"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "준비 중…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "일시 중지 · {percent}% c완료"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% c완료"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "일시 중지 · {written} 작성됨"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} 지금까지"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "파일 동작"
 
 msgid "Pause All"
-msgstr ""
+msgstr "전체 일시 중지"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "전체 취소"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "전송 세부 정보 표시"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "중단된 작업 되돌리기"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "빈 폴더"
 
 msgid "Columns"
-msgstr ""
+msgstr "열"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "선택 항목 복원"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "빈 휴지통…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "주 메뉴"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "이 컬렉션을 불러오지 못했습니다."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "휴지통이 비어 있습니다"
 
 msgid "No recent files"
-msgstr ""
+msgstr "최근 파일이 없습니다"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "아직 별표 표시된 항목은 없습니다"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} 이용할 수 없음"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "이 위치를 불러오지 못했습니다. F5를 눌러 다시 시도하십시오."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "열기 전에 휴지통에서 이 항목을 복원하십시오."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "사이드바 전환 (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "모든 탭 표시"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -526,35 +526,35 @@ msgid "Forward"
 msgstr "앞으로"
 
 msgid "Main menu"
-msgstr ""
+msgstr "메인 메뉴"
 
 msgid "View and sort"
-msgstr ""
+msgstr "보기 및 정렬"
 
 msgid "Search files"
-msgstr ""
+msgstr "파일 검색"
 
 msgid "Address"
 msgstr "주소"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "이 폴더의 이름 필터링"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "일치 항목 없음. 검색을 지우면 모든 항목을 표시합니다."
 
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "키보드 바로 가기"
 
 msgid "Undo"
-msgstr ""
+msgstr "입력 취소"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Sidebar"
 msgstr "가장자리 창"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "자동 미리보기"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -565,10 +565,10 @@ msgid "Show hidden files"
 msgstr "숨김 파일 표시"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "이미지 미리보기"
 
 msgid "New window"
-msgstr ""
+msgstr "새 창"
 
 msgid "Size"
 msgstr "크기"
@@ -577,127 +577,205 @@ msgid "Type"
 msgstr "유형"
 
 msgid "Date modified"
-msgstr ""
+msgstr "수정 날짜"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "역순"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "보기"
 
 msgid "Sort By"
-msgstr ""
+msgstr "정렬 기준"
 
 msgid "This volume cannot be opened."
-msgstr ""
+msgstr "이 볼륨은 열 수 없습니다."
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "드라이브 제거됨."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "드라이브 작동 실패."
 
 msgid "The mount point is in use."
-msgstr ""
+msgstr "마운트 지점이 사용 중입니다."
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "볼륨 마운트됨"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "볼륨은 안전하게 제거 가능함"
 
 msgid "Could not change the volume mount"
-msgstr ""
+msgstr "볼륨 마운트 변경에 실패함"
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "다시 연결하기 전에 오래된 공유를 분리하십시오."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "로그인 설정을 저장할 수 없음. 곧 다시 시도해 주십시오."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "드롭할 수 있는 것은 로컬 파일과 마운트된 공유만 가능함"
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "드롭한 파일을 읽을 수 없음"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "{name}의 북마크 제거됨"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "북마크된 {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
+msgstr[0] "(개수 0, 1, 2, 3, 4, 5, 6, 7) {count} 항목을 영구적으로 삭제하시겠습니까?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "이 항목들은 휴지통에서 복구할 수 없음"
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "영구 삭제"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR 아카이브를 생성하려면 rar 명령어가 필요함"
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "이 폴더는 사용할 수 없습니다."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "터미널을 열 수 없었습니다."
 
 msgid "Send via Bluetooth…"
 msgstr ""
 
 msgid "Parent folders"
-msgstr ""
+msgstr "상위 폴더"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "닫기"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "새 탭 (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "파일 관리자"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "파일, 아카이브 및 네트워크 공유를 탐색"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "폴더;관리자;탐색;디스크;문서;아카이브;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "새 창"
 
 msgid "My Computer"
-msgstr ""
+msgstr "내 컴퓨터"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "네트워크 공유에 연결"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "네트워크 공유에 연결하려면 로컬 계정 비밀번호를 입력하십시오."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "관리되는 네트워크 공유 연결 해제"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "관리된 네트워크 공유를 연결 해제합니다."
 
 msgid "Mount a local volume"
-msgstr ""
+msgstr "로컬 볼륨을 마운트합니다."
 
 msgid "Mount a local volume."
-msgstr ""
+msgstr "로컬 볼륨을 마운트합니다."
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "로컬 볼륨을 안전하게 마운트 해제합니다."
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "로컬 볼륨을 안전하게 마운트 해제합니다."
+
+
+msgid "Rename"
+msgstr "이름 변경"
+
+msgid "Save"
+msgstr "저장"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "이 탭에서 보호된 파일을 관리하려면 인증하십시오."
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} 볼륨"
+
+msgid "Enter Administrator Mode"
+msgstr "관리자 모드로 들어가기"
+
+msgid "Administrator Mode"
+msgstr "관리자 모드"
+
+msgid "Exit"
+msgstr "종료"
+
+msgid "Exit Administrator Mode"
+msgstr "관리자 모드 종료"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "관리자 인증이 취소되었거나 실패했습니다."
+
+msgid "Absolute path"
+msgstr "절대 경로"
+
+msgid "Parent Folder"
+msgstr "상위 폴더"
+
+msgid "Reload"
+msgstr "다시 불러오기"
+
+msgid "New File"
+msgstr "새 파일"
+
+msgid "Copy To…"
+msgstr "복사할 위치…"
+
+msgid "Move To…"
+msgstr "이동할 위치…"
+
+msgid "Save or cancel the current edit first."
+msgstr "먼저 현재 편집을 저장하거나 취소하십시오."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "관리자 모드는 로컬 폴더만 지원합니다."
+
+msgid "Working…"
+msgstr "처리 중…"
+
+msgid "Could not complete the operation"
+msgstr "작업을 완료할 수 없습니다"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "관리자 연결이 종료되었습니다. 종료한 후 다시 시도하십시오."
+
+msgid "Select a file or folder first."
+msgstr "먼저 파일 또는 폴더를 선택하십시오."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path}과 그 모든 내용을 영구적으로 삭제하시겠습니까?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "새 이름을 포함하여 전체 대상 경로를 입력하십시오."
+
+msgid "Invalid name or path"
+msgstr "잘못된 이름 또는 경로"
+
+msgid "Paired tab"
+msgstr "짝지어진 탭"

@@ -38,108 +38,137 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — navegar per fitxers, arxius i compartiments de xarxa\n"
+"\n"
+"Uso:\n"
+"  uflinux-files [PATH|URL ...]          obrir una finestra, una pestanya per cada lloc\n"
+"  uflinux-files --sweep-mounts          netejar muntatges mortes i fitxers restants\n"
+"  uflinux-files --connect-at-login      muntar els compartiments marcats connect a l'inici de sessió\n"
+"  uflinux-files --desktop-icons         dibuixar el escritori, si no hi ha cap shell que ho estigui fent\n"
+"  uflinux-files --version\n"
+"\n"
+"Opcions per a --sweep-mounts:\n"
+"  --idle-after SECONDS   també desmuntar compartiments que no s'utilitzen des de fa almenys aquest temps\n"
+"  --json                 informar del que s'ha fet com un únic objecte JSON\n"
+"\n"
+"Opcions per a --connect-at-login:\n"
+"  --json                 informar de les accions intentades com un únic objecte JSON\n"
+"\n"
+"Altres opcions:\n"
+"  --new-window           obrir una nova finestra en lloc d'enfocar una que ja estigui oberta\n"
+"  -h, --help             mostrar aquest text\n"
+"  --version              imprimir la versió\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr ""
+"La xarxa de sessions del escritori no està disponible. Inicieu sessió de "
+"nou."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"L'agent d'autenticació del escritori no està disponible. Comproveu que el "
+"escritori UFlinux estigui en funcionament i proveu de nou."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Està en curs una altra operació de xarxa. Provau de nou aviat."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "El {share} ja està muntat. Desconnecteu-lo primer."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Aquesta partida no està connectada."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "El {share} està desconnectat."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "El {share} encara està muntat perquè està en ús."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Aquesta partida ja no apareix a la llista."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "El {share} ja estava connectat."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"El {share} està muntat, però no hi respon res, així que netegeu-ho primer."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "El {share} necessita una contrasenya que mai no es va recordar."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"El {share} necessita autenticació del escritori. Reconnecteu-vos des de la "
+"xarxa."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} encara està connectat. Desconnecta'l primer."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "La partida està encara muntada."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} ja no apareix a la llista."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"No es pot llegir la carpeta del servidor. Comprova l'adreça, el inici de "
+"sessió i els permisos."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} està muntat però no respon."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} no es va muntar."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "No es va poder preparar la contrasenya del servidor."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Es requereix una contrasenya."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Mètode d'autenticació no compatible."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} està connectat."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "No es van poder llegir els fitxers de l'ordinador de clippers."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "No es pot iniciar un lector."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Només lectura"
 
 msgid "Format…"
-msgstr ""
+msgstr "Formata…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Montar"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Carpetes preferits"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Connectar al servidor…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -154,27 +183,28 @@ msgid "Disconnect"
 msgstr "Desconnecta"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Torna a connectar"
 
 msgid "Forget"
-msgstr ""
+msgstr "Ometre"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"Substituir el fitxer a la carpeta només si el que està copiant és més nou."
 
 msgid "Server type"
-msgstr ""
+msgstr "Tipus de servidor"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Contrasenya"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Utilitzar una connexió segura"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Recordar aquesta contrasenya"
 
 msgid "Cancel"
 msgstr "Cancel·la"
@@ -188,93 +218,96 @@ msgid "Connect to Server"
 msgstr "Connecta a un servidor"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Connectant… Inseriu la contrasenya de l'account local quan us demani."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Connectant…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "El treballador de connexió s'ha aturat. Provau de nou."
 
 msgid "Format"
-msgstr ""
+msgstr "Formatar"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Desmunta"
 
 msgid "Eject"
-msgstr ""
+msgstr "Expulsa"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Propietats"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "No es va poder obrir GNOME Disks."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "La unidad ha canviat o ja no està disponible."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Aquesta unitat compartix energia amb altres unitats. Desmonta els seus "
+"volums per separat."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"Aquesta unitat no es pot expulsar. Desmonta els seus volums per separat."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "No va ser possible desmontar el volum."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "Obre amb"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "No hi ha cap aplicació registrada per a aquest fitxer."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Cap a on pastar."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Cal un nom."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} element"
+msgstr[1] "{count} elements"
+msgstr[2] "{count} elements"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Reconectar…"
 
 msgid "File name"
-msgstr ""
+msgstr "Nom del fitxer"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Cancel·la"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Lloc de la carpeta"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Buscar aquesta carpeta"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Visualitzar i ordenar"
 
 msgid "File _name"
-msgstr ""
+msgstr "_Nom del fitxer"
 
 msgid "File type"
-msgstr ""
+msgstr "Tipus de fitxer"
 
 msgid "Options"
-msgstr ""
+msgstr "Opcions"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Escollir un nom de fitxer o carpeta diferent"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
@@ -284,29 +317,29 @@ msgid "Create"
 msgstr "C_rea"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "No es va poder crear la carpeta"
 
 msgid "Replace"
-msgstr ""
+msgstr "Substituir"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Introduir una ruta absoluta o un URI de fitxer local"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Escollir una carpeta local o una unitat de disc dur connectada"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "S'està carregant…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "La carpeta no està disponible"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Obter en Terminal"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Cap element visible"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -317,16 +350,16 @@ msgid "Contents"
 msgstr "Contingut"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Llegint…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Reprodueix previsualització"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Aquest mitjà no es pot reproduir aquí."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Copia ubicació"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -337,63 +370,67 @@ msgid "Permissions"
 msgstr "Permisos"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "No es podia llegir res"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Busca fitxers i aplicacions"
 
 msgid "Where to look"
-msgstr ""
+msgstr "On buscar"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Àmbit de cerca"
 
 msgid "Load More"
-msgstr ""
+msgstr "Carregar més"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "S'està cercant…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Aquesta cerca és massa llarga per enviar-la."
 
 msgid "No matches"
-msgstr ""
+msgstr "Cap coincidència"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"La cerca no està en marxa. Inicia uflinux-searchd, o surt d’inici de sessió "
+"i torna a entrar."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "La cerca va trigar massa temps a respondre. Prova-ho de nou."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Es reestructura l’índex. Prova-ho de nou en breu."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Hi ha massa coincidències per mostrar-les totes d’una sola vegada. Afegeixi "
+"més filtres a la cerca."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "L'índex de cerca va rebutjar aquesta consulta."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Fitxers"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Cancel·lar transferència"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Velocitat de transferència al llarg del temps, el més nou a la dreta"
 
 msgid "Name"
 msgstr "Nom"
 
 msgid "Items left"
-msgstr ""
+msgstr "Itemss restants"
 
 msgid "Time left"
-msgstr ""
+msgstr "Temps restant"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -404,10 +441,10 @@ msgid "To"
 msgstr "A"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Menys detalls"
 
 msgid "More Details"
-msgstr ""
+msgstr "Més detalls"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -418,110 +455,111 @@ msgid "Pause"
 msgstr "Pausat"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Velocitat de transferència"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Mesurar velocitat…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% ccomplet"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "Cancel·lat"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Parcialment completat"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Transferència fallida"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Cancel·lació…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "En pausa"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Preparació…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Pausat · {percent}% ccompletat"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% ccompletat"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Pausat · {written} escrit"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} fins ara"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Operacions sobre fitxers"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pausar tot"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Cancel·lar tot"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Mostrar detalls de transferència"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Desfer el que s'ha interromput"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Carpeta buida"
 
 msgid "Columns"
-msgstr ""
+msgstr "Columnes"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Restaurar selecció"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Basura buida…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Menú principal"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "No es va poder iniciar el carregament d'aquesta col·lecció."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "La basura és buida"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Cap fitxers recents"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Encara no hi ha cap element estrelat"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} no disponible"
 
 msgid "Could not load this location. Press F5 to retry."
 msgstr ""
+"No es va poder carregar aquesta ubicació. Prem F5 per intentar-ho de nou."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Restaura aquest element de la basura abans d'obrir-lo."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Canvia la barra lateral (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Mostra totes les pestanyes"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -532,23 +570,24 @@ msgid "Forward"
 msgstr "Endavant"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Menú principal"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Visualització i ordenació"
 
 msgid "Search files"
-msgstr ""
+msgstr "Buscar fitxers"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Adreça"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Filtra només els noms d'aquesta carpeta"
 
 msgid "No matches. Clear the search to show all items."
 msgstr ""
+"No hi ha coincidències. Deselecciona la cerca per mostrar tots els elements."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -563,7 +602,7 @@ msgid "Sidebar"
 msgstr "Barra lateral"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Vista prèvia automàtica"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -574,10 +613,10 @@ msgid "Show hidden files"
 msgstr "Mostra els fitxers ocults"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Vistes de imatges"
 
 msgid "New window"
-msgstr ""
+msgstr "Nova finestra"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -588,130 +627,213 @@ msgid "Type"
 msgstr "Tipus"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Data de modificació"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Ordre invers"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "Vista"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Classificar per"
 
 msgid "This volume cannot be opened."
-msgstr ""
+msgstr "Aquest volum no es pot obrir."
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Disqueta extreta."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "No s'ha pogut operar la discueta."
 
 msgid "The mount point is in use."
-msgstr ""
+msgstr "El punt de montatge està en ús."
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Volum muntat"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Volum segur per eliminar"
 
 msgid "Could not change the volume mount"
-msgstr ""
+msgstr "No va ser possible canviar el muntatge del volum"
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Desconnecta la partida obsoleta abans de reconnectar."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"No va ser possible guardar la preferència d'inici de sessió. Prova de nou "
+"aquesta estona."
 
 msgid "Only local files and mounted shares can be dropped."
 msgstr ""
+"Només els fitxers locals i les parts de màquina muntades es poden eliminar."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "No va ser possible llegir els fitxers eliminats."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "L'etiqueta marcada per {name} eliminada"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "{name} etiquetat"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Eliminar permanentment {count} item?"
+msgstr[1] "Eliminar permanentment {count} items?"
+msgstr[2] "Eliminar permanentment {count} items?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Aquests elements no es poden recuperar del contenidor de residus."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Eliminar permanentment"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "Es requereix el comandament rar per crear arxius RAR."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Aquest carpeta no està disponible."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "No es va poder obrir el Terminal."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Enviar via Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Carpetes parents"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Dismiss"
 msgstr "Descarta"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Nova finestra (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Gestor de fitxers"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Explorar fitxers, arxius i compartits de xarxa"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "carpeta;gestor;explorar;disquet;document;arxiu;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Finestra nova"
 
 msgid "My Computer"
-msgstr ""
+msgstr "El meu ordinador"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Connectar-se a un compartit de xarxa"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Introduir la contrasenya de l'account local per connectar-se al compartit de"
+" xarxa."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Desconnectar un recursos de xarxa gestionat"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Desconnectar un recursos de xarxa gestionat."
 
 msgid "Mount a local volume"
-msgstr ""
+msgstr "Montar un volum local"
 
 msgid "Mount a local volume."
-msgstr ""
+msgstr "Montar un volum local."
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Desmontar un volum local de manera segura"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Desmontar un volum local de manera segura."
+
+
+msgid "Rename"
+msgstr "Canvia el nom"
+
+msgid "Save"
+msgstr "De_sa"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volum"
+
+msgid "Enter Administrator Mode"
+msgstr "Entrar en mode administrador"
+
+msgid "Administrator Mode"
+msgstr "Mode administrador"
+
+msgid "Exit"
+msgstr "Sortir"
+
+msgid "Exit Administrator Mode"
+msgstr "Sortir del mode administrador"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "L'autenticació d'administrador s'ha cancel·lat o ha fallat."
+
+msgid "Absolute path"
+msgstr "Ruta absoluta"
+
+msgid "Parent Folder"
+msgstr "Carpeta superior"
+
+msgid "Reload"
+msgstr "Recarregar"
+
+msgid "New File"
+msgstr "Nou fitxer"
+
+msgid "Copy To…"
+msgstr "Copiar a…"
+
+msgid "Move To…"
+msgstr "Mútua't a…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Guarda o cancel·la primer l'edició actual."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "El mode d'administrador només admet carpetes locals."
+
+msgid "Working…"
+msgstr "Treballant…"
+
+msgid "Could not complete the operation"
+msgstr "No s'ha pogut completar la operació"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "La connexió d'administrador s'ha tancat. Surt i torna a intentar-ho."
+
+msgid "Select a file or folder first."
+msgstr "Selecciona primer un fitxer o una carpeta."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Esborrar permanentment {path} i tot el seu contingut?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Introdueix la ruta de destinació completa, incloent-hi el nou nom."
+
+msgid "Invalid name or path"
+msgstr "Nom o ruta no vàlid"
+
+msgid "Paired tab"
+msgstr "Tabaquí emparellat"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Autentifica't per gestionar fitxers protegits en aquest tabaquí."

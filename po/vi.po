@@ -37,108 +37,133 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — duyệt tệp tin, thư mục lưu trữ và chia sẻ mạng\n"
+"\n"
+"Cách sử dụng:\n"
+"  uflinux-files [PATH|URL ...]          mở cửa sổ, một tab cho mỗi vị trí\n"
+"  uflinux-files --sweep-mounts          dọn dẹp các mount đã hết hiệu lực và tệp còn sót lại\n"
+"  uflinux-files --connect-at-login      mount các chia sẻ được đánh dấu connect khi đăng nhập\n"
+"  uflinux-files --desktop-icons         vẽ màn hình làm việc, nếu không có shell đang vẽ nó\n"
+"  uflinux-files --version\n"
+"\n"
+"Tùy chọn cho --sweep-mounts:\n"
+"  --idle-after SECONDS   cũng tách khỏi các chia sẻ không được sử dụng trong ít nhất khoảng thời gian này\n"
+"  --json                 báo cáo những gì đã thực hiện dưới dạng một đối tượng JSON\n"
+"\n"
+"Tùy chọn cho --connect-at-login:\n"
+"  --json                 báo cáo những gì đã được thử dưới dạng một đối tượng JSON\n"
+"\n"
+"Các tùy chọn khác:\n"
+"  --new-window           mở một cửa sổ mới thay vì tập trung vào một cửa sổ đang mở\n"
+"  -h, --help             hiển thị văn bản này\n"
+"  --version              in phiên bản\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Bộ truyền thông phiên màn hình không khả dụng. Đăng nhập lại."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Đơn vị xác thực màn hình không khả dụng. Kiểm tra xem UFlinux Desktop đang "
+"chạy và thử lại."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Có một hoạt động mạng khác đang diễn ra. Hãy thử lại trong chốc lát."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} đã được gắn cài. Hãy ngắt kết nối trước."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Giao dịch đó không được kết nối."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} đã bị ngắt kết nối."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} vẫn đang được gắn cài vì đang được sử dụng."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Giao dịch đó không còn được liệt kê."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} đã từng được kết nối."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} đã được gắn cài nhưng không có gì phản hồi ở đó, vì vậy hãy làm sạch"
+" trước."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} cần một mật khẩu mà chưa bao giờ được nhớ ra."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} cần xác thực màn hình. Kết nối lại từ Mạng."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} vẫn còn kết nối. Hãy ngắt kết nối trước tiên."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Thư mục chia sẻ vẫn đang được gắn."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} không còn được liệt kê."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Không thể đọc thư mục máy chủ. Hãy kiểm tra địa chỉ, đăng nhập và quyền hạn."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} đã được gắn nhưng không phản hồi."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} chưa được gắn."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Không thể chuẩn bị mật khẩu máy chủ."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Cần có mật khẩu."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Phương thức xác thực không được hỗ trợ."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} đang kết nối."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Không thể đọc các tệp clipboard."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Không thể khởi động trình đọc."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Chỉ đọc"
 
 msgid "Format…"
-msgstr ""
+msgstr "Định dạng…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Cài đặt"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Thư mục được ưu tiên"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Kết nối với máy chủ…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -149,33 +174,33 @@ msgid "Storage"
 msgstr "Lưu trữ"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Ngắt kết nối"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Kết nối lại"
 
 msgid "Forget"
-msgstr ""
+msgstr "Quên"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "Thay thế tệp trong thư mục chỉ khi tệp bạn đang sao chép mới hơn."
 
 msgid "Server type"
-msgstr ""
+msgstr "Loại máy chủ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Mật khẩu"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Sử dụng kết nối an toàn"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Hãy nhớ mật khẩu này"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Hủy"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -186,121 +211,125 @@ msgid "Connect to Server"
 msgstr "Kết nối tới máy phục vụ"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Đang kết nối… Nhập mật khẩu tài khoản cục bộ khi được yêu cầu."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Đang kết nối…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Người làm việc kết nối đã dừng. Hãy thử lại."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Định dạng"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Ngắt kết nối"
 
 msgid "Eject"
-msgstr ""
+msgstr "Tháo"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Thuộc tính"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Không thể mở GNOME Disks."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Bộ đĩa đã thay đổi hoặc không còn khả dụng nữa."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Đĩa này chia sẻ nguồn điện với các đĩa khác. Tháo khỏi mount các phân vùng "
+"của nó riêng biệt."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"Đĩa này không thể được tháo ra. Tháo khỏi mount các phân vùng của nó riêng "
+"biệt."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Không thể tháo khỏi mount phân vùng."
 
 msgid "Open With"
-msgstr ""
+msgstr "Mở bằng"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Không có ứng dụng nào được đăng ký cho tệp này."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Không có gì để dán."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Cần tên."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
+msgstr[0] "(số lượng: 0, 1, 2, 3, 4, 5, 6, 7) {count} món hàng"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Tái kết nối…"
 
 msgid "File name"
-msgstr ""
+msgstr "Tên tệp"
 
 msgid "_Cancel"
-msgstr ""
+msgstr "_Hủy"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Địa chỉ thư mục"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Tìm trong thư mục này"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Xem và Sắp xếp"
 
 msgid "File _name"
-msgstr ""
+msgstr "Tên tệp (_N)"
 
 msgid "File type"
-msgstr ""
+msgstr "Loại tệp"
 
 msgid "Options"
-msgstr ""
+msgstr "Tùy chọn"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Chọn tên tệp hoặc thư mục khác"
 
 msgid "Folder name"
-msgstr ""
+msgstr "Tên thư mục"
 
 msgid "Create"
-msgstr ""
+msgstr "Tạo"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Không thể tạo thư mục"
 
 msgid "Replace"
-msgstr ""
+msgstr "Thay thế"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Nhập đường dẫn tuyệt đối hoặc URI tệp cục bộ"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Chọn thư mục cục bộ hoặc đĩa kết nối"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "Đang tải…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Thư mục không khả dụng"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Mở trong Terminal"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Không có các mục hiển thị"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -311,83 +340,85 @@ msgid "Contents"
 msgstr "Nội dung"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Đang đọc…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Chơi bản xem trước"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Tài liệu này không thể được phát tại đây."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Sao chép vị trí"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
 msgstr "Mở thư mục cha"
 
 msgid "Permissions"
-msgstr ""
+msgstr "Quyền hạn"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Không có gì có thể được đọc"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Tìm kiếm tệp và ứng dụng"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Nơi tìm kiếm"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Phạm vi tìm kiếm"
 
 msgid "Load More"
-msgstr ""
+msgstr "Tải thêm"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Tìm kiếm…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Cuộc tìm kiếm đó quá dài để gửi."
 
 msgid "No matches"
-msgstr ""
+msgstr "Không có kết quả phù hợp"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Việc tìm kiếm không đang chạy. Bắt đầu uflinux-searchd, hoặc thoát và đăng "
+"nhập lại."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Việc tìm kiếm mất quá nhiều thời gian để trả lời. Thử lại."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Danh mục đang được xây dựng lại. Sẽ thử lại trong chốc lát."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "Có quá nhiều kết quả để hiển thị cùng lúc. Hẹp phạm vi tìm kiếm."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Bảng truy xuất đã từ chối truy vấn này."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Tập tin"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Hủy chuyển"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Tốc độ chuyển trong thời gian, cập nhật mới nhất ở bên phải"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "Tên"
 
 msgid "Items left"
-msgstr ""
+msgstr "Còn lại các mục"
 
 msgid "Time left"
-msgstr ""
+msgstr "Thời gian còn lại"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -398,10 +429,10 @@ msgid "To"
 msgstr "Tới"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Thiếu chi tiết hơn"
 
 msgid "More Details"
-msgstr ""
+msgstr "Có nhiều chi tiết hơn"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -412,109 +443,109 @@ msgid "Pause"
 msgstr "Tạm dừng"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Tốc độ chuyển"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Đo tốc độ…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% choàn tất"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "Đã hủy"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Đã hoàn tất một phần"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Thực hiện chuyển đổi thất bại"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Hủy…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "Tạm ngừng"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Chuẩn bị…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Tạm dừng · {percent}% choàn tất"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% choàn tất"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Tạm dừng · {written}đã được viết"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} đến nay"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Thao tác tập tin"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Dừng tất cả"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Hủy tất cả"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Hiển thị chi tiết chuyển đổi"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Làm lại đã dừng"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Thư mục trống"
 
 msgid "Columns"
-msgstr ""
+msgstr "Cột"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Khôi phục Chọn"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Thùng rác trống…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Menu chính"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Không thể bắt đầu tải tập tin này."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Thùng rác đã trống"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Không có tập tin gần đây"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Vẫn chưa có gì được đánh dấu"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} không khả dụng"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "Không thể tải vị trí này. Nhấn F5 để thử lại."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Khôi phục mục này từ Thùng rác trước khi mở nó."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Đảo chiều thanh bên (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Hiển thị Tất cả Tab"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -525,178 +556,259 @@ msgid "Forward"
 msgstr "Kế tiếp"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Menu chính"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Xem và sắp xếp"
 
 msgid "Search files"
-msgstr ""
+msgstr "Tìm tệp"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Địa chỉ"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Lọc tên trong thư mục này"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "Không tìm thấy. Xóa tìm kiếm để hiển thị tất cả mục."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
 msgstr "Phím tắt"
 
 msgid "Undo"
-msgstr ""
+msgstr "Hoàn tác"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Sidebar"
 msgstr "Khung bên"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Hiển thị trước tự động"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
 msgstr "Thư mục mới"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "Hiển thị tệp ẩn"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Hiển thị hình ảnh trước"
 
 msgid "New window"
-msgstr ""
+msgstr "Cửa sổ mới"
 
 msgid "Size"
-msgstr ""
+msgstr "Kích cỡ"
 
 msgid "Type"
-msgstr ""
+msgstr "Kiểu"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Ngày chỉnh sửa"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Đảo thứ tự"
 
 msgid "View"
-msgstr ""
+msgstr "Xem"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sắp xếp theo"
 
 msgid "This volume cannot be opened."
-msgstr ""
+msgstr "Khối này không thể mở được."
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Ổ đĩa đã được tháo ra."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Thao tác ổ đĩa thất bại."
 
 msgid "The mount point is in use."
-msgstr ""
+msgstr "Điểm gắn đang được sử dụng."
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Khối đã được gắn"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Khối an toàn để tháo ra"
 
 msgid "Could not change the volume mount"
-msgstr ""
+msgstr "Không thể thay đổi điểm gắn khối"
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Hãy ngắt kết nối tài khoản cũ trước khi kết nối lại."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "Không thể lưu thiết lập đăng nhập. Hãy thử lại trong chốc lát."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "Chỉ có tệp lokal và tài khoản được gắn mới có thể bị xóa."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Không thể đọc các tệp đã bị xóa."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Đặt lưu trữ {name} đã bị xóa"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Đã lưu {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] ""
+"(số lượng: 0, 1, 2, 3, 4, 5, 6, 7) Xóa vĩnh viễn các vật phẩm {count}?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Các mục này không thể khôi phục từ Thùng rác."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Xóa vĩnh viễn"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "Lệnh rar cần thiết để tạo các tập tin RAR."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Thư mục này không khả dụng."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Không thể mở Terminal."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Gửi qua Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Thư mục cha"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Hủy"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Tab mới (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Quản lý tệp tin"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Quan sát tệp tin, tập tin và chia sẻ mạng"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "thư mục;quản lý;khám phá;đĩa;tài liệu;lưu trữ;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Cửa sổ mới"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Máy tính của tôi"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Kết nối với chia sẻ mạng"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Nhập mật khẩu tài khoản địa phương của bạn để kết nối với chia sẻ mạng."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Ngắt kết nối chia sẻ mạng được quản lý"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Ngắt kết nối chia sẻ mạng được quản lý."
 
 msgid "Mount a local volume"
-msgstr ""
+msgstr "Gắn ổ lưu trữ địa phương"
 
 msgid "Mount a local volume."
-msgstr ""
+msgstr "Gắn ổ lưu trữ địa phương."
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Ngắt gắn ổ lưu trữ địa phương một cách an toàn"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Ngắt gắn ổ lưu trữ địa phương một cách an toàn."
+
+
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgid "Save"
+msgstr "Lưu"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Thể tích"
+
+msgid "Enter Administrator Mode"
+msgstr "Vào Chế độ Quản trị viên"
+
+msgid "Administrator Mode"
+msgstr "Chế độ Quản trị viên"
+
+msgid "Exit"
+msgstr "Thoát"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Việc xác thực Quản trị viên đã bị hủy hoặc thất bại."
+
+msgid "Absolute path"
+msgstr "Dấu đường tuyệt đối"
+
+msgid "Parent Folder"
+msgstr "Thư mục cha"
+
+msgid "Reload"
+msgstr "Tải lại"
+
+msgid "New File"
+msgstr "Tệp mới"
+
+msgid "Copy To…"
+msgstr "Sao chép đến…"
+
+msgid "Move To…"
+msgstr "Di chuyển đến…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Lưu hoặc hủy bỏ thay đổi hiện tại trước."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Chế độ Quản trị viên chỉ hỗ trợ thư mục cục bộ."
+
+msgid "Working…"
+msgstr "Đang xử lý…"
+
+msgid "Could not complete the operation"
+msgstr "Không thể hoàn tất thao tác"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Kết nối Quản trị viên đã đóng.Thoát và thử lại."
+
+msgid "Select a file or folder first."
+msgstr "Hãy chọn một tệp hoặc thư mục trước."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Xóa vĩnh viễn {path} cùng toàn bộ nội dung của nó?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Nhập đường dẫn đích đầy đủ, bao gồm tên mới."
+
+msgid "Invalid name or path"
+msgstr "Tên hoặc đường dẫn không hợp lệ"
+
+msgid "Paired tab"
+msgstr "Tab đã ghép cặp"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Đăng nhập để quản lý các tệp được bảo vệ trong tab này."
+
+
+msgid "Exit Administrator Mode"
+msgstr "Thoát Chế độ Quản trị viên"

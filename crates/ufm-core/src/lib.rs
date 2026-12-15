@@ -10,6 +10,7 @@
 
 #![deny(unsafe_code)]
 
+pub mod admin;
 pub mod atomic;
 pub mod config;
 pub mod entry;

@@ -37,108 +37,132 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — surfa på filer, arkiv och nätverksdelningar\n"
+"\n"
+"Användning:\n"
+"  uflinux-files [PATH|URL ...]          öppna ett fönster, en tabell per plats\n"
+"  uflinux-files --sweep-mounts          rensa bort döda monterade mappar och kvarvarande filer\n"
+"  uflinux-files --connect-at-login      montera delningarna markerade connect vid inloggning\n"
+"  uflinux-files --desktop-icons         rita skrivbordet, om inget shell ritar det\n"
+"  uflinux-files --version\n"
+"\n"
+"Alternativ för --sweep-mounts:\n"
+"  --idle-after SECONDS   också avskeda delningar som inte används i minst så länge\n"
+"  --json                 rapportera vad som gjordes som ett JSON-objekt\n"
+"\n"
+"Alternativ för --connect-at-login:\n"
+"  --json                 rapportera vad som försökte göras som ett JSON-objekt\n"
+"\n"
+"Andra alternativ:\n"
+"  --new-window           öppna ett nytt fönster istället för att fokusera på ett öppet fönster\n"
+"  -h, --help             visa denna text\n"
+"  --version              skriv ut versionen\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Skrivbordssessionbusen är inte tillgänglig. Logga in igen."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Skrivbordsautentiseringsagenten är inte tillgänglig. Kontrollera att UFlinux"
+" Desktop körs och prova igen."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "En annan nätverksoperation pågår. Prova igen om några minuter."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} är redan monterad. Avsluta anslutningen till den först."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Den där delen är inte ansluten."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} är avslutad."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} är fortfarande monterad eftersom den används."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Den där delen finns inte längre på listan."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} var redan ansluten."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
+msgstr "{share} är monterad men inget svarar där, så rensa upp den först."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} behöver ett lösenord som aldrig har kommit ihåg."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} behöver skrivbordsautentisering. Anslut igen från Nätverk."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} är fortfarande ansluten. Avsluta anslutningen först."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Delningsmappen är fortfarande monterad."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} finns inte längre på listan."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Kan inte läsa servrarubben. Kontrollera adressen, inloggningen och "
+"rättigheterna."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} är monterad men inte responsiv."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} monterades inte."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Kunde inte förbereda servraröppningen."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Det krävs en lösenord."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Otillåten autentiseringsmetod."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} är ansluten."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Kunde inte läsa klisterbordsfiler."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Kan inte starta en läsare."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Skrivskyddat"
 
 msgid "Format…"
-msgstr ""
+msgstr "Formatera…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Montera"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Favoritmappar"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Anslut till server…"
 
 msgid "Network"
 msgstr "Nätverk"
@@ -151,27 +175,27 @@ msgid "Disconnect"
 msgstr "Koppla från"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Återanslut"
 
 msgid "Forget"
-msgstr ""
+msgstr "Glömma"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "Ersätt filen i mappen endast om den du kopierar är nyare."
 
 msgid "Server type"
-msgstr ""
+msgstr "Servertyp"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Lösenord"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Använd en säker anslutning"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Kom ihåg detta lösenord"
 
 msgid "Cancel"
 msgstr "Avbryt"
@@ -185,91 +209,92 @@ msgid "Connect to Server"
 msgstr "Anslut till server"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Anslutning… Ange ditt lokala kontolösenord när det krävs."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Ansluter…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Anslutningsarbetaren stoppade. Försök igen."
 
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Avmontera"
 
 msgid "Eject"
-msgstr ""
+msgstr "Mata ut"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Egenskaper"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Kunde inte öppna GNOME Disks."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Enheten har ändrats eller finns inte längre tillgänglig."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Denna hårddisk delar ström med andra hårddiskar. Muntta volymerna separat."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "Denna hårddisk kan inte uttogs. Muntta volymerna separat."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Kunde inte muntta volymen."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "Öppna med"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Inga applikationer är registrerade för denna fil."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Inget att klistra in."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Namn behövs."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "(antal 1) {count} objekt"
+msgstr[1] "(antal 0, 2, 3, 4, 5, 6, 7, 8) {count} objekt"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Återansluta…"
 
 msgid "File name"
-msgstr ""
+msgstr "Filnamn"
 
 msgid "_Cancel"
 msgstr "_Avbryt"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Mappplats"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Sök i denna mapp"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Visa och sortera"
 
 msgid "File _name"
-msgstr ""
+msgstr "Fil _namn"
 
 msgid "File type"
-msgstr ""
+msgstr "Filtyp"
 
 msgid "Options"
-msgstr ""
+msgstr "Alternativ"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Välj ett annat filnamn eller mapp"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
@@ -279,29 +304,29 @@ msgid "Create"
 msgstr "S_kapa"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Kunde inte skapa mappen"
 
 msgid "Replace"
-msgstr ""
+msgstr "Ersätt"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Ange en absolut sökväg eller en lokal filURI"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Välj en lokal mapp eller en ansluten hårddisk"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "Läser in…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Mappen är inte tillgänglig"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Öppna i Terminal"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Inga synliga objekt"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -312,16 +337,16 @@ msgid "Contents"
 msgstr "Innehåll"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Läsning…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Spela föregångspreview"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Denna media kan inte spelas här."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Kopiera plats"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -332,63 +357,65 @@ msgid "Permissions"
 msgstr "Rättigheter"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Ingenting kunde läses"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Sök efter filer och appar"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Var att leta efter"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Sökområde"
 
 msgid "Load More"
-msgstr ""
+msgstr "Ladda mer"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Söker…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Den sökningen är för lång att skicka."
 
 msgid "No matches"
-msgstr ""
+msgstr "Inga träffar"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Sökningen körs inte. Start uflinux-searchd, eller logga ut och in igen."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Sökningen tog för länge att svara. Prova igen."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Indexet återbyggs. Prova igen om en stund."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Det finns för många matchningar att visa på en gång. Begränsa sökningen."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Sökindexet avvisade denna fråga."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Filer"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Avbryt överföringen"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Överföringshastighet över tid, nyaste till höger"
 
 msgid "Name"
 msgstr "Namn"
 
 msgid "Items left"
-msgstr ""
+msgstr "Kvarvarande objekt"
 
 msgid "Time left"
-msgstr ""
+msgstr "Tid kvar"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -399,10 +426,10 @@ msgid "To"
 msgstr "Till"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Färre detaljer"
 
 msgid "More Details"
-msgstr ""
+msgstr "Mer detaljer"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -413,110 +440,110 @@ msgid "Pause"
 msgstr "Pausa"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Överföringshastighet"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Mätning av hastighet…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cfullständig"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "Avbruten"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Delvis färdigställd"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Överföring misslyckades"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Avbrytande…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "Pausad"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Förberedelse…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Pausat · {percent}% cfärdigställ"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cfärdigställ"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Pausat · {written} skriven"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} hittills"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Filåtgärder"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pausa Allt"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Avbryt Allt"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Visa överföringsinformation"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Återställa avbrutet"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Tom mapp"
 
 msgid "Columns"
-msgstr ""
+msgstr "Kolumner"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Återskapa valda"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Tom rör…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Huvudmeny"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Kunde inte starta laddningen av denna samling."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Sorteringen är tom"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Inga nyliga filer"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Inget har ännu blivit stjärkattat"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} ej tillgängligt"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "Kunde inte ladda denna plats. Tryck F5 för att försöka igen."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Återställ detta element från sorteringen innan du öppnar det."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Välj alternativ på sidoberrden (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Visa alla flikar"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -527,22 +554,22 @@ msgid "Forward"
 msgstr "Framåt"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Huvudmeny"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Visning och ordning"
 
 msgid "Search files"
-msgstr ""
+msgstr "Sök efter filer"
 
 msgid "Address"
 msgstr "Adress"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Filtrera namn i denna mapp"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "Inga matchningar. Rensa sökningen för att visa alla objekt."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -557,7 +584,7 @@ msgid "Sidebar"
 msgstr "Sidopanel"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Automatisk förebild"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -568,10 +595,10 @@ msgid "Show hidden files"
 msgstr "Visa dolda filer"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Bildförebilder"
 
 msgid "New window"
-msgstr ""
+msgstr "Ny fönster"
 
 msgid "Size"
 msgstr "Storlek"
@@ -580,129 +607,209 @@ msgid "Type"
 msgstr "Typ"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Datum för ändring"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Omvänd ordning"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "Vy"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sortera efter"
 
 msgid "This volume cannot be opened."
-msgstr ""
+msgstr "Detta volym kan inte öppnas."
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Enhet uttagen."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Driftfel vid enhetshantering."
 
 msgid "The mount point is in use."
-msgstr ""
+msgstr "Monteringspunkten används."
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Volym monterad"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Volym säker att ta bort"
 
 msgid "Could not change the volume mount"
-msgstr ""
+msgstr "Kunde inte ändra volymmonteringen"
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Avskeda den föråldrade delningspunkten innan du ansluter igen."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"Kunde inte spara inloggningspreferensen. Försök igen om några ögonblick."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "Endast lokala filer och monterade delningspunkter kan kastaas."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Kunde inte läsa de kastade filerna."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Länkmarkering tagen bort för {name}"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Länkt {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "(antal 1) Ta bort {count} objekt permanent?"
+msgstr[1] "(antal 0, 2, 3, 4, 5, 6, 7, 8) Ta bort {count} objekt permanent?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Dessa objekt kan inte återhämtas från Sorteringen."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Ta bort permanent"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "Kommandot rar krävs för att skapa RAR-arkiv."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Denna mapp är inte tillgänglig."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Kunde inte öppna Terminal."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Skicka via Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Föräldermappar"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Dismiss"
 msgstr "Avfärda"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Ny flik (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Filhanterare"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Sök efter filer, arkiv och nätverksdelar"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "mapp;hanterare;utforska;disk;dokument;arkiv;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Nytt fönster"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Min dator"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Anslut till en nätverksdel"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "Ange ditt lokala konto-lösenord för att ansluta till nätverksdelen."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Avsluta anslutning till en hanterad nätverksdel"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Avsluta anslutningen till en hanterad nätverksdel."
 
 msgid "Mount a local volume"
-msgstr ""
+msgstr "Montera ett lokalt volym"
 
 msgid "Mount a local volume."
-msgstr ""
+msgstr "Montera ett lokalt volym."
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Ta säkert bort montering av ett lokalt volym"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Ta säkert bort montering av ett lokalt volym."
+
+
+msgid "Rename"
+msgstr "Byt namn"
+
+msgid "Save"
+msgstr "_Spara"
+
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volym"
+
+msgid "Enter Administrator Mode"
+msgstr "Gå in i administratörsläge"
+
+msgid "Administrator Mode"
+msgstr "Administratörsläge"
+
+msgid "Exit"
+msgstr "Avsluta"
+
+msgid "Exit Administrator Mode"
+msgstr "Avsluta administratörsläge"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Administratörshämtningen avslutades eller misslyckades."
+
+msgid "Absolute path"
+msgstr "Absolut sökväg"
+
+msgid "Parent Folder"
+msgstr "Överordnad mapp"
+
+msgid "Reload"
+msgstr "Ladda om"
+
+msgid "New File"
+msgstr "Ny fil"
+
+msgid "Copy To…"
+msgstr "Kopiera till…"
+
+msgid "Move To…"
+msgstr "Flytta till…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Spara eller avbryt den aktuella redigeringen först."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Administratörsläge stöder endast lokala mappar."
+
+msgid "Working…"
+msgstr "Arbetar…"
+
+msgid "Could not complete the operation"
+msgstr "Kunde inte slutföra åtgärden"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Administratörskopplingen har stängts. Avsluta och försök igen."
+
+msgid "Select a file or folder first."
+msgstr "Välj en fil eller mapp först."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Ta permanent bort {path} och allt innehåll i det?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Ange den fullständiga målpåsen, inklusive det nya namnet."
+
+msgid "Invalid name or path"
+msgstr "Ogiltigt namn eller påse"
+
+msgid "Paired tab"
+msgstr "Parad flik"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Autentisera dig för att hantera skyddade filer i denna flik."

@@ -40,140 +40,148 @@ msgid ""
 msgstr ""
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Níl bus seisiúin deisce ar fáil. Sínigh isteach arís."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Níl gníomhaire fíordheimhnithe deisce ar fáil. Seiceáil go bhfuil UFlinux "
+"Deisce ag rith agus triail arís a dhéanamh."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Tá oibríocht líonra eile ar siúl. Triail arís go luath."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "Tá {share} suiteáilte cheana féin. Dícheangail é ar dtús."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Níl an comhroinnt sin ceangailte."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "Tá {share} dícheangailte."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "Tá {share} fós suiteáilte toisc go bhfuil sé in úsáid."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Níl an chomhroinnt sin liostaithe a thuilleadh."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "Bhí {share} ceangailte cheana féin."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"Tá {share} suiteáilte ach ní fhreagraíonn aon rud ansin, mar sin glan é ar "
+"dtús."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "Teastaíonn pasfhocal ó {share} nach gcuimhníodh riamh air."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "Teastaíonn fíordheimhniú deisce ó {share}. Ceangail arís ón Líonra."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} tá sé fós ceangailte. Dícheangail é ar dtús."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Tá an roinnt fós suiteáilte."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} níl sé liostaithe a thuilleadh."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Ní féidir fillteán an fhreastalaí a léamh. Seiceáil an seoladh, an logáil "
+"isteach agus na ceadanna."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} tá sé suiteáilte ach ní thugann sé freagra."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} níor suiteáladh é."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Níor éirigh le pasfhocal an fhreastalaí a ullmhú."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Teastaíonn pasfhocal."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Modh fíordheimhnithe nach dtacaítear leis."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} tá sé ceangailte."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Níor éirigh le comhaid an chlóscríobháin a léamh."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Ní féidir léitheoir a thosú."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Léigh-amháin"
 
 msgid "Format…"
-msgstr ""
+msgstr "Formáidigh…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Suiteáil"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Fillteáin Fhéideartha"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Ceangail le Freastalaí…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "Líonra"
 
 msgid "Storage"
-msgstr ""
+msgstr "Stóráil"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Disconnect"
 msgstr "Dícheangal"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Athnasc"
 
 msgid "Forget"
-msgstr ""
+msgstr "Déan dearmad"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"Cuir an comhad sa fhillteán ina áit ach amháin má tá an ceann atá tú ag "
+"cóipeáil níos nuaí."
 
 msgid "Server type"
-msgstr ""
+msgstr "Cineál freastalaí"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Focal Faire"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Úsáid nasc slán"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Cuimhnigh ar an bpasfhocal seo"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -189,359 +197,372 @@ msgstr "Nasc le Freastalaí"
 
 msgid "Connecting… Enter your local account password when prompted."
 msgstr ""
+"Ag ceangal… Iontráil pasfhocal do chuntais áitiúil nuair a iarrfar ort é."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Ag nascadh…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Stad oibreoir an naisc. Bain triail eile as."
 
 msgid "Format"
-msgstr ""
+msgstr "Formáid"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Díshuiteáil"
 
 msgid "Eject"
-msgstr ""
+msgstr "Díchuir"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Airíonna"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Níor éirigh le GNOME Disks a oscailt."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "D'athraigh an tiomántán nó níl sé ar fáil a thuilleadh."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Roinneann an tiomántán seo cumhacht le tiomántáin eile. Díshuiteáil a "
+"thoirteanna go ar leithligh."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"Ní féidir an tiomántán seo a bhaint amach. Díshuiteáil a thoirteanna go ar "
+"leithligh."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Níor éirigh leis an toirt a dhíshuiteáil."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "Oscail le"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Níl aon fheidhmchlár cláraithe don chomhad seo."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Níl aon rud le greamú."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Tá gá le hainm."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
+msgstr[0] "{count} mír"
+msgstr[1] "{count} míreanna"
+msgstr[2] "{count} míreanna"
+msgstr[3] "{count} míreanna"
+msgstr[4] "{count} míreanna"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Athnasc…"
 
 msgid "File name"
-msgstr ""
+msgstr "Ainm comhaid"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Cealaigh"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Suíomh fillteáin"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Cuardaigh an fillteán seo"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Amharc agus Ordú"
 
 msgid "File _name"
-msgstr ""
+msgstr "Ainm Comhad (_N)"
 
 msgid "File type"
-msgstr ""
+msgstr "Cineál Comhad"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Options"
 msgstr "Roghanna"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Roghnaigh ainm comhad nó fillteán difriúil"
 
 msgid "Folder name"
-msgstr ""
+msgstr "Ainm Fillteáin"
 
 msgid "Create"
-msgstr ""
+msgstr "Cruthaigh"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Níor éirigh leis an bhfillteán a chruthú"
 
 msgid "Replace"
-msgstr ""
+msgstr "Cuir in ionad"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Iontráil cosán iomlán nó URI comhad áitiúil"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Roghnaigh fillteán áitiúil nó tiomántán ceangailte"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "Á luchtú…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Fillteán neamhfháilte"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Oscail sa Teirminéal"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Níl aon míreanna infheicthe"
 
 msgid "Preview"
-msgstr ""
+msgstr "Reámhamharc"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Ábhar"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Ag léamh…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Réamhamharc ar imirt"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Ní féidir an meán seo a imirt anseo."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Cóipeáil Suíomh"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "Oscail Fhillteán Tuismitheora"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "Ceadanna"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Níorbh fhéidir aon rud a léamh"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Cuardaigh comhaid agus aipí"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Cá háit le cuardach"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Raon cuardaigh"
 
 msgid "Load More"
-msgstr ""
+msgstr "Lódáil Tuilleadh"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Á chuardach…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Tá an chuardach sin rófhada le seoladh."
 
 msgid "No matches"
-msgstr ""
+msgstr "Níl aon chomhtháthú"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Níl an cuardach ag rith. Tosaigh uflinux-searchd, nó logáil amach agus "
+"isteach arís."
 
 msgid "Search took too long to answer. Try again."
 msgstr ""
+"Thóg an cuardach rófhada chun freagra a thabhairt. Bain triail eile as."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Tá an innéacs á aththógáil. Bain triail eile as i gceann nóiméid."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Tá ró-iomarca meaitseálacha ann le taispeáint ag an am céanna. Cúngaigh an "
+"cuardach."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Dhiúltaigh innéacs na cuardaíochta don fhiosrúchán seo."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Comhaid"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Cuir isteach ar aistriú"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Luas aistrithe thar am, is nuaí ar dheis"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "Ainm"
 
 msgid "Items left"
-msgstr ""
+msgstr "Míreanna fágtha"
 
 msgid "Time left"
-msgstr ""
+msgstr "Am fágtha"
 
 msgid "From"
-msgstr ""
+msgstr "Ó"
 
 msgid "To"
-msgstr ""
+msgstr "Chuig"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Níos lú sonraí"
 
 msgid "More Details"
-msgstr ""
+msgstr "Níos mó sonraí"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
 msgstr "Lean"
 
 msgid "Pause"
-msgstr ""
+msgstr "Sos"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Luas aistrithe"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Luas tomhais…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% ccríochnaithe"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "Cuirtear ar ceal"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Críochnaithe go páirteach"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Theip ar an aistriú"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Ag cur ar ceal…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "Curtha ar sos"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Ag ullmhú…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Ar sos · {percent}% ccríochnaithe"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% ccríochnaithe"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Ar sos · {written} scríofa"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} go dtí seo"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Oibríochtaí Comhad"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Socraigh ar Fionraí Uile"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Cuir ar Ceal Uile"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Taispeáin sonraí aistrithe"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Stopadh an díthógáil"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "Fillteán folamh"
 
 msgid "Columns"
-msgstr ""
+msgstr "Colúin"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Athchóirigh na Roghnaithe"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Bain an Bricfeasta Folamh…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Príomhroghchlár"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Níor éirigh leis an mbailiúchán seo a lódáil a thosú."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Tá an bricfeasta folamh"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Níl aon comhaid le déanaí"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Níl aon rud marcáilte fós"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} neamhfháilte"
 
 msgid "Could not load this location. Press F5 to retry."
 msgstr ""
+"Níor éirigh leis an suíomh seo a lódáil. Brúigh F5 chun iarracht eile a "
+"dhéanamh."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Athchóirigh an mír seo ón Bhruscar sula n-osclaítear í."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Lasadh an Taobhchlár ar siúl/as (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Taispeáin Gach Tab"
 
 msgid "Back"
-msgstr ""
+msgstr "Ar Ais"
 
 msgid "Forward"
-msgstr ""
+msgstr "Cuir chun cinn"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Príomh-mhénu"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Amharc agus ordú"
 
 msgid "Search files"
-msgstr ""
+msgstr "Cuardaigh comhaid"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Seoladh"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Ainmneacha scagtha sa bhfillteán seo"
 
 msgid "No matches. Clear the search to show all items."
 msgstr ""
+"Níl aon mheaitseáil ann. Glan an cuardach chun gach mír a thaispeáint."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -552,22 +573,22 @@ msgid "Undo"
 msgstr "Cealaigh"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "Bar cliathánach"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Réamhamharc uathoibríoch"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Fillteán nua"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "Comhaid fholaithe a thaispeáint"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Réamhamhairc pictiúr"
 
 msgid "New window"
-msgstr ""
+msgstr "Fhuinneog nua"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -578,121 +599,125 @@ msgid "Type"
 msgstr "Cineál"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Dáta modhnaithe"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Ordú inbhéartaithe"
 
 msgid "View"
-msgstr ""
+msgstr "Amharc"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sortáil de réir"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Tiomáint eisithe."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Theip ar oibriú an tiomána."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Tomhasán suiteáilte."
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Tá an tomhasán sábháilte le baint."
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Dícheangail an comhroinnt sheanaithe sula ndéantar athnascadh."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"Níor éirigh leis an rogha logála isteach a shábháil. Bain triail eile go "
+"luath."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "Ní féidir ach comhaid áitiúla agus comhroinnte suiteáilte a dhíbhrú."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Níor éirigh leis na comhaid a díbríodh a léamh."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Leabhar marcáilte bainte de do {name}"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Marcáilte mar leabhar do {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
+msgstr[0] "Scrios {count} mír go buan?"
+msgstr[1] "Scrios {count} míreanna go buan?"
+msgstr[2] "Scrios {count} míreanna go buan?"
+msgstr[3] "Scrios {count} míreanna go buan?"
+msgstr[4] "Scrios {count} míreanna go buan?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Ní féidir na míreanna seo a aisghabháil ón Bhruscar."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Scrios go buan"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "Tá an t-ordú rar riachtanach chun cartlanna RAR a chruthú."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Níl an fillteán seo ar fáil."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Níor éirigh leis an Teirminéal a oscailt."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Seol trí Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Fillteáin tuismitheora"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Dún"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Tab Nua (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Bainisteoir Comhad"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Brabhsáil comhaid, cartlanna agus comhroinnte líonra"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "fillteán;bainisteoir;fiosrú;diosca;doiciméad;cartlann;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Fuinneog Nua"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Mo Ríomhaire"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Ceangail le comhroinn líonra"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Iontráil do phasfhocal cuntais áitiúil chun ceangal leis an gcomhroinn "
+"líonra."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Dícheangail comhroinn líonra bhainistithe"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Dícheangail comhroinn líonra bhainistithe."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -701,7 +726,86 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Díshuiteáil toirt áitiúil go sábháilte"
 
 msgid "Safely unmount a local volume."
+msgstr "Díshuiteáil toirt áitiúil go sábháilte."
+
+
+msgid "Rename"
+msgstr "Athainmnigh"
+
+msgid "Save"
+msgstr "Sábháil"
+
+msgid "Enter Administrator Mode"
+msgstr "Téigh isteach sa Mhód Riarthóra"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Toirt"
+
+msgid "Administrator Mode"
+msgstr "Mód Riarthóra"
+
+msgid "Exit"
+msgstr "Éalú"
+
+msgid "Exit Administrator Mode"
+msgstr "Éalú as Mód Riarthóra"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Cuiradh deireadh le fíordheimhniú an riarthóra nó theip air."
+
+msgid "Absolute path"
+msgstr "Conair iomlán"
+
+msgid "Parent Folder"
+msgstr "Fillteán Tuismitheora"
+
+msgid "Reload"
+msgstr "Athlódáil"
+
+msgid "New File"
+msgstr "Comhad Nua"
+
+msgid "Copy To…"
+msgstr "Copáil Go…"
+
+msgid "Move To…"
+msgstr "Aistriú Go…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Sábháil an eagarthóireacht reatha nó cuir ar ceal í ar dtús."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Ní thacaíonn Mód Riarthóra ach le fillteáin áitiúla."
+
+msgid "Working…"
+msgstr "Ag obair…"
+
+msgid "Could not complete the operation"
+msgstr "Níor éirigh leis an oibríocht a chríochnú"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Dúnadh nasc an riarthóra. Éalú agus triail arís a dhéanamh."
+
+msgid "Select a file or folder first."
+msgstr "Roghnaigh comhad nó fillteán ar dtús."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Scrios go buan {path} agus a ábhar uile?"
+
+msgid "Enter the full destination path, including the new name."
 msgstr ""
+"Iontráil an chonair chinn scríbe iomlán, lena n-áirítear an t-ainm nua."
+
+msgid "Invalid name or path"
+msgstr "Ainm nó conair neamhbhailí"
+
+msgid "Paired tab"
+msgstr "Tab péireáilte"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Fíoraigh chun comhaid chosanta a bhainistiú sa tab seo."

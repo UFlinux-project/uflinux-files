@@ -1,7 +1,9 @@
 //! The privileged helper: `/usr/libexec/uflinux-files-mount`.
 //!
 //! Files invokes this helper through polkit for kernel SMB and NFS mounts
-//! and for local filesystems in the private device directory.
+//! and for legacy private volume detachment. Administrator mode has its
+//! own authentication action and a separate protocol implemented in `admin`.
+//! The following checks apply to network mounts.
 //!
 //! * the argv shape is fixed by [`ufm_mount::plan::helper_argv`], which this
 //!   file parses rather than re-derives, so planner and helper cannot drift;
@@ -35,6 +37,7 @@
 // mount.cifs — which `doc_markdown` reads as unquoted code.
 #![allow(clippy::doc_markdown)]
 
+mod admin;
 use std::io::Write;
 use std::os::unix::fs::FileTypeExt;
 use std::os::unix::fs::{MetadataExt, PermissionsExt};
@@ -132,10 +135,14 @@ const USAGE: &str = "usage: uflinux-files-mount mount|unmount --type cifs|nfs --
 /// Parse, check, and run. The split exists so the tests can cover every
 /// rejection without a root-owned mount namespace.
 fn dispatch(argv: &[String]) -> Result<u8, String> {
-    if argv
-        .first()
-        .is_some_and(|s| matches!(s.as_str(), "device-mount" | "device-unmount"))
-    {
+    if argv == ["admin-session"] {
+        owner()?;
+        if ufm_core::paths::uid() != 0 {
+            return Err("Administrator authentication is required".into());
+        }
+        return admin::serve().map(|()| 0).map_err(|e| e.to_string());
+    }
+    if argv.first().is_some_and(|s| s == "device-unmount") {
         return device_dispatch(argv);
     }
     let request = parse(argv)?;
@@ -170,13 +177,9 @@ fn dispatch(argv: &[String]) -> Result<u8, String> {
 /// not accept caller-supplied filesystem types or mount options.
 fn device_dispatch(argv: &[String]) -> Result<u8, String> {
     if argv.len() != 5 || argv[1] != "--device" || argv[3] != "--target" {
-        return Err(
-            "device request expects device-mount|device-unmount --device /dev/NAME --target DIR"
-                .into(),
-        );
+        return Err("device request expects device-unmount --device /dev/NAME --target DIR".into());
     }
     let owner = owner()?;
-    let mount = argv[0] == "device-mount";
     let source = PathBuf::from(&argv[2]);
     let device =
         std::fs::canonicalize(&source).map_err(|e| format!("{}: {e}", source.display()))?;
@@ -197,16 +200,7 @@ fn device_dispatch(argv: &[String]) -> Result<u8, String> {
     if canonical != target {
         return Err("the mount target contains a symlink".into());
     }
-    let request = Request {
-        verb: if mount { Verb::Mount } else { Verb::Unmount },
-        fstype: "ext4",
-        source: device.display().to_string(),
-        target: target.clone(),
-        options: Vec::new(),
-    };
-    if mount {
-        check_target(&request, owner)?;
-    } else {
+    {
         let meta = std::fs::metadata(&allowed).map_err(|e| e.to_string())?;
         if meta.uid() != owner || meta.permissions().mode() & 0o077 != 0 {
             return Err("the device mount directory is not private to the caller".into());
@@ -214,62 +208,7 @@ fn device_dispatch(argv: &[String]) -> Result<u8, String> {
     }
     let observer = ufm_mount::monitor::Observer::new();
     let existing = observer.find(&target);
-    if mount {
-        if existing.is_some() {
-            return Err("the target is already mounted".into());
-        }
-        if observer
-            .points()
-            .iter()
-            .any(|point| point.source == device.display().to_string())
-        {
-            return Err("the device is already mounted elsewhere".into());
-        }
-        let blkid = program("blkid").ok_or("blkid is not installed")?;
-        let output = OsCommand::new(blkid)
-            .args(["-o", "value", "-s", "TYPE"])
-            .arg(&device)
-            .output()
-            .map_err(|e| e.to_string())?;
-        if !output.status.success() {
-            return Err("cannot determine the device filesystem".into());
-        }
-        let kind = String::from_utf8_lossy(&output.stdout).trim().to_string();
-        if !matches!(
-            kind.as_str(),
-            "ext2"
-                | "ext3"
-                | "ext4"
-                | "btrfs"
-                | "xfs"
-                | "f2fs"
-                | "vfat"
-                | "exfat"
-                | "ntfs"
-                | "ntfs3"
-                | "iso9660"
-                | "udf"
-        ) {
-            return Err(format!("{kind} is not a supported unencrypted filesystem"));
-        }
-        let mut options = "nosuid,nodev".to_string();
-        if matches!(kind.as_str(), "iso9660" | "udf") {
-            options.push_str(",ro,noexec");
-        }
-        if matches!(kind.as_str(), "vfat" | "exfat" | "ntfs" | "ntfs3") {
-            let group = std::fs::metadata(&allowed)
-                .map_err(|e| e.to_string())?
-                .gid();
-            options.push_str(&format!(",uid={owner},gid={group},umask=077"));
-        }
-        let program = program("mount").ok_or("mount is not installed")?;
-        let mut command = OsCommand::new(program);
-        command
-            .args(["-t", &kind, "-o", &options])
-            .arg(&device)
-            .arg(&target);
-        Ok(execute(&mut command, "mount"))
-    } else {
+    {
         let Some(point) = existing else {
             return Ok(0);
         };
@@ -726,9 +665,63 @@ fn run(request: &Request) -> u8 {
             };
             let mut command = OsCommand::new(program);
             command.args(&argv[1..]);
+            if request.verb == Verb::Mount && request.fstype == "nfs" {
+                return mount_nfs(&mut command, request);
+            }
             execute(&mut command, &argv[0])
         }
     }
+}
+
+// NFSv4 has integrated locking. Only older protocols need the extra
+// services, and only after mount.nfs explicitly requests them.
+fn needs_statd(message: &str) -> bool {
+    message.contains("rpc.statd")
+        && (message.contains("not running") || message.contains("required"))
+}
+
+fn mount_nfs(command: &mut OsCommand, request: &Request) -> u8 {
+    use std::io::{Read, Seek};
+    let Ok(mut log) = tempfile::tempfile_in("/run") else {
+        return execute(command, "mount");
+    };
+    let Ok(stderr) = log.try_clone() else {
+        return execute(command, "mount");
+    };
+    let status = execute_with_status(command.env("LC_ALL", "C").stderr(stderr), "mount", false);
+    if status == 0 {
+        return 0;
+    }
+    let mut diagnostic = String::new();
+    if log
+        .rewind()
+        .and_then(|()| log.take(16384).read_to_string(&mut diagnostic))
+        .is_err()
+    {
+        return status;
+    }
+    if needs_statd(&diagnostic)
+        && let Some(rc) = program("rc-service")
+    {
+        for service in ["rpcbind", "rpc.statd"] {
+            if execute(
+                OsCommand::new(&rc).args(["--ifnotstarted", service, "start"]),
+                service,
+            ) != 0
+            {
+                eprint!("{diagnostic}");
+                return status;
+            }
+        }
+        if let Ok(uid) = owner()
+            && check_target(request, uid).is_ok()
+            && observe(&request.target) == MountState::Absent
+        {
+            return execute(command.stderr(Stdio::inherit()), "mount");
+        }
+    }
+    eprint!("{diagnostic}");
+    status
 }
 
 /// The argv to run: `mount -t TYPE [-o OPTS] SOURCE TARGET`, or `umount TARGET`.
@@ -761,6 +754,10 @@ fn argv(request: &Request) -> Vec<String> {
 /// password fails instead of blocking forever, and stderr is inherited so the
 /// message from `mount.cifs` reaches the file manager through pkexec unchanged.
 fn execute(command: &mut OsCommand, name: &str) -> u8 {
+    execute_with_status(command, name, true)
+}
+
+fn execute_with_status(command: &mut OsCommand, name: &str, report_status: bool) -> u8 {
     let mut child = match command.stdin(Stdio::null()).spawn() {
         Ok(child) => child,
         Err(e) => {
@@ -787,6 +784,7 @@ fn execute(command: &mut OsCommand, name: &str) -> u8 {
             eprintln!("{name} gave up after {} seconds", DEADLINE.as_secs());
             1
         }
+        Ok(_) if !report_status => 1,
         Ok(status) => {
             // The child's own message is already on stderr; this only names the
             // status so a code of 32 is not mistaken for a refusal.
@@ -1328,11 +1326,23 @@ mod tests {
     }
 
     #[test]
+    fn nfs_locking_is_started_only_on_demand() {
+        assert!(needs_statd(
+            "mount.nfs: rpc.statd is not running but is required for remote locking."
+        ));
+        assert!(!needs_statd("mount.nfs: access denied by server"));
+    }
+
+    #[test]
     fn device_requests_reject_wrong_shape_and_non_devices() {
-        let bad = vec!["device-mount".into(), "--device".into(), "/dev/null".into()];
+        let bad = vec![
+            "device-unmount".into(),
+            "--device".into(),
+            "/dev/null".into(),
+        ];
         assert!(device_dispatch(&bad).is_err());
         let bad = vec![
-            "device-mount".into(),
+            "device-unmount".into(),
             "--device".into(),
             "/tmp".into(),
             "--target".into(),

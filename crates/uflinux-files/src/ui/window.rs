@@ -19,7 +19,6 @@
 use std::cell::Cell;
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
-use std::process::Command as OsCommand;
 use std::rc::{Rc, Weak};
 use std::sync::Arc;
 use std::thread;
@@ -65,6 +64,7 @@ use super::view::View;
 use super::watch::Live;
 use super::{trash, undo};
 use crate::runner::{Layout, Report, Runner};
+mod admin;
 mod tabs;
 use tabs::Deck;
 
@@ -471,8 +471,13 @@ fn build_tab(deck: &Rc<Deck>, start: Location, mode: ViewMode, slot: gtk::Box) -
         modes,
         address,
         mode: Rc::new(Cell::new(mode)),
+        admin: Rc::default(),
+        authenticating: Rc::default(),
+        admin_header: admin::header(),
+        normal: gtk::Box::new(gtk::Orientation::Vertical, 0),
         body: gtk::Box::new(gtk::Orientation::Vertical, 0),
         header: adw::HeaderBar::new(),
+        header_tint: Rc::default(),
         title: gtk::Stack::new(),
         banner,
         trash_actions: gtk::Box::new(gtk::Orientation::Horizontal, 8),
@@ -521,6 +526,7 @@ fn build_tab(deck: &Rc<Deck>, start: Location, mode: ViewMode, slot: gtk::Box) -
     let filter = folder_filter(&ctx);
     *ctx.search.borrow_mut() = Some(filter);
     deck.headers.add_child(&header(&ctx));
+    deck.headers.add_child(&ctx.admin_header);
     build_page(&ctx, &view);
     ctx.slot.append(&ctx.body);
     panel.set_places(places(&shared));
@@ -795,7 +801,8 @@ fn remember_preview_width(prefs: &mut Preferences, px: u32) {
 /// The window's body: the error strip, the search bar, the sidebar beside the
 /// presentations, and the status line.
 fn build_page(ctx: &Ctx, view: &View) {
-    let content = &ctx.body;
+    ctx.body.append(&ctx.normal);
+    let content = &ctx.normal;
     content.append(&ctx.banner);
     for (label, action) in [
         (mark("Restore Selected"), "win.restore-trash"),
@@ -894,12 +901,12 @@ fn build_content(ctx: &Ctx, panel: &Panel, deck: &Rc<Deck>) {
     nav.add_top_bar(&bar);
     nav.set_content(Some(panel.widget()));
     split.set_sidebar(Some(&nav));
-    let toolbar = adw::ToolbarView::new();
+    let toolbar = &deck.toolbar;
     toolbar.add_top_bar(&deck.headers);
     toolbar.add_top_bar(&deck.bar);
     content.append(files);
     toolbar.set_content(Some(&content));
-    split.set_content(Some(&toolbar));
+    split.set_content(Some(toolbar));
     deck.overview.set_child(Some(split));
     split.set_sidebar_position(gtk::PackType::Start);
     split.set_show_sidebar(panel.widget().is_visible());
@@ -1017,10 +1024,15 @@ struct Ctx {
     /// The window's vertical body: error strip, search bar, the splits,
     /// status line. The child of the `AdwToolbarView`'s content slot.
     body: gtk::Box,
+    admin: Rc<RefCell<Option<Rc<admin::Session>>>>,
+    authenticating: Rc<Cell<bool>>,
+    admin_header: adw::HeaderBar,
+    normal: gtk::Box,
     /// The header bar, stored rather than fetched from the window: an
     /// `AdwApplicationWindow` has no titlebar to fetch it from. `header` fills it
     /// in and the toolbar shows it. Its title widget is the address field.
     header: adw::HeaderBar,
+    header_tint: Rc<Cell<Option<HeaderTint>>>,
     /// The header's title: the address, the folder filter and the whole-directory
     /// find bar, stacked in one slot the way Nautilus does it.
     ///
@@ -1921,8 +1933,12 @@ fn apply(ctx: &Ctx, mut event: Event) {
             let empty = filtered.is_empty();
             view.set_entries(filtered);
             match location.virtual_dir() {
-                Some(VirtualDir::Trash) if empty => view.set_status(Some(&crate::tr("Trash is empty"))),
-                Some(VirtualDir::Recent) if empty => view.set_status(Some(&crate::tr("No recent files"))),
+                Some(VirtualDir::Trash) if empty => {
+                    view.set_status(Some(&crate::tr("Trash is empty")))
+                }
+                Some(VirtualDir::Recent) if empty => {
+                    view.set_status(Some(&crate::tr("No recent files")))
+                }
                 Some(VirtualDir::Starred) => {
                     let shown = ctx.shared.state.borrow().shown.len();
                     let missing = ctx.shared.starred.borrow().len().saturating_sub(shown);
@@ -1931,7 +1947,10 @@ fn apply(ctx: &Ctx, mut event: Event) {
                     } else if missing > 0 {
                         let text = crate::tr("{available} · {unavailable} unavailable")
                             .replace("{available}", &ops::count(shown))
-                            .replace("{unavailable}", &ufm_core::regional::number(missing as f64, 0));
+                            .replace(
+                                "{unavailable}",
+                                &ufm_core::regional::number(missing as f64, 0),
+                            );
                         view.set_status(Some(&text));
                     }
                 }
@@ -1951,8 +1970,15 @@ fn apply(ctx: &Ctx, mut event: Event) {
             // The failure replaces any operation message: it is the newer fact
             // about this folder, and a strip holding both would have to choose.
             *ctx.shared.spoken.borrow_mut() = None;
-            view.set_status(Some(&crate::tr("Could not load this location. Press F5 to retry.")));
+            view.set_status(Some(&crate::tr(
+                "Could not load this location. Press F5 to retry.",
+            )));
             show_banner(ctx, &format!("{}: {message}", location.display()));
+            if location.as_path().is_some() {
+                ctx.banner
+                    .set_button_label(Some(&crate::tr("Enter Administrator Mode")));
+                ctx.banner.set_action_name(Some("win.admin"));
+            }
         }
         Event::Mounted { report } => mounted(ctx, report),
         Event::Unmounted { report } => unmounted(ctx, report),
@@ -1993,16 +2019,6 @@ fn apply(ctx: &Ctx, mut event: Event) {
                 .filter_map(|card| card.volume.as_ref().map(|volume| volume.token.as_str()))
                 .collect();
             ATTEMPTED.with_borrow_mut(|seen| seen.retain(|token| present.contains(token.as_str())));
-            for card in &cards {
-                if let CardId::Device { path, mountpoint } = &card.id
-                    && let Some(volume) = &card.volume
-                    && ATTEMPTED.with_borrow_mut(|seen| seen.insert(volume.token.clone()))
-                    && mountpoint.is_none()
-                    && volume.automount
-                {
-                    device_action(ctx, path.clone(), None);
-                }
-            }
             let lost: Vec<_> = DEVICES.with(|devices| {
                 devices
                     .borrow()
@@ -2026,6 +2042,16 @@ fn apply(ctx: &Ctx, mut event: Event) {
                 return;
             }
             DEVICES.with_borrow_mut(|devices| devices.clone_from(&cards));
+            for card in &cards {
+                if let CardId::Device { path, mountpoint } = &card.id
+                    && let Some(volume) = &card.volume
+                    && ATTEMPTED.with_borrow_mut(|seen| seen.insert(volume.token.clone()))
+                    && mountpoint.is_none()
+                    && volume.automount
+                {
+                    start_device_action(ctx, path.clone(), None, false, true);
+                }
+            }
             for other in living() {
                 other.computer.set_devices(cards.clone());
                 other.network.set_devices(cards.clone());
@@ -2053,7 +2079,7 @@ fn apply(ctx: &Ctx, mut event: Event) {
             mounted,
             open_after,
         } => {
-            if !success {
+            if !success && !message.is_empty() {
                 show_banner(ctx, &message);
             }
             if success {
@@ -2408,6 +2434,7 @@ fn mounted(ctx: &Ctx, report: Report) {
             .runner
             .table()
             .get(id)
+            .filter(|record| display_state(&state.runner, &record.id).alive())
             .map(|record| mount_place(&state.runner, record))
     });
     // A mount point is a folder that was there before the share was. If this
@@ -2459,7 +2486,10 @@ fn activate_entry(ctx: &Ctx, entry: &Entry) {
         .as_ref()
         .is_some_and(|here| here.virtual_dir() == Some(VirtualDir::Trash))
     {
-        show_banner(ctx, &crate::tr("Restore this item from Trash before opening it."));
+        show_banner(
+            ctx,
+            &crate::tr("Restore this item from Trash before opening it."),
+        );
         return;
     }
     if entry.navigable()
@@ -2535,24 +2565,12 @@ fn filter(entries: &[Entry], query: &str) -> Vec<Entry> {
 fn places(shared: &Rc<Shared>) -> Vec<Place> {
     let mut places = Place::with_bookmarks(&shared.bookmark_items());
     DEVICES.with(|devices| {
-        places.extend(devices.borrow().iter().filter_map(|card| {
-            if let CardId::Device { path, mountpoint } = &card.id {
-                if matches!(card.state, Some("No disc" | "No readable disc")) {
-                    return None;
-                }
-                Some(Place::Device {
-                    volume: card.volume.clone(),
-                    path: path.clone(),
-                    mountpoint: mountpoint.clone(),
-                    label: card.label.clone(),
-                    icon: card.icon.clone(),
-                    usage: card.usage.clone(),
-                    used_per_mille: card.fraction.map(|f| (f * 1000.0) as u16),
-                })
-            } else {
-                None
-            }
-        }))
+        places.extend(
+            devices
+                .borrow()
+                .iter()
+                .filter_map(|card| devices::sidebar_place(card, true)),
+        );
     });
     places.retain(|p| !matches!(p, Place::Network));
     places.push(Place::Network);
@@ -2574,6 +2592,7 @@ fn mount_rows(shared: &Rc<Shared>) -> Vec<Place> {
         .runner
         .table()
         .iter()
+        .filter(|record| display_state(&state.runner, &record.id).alive())
         .map(|record| mount_place(&state.runner, record))
         .collect()
 }
@@ -2611,6 +2630,8 @@ fn place_for(bookmarks: &[Bookmark], mounts: &[Place], location: &Location) -> O
 }
 
 fn show_banner(ctx: &Ctx, message: &str) {
+    ctx.banner.set_action_name(None);
+    ctx.banner.set_button_label(Some(&crate::tr("Dismiss")));
     ctx.banner.set_title(message);
     ctx.banner.set_revealed(true);
 }
@@ -2665,9 +2686,7 @@ fn state(window: &gtk::ApplicationWindow, name: &str, on: bool) {
 
 /// The header bar: navigation, the path, and the menu.
 ///
-/// Configures and returns [`Ctx::header`] rather than building a bar, because
-/// [`tint_header`] has to find the same widget again later and an
-/// `AdwApplicationWindow` has no titlebar to fetch one from.
+/// Each tab keeps its own header widget in the shared toolbar.
 fn header(ctx: &Ctx) -> adw::HeaderBar {
     let bar = ctx.header.clone();
     bar.set_show_start_title_buttons(true);
@@ -2715,7 +2734,9 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
         .menu_model(&view_menu())
         .tooltip_text(crate::tr("View and sort"))
         .build();
-    view_menu.update_property(&[gtk::accessible::Property::Label(&crate::tr("View and sort"))]);
+    view_menu.update_property(&[gtk::accessible::Property::Label(&crate::tr(
+        "View and sort",
+    ))]);
     controls.prepend(&view_menu);
     let search_button = gtk::Button::from_icon_name("system-search-symbolic");
     search_button.set_tooltip_text(Some(&crate::tr("Search files")));
@@ -2866,7 +2887,9 @@ fn folder_filter(ctx: &Ctx) -> gtk::SearchEntry {
             if let Some(view) = ctx.view.upgrade() {
                 view.set_entries(filtered.clone());
                 if filtered.is_empty() && !text.is_empty() {
-                    view.set_status(Some(&crate::tr("No matches. Clear the search to show all items.")));
+                    view.set_status(Some(&crate::tr(
+                        "No matches. Clear the search to show all items.",
+                    )));
                 }
             }
             let current = ctx.shared.state.borrow().current.clone();
@@ -2906,10 +2929,20 @@ fn menu() -> gio::Menu {
     ] {
         window.append(Some(label), Some(action));
     }
-    window.append(Some(&crate::tr("Keyboard Shortcuts")), Some("win.shortcuts"));
+    window.append(
+        Some(&crate::tr("Enter Administrator Mode")),
+        Some("win.admin"),
+    );
+    window.append(
+        Some(&crate::tr("Keyboard Shortcuts")),
+        Some("win.shortcuts"),
+    );
     window.append(Some(&crate::tr("Undo")), Some("win.undo"));
     window.append(Some(&crate::tr("Sidebar")), Some("win.sidebar"));
-    window.append(Some(&crate::tr("Automatic Preview")), Some("win.automatic-preview"));
+    window.append(
+        Some(&crate::tr("Automatic Preview")),
+        Some("win.automatic-preview"),
+    );
     let create = gio::Menu::new();
     create.append(Some(&crate::tr("New Folder")), Some("win.new-folder"));
     let show = gio::Menu::new();
@@ -2918,7 +2951,10 @@ fn menu() -> gio::Menu {
     let network = gio::Menu::new();
     network.append(Some(&crate::tr("Connect to Server…")), Some("win.connect"));
     let search = gio::Menu::new();
-    search.append(Some(&crate::tr("Filter names in this folder")), Some("win.search"));
+    search.append(
+        Some(&crate::tr("Filter names in this folder")),
+        Some("win.search"),
+    );
     search.append(Some(&crate::tr("Search files and apps")), Some("win.find"));
     search.append(Some(&crate::tr("New window")), Some("win.new-window"));
     menu.append_section(None, &create);
@@ -2955,7 +2991,10 @@ fn view_menu() -> gio::Menu {
         (mark("Date modified"), "modified"),
         (mark("Reverse order"), "reverse"),
     ] {
-        sorting.append(Some(&crate::tr(label)), Some(&format!("win.sort('{value}')")));
+        sorting.append(
+            Some(&crate::tr(label)),
+            Some(&format!("win.sort('{value}')")),
+        );
     }
     view.append_section(Some(&crate::tr("View")), &modes);
     view.append_section(Some(&crate::tr("Sort By")), &sorting);
@@ -2993,23 +3032,11 @@ fn wire_handlers(panel: &Rc<Panel>, view: &Rc<View>, columns: &Rc<Columns>, ctx:
             if ctx.sidebar_split.is_collapsed() {
                 ctx.sidebar_split.set_show_sidebar(false);
             }
-            if let Place::Device {
-                path,
-                volume,
-                mountpoint: None,
-                ..
-            } = place
-            {
-                if let Some(v) = volume {
-                    if v.blank && v.format {
-                        run_drive_action(&ctx, "format-volume", &v.token);
-                    } else if v.mount {
-                        start_device_action(&ctx, path.clone(), None, true);
-                    } else {
-                        show_banner(&ctx, &crate::tr("This volume cannot be opened."));
-                    }
-                }
-            } else if let Place::Mount { id, state, .. } = place
+            if let Some(session) = ctx.admin.borrow().as_ref() {
+                session.visit(&place.location());
+                return;
+            }
+            if let Place::Mount { id, state, .. } = place
                 && !state.alive()
             {
                 reconnect_row(&ctx, id);
@@ -3194,10 +3221,14 @@ fn open_card(ctx: &Ctx, id: CardId) {
                     .iter()
                     .find(|c| &c.id == device)
                     .and_then(|c| c.volume.clone())
-            }) && v.blank
-                && v.format
-            {
-                run_drive_action(ctx, "format-volume", &v.token);
+            }) {
+                if v.blank && v.format {
+                    run_drive_action(ctx, "format-volume", &v.token);
+                } else if v.mount
+                    && let CardId::Device { path, .. } = device
+                {
+                    start_device_action(ctx, path.clone(), None, true, false);
+                }
             }
             return;
         }
@@ -3272,121 +3303,51 @@ fn run_drive_action(ctx: &Ctx, action: &str, token: &str) {
 }
 
 fn device_action(ctx: &Ctx, device: PathBuf, mountpoint: Option<PathBuf>) {
-    start_device_action(ctx, device, mountpoint, false);
+    start_device_action(ctx, device, mountpoint, false, false);
 }
 
-fn start_device_action(ctx: &Ctx, device: PathBuf, mountpoint: Option<PathBuf>, open_after: bool) {
+fn start_device_action(
+    ctx: &Ctx,
+    device: PathBuf,
+    mountpoint: Option<PathBuf>,
+    open_after: bool,
+    automatic: bool,
+) {
     let Some(handle) = ctx.handle.borrow().clone() else {
         return;
     };
-    let Some(name) = device.file_name() else {
-        return;
-    };
-    let root = PathBuf::from(format!("/run/user/{}/ufm/devices", paths::uid()));
-    let mounting = mountpoint.is_none();
-    let target = mountpoint.unwrap_or_else(|| root.join(name));
-    thread::spawn(move || {
-        let _guard = devices::DRIVE_QUEUE
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
-        let prepare = || -> std::io::Result<std::fs::File> {
-            use std::os::fd::AsRawFd;
-            use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
-            let make_private = |path: &Path| {
-                if let Err(e) = std::fs::DirBuilder::new().mode(0o700).create(path)
-                    && e.kind() != std::io::ErrorKind::AlreadyExists
-                {
-                    return Err(e);
-                }
-                ufm_mount::plan::protect(path)
+    let token = DEVICES.with_borrow(|cards| {
+        cards.iter().find_map(|card| {
+            let CardId::Device { path, .. } = &card.id else {
+                return None;
             };
-            make_private(root.parent().unwrap())?;
-            make_private(&root)?;
-            let lock = std::fs::OpenOptions::new()
-                .create(true)
-                .write(true)
-                .mode(0o600)
-                .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
-                .open(root.join(format!(
-                    ".{}.lock",
-                    device.file_name().unwrap().to_string_lossy()
-                )))?;
-            // SAFETY: the lock file stays open until the helper exits.
-            if unsafe { libc::flock(lock.as_raw_fd(), libc::LOCK_EX) } != 0 {
-                return Err(std::io::Error::last_os_error());
-            }
-            Ok(lock)
-        };
-        let report = |success, message, target| {
-            handle.send(Event::DeviceAction {
-                message,
-                success,
-                target,
-                mounted: mounting,
-                open_after,
-            })
-        };
-        let _lock = match prepare() {
-            Ok(lock) => lock,
-            Err(error) => return report(false, error.to_string(), target),
-        };
-        if mounting {
-            let observer = ufm_mount::monitor::Observer::new();
-            if let Some(point) = observer
-                .points()
-                .iter()
-                .find(|p| Path::new(&p.source) == device)
-            {
-                return report(true, String::new(), point.path.clone());
-            }
-            if observer.points().iter().any(|p| p.path == target) {
-                return report(false, crate::tr("The mount point is in use."), target);
-            }
-            use std::os::unix::fs::DirBuilderExt;
-            if let Err(error) = std::fs::DirBuilder::new().mode(0o700).create(&target)
-                && error.kind() != std::io::ErrorKind::AlreadyExists
-            {
-                return report(false, error.to_string(), target);
-            }
-            if let Err(error) = ufm_mount::plan::protect(&target) {
-                return report(false, error.to_string(), target);
-            }
-        }
-        let action = if mounting {
-            "device-mount"
-        } else {
-            "device-unmount"
-        };
-        let result = OsCommand::new("/usr/bin/pkexec")
-            .arg(ufm_mount::plan::HELPER)
-            .arg(action)
-            .arg("--device")
-            .arg(&device)
-            .arg("--target")
-            .arg(&target)
-            .output();
-        let (success, message) = match result {
-            Ok(output) => (output.status.success(), {
-                let detail = String::from_utf8_lossy(&output.stderr).trim().to_string();
-                if output.status.success() {
-                    if mounting {
-                        crate::tr("Volume mounted")
-                    } else {
-                        crate::tr("Volume safe to remove")
-                    }
-                } else if detail.is_empty() {
-                    crate::tr("Could not change the volume mount")
+            (path == &device).then_some(card.volume.as_ref()?.token.clone())
+        })
+    });
+    let Some(token) = token else { return };
+    thread::spawn(move || {
+        let mounted = mountpoint.is_none();
+        let result = devices::change_mount(&token, mountpoint.as_ref(), automatic);
+        let success = result.is_ok();
+        let (target, message) = match result {
+            Ok(point) => (
+                point,
+                if mounted {
+                    crate::tr("Volume mounted")
                 } else {
-                    detail
-                }
-            }),
-            Err(error) => (false, format!("Cannot start device helper: {error}")),
+                    crate::tr("Volume safe to remove")
+                },
+            ),
+            Err(error) => (
+                mountpoint.unwrap_or_default(),
+                if automatic { String::new() } else { error },
+            ),
         };
         handle.send(Event::DeviceAction {
             message,
             success,
             target,
-            mounted: mounting,
+            mounted,
             open_after,
         });
     });
@@ -3436,7 +3397,12 @@ fn wire_actions(app: &gtk::Application, window: &gtk::ApplicationWindow, ctx: &C
     actions.extend(op_actions(ctx));
     actions.extend(bookmark_actions(ctx));
     actions.extend(mount_actions(ctx));
-    for name in ["format-volume", "eject", "unmount-volume", "drive-properties"] {
+    for name in [
+        "format-volume",
+        "eject",
+        "unmount-volume",
+        "drive-properties",
+    ] {
         let action = gio::SimpleAction::new(name, Some(glib::VariantTy::STRING));
         let slot = ctx.slot.downgrade();
         action.connect_activate(move |_, value| {
@@ -3450,7 +3416,11 @@ fn wire_actions(app: &gtk::Application, window: &gtk::ApplicationWindow, ctx: &C
     }
     actions.extend(context_actions(ctx));
     for action in &actions {
-        ActionMapExt::add_action(window, action.as_ref());
+        if ctx.admin.borrow().is_some() {
+            ActionMapExt::remove_action(window, &action.name());
+        } else {
+            ActionMapExt::add_action(window, action.as_ref());
+        }
     }
     install_accels(app);
     sync_buttons(ctx);
@@ -5061,7 +5031,10 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
                 && let Some((window, handle)) = sink_for(&ctx)
             {
                 if format.extension == ".rar" && glib::find_program_in_path("rar").is_none() {
-                    show_banner(&ctx, &crate::tr("The rar command is required to create RAR archives."));
+                    show_banner(
+                        &ctx,
+                        &crate::tr("The rar command is required to create RAR archives."),
+                    );
                     return;
                 }
                 create::ask_archive(
@@ -5464,17 +5437,28 @@ pub(super) fn breadcrumbs(crumbs: &gtk::Box, location: &Location, go: impl Fn(Lo
     }
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum HeaderTint {
+    Archive,
+    Remote,
+}
+
 fn tint_header(ctx: &Ctx, location: &Location, remote: Option<bool>) {
-    let bar = &ctx.header;
-    bar.remove_css_class("ufm-archive-header");
-    bar.remove_css_class("ufm-remote-header");
-    if matches!(location, Location::Archive { .. }) {
-        bar.add_css_class("ufm-archive-header");
+    let tint = if matches!(location, Location::Archive { .. }) {
+        Some(HeaderTint::Archive)
     } else if location
         .as_path()
         .is_some_and(|path| remote.unwrap_or_else(|| ufm_vfs::fsinfo::is_remote_mount(path)))
     {
-        bar.add_css_class("ufm-remote-header");
+        Some(HeaderTint::Remote)
+    } else {
+        None
+    };
+    ctx.header_tint.set(tint);
+    if let Some(deck) = ctx.deck.upgrade()
+        && tabs::active(ctx)
+    {
+        deck.update_header_tint(ctx);
     }
 }
 
@@ -5601,6 +5585,35 @@ mod tests {
         if let Err(error) = result {
             std::panic::resume_unwind(error);
         }
+    }
+
+    #[test]
+    fn admin_header_follows_focus_and_reopened_tabs_are_unprivileged() {
+        super::super::tk::ui(|| {
+            with_navigation_window(|ctx, _| {
+                let deck = ctx.deck.upgrade().unwrap();
+                let window = ctx.window.upgrade().unwrap();
+                let run = |action| {
+                    gtk::prelude::WidgetExt::activate_action(&window, action, None).unwrap()
+                };
+                admin::attach(ctx, admin::fixture());
+                assert!(deck.toolbar.has_css_class("ufm-admin-header"));
+                assert!(window.lookup_action("new-folder").is_none());
+                run("win.new-tab");
+                assert!(!deck.toolbar.has_css_class("ufm-admin-header"));
+                run("win.split");
+                run("win.focus-other");
+                assert!(tabs::active(ctx) && deck.toolbar.has_css_class("ufm-admin-header"));
+                run("win.admin");
+                assert!(ctx.admin.borrow().is_none() && ctx.normal.is_visible());
+                assert!(!deck.toolbar.has_css_class("ufm-admin-header"));
+                admin::attach(ctx, admin::fixture());
+                run("win.close");
+                assert!(ctx.admin.borrow().is_none());
+                run("win.restore-tab");
+                assert!(deck.active().unwrap().admin.borrow().is_none());
+            })
+        });
     }
 
     #[test]
@@ -5897,15 +5910,25 @@ mod tests {
                 let mut archive = entry("bundle.tar");
                 archive.kind = EntryKind::Archive;
                 archive.location = Location::file(&path);
-                let bar = ctx.header.clone();
+                let deck = ctx.deck.upgrade().unwrap();
+                let toolbar = &deck.toolbar;
                 tint_header(ctx, &Location::file(temp.path()), Some(true));
-                assert!(bar.has_css_class("ufm-remote-header"));
+                assert!(toolbar.has_css_class("ufm-remote-header"));
                 activate_entry(ctx, &archive);
                 let root = Location::archive(&path, &[] as &[&str]).unwrap();
                 assert_eq!(ctx.shared.state.borrow().current.as_ref(), Some(&root));
                 let inner = root.join("docs").unwrap().join("deep").unwrap();
                 assert_eq!(ctx.address.text(), address_text(&root));
-                assert!(bar.has_css_class("ufm-archive-header"));
+                assert!(toolbar.has_css_class("ufm-archive-header"));
+                assert!(!toolbar.has_css_class("ufm-remote-header"));
+                let local = add_tab(&deck, Location::file(temp.path()), ctx.mode.get()).unwrap();
+                assert!(!toolbar.has_css_class("ufm-archive-header"));
+                let window = ctx.window.upgrade().unwrap();
+                gtk::prelude::WidgetExt::activate_action(&window, "win.previous-tab", None)
+                    .unwrap();
+                assert!(toolbar.has_css_class("ufm-archive-header"));
+                tint_header(&local, &Location::file(temp.path()), Some(true));
+                assert!(!toolbar.has_css_class("ufm-remote-header"));
                 ctx.address.set_text(&address_text(&inner));
                 ctx.address.emit_activate();
                 assert_eq!(ctx.shared.state.borrow().current.as_ref(), Some(&inner));
@@ -5917,7 +5940,9 @@ mod tests {
                 navigate(ctx, Location::computer(), true);
                 assert_eq!(ctx.address.text(), "computer://");
                 assert!(!ctx.address.has_css_class("error"));
-                assert!(!bar.has_css_class("ufm-archive-header"));
+                assert!(!toolbar.has_css_class("ufm-archive-header"));
+                gtk::prelude::WidgetExt::activate_action(&window, "win.next-tab", None).unwrap();
+                assert!(toolbar.has_css_class("ufm-remote-header"));
             })
         });
     }
@@ -6447,17 +6472,16 @@ mod tests {
     // harness.
 
     #[test]
-    fn a_share_written_to_disk_is_a_row_the_window_that_missed_it_follows() {
+    fn saved_share_appears_in_network_but_only_mounted_shares_in_sidebar() {
         let _guard = env();
         let _dir = ConfigDir::new();
         let _root = MountRoot::new();
         let (_first, second) = two_windows();
         let record = listed("nfs://srv/videos");
         let followed = follow_mounts(&second);
-        assert_eq!(
-            mount_ids(&followed.places),
-            vec![record.id.clone()],
-            "a window that was never told picks the share up off the file"
+        assert!(
+            mount_ids(&followed.places).is_empty(),
+            "saved but disconnected shares stay out of the sidebar"
         );
         assert_eq!(
             card_ids(&followed.cards),
@@ -6513,21 +6537,17 @@ mod tests {
         let _ = follow_mounts(&second);
         marked(&record.id);
         let followed = follow_mounts(&second);
-        assert_eq!(
-            mount_ids(&followed.places),
-            vec![record.id.clone()],
-            "the share is still listed"
-        );
-        assert!(
-            followed.places.iter().any(|place| matches!(
-                place,
-                Place::Mount {
-                    autostart: Some(true),
-                    ..
-                }
-            )),
-            "and it is listed as connecting at login"
-        );
+        assert!(mount_ids(&followed.places).is_empty());
+        assert_eq!(card_ids(&followed.cards), vec![record.id.clone()]);
+        let state = second.state.borrow();
+        let saved = state.runner.table().get(&record.id).unwrap();
+        assert!(matches!(
+            mount_place(&state.runner, saved),
+            Place::Mount {
+                autostart: Some(true),
+                ..
+            }
+        ));
         assert!(
             followed.lost.is_empty(),
             "a share that only changed its answer is not a share that left"
@@ -6546,10 +6566,11 @@ mod tests {
         let (_first, second) = two_windows();
         let record = listed("nfs://srv/videos");
         let first = follow_mounts(&second);
-        assert_eq!(mount_ids(&first.places), vec![record.id.clone()]);
+        assert!(mount_ids(&first.places).is_empty());
+        assert_eq!(card_ids(&first.cards), vec![record.id.clone()]);
         let again = follow_mounts(&second);
         assert_eq!(
-            mount_ids(&again.places),
+            card_ids(&again.cards),
             vec![record.id.clone()],
             "the share is still there the second time round"
         );

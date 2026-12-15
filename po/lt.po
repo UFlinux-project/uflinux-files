@@ -39,108 +39,134 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — peržiūrėti failus, archyvus ir tinklo dalijimosi vietas\n"
+"\n"
+"Naudojimas:\n"
+"  uflinux-files [PATH|URL ...]          atidaryti langą, po vieną skirtuką kiekvienai vietai\n"
+"  uflinux-files --sweep-mounts          išvalyti mirusius sluoksniavimus ir likusius failus\n"
+"  uflinux-files --connect-at-login      sluoksniuoti dalijimosi vietas, pažymėtas „connect“ prisijungimo metu\n"
+"  uflinux-files --desktop-icons         atvaizduoti darbalapį, jei jį neatvaizduoja shell\n"
+"  uflinux-files --version\n"
+"\n"
+"Parinktys --sweep-mounts:\n"
+"  --idle-after SECONDS   taip pat atskirti dalijimosi vietas, kurios nevartojamos bent šiuo laikotarpiu\n"
+"  --json                 pranešti, kas buvo padaryta, kaip vienas JSON objektas\n"
+"\n"
+"Parinktys --connect-at-login:\n"
+"  --json                 pranešti, kas buvo bandyta, kaip vienas JSON objektas\n"
+"\n"
+"Kiti parinktys:\n"
+"  --new-window           atidaryti naują langą vietoj dėmesio sutelkimo į atidarytą langą\n"
+"  -h, --help             rodyti šį tekstą\n"
+"  --version              išspausdinti versiją\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Darbalaukio sesijos kabelis nepasiekiamas. Užsirašykite vėl."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Darbalaukio autentifikavimo agentas nepasiekiamas. Patikrinkite, ar UFlinux "
+"Darbalaukis veikia, ir bandykite vėl."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Vyksta kitas tinklo operacija. Bandykite vėl po akimirkos."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} jau prijungtas. Pirmiausia jį atjunkite."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Tas dalijimasis neprijungtas."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} atjungtas."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} vis dar prijungtas, nes jis naudojamas."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Tas dalijimasis nebefiksuotas."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} jau buvo prijungtas."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} prijungtas, bet ten niekas neatsako, tad pirmiausia jį išvalykite."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} reikalauja slaptažodžio, kurio niekada nebuvo prisimintas."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} reikalauja darbalaukio autentifikavimo. Vėl prijunkite iš Tinklo."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} vis dar prijungtas. Pirmiausia jį atjunkite."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Dalijimasis vis dar yra įrengtas."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} nebeegzistuoja sąraše."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Negalima skaityti serverio aplanko. Patikrinkite adresą, prisijungimą ir "
+"teises."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} yra įrengtas, bet nereaguoja."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} nebuvo įrengtas."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Nepavyko paruošti serverio slaptažodžio."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Reikalingas slaptažodis."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Nepriimtinas autentifikavimo metodas."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} yra prijungtas."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Nepavyko skaityti klaviatūros kopijos failų."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Negalima paleisti skaitytuvo."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Tik skaitymui"
 
 msgid "Format…"
-msgstr ""
+msgstr "Formatuoti…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Prijunkite"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Pageidaujamos aplankai"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Susieti su serveriu…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -151,30 +177,31 @@ msgid "Storage"
 msgstr "Saugykla"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Atsijungti"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Perjungti"
 
 msgid "Forget"
-msgstr ""
+msgstr "Praleiskite"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"Pakeiskite failą aplanke tik jei failas, kurį kopijuojate, yra naujesnis."
 
 msgid "Server type"
-msgstr ""
+msgstr "Serverio tipas"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Slaptažodis"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Naudokite saugų ryšį"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Saugokite šią slaptažodį"
 
 msgid "Cancel"
 msgstr "Atsisakyti"
@@ -189,93 +216,96 @@ msgstr "Prisijungti prie serverio"
 
 msgid "Connecting… Enter your local account password when prompted."
 msgstr ""
+"Susiejimas… Kai bus paprašyta, įveskite savo vietinės paskyros slaptažodį."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Jungiamasi…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Susiejimo darbuotojas sustojo. Pakartokite."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Formatuoti"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Atjungti"
 
 msgid "Eject"
-msgstr ""
+msgstr "Išstumti"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Savybės"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Nepavyko atidaryti GNOME Disks."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Diskas pasikeitė arba nebegalima naudoti."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Ši disketa dalijasi energija su kitomis disketėmis. Atkraukite jos voliumus "
+"atskirai."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "Ši disketa negali būti ištraukta. Atkraukite jos voliumus atskirai."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Nepavyko atkrauti voliumo."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "Atverti naudojant"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Šiam failui nėra registruota jokia programa."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Nėra ko įkišti."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Reikalingas pavadinimas."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "(skaičiuojama 1, 21, 31, 41, 51, 61, 71, 81) {count} elementai"
+msgstr[1] "(skaičiuojama 2, 3, 4, 5, 6, 7, 8, 9) {count} elementai"
+msgstr[2] "(skaičiuojama 0, 10, 11, 12, 13, 14, 15, 16) {count} elementai"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Perkonfigūruokite ryšį…"
 
 msgid "File name"
-msgstr ""
+msgstr "Failo pavadinimas"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Atsisakyti"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Aplanko vieta"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Paieškokite šiame aplanke"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Peržiūrėti ir suskirstyti"
 
 msgid "File _name"
-msgstr ""
+msgstr "Failo _pavadinimas"
 
 msgid "File type"
-msgstr ""
+msgstr "Failo tipas"
 
 msgid "Options"
-msgstr ""
+msgstr "Parinktys"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Pasirinkite kitą failo pavadinimą arba aplanką"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
@@ -285,29 +315,29 @@ msgid "Create"
 msgstr "Sukurti"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Nepavyko sukurti aplanko"
 
 msgid "Replace"
-msgstr ""
+msgstr "Pakeisti"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Įveskite absoliutų kelią arba vietinį failo URI"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Pasirinkite vietinį aplanką arba prijungtą diską"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "Įkeliama…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Aplankas nepasiekiamas"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Atidaryti terminale"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Nėra matomų elementų"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -318,16 +348,16 @@ msgid "Contents"
 msgstr "Turinys"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Skaitoma…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Žiūrėti parodymą"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Ši medija čia negalima žiūrėti"
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Kopijuoti vietą"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -338,63 +368,66 @@ msgid "Permissions"
 msgstr "Leidimai"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Nebuvo galima perskaityti"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Paieškoti failus ir programas"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Kur ieškoti"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Paieškos apimtis"
 
 msgid "Load More"
-msgstr ""
+msgstr "Įkelti daugiau"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Ieškoma…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Ši paieška per ilga, kad būtų išsiųsta."
 
 msgid "No matches"
-msgstr ""
+msgstr "Nėra sutapimų"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Paieška nevykdoma. Pradėkite uflinux-searchd arba išeikite iš prisijungimo "
+"ir vėl prisijunkite."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Paieška užtruko per ilgai atsakyti. Pakartokite."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Indeksas yra rekonstruojamas. Pakartokite po akimirkos."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Yra per daug sutapimų, kad būtų rodomi vienu metu. Sumažinkite paiešką."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Paieškos indeksas atmetė šį užklausą."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Failai"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Atšaukti pervedimą"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Pervedimo greitis laikui bėgant, naujiausias dešinėje"
 
 msgid "Name"
 msgstr "Vardas"
 
 msgid "Items left"
-msgstr ""
+msgstr "Likę prekių"
 
 msgid "Time left"
-msgstr ""
+msgstr "Likę laiko"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -405,10 +438,10 @@ msgid "To"
 msgstr "Iki"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Mažiau detalių"
 
 msgid "More Details"
-msgstr ""
+msgstr "Daugiau detalių"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -419,139 +452,140 @@ msgid "Pause"
 msgstr "Pristabdyti"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Pervedimo greitis"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Matuojamas greitis…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cvisiškas"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "Atsisakyta"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Dalinai atlikta"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Pervedimas nepavyko"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Atšaukimas…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "Pauzė"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Paruojimas…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Susilaikyta · {percent}% cbaigta"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cbaigta"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Susilaikyta · {written} parašyta"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} kol kas"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Failų operacijos"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Susilaikykite viską"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Atšaukite viską"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Parodyti pervedimo detales"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Atšaukimas sustabdytas"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Tuščias aplankas"
 
 msgid "Columns"
-msgstr ""
+msgstr "Sutvarkos lentelės"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Atkurti pasirinktus"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Tuščios šiukšlės…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Pagrindinis meniu"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Nepavyko pradėti įkelti šį rinkinį."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Šiukšlės tuščios"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Nėra naujų failų"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Kol kas nieko žymintas"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} nepasiekiamas"
 
 msgid "Could not load this location. Press F5 to retry."
 msgstr ""
+"Nepavyko įkelti šio vietos. Spustelėkite F5, kad pakartotumėte bandymą."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Atkurkite šį elementą iš šiukšlių prieš jį atidarydami."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Perjungti dešinę juostą (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Parodyti visas skydelius"
 
 msgid "Back"
-msgstr ""
+msgstr "Atgal"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Forward"
 msgstr "Pirmyn"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Pagrindinis meniu"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Matyti ir tvarkyti"
 
 msgid "Search files"
-msgstr ""
+msgstr "Paieškoti failus"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Adresas"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Filtruoti pavadinimus šioje aplanke"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "Nėra sutapimų. Išvalykite paiešką, kad parodyti visus elementus."
 
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Klaviatūros trumpiniai"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Undo"
@@ -562,7 +596,7 @@ msgid "Sidebar"
 msgstr "Šoninė juosta"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Automatinis peržiūra"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -573,10 +607,10 @@ msgid "Show hidden files"
 msgstr "Rodyti paslėptus failus"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Nuotraukų peržiūros"
 
 msgid "New window"
-msgstr ""
+msgstr "Naujas langas"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -587,130 +621,218 @@ msgid "Type"
 msgstr "Tipas"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Pakeistos datos data"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Atvirkštinis tvarkymas"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "Rodinys"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sortuoti pagal"
 
 msgid "This volume cannot be opened."
-msgstr ""
+msgstr "Šis leidinys negali būti atidarytas."
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Diskas ištrauktas."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Disko operacija nepavyko."
 
 msgid "The mount point is in use."
-msgstr ""
+msgstr "Montavimo tašmas naudojamas."
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Volumas montuotas"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Volumas saugus pašalinti"
 
 msgid "Could not change the volume mount"
-msgstr ""
+msgstr "Nepavyko pakeisti volumo montavimo"
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Nupjaukite seną dalijimą prieš vėl prijungiant."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"Nepavyko išsaugoti prisijungimo parinkties. Pakartokite po kurio laiko."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "Galima pašalinti tik vietinius failus ir montuotus dalijimus."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Nepavyko perskaityti pašalintų failų."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Švarkelis pašalintas dėl {name}"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Švarkeliu pažymėtas {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] ""
+"(skaičiuojama 1, 21, 31, 41, 51, 61, 71, 81) Ištrinti {count} elementus "
+"nuolat?"
 msgstr[1] ""
+"(skaičiuojama 2, 3, 4, 5, 6, 7, 8, 9) Ištrinti {count} elementus nuolat?"
 msgstr[2] ""
+"(skaičiuojama 0, 10, 11, 12, 13, 14, 15, 16) Ištrinti {count} elementus "
+"nuolat?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Šie elementai negali būti išgauti iš šiukšliadėžės."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Ištrinti nuolat"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "Norint sukurti RAR archyvus, reikalingas komanda rar."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Ši aplankas nepasiekiamas."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Nepavyko atidaryti terminalo."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Siųsti per Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Tėviniai aplankai"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Dismiss"
 msgstr "Atmesti"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Naujas langas (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Failų valdymo programa"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Peržiūrėti failus, archyvus ir tinklo dalis"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "aplankas;valdymo programa;peržiūra;diskas;dokumentas;archyvas;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Naujas langas"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Mano kompiuteris"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Susieti su tinklo dalimi"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Įveskite savo vietinės paskyros slaptažodį, kad susietumėte su tinklo "
+"dalimi."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Nuskaitykite valdomą tinklo dalį"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Nuskaitykite valdomą tinklo dalį."
 
 msgid "Mount a local volume"
-msgstr ""
+msgstr "Prijunkite vietinį disko lygį"
 
 msgid "Mount a local volume."
-msgstr ""
+msgstr "Prijunkite vietinį disko lygį."
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Saugiai išjunkite vietinį disko lygį"
 
 msgid "Safely unmount a local volume."
+msgstr "Saugiai išjunkite vietinį disko lygį."
+
+
+msgid "Rename"
+msgstr "Pervadinti"
+
+msgid "Save"
+msgstr "Į_rašyti"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Tūris"
+
+msgid "Enter Administrator Mode"
+msgstr "Patekti į administratoriaus režimą"
+
+msgid "Administrator Mode"
+msgstr "Administratoriaus režimas"
+
+msgid "Exit"
+msgstr "Išeiti"
+
+msgid "Exit Administrator Mode"
+msgstr "Išeiti iš administratoriaus režimo"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Administratoriaus autentifikavimas buvo atšauktas arba nepavyko."
+
+msgid "Absolute path"
+msgstr "Absoliutus kelias"
+
+msgid "Parent Folder"
+msgstr "Tėvinis aplankas"
+
+msgid "Reload"
+msgstr "Pakartotinai įkelti"
+
+msgid "New File"
+msgstr "Naujas failas"
+
+msgid "Copy To…"
+msgstr "Kopijuoti į…"
+
+msgid "Move To…"
+msgstr "Pereiti į…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Pirmiausia išsaugokite arba atšaukite dabartinį redagavimą."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Administratoriaus režimas palaiko tik vietines aplankas."
+
+msgid "Working…"
+msgstr "Daroma…"
+
+msgid "Could not complete the operation"
+msgstr "Operacija negalėjo būti užbaigta"
+
+msgid "Administrator connection closed. Exit and try again."
 msgstr ""
+"Administratoriaus prisijungimas uždarytas. Išeikite ir bandykite dar kartą."
+
+msgid "Select a file or folder first."
+msgstr "Pirmiausia pasirinkite failą ar aplanką."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Amžinai ištrinti {path} ir visą jo turinį?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Įveskite pilną paskirties kelią, įskaitant naują pavadinimą."
+
+msgid "Invalid name or path"
+msgstr "Negaliojantis pavadinimas ar kelias"
+
+msgid "Paired tab"
+msgstr "Susietas skirtukas"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr ""
+"Atpažinkite save, kad galėtumėte valdyti apsaugotus failus šiame skirtuke."

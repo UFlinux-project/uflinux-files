@@ -43,6 +43,29 @@ impl Volume {
     }
 }
 
+/// Computer keeps the full inventory. Sidebars only link to real directories.
+pub fn sidebar_place(card: &Card, controls: bool) -> Option<super::panel::Place> {
+    let CardId::Device {
+        path,
+        mountpoint: Some(point),
+    } = &card.id
+    else {
+        return None;
+    };
+    if !point.is_absolute() || point.starts_with("/dev") {
+        return None;
+    }
+    Some(super::panel::Place::Device {
+        volume: if controls { card.volume.clone() } else { None },
+        path: path.clone(),
+        mountpoint: Some(point.clone()),
+        label: card.label.clone(),
+        icon: card.icon.clone(),
+        usage: card.usage.clone(),
+        used_per_mille: card.fraction.map(|f| (f * 1000.0) as u16),
+    })
+}
+
 pub fn discover() -> Vec<Card> {
     let mut cards = local();
     external_shares(&mut cards);
@@ -254,12 +277,13 @@ fn visit_volume(
     let root = mountpoint
         .as_deref()
         .is_some_and(|p| p == std::path::Path::new("/"));
+    let fallback = crate::tr("{size} Volume").replace("{size}", &ufm_core::entry::human_size(size));
     let label = if root {
         "System"
     } else if optical {
         field(node, "label").unwrap_or("DVD Drive")
     } else {
-        field(node, "label").unwrap_or(path)
+        field(node, "label").unwrap_or(&fallback)
     };
     let icon = if optical {
         "media-optical-dvd"
@@ -319,9 +343,9 @@ fn visit_volume(
             && !matches!(fstype, "crypto_LUKS" | "LVM2_member" | "linux_raid_member"),
         eject: safe && (removable || optical),
         mount: state == Some("Not mounted"),
-        managed: mountpoint
-            .as_ref()
-            .is_some_and(|p| p.starts_with(ufm_core::paths::mount_root().join("devices"))),
+        managed: mountpoint.as_ref().is_some_and(|p| {
+            private(p) || p.starts_with("/run/media") || p.starts_with("/media") && !system
+        }),
         automount: removable && !system && state == Some("Not mounted"),
     };
     cards.push(Card {
@@ -420,8 +444,138 @@ fn open_disks(device: &std::path::Path, format: bool) -> Result<(), String> {
         .map_err(|e| format!("{} {e}", crate::tr("Could not open GNOME Disks.")))
 }
 
-/// Only called on explicit activation. Refresh both the kernel identity and
-/// `UDisks` signatures before handing off to another application.
+/// Get a single snapshot for each mount or drive operation.
+fn inventory() -> Result<(gio::DBusConnection, Objects), String> {
+    let changed = || crate::tr("The drive changed or is no longer available.");
+    let bus = gio::bus_get_sync(gio::BusType::System, gio::Cancellable::NONE)
+        .map_err(|e| e.to_string())?;
+    let reply = bus
+        .call_sync(
+            Some(SERVICE),
+            "/org/freedesktop/UDisks2",
+            "org.freedesktop.DBus.ObjectManager",
+            "GetManagedObjects",
+            None,
+            None,
+            gio::DBusCallFlags::NONE,
+            5000,
+            gio::Cancellable::NONE,
+        )
+        .map_err(|e| e.to_string())?;
+    let (objects,) = reply.get::<(Objects,)>().ok_or_else(changed)?;
+    Ok((bus, objects))
+}
+
+fn private(point: &std::path::Path) -> bool {
+    point.starts_with(ufm_core::paths::mount_root().join("devices"))
+}
+
+fn legacy_unmount(device: &std::path::Path, target: &std::path::Path) -> Result<(), String> {
+    let out = Command::new("/usr/bin/pkexec")
+        .arg(ufm_mount::plan::HELPER)
+        .arg("device-unmount")
+        .arg("--device")
+        .arg(device)
+        .arg("--target")
+        .arg(target)
+        .output()
+        .map_err(|e| e.to_string())?;
+    if !out.status.success() {
+        return Err(format!(
+            "{} {}",
+            crate::tr("Could not unmount the volume."),
+            String::from_utf8_lossy(&out.stderr).trim()
+        ));
+    }
+    Ok(())
+}
+
+// Revalidate after taking the same queue as eject. UDisks enforces the active
+// session policy, selects safe filesystem defaults and owns the mount directory.
+pub fn change_mount(
+    token: &str,
+    expected: Option<&PathBuf>,
+    automatic: bool,
+) -> Result<PathBuf, String> {
+    use glib::variant::ToVariant;
+    let _guard = DRIVE_QUEUE
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let changed = || crate::tr("The drive changed or is no longer available.");
+    let cards = local();
+    let card = cards
+        .iter()
+        .find(|c| c.volume.as_ref().is_some_and(|v| v.token == token))
+        .ok_or_else(changed)?;
+    let v = card.volume.as_ref().ok_or_else(changed)?;
+    let CardId::Device { path, mountpoint } = &card.id else {
+        return Err(changed());
+    };
+    if expected.is_none()
+        && let Some(point) = mountpoint
+    {
+        return Ok(point.clone());
+    }
+    if mountpoint.as_ref() != expected || (automatic && !v.automount) || !(v.mount || v.managed) {
+        return Err(changed());
+    }
+    if let Some(point) = expected
+        && private(point)
+    {
+        legacy_unmount(path, point)?;
+        return Ok(point.clone());
+    }
+    let (bus, objects) = inventory()?;
+    let (object, interfaces) = objects
+        .iter()
+        .find(|(_, i)| {
+            i.contains_key(FS)
+                && i.get(BLOCK)
+                    .is_some_and(|b| is_device(b, path) && !property(b, "HintIgnore"))
+        })
+        .ok_or_else(changed)?;
+    if automatic
+        && (property(&interfaces[BLOCK], "HintSystem") || !property(&interfaces[BLOCK], "HintAuto"))
+    {
+        return Err(changed());
+    }
+    let mut options = Props::new();
+    if automatic {
+        options.insert("auth.no_user_interaction".into(), true.to_variant());
+    }
+    let method = if expected.is_none() {
+        options.insert("options".into(), "nodev,nosuid".to_variant());
+        "Mount"
+    } else {
+        "Unmount"
+    };
+    let reply = bus
+        .call_sync(
+            Some(SERVICE),
+            object.as_str(),
+            FS,
+            method,
+            Some(&(options,).to_variant()),
+            None,
+            if automatic {
+                gio::DBusCallFlags::NONE
+            } else {
+                gio::DBusCallFlags::ALLOW_INTERACTIVE_AUTHORIZATION
+            },
+            60_000,
+            gio::Cancellable::NONE,
+        )
+        .map_err(|e| e.to_string())?;
+    if let Some(point) = expected {
+        return Ok(point.clone());
+    }
+    reply
+        .get::<(String,)>()
+        .map(|(point,)| PathBuf::from(point))
+        .filter(|p| p.is_absolute())
+        .ok_or_else(changed)
+}
+
 pub fn drive_operation(token: &str, action: DriveAction) -> Result<(), String> {
     let _guard = DRIVE_QUEUE
         .lock()
@@ -442,22 +596,7 @@ pub fn drive_operation(token: &str, action: DriveAction) -> Result<(), String> {
         DriveAction::Eject if !v.eject => return Err(changed()),
         _ => {}
     }
-    let bus = gio::bus_get_sync(gio::BusType::System, gio::Cancellable::NONE)
-        .map_err(|e| e.to_string())?;
-    let reply = bus
-        .call_sync(
-            Some(SERVICE),
-            "/org/freedesktop/UDisks2",
-            "org.freedesktop.DBus.ObjectManager",
-            "GetManagedObjects",
-            None,
-            None,
-            gio::DBusCallFlags::NONE,
-            5000,
-            gio::Cancellable::NONE,
-        )
-        .map_err(|e| e.to_string())?;
-    let (objects,) = reply.get::<(Objects,)>().ok_or_else(changed)?;
+    let (bus, objects) = inventory()?;
     let block = block_for(&objects, path).ok_or_else(changed)?;
     if property(block, "HintIgnore") {
         return Err(changed());
@@ -558,25 +697,10 @@ fn eject(
             else {
                 return None;
             };
-            (card.volume.as_ref()?.managed && is_device(block, path)).then_some((path, point))
+            (private(point) && is_device(block, path)).then_some((path, point))
         });
         if let Some((device, target)) = managed {
-            let out = Command::new("/usr/bin/pkexec")
-                .arg(ufm_mount::plan::HELPER)
-                .arg("device-unmount")
-                .arg("--device")
-                .arg(device)
-                .arg("--target")
-                .arg(target)
-                .output()
-                .map_err(|e| e.to_string())?;
-            if !out.status.success() {
-                return Err(format!(
-                    "{} {}",
-                    crate::tr("Could not unmount the volume."),
-                    String::from_utf8_lossy(&out.stderr).trim()
-                ));
-            }
+            legacy_unmount(device, target)?;
         } else {
             call(object.as_str(), FS, "Unmount")?;
         }
@@ -592,6 +716,25 @@ mod tests {
         let mut cards = Vec::new();
         visit(node, &FsInfo::new(), &mut cards, false, None);
         cards.into_iter().filter_map(|c| c.volume).collect()
+    }
+
+    #[test]
+    fn sidebar_uses_only_mounted_paths_and_never_a_device_node() {
+        for (point, shown) in [
+            (None, false),
+            (Some("/dev/sdb1"), false),
+            (Some("/run/media/test/USB"), true),
+        ] {
+            let node = serde_json::json!({"path":"/dev/sdb1","type":"part","fstype":"ext4","size":4096,"mountpoints":[point]});
+            let mut cards = Vec::new();
+            visit(&node, &FsInfo::new(), &mut cards, false, None);
+            let card = &cards[0];
+            assert!(!card.label.starts_with("/dev/"));
+            assert_eq!(card.volume.as_ref().unwrap().managed, shown);
+            for controls in [false, true] {
+                assert_eq!(sidebar_place(card, controls).is_some(), shown);
+            }
+        }
     }
 
     #[test]

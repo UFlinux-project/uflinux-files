@@ -331,7 +331,7 @@ struct VolumeRow {
 
 impl Card {
     fn activatable(&self) -> bool {
-        self.can_open || self.volume.as_ref().is_some_and(|v| v.blank && v.format)
+        self.can_open || self.volume.as_ref().is_some_and(|v| v.mount || (v.blank && v.format))
     }
 }
 

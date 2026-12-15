@@ -4,7 +4,6 @@ polkit.addRule(function (action, subject) {
     if (subject.active && subject.local && subject.session && subject.seat &&
         action.lookup("program") === "/usr/libexec/uflinux-files-mount" &&
         (action.id === "org.uflinux.files.unmount" ||
-         action.id === "org.uflinux.files.device-mount" ||
          action.id === "org.uflinux.files.device-unmount")) {
         return polkit.Result.YES;
     }

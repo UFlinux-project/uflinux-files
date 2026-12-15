@@ -37,108 +37,128 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — 浏览文件、归档和网络共享\n"
+"\n"
+"用法：\n"
+"  uflinux-files [路径|URL ...]          打开一个窗口，每个位置一个标签页\n"
+"  uflinux-files --sweep-mounts          清理失效的挂载和残留文件\n"
+"  uflinux-files --connect-at-login      挂载标记为登录时连接的共享\n"
+"  uflinux-files --desktop-icons         如果 shell 未绘制桌面，则绘制桌面\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts 的选项：\n"
+"  --idle-after 秒数   同时分离至少未使用这么长时间的共享\n"
+"  --json                 将执行的操作报告为一个 JSON 对象\n"
+"\n"
+"--connect-at-login 的选项：\n"
+"  --json                 将尝试的操作报告为一个 JSON 对象\n"
+"\n"
+"其他选项：\n"
+"  --new-window           打开一个新窗口，而不是聚焦已打开的窗口\n"
+"  -h, --help             显示此文本\n"
+"  --version              打印版本信息\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "桌面会话总线不可用。请重新登录。"
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
-msgstr ""
+msgstr "桌面身份验证代理不可用。请检查 UFlinux 桌面是否正在运行，然后重试。"
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "另一个网络操作正在进行中。请稍后再试。"
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} 已挂载。请先断开连接。"
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "该共享未连接。"
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} 已断开连接。"
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} 仍已挂载，因为它正在使用中。"
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "该共享不再列于列表中。"
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} 已连接。"
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
+msgstr "{share} 已挂载但无响应，请先清理。"
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} 需要一个从未记住的密码。"
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} 需要桌面身份验证。请从“网络”重新连接。"
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} 仍已连接。请先断开连接。"
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "该共享仍已挂载。"
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} 不再列于列表中。"
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
+msgstr "无法读取服务器文件夹。请检查地址、登录信息和权限。"
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} 已挂载但无响应。"
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} 未挂载。"
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "无法准备服务器密码。"
 
 msgid "A password is required."
-msgstr ""
+msgstr "需要密码。"
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "不支持的身份验证方法。"
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} 已连接。"
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "无法读取剪贴板文件。"
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "无法启动读取器。"
 
 msgid "Read-only"
-msgstr ""
+msgstr "只读"
 
 msgid "Format…"
-msgstr ""
+msgstr "格式…"
 
 msgid "Mount"
-msgstr ""
+msgstr "挂载"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "首选文件夹"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "连接到服务器…"
 
 msgid "Network"
 msgstr "网络"
@@ -151,27 +171,27 @@ msgid "Disconnect"
 msgstr "断开连接"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "重新连接"
 
 msgid "Forget"
-msgstr ""
+msgstr "忘记"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "仅当正在复制的文件较新时，才替换文件夹中的文件。"
 
 msgid "Server type"
-msgstr ""
+msgstr "服务器类型"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "密码"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "使用安全连接"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "记住此密码"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -186,91 +206,91 @@ msgid "Connect to Server"
 msgstr "连接到服务器"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "正在连接… 提示时输入 Enter 的本地账户密码。"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "正在连接…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "连接进程已停止。请重试。"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "格式"
 
 msgid "Unmount"
-msgstr ""
+msgstr "卸载"
 
 msgid "Eject"
-msgstr ""
+msgstr "弹出"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "属性"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "无法打开 GNOME 磁盘。"
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "驱动器已更改或不再可用。"
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
-msgstr ""
+msgstr "此驱动器与其他驱动器共享电源。请单独卸载其卷。"
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "无法弹出此驱动器。请单独卸载其卷。"
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "无法卸载该卷。"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "打开方式"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "没有为此文件注册任何应用程序。"
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "没有可粘贴的内容。"
 
 msgid "A name is needed."
-msgstr ""
+msgstr "需要一个名称。"
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
+msgstr[0] "{count} 个项目"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "重新连接…"
 
 msgid "File name"
-msgstr ""
+msgstr "文件名"
 
 msgid "_Cancel"
 msgstr "取消（_C）"
 
 msgid "Folder location"
-msgstr ""
+msgstr "文件夹位置"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "搜索此文件夹"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "查看和排序"
 
 msgid "File _name"
-msgstr ""
+msgstr "文件_名称"
 
 msgid "File type"
-msgstr ""
+msgstr "文件类型"
 
 msgid "Options"
-msgstr ""
+msgstr "选项"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "选择其他文件名或文件夹"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
@@ -280,28 +300,28 @@ msgid "Create"
 msgstr "创建(_R)"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "无法创建文件夹"
 
 msgid "Replace"
-msgstr ""
+msgstr "替换"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Enter 绝对路径或本地文件 URI"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "选择本地文件夹或已连接的驱动器"
 
 msgid "Loading…"
-msgstr ""
+msgstr "正在加载…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "文件夹不可用"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "在终端中打开"
 
 msgid "No visible items"
-msgstr ""
+msgstr "没有可见项目"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -312,16 +332,16 @@ msgid "Contents"
 msgstr "内容"
 
 msgid "Reading…"
-msgstr ""
+msgstr "正在读取…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "播放预览"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "此媒体无法在此处播放。"
 
 msgid "Copy Location"
-msgstr ""
+msgstr "复制位置"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -332,63 +352,63 @@ msgid "Permissions"
 msgstr "权限"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "无法读取任何内容"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "搜索文件和应用"
 
 msgid "Where to look"
-msgstr ""
+msgstr "搜索位置"
 
 msgid "Search scope"
-msgstr ""
+msgstr "搜索范围"
 
 msgid "Load More"
-msgstr ""
+msgstr "加载更多"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "正在搜索…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "该搜索内容过长，无法发送。"
 
 msgid "No matches"
-msgstr ""
+msgstr "无匹配项"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
+msgstr "搜索服务未运行。请启动 uflinux-searchd，或退出登录后重新登录。"
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "搜索响应时间过长。请重试。"
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "正在重建索引。请稍后再试。"
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "匹配项过多，无法一次性显示。请缩小搜索范围。"
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "搜索索引拒绝了此查询。"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "文件"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "取消传输"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "随时间变化的传输速度，最新数据在右侧"
 
 msgid "Name"
 msgstr "名称"
 
 msgid "Items left"
-msgstr ""
+msgstr "剩余项目"
 
 msgid "Time left"
-msgstr ""
+msgstr "剩余时间"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -399,10 +419,10 @@ msgid "To"
 msgstr "到"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "减少详细信息"
 
 msgid "More Details"
-msgstr ""
+msgstr "更多详细信息"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -413,135 +433,135 @@ msgid "Pause"
 msgstr "暂停"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "传输速度"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "正在测量速度…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% c完成"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "已取消"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "部分完成"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "传输失败"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "正在取消…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "已暂停"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "正在准备…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "已暂停 · {percent}% c完成"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% c完成"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "已暂停 · 已写入 {written}"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "目前 {written}"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "文件操作"
 
 msgid "Pause All"
-msgstr ""
+msgstr "全部暂停"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "全部取消"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "显示传输详情"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "撤销已停止"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "空文件夹"
 
 msgid "Columns"
-msgstr ""
+msgstr "列"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "恢复所选项目"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "清空回收站…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "主菜单"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "无法开始加载此集合。"
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "回收站为空"
 
 msgid "No recent files"
-msgstr ""
+msgstr "没有最近使用的文件"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "尚未添加任何星标"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} 不可用"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "无法加载此位置。按 F5 重试。"
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "打开此项目前，请先从回收站中恢复它。"
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "切换侧边栏 (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "显示所有标签页"
 
 msgid "Back"
-msgstr ""
+msgstr "返回"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Forward"
 msgstr "前进"
 
 msgid "Main menu"
-msgstr ""
+msgstr "主菜单"
 
 msgid "View and sort"
-msgstr ""
+msgstr "查看和排序"
 
 msgid "Search files"
-msgstr ""
+msgstr "搜索文件"
 
 msgid "Address"
 msgstr "地址"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "筛选此文件夹中的名称"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "没有匹配项。清除搜索以显示所有项目。"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -556,7 +576,7 @@ msgid "Sidebar"
 msgstr "侧边栏"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "自动预览"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -567,10 +587,10 @@ msgid "Show hidden files"
 msgstr "显示隐藏文件"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "图片预览"
 
 msgid "New window"
-msgstr ""
+msgstr "新窗口"
 
 msgid "Size"
 msgstr "容量"
@@ -579,127 +599,206 @@ msgid "Type"
 msgstr "类别"
 
 msgid "Date modified"
-msgstr ""
+msgstr "修改日期"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "逆序"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "视图"
 
 msgid "Sort By"
-msgstr ""
+msgstr "排序方式"
 
 msgid "This volume cannot be opened."
-msgstr ""
+msgstr "无法打开此卷。"
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "驱动器已弹出。"
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "驱动器操作失败。"
 
 msgid "The mount point is in use."
-msgstr ""
+msgstr "挂载点正在使用中。"
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "卷已挂载"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "卷可安全移除"
 
 msgid "Could not change the volume mount"
-msgstr ""
+msgstr "无法更改卷挂载"
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "重新连接前，请先断开过期的共享。"
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "无法保存登录首选项。请稍后再试。"
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "只能拖放本地文件和已挂载的共享。"
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "无法读取拖放的文件。"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "已移除 {name} 的书签"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "已为 {name} 添加书签"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
+msgstr[0] "永久删除 {count} 个项目？"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "这些项目无法从回收站恢复。"
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "永久删除"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "创建 RAR 压缩包需要 rar 命令。"
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "此文件夹不可用。"
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "无法打开终端。"
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "通过 Bluetooth 发送…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "上级文件夹"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "关闭"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "新建标签页 (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "文件管理器"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "浏览文件、归档和网络共享"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "文件夹;管理器;浏览;磁盘;文档;压缩包;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "新建窗口"
 
 msgid "My Computer"
-msgstr ""
+msgstr "我的电脑"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "连接到网络共享"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "Enter 您的本地账户密码以连接到网络共享。"
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "断开受管理的网络共享"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "断开受管理的网络共享。"
 
 msgid "Mount a local volume"
-msgstr ""
+msgstr "挂载本地卷"
 
 msgid "Mount a local volume."
-msgstr ""
+msgstr "挂载本地卷。"
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "安全卸载本地卷"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "安全卸载本地卷。"
+
+
+msgid "Rename"
+msgstr "重命名"
+
+msgid "Save"
+msgstr "保存(_S)"
+
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} 体积"
+
+msgid "Enter Administrator Mode"
+msgstr "进入管理员模式"
+
+msgid "Administrator Mode"
+msgstr "管理员模式"
+
+msgid "Exit"
+msgstr "退出"
+
+msgid "Exit Administrator Mode"
+msgstr "退出管理员模式"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "管理员身份验证已取消或失败。"
+
+msgid "Absolute path"
+msgstr "绝对路径"
+
+msgid "Parent Folder"
+msgstr "上级文件夹"
+
+msgid "Reload"
+msgstr "重新加载"
+
+msgid "New File"
+msgstr "新建文件"
+
+msgid "Copy To…"
+msgstr "复制到…"
+
+msgid "Move To…"
+msgstr "移动到…"
+
+msgid "Save or cancel the current edit first."
+msgstr "先保存或取消当前编辑。"
+
+msgid "Administrator Mode only supports local folders."
+msgstr "管理员模式仅支持本地文件夹。"
+
+msgid "Working…"
+msgstr "正在处理…"
+
+msgid "Could not complete the operation"
+msgstr "无法完成该操作"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "管理员连接已关闭。退出后重试。"
+
+msgid "Select a file or folder first."
+msgstr "先选择一个文件或文件夹。"
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "永久删除 {path} 及其所有内容？"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "输入完整目标路径，包括新名称。"
+
+msgid "Invalid name or path"
+msgstr "名称或路径无效"
+
+msgid "Paired tab"
+msgstr "已配对的标签页"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "登录以管理此标签页中的受保护文件。"

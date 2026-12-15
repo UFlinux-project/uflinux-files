@@ -1987,6 +1987,7 @@ name = "uflinux-files-mount"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "rustix",
  "tempfile",
  "ufm-core",
  "ufm-mount",

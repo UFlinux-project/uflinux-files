@@ -12,7 +12,7 @@ while IFS= read -r code; do
 	parent=
 	# Match the display locale fallback used by the UFLinux desktop session.
 	case "$code" in
-		az_IR|be@latin|en@shaw|kk@latin|sr@latin|uz@cyrillic|zh_CN|zh_TW) ;;
+		be@latin|sr@latin|uz@cyrillic|zh_CN|zh_TW) ;;
 		zh_HK) parent=zh_TW ;;
 		ca@valencia|sr@ije) parent=${code%@*} ;;
 		*_*) parent=${code%%_*} ;;

@@ -12,13 +12,12 @@ publish = false
 name = "uflinux-files-mount"
 path = "src/main.rs"
 
-# Deliberately no GTK and no tokio. This runs as root, invoked by pkexec, and
-# every dependency it pulls in is code running with elevated privileges and
-# resident in a process that exists for a few hundred milliseconds.
+# No GTK in the privileged helper. Administrator sessions end on pipe EOF.
 [dependencies]
 ufm-core.workspace = true
 ufm-mount.workspace = true
 libc.workspace = true
+rustix = { version = "1", features = ["fs"] }
 tempfile.workspace = true
 
 [lints]

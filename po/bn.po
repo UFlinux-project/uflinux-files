@@ -39,505 +39,518 @@ msgid ""
 msgstr ""
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "ডেস্কটপ সেশন বাসটি অনুপলব্ধ। আবার লগ ইন করুন।"
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"ডেস্কটপ প্রমাণীকরণ এজেন্টটি অনুপলব্ধ। যাচাই করুন যে UFlinux ডেস্কটপ চলছে এবং"
+" আবার চেষ্টা করুন।"
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
+"অন্য একটি নেটওয়ার্ক অপারেশন চলছে। অল্প সময়ের মধ্যে আবার চেষ্টা করুন।"
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} ইতিমধ্যে মাউন্ট করা আছে। প্রথমে এটি ডিসকানেক্ট করুন।"
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "সেই শেয়ারটি সংযুক্ত নয়।"
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} ডিসকানেক্ট আছে।"
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} এখনও মাউন্ট করা আছে কারণ এটি ব্যবহারে আছে।"
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "সেই শেয়ারটি আর তালিকাভুক্ত নেই।"
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} ইতিমধ্যে সংযুক্ত ছিল।"
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} মাউন্ট করা আছে কিন্তু সেখানে কিছুই সাড়া দেয় না, তাই প্রথমে এটি "
+"পরিষ্কার করুন।"
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share}-এ"
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share}-এর ডেস্কটপ প্রমাণীকরণ প্রয়োজন। নেটওয়ার্ক থেকে পুনরায় সংযোগ করুন।"
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} এখনও সংযুক্ত। প্রথমে এটি বিচ্ছিন্ন করুন।"
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "শেয়ারটি এখনও মাউন্ট করা আছে।"
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} আর তালিকাভুক্ত নেই।"
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
+msgstr "সার্ভার ফোল্ডার পড়া যাচ্ছে না। ঠিকানা, লগইন এবং অনুমতি যাচাই করুন।"
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} মাউন্ট করা আছে কিন্তু প্রতিক্রিয়া দিচ্ছে না।"
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} মাউন্ট হয়নি।"
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "সার্ভার পাসওয়ার্ড প্রস্তুত করা যায়নি।"
 
 msgid "A password is required."
-msgstr ""
+msgstr "একটি পাসওয়ার্ড প্রয়োজন।"
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "অসমর্থিত প্রমাণীকরণ পদ্ধতি।"
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} সংযুক্ত আছে।"
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "ক্লিপবোর্ড ফাইলগুলো পড়া যায়নি।"
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "র"
 
 msgid "Read-only"
-msgstr ""
+msgstr "শুধুমাত্র পাঠযোগ্য"
 
 msgid "Format…"
-msgstr ""
+msgstr "ফরম্যাট…"
 
 msgid "Mount"
-msgstr ""
+msgstr "মাউন্ট"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "পছন্দের ফোল্ডার"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "সার্ভারে সংযুক্ত হওয়া…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "নেটওয়ার্ক"
 
 msgid "Storage"
-msgstr ""
+msgstr "স্টোরেজ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Disconnect"
 msgstr "সংযোগ বিচ্ছিন্ন করুন"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "পুনরায় সংযোগ করুন"
 
 msgid "Forget"
-msgstr ""
+msgstr "ভুলে যাও"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"ফোল্ডারের ফাইলটি কেবল তখনই প্রতিস্থাপন করুন যদি আপনি যেটি কপি করছেন তা নতুন "
+"হয়।"
 
 msgid "Server type"
-msgstr ""
+msgstr "সার্ভারের ধরন"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "পাসওয়ার্ড"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "নিরাপদ সংযোগ ব্যবহার করুন"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "এই পাসওয়ার্ডটি মনে রাখুন"
 
 msgid "Cancel"
-msgstr ""
+msgstr "বাতিল"
 
 msgid "Connect"
-msgstr ""
+msgstr "সংযুক্ত হও"
 
 msgid "Connect to Server"
-msgstr ""
+msgstr "সার্ভারের সাথে সংযোগ স্থাপন করা হবে"
 
 msgid "Connecting… Enter your local account password when prompted."
 msgstr ""
+"সংযোগ স্থাপন হচ্ছে… অনুরোধ আসলে আপনার লোকাল অ্যাকাউন্টের পাসওয়ার্ড লিখুন।"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "সংযোগ করা হচ্ছে…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "সংযোগ ওয়ার্কারট"
 
 msgid "Format"
-msgstr ""
+msgstr "ফরম্যাট"
 
 msgid "Unmount"
-msgstr ""
+msgstr "আনমাউন্ট"
 
 msgid "Eject"
-msgstr ""
+msgstr "নির্গত"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "বিবিধ বৈশিষ্ট্য"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disks খুলতে পারিনি।"
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "ড্রাইভটি পরিবর্তিত হয়েছে অথবা আর উপলব্ধ নেই।"
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"এই ড্রাইভটি অন্যান্য ড্রাইভের সাথে বিদ্যুৎ ভাগ করে নেয়। এর ভলিউমগুলো "
+"আলাদাভাবে আনমাউন্ট করুন।"
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "এই ড্রাইভটি ইজেক্ট করা যাবে না। এর ভলিউমগুলো আলাদাভাবে আনমাউন্ট করুন।"
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "ভলিউমটি আনমাউন্ট করতে পারিনি।"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "চিহ্নিত প্রোগ্রাম সহযোগে খুলুন"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "এই ফাইলের জন্য কোনো অ্যাপ্লিকেশন নিবন্ধিত নেই।"
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "পেস্ট করার মতো কিছু নেই।"
 
 msgid "A name is needed."
-msgstr ""
+msgstr "একট"
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} আইটেম"
+msgstr[1] "{count} আইটেম"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "পুনরায় সংযোগ…"
 
 msgid "File name"
-msgstr ""
+msgstr "ফাইলের নাম"
 
 msgid "_Cancel"
-msgstr ""
+msgstr "_বাতিল করুন"
 
 msgid "Folder location"
-msgstr ""
+msgstr "ফোল্ডারের অবস্থান"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "এই ফোল্ডারে অনুসন্ধান করুন"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "দেখুন ও সাজান"
 
 msgid "File _name"
-msgstr ""
+msgstr "ফাইল _নাম"
 
 msgid "File type"
-msgstr ""
+msgstr "ফাইলের ধরন"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Options"
 msgstr "অপশন"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "ভিন্ন একটি ফাইলের নাম বা ফোল্ডার বেছে নিন"
 
 msgid "Folder name"
-msgstr ""
+msgstr "ফোল্ডারের নাম"
 
 msgid "Create"
-msgstr ""
+msgstr "তৈরি করুন"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "ফোল্ডারটি তৈরি করা যায়নি"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "প্রতিস্থাপন"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "একটি অ্যাবসোলিউট পাথ বা একটি লোকাল ফাইল URI লিখুন"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "একটি লোকাল ফোল্ডার বা সংযুক্ত ড্রাইভ বেছে নিন"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "লোড হচ্ছে..."
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "ফোল্ডার পাওয়া যাচ্ছে না"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "টার্মিনালে খুলুন"
 
 msgid "No visible items"
-msgstr ""
+msgstr "কোনো দৃশ্যমান আইটেম নেই"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
 msgstr "প্রাকদর্শন"
 
 msgid "Contents"
-msgstr ""
+msgstr "বিষয়বস্তু"
 
 msgid "Reading…"
-msgstr ""
+msgstr "পড়া হচ্ছে…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "প্রিভিউ চালান"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "এই মিডিয়াটি এখানে চালানো যাবে না।"
 
 msgid "Copy Location"
-msgstr ""
+msgstr "অবস্থান কপি করুন"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "প্যারেন্ট ফোল্ডার খুলুন"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "অনুমতি"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "কিছুই পড়া যায়নি"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "ফাইল ও অ্যাপ অনুসন্ধান করুন"
 
 msgid "Where to look"
-msgstr ""
+msgstr "কোথায় খুঁজবেন"
 
 msgid "Search scope"
-msgstr ""
+msgstr "অনুসন্ধানের পরিসর"
 
 msgid "Load More"
-msgstr ""
+msgstr "আরও লোড করুন"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "অনুসন্ধান হচ্ছে..."
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "এই অনুসন্ধানটি পাঠানোর জন্য খুব দীর্ঘ।"
 
 msgid "No matches"
-msgstr ""
+msgstr "কোনো মিল নেই"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"অনুসন্ধান চলছে না। শুরু করুন uflinux-searchd, অথবা লগ আউট করে আবার লগ ইন "
+"করুন।"
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "উত্তর দিতে অনুসন্ধানটি খুব বেশি সময় নিয়েছে। আবার চেষ্টা করুন।"
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "ইনডেক্স পুনর্নির্মাণ হচ্ছে। একটু পরে আবার চেষ্টা করুন।"
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "একসাথে দেখানোর জন্য খুব বেশি মিল রয়েছে। অনুসন্ধানটি সংকীর্ণ করুন।"
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "অনুসন্ধান ইনডেক্স এই কোয়েরিটি প্রত্যাখ্যান করেছে"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "ফাইল"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "ট্রান্সফার বাতিল করুন"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "সময়ের সাথে ট্রান্সফার গতি, ডানদিকে সর্বশেষ"
 
 msgid "Name"
-msgstr ""
+msgstr "নাম"
 
 msgid "Items left"
-msgstr ""
+msgstr "অবশিষ্ট আইটেম"
 
 msgid "Time left"
-msgstr ""
+msgstr "অবশিষ্ট সময়"
 
 msgid "From"
-msgstr ""
+msgstr "থেকে"
 
 msgid "To"
-msgstr ""
+msgstr "পর্যন্ত"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "কম বিবরণ"
 
 msgid "More Details"
-msgstr ""
+msgstr "বেশি বিবরণ"
 
 msgid "Resume"
-msgstr ""
+msgstr "পুনরায় শুরু করুন"
 
 msgid "Pause"
-msgstr ""
+msgstr "বিরতি"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "স্থানান্তর গতি"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "পরিমাপ গতি…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cসম্পূর্ণ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "বাতিল"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "আংশিকভাবে সম্পূর্ণ"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "স্থানান্তর ব্যর্থ হয়েছে"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "বাতিল করা হচ্ছে…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "স্থগিত"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "প্রস্তুত করা হচ্ছে…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "স্থগিত · {percent}% cসম্পূর্ণ"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cসম্পূর্ণ"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "স্থগিত · {written} লেখা হয়েছে"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} এখন পর্যন্ত"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "ফাইল সংক্রান্ত কাজ"
 
 msgid "Pause All"
-msgstr ""
+msgstr "সব স্থগিত করুন"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "সব বাতিল করুন"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "ট্রান্সফারের বিবরণ দেখান"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "আনডু বন্ধ হয়েছে"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "খালি ফোল্ডার"
 
 msgid "Columns"
-msgstr ""
+msgstr "কলাম"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "নির্বাচিত পুনরুদ্ধার করুন"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "ট্র্যাশ খালি করুন…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "মূল মেনু"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "এই কালেকশনটি লোড করা শুরু করা যায়নি।"
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "ট্র্যাশ খালি"
 
 msgid "No recent files"
-msgstr ""
+msgstr "সাম্প্রতিক কোনো ফাইল নেই"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "এখনও কিছু স্টার করা হয়নি"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} অনুপলব্ধ"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "এই লোকেশনটি লোড করা যায়নি। পুনরায় চেষ্টা করতে F5 চাপুন।"
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "এটি খোলার আগে ট্র্যাশ থেকে এই আইটেমটি পুনরুদ্ধার করুন।"
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "সাইডবার টগল করুন (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "সমস্ত ট্যাব দেখান"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "পূর্ববর্তী"
 
 msgid "Forward"
-msgstr ""
+msgstr "ফরোয়ার্ড"
 
 msgid "Main menu"
-msgstr ""
+msgstr "মূল মেনু"
 
 msgid "View and sort"
-msgstr ""
+msgstr "দেখুন ও সাজান"
 
 msgid "Search files"
-msgstr ""
+msgstr "ফাইল অনুসন্ধান করুন"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "ঠিকানা"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "এই ফোল্ডারের নামগুলো ফিল্টার করুন"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "কোনো মিল পাওয়া যায়নি। সব আইটেম দেখানোর জন্য অনুসন্ধান মুছে ফেলুন।"
 
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "কীবোর্ড শর্টকাট"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Undo"
@@ -548,139 +561,140 @@ msgid "Sidebar"
 msgstr "সাইডবার"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "স্বয়ংক্রিয় প্রিভিউ"
 
 msgid "New Folder"
-msgstr ""
+msgstr "নতুন ফোল্ডার"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "লুকানো ফাইল দেখান"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "ছবির প্রিভিউ"
 
 msgid "New window"
-msgstr ""
+msgstr "নতুন উইন্ডো"
 
 msgid "Size"
-msgstr ""
+msgstr "আকার"
 
 msgid "Type"
-msgstr ""
+msgstr "ধরন"
 
 msgid "Date modified"
-msgstr ""
+msgstr "সংশোধিত তারিখ"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "বিপরীত ক্রম"
 
 msgid "View"
-msgstr ""
+msgstr "দেখুন"
 
 msgid "Sort By"
-msgstr ""
+msgstr "অনুসারে সাজান"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "ড্রাইভ বের করা হয়েছে।"
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "ড্রাইভ অপারেশন ব্যর্থ হয়েছে।"
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "ভলিউম মাউন্ট করা হয়েছে"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "ভলিউম সরানোর জন্য নিরাপদ"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "পুনরায় সংযোগ করার আগে পুরোনো শেয়ারটি বিচ্ছিন্ন করুন।"
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "লগইন পছন্দ সংরক্ষণ করা যায়নি। অল্প সময়ের মধ্যে আবার চেষ্টা করুন।"
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "শুধুমাত্র স্থানীয় ফাইল এবং মাউন্ট করা শেয়ারগুলো ড্রপ করা যায়।"
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "ড্র"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "{name}-এর জন্য বুকমার্ক মুছে ফেলা হয়েছে"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "বুকমার্ক করা {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "স্থায়ীভাবে {count} আইটেম মুছে ফেলবেন?"
+msgstr[1] "স্থায়ীভাবে {count} আইটেম মুছে ফেলবেন?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "এই আইটেমগুলি ট্র্যাশ থেকে পুনরুদ্ধার করা যাবে না।"
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "স্থায়ীভাবে মুছুন"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR আর্কাইভ তৈরি করতে rar কমান্ড প্রয়োজন।"
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "এই ফোল্ডারটি অপ্রাপ্য।"
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "টার্মিনাল খোলা যায়নি।"
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Bluetooth-এর মাধ্যমে পাঠান…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "প্যারেন্ট ফোল্ডারসমূহ"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "বন্ধ করুন"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "নতুন ট্যাব (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "ফাইল ম্যানেজার"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "ফাইল, আর্কাইভ এবং নেটওয়ার্ক শেয়ার ব্রাউজ করুন"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "ফোল্ডার;ম্যানেজার;অন্বেষণ করুন;ডিস্ক;নথি;আর্কাইভ;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "নতুন উইন্ডো"
 
 msgid "My Computer"
-msgstr ""
+msgstr "আমার কম্পিউটার"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "একটি নেটওয়ার্ক শেয়ারে সংযুক্ত হোন"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"নেটওয়ার্ক শেয়ারে সংযুক্ত হতে আপনার লোকাল অ্যাকাউন্টের পাসওয়ার্ড লিখুন।"
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "একটি ম্যানেজড নেটওয়ার্ক শেয়ার থ"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "একটি ম্যানেজড নেটওয়ার্ক শেয়ার বিচ্ছিন্ন করুন।"
 
 msgid "Mount a local volume"
 msgstr ""
@@ -689,7 +703,85 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "একটি স্থানীয় ভলিউম নিরাপদ"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "একটি স্থানীয় ভলিউম নির"
+
+
+msgid "Rename"
+msgstr "নাম পরিবর্তন করুন"
+
+msgid "Save"
+msgstr "সংরক্ষণ করুন"
+
+msgid "Enter Administrator Mode"
+msgstr "অ্যাডমিনিস্ট্রেটর মোডে প্রবেশ করুন"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} ভলিউম"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "এই ট্যাবে সুরক্ষিত ফাইলগুলি পরিচালনা করার জন্য প্রমাণীকরণ করুন।"
+
+msgid "Absolute path"
+msgstr "অ্যাবসোলিউট পাথ"
+
+msgid "Parent Folder"
+msgstr "প্যারেন্ট ফোল্ডার"
+
+msgid "Reload"
+msgstr "রিলোড"
+
+msgid "New File"
+msgstr "নতুন ফাইল"
+
+msgid "Copy To…"
+msgstr "কপি করুন…"
+
+msgid "Move To…"
+msgstr "সরান…"
+
+msgid "Save or cancel the current edit first."
+msgstr "প্রথমে বর্তমান এডিট সংরক্ষণ করুন অথবা বাতিল করুন।"
+
+msgid "Administrator Mode only supports local folders."
+msgstr "অ্যাডমিনিস্ট্রেটর মোড শুধুমাত্র লোকাল ফোল্ডার সমর্থন করে।"
+
+msgid "Working…"
+msgstr "কাজ চলছে…"
+
+msgid "Could not complete the operation"
+msgstr "অপারেশনটি সম্পন্ন করা যায়নি"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "অ্যাডমিনিস্ট্রেটর সংযোগ বন্ধ হয়েছে। বেরিয়ে আবার চেষ্টা করুন।"
+
+msgid "Select a file or folder first."
+msgstr "প্রথমে একটি ফাইল বা ফোল্ডার"
+
+msgid "Administrator Mode"
+msgstr "অ্যাডমিনিস্ট্রেটর মোড"
+
+msgid "Exit"
+msgstr "বেরিয়ে যান"
+
+msgid "Exit Administrator Mode"
+msgstr "অ্যাডমিনিস্ট্রেটর মোড থেকে বেরিয়ে যান"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "অ্যাডমিনিস্ট্রেটর প্রমাণীকরণ বাতিল হয়েছে অথবা"
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} এবং এর সমস্ত বিষয়বস্তু স্থায়ীভাবে মুছে ফেলবেন?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "নতুন নামসহ পূর্ণ গন্তব্য পথ লিখুন।"
+
+msgid "Invalid name or path"
+msgstr "অবৈধ নাম বা পথ"
+
+msgid "Paired tab"
+msgstr "জোড়া ট্যাব"

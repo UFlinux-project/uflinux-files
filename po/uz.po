@@ -39,106 +39,112 @@ msgid ""
 msgstr ""
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Stol sessiyasi avtobusi mavjud emas. Yana kirishni amalga oshiring."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Stol autentifikatsiya agenti mavjud emas. UFlinux Stol ishlayotganini "
+"tekshiring va yana urinib ko'ring."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Boshqa tarmoq amaliyoti davom etmoqda. Tez orada yana urinib ko'ring."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} allaqachon majmul qilingan. Avval uni ajratib oling."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Ushbu umumiy resurs ulangan emas."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} ajratilgan."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} hali ham majmul, chunki u foydalanilmoqda."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Ushbu umumiy resurs endi ro'yxatda yo'q."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} allaqachon ulangan edi."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} majmul, lekin u yerda hech narsa javob bermaydi, shuning uchun avval"
+" uni tozalang."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} hech qachon yodga olinmagan parolni talab qiladi."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} stol autentifikatsiyasini talab qiladi. Tarmoqdan qayta ulaning."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} hali ham ulangan. Avval uni uzib oling."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Umlash hali ham majmul qilingan."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} endi ro'yxatda ko'rsatilmaydi."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Server papkasini o'qiy olmayapman. Manzil, login va ruxsatlarni tekshiring."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} majmul qilingan, lekin javob bermayapti."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} majmul bo'lmadi."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Server parolini tayyorlay olmadim."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Parol talab qilinadi."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Qo'llab-quvvatlanmaydigan autentifikatsiya usuli."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} ulangan."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Klipbord fayllarini o'qiy olmadim."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "O'qish dasturini ishga tushira olmayapman."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Faqat oʻqishga"
 
 msgid "Format…"
-msgstr ""
+msgstr "Formatlash…"
 
 msgid "Mount"
 msgstr ""
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Afzal qilingan papkalar"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Serverga ulanish…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -149,30 +155,31 @@ msgid "Storage"
 msgstr "Saqlash"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Uzing"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Qayta ulanish"
 
 msgid "Forget"
-msgstr ""
+msgstr "Unutish"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"Faylni papkada faqat nusxalab olayotgan fayl yangiroq bo‘lsa almashtiring."
 
 msgid "Server type"
-msgstr ""
+msgstr "Server turi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Parol"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Xavfsiz ulanishdan foydalaning"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Ushbu parolni yodda tuting"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -187,139 +194,142 @@ msgid "Connect to Server"
 msgstr "Serverga ulanish"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Ulanish… So‘ralganda mahalliy hisobingizning parolini kiriting."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Ulanish…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Ulanish ishchi moduli to‘xtadi. Yana urinib ko‘ring."
 
 msgid "Format"
 msgstr ""
 
 msgid "Unmount"
-msgstr ""
+msgstr "O'chirish"
 
 msgid "Eject"
-msgstr ""
+msgstr "Chiqarish"
 
 msgid "Properties"
-msgstr ""
+msgstr "Xususiyatlari"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disksni ochib bo‘lmadi."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Disk o‘zgargan yoki endi mavjud emas."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Ushbu disk boshqa disklar bilan quvvatni baham ko‘radi. Uning volumlarini "
+"alohida unmount qiling."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"Ushbu diskni chiqarib bo‘lmaydi. Uning volumlarini alohida unmount qiling."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Volumni unmount qilib bo‘lmadi."
 
 msgid "Open With"
-msgstr ""
+msgstr "Boshqa dastur bilan ochish"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Ushbu fayl uchun hech qanday ilova ro‘yxatdan o‘tgan emas."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Choplash uchun hech narsa yo‘q."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Ism kerak."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} buyum"
+msgstr[1] "{count} buyumlar"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Qayta ulanish…"
 
 msgid "File name"
-msgstr ""
+msgstr "Fayl nomi"
 
 msgid "_Cancel"
-msgstr ""
+msgstr "_Bekor qilish"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Papka joylashuvi"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Ushbu papkani qidir"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Ko'rish va tartiblash"
 
 msgid "File _name"
-msgstr ""
+msgstr "Fayl _name"
 
 msgid "File type"
-msgstr ""
+msgstr "Fayl turi"
 
 msgid "Options"
-msgstr ""
+msgstr "Variantlar"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Boshqa fayl nomi yoki papka tanlang"
 
 msgid "Folder name"
-msgstr ""
+msgstr "Papka nomi"
 
 msgid "Create"
-msgstr ""
+msgstr "Yaratish"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Papka yaratilmasdi"
 
 msgid "Replace"
-msgstr ""
+msgstr "Almashtir"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Mutlaq yo'l yoki lokal fayl URI ni kirit"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Lokal papka yoki ulangan diskni tanlang"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "Yuklanmoqda…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Papka mavjud emas"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Terminalda och"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Ko‘rinadigan elementlar yo‘q"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
 msgstr "Oldindan koʻrish"
 
 msgid "Contents"
-msgstr ""
+msgstr "Mazmun"
 
 msgid "Reading…"
-msgstr ""
+msgstr "O‘qish…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "O‘yin oldindan ko‘rish"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Ushbu media bu yerda o‘ynatilishi mumkin emas."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Manzilni nusxalash"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -330,63 +340,67 @@ msgid "Permissions"
 msgstr "Ruxsatlar"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Hech narsa o‘qib bo‘lmadi"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Fayllar va ilovalarni qidirish"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Qayerdan qidirish kerak"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Qidiruv doirasi"
 
 msgid "Load More"
-msgstr ""
+msgstr "Ko‘proq yuklash"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Qidirilmoqda…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Ushbu qidiruv yuborish uchun juda uzun."
 
 msgid "No matches"
-msgstr ""
+msgstr "Mos kelishlar yo'q"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Qidiruv ishlamayapti. Boshlang uflinux-searchd yoki autentifikatsiyadan "
+"chiqib, qayta kiring."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Qidiruv javob berish uchun juda ko'p vaqt oldi. Yana urinib ko'ring."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Indeks qayta qurilmoqda. Bir ozdan yana urinib ko'ring."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Bir vaqtning o'zida ko'rsatish uchun juda ko'p mos kelishlar bor. Qidiruvni "
+"toraytiring."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Qidiruv indeksi ushbu so'rovni rad etdi."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Fayllar"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Transferni bekor qil"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Transfer tezligi vaqt bo'yicha, eng yangilari o'ngda"
 
 msgid "Name"
-msgstr ""
+msgstr "Ism"
 
 msgid "Items left"
-msgstr ""
+msgstr "Qolgan buyumlar"
 
 msgid "Time left"
-msgstr ""
+msgstr "Qolgan vaqt"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -397,10 +411,10 @@ msgid "To"
 msgstr "Kimga"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Kamroq tafsilotlar"
 
 msgid "More Details"
-msgstr ""
+msgstr "Ko'proq tafsilotlar"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -411,136 +425,140 @@ msgid "Pause"
 msgstr "Vaqtincha toʻxtatish"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Ko'chirish tezligi"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "O'lchash tezligi…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cto'liq"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "Bekor qilindi"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Qisman to'ldirilgan"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Ko'chirish muvaffaqiyatsiz bo'ldi"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Bekor qilinmoqda…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "Vaq.toʻxtatildi"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Tayyorlanmoqda…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "To'xtatilgan · {percent}% cto'liq"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cto'liq"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "To'xtatilgan · {written} yozildi"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} hozirgacha"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Fayl operatsiyalari"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Barchasini to'xtat"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Barchasini bekor qil"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "O'tkazma tafsilotlarini ko'rsat"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Orqaga qaytarish to'xtatildi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Bo'sh papka"
 
 msgid "Columns"
-msgstr ""
+msgstr "Stolbchalar"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Tanlanganlarni tikla"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Chelakni bo'shat…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Asosiy menyu"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Ushbu kolleksiyani yuklashni boshlash mumkin bo'lmadi."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Chelak bo'sh"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Yaqinda olingan fayllar yo'q"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Hali hech narsa yulduzlangan emas"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} mavjud emas"
 
 msgid "Could not load this location. Press F5 to retry."
 msgstr ""
+"Ushbu joyni yuklash mumkin bo'lmadi. Qayta urinish uchun F5 tugmasini "
+"bosing."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Ushbu elementni ochishdan oldin Chiqindidan tiklash."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Yon panelni almashtirish (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Barcha tablarni ko'rsatish"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "Orqaga"
 
 msgid "Forward"
-msgstr ""
+msgstr "Oldinga oʼtish"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Asosiy menyu"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Ko'rish va tartiblash"
 
 msgid "Search files"
-msgstr ""
+msgstr "Fayllarni qidirish"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Manzil"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Ushbu papkadagi nomlarni filtrlash"
 
 msgid "No matches. Clear the search to show all items."
 msgstr ""
+"Mos keluvchi elementlar yo'q. Barcha elementlarni ko'rsatish uchun qidiruvni"
+" tozalang."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -555,143 +573,147 @@ msgid "Sidebar"
 msgstr "Yon panel"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Avtomatik old ko'rish"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
 msgstr "Yangi jild"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "Yashirin fayllarni ko'rsatish"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Rasmlarning old ko'rinishlari"
 
 msgid "New window"
-msgstr ""
+msgstr "Yangi oyna"
 
 msgid "Size"
-msgstr ""
+msgstr "O'lcham"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Turi"
 
 msgid "Date modified"
-msgstr ""
+msgstr "O‘zgartirilgan sana"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Teskari tartib"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "Koʻrish"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sortlash bo‘yicha"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Disk chiqarildi."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Disk bilan ishlash muvaffaqiyatsiz bo‘ldi."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Tom majmula tushirildi"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Tomni xavfsiz olib tashlash mumkin"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr ""
+"Qayta ulashdan oldin eskirgan umumiy foydalanish resursini uzib qo‘ying."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "Kirish afzalligini saqlab bo‘lmadi. Tez orada yana urinib ko‘ring."
 
 msgid "Only local files and mounted shares can be dropped."
 msgstr ""
+"Faqat lokal fayllar va majmula tushirilgan umumiy foydalanish resurslarini "
+"tashlab yuborish mumkin."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Tashlab yuborilgan fayllarni o‘qib bo‘lmadi."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "{name} uchun belgi olib tashlandi"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "{name} belgilandi"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} elementni doimiy ravishda o'chirish kerakmi?"
+msgstr[1] "{count} elementlarni doimiy ravishda o'chirish kerakmi?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Ushbu elementlarni Chiqindidan qaytarib olish mumkin emas."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Doimiy o‘chirish"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR arxivlarini yaratish uchun rar buyrug‘i talab qilinadi."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Ushbu papka mavjud emas."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Terminalni ochib bo‘lmadi."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Bluetooth orqali yuborish…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Ota papkalari"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Dismiss"
 msgstr "Oʻtkaz"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Yangi tab (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Fayl boshqaruvchisi"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Fayllar, arxivlar va tarmoq resurslarini ko‘rib chiqing"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "papka;menedjer;ko‘rib chiqish;disk;hujjat;arxiv;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Yangi oyna"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Mening kompyuterim"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Tarmoq resursiga ulaning"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Tarmoq resursiga ulanish uchun lokal hisobingizning parolini kiriting."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Boshqariladigan tarmoq resursidan ajrating"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Boshqariladigan tarmoq ulashmasini uzib oling."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -700,7 +722,88 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Mahalliy jildni xavfsiz tarzda unmount qiling"
 
 msgid "Safely unmount a local volume."
+msgstr "Mahalliy jildni xavfsiz tarzda unmount qiling."
+
+
+msgid "Rename"
+msgstr "Nomini oʻzgartirish"
+
+msgid "Save"
+msgstr "Saqlash"
+
+msgid "Enter Administrator Mode"
+msgstr "Administrator rejimiga kirish"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volum"
+
+msgid "Authenticate to manage protected files in this tab."
 msgstr ""
+"Ushbu varaqdagi himoyalangan fayllarni boshqarish uchun autentifikatsiyadan "
+"o‘ting."
+
+msgid "Administrator Mode"
+msgstr "Administrator rejimi"
+
+msgid "Exit"
+msgstr "Chiqish"
+
+msgid "Exit Administrator Mode"
+msgstr "Administrator rejimidan chiqish"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr ""
+"Administrator autentifikatsiyasi bekor qilindi yoki muvaffaqiyatsiz bo‘ldi."
+
+msgid "Absolute path"
+msgstr "Mutlaq yo‘l"
+
+msgid "Parent Folder"
+msgstr "Ota papka"
+
+msgid "Reload"
+msgstr "Qayta yuklash"
+
+msgid "New File"
+msgstr "Yangi fayl"
+
+msgid "Copy To…"
+msgstr "…ga nusxalash"
+
+msgid "Move To…"
+msgstr "…ga ko‘chirish"
+
+msgid "Save or cancel the current edit first."
+msgstr "Avval hozirgi tahriri saqlang yoki bekor qiling."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Administrator rejimi faqat lokal papkalarni qo‘llab-quvvatlaydi."
+
+msgid "Working…"
+msgstr "Ishlanmoqda…"
+
+msgid "Could not complete the operation"
+msgstr "Amalni yakunlash mumkin bo‘lmadi"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Administrator ulanishi yopildi. Chiqing va yana urinib ko‘ring."
+
+msgid "Select a file or folder first."
+msgstr "Avval fayl yoki papkani tanlang."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} va uning barcha tarkibini doimiy ravishda o‘chirish kerakmi?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Yangi nomni ham qo‘shib, to‘liq manzil yo‘lini kiriting."
+
+msgid "Invalid name or path"
+msgstr "Noto‘g‘ri nom yoki yo‘l"
+
+msgid "Paired tab"
+msgstr "Juftlangan tab"
