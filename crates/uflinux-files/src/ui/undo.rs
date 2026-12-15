@@ -291,7 +291,7 @@ impl Undoing {
     fn into_outcome(self, effect: &Effect, stopped: bool) -> Outcome {
         let mut parts = Vec::new();
         if stopped {
-            parts.push("Undoing stopped".to_string());
+            parts.push(crate::tr("Undoing stopped"));
         }
         if self.done > 0 {
             parts.push(effect.said(self.done));

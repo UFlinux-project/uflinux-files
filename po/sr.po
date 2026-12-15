@@ -1,0 +1,505 @@
+# Translations for uflinux-files.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-files\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Serbian\n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+
+msgid ""
+"uflinux-files — browse files, archives and network shares\n"
+"\n"
+"Usage:\n"
+"  uflinux-files [PATH|URL ...]          open a window, one tab per location\n"
+"  uflinux-files --sweep-mounts          clean up dead mounts and leftover files\n"
+"  uflinux-files --connect-at-login      mount the shares marked connect at login\n"
+"  uflinux-files --desktop-icons         draw the desktop, if no shell is drawing it\n"
+"  uflinux-files --version\n"
+"\n"
+"Options for --sweep-mounts:\n"
+"  --idle-after SECONDS   also detach shares unused for at least this long\n"
+"  --json                 report what was done as one JSON object\n"
+"\n"
+"Options for --connect-at-login:\n"
+"  --json                 report what was attempted as one JSON object\n"
+"\n"
+"Other options:\n"
+"  --new-window           open a new window instead of focusing an open one\n"
+"  -h, --help             show this text\n"
+"  --version              print the version\n"
+msgstr ""
+
+msgid "Could not read clipboard files."
+msgstr ""
+
+msgid "Cannot start a reader."
+msgstr ""
+
+msgid "Safely Unmount"
+msgstr ""
+
+msgid "Mount"
+msgstr ""
+
+msgid "Preferred Folders"
+msgstr ""
+
+msgid "Connect to Server…"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Network"
+msgstr "Мрежа"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Storage"
+msgstr "Складиште"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnect"
+msgstr "Прекини везу"
+
+msgid "Reconnect"
+msgstr ""
+
+msgid "Forget"
+msgstr ""
+
+msgid ""
+"Replace the file in the folder only if the one you are copying is newer."
+msgstr ""
+
+msgid "Server type"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Password"
+msgstr "Лозинка"
+
+msgid "Use a secure connection"
+msgstr ""
+
+msgid "Remember this password"
+msgstr ""
+
+msgid "Cancel"
+msgstr "От_кажи"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connect"
+msgstr "Повежи"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connect to Server"
+msgstr "Повежи се са сервером"
+
+msgid "The connection worker stopped. Try again."
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Format"
+msgstr "Формат"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open With"
+msgstr "Отвори помоћу"
+
+msgid "No application is registered for this file."
+msgstr ""
+
+msgid "Nothing to paste."
+msgstr ""
+
+msgid "A name is needed."
+msgstr ""
+
+#, rust-format
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "File name"
+msgstr ""
+
+msgid "_Cancel"
+msgstr ""
+
+msgid "Folder location"
+msgstr ""
+
+msgid "Search this folder"
+msgstr ""
+
+msgid "View and Sort"
+msgstr ""
+
+msgid "File _name"
+msgstr ""
+
+msgid "File type"
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Choose a different file name or folder"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name"
+msgstr "Назив фасцикле"
+
+msgid "Create"
+msgstr ""
+
+msgid "Could not create the folder"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "Enter an absolute path or a local file URI"
+msgstr ""
+
+msgid "Choose a local folder or a connected drive"
+msgstr ""
+
+msgid "No visible items"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Preview"
+msgstr "Претпреглед"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Contents"
+msgstr "Садржаји"
+
+msgid "Reading…"
+msgstr ""
+
+msgid "Play preview"
+msgstr ""
+
+msgid "This media cannot be played here."
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Properties"
+msgstr "Својства"
+
+msgid "Copy Location"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Parent Folder"
+msgstr "Отвори родитељску фасциклу"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Овлашћења"
+
+msgid "Nothing could be read"
+msgstr ""
+
+msgid "Search files and apps"
+msgstr ""
+
+msgid "Where to look"
+msgstr ""
+
+msgid "Search scope"
+msgstr ""
+
+msgid "Load More"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Searching…"
+msgstr "Претражујем…"
+
+msgid "That search is too long to send."
+msgstr ""
+
+msgid "No matches"
+msgstr ""
+
+msgid "Search is not running. Start uflinux-searchd, or log out and in again."
+msgstr ""
+
+msgid "Search took too long to answer. Try again."
+msgstr ""
+
+msgid "The index is being rebuilt. Try again in a moment."
+msgstr ""
+
+msgid "There are too many matches to show at once. Narrow the search."
+msgstr ""
+
+msgid "The search index rejected this query."
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "Датотеке"
+
+msgid "Cancel transfer"
+msgstr ""
+
+msgid "Transfer speed over time, newest on the right"
+msgstr ""
+
+msgid "Name"
+msgstr "Име"
+
+msgid "Items left"
+msgstr ""
+
+msgid "Time left"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "From"
+msgstr "Од"
+
+# Matched against installed GNOME translation catalogs.
+msgid "To"
+msgstr "До"
+
+msgid "Fewer Details"
+msgstr ""
+
+msgid "More Details"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume"
+msgstr "Настави"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Pause"
+msgstr "Паузирај"
+
+msgid "Transfer speed"
+msgstr ""
+
+msgid "Measuring speed…"
+msgstr ""
+
+msgid "100% complete"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancelled"
+msgstr "Отказано"
+
+msgid "Partially completed"
+msgstr ""
+
+msgid "Transfer failed"
+msgstr ""
+
+msgid "Cancelling…"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Preparing…"
+msgstr ""
+
+#, rust-format
+msgid "Paused · {percent}% complete"
+msgstr ""
+
+#, rust-format
+msgid "{percent}% complete"
+msgstr ""
+
+#, rust-format
+msgid "Paused · {written} written"
+msgstr ""
+
+#, rust-format
+msgid "{written} so far"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "File Operations"
+msgstr "Радње са датотекама"
+
+msgid "Pause All"
+msgstr ""
+
+msgid "Cancel All"
+msgstr ""
+
+msgid "Show transfer details"
+msgstr ""
+
+msgid "Undoing stopped"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Empty folder"
+msgstr "Празна фасцикла"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Loading…"
+msgstr "Учитавам…"
+
+msgid "Columns"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Main Menu"
+msgstr "Главни мени"
+
+msgid "Toggle Sidebar (F9)"
+msgstr ""
+
+msgid "Show All Tabs"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Back"
+msgstr "Назад"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Forward"
+msgstr "Напред"
+
+msgid "Main menu"
+msgstr ""
+
+msgid "View and sort"
+msgstr ""
+
+msgid "Search files"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "Адреса"
+
+msgid "Filter names in this folder"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Keyboard Shortcuts"
+msgstr "Пречице тастатуре"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "Опозови"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sidebar"
+msgstr "Бочна површ"
+
+msgid "Automatic Preview"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Нова фасцикла"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show hidden files"
+msgstr "Прикажи скривене датотеке"
+
+msgid "Picture previews"
+msgstr ""
+
+msgid "New window"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Величина"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Type"
+msgstr "Врста"
+
+msgid "Date modified"
+msgstr ""
+
+msgid "Reverse order"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "View"
+msgstr "Преглед"
+
+msgid "Sort By"
+msgstr ""
+
+msgid "Volume mounted"
+msgstr ""
+
+msgid "Volume safe to remove"
+msgstr ""
+
+msgid "Could not change the volume mount"
+msgstr ""
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+
+msgid "Parent folders"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Dismiss"
+msgstr "Одбаци"
+
+msgid "New Tab (Ctrl+T)"
+msgstr ""
+
+msgid "File Manager"
+msgstr ""
+
+msgid "Browse files, archives and network shares"
+msgstr ""
+
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Window"
+msgstr "Нови прозор"
+
+msgid "My Computer"
+msgstr ""
+
+msgid "Connect to a network share"
+msgstr ""
+
+msgid "Enter your local account password to connect to the network share."
+msgstr ""
+
+msgid "Disconnect a managed network share"
+msgstr ""
+
+msgid "Disconnect a managed network share."
+msgstr ""
+
+msgid "Mount a local volume"
+msgstr ""
+
+msgid "Mount a local volume."
+msgstr ""
+
+msgid "Safely unmount a local volume"
+msgstr ""
+
+msgid "Safely unmount a local volume."
+msgstr ""

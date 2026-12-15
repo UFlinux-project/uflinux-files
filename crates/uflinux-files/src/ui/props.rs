@@ -188,7 +188,7 @@ fn properties(
 ) -> (adw::Dialog, Option<gtk::Label>) {
     let nav = adw::NavigationView::new();
     let dialog = adw::Dialog::builder()
-        .title("Properties")
+        .title(crate::tr("Properties"))
         .content_width(460)
         .content_height(600)
         .child(&nav)
@@ -258,12 +258,12 @@ fn properties(
         let copy = gtk::Button::from_icon_name("edit-copy-symbolic");
         copy.add_css_class("flat");
         copy.set_valign(gtk::Align::Center);
-        copy.set_tooltip_text(Some("Copy Location"));
+        copy.set_tooltip_text(Some(&crate::tr("Copy Location")));
         copy.connect_clicked(move |b| b.clipboard().set_text(&folder));
         row.add_suffix(&copy);
         if let Some(parent) = entry.location.parent() {
             let open = gtk::Button::from_icon_name("folder-open-symbolic");
-            open.set_tooltip_text(Some("Open Parent Folder"));
+            open.set_tooltip_text(Some(&crate::tr("Open Parent Folder")));
             open.set_valign(gtk::Align::Center);
             open.add_css_class("flat");
             let weak = dialog.downgrade();
@@ -313,7 +313,7 @@ fn properties(
         let (permissions, details) = page(&nav, "Permissions");
         let mut access = group(&details);
         let row = adw::ActionRow::builder()
-            .title("Permissions")
+            .title(crate::tr("Permissions"))
             .activatable(true)
             .build();
         if let Some(mode) = entry.permissions() {
@@ -395,7 +395,7 @@ fn moment(when: SystemTime) -> String {
 fn folder_words(tally: &Tally) -> String {
     if tally.is_empty() {
         return if tally.partial {
-            "Nothing could be read".to_string()
+            crate::tr("Nothing could be read")
         } else {
             "Empty".to_string()
         };
@@ -423,7 +423,7 @@ fn plural(count: u64, noun: &str) -> String {
     if count == 1 {
         format!("1 {noun}")
     } else {
-        format!("{count} {noun}s")
+        format!("{} {noun}s", ufm_core::regional::number(count as f64, 0))
     }
 }
 

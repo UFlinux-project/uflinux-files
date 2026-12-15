@@ -350,7 +350,7 @@ impl Picker {
             .filter(|p| p.is_absolute())
             .unwrap_or_else(paths::home);
         let name = gtk::Entry::builder()
-            .placeholder_text("File name")
+            .placeholder_text(crate::tr("File name"))
             .activates_default(true)
             .hexpand(true)
             .build();
@@ -392,7 +392,7 @@ impl Picker {
             app_id
         };
         header.set_title_widget(Some(&adw::WindowTitle::new(title, subtitle)));
-        let cancel = gtk::Button::with_mnemonic("_Cancel");
+        let cancel = gtk::Button::with_mnemonic(&crate::tr("_Cancel"));
         let label = option::<String>(&options, "accept_label").unwrap_or_else(|| {
             match mode {
                 Mode::Open => "_Open",
@@ -493,12 +493,12 @@ impl Picker {
         );
         let address = gtk::Entry::builder()
             .hexpand(true)
-            .placeholder_text("Folder location")
+            .placeholder_text(crate::tr("Folder location"))
             .build();
         address.set_width_chars(8);
         let search = gtk::SearchEntry::builder()
             .hexpand(true)
-            .placeholder_text("Search this folder")
+            .placeholder_text(crate::tr("Search this folder"))
             .build();
         search.set_width_chars(8);
         let crumbs = gtk::Box::new(gtk::Orientation::Horizontal, 0);
@@ -551,7 +551,7 @@ impl Picker {
         let menu_button = gtk::MenuButton::builder()
             .menu_model(&menu)
             .icon_name("view-more-symbolic")
-            .tooltip_text("View and Sort")
+            .tooltip_text(crate::tr("View and Sort"))
             .build();
         navigation.append(&menu_button);
         if mode != Mode::Open {
@@ -608,7 +608,7 @@ impl Picker {
         }
         if mode == Mode::Save {
             let row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-            let label = gtk::Label::with_mnemonic("File _name");
+            let label = gtk::Label::with_mnemonic(&crate::tr("File _name"));
             label.set_mnemonic_widget(Some(&name));
             row.append(&label);
             row.append(&name);
@@ -645,7 +645,7 @@ impl Picker {
         );
         if !patterns.is_empty() {
             let row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-            row.append(&gtk::Label::new(Some("File type")));
+            row.append(&gtk::Label::new(Some(&crate::tr("File type"))));
             row.append(&filter);
             bottom.append(&row);
         }
@@ -687,7 +687,7 @@ impl Picker {
             let popover = gtk::Popover::builder().child(&scroll).build();
             bottom.append(
                 &gtk::MenuButton::builder()
-                    .label("Options")
+                    .label(crate::tr("Options"))
                     .popover(&popover)
                     .halign(gtk::Align::Start)
                     .build(),
@@ -956,7 +956,7 @@ impl Picker {
                         _ => {
                             picker
                                 .error
-                                .set_label("Choose a different file name or folder");
+                                .set_label(&crate::tr("Choose a different file name or folder"));
                             picker.error.set_visible(true);
                         }
                     }
@@ -972,11 +972,11 @@ impl Picker {
         }
         let dialog = adw::AlertDialog::new(Some("New Folder"), None);
         let name = gtk::Entry::builder()
-            .placeholder_text("Folder name")
+            .placeholder_text(crate::tr("Folder name"))
             .build();
         dialog.set_extra_child(Some(&name));
-        dialog.add_response("cancel", "Cancel");
-        dialog.add_response("create", "Create");
+        dialog.add_response("cancel", &crate::tr("Cancel"));
+        dialog.add_response("create", &crate::tr("Create"));
         dialog.set_default_response(Some("create"));
         dialog.set_close_response("cancel");
         dialog.set_response_appearance("create", adw::ResponseAppearance::Suggested);
@@ -1007,7 +1007,7 @@ impl Picker {
                     if matches!(result, Ok(Ok(()))) {
                         picker.navigate(folder);
                     } else {
-                        picker.error.set_label("Could not create the folder");
+                        picker.error.set_label(&crate::tr("Could not create the folder"));
                         picker.error.set_visible(true);
                     }
                 }
@@ -1022,8 +1022,8 @@ impl Picker {
             Some("Replace existing file?"),
             Some("A file with this name already exists."),
         );
-        alert.add_response("cancel", "Cancel");
-        alert.add_response("replace", "Replace");
+        alert.add_response("cancel", &crate::tr("Cancel"));
+        alert.add_response("replace", &crate::tr("Replace"));
         alert.set_response_appearance("replace", adw::ResponseAppearance::Destructive);
         alert.set_default_response(Some("cancel"));
         alert.set_close_response("cancel");

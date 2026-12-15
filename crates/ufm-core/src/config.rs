@@ -425,6 +425,9 @@ fn format_date(when: SystemTime) -> String {
         // floors towards minus infinity, which is what a date needs.
         Err(e) => -i64::try_from(e.duration().as_secs()).unwrap_or(i64::MAX),
     };
+    if let Some(date) = crate::regional::render(1, secs as f64) {
+        return date;
+    }
     let days = secs.div_euclid(86_400);
     let z = days + 719_468;
     let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
@@ -455,6 +458,9 @@ pub fn format_full(when: SystemTime) -> String {
     };
     // `rem_euclid` rather than `%` so a timestamp before 1970 still shows a
     // clock time inside the day rather than a negative one.
+    if let Some(time) = crate::regional::render(0, secs as f64) {
+        return format!("{} {time}", format_date(when));
+    }
     let time = secs.rem_euclid(86_400);
     format!(
         "{} {:02}:{:02}",

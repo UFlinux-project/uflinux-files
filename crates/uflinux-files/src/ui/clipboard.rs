@@ -208,7 +208,7 @@ pub async fn read(
         Ok((entries, transfer))
     })
     .await
-    .map_err(|_| "Could not read clipboard files.".to_string())?
+    .map_err(|_| crate::tr("Could not read clipboard files."))?
 }
 
 #[cfg(test)]

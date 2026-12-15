@@ -85,7 +85,7 @@ impl Picker {
                 p.visit(loc, true)
             } else {
                 entry.add_css_class("error");
-                entry.set_tooltip_text(Some("Enter an absolute path or a local file URI"));
+                entry.set_tooltip_text(Some(&crate::tr("Enter an absolute path or a local file URI")));
             }
         });
         let weak = Rc::downgrade(self);

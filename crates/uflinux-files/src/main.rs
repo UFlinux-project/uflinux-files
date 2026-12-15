@@ -12,6 +12,7 @@
 //! closure is twenty-five shared objects instead of a hundred and eleven.
 
 mod cli;
+mod regional;
 
 // Every method here has a caller: the connect dialog calls `mount` and `forget`, a
 // card's or a sidebar row's Disconnect calls `unmount`, Reconnect calls
@@ -29,10 +30,18 @@ use runner::{Layout, Login, Runner};
 use ufm_mount::sweep::{Action, Sweep, SweepItem};
 
 fn main() -> ExitCode {
+    ufm_core::regional::install(regional::render);
+    gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
+    let _ = gettextrs::bindtextdomain(
+        "uflinux-files",
+        option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"),
+    );
+    let _ = gettextrs::bind_textdomain_codeset("uflinux-files", "UTF-8");
+
     let args: Vec<String> = std::env::args().skip(1).collect();
     match cli::parse(&args) {
         Ok(cli::Command::Help) => {
-            print!("{}", cli::usage());
+            print!("{}", tr(cli::usage()));
             ExitCode::SUCCESS
         }
         Ok(cli::Command::Version) => {
@@ -45,7 +54,7 @@ fn main() -> ExitCode {
         Ok(cli::Command::Ui(options)) => ui(&options),
         Err(usage) => {
             eprintln!("uflinux-files: {usage}");
-            eprint!("{}", cli::usage());
+            eprint!("{}", tr(cli::usage()));
             ExitCode::from(2)
         }
     }
@@ -186,4 +195,9 @@ fn desktop() -> ExitCode {
          feature, which pulls in gtk4-layer-shell. Nothing was drawn."
     );
     ExitCode::from(2)
+}
+
+fn tr(message: &str) -> String {
+    if message.is_empty() { return String::new(); }
+    gettextrs::dgettext("uflinux-files", message)
 }

@@ -96,7 +96,7 @@ impl Picker {
     pub(super) fn visit(self: &Rc<Self>, location: Location, push: bool) {
         if !allowed(&location) {
             self.error
-                .set_label("Choose a local folder or a connected drive");
+                .set_label(&crate::tr("Choose a local folder or a connected drive"));
             self.error.set_visible(true);
             return;
         }

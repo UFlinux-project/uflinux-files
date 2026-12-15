@@ -221,7 +221,7 @@ fn layout(conflict: &Conflict, answer: &Rc<Cell<Option<Choose>>>) -> Form {
     let newer = conflict.newer.then(|| {
         let newer = button("Overwrite if _newer", "ufm-conflict-newer");
         newer.set_tooltip_text(Some(
-            "Replace the file in the folder only if the one you are copying is newer.",
+            &crate::tr("Replace the file in the folder only if the one you are copying is newer."),
         ));
         newer
     });

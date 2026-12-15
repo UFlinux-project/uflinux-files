@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-files
 pkgver=0.1.0
-pkgrel=17
+pkgrel=18
 pkgdesc="UFLinux file manager: GTK4 browsing, archives, mounts and search"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux-files}"
 arch="x86_64 aarch64 ppc64le s390x riscv64"
@@ -25,7 +25,7 @@ depends="uflinux-files-mount-helper=$pkgver-r$pkgrel uflinux-files-searchd=$pkgv
 # honest but means the one part of the desktop feature that is only visible
 # against a live bus goes untested by the build that ships it. Nothing here
 # needs it at runtime.
-makedepends="cargo cargo-auditable gtk4.0-dev gtk4-layer-shell-dev libadwaita-dev
+makedepends="gettext gettext-dev make cargo cargo-auditable gtk4.0-dev gtk4-layer-shell-dev libadwaita-dev
 	glib-dev gdk-pixbuf-dev pango-dev cairo-dev shared-mime-info pkgconf dbus"
 # Training executes the target binary, so these builds run on native workers.
 case "$CARCH" in
@@ -126,6 +126,7 @@ package() {
 		"$pkgdir/usr/share/uflinux-files/davfs2.conf"
 	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 	install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+	make -C po DESTDIR="$pkgdir" install
 }
 searchd() {
 	pkgdesc="Headless UFLinux file and application indexer"
@@ -157,5 +158,5 @@ mount_helper() {
 # Filled in by scripts/files-source.py --update; empty here so the recipe still
 # parses as shell before a bundle has been generated.
 sha512sums="
-42e515a9d7dbf3de5e82de9e60c7109cf6e6de589bc8a5357d21930607ce1e4aa9b94a66008400d923db5175966999e8ab4392966e2e1063a56bb2147c72af53  uflinux-files-0.1.0.tar
+401f98c2df3ead1cf8bb077f538c373b8fe8caee7f16cf772b9a1468b9f30963c8007581230c2e7228261ea434e71d6ab7bb254cab21dfbc7e9e2e791031f999  uflinux-files-0.1.0.tar
 "

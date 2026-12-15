@@ -324,10 +324,10 @@ impl VolumeRow {
             let button = if mountpoint.is_some() {
                 let b = gtk::Button::from_icon_name("media-eject-symbolic");
                 b.add_css_class("flat");
-                b.set_tooltip_text(Some("Safely Unmount"));
+                b.set_tooltip_text(Some(&crate::tr("Safely Unmount")));
                 b
             } else {
-                gtk::Button::with_label("Mount")
+                gtk::Button::with_label(&crate::tr("Mount"))
             };
             button.set_valign(gtk::Align::Center);
             let (hooks, path, mount) = (hooks.clone(), path.clone(), mountpoint.clone());
@@ -434,7 +434,7 @@ impl ComputerView {
         page.set_margin_start(24);
         page.set_margin_end(24);
         page.set_margin_bottom(24);
-        let heading = gtk::Label::new(Some("Preferred Folders"));
+        let heading = gtk::Label::new(Some(&crate::tr("Preferred Folders")));
         heading.add_css_class("heading");
         heading.set_xalign(0.0);
         page.append(&heading);
@@ -528,21 +528,21 @@ impl ComputerView {
         page.append(&shortcuts);
         heading.set_visible(!network_only);
         shortcuts.set_visible(!network_only);
-        let connect = gtk::Button::with_label("Connect to Server…");
+        let connect = gtk::Button::with_label(&crate::tr("Connect to Server…"));
         connect.add_css_class("suggested-action");
         connect.set_action_name(Some("win.connect"));
         connect.set_halign(gtk::Align::Start);
         connect.set_visible(network_only);
         page.append(&connect);
         let volumes = if network_only {
-            let heading = gtk::Label::new(Some("Network"));
+            let heading = gtk::Label::new(Some(&crate::tr("Network")));
             heading.add_css_class("heading");
             heading.set_xalign(0.);
             page.append(&heading);
             page.append(&flow);
             None
         } else {
-            let title = gtk::Label::new(Some("Storage"));
+            let title = gtk::Label::new(Some(&crate::tr("Storage")));
             title.add_css_class("title-3");
             title.set_xalign(0.);
             page.append(&title);
@@ -717,7 +717,7 @@ fn build(card: &Card, hooks: &Rc<Hooks>) -> gtk::FlowBoxChild {
     {
         let hooks = Rc::clone(hooks);
         let id = id.clone();
-        let button = gtk::Button::with_label("Disconnect");
+        let button = gtk::Button::with_label(&crate::tr("Disconnect"));
         button.set_widget_name("ufm-disconnect");
         button.connect_clicked(move |_| hooks.unmount(&id));
         body.append(&button);
@@ -728,8 +728,8 @@ fn build(card: &Card, hooks: &Rc<Hooks>) -> gtk::FlowBoxChild {
         let actions = gtk::MenuButton::new();
         actions.set_icon_name("open-menu-symbolic");
         let menu = gio::Menu::new();
-        menu.append(Some("Reconnect"), Some(&format!("win.reconnect('{}')", id)));
-        menu.append(Some("Forget"), Some(&format!("win.forget-share('{}')", id)));
+        menu.append(Some(&crate::tr("Reconnect")), Some(&format!("win.reconnect('{}')", id)));
+        menu.append(Some(&crate::tr("Forget")), Some(&format!("win.forget-share('{}')", id)));
         actions.set_menu_model(Some(&menu));
         body.append(&actions);
     }

@@ -351,7 +351,7 @@ pub(super) fn ask_archive(
             .unwrap_or(0),
     ));
     let row = adw::ComboRow::builder()
-        .title("Format")
+        .title(crate::tr("Format"))
         .model(&formats)
         .build();
     // The extension is the whole label: `zip`, `7z` and `tar.gz` are what the

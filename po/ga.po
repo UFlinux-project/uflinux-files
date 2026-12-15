@@ -1,0 +1,494 @@
+# Translations for uflinux-files.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-files\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Irish\n"
+"Language: ga\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=5; plural=(n == 1 ? 0 : n == 2 ? 1 : n >= 3 && n <= 6 ? 2 : n >= 7 && n <= 10 ? 3 : 4);\n"
+
+msgid ""
+"uflinux-files — browse files, archives and network shares\n"
+"\n"
+"Usage:\n"
+"  uflinux-files [PATH|URL ...]          open a window, one tab per location\n"
+"  uflinux-files --sweep-mounts          clean up dead mounts and leftover files\n"
+"  uflinux-files --connect-at-login      mount the shares marked connect at login\n"
+"  uflinux-files --desktop-icons         draw the desktop, if no shell is drawing it\n"
+"  uflinux-files --version\n"
+"\n"
+"Options for --sweep-mounts:\n"
+"  --idle-after SECONDS   also detach shares unused for at least this long\n"
+"  --json                 report what was done as one JSON object\n"
+"\n"
+"Options for --connect-at-login:\n"
+"  --json                 report what was attempted as one JSON object\n"
+"\n"
+"Other options:\n"
+"  --new-window           open a new window instead of focusing an open one\n"
+"  -h, --help             show this text\n"
+"  --version              print the version\n"
+msgstr ""
+
+msgid "Could not read clipboard files."
+msgstr ""
+
+msgid "Cannot start a reader."
+msgstr ""
+
+msgid "Safely Unmount"
+msgstr ""
+
+msgid "Mount"
+msgstr ""
+
+msgid "Preferred Folders"
+msgstr ""
+
+msgid "Connect to Server…"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Network"
+msgstr "Líonra"
+
+msgid "Storage"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnect"
+msgstr "Dícheangal"
+
+msgid "Reconnect"
+msgstr ""
+
+msgid "Forget"
+msgstr ""
+
+msgid ""
+"Replace the file in the folder only if the one you are copying is newer."
+msgstr ""
+
+msgid "Server type"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Password"
+msgstr "Focal Faire"
+
+msgid "Use a secure connection"
+msgstr ""
+
+msgid "Remember this password"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Cealaigh"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connect"
+msgstr "Ceangal"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connect to Server"
+msgstr "Nasc le Freastalaí"
+
+msgid "The connection worker stopped. Try again."
+msgstr ""
+
+msgid "Format"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open With"
+msgstr "Oscail le"
+
+msgid "No application is registered for this file."
+msgstr ""
+
+msgid "Nothing to paste."
+msgstr ""
+
+msgid "A name is needed."
+msgstr ""
+
+#, rust-format
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+
+msgid "File name"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "_Cancel"
+msgstr "_Cealaigh"
+
+msgid "Folder location"
+msgstr ""
+
+msgid "Search this folder"
+msgstr ""
+
+msgid "View and Sort"
+msgstr ""
+
+msgid "File _name"
+msgstr ""
+
+msgid "File type"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Options"
+msgstr "Roghanna"
+
+msgid "Choose a different file name or folder"
+msgstr ""
+
+msgid "Folder name"
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Could not create the folder"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "Enter an absolute path or a local file URI"
+msgstr ""
+
+msgid "Choose a local folder or a connected drive"
+msgstr ""
+
+msgid "No visible items"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Contents"
+msgstr "Ábhar"
+
+msgid "Reading…"
+msgstr ""
+
+msgid "Play preview"
+msgstr ""
+
+msgid "This media cannot be played here."
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Properties"
+msgstr "Airíonna"
+
+msgid "Copy Location"
+msgstr ""
+
+msgid "Open Parent Folder"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Ceadanna"
+
+msgid "Nothing could be read"
+msgstr ""
+
+msgid "Search files and apps"
+msgstr ""
+
+msgid "Where to look"
+msgstr ""
+
+msgid "Search scope"
+msgstr ""
+
+msgid "Load More"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Searching…"
+msgstr "Á chuardach…"
+
+msgid "That search is too long to send."
+msgstr ""
+
+msgid "No matches"
+msgstr ""
+
+msgid "Search is not running. Start uflinux-searchd, or log out and in again."
+msgstr ""
+
+msgid "Search took too long to answer. Try again."
+msgstr ""
+
+msgid "The index is being rebuilt. Try again in a moment."
+msgstr ""
+
+msgid "There are too many matches to show at once. Narrow the search."
+msgstr ""
+
+msgid "The search index rejected this query."
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "Comhaid"
+
+msgid "Cancel transfer"
+msgstr ""
+
+msgid "Transfer speed over time, newest on the right"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Name"
+msgstr "Ainm"
+
+msgid "Items left"
+msgstr ""
+
+msgid "Time left"
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "To"
+msgstr ""
+
+msgid "Fewer Details"
+msgstr ""
+
+msgid "More Details"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume"
+msgstr "Lean"
+
+msgid "Pause"
+msgstr ""
+
+msgid "Transfer speed"
+msgstr ""
+
+msgid "Measuring speed…"
+msgstr ""
+
+msgid "100% complete"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Partially completed"
+msgstr ""
+
+msgid "Transfer failed"
+msgstr ""
+
+msgid "Cancelling…"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Paused"
+msgstr "Curtha ar sos"
+
+msgid "Preparing…"
+msgstr ""
+
+#, rust-format
+msgid "Paused · {percent}% complete"
+msgstr ""
+
+#, rust-format
+msgid "{percent}% complete"
+msgstr ""
+
+#, rust-format
+msgid "Paused · {written} written"
+msgstr ""
+
+#, rust-format
+msgid "{written} so far"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "File Operations"
+msgstr "Oibríochtaí Comhad"
+
+msgid "Pause All"
+msgstr ""
+
+msgid "Cancel All"
+msgstr ""
+
+msgid "Show transfer details"
+msgstr ""
+
+msgid "Undoing stopped"
+msgstr ""
+
+msgid "Empty folder"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Loading…"
+msgstr "Á luchtú…"
+
+msgid "Columns"
+msgstr ""
+
+msgid "Main Menu"
+msgstr ""
+
+msgid "Toggle Sidebar (F9)"
+msgstr ""
+
+msgid "Show All Tabs"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Forward"
+msgstr ""
+
+msgid "Main menu"
+msgstr ""
+
+msgid "View and sort"
+msgstr ""
+
+msgid "Search files"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "Seoladh"
+
+msgid "Filter names in this folder"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Keyboard Shortcuts"
+msgstr "Aicearraí Méarchláir"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "Cealaigh"
+
+msgid "Sidebar"
+msgstr ""
+
+msgid "Automatic Preview"
+msgstr ""
+
+msgid "New Folder"
+msgstr ""
+
+msgid "Show hidden files"
+msgstr ""
+
+msgid "Picture previews"
+msgstr ""
+
+msgid "New window"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Méid"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Type"
+msgstr "Cineál"
+
+msgid "Date modified"
+msgstr ""
+
+msgid "Reverse order"
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "Sort By"
+msgstr ""
+
+msgid "Volume mounted"
+msgstr ""
+
+msgid "Volume safe to remove"
+msgstr ""
+
+msgid "Could not change the volume mount"
+msgstr ""
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+
+msgid "Parent folders"
+msgstr ""
+
+msgid "Dismiss"
+msgstr ""
+
+msgid "New Tab (Ctrl+T)"
+msgstr ""
+
+msgid "File Manager"
+msgstr ""
+
+msgid "Browse files, archives and network shares"
+msgstr ""
+
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Window"
+msgstr "Fuinneog Nua"
+
+msgid "My Computer"
+msgstr ""
+
+msgid "Connect to a network share"
+msgstr ""
+
+msgid "Enter your local account password to connect to the network share."
+msgstr ""
+
+msgid "Disconnect a managed network share"
+msgstr ""
+
+msgid "Disconnect a managed network share."
+msgstr ""
+
+msgid "Mount a local volume"
+msgstr ""
+
+msgid "Mount a local volume."
+msgstr ""
+
+msgid "Safely unmount a local volume"
+msgstr ""
+
+msgid "Safely unmount a local volume."
+msgstr ""

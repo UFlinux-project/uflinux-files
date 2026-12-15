@@ -443,7 +443,7 @@ fn folder_summary(path: &Path) -> Option<String> {
         names.push("…".to_string());
     }
     Some(if names.is_empty() {
-        "No visible items".to_string()
+        crate::tr("No visible items")
     } else {
         names.join("\n")
     })
@@ -576,7 +576,7 @@ impl Inspector {
         let preview = self;
         let step = Rc::new(step);
         let dialog = adw::Dialog::builder()
-            .title("Preview")
+            .title(crate::tr("Preview"))
             .content_width(780)
             .content_height(640)
             .build();
@@ -635,7 +635,7 @@ impl Inspector {
         root.add_css_class("ufm-inspector");
         root.set_widget_name("ufm-inspector");
         root.set_size_request(260, -1);
-        let title = gtk::Label::new(Some("Preview"));
+        let title = gtk::Label::new(Some(&crate::tr("Preview")));
         title.add_css_class("heading");
         title.set_xalign(0.0);
         title.set_margin_top(14);
@@ -769,11 +769,11 @@ impl Inspector {
             if entry.kind == ufm_core::EntryKind::Directory
                 && let Some(path) = entry.location.as_path()
             {
-                let heading = gtk::Label::new(Some("Contents"));
+                let heading = gtk::Label::new(Some(&crate::tr("Contents")));
                 heading.set_xalign(0.);
                 heading.add_css_class("heading");
                 content.append(&heading);
-                let label = value_label("Reading…");
+                let label = value_label(&crate::tr("Reading…"));
                 content.append(&label);
                 let token = NEXT_TOKEN.with(|next| {
                     let token = next.get();
@@ -843,13 +843,13 @@ impl Inspector {
             .as_deref()
             .is_some_and(|m| m.starts_with("video/") || m.starts_with("audio/"));
         if is_media && let Some(path) = entry.location.as_path() {
-            let play = gtk::Button::with_label("Play preview");
+            let play = gtk::Button::with_label(&crate::tr("Play preview"));
             play.set_margin_top(12);
             let video = gtk::Video::new();
             video.set_autoplay(false);
             video.set_size_request(180, 160);
             video.set_vexpand(true);
-            let error = value_label("This media cannot be played here.");
+            let error = value_label(&crate::tr("This media cannot be played here."));
             error.set_visible(false);
             self.content.append(&error);
             video.connect_media_stream_notify(move |video| {

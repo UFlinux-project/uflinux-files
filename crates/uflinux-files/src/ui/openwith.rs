@@ -309,7 +309,7 @@ fn refused(message: &str) -> Outcome {
 /// without an application to attach it to.
 fn build(name: &str, kind: &str, apps: &[gio::AppInfo], uri: &str) -> adw::Dialog {
     let dialog = adw::Dialog::builder()
-        .title("Open With")
+        .title(crate::tr("Open With"))
         .content_width(460)
         .content_height(460)
         .build();
@@ -387,7 +387,7 @@ fn header(name: &str, kind: &str) -> gtk::Box {
 /// registered — which is also what `gio mime` says when asked the same question.
 fn nothing_registered(kind: &str) -> gtk::Box {
     let box_ = gtk::Box::new(gtk::Orientation::Vertical, 3);
-    let line = gtk::Label::new(Some("No application is registered for this file."));
+    let line = gtk::Label::new(Some(&crate::tr("No application is registered for this file.")));
     line.set_widget_name("ufm-open-with-none");
     line.set_wrap(true);
     line.set_xalign(0.0);

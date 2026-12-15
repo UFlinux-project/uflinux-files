@@ -1,0 +1,8 @@
+<locatingRules>
+  <locatingRule name="UFlinux" pattern="*.policy">
+    <documentRule localName="policyconfig" target="metadata.its"/>
+  </locatingRule>
+  <locatingRule name="UFlinux" pattern="*.metainfo.xml">
+    <documentRule localName="component" target="metadata.its"/>
+  </locatingRule>
+</locatingRules>

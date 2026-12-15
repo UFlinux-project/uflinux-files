@@ -98,7 +98,7 @@ fn compose() -> Form {
     // drawn in the same column as every other field's name and the list of
     // choices is the dialog's business, not this form's.
     let protocols = adw::ComboRow::builder()
-        .title("Server type")
+        .title(crate::tr("Server type"))
         .model(&gtk::StringList::new(
             &Protocol::ALL
                 .iter()
@@ -112,18 +112,18 @@ fn compose() -> Form {
     let host = field("ufm-connect-host", "Address", "server.example");
     let share = field("ufm-connect-share", "Share", "documents");
     let user = field("ufm-connect-user", "User name", "");
-    let password = adw::PasswordEntryRow::builder().title("Password").build();
+    let password = adw::PasswordEntryRow::builder().title(crate::tr("Password")).build();
     password.set_widget_name("ufm-connect-password");
     // The peek icon is part of the row, as is the rule that Enter accepts the
     // dialog rather than filing the password away half-typed.
     password.set_activates_default(true);
 
     let tls = adw::SwitchRow::builder()
-        .title("Use a secure connection")
+        .title(crate::tr("Use a secure connection"))
         .build();
     tls.set_widget_name("ufm-connect-tls");
     let remember = adw::SwitchRow::builder()
-        .title("Remember this password")
+        .title(crate::tr("Remember this password"))
         .active(true)
         .build();
     remember.set_widget_name("ufm-connect-remember");
@@ -149,9 +149,9 @@ fn compose() -> Form {
     let page = adw::PreferencesPage::new();
     page.add(&group);
 
-    let cancel = gtk::Button::with_label("Cancel");
+    let cancel = gtk::Button::with_label(&crate::tr("Cancel"));
     cancel.set_widget_name("ufm-connect-cancel");
-    let connect = gtk::Button::with_label("Connect");
+    let connect = gtk::Button::with_label(&crate::tr("Connect"));
     connect.set_widget_name("ufm-connect-connect");
     connect.add_css_class("suggested-action");
 
@@ -167,7 +167,7 @@ fn compose() -> Form {
     view.add_bottom_bar(&buttons);
 
     let window = adw::Dialog::builder()
-        .title("Connect to Server")
+        .title(crate::tr("Connect to Server"))
         .content_width(460)
         .child(&view)
         .default_widget(&connect)
@@ -293,7 +293,7 @@ fn wire(form: &Form, handle: Option<Handle>) {
                     Err(std::sync::mpsc::TryRecvError::Empty) => glib::ControlFlow::Continue,
                     Err(std::sync::mpsc::TryRecvError::Disconnected) => {
                         button.set_sensitive(true);
-                        status.set_text("The connection worker stopped. Try again.");
+                        status.set_text(&crate::tr("The connection worker stopped. Try again."));
                         glib::ControlFlow::Break
                     }
                 }

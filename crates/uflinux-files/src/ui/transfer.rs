@@ -153,7 +153,7 @@ impl Mirror {
         }
         let rate = self.history.rate()?;
         Some(match self.unit {
-            Unit::Rows => format!("{rate:.1} items/s"),
+            Unit::Rows => format!("{} items/s", ufm_core::regional::number(rate as f64, 1)),
             Unit::Bytes => format!("{}/s", human_size(rate as u64)),
         })
     }
@@ -396,7 +396,7 @@ fn apply(event: Event) {
                             .any(gtk::prelude::GtkWindowExt::is_active),
                     )
                 {
-                    let notice = gio::Notification::new("Files");
+                    let notice = gio::Notification::new(&crate::tr("Files"));
                     notice.set_body(Some(&message));
                     if let Some(dest) = &job.destination {
                         notice.set_default_action_and_target_value(
@@ -486,7 +486,7 @@ impl Dialog {
         let pause = gtk::Button::new();
         pause.connect_clicked(move |_| control(id, false));
         let cancel = gtk::Button::from_icon_name("process-stop-symbolic");
-        cancel.set_tooltip_text(Some("Cancel transfer"));
+        cancel.set_tooltip_text(Some(&crate::tr("Cancel transfer")));
         cancel.connect_clicked(move |_| control(id, true));
         let top = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         for b in [&pause, &cancel] {
@@ -507,7 +507,9 @@ impl Dialog {
         stats.append(&speed);
         stats.append(&scale);
         let graph = gtk::Picture::new();
-        graph.set_alternative_text(Some("Transfer speed over time, newest on the right"));
+        graph.set_alternative_text(Some(&crate::tr(
+            "Transfer speed over time, newest on the right",
+        )));
         graph.set_content_fit(gtk::ContentFit::Fill);
         graph.set_size_request(240, chart::HEIGHT);
         graph.add_css_class("ufm-transfer-graph");
@@ -519,12 +521,12 @@ impl Dialog {
         let current = detail_label("");
         let items = detail_label("");
         let eta = detail_label("");
-        attach_row(&rows, "Name", &current, 0);
-        attach_row(&rows, "Items left", &items, 1);
-        attach_row(&rows, "Time left", &eta, 2);
+        attach_row(&rows, &crate::tr("Name"), &current, 0);
+        attach_row(&rows, &crate::tr("Items left"), &items, 1);
+        attach_row(&rows, &crate::tr("Time left"), &eta, 2);
         for (i, key, folder, target) in [
-            (3, "From", &job.from, &job.source),
-            (4, "To", &job.to, &job.destination),
+            (3, &crate::tr("From"), &job.from, &job.source),
+            (4, &crate::tr("To"), &job.to, &job.destination),
         ] {
             if let Some(target) = target {
                 let button = gtk::Button::builder()
@@ -547,7 +549,7 @@ impl Dialog {
             .reveal_child(true)
             .build();
         let more = gtk::ToggleButton::builder()
-            .label("Fewer Details")
+            .label(crate::tr("Fewer Details"))
             .active(true)
             .halign(gtk::Align::Start)
             .build();
@@ -556,10 +558,10 @@ impl Dialog {
             let details = details.clone();
             move |b| {
                 details.set_reveal_child(b.is_active());
-                b.set_label(if b.is_active() {
-                    "Fewer Details"
+                b.set_label(&if b.is_active() {
+                    crate::tr("Fewer Details")
                 } else {
-                    "More Details"
+                    crate::tr("More Details")
                 });
             }
         });
@@ -632,8 +634,11 @@ impl Dialog {
         } else {
             "media-playback-pause-symbolic"
         });
-        self.pause
-            .set_tooltip_text(Some(if held { "Resume" } else { "Pause" }));
+        self.pause.set_tooltip_text(Some(&if held {
+            crate::tr("Resume")
+        } else {
+            crate::tr("Pause")
+        }));
         for b in [&self.pause, &self.cancel] {
             b.set_visible(job.ended.is_none());
             b.set_sensitive(!job.brake.pulled());
@@ -665,9 +670,9 @@ impl Dialog {
         self.eta.set_text(&job.eta().unwrap_or_else(|| "—".into()));
         self.speed.set_text(&job.rate().unwrap_or_else(|| {
             if job.ended.is_some() || job.brake.holding() {
-                "Transfer speed".into()
+                crate::tr("Transfer speed")
             } else {
-                "Measuring speed…".into()
+                crate::tr("Measuring speed…")
             }
         }));
         self.speed.set_visible(
@@ -687,8 +692,8 @@ impl Dialog {
             self.graph.set_visible(true);
             self.speed.set_visible(true);
             self.scale.set_text(&format!(
-                "{:.1} {}/s",
-                frame.ceiling,
+                "{} {}/s",
+                ufm_core::regional::number(frame.ceiling as f64, 1),
                 if job.unit == Unit::Bytes {
                     "MB"
                 } else {
@@ -739,24 +744,21 @@ fn title(job: &Mirror) -> String {
 /// when there is a total to have one, and an honest substitute when there is not.
 fn subtitle(job: &Mirror) -> Option<String> {
     if let Some(end) = &job.ended {
-        return Some(
-            match end.status {
-                ResultState::Completed => "100% complete",
-                ResultState::Cancelled => "Cancelled",
-                ResultState::Partial => "Partially completed",
-                ResultState::Failed => "Transfer failed",
-            }
-            .into(),
-        );
+        return Some(match end.status {
+            ResultState::Completed => crate::tr("100% complete"),
+            ResultState::Cancelled => crate::tr("Cancelled"),
+            ResultState::Partial => crate::tr("Partially completed"),
+            ResultState::Failed => crate::tr("Transfer failed"),
+        });
     }
     if job.brake.pulled() {
-        return Some("Cancelling…".into());
+        return Some(crate::tr("Cancelling…"));
     }
     if job.preparing && job.brake.holding() {
-        return Some("Paused".into());
+        return Some(crate::tr("Paused"));
     }
     if job.preparing {
-        return Some("Preparing…".to_string());
+        return Some(crate::tr("Preparing…"));
     }
     let percent = job.total.filter(|total| *total > 0).map(|total| {
         ((job.done as f64 / total as f64) * 100.0)
@@ -770,10 +772,16 @@ fn subtitle(job: &Mirror) -> Option<String> {
         Unit::Rows => ops::count(usize::try_from(job.done).unwrap_or(usize::MAX)),
     };
     Some(match (percent, job.brake.holding()) {
-        (Some(percent), true) => format!("Paused · {percent}% complete"),
-        (Some(percent), false) => format!("{percent}% complete"),
-        (None, true) => format!("Paused · {written} written"),
-        (None, false) => format!("{written} so far"),
+        (Some(percent), true) => {
+            crate::tr("Paused · {percent}% complete").replace("{percent}", &percent.to_string())
+        }
+        (Some(percent), false) => {
+            crate::tr("{percent}% complete").replace("{percent}", &percent.to_string())
+        }
+        (None, true) => {
+            crate::tr("Paused · {written} written").replace("{written}", &written.to_string())
+        }
+        (None, false) => crate::tr("{written} so far").replace("{written}", &written.to_string()),
     })
 }
 

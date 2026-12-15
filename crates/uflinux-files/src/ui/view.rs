@@ -123,7 +123,7 @@ impl Status {
             if selected > 0 {
                 format!("{selected} of {shown} selected")
             } else if shown == 0 {
-                "Empty folder".to_string()
+                crate::tr("Empty folder")
             } else {
                 format_items(u64::try_from(shown).unwrap_or(u64::MAX))
             }
@@ -293,7 +293,7 @@ impl View {
         empty_button.set_halign(gtk::Align::Center);
         let empty = StatusPage::builder()
             .icon_name("folder-symbolic")
-            .title("Loading…")
+            .title(crate::tr("Loading…"))
             .child(&empty_button)
             .build();
         root.add_overlay(&empty);

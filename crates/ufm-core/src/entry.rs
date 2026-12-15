@@ -310,9 +310,9 @@ pub fn human_size(bytes: u64) -> String {
     }
     // Below 10 the extra digit is worth having, above that it is noise.
     let text = if value < 10.0 {
-        format!("{value:.1}")
+        crate::regional::number(value, 1)
     } else {
-        format!("{value:.0}")
+        crate::regional::number(value, 0)
     };
     format!("{text} {}", UNITS[unit])
 }

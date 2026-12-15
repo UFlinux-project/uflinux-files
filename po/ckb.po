@@ -1,0 +1,498 @@
+# Translations for uflinux-files.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-files\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Central Kurdish\n"
+"Language: ckb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid ""
+"uflinux-files — browse files, archives and network shares\n"
+"\n"
+"Usage:\n"
+"  uflinux-files [PATH|URL ...]          open a window, one tab per location\n"
+"  uflinux-files --sweep-mounts          clean up dead mounts and leftover files\n"
+"  uflinux-files --connect-at-login      mount the shares marked connect at login\n"
+"  uflinux-files --desktop-icons         draw the desktop, if no shell is drawing it\n"
+"  uflinux-files --version\n"
+"\n"
+"Options for --sweep-mounts:\n"
+"  --idle-after SECONDS   also detach shares unused for at least this long\n"
+"  --json                 report what was done as one JSON object\n"
+"\n"
+"Options for --connect-at-login:\n"
+"  --json                 report what was attempted as one JSON object\n"
+"\n"
+"Other options:\n"
+"  --new-window           open a new window instead of focusing an open one\n"
+"  -h, --help             show this text\n"
+"  --version              print the version\n"
+msgstr ""
+
+msgid "Could not read clipboard files."
+msgstr ""
+
+msgid "Cannot start a reader."
+msgstr ""
+
+msgid "Safely Unmount"
+msgstr ""
+
+msgid "Mount"
+msgstr ""
+
+msgid "Preferred Folders"
+msgstr ""
+
+msgid "Connect to Server…"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Network"
+msgstr "ڕایەڵە"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Storage"
+msgstr "بیرگە"
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Reconnect"
+msgstr ""
+
+msgid "Forget"
+msgstr ""
+
+msgid ""
+"Replace the file in the folder only if the one you are copying is newer."
+msgstr ""
+
+msgid "Server type"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Password"
+msgstr "تێپەڕەوشە"
+
+msgid "Use a secure connection"
+msgstr ""
+
+msgid "Remember this password"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connect"
+msgstr "پەیوەندی ببەستە"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connect to Server"
+msgstr "پەیوەندی گرتن بەڕاژەوە"
+
+msgid "The connection worker stopped. Try again."
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Format"
+msgstr "فۆرمات"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open With"
+msgstr "بیکەرەوە لەڕێگەی"
+
+msgid "No application is registered for this file."
+msgstr ""
+
+msgid "Nothing to paste."
+msgstr ""
+
+msgid "A name is needed."
+msgstr ""
+
+#, rust-format
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] ""
+msgstr[1] ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "File name"
+msgstr "ناوی پەڕگە"
+
+# Matched against installed GNOME translation catalogs.
+msgid "_Cancel"
+msgstr "_پاشگەزبوونەوە"
+
+msgid "Folder location"
+msgstr ""
+
+msgid "Search this folder"
+msgstr ""
+
+msgid "View and Sort"
+msgstr ""
+
+msgid "File _name"
+msgstr ""
+
+msgid "File type"
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Choose a different file name or folder"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name"
+msgstr "ناوی بوخچە"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Create"
+msgstr "دروستکردن"
+
+msgid "Could not create the folder"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Replace"
+msgstr "جێگرتنەوە"
+
+msgid "Enter an absolute path or a local file URI"
+msgstr ""
+
+msgid "Choose a local folder or a connected drive"
+msgstr ""
+
+msgid "No visible items"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Preview"
+msgstr "پێشبینین"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Contents"
+msgstr "ناوەڕۆک"
+
+msgid "Reading…"
+msgstr ""
+
+msgid "Play preview"
+msgstr ""
+
+msgid "This media cannot be played here."
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Properties"
+msgstr "تایبەتمەندی"
+
+msgid "Copy Location"
+msgstr ""
+
+msgid "Open Parent Folder"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "دەسەڵاتەکان"
+
+msgid "Nothing could be read"
+msgstr ""
+
+msgid "Search files and apps"
+msgstr ""
+
+msgid "Where to look"
+msgstr ""
+
+msgid "Search scope"
+msgstr ""
+
+msgid "Load More"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Searching…"
+msgstr "گەڕان..."
+
+msgid "That search is too long to send."
+msgstr ""
+
+msgid "No matches"
+msgstr ""
+
+msgid "Search is not running. Start uflinux-searchd, or log out and in again."
+msgstr ""
+
+msgid "Search took too long to answer. Try again."
+msgstr ""
+
+msgid "The index is being rebuilt. Try again in a moment."
+msgstr ""
+
+msgid "There are too many matches to show at once. Narrow the search."
+msgstr ""
+
+msgid "The search index rejected this query."
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "پەڕگەکان"
+
+msgid "Cancel transfer"
+msgstr ""
+
+msgid "Transfer speed over time, newest on the right"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Name"
+msgstr "ناو"
+
+msgid "Items left"
+msgstr ""
+
+msgid "Time left"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "From"
+msgstr "لە"
+
+# Matched against installed GNOME translation catalogs.
+msgid "To"
+msgstr "بۆ"
+
+msgid "Fewer Details"
+msgstr ""
+
+msgid "More Details"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume"
+msgstr "بەردەوامبوونەوە"
+
+msgid "Pause"
+msgstr ""
+
+msgid "Transfer speed"
+msgstr ""
+
+msgid "Measuring speed…"
+msgstr ""
+
+msgid "100% complete"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Partially completed"
+msgstr ""
+
+msgid "Transfer failed"
+msgstr ""
+
+msgid "Cancelling…"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Paused"
+msgstr "ڕاگیرا"
+
+msgid "Preparing…"
+msgstr ""
+
+#, rust-format
+msgid "Paused · {percent}% complete"
+msgstr ""
+
+#, rust-format
+msgid "{percent}% complete"
+msgstr ""
+
+#, rust-format
+msgid "Paused · {written} written"
+msgstr ""
+
+#, rust-format
+msgid "{written} so far"
+msgstr ""
+
+msgid "File Operations"
+msgstr ""
+
+msgid "Pause All"
+msgstr ""
+
+msgid "Cancel All"
+msgstr ""
+
+msgid "Show transfer details"
+msgstr ""
+
+msgid "Undoing stopped"
+msgstr ""
+
+msgid "Empty folder"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Loading…"
+msgstr "باردەکرێت..."
+
+msgid "Columns"
+msgstr ""
+
+msgid "Main Menu"
+msgstr ""
+
+msgid "Toggle Sidebar (F9)"
+msgstr ""
+
+msgid "Show All Tabs"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Back"
+msgstr "بڕۆدواوە"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Forward"
+msgstr "بڕۆ پێشەوە"
+
+msgid "Main menu"
+msgstr ""
+
+msgid "View and sort"
+msgstr ""
+
+msgid "Search files"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "ناونیشان"
+
+msgid "Filter names in this folder"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Keyboard Shortcuts"
+msgstr "قەدبڕەکانی تەختەکلیل"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "گەڕانەوە"
+
+msgid "Sidebar"
+msgstr ""
+
+msgid "Automatic Preview"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "بوخچەی نوێ"
+
+msgid "Show hidden files"
+msgstr ""
+
+msgid "Picture previews"
+msgstr ""
+
+msgid "New window"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "قەبارە"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Type"
+msgstr "جۆر"
+
+msgid "Date modified"
+msgstr ""
+
+msgid "Reverse order"
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "Sort By"
+msgstr ""
+
+msgid "Volume mounted"
+msgstr ""
+
+msgid "Volume safe to remove"
+msgstr ""
+
+msgid "Could not change the volume mount"
+msgstr ""
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+
+msgid "Parent folders"
+msgstr ""
+
+msgid "Dismiss"
+msgstr ""
+
+msgid "New Tab (Ctrl+T)"
+msgstr ""
+
+msgid "File Manager"
+msgstr ""
+
+msgid "Browse files, archives and network shares"
+msgstr ""
+
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr ""
+
+msgid "New Window"
+msgstr ""
+
+msgid "My Computer"
+msgstr ""
+
+msgid "Connect to a network share"
+msgstr ""
+
+msgid "Enter your local account password to connect to the network share."
+msgstr ""
+
+msgid "Disconnect a managed network share"
+msgstr ""
+
+msgid "Disconnect a managed network share."
+msgstr ""
+
+msgid "Mount a local volume"
+msgstr ""
+
+msgid "Mount a local volume."
+msgstr ""
+
+msgid "Safely unmount a local volume"
+msgstr ""
+
+msgid "Safely unmount a local volume."
+msgstr ""

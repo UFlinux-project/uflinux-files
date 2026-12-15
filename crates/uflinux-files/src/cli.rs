@@ -168,7 +168,7 @@ pub fn parse(args: &[String]) -> Result<Command, Usage> {
 /// disagree about what the program accepts.
 #[must_use]
 pub const fn usage() -> &'static str {
-    "\
+    mark("\
 uflinux-files — browse files, archives and network shares
 
 Usage:
@@ -189,7 +189,7 @@ Other options:
   --new-window           open a new window instead of focusing an open one
   -h, --help             show this text
   --version              print the version
-"
+")
 }
 
 #[cfg(test)]
@@ -377,3 +377,5 @@ mod tests {
         );
     }
 }
+
+const fn mark(s: &str) -> &str { s }

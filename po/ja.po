@@ -1,0 +1,501 @@
+# Translations for uflinux-files.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-files\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid ""
+"uflinux-files — browse files, archives and network shares\n"
+"\n"
+"Usage:\n"
+"  uflinux-files [PATH|URL ...]          open a window, one tab per location\n"
+"  uflinux-files --sweep-mounts          clean up dead mounts and leftover files\n"
+"  uflinux-files --connect-at-login      mount the shares marked connect at login\n"
+"  uflinux-files --desktop-icons         draw the desktop, if no shell is drawing it\n"
+"  uflinux-files --version\n"
+"\n"
+"Options for --sweep-mounts:\n"
+"  --idle-after SECONDS   also detach shares unused for at least this long\n"
+"  --json                 report what was done as one JSON object\n"
+"\n"
+"Options for --connect-at-login:\n"
+"  --json                 report what was attempted as one JSON object\n"
+"\n"
+"Other options:\n"
+"  --new-window           open a new window instead of focusing an open one\n"
+"  -h, --help             show this text\n"
+"  --version              print the version\n"
+msgstr ""
+
+msgid "Could not read clipboard files."
+msgstr ""
+
+msgid "Cannot start a reader."
+msgstr ""
+
+msgid "Safely Unmount"
+msgstr ""
+
+msgid "Mount"
+msgstr ""
+
+msgid "Preferred Folders"
+msgstr ""
+
+msgid "Connect to Server…"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Network"
+msgstr "ネットワーク"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Storage"
+msgstr "ストレージ"
+
+msgid "Disconnect"
+msgstr "切断"
+
+msgid "Reconnect"
+msgstr ""
+
+msgid "Forget"
+msgstr ""
+
+msgid ""
+"Replace the file in the folder only if the one you are copying is newer."
+msgstr ""
+
+msgid "Server type"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Use a secure connection"
+msgstr ""
+
+msgid "Remember this password"
+msgstr ""
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connect"
+msgstr "接続"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connect to Server"
+msgstr "サーバーへ接続"
+
+msgid "The connection worker stopped. Try again."
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Format"
+msgstr "書式"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open With"
+msgstr "開くアプリを選択"
+
+msgid "No application is registered for this file."
+msgstr ""
+
+msgid "Nothing to paste."
+msgstr ""
+
+msgid "A name is needed."
+msgstr ""
+
+#, rust-format
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] ""
+
+msgid "File name"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "_Cancel"
+msgstr "キャンセル(_C)"
+
+msgid "Folder location"
+msgstr ""
+
+msgid "Search this folder"
+msgstr ""
+
+msgid "View and Sort"
+msgstr ""
+
+msgid "File _name"
+msgstr ""
+
+msgid "File type"
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Choose a different file name or folder"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name"
+msgstr "フォルダー名"
+
+msgid "Create"
+msgstr "作成(_R)"
+
+msgid "Could not create the folder"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "Enter an absolute path or a local file URI"
+msgstr ""
+
+msgid "Choose a local folder or a connected drive"
+msgstr ""
+
+msgid "No visible items"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Preview"
+msgstr "プレビュー"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Contents"
+msgstr "内容"
+
+msgid "Reading…"
+msgstr ""
+
+msgid "Play preview"
+msgstr ""
+
+msgid "This media cannot be played here."
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Properties"
+msgstr "プロパティ"
+
+msgid "Copy Location"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Parent Folder"
+msgstr "親フォルダーを開く"
+
+msgid "Permissions"
+msgstr ""
+
+msgid "Nothing could be read"
+msgstr ""
+
+msgid "Search files and apps"
+msgstr ""
+
+msgid "Where to look"
+msgstr ""
+
+msgid "Search scope"
+msgstr ""
+
+msgid "Load More"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Searching…"
+msgstr "検索中…"
+
+msgid "That search is too long to send."
+msgstr ""
+
+msgid "No matches"
+msgstr ""
+
+msgid "Search is not running. Start uflinux-searchd, or log out and in again."
+msgstr ""
+
+msgid "Search took too long to answer. Try again."
+msgstr ""
+
+msgid "The index is being rebuilt. Try again in a moment."
+msgstr ""
+
+msgid "There are too many matches to show at once. Narrow the search."
+msgstr ""
+
+msgid "The search index rejected this query."
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "ファイル"
+
+msgid "Cancel transfer"
+msgstr ""
+
+msgid "Transfer speed over time, newest on the right"
+msgstr ""
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Items left"
+msgstr ""
+
+msgid "Time left"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "From"
+msgstr "開始"
+
+# Matched against installed GNOME translation catalogs.
+msgid "To"
+msgstr "終了"
+
+msgid "Fewer Details"
+msgstr ""
+
+msgid "More Details"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume"
+msgstr "再開"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Transfer speed"
+msgstr ""
+
+msgid "Measuring speed…"
+msgstr ""
+
+msgid "100% complete"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancelled"
+msgstr "キャンセルしました"
+
+msgid "Partially completed"
+msgstr ""
+
+msgid "Transfer failed"
+msgstr ""
+
+msgid "Cancelling…"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Paused"
+msgstr "一時停止"
+
+msgid "Preparing…"
+msgstr ""
+
+#, rust-format
+msgid "Paused · {percent}% complete"
+msgstr ""
+
+#, rust-format
+msgid "{percent}% complete"
+msgstr ""
+
+#, rust-format
+msgid "Paused · {written} written"
+msgstr ""
+
+#, rust-format
+msgid "{written} so far"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "File Operations"
+msgstr "ファイルの操作"
+
+msgid "Pause All"
+msgstr ""
+
+msgid "Cancel All"
+msgstr ""
+
+msgid "Show transfer details"
+msgstr ""
+
+msgid "Undoing stopped"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Empty folder"
+msgstr "空のフォルダー"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Loading…"
+msgstr "読み込み中…"
+
+msgid "Columns"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Main Menu"
+msgstr "メインメニュー"
+
+msgid "Toggle Sidebar (F9)"
+msgstr ""
+
+msgid "Show All Tabs"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Back"
+msgstr "戻る"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Forward"
+msgstr "進む"
+
+msgid "Main menu"
+msgstr ""
+
+msgid "View and sort"
+msgstr ""
+
+msgid "Search files"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "アドレス"
+
+msgid "Filter names in this folder"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Keyboard Shortcuts"
+msgstr "キーボードショートカット"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "元に戻す"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sidebar"
+msgstr "サイドバー"
+
+msgid "Automatic Preview"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "新しいフォルダー"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show hidden files"
+msgstr "隠しファイルを表示する"
+
+msgid "Picture previews"
+msgstr ""
+
+msgid "New window"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Type"
+msgstr ""
+
+msgid "Date modified"
+msgstr ""
+
+msgid "Reverse order"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "View"
+msgstr "ビュー"
+
+msgid "Sort By"
+msgstr ""
+
+msgid "Volume mounted"
+msgstr ""
+
+msgid "Volume safe to remove"
+msgstr ""
+
+msgid "Could not change the volume mount"
+msgstr ""
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+
+msgid "Parent folders"
+msgstr ""
+
+# Matched against installed GNOME translation catalogs.
+msgid "Dismiss"
+msgstr "消す"
+
+msgid "New Tab (Ctrl+T)"
+msgstr ""
+
+msgid "File Manager"
+msgstr ""
+
+msgid "Browse files, archives and network shares"
+msgstr ""
+
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr ""
+
+msgid "New Window"
+msgstr ""
+
+msgid "My Computer"
+msgstr ""
+
+msgid "Connect to a network share"
+msgstr ""
+
+msgid "Enter your local account password to connect to the network share."
+msgstr ""
+
+msgid "Disconnect a managed network share"
+msgstr ""
+
+msgid "Disconnect a managed network share."
+msgstr ""
+
+msgid "Mount a local volume"
+msgstr ""
+
+msgid "Mount a local volume."
+msgstr ""
+
+msgid "Safely unmount a local volume"
+msgstr ""
+
+msgid "Safely unmount a local volume."
+msgstr ""

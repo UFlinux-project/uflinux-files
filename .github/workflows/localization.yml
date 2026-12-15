@@ -1,0 +1,19 @@
+name: Localization
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  catalogs:
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    steps:
+      - run: dnf -qy install git make gettext python3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Extract and validate translations
+        working-directory: po
+        run: |
+          set -eu
+          make pot
+          make check
+          make install DESTDIR="$RUNNER_TEMP/stage"
+          git diff --exit-code -- '*.pot'

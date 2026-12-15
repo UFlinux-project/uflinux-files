@@ -76,7 +76,7 @@ impl Deck {
         bar.set_autohide(true);
         let plus = gtk::Button::from_icon_name("tab-new-symbolic");
         plus.set_action_name(Some("win.new-tab"));
-        plus.set_tooltip_text(Some("New Tab (Ctrl+T)"));
+        plus.set_tooltip_text(Some(&crate::tr("New Tab (Ctrl+T)")));
         plus.add_css_class("flat");
         bar.set_end_action_widget(Some(&plus));
         let overview = adw::TabOverview::new();

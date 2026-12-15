@@ -67,14 +67,14 @@ impl Indicator {
             .build();
         let body = gtk::Box::new(gtk::Orientation::Vertical, 8);
         body.set_width_request(356);
-        let heading = gtk::Label::new(Some("File Operations"));
+        let heading = gtk::Label::new(Some(&crate::tr("File Operations")));
         heading.add_css_class("heading");
         body.append(&heading);
         body.append(&scroll);
         let group = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         group.set_homogeneous(true);
-        let pause_all = gtk::Button::with_label("Pause All");
-        let cancel_all = gtk::Button::with_label("Cancel All");
+        let pause_all = gtk::Button::with_label(&crate::tr("Pause All"));
+        let cancel_all = gtk::Button::with_label(&crate::tr("Cancel All"));
         cancel_all.add_css_class("destructive-action");
         pause_all.connect_clicked(|_| control_all(false));
         cancel_all.connect_clicked(|_| control_all(true));
@@ -219,7 +219,7 @@ impl Row {
         let details = gtk::Button::builder()
             .child(&body)
             .hexpand(true)
-            .tooltip_text("Show transfer details")
+            .tooltip_text(crate::tr("Show transfer details"))
             .build();
         let weak = menu.downgrade();
         details.connect_clicked(move |_| {
@@ -231,7 +231,7 @@ impl Row {
         let pause = gtk::Button::new();
         pause.connect_clicked(move |_| control(id, false));
         let cancel = gtk::Button::from_icon_name("process-stop-symbolic");
-        cancel.set_tooltip_text(Some("Cancel"));
+        cancel.set_tooltip_text(Some(&crate::tr("Cancel")));
         cancel.connect_clicked(move |_| control(id, true));
         for b in [&details, &pause, &cancel] {
             b.add_css_class("flat");

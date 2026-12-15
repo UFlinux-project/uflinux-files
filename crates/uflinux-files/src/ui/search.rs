@@ -185,7 +185,7 @@ impl Search {
         let bar = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         bar.set_visible(false);
         let entry = gtk::SearchEntry::new();
-        entry.set_placeholder_text(Some("Search files and apps"));
+        entry.set_placeholder_text(Some(&crate::tr("Search files and apps")));
         entry.set_hexpand(true);
         entry.set_width_chars(12);
         entry.set_max_width_chars(12);
@@ -194,7 +194,7 @@ impl Search {
         // says what it is for once the popup is open, and Adwaita draws the
         // popup's rows, the tick and the radius.
         let target = adw::ComboRow::builder()
-            .title("Where to look")
+            .title(crate::tr("Where to look"))
             .model(&gtk::StringList::new(&[
                 "Folder and Subfolders",
                 "Home",
@@ -222,11 +222,11 @@ impl Search {
             .build();
         let options = gtk::MenuButton::builder()
             .icon_name("view-more-symbolic")
-            .tooltip_text("Search scope")
+            .tooltip_text(crate::tr("Search scope"))
             .popover(&scope_popover)
             .build();
         bar.append(&options);
-        let more = gtk::Button::with_label("Load More");
+        let more = gtk::Button::with_label(&crate::tr("Load More"));
         more.set_visible(false);
         more.add_css_class("flat");
 
@@ -440,7 +440,7 @@ fn run_page(inner: &Rc<Inner>) {
         Request::SearchApps { page, .. } => *page = inner.page.get(),
         _ => {}
     }
-    inner.status.set_text("Searching…");
+    inner.status.set_text(&crate::tr("Searching…"));
     dispatch(inner, request, next_generation(inner));
 }
 
@@ -523,7 +523,7 @@ fn send(inner: &Rc<Inner>) {
         deliver(
             inner,
             generation,
-            Outcome::Failed("That search is too long to send.".to_string()),
+            Outcome::Failed(crate::tr("That search is too long to send.")),
         );
         return;
     }
@@ -744,7 +744,7 @@ fn scope_for(target: Target, here: Option<&str>) -> Option<String> {
 fn status_for(reply: &SearchReply) -> String {
     let shown = reply.hits.len();
     let mut text = if reply.total == 0 {
-        "No matches".to_string()
+        crate::tr("No matches")
     } else if reply.total > shown {
         format!("Showing {shown} of {} matches", reply.total)
     } else {
@@ -888,16 +888,16 @@ fn message_for(error: &glib::Error) -> String {
     };
     match name.as_str() {
         SERVICE_UNKNOWN | NAME_HAS_NO_OWNER => {
-            "Search is not running. Start uflinux-searchd, or log out and in again.".to_string()
+            crate::tr("Search is not running. Start uflinux-searchd, or log out and in again.")
         }
-        NO_REPLY | TIMED_OUT => "Search took too long to answer. Try again.".to_string(),
+        NO_REPLY | TIMED_OUT => crate::tr("Search took too long to answer. Try again."),
         other if other == errors::UNAVAILABLE => {
-            "The index is being rebuilt. Try again in a moment.".to_string()
+            crate::tr("The index is being rebuilt. Try again in a moment.")
         }
         other if other == errors::TOO_LARGE => {
-            "There are too many matches to show at once. Narrow the search.".to_string()
+            crate::tr("There are too many matches to show at once. Narrow the search.")
         }
-        other if other == errors::INVALID => "The search index rejected this query.".to_string(),
+        other if other == errors::INVALID => crate::tr("The search index rejected this query."),
         other => format!("Search is not available: {other}"),
     }
 }

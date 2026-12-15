@@ -766,7 +766,7 @@ fn start(inner: &Rc<Inner>, pane: &Pane) {
     if spawned.is_err() {
         // Out of threads. The pane says so rather than staying empty quietly.
         pane.waiting.borrow_mut().take();
-        pane.scroll.set_tooltip_text(Some("Cannot start a reader."));
+        pane.scroll.set_tooltip_text(Some(&crate::tr("Cannot start a reader.")));
     }
 }
 

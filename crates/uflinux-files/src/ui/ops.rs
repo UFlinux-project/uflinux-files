@@ -1285,7 +1285,7 @@ pub fn paste(handle: &Handle, jobs: &Jobs, plan: Plan, transfer: Transfer) {
     } = resolve(plan, |_| Choose::Rename);
     if steps.is_empty() {
         let message = if skipped.is_empty() {
-            "Nothing to paste.".to_string()
+            crate::tr("Nothing to paste.")
         } else {
             skipped.join("; ")
         };
@@ -1937,7 +1937,7 @@ fn compose_checked(
     let page = adw::PreferencesPage::new();
     page.add(&group);
 
-    let cancel = gtk::Button::with_label("Cancel");
+    let cancel = gtk::Button::with_label(&crate::tr("Cancel"));
     cancel.set_widget_name("ufm-prompt-cancel");
     let ok = gtk::Button::with_mnemonic(ok_label);
     ok.set_widget_name("ufm-prompt-ok");
@@ -2031,7 +2031,7 @@ fn compose_checked(
         move |_| {
             let text = entry.text().trim().to_string();
             if text.is_empty() {
-                status.set_label("A name is needed.");
+                status.set_label(&crate::tr("A name is needed."));
                 status.set_visible(true);
                 return;
             }
@@ -2059,11 +2059,13 @@ fn compose_checked(
 
 /// `N items`, spelled out for one.
 pub(crate) fn count(n: usize) -> String {
-    if n == 1 {
-        "1 item".to_string()
-    } else {
-        format!("{n} items")
-    }
+    let template = gettextrs::dngettext(
+        "uflinux-files",
+        "{count} item",
+        "{count} items",
+        u32::try_from(n).unwrap_or(u32::MAX),
+    );
+    template.replace("{count}", &ufm_core::regional::number(n as f64, 0))
 }
 
 /// Put what happened in front of what went wrong, for the banner.

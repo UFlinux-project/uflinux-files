@@ -590,7 +590,7 @@ fn mode_stack(
     view_page.set_title(Some(shown.label()));
     view_page.set_icon_name(Some(shown.icon_name()));
     let columns_page = modes.add_named(columns.widget(), Some("columns"));
-    columns_page.set_title(Some("Columns"));
+    columns_page.set_title(Some(&crate::tr("Columns")));
     columns_page.set_icon_name(Some("view-dual-symbolic"));
     let computer_page = modes.add_named(computer.widget(), Some("computer"));
     computer_page.set_visible(false);
@@ -626,7 +626,7 @@ fn retitle_view_page(ctx: &Ctx) {
         return;
     };
     let page = ctx.modes.page(view.widget());
-    page.set_title(Some(mode.label()));
+    page.set_title(Some(&crate::tr(mode.label())));
     page.set_icon_name(Some(mode.icon_name()));
 }
 
@@ -858,12 +858,12 @@ fn build_content(ctx: &Ctx, panel: &Panel, deck: &Rc<Deck>) {
     let split = &ctx.sidebar_split;
     let nav = adw::ToolbarView::new();
     let bar = adw::HeaderBar::new();
-    bar.set_title_widget(Some(&adw::WindowTitle::new("Files", "")));
+    bar.set_title_widget(Some(&adw::WindowTitle::new(&crate::tr("Files"), "")));
     bar.pack_end(
         &gtk::MenuButton::builder()
             .icon_name("view-more-symbolic")
             .menu_model(&menu())
-            .tooltip_text("Main Menu")
+            .tooltip_text(crate::tr("Main Menu"))
             .build(),
     );
     nav.add_top_bar(&bar);
@@ -2596,24 +2596,24 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
     let controls = gtk::Box::new(gtk::Orientation::Horizontal, 6);
     let sidebar = gtk::Button::from_icon_name("sidebar-show-symbolic");
     sidebar.set_action_name(Some("win.sidebar"));
-    sidebar.set_tooltip_text(Some("Toggle Sidebar (F9)"));
+    sidebar.set_tooltip_text(Some(&crate::tr("Toggle Sidebar (F9)")));
 
     if let Some(deck) = ctx.deck.upgrade() {
         let tabs = adw::TabButton::new();
         tabs.set_view(Some(&deck.tabs));
         tabs.set_action_name(Some("win.overview"));
-        tabs.set_tooltip_text(Some("Show All Tabs"));
+        tabs.set_tooltip_text(Some(&crate::tr("Show All Tabs")));
         controls.prepend(&tabs);
     }
     bar.set_show_end_title_buttons(true);
     for (name, icon, tip) in [
-        ("back", "go-previous-symbolic", "Back"),
-        ("forward", "go-next-symbolic", "Forward"),
+        ("back", "go-previous-symbolic", mark("Back")),
+        ("forward", "go-next-symbolic", mark("Forward")),
     ] {
         let button = gtk::Button::from_icon_name(icon);
         button.set_action_name(Some(&format!("win.{name}")));
-        button.set_tooltip_text(Some(tip));
-        button.update_property(&[gtk::accessible::Property::Label(tip)]);
+        button.set_tooltip_text(Some(&crate::tr(tip)));
+        button.update_property(&[gtk::accessible::Property::Label(&crate::tr(tip))]);
         bar.pack_start(&button);
     }
 
@@ -2621,9 +2621,9 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
     let main_menu = gtk::MenuButton::builder()
         .icon_name("view-more-symbolic")
         .menu_model(&menu())
-        .tooltip_text("Main menu")
+        .tooltip_text(crate::tr("Main menu"))
         .build();
-    main_menu.update_property(&[gtk::accessible::Property::Label("Main menu")]);
+    main_menu.update_property(&[gtk::accessible::Property::Label(&crate::tr("Main menu"))]);
     ctx.sidebar_split
         .bind_property("show-sidebar", &main_menu, "visible")
         .invert_boolean()
@@ -2635,19 +2635,19 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
     let view_menu = gtk::MenuButton::builder()
         .icon_name("view-sort-ascending-symbolic")
         .menu_model(&view_menu())
-        .tooltip_text("View and sort")
+        .tooltip_text(crate::tr("View and sort"))
         .build();
-    view_menu.update_property(&[gtk::accessible::Property::Label("View and sort")]);
+    view_menu.update_property(&[gtk::accessible::Property::Label(&crate::tr("View and sort"))]);
     controls.prepend(&view_menu);
     let search_button = gtk::Button::from_icon_name("system-search-symbolic");
-    search_button.set_tooltip_text(Some("Search files"));
+    search_button.set_tooltip_text(Some(&crate::tr("Search files")));
     search_button.set_action_name(Some("win.find"));
     controls.prepend(&search_button);
     let entry = ctx.address.clone();
     entry.set_hexpand(true);
     entry.set_width_chars(12);
     entry.set_max_width_chars(60);
-    entry.update_property(&[gtk::accessible::Property::Label("Address")]);
+    entry.update_property(&[gtk::accessible::Property::Label(&crate::tr("Address"))]);
 
     entry.connect_activate({
         let slot = ctx.slot.downgrade();
@@ -2768,7 +2768,7 @@ fn watch_width(ctx: &Ctx, update: impl Fn(i32) + 'static) {
 /// and a folder that took a second to read does not take a second per keystroke.
 fn folder_filter(ctx: &Ctx) -> gtk::SearchEntry {
     let search = gtk::SearchEntry::new();
-    search.set_placeholder_text(Some("Filter names in this folder"));
+    search.set_placeholder_text(Some(&crate::tr("Filter names in this folder")));
     search.set_visible(false);
     search.set_width_chars(12);
     search.set_max_width_chars(12);
@@ -2828,21 +2828,21 @@ fn menu() -> gio::Menu {
     ] {
         window.append(Some(label), Some(action));
     }
-    window.append(Some("Keyboard Shortcuts"), Some("win.shortcuts"));
-    window.append(Some("Undo"), Some("win.undo"));
-    window.append(Some("Sidebar"), Some("win.sidebar"));
-    window.append(Some("Automatic Preview"), Some("win.automatic-preview"));
+    window.append(Some(&crate::tr("Keyboard Shortcuts")), Some("win.shortcuts"));
+    window.append(Some(&crate::tr("Undo")), Some("win.undo"));
+    window.append(Some(&crate::tr("Sidebar")), Some("win.sidebar"));
+    window.append(Some(&crate::tr("Automatic Preview")), Some("win.automatic-preview"));
     let create = gio::Menu::new();
-    create.append(Some("New Folder"), Some("win.new-folder"));
+    create.append(Some(&crate::tr("New Folder")), Some("win.new-folder"));
     let show = gio::Menu::new();
-    show.append(Some("Show hidden files"), Some("win.hidden"));
-    show.append(Some("Picture previews"), Some("win.thumbnails"));
+    show.append(Some(&crate::tr("Show hidden files")), Some("win.hidden"));
+    show.append(Some(&crate::tr("Picture previews")), Some("win.thumbnails"));
     let network = gio::Menu::new();
-    network.append(Some("Connect to Server…"), Some("win.connect"));
+    network.append(Some(&crate::tr("Connect to Server…")), Some("win.connect"));
     let search = gio::Menu::new();
-    search.append(Some("Filter names in this folder"), Some("win.search"));
-    search.append(Some("Search files and apps"), Some("win.find"));
-    search.append(Some("New window"), Some("win.new-window"));
+    search.append(Some(&crate::tr("Filter names in this folder")), Some("win.search"));
+    search.append(Some(&crate::tr("Search files and apps")), Some("win.find"));
+    search.append(Some(&crate::tr("New window")), Some("win.new-window"));
     menu.append_section(None, &create);
     menu.append_section(None, &window);
     menu.append_section(None, &show);
@@ -2865,22 +2865,22 @@ fn view_menu() -> gio::Menu {
     let modes = gio::Menu::new();
     for mode in [ViewMode::Grid, ViewMode::List, ViewMode::Columns] {
         modes.append(
-            Some(mode.label()),
+            Some(&crate::tr(mode.label())),
             Some(&format!("win.mode('{}')", mode_name(mode))),
         );
     }
     let sorting = gio::Menu::new();
     for (label, value) in [
-        ("Name", "name"),
-        ("Size", "size"),
-        ("Type", "type"),
-        ("Date modified", "modified"),
-        ("Reverse order", "reverse"),
+        (mark("Name"), "name"),
+        (mark("Size"), "size"),
+        (mark("Type"), "type"),
+        (mark("Date modified"), "modified"),
+        (mark("Reverse order"), "reverse"),
     ] {
-        sorting.append(Some(label), Some(&format!("win.sort('{value}')")));
+        sorting.append(Some(&crate::tr(label)), Some(&format!("win.sort('{value}')")));
     }
-    view.append_section(Some("View"), &modes);
-    view.append_section(Some("Sort By"), &sorting);
+    view.append_section(Some(&crate::tr("View")), &modes);
+    view.append_section(Some(&crate::tr("Sort By")), &sorting);
     view
 }
 
@@ -3154,12 +3154,12 @@ fn start_device_action(ctx: &Ctx, device: PathBuf, mountpoint: Option<PathBuf>, 
                 let detail = String::from_utf8_lossy(&output.stderr).trim().to_string();
                 if output.status.success() {
                     if mounting {
-                        "Volume mounted".to_string()
+                        crate::tr("Volume mounted")
                     } else {
-                        "Volume safe to remove".to_string()
+                        crate::tr("Volume safe to remove")
                     }
                 } else if detail.is_empty() {
-                    "Could not change the volume mount".to_string()
+                    crate::tr("Could not change the volume mount")
                 } else {
                     detail
                 }
@@ -3512,7 +3512,7 @@ fn view_actions(app: &gtk::Application, ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>>
                         .map(|uri| {
                             let file = gio::File::for_uri(uri);
                             let path = file.path().ok_or_else(|| {
-                                "Only local files and mounted shares can be dropped.".to_string()
+                                crate::tr("Only local files and mounted shares can be dropped.")
                             })?;
                             readers
                                 .metadata(&Location::file(path))
@@ -5098,7 +5098,7 @@ pub(super) fn breadcrumbs(crumbs: &gtk::Box, location: &Location, go: impl Fn(Lo
         }
         let overflow = gtk::MenuButton::builder()
             .icon_name("view-more-horizontal-symbolic")
-            .tooltip_text("Parent folders")
+            .tooltip_text(crate::tr("Parent folders"))
             .popover(&popup)
             .build();
         overflow.add_css_class("flat");
@@ -5156,7 +5156,7 @@ fn tint_header(ctx: &Ctx, location: &Location, remote: Option<bool>) {
 fn banner_bar() -> adw::Banner {
     let banner = adw::Banner::new("");
     banner.set_revealed(false);
-    banner.set_button_label(Some("Dismiss"));
+    banner.set_button_label(Some(&crate::tr("Dismiss")));
     banner.connect_button_clicked(|banner| banner.set_revealed(false));
     banner
 }
@@ -6260,3 +6260,5 @@ fn step_preview(ctx: &Ctx, next: bool) {
         view.step(next);
     }
 }
+
+const fn mark(text: &str) -> &str { text }

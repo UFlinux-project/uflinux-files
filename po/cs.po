@@ -1,0 +1,491 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-files\n"
+"PO-Revision-Date: 2026-12-14 12:00+0100\n"
+"Last-Translator: UFlinux contributors\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid ""
+"uflinux-files — browse files, archives and network shares\n"
+"\n"
+"Usage:\n"
+"  uflinux-files [PATH|URL ...]          open a window, one tab per location\n"
+"  uflinux-files --sweep-mounts          clean up dead mounts and leftover files\n"
+"  uflinux-files --connect-at-login      mount the shares marked connect at login\n"
+"  uflinux-files --desktop-icons         draw the desktop, if no shell is drawing it\n"
+"  uflinux-files --version\n"
+"\n"
+"Options for --sweep-mounts:\n"
+"  --idle-after SECONDS   also detach shares unused for at least this long\n"
+"  --json                 report what was done as one JSON object\n"
+"\n"
+"Options for --connect-at-login:\n"
+"  --json                 report what was attempted as one JSON object\n"
+"\n"
+"Other options:\n"
+"  --new-window           open a new window instead of focusing an open one\n"
+"  -h, --help             show this text\n"
+"  --version              print the version\n"
+msgstr ""
+"uflinux-files — procházení souborů, archivů a sdílených síťových složek\n"
+"\n"
+"Použití:\n"
+"  uflinux-files [PATH|URL ...]          otevřít každé umístění na vlastní kartě\n"
+"  uflinux-files --sweep-mounts          uklidit nefunkční připojení a zbylé soubory\n"
+"  uflinux-files --connect-at-login      připojit vybrané sdílené složky při přihlášení\n"
+"  uflinux-files --desktop-icons         vykreslit plochu, pokud ji nespravuje prostředí\n"
+"  uflinux-files --version\n"
+"\n"
+"Volby pro --sweep-mounts:\n"
+"  --idle-after SECONDS   odpojit také složky nepoužívané alespoň zadaný počet sekund\n"
+"  --json                 vypsat výsledek jako jeden objekt JSON\n"
+"\n"
+"Volby pro --connect-at-login:\n"
+"  --json                 vypsat pokusy o připojení jako jeden objekt JSON\n"
+"\n"
+"Další volby:\n"
+"  --new-window           otevřít nové okno místo přepnutí do stávajícího\n"
+"  -h, --help             zobrazit tuto nápovědu\n"
+"  --version              vypsat verzi\n"
+
+msgid "Cannot start a reader."
+msgstr "Nelze zahájit čtení."
+
+msgid "Safely Unmount"
+msgstr "Bezpečně odpojit"
+
+msgid "Mount"
+msgstr "Připojit"
+
+msgid "Preferred Folders"
+msgstr "Oblíbené složky"
+
+msgid "Connect to Server…"
+msgstr "Připojit k serveru…"
+
+msgid "Network"
+msgstr "Síť"
+
+msgid "Storage"
+msgstr "Úložiště"
+
+msgid "Disconnect"
+msgstr "Odpojit"
+
+msgid "Reconnect"
+msgstr "Znovu připojit"
+
+msgid "Forget"
+msgstr "Zapomenout"
+
+msgid ""
+"Replace the file in the folder only if the one you are copying is newer."
+msgstr ""
+"Nahradit soubor ve složce pouze tehdy, je-li kopírovaný soubor novější."
+
+msgid "Server type"
+msgstr "Typ serveru"
+
+msgid "Password"
+msgstr "Heslo"
+
+msgid "Use a secure connection"
+msgstr "Použít zabezpečené připojení"
+
+msgid "Remember this password"
+msgstr "Zapamatovat si heslo"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Connect"
+msgstr "Připojit"
+
+msgid "Connect to Server"
+msgstr "Připojit k serveru"
+
+msgid "The connection worker stopped. Try again."
+msgstr "Proces připojení se zastavil. Zkuste to znovu."
+
+msgid "Format"
+msgstr "Formát"
+
+msgid "Open With"
+msgstr "Otevřít v aplikaci"
+
+msgid "No application is registered for this file."
+msgstr "Pro tento soubor není zaregistrována žádná aplikace."
+
+msgid "A name is needed."
+msgstr "Zadejte název."
+
+msgid "File name"
+msgstr "Název souboru"
+
+msgid "_Cancel"
+msgstr "_Zrušit"
+
+msgid "Folder location"
+msgstr "Umístění složky"
+
+msgid "Search this folder"
+msgstr "Prohledat tuto složku"
+
+msgid "View and Sort"
+msgstr "Zobrazení a řazení"
+
+msgid "File _name"
+msgstr "_Název souboru"
+
+msgid "File type"
+msgstr "Typ souboru"
+
+msgid "Options"
+msgstr "Volby"
+
+msgid "Choose a different file name or folder"
+msgstr "Vyberte jiný název souboru nebo složku"
+
+msgid "Folder name"
+msgstr "Název složky"
+
+msgid "Create"
+msgstr "Vytvořit"
+
+msgid "Could not create the folder"
+msgstr "Složku se nepodařilo vytvořit"
+
+msgid "Replace"
+msgstr "Nahradit"
+
+msgid "Enter an absolute path or a local file URI"
+msgstr "Zadejte absolutní cestu nebo URI místního souboru"
+
+msgid "Choose a local folder or a connected drive"
+msgstr "Vyberte místní složku nebo připojený disk"
+
+msgid "Preview"
+msgstr "Náhled"
+
+msgid "Contents"
+msgstr "Obsah"
+
+msgid "Play preview"
+msgstr "Přehrát ukázku"
+
+msgid "Properties"
+msgstr "Vlastnosti"
+
+msgid "Copy Location"
+msgstr "Kopírovat umístění"
+
+msgid "Open Parent Folder"
+msgstr "Otevřít nadřazenou složku"
+
+msgid "Permissions"
+msgstr "Oprávnění"
+
+msgid "Search files and apps"
+msgstr "Hledat soubory a aplikace"
+
+msgid "Where to look"
+msgstr "Kde hledat"
+
+msgid "Search scope"
+msgstr "Rozsah hledání"
+
+msgid "Load More"
+msgstr "Načíst další"
+
+msgid "Searching…"
+msgstr "Hledá se…"
+
+msgid "Cancel transfer"
+msgstr "Zrušit přenos"
+
+msgid "Fewer Details"
+msgstr "Méně podrobností"
+
+msgid "File Operations"
+msgstr "Operace se soubory"
+
+msgid "Pause All"
+msgstr "Pozastavit vše"
+
+msgid "Cancel All"
+msgstr "Zrušit vše"
+
+msgid "Show transfer details"
+msgstr "Zobrazit podrobnosti přenosu"
+
+msgid "Loading…"
+msgstr "Načítá se…"
+
+msgid "Columns"
+msgstr "Sloupce"
+
+msgid "Main Menu"
+msgstr "Hlavní nabídka"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Přepnout postranní panel (F9)"
+
+msgid "Show All Tabs"
+msgstr "Zobrazit všechny karty"
+
+msgid "Main menu"
+msgstr "Hlavní nabídka"
+
+msgid "View and sort"
+msgstr "Zobrazení a řazení"
+
+msgid "Search files"
+msgstr "Hledat soubory"
+
+msgid "Address"
+msgstr "Adresa"
+
+msgid "Filter names in this folder"
+msgstr "Filtrovat názvy v této složce"
+
+msgid "Keyboard Shortcuts"
+msgstr "Klávesové zkratky"
+
+msgid "Undo"
+msgstr "Zpět"
+
+msgid "Sidebar"
+msgstr "Postranní panel"
+
+msgid "Automatic Preview"
+msgstr "Automatický náhled"
+
+msgid "New Folder"
+msgstr "Nová složka"
+
+msgid "Show hidden files"
+msgstr "Zobrazit skryté soubory"
+
+msgid "Picture previews"
+msgstr "Náhledy obrázků"
+
+msgid "New window"
+msgstr "Nové okno"
+
+msgid "Parent folders"
+msgstr "Nadřazené složky"
+
+msgid "Dismiss"
+msgstr "Zavřít"
+
+msgid "New Tab (Ctrl+T)"
+msgstr "Nová karta (Ctrl+T)"
+
+msgid "Files"
+msgstr "Soubory"
+
+msgid "File Manager"
+msgstr "Správce souborů"
+
+msgid "Browse files, archives and network shares"
+msgstr "Procházejte soubory, archivy a sdílené síťové složky"
+
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "složka;správce;procházet;disk;dokument;archiv;"
+
+msgid "New Window"
+msgstr "Nové okno"
+
+msgid "My Computer"
+msgstr "Tento počítač"
+
+msgid "Could not read clipboard files."
+msgstr "Soubory ze schránky nelze přečíst."
+
+msgid "Nothing to paste."
+msgstr "Není co vložit."
+
+msgid "No visible items"
+msgstr "Žádné viditelné položky"
+
+msgid "Nothing could be read"
+msgstr "Nic se nepodařilo přečíst"
+
+msgid "That search is too long to send."
+msgstr "Hledaný výraz je příliš dlouhý."
+
+msgid "No matches"
+msgstr "Nic nenalezeno"
+
+msgid "Search is not running. Start uflinux-searchd, or log out and in again."
+msgstr ""
+"Vyhledávání není spuštěno. Spusťte uflinux-searchd nebo se odhlaste a znovu "
+"přihlaste."
+
+msgid "Search took too long to answer. Try again."
+msgstr "Vyhledávání trvalo příliš dlouho. Zkuste to znovu."
+
+msgid "The index is being rebuilt. Try again in a moment."
+msgstr "Index se znovu vytváří. Zkuste to za chvíli."
+
+msgid "There are too many matches to show at once. Narrow the search."
+msgstr "Výsledků je příliš mnoho. Upřesněte hledání."
+
+msgid "The search index rejected this query."
+msgstr "Vyhledávací index tento dotaz odmítl."
+
+msgid "Undoing stopped"
+msgstr "Vracení změn bylo zastaveno"
+
+msgid "Empty folder"
+msgstr "Prázdná složka"
+
+msgid "Back"
+msgstr "Zpět"
+
+msgid "Forward"
+msgstr "Vpřed"
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Date modified"
+msgstr "Datum změny"
+
+msgid "Reverse order"
+msgstr "Obrátit pořadí"
+
+msgid "View"
+msgstr "Zobrazení"
+
+msgid "Sort By"
+msgstr "Seřadit podle"
+
+msgid "Volume mounted"
+msgstr "Svazek připojen"
+
+msgid "Volume safe to remove"
+msgstr "Svazek lze bezpečně odebrat"
+
+msgid "Could not change the volume mount"
+msgstr "Připojení svazku nelze změnit"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Sem lze přetáhnout pouze místní soubory a připojené sdílené složky."
+
+msgid "Connect to a network share"
+msgstr "Připojit se ke sdílené síťové složce"
+
+msgid "Enter your local account password to connect to the network share."
+msgstr ""
+"Pro připojení ke sdílené síťové složce zadejte heslo svého místního účtu."
+
+msgid "Disconnect a managed network share"
+msgstr "Odpojit spravovanou síťovou složku"
+
+msgid "Disconnect a managed network share."
+msgstr "Odpojit spravovanou síťovou složku."
+
+msgid "Mount a local volume"
+msgstr "Připojit místní svazek"
+
+msgid "Mount a local volume."
+msgstr "Připojit místní svazek."
+
+msgid "Safely unmount a local volume"
+msgstr "Bezpečně odpojit místní svazek"
+
+msgid "Safely unmount a local volume."
+msgstr "Bezpečně odpojit místní svazek."
+
+msgid "Reading…"
+msgstr "Načítání…"
+
+msgid "This media cannot be played here."
+msgstr "Tento mediální soubor zde nelze přehrát."
+
+msgid "Transfer speed over time, newest on the right"
+msgstr "Rychlost přenosu v čase, nejnovější hodnoty vpravo"
+
+msgid "Items left"
+msgstr "Zbývající položky"
+
+msgid "Time left"
+msgstr "Zbývající čas"
+
+msgid "From"
+msgstr "Odkud"
+
+msgid "To"
+msgstr "Kam"
+
+msgid "More Details"
+msgstr "Více podrobností"
+
+msgid "Resume"
+msgstr "Pokračovat"
+
+msgid "Pause"
+msgstr "Pozastavit"
+
+msgid "Transfer speed"
+msgstr "Rychlost přenosu"
+
+msgid "Measuring speed…"
+msgstr "Měří se rychlost…"
+
+msgid "100% complete"
+msgstr "100 % dokončeno"
+
+msgid "Cancelled"
+msgstr "Zrušeno"
+
+msgid "Partially completed"
+msgstr "Částečně dokončeno"
+
+msgid "Transfer failed"
+msgstr "Přenos se nezdařil"
+
+msgid "Cancelling…"
+msgstr "Ruší se…"
+
+msgid "Paused"
+msgstr "Pozastaveno"
+
+msgid "Preparing…"
+msgstr "Příprava…"
+
+#, rust-format
+msgid "Paused · {percent}% complete"
+msgstr "Pozastaveno · {percent} % dokončeno"
+
+#, rust-format
+msgid "{percent}% complete"
+msgstr "{percent} % dokončeno"
+
+#, rust-format
+msgid "Paused · {written} written"
+msgstr "Pozastaveno · zapsáno {written}"
+
+#, rust-format
+msgid "{written} so far"
+msgstr "Zatím {written}"
+
+#, rust-format
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} položka"
+msgstr[1] "{count} položky"
+msgstr[2] "{count} položek"
