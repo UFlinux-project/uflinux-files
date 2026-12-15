@@ -19,7 +19,7 @@ pub fn serve() -> io::Result<()> {
             Err(e) if e.kind() == io::ErrorKind::UnexpectedEof => return Ok(()),
             Err(e) => return Err(e),
         };
-        let response = perform(request).map_err(|e| e.to_string());
+        let response = perform(request, &Observer::new()).map_err(|e| e.to_string());
         send(&mut output, &response)?;
     }
 }
@@ -169,9 +169,8 @@ fn text(file: &mut File) -> io::Result<String> {
     Ok(value)
 }
 
-fn perform(request: Request) -> io::Result<Reply> {
-    let table = Observer::new();
-    let local = Local(&table);
+fn perform(request: Request, table: &Observer) -> io::Result<Reply> {
+    let local = Local(table);
     match request {
         Request::List(path) => {
             let dir = local.dir(&path)?;
@@ -252,10 +251,19 @@ mod tests {
     #[test]
     fn protected_edits_and_file_operations() {
         let base = tempfile::tempdir().unwrap();
+        // A chroot can have no entry for / in /proc/self/mountinfo.
+        // Use the observer's fixture API and exercise real file operations.
+        let mounts = base.path().join("mountinfo");
+        fs::write(&mounts, "1 0 8:1 / / rw - ext4 /dev/root rw\n").unwrap();
+        let table = Observer::at(&mounts);
+        let perform = |request| super::perform(request, &table);
         let dir = base.path().join("folder");
         let file = dir.join("file");
         let copy = base.path().join("copy");
         let moved = base.path().join("moved");
+        let missing = Observer::at(base.path().join("absent"));
+        let error = super::perform(Request::Create(dir.clone(), true), &missing).unwrap_err();
+        assert_eq!(error.kind(), io::ErrorKind::PermissionDenied);
         perform(Request::Create(dir.clone(), true)).unwrap();
         perform(Request::Create(file.clone(), false)).unwrap();
         perform(Request::Save(file.clone(), String::new(), "text".into())).unwrap();
