@@ -24,12 +24,10 @@ the model over D-Bus and never opens a window.
 - **Three views** of the same folder: icon grid, list with columns, and macOS
   Miller columns. Each window keeps its view mode until it closes. Sort order is remembered per
   folder.
-- **A Computer start screen** with shortcuts to Home, Recent, Starred and existing
-  XDG folders, plus cards for the system filesystem and local volumes. The Network
-  page lists configured network shares and offers a connection dialog. Device discovery runs off the UI thread. Common unencrypted local
-  volumes can be mounted through the polkit helper and safely unmounted when
-  mounted by Files. Volumes mounted elsewhere open normally; encrypted volumes
-  are shown as locked.
+- **Computer** shows Preferred Folders and local volumes. The grid and folder
+  views use bundled Papirus artwork for XDG folders, with symbolic icons in
+  the sidebar. Right-click a folder or its background and choose **Open in
+  Terminal** to start Ptyxis there. Device discovery runs off the UI thread.
 - **Tabs and windows**. Files opens on Computer by default. Ctrl+T opens the
   current location in a new tab. Ctrl+W closes the active tab and closes the
   window when it was the last tab. Ctrl+Shift+T restores a closed tab with its
@@ -66,7 +64,8 @@ the model over D-Bus and never opens a window.
 - **Network shares as folders**: SMB, NFS, SFTP, WebDAV and FTP are *mounted*
   rather than spoken, under `$XDG_RUNTIME_DIR/ufm`, so every view, thumbnail and
   file operation works on them. Right-click a share to disconnect, reconnect
-  or forget it. Every manual NFS or SMB connection asks for your local account
+  or forget it. Disconnect keeps the saved row and login for Reconnect. Forget
+  removes both. Every manual NFS or SMB connection asks for your local account
   password through UFlinux Desktop. Saved SMB credentials are separate.
   Disconnecting your managed share needs no extra password. Login skips
   connections that need approval. Use Network to reconnect them.
@@ -131,9 +130,9 @@ the model over D-Bus and never opens a window.
   with an empty dialog. It works on a member of an archive too: the one member is
   written out to a cache that forgets what is a week old, and the program is handed
   that.
-- **Live preview**. Selecting a file or folder opens the inspector when
-  there is room. Turn off **Automatic Preview** in the three-dot menu to
-  open it manually. Space toggles the inspector, including as an overlay
+- **Live preview**. Space toggles the inspector. Turn on **Automatic Preview**
+  in the three-dot menu to show it on selection when there is room. Automatic
+  preview starts off. You can also use Space to open an overlay
   in narrow windows. The picker shares this setting. Ctrl+Space expands a selection and the arrow keys move between
   files. Pictures and text load after selection settles. A folder shows a
   short sample of visible names. Selecting several items shows the count and
@@ -241,14 +240,12 @@ hidden files, navigation, thumbnails, archive browsing, Computer and Trash.
 Missing training tools, empty profiles and failed final executable checks fail the
 build. Plain `cargo build --release` remains available for development.
 
-At runtime, everything optional is named in the user's language when it is
-missing rather than failing quietly: `7z` for 7z archives, `cifs-utils` and
-`nfs-utils` for those two protocols, `sshfs-fuse`, `rclone` or `davfs2` for the
-rest.
+Network mounts use `cifs-utils`, `nfs-utils`, `sshfs`, `fuse3` and `rclone`.
+See [Network filesystems](docs/mounts.md) for authentication and permissions.
 
 ## License
 
-GPL-3.0-only. See `LICENSE`, and `docs/architecture.md` for the reasoning behind
+GPL-3.0-only. See [Papirus credits](data/papirus/NOTICE), `LICENSE`, and `docs/architecture.md` for the reasoning behind
 the structure above.
 
 ## Navigation and removable drives
@@ -266,7 +263,14 @@ Truncated names show their complete text in a hover tooltip.
 Physical volumes appear below ordinary sidebar places, with capacity and usage
 when available. Supported unencrypted USB volumes mount automatically while Files
 is running, including volumes present at startup, without replacing the current
-folder. Failed or cancelled attempts can be retried by clicking the volume.
+folder. Click a volume to retry a cancelled or failed mount.
+
+Click a writable blank volume to open the GNOME Disks format dialog.
+**Format…** is also available on eligible writable removable volumes. Files
+excludes system disks and leaves confirmation and formatting to GNOME Disks.
+**Eject** unmounts the drive’s volumes before ejecting or powering down the
+drive. A busy volume stops the operation. **Unmount** detaches an individual
+volume mounted by Files.
 Mount support requires the `uflinux-files-mount-helper` package, installed with
 Files. Routine operations finish quietly. Ctrl+Z remains available for undo.
 Errors appear in the window. A copy or move of at least 256 MiB sends a single

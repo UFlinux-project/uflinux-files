@@ -104,6 +104,12 @@ impl Row {
         if entry.flags.contains(EntryFlags::BROKEN) {
             return "image-missing".to_string();
         }
+        if entry.kind.is_dir()
+            && let Some(path) = entry.location.as_path()
+            && let Some(name) = super::folders::name(path)
+        {
+            return name.to_owned();
+        }
         entry.kind.icon_name().to_string()
     }
 

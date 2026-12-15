@@ -563,7 +563,7 @@ impl Inspector {
         self.automatic
             .state()
             .and_then(|v| v.get::<bool>())
-            .unwrap_or(true)
+            .unwrap_or(false)
     }
 
     pub(super) fn expand(

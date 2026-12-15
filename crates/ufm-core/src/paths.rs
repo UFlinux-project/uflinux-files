@@ -171,6 +171,13 @@ pub fn uid() -> u32 {
     unsafe { libc::geteuid() }
 }
 
+#[must_use]
+#[allow(unsafe_code)]
+pub fn gid() -> u32 {
+    // SAFETY: getegid takes no arguments.
+    unsafe { libc::getegid() }
+}
+
 fn xdg(var: &str, fallback: &str) -> PathBuf {
     match std::env::var_os(var) {
         Some(v) => {

@@ -399,7 +399,7 @@ fn writable(meta: &std::fs::Metadata) -> bool {
     if meta.uid() == uid {
         return mode & 0o0200 != 0;
     }
-    if meta.gid() == gid() {
+    if meta.gid() == paths::gid() || supplementary_group(meta.gid()) {
         return mode & 0o0020 != 0;
     }
     mode & 0o0002 != 0
@@ -407,9 +407,22 @@ fn writable(meta: &std::fs::Metadata) -> bool {
 
 #[must_use]
 #[allow(unsafe_code)]
-fn gid() -> u32 {
-    // SAFETY: getegid takes no arguments and is always valid.
-    unsafe { libc::getegid() }
+fn supplementary_group(group: u32) -> bool {
+    static GROUPS: std::sync::OnceLock<Vec<u32>> = std::sync::OnceLock::new();
+    GROUPS
+        .get_or_init(|| {
+            // SAFETY: the initial call queries the size, then getgroups writes at
+            // most that many gids into the allocated buffer.
+            let count = unsafe { libc::getgroups(0, std::ptr::null_mut()) };
+            if count <= 0 {
+                return Vec::new();
+            }
+            let mut groups = vec![0; count as usize];
+            let n = unsafe { libc::getgroups(count, groups.as_mut_ptr()) };
+            groups.truncate(n.max(0) as usize);
+            groups
+        })
+        .contains(&group)
 }
 
 #[must_use]

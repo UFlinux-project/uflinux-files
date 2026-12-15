@@ -1,5 +1,13 @@
 name: Localization
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      require_complete:
+        description: Require full translation coverage in every supported locale
+        type: boolean
+        default: true
 permissions:
   contents: read
 jobs:
@@ -16,4 +24,8 @@ jobs:
           make pot
           make check
           make install DESTDIR="$RUNNER_TEMP/stage"
-          git diff --exit-code -- '*.pot'
+          git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code -- '*.pot'
+      - name: Require complete staged catalogs
+        if: inputs.require_complete
+        working-directory: po
+        run: sh check-coverage.sh "$RUNNER_TEMP/stage/usr/share/locale" uflinux-files

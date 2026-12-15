@@ -201,3 +201,13 @@ fn tr(message: &str) -> String {
     if message.is_empty() { return String::new(); }
     gettextrs::dgettext("uflinux-files", message)
 }
+
+fn trn(singular: &str, plural: &str, count: usize) -> String {
+    let template = gettextrs::dngettext(
+        "uflinux-files",
+        singular,
+        plural,
+        u32::try_from(count).unwrap_or(u32::MAX),
+    );
+    template.replace("{count}", &ufm_core::regional::number(count as f64, 0))
+}

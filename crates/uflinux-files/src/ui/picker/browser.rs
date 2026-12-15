@@ -42,6 +42,7 @@ impl Picker {
                         usage: "Connected".into(),
                         state: None,
                         can_open: true,
+                        volume: None,
                         can_disconnect: false,
                     });
                 }
@@ -63,6 +64,7 @@ impl Picker {
             for card in &cards {
                 if let CardId::Device { path, mountpoint } = &card.id {
                     places.push(Place::Device {
+                        volume: None,
                         path: path.clone(),
                         mountpoint: mountpoint.clone(),
                         label: card.label.clone(),
@@ -139,7 +141,7 @@ impl Picker {
         self.error.set_visible(false);
         self.entries.borrow_mut().clear();
         self.view.set_entries(Vec::new());
-        self.view.set_status(Some("Loading…"));
+        self.view.set_status(Some(&crate::tr("Loading…")));
         self.update_accept();
         self.read.set(None);
         let computer = location == Location::computer();
@@ -274,7 +276,7 @@ impl Picker {
                 self.read.set(None);
                 self.loading.set(false);
                 self.view.set_entries(Vec::new());
-                self.view.set_status(Some("Folder unavailable"));
+                self.view.set_status(Some(&crate::tr("Folder unavailable")));
                 self.error.set_label(&message);
                 self.error.set_visible(true);
                 self.update_accept();
@@ -331,7 +333,7 @@ impl Picker {
         self.loading.set(true);
         self.update_accept();
         self.view.set_entries(Vec::new());
-        self.view.set_status(Some("Loading…"));
+        self.view.set_status(Some(&crate::tr("Loading…")));
         let mut offset = 0;
         let weak = Rc::downgrade(self);
         let id = glib::idle_add_local(move || {

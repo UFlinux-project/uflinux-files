@@ -8,23 +8,14 @@
 //! Two privilege levels are involved, and the split follows what UFLinux
 //! actually ships:
 //!
-//! * SMB (`cifs`) and NFS need `mount(2)`, which needs root. UFLinux has no
-//!   `udisks2`; it does have polkit with a session agent registered by
-//!   `uflinux-desktop`, and an established precedent in the
-//!   `org.uflinux.Settings.System1` D-Bus helper, which accepts "no shell
-//!   commands or arbitrary paths". So these go through a small privileged helper
-//!   invoked with `pkexec`, with a polkit action of our own. `doas` is not an
-//!   option from a GUI: it reads its password from `/dev/tty`.
-//! * SFTP, WebDAV and FTP are FUSE and need no privilege at all — `sshfs`,
-//!   `mount.davfs` (which ships setuid) and `rclone mount` each mount into a
-//!   directory the user owns.
+//! * SMB and NFS go through a dedicated polkit helper.
+//! * SFTP, WebDAV and FTP use SSHFS or rclone in the user's session.
 //!
 //! Everything here is about *planning* a mount: [`backend`] turns a [`Share`]
 //! into the exact argv to run, [`table`] remembers the intent, and [`monitor`]
 //! reports whether the kernel still agrees. No mount is attempted in this crate's
 //! tests, which is also why the argv is asserted rather than the mount point.
-//! Credentials travel on stdin, never in argv, where `/proc/<pid>/cmdline` would
-//! show them to any user on the machine.
+//! Passwords are excluded from command-line arguments.
 
 #![deny(unsafe_code)]
 #![forbid(unsafe_code)]

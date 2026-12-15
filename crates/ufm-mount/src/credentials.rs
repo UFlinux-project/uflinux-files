@@ -196,15 +196,25 @@ impl FileStore {
     fn load(&self) -> Result<File> {
         // `File` has no `Serialize`, so read the text and parse it here rather
         // than through `read_json`, which needs both halves.
-        let file = match std::fs::read_to_string(&self.path) {
+        let file = match protected_contents(&self.path, ufm_core::paths::uid()) {
             Ok(text) if text.trim().is_empty() => Ok(File::default()),
             Ok(text) => serde_json::from_str(&text)
                 .map_err(|e| Error::Config(format!("{}: {e}", self.path.display()))),
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(File::default()),
-            Err(e) => Err(e.into()),
+            Err(e) => Err(Error::Config(format!("{}: {e}", self.path.display()))),
         }?;
         file.check_version(&self.path)?;
         Ok(file)
+    }
+
+    /// One local read for a whole sidebar, retaining no password material.
+    pub fn saved_addresses(&self) -> std::collections::BTreeSet<String> {
+        self.load()
+            .unwrap_or_default()
+            .shares
+            .into_iter()
+            .filter_map(|(address, record)| (!record.password.is_empty()).then_some(address))
+            .collect()
     }
 
     fn save(&self, file: &File) -> Result<()> {
@@ -324,23 +334,38 @@ pub fn read_protected(path: &Path) -> Result<String> {
 /// most there — a root process trusting a world-readable password file would
 /// let any user plant one.
 pub fn read_protected_by(path: &Path, owner: u32) -> Result<String> {
-    let meta = std::fs::metadata(path)?;
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::{MetadataExt, PermissionsExt};
-        if meta.uid() != owner || meta.permissions().mode() & 0o077 != 0 {
-            return Err(Error::Mount(format!(
-                "{} must be owned by you and not readable by anyone else",
-                path.display()
-            )));
-        }
-    }
-    let text = std::fs::read_to_string(path)?;
+    let text = protected_contents(path, owner)?;
     Ok(text
         .lines()
         .find(|l| !l.trim().is_empty())
         .unwrap_or("")
         .to_owned())
+}
+
+/// Inspect and read the same descriptor. Never follow a symlink or block on a FIFO.
+pub fn protected_contents(path: &Path, owner: u32) -> std::io::Result<String> {
+    use std::io::{Error, ErrorKind, Read};
+    use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
+    let file = std::fs::File::options()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+        .open(path)?;
+    let meta = file.metadata()?;
+    if !meta.is_file() || meta.uid() != owner || meta.mode() & 0o077 != 0 {
+        return Err(Error::new(
+            ErrorKind::PermissionDenied,
+            format!(
+                "{} must be owned by you and not readable by anyone else",
+                path.display()
+            ),
+        ));
+    }
+    let mut text = String::new();
+    file.take(1024 * 1024 + 1).read_to_string(&mut text)?;
+    if text.len() > 1024 * 1024 {
+        return Err(ErrorKind::InvalidData.into());
+    }
+    Ok(text)
 }
 
 /// Whether the store can be used at all. A missing file is fine — it just means
@@ -395,6 +420,24 @@ mod tests {
         let secret = Secret::from("abc");
         let moved = secret.into_string();
         assert_eq!(moved, "abc");
+    }
+
+    #[test]
+    fn saved_credentials_reject_symlinks_and_group_access() {
+        use std::os::unix::fs::PermissionsExt;
+        let temp = tempfile::tempdir().unwrap();
+        let store = FileStore::at(temp.path().join("credentials.json"));
+        let share = share("davs://ada@host/files");
+        store
+            .put(&share, Some("ada"), Some(Secret::from("sample")))
+            .unwrap();
+        assert!(store.saved_addresses().contains(&share.display()));
+        let link = temp.path().join("link");
+        std::os::unix::fs::symlink(store.path(), &link).unwrap();
+        assert!(FileStore::at(link).get(&share).is_none());
+        std::fs::set_permissions(store.path(), std::fs::Permissions::from_mode(0o640)).unwrap();
+        assert!(store.get(&share).is_none());
+        assert!(store.saved_addresses().is_empty());
     }
 
     #[test]

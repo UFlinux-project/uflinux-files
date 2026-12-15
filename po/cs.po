@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-files\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-14 12:00+0100\n"
 "Last-Translator: UFlinux contributors\n"
 "Language-Team: cs\n"
@@ -16,9 +17,12 @@ msgid ""
 "\n"
 "Usage:\n"
 "  uflinux-files [PATH|URL ...]          open a window, one tab per location\n"
-"  uflinux-files --sweep-mounts          clean up dead mounts and leftover files\n"
-"  uflinux-files --connect-at-login      mount the shares marked connect at login\n"
-"  uflinux-files --desktop-icons         draw the desktop, if no shell is drawing it\n"
+"  uflinux-files --sweep-mounts          clean up dead mounts and leftover "
+"files\n"
+"  uflinux-files --connect-at-login      mount the shares marked connect at "
+"login\n"
+"  uflinux-files --desktop-icons         draw the desktop, if no shell is "
+"drawing it\n"
 "  uflinux-files --version\n"
 "\n"
 "Options for --sweep-mounts:\n"
@@ -36,14 +40,19 @@ msgstr ""
 "uflinux-files — procházení souborů, archivů a sdílených síťových složek\n"
 "\n"
 "Použití:\n"
-"  uflinux-files [PATH|URL ...]          otevřít každé umístění na vlastní kartě\n"
-"  uflinux-files --sweep-mounts          uklidit nefunkční připojení a zbylé soubory\n"
-"  uflinux-files --connect-at-login      připojit vybrané sdílené složky při přihlášení\n"
-"  uflinux-files --desktop-icons         vykreslit plochu, pokud ji nespravuje prostředí\n"
+"  uflinux-files [PATH|URL ...]          otevřít každé umístění na vlastní "
+"kartě\n"
+"  uflinux-files --sweep-mounts          uklidit nefunkční připojení a zbylé "
+"soubory\n"
+"  uflinux-files --connect-at-login      připojit vybrané sdílené složky při "
+"přihlášení\n"
+"  uflinux-files --desktop-icons         vykreslit plochu, pokud ji "
+"nespravuje prostředí\n"
 "  uflinux-files --version\n"
 "\n"
 "Volby pro --sweep-mounts:\n"
-"  --idle-after SECONDS   odpojit také složky nepoužívané alespoň zadaný počet sekund\n"
+"  --idle-after SECONDS   odpojit také složky nepoužívané alespoň zadaný "
+"počet sekund\n"
 "  --json                 vypsat výsledek jako jeden objekt JSON\n"
 "\n"
 "Volby pro --connect-at-login:\n"
@@ -54,11 +63,103 @@ msgstr ""
 "  -h, --help             zobrazit tuto nápovědu\n"
 "  --version              vypsat verzi\n"
 
+msgid "The desktop session bus is unavailable. Sign in again."
+msgstr "Sběrnice relace není dostupná. Přihlaste se znovu."
+
+msgid ""
+"The desktop authentication agent is unavailable. Check that UFlinux Desktop "
+"is running and try again."
+msgstr ""
+"Agent pro ověřování není dostupný. Zkontrolujte, zda běží prostředí UFlinux, "
+"a zkuste to znovu."
+
+msgid "Another network operation is in progress. Try again shortly."
+msgstr "Probíhá jiná síťová operace. Zkuste to za chvíli znovu."
+
+#, rust-format
+msgid "{share} is already mounted. Disconnect it first."
+msgstr "Sdílení {share} je již připojeno. Nejprve je odpojte."
+
+msgid "That share is not connected."
+msgstr "Toto sdílení není připojeno."
+
+#, rust-format
+msgid "{share} is disconnected."
+msgstr "Sdílení {share} je odpojeno."
+
+#, rust-format
+msgid "{share} is still mounted because it is in use."
+msgstr "Sdílení {share} je stále připojeno, protože se používá."
+
+msgid "That share is no longer listed."
+msgstr "Toto sdílení již není v seznamu."
+
+#, rust-format
+msgid "{share} was already connected."
+msgstr "Sdílení {share} už bylo připojeno."
+
+#, rust-format
+msgid "{share} is mounted but nothing answers there, so clean it up first."
+msgstr "Sdílení {share} je připojeno, ale neodpovídá. Nejprve je odpojte."
+
+#, rust-format
+msgid "{share} needs a password that was never remembered."
+msgstr "Sdílení {share} vyžaduje heslo, které není uložené."
+
+#, rust-format
+msgid "{share} needs desktop authentication. Reconnect from Network."
+msgstr ""
+"Sdílení {share} vyžaduje ověření uživatele. Připojte je znovu v části Síť."
+
+#, rust-format
+msgid "{share} is still connected. Disconnect it first."
+msgstr "Sdílení {share} je stále připojeno. Nejprve je odpojte."
+
+msgid "The share is still mounted."
+msgstr "Sdílená složka je stále připojená."
+
+#, rust-format
+msgid "{share} is no longer listed."
+msgstr "Sdílení {share} již není v seznamu."
+
+msgid ""
+"Cannot read the server folder. Check the address, login and permissions."
+msgstr ""
+"Složku na serveru nelze přečíst. Zkontrolujte adresu, přihlašovací údaje a "
+"oprávnění."
+
+#, rust-format
+msgid "{share} is mounted but unresponsive."
+msgstr "Sdílení {share} je připojeno, ale neodpovídá."
+
+#, rust-format
+msgid "{share} did not mount."
+msgstr "Sdílení {share} se nepodařilo připojit."
+
+msgid "Could not prepare the server password."
+msgstr "Heslo k serveru se nepodařilo připravit."
+
+msgid "A password is required."
+msgstr "Je vyžadováno heslo."
+
+msgid "Unsupported authentication method."
+msgstr "Nepodporovaný způsob ověřování."
+
+#, rust-format
+msgid "{share} is connected."
+msgstr "Sdílení {share} je připojeno."
+
+msgid "Could not read clipboard files."
+msgstr "Soubory ze schránky nelze přečíst."
+
 msgid "Cannot start a reader."
 msgstr "Nelze zahájit čtení."
 
-msgid "Safely Unmount"
-msgstr "Bezpečně odpojit"
+msgid "Read-only"
+msgstr "Pouze ke čtení"
+
+msgid "Format…"
+msgstr "Formátovat…"
 
 msgid "Mount"
 msgstr "Připojit"
@@ -110,11 +211,43 @@ msgstr "Připojit"
 msgid "Connect to Server"
 msgstr "Připojit k serveru"
 
+msgid "Connecting… Enter your local account password when prompted."
+msgstr "Připojování… Až se zobrazí výzva, zadejte heslo k místnímu účtu."
+
+msgid "Connecting…"
+msgstr "Připojování…"
+
 msgid "The connection worker stopped. Try again."
 msgstr "Proces připojení se zastavil. Zkuste to znovu."
 
 msgid "Format"
 msgstr "Formát"
+
+msgid "Unmount"
+msgstr "Odpojit"
+
+msgid "Eject"
+msgstr "Vysunout"
+
+msgid "Properties"
+msgstr "Vlastnosti"
+
+msgid "Could not open GNOME Disks."
+msgstr "Nepodařilo se otevřít aplikaci Disky GNOME."
+
+msgid "The drive changed or is no longer available."
+msgstr "Jednotka se změnila nebo už není dostupná."
+
+msgid ""
+"This drive shares power with other drives. Unmount its volumes separately."
+msgstr ""
+"Jednotka sdílí napájení s dalšími jednotkami. Odpojte její svazky jednotlivě."
+
+msgid "This drive cannot be ejected. Unmount its volumes separately."
+msgstr "Tuto jednotku nelze vysunout. Odpojte její svazky jednotlivě."
+
+msgid "Could not unmount the volume."
+msgstr "Svazek se nepodařilo odpojit."
 
 msgid "Open With"
 msgstr "Otevřít v aplikaci"
@@ -122,8 +255,21 @@ msgstr "Otevřít v aplikaci"
 msgid "No application is registered for this file."
 msgstr "Pro tento soubor není zaregistrována žádná aplikace."
 
+msgid "Nothing to paste."
+msgstr "Není co vložit."
+
 msgid "A name is needed."
 msgstr "Zadejte název."
+
+#, rust-format
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} položka"
+msgstr[1] "{count} položky"
+msgstr[2] "{count} položek"
+
+msgid "Reconnect…"
+msgstr "Znovu připojit…"
 
 msgid "File name"
 msgstr "Název souboru"
@@ -170,17 +316,32 @@ msgstr "Zadejte absolutní cestu nebo URI místního souboru"
 msgid "Choose a local folder or a connected drive"
 msgstr "Vyberte místní složku nebo připojený disk"
 
+msgid "Loading…"
+msgstr "Načítá se…"
+
+msgid "Folder unavailable"
+msgstr "Složka není dostupná"
+
+msgid "Open in Terminal"
+msgstr "Otevřít v terminálu"
+
+msgid "No visible items"
+msgstr "Žádné viditelné položky"
+
 msgid "Preview"
 msgstr "Náhled"
 
 msgid "Contents"
 msgstr "Obsah"
 
+msgid "Reading…"
+msgstr "Načítání…"
+
 msgid "Play preview"
 msgstr "Přehrát ukázku"
 
-msgid "Properties"
-msgstr "Vlastnosti"
+msgid "This media cannot be played here."
+msgstr "Tento mediální soubor zde nelze přehrát."
 
 msgid "Copy Location"
 msgstr "Kopírovat umístění"
@@ -190,6 +351,9 @@ msgstr "Otevřít nadřazenou složku"
 
 msgid "Permissions"
 msgstr "Oprávnění"
+
+msgid "Nothing could be read"
+msgstr "Nic se nepodařilo přečíst"
 
 msgid "Search files and apps"
 msgstr "Hledat soubory a aplikace"
@@ -205,117 +369,6 @@ msgstr "Načíst další"
 
 msgid "Searching…"
 msgstr "Hledá se…"
-
-msgid "Cancel transfer"
-msgstr "Zrušit přenos"
-
-msgid "Fewer Details"
-msgstr "Méně podrobností"
-
-msgid "File Operations"
-msgstr "Operace se soubory"
-
-msgid "Pause All"
-msgstr "Pozastavit vše"
-
-msgid "Cancel All"
-msgstr "Zrušit vše"
-
-msgid "Show transfer details"
-msgstr "Zobrazit podrobnosti přenosu"
-
-msgid "Loading…"
-msgstr "Načítá se…"
-
-msgid "Columns"
-msgstr "Sloupce"
-
-msgid "Main Menu"
-msgstr "Hlavní nabídka"
-
-msgid "Toggle Sidebar (F9)"
-msgstr "Přepnout postranní panel (F9)"
-
-msgid "Show All Tabs"
-msgstr "Zobrazit všechny karty"
-
-msgid "Main menu"
-msgstr "Hlavní nabídka"
-
-msgid "View and sort"
-msgstr "Zobrazení a řazení"
-
-msgid "Search files"
-msgstr "Hledat soubory"
-
-msgid "Address"
-msgstr "Adresa"
-
-msgid "Filter names in this folder"
-msgstr "Filtrovat názvy v této složce"
-
-msgid "Keyboard Shortcuts"
-msgstr "Klávesové zkratky"
-
-msgid "Undo"
-msgstr "Zpět"
-
-msgid "Sidebar"
-msgstr "Postranní panel"
-
-msgid "Automatic Preview"
-msgstr "Automatický náhled"
-
-msgid "New Folder"
-msgstr "Nová složka"
-
-msgid "Show hidden files"
-msgstr "Zobrazit skryté soubory"
-
-msgid "Picture previews"
-msgstr "Náhledy obrázků"
-
-msgid "New window"
-msgstr "Nové okno"
-
-msgid "Parent folders"
-msgstr "Nadřazené složky"
-
-msgid "Dismiss"
-msgstr "Zavřít"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "Nová karta (Ctrl+T)"
-
-msgid "Files"
-msgstr "Soubory"
-
-msgid "File Manager"
-msgstr "Správce souborů"
-
-msgid "Browse files, archives and network shares"
-msgstr "Procházejte soubory, archivy a sdílené síťové složky"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "složka;správce;procházet;disk;dokument;archiv;"
-
-msgid "New Window"
-msgstr "Nové okno"
-
-msgid "My Computer"
-msgstr "Tento počítač"
-
-msgid "Could not read clipboard files."
-msgstr "Soubory ze schránky nelze přečíst."
-
-msgid "Nothing to paste."
-msgstr "Není co vložit."
-
-msgid "No visible items"
-msgstr "Žádné viditelné položky"
-
-msgid "Nothing could be read"
-msgstr "Nic se nepodařilo přečíst"
 
 msgid "That search is too long to send."
 msgstr "Hledaný výraz je příliš dlouhý."
@@ -340,84 +393,17 @@ msgstr "Výsledků je příliš mnoho. Upřesněte hledání."
 msgid "The search index rejected this query."
 msgstr "Vyhledávací index tento dotaz odmítl."
 
-msgid "Undoing stopped"
-msgstr "Vracení změn bylo zastaveno"
+msgid "Files"
+msgstr "Soubory"
 
-msgid "Empty folder"
-msgstr "Prázdná složka"
-
-msgid "Back"
-msgstr "Zpět"
-
-msgid "Forward"
-msgstr "Vpřed"
-
-msgid "Name"
-msgstr "Název"
-
-msgid "Size"
-msgstr "Velikost"
-
-msgid "Type"
-msgstr "Typ"
-
-msgid "Date modified"
-msgstr "Datum změny"
-
-msgid "Reverse order"
-msgstr "Obrátit pořadí"
-
-msgid "View"
-msgstr "Zobrazení"
-
-msgid "Sort By"
-msgstr "Seřadit podle"
-
-msgid "Volume mounted"
-msgstr "Svazek připojen"
-
-msgid "Volume safe to remove"
-msgstr "Svazek lze bezpečně odebrat"
-
-msgid "Could not change the volume mount"
-msgstr "Připojení svazku nelze změnit"
-
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Sem lze přetáhnout pouze místní soubory a připojené sdílené složky."
-
-msgid "Connect to a network share"
-msgstr "Připojit se ke sdílené síťové složce"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr ""
-"Pro připojení ke sdílené síťové složce zadejte heslo svého místního účtu."
-
-msgid "Disconnect a managed network share"
-msgstr "Odpojit spravovanou síťovou složku"
-
-msgid "Disconnect a managed network share."
-msgstr "Odpojit spravovanou síťovou složku."
-
-msgid "Mount a local volume"
-msgstr "Připojit místní svazek"
-
-msgid "Mount a local volume."
-msgstr "Připojit místní svazek."
-
-msgid "Safely unmount a local volume"
-msgstr "Bezpečně odpojit místní svazek"
-
-msgid "Safely unmount a local volume."
-msgstr "Bezpečně odpojit místní svazek."
-
-msgid "Reading…"
-msgstr "Načítání…"
-
-msgid "This media cannot be played here."
-msgstr "Tento mediální soubor zde nelze přehrát."
+msgid "Cancel transfer"
+msgstr "Zrušit přenos"
 
 msgid "Transfer speed over time, newest on the right"
 msgstr "Rychlost přenosu v čase, nejnovější hodnoty vpravo"
+
+msgid "Name"
+msgstr "Název"
 
 msgid "Items left"
 msgstr "Zbývající položky"
@@ -430,6 +416,9 @@ msgstr "Odkud"
 
 msgid "To"
 msgstr "Kam"
+
+msgid "Fewer Details"
+msgstr "Méně podrobností"
 
 msgid "More Details"
 msgstr "Více podrobností"
@@ -483,9 +472,243 @@ msgstr "Pozastaveno · zapsáno {written}"
 msgid "{written} so far"
 msgstr "Zatím {written}"
 
+msgid "File Operations"
+msgstr "Operace se soubory"
+
+msgid "Pause All"
+msgstr "Pozastavit vše"
+
+msgid "Cancel All"
+msgstr "Zrušit vše"
+
+msgid "Show transfer details"
+msgstr "Zobrazit podrobnosti přenosu"
+
+msgid "Undoing stopped"
+msgstr "Vracení změn bylo zastaveno"
+
+msgid "Empty folder"
+msgstr "Prázdná složka"
+
+msgid "Columns"
+msgstr "Sloupce"
+
+msgid "Restore Selected"
+msgstr "Obnovit vybrané"
+
+msgid "Empty Trash…"
+msgstr "Vysypat koš…"
+
+msgid "Main Menu"
+msgstr "Hlavní nabídka"
+
+msgid "Could not start loading this collection."
+msgstr "Načítání této kolekce se nepodařilo spustit."
+
+msgid "Trash is empty"
+msgstr "Koš je prázdný"
+
+msgid "No recent files"
+msgstr "Žádné nedávné soubory"
+
+msgid "Nothing starred yet"
+msgstr "Zatím žádné položky s hvězdičkou"
+
 #, rust-format
-msgid "{count} item"
-msgid_plural "{count} items"
-msgstr[0] "{count} položka"
-msgstr[1] "{count} položky"
-msgstr[2] "{count} položek"
+msgid "{available} · {unavailable} unavailable"
+msgstr "{available} · nedostupné: {unavailable}"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Toto umístění nelze načíst. Stisknutím F5 akci zopakujete."
+
+msgid "Restore this item from Trash before opening it."
+msgstr "Před otevřením obnovte tuto položku z koše."
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Přepnout postranní panel (F9)"
+
+msgid "Show All Tabs"
+msgstr "Zobrazit všechny karty"
+
+msgid "Back"
+msgstr "Zpět"
+
+msgid "Forward"
+msgstr "Vpřed"
+
+msgid "Main menu"
+msgstr "Hlavní nabídka"
+
+msgid "View and sort"
+msgstr "Zobrazení a řazení"
+
+msgid "Search files"
+msgstr "Hledat soubory"
+
+msgid "Address"
+msgstr "Adresa"
+
+msgid "Filter names in this folder"
+msgstr "Filtrovat názvy v této složce"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Žádné výsledky. Vymazáním hledaného výrazu zobrazíte všechny položky."
+
+msgid "Keyboard Shortcuts"
+msgstr "Klávesové zkratky"
+
+msgid "Undo"
+msgstr "Zpět"
+
+msgid "Sidebar"
+msgstr "Postranní panel"
+
+msgid "Automatic Preview"
+msgstr "Automatický náhled"
+
+msgid "New Folder"
+msgstr "Nová složka"
+
+msgid "Show hidden files"
+msgstr "Zobrazit skryté soubory"
+
+msgid "Picture previews"
+msgstr "Náhledy obrázků"
+
+msgid "New window"
+msgstr "Nové okno"
+
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Date modified"
+msgstr "Datum změny"
+
+msgid "Reverse order"
+msgstr "Obrátit pořadí"
+
+msgid "View"
+msgstr "Zobrazení"
+
+msgid "Sort By"
+msgstr "Seřadit podle"
+
+msgid "This volume cannot be opened."
+msgstr "Tento svazek nelze otevřít."
+
+msgid "Drive ejected."
+msgstr "Jednotka byla vysunuta."
+
+msgid "Drive operation failed."
+msgstr "Operace s jednotkou selhala."
+
+msgid "The mount point is in use."
+msgstr "Přípojný bod se používá."
+
+msgid "Volume mounted"
+msgstr "Svazek připojen"
+
+msgid "Volume safe to remove"
+msgstr "Svazek lze bezpečně odebrat"
+
+msgid "Could not change the volume mount"
+msgstr "Připojení svazku nelze změnit"
+
+msgid "Disconnect the stale share before reconnecting."
+msgstr "Před opětovným připojením nejprve odpojte nefunkční sdílenou složku."
+
+msgid "Could not save the login preference. Try again shortly."
+msgstr ""
+"Nastavení připojení při přihlášení se nepodařilo uložit. Zkuste to za chvíli "
+"znovu."
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Sem lze přetáhnout pouze místní soubory a připojené sdílené složky."
+
+msgid "Could not read the dropped files."
+msgstr "Přetažené soubory se nepodařilo přečíst."
+
+#, rust-format
+msgid "Bookmark removed for {name}"
+msgstr "Záložka pro {name} byla odebrána"
+
+#, rust-format
+msgid "Bookmarked {name}"
+msgstr "Přidána záložka pro {name}"
+
+#, rust-format
+msgid "Permanently delete {count} item?"
+msgid_plural "Permanently delete {count} items?"
+msgstr[0] "Trvale odstranit {count} položku?"
+msgstr[1] "Trvale odstranit {count} položky?"
+msgstr[2] "Trvale odstranit {count} položek?"
+
+msgid "These items cannot be recovered from Trash."
+msgstr "Tyto položky nelze obnovit z koše."
+
+msgid "Delete Permanently"
+msgstr "Trvale odstranit"
+
+msgid "The rar command is required to create RAR archives."
+msgstr "K vytváření archivů RAR je potřeba příkaz rar."
+
+msgid "This folder is unavailable."
+msgstr "Tato složka není dostupná."
+
+msgid "Could not open Terminal."
+msgstr "Terminál se nepodařilo otevřít."
+
+msgid "Send via Bluetooth…"
+msgstr "Odeslat přes Bluetooth…"
+
+msgid "Parent folders"
+msgstr "Nadřazené složky"
+
+msgid "Dismiss"
+msgstr "Zavřít"
+
+msgid "New Tab (Ctrl+T)"
+msgstr "Nová karta (Ctrl+T)"
+
+msgid "File Manager"
+msgstr "Správce souborů"
+
+msgid "Browse files, archives and network shares"
+msgstr "Procházejte soubory, archivy a sdílené síťové složky"
+
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "složka;správce;procházet;disk;dokument;archiv;"
+
+msgid "New Window"
+msgstr "Nové okno"
+
+msgid "My Computer"
+msgstr "Tento počítač"
+
+msgid "Connect to a network share"
+msgstr "Připojit se ke sdílené síťové složce"
+
+msgid "Enter your local account password to connect to the network share."
+msgstr ""
+"Pro připojení ke sdílené síťové složce zadejte heslo svého místního účtu."
+
+msgid "Disconnect a managed network share"
+msgstr "Odpojit spravovanou síťovou složku"
+
+msgid "Disconnect a managed network share."
+msgstr "Odpojit spravovanou síťovou složku."
+
+msgid "Mount a local volume"
+msgstr "Připojit místní svazek"
+
+msgid "Mount a local volume."
+msgstr "Připojit místní svazek."
+
+msgid "Safely unmount a local volume"
+msgstr "Bezpečně odpojit místní svazek"
+
+msgid "Safely unmount a local volume."
+msgstr "Bezpečně odpojit místní svazek."

@@ -7,7 +7,49 @@ use ufm_vfs::fsinfo::FsInfo;
 
 use super::computer::{Card, CardId};
 
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct Volume {
+    pub drive: PathBuf,
+    pub token: String,
+    pub blank: bool,
+    pub format: bool,
+    pub eject: bool,
+    pub mount: bool,
+    pub managed: bool,
+    pub automount: bool,
+}
+
+impl Volume {
+    pub fn menu(&self) -> Vec<super::popup::MenuRow> {
+        let mut rows = Vec::new();
+        let mut add = |label, action| {
+            rows.push(super::popup::MenuRow {
+                label,
+                action,
+                target: Some(self.token.clone()),
+            });
+        };
+        if self.managed {
+            add(super::window::mark("Unmount"), "win.unmount-volume");
+        }
+        if self.eject {
+            add(super::window::mark("Eject"), "win.eject");
+        }
+        if self.format {
+            add(super::window::mark("Format…"), "win.format-volume");
+        }
+        add(super::window::mark("Properties"), "win.drive-properties");
+        rows
+    }
+}
+
 pub fn discover() -> Vec<Card> {
+    let mut cards = local();
+    external_shares(&mut cards);
+    cards
+}
+
+fn local() -> Vec<Card> {
     let Ok(output) = Command::new("lsblk")
         .args([
             "--json",
@@ -15,7 +57,7 @@ pub fn discover() -> Vec<Card> {
             "--all",
             "--bytes",
             "--output",
-            "PATH,TYPE,MODEL,FSTYPE,LABEL,UUID,RM,RO,MOUNTPOINTS,SIZE,PARTTYPE,TRAN,HOTPLUG",
+            "PATH,TYPE,MODEL,FSTYPE,LABEL,UUID,RM,RO,MOUNTPOINTS,SIZE,PARTTYPE,TRAN,PTTYPE,PARTUUID,DISK-SEQ,MAJ:MIN",
         ])
         .output()
     else {
@@ -34,6 +76,10 @@ pub fn discover() -> Vec<Card> {
             visit(root, &fs, &mut cards, false, None);
         }
     }
+    cards
+}
+
+fn external_shares(cards: &mut Vec<Card>) {
     for point in ufm_mount::monitor::Observer::new().points() {
         if !matches!(
             point.fstype.as_str(),
@@ -42,8 +88,7 @@ pub fn discover() -> Vec<Card> {
         {
             continue;
         }
-        // Bound remote stat calls: an unreachable NFS server must not stall hotplug discovery.
-        let hints = remote_hints(&point.path);
+        // Inventory must not wake remote servers or block on an offline NFS mount.
         cards.push(Card {
             id: CardId::Device {
                 path: point.path.clone(),
@@ -52,17 +97,11 @@ pub fn discover() -> Vec<Card> {
             label: point.source.clone(),
             detail: point.path.display().to_string(),
             icon: "network-server".into(),
-            fraction: hints.used_fraction(),
-            usage: match (hints.total, hints.free) {
-                (Some(total), Some(free)) => format!(
-                    "{} used of {}",
-                    ufm_core::entry::human_size(total.saturating_sub(free)),
-                    ufm_core::entry::human_size(total)
-                ),
-                _ => "Usage unavailable".into(),
-            },
+            fraction: None,
+            usage: point.fstype.clone(),
             state: None,
             can_open: true,
+            volume: None,
             can_disconnect: false,
         });
     }
@@ -71,34 +110,6 @@ pub fn discover() -> Vec<Card> {
         CardId::Device { path, .. } => seen.insert(path.clone()),
         _ => true,
     });
-    cards
-}
-
-fn remote_hints(path: &std::path::Path) -> ufm_vfs::FsHints {
-    let output = Command::new("timeout")
-        .args(["1", "stat", "-f", "-c", "%S %b %a"])
-        .arg(path)
-        .output();
-    let Ok(output) = output else {
-        return ufm_vfs::FsHints::default();
-    };
-    if !output.status.success() {
-        return ufm_vfs::FsHints::default();
-    }
-    let values: Vec<u64> = String::from_utf8_lossy(&output.stdout)
-        .split_whitespace()
-        .filter_map(|n| n.parse().ok())
-        .collect();
-    if let [block, total, free] = values.as_slice() {
-        ufm_vfs::FsHints {
-            total: block.checked_mul(*total),
-            free: block.checked_mul(*free),
-            remote: true,
-            ..Default::default()
-        }
-    } else {
-        ufm_vfs::FsHints::default()
-    }
 }
 
 fn field<'a>(node: &'a Value, key: &str) -> Option<&'a str> {
@@ -108,12 +119,72 @@ fn field<'a>(node: &'a Value, key: &str) -> Option<&'a str> {
         .filter(|s| !s.is_empty())
 }
 
+fn protected(node: &Value) -> bool {
+    field(node, "fstype") == Some("swap")
+        || node["mountpoints"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .any(|p| {
+                matches!(
+                    p,
+                    "/" | "/etc"
+                        | "/usr"
+                        | "/var"
+                        | "/home"
+                        | "/boot"
+                        | "/boot/efi"
+                        | "/efi"
+                        | "[SWAP]"
+                        | "/sysroot"
+                ) || (p.starts_with("/media/")
+                    && std::path::Path::new(p)
+                        .join("apks/.boot_repository")
+                        .is_file())
+                    || [
+                        "/boot/",
+                        "/home/",
+                        "/var/",
+                        "/usr/",
+                        "/etc/",
+                        "/sysroot/",
+                        "/run/initramfs/",
+                    ]
+                    .iter()
+                    .any(|prefix| p.starts_with(prefix))
+            })
+        || node["children"]
+            .as_array()
+            .is_some_and(|children| children.iter().any(protected))
+}
+
 fn visit(
     node: &Value,
     fs: &FsInfo,
     cards: &mut Vec<Card>,
     parent_removable: bool,
     parent_model: Option<&str>,
+) {
+    visit_volume(
+        node,
+        fs,
+        cards,
+        parent_removable,
+        parent_model,
+        node,
+        protected(node),
+    );
+}
+
+fn visit_volume(
+    node: &Value,
+    fs: &FsInfo,
+    cards: &mut Vec<Card>,
+    parent_removable: bool,
+    parent_model: Option<&str>,
+    disk: &Value,
+    system: bool,
 ) {
     let kind = field(node, "type").unwrap_or("");
     let removable = parent_removable
@@ -122,27 +193,47 @@ fn visit(
     let fstype = field(node, "fstype").unwrap_or("");
     let path = field(node, "path").unwrap_or("");
     let model = field(node, "model").or(parent_model);
-    let first_child = cards.len();
+    let leaf = node["children"].as_array().is_none_or(Vec::is_empty);
     if let Some(children) = node.get("children").and_then(Value::as_array) {
         for child in children {
-            visit(child, fs, cards, removable, model);
+            visit_volume(child, fs, cards, removable, model, disk, system);
         }
     }
-    let count_children = cards.len() - first_child;
+
     let optical = kind == "rom";
     let efi = field(node, "parttype")
         .is_some_and(|p| p.eq_ignore_ascii_case("c12a7328-f81f-11d2-ba4b-00a0c93ec93b"));
-    let standalone_disk = kind == "disk" && count_children == 0;
+    let standalone_disk = kind == "disk" && leaf && field(node, "pttype").is_none();
+    let size = node.get("size").and_then(Value::as_u64).unwrap_or(0);
+    let reserved = field(node, "parttype").is_some_and(|ty| {
+        matches!(
+            ty.to_ascii_lowercase().as_str(),
+            "0xef"
+                | "0x05"
+                | "0x0f"
+                | "0x85"
+                | "0x82"
+                | "0x8e"
+                | "0xfd"
+                | "21686148-6449-6e6f-744e-656564454649"
+                | "e3c9e316-0b5c-4db8-817d-f92df00215ae"
+                | "de94bba4-06d1-4d40-a16a-bfd50179d6ac"
+                | "0657fd6d-a4ab-43c4-84e5-0933c84b4f4f"
+                | "e6d6d379-f507-44c2-a23c-238f2a3df928"
+                | "a19d880f-05fc-4d3b-a006-743f0f84911e"
+        )
+    });
     if path.is_empty()
         || path.starts_with("/dev/loop")
         || path.starts_with("/dev/ram")
         || path.starts_with("/dev/zram")
         || efi
+        || reserved
         || fstype == "swap"
         || !(optical
-            || standalone_disk
-            || (matches!(kind, "part" | "lvm" | "disk" | "crypt" | "raid1" | "raid0")
-                && !fstype.is_empty()))
+            || (standalone_disk && size > 0)
+            || (kind == "part" && leaf && size > 0)
+            || (matches!(kind, "part" | "lvm" | "crypt" | "raid1" | "raid0") && !fstype.is_empty()))
     {
         return;
     }
@@ -163,7 +254,6 @@ fn visit(
     let root = mountpoint
         .as_deref()
         .is_some_and(|p| p == std::path::Path::new("/"));
-    let size = node.get("size").and_then(Value::as_u64).unwrap_or(0);
     let label = if root {
         "System"
     } else if optical {
@@ -207,6 +297,33 @@ fn visit(
         _ if size > 0 && !(optical && fstype.is_empty()) => ufm_core::entry::human_size(size),
         _ => state.unwrap_or("Mounted").into(),
     };
+    let writable = node["ro"].as_bool() == Some(false) && disk["ro"].as_bool() == Some(false);
+    let blank = state == Some("Unformatted");
+    let identified = disk["disk-seq"].as_u64().is_some_and(|seq| seq > 0);
+    let safe =
+        !system && identified && size > 0 && matches!(field(disk, "type"), Some("disk" | "rom"));
+    let volume = Volume {
+        drive: PathBuf::from(field(disk, "path").unwrap_or(path)),
+        token: format!(
+            "{path}:{fstype}:{}:{}:{}:{}:{size}",
+            disk["disk-seq"], node["maj:min"], node["partuuid"], node["uuid"]
+        ),
+        blank,
+        format: safe
+            && writable
+            && leaf
+            && !optical
+            && (standalone_disk || kind == "part")
+            && (blank || removable)
+            && !matches!(state, Some("Locked" | "Unsupported"))
+            && !matches!(fstype, "crypto_LUKS" | "LVM2_member" | "linux_raid_member"),
+        eject: safe && (removable || optical),
+        mount: state == Some("Not mounted"),
+        managed: mountpoint
+            .as_ref()
+            .is_some_and(|p| p.starts_with(ufm_core::paths::mount_root().join("devices"))),
+        automount: removable && !system && state == Some("Not mounted"),
+    };
     cards.push(Card {
         id: CardId::Device {
             path: PathBuf::from(path),
@@ -223,13 +340,354 @@ fn visit(
         usage,
         state,
         can_open: mountpoint.is_some(),
+        volume: Some(volume),
         can_disconnect: false,
     });
+}
+
+/// Serialise mount preparation and drive operations, including hotplug automount.
+pub static DRIVE_QUEUE: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+pub fn eject_button(volume: &Volume) -> gtk::Button {
+    use gtk::prelude::*;
+    let button = gtk::Button::from_icon_name("media-eject-symbolic");
+    button.add_css_class("flat");
+    button.add_css_class("circular");
+    button.set_valign(gtk::Align::Center);
+    button.set_tooltip_text(Some(&crate::tr(if volume.eject {
+        "Eject"
+    } else {
+        "Unmount"
+    })));
+    button.set_action_target_value(Some(&volume.token.to_variant()));
+    button.set_action_name(Some(if volume.eject {
+        "win.eject"
+    } else {
+        "win.unmount-volume"
+    }));
+    button
+}
+
+type Props = std::collections::HashMap<String, glib::Variant>;
+type Objects =
+    std::collections::HashMap<glib::variant::ObjectPath, std::collections::HashMap<String, Props>>;
+const SERVICE: &str = "org.freedesktop.UDisks2";
+const BLOCK: &str = "org.freedesktop.UDisks2.Block";
+const DRIVE: &str = "org.freedesktop.UDisks2.Drive";
+const FS: &str = "org.freedesktop.UDisks2.Filesystem";
+
+fn property(props: &Props, key: &str) -> bool {
+    props.get(key).and_then(glib::Variant::get).unwrap_or(false)
+}
+
+fn block_for<'a>(objects: &'a Objects, path: &std::path::Path) -> Option<&'a Props> {
+    objects
+        .values()
+        .filter_map(|obj| obj.get(BLOCK))
+        .find(|block| is_device(block, path))
+}
+
+fn is_device(block: &Props, path: &std::path::Path) -> bool {
+    block
+        .get("Device")
+        .and_then(|v| v.fixed_array::<u8>().ok())
+        .and_then(|v| v.strip_suffix(&[0]))
+        == Some(path.as_os_str().as_encoded_bytes())
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum DriveAction {
+    Properties,
+    Format,
+    Eject,
+}
+
+fn disks_args(device: &std::path::Path, format: bool) -> Vec<&std::ffi::OsStr> {
+    let mut args = vec![
+        "gnome-disks".as_ref(),
+        "--block-device".as_ref(),
+        device.as_os_str(),
+    ];
+    if format {
+        args.push("--format-device".as_ref());
+    }
+    args
+}
+
+fn open_disks(device: &std::path::Path, format: bool) -> Result<(), String> {
+    gio::Subprocess::newv(&disks_args(device, format), gio::SubprocessFlags::NONE)
+        .map(|_| ())
+        .map_err(|e| format!("{} {e}", crate::tr("Could not open GNOME Disks.")))
+}
+
+/// Only called on explicit activation. Refresh both the kernel identity and
+/// `UDisks` signatures before handing off to another application.
+pub fn drive_operation(token: &str, action: DriveAction) -> Result<(), String> {
+    let _guard = DRIVE_QUEUE
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let changed = || crate::tr("The drive changed or is no longer available.");
+    let cards = local();
+    let card = cards
+        .iter()
+        .find(|c| c.volume.as_ref().is_some_and(|v| v.token == token))
+        .ok_or_else(changed)?;
+    let v = card.volume.as_ref().ok_or_else(changed)?;
+    let CardId::Device { path, .. } = &card.id else {
+        return Err(changed());
+    };
+    match action {
+        DriveAction::Properties => return open_disks(path, false),
+        DriveAction::Format if !v.format => return Err(changed()),
+        DriveAction::Eject if !v.eject => return Err(changed()),
+        _ => {}
+    }
+    let bus = gio::bus_get_sync(gio::BusType::System, gio::Cancellable::NONE)
+        .map_err(|e| e.to_string())?;
+    let reply = bus
+        .call_sync(
+            Some(SERVICE),
+            "/org/freedesktop/UDisks2",
+            "org.freedesktop.DBus.ObjectManager",
+            "GetManagedObjects",
+            None,
+            None,
+            gio::DBusCallFlags::NONE,
+            5000,
+            gio::Cancellable::NONE,
+        )
+        .map_err(|e| e.to_string())?;
+    let (objects,) = reply.get::<(Objects,)>().ok_or_else(changed)?;
+    let block = block_for(&objects, path).ok_or_else(changed)?;
+    if property(block, "HintIgnore") {
+        return Err(changed());
+    }
+    if action == DriveAction::Format {
+        let usage = block.get("IdUsage").and_then(glib::Variant::str);
+        if block.get("ReadOnly").and_then(glib::Variant::get) != Some(false)
+            || usage != Some(if v.blank { "" } else { "filesystem" })
+            || (v.blank && block.get("IdType").and_then(glib::Variant::str) != Some(""))
+        {
+            return Err(changed());
+        }
+        return open_disks(path, true);
+    }
+    let drive_path = block_for(&objects, &v.drive)
+        .and_then(|p| p.get("Drive"))
+        .and_then(glib::Variant::get::<glib::variant::ObjectPath>)
+        .ok_or_else(changed)?;
+    let drive = objects
+        .get(&drive_path)
+        .and_then(|o| o.get(DRIVE))
+        .ok_or_else(changed)?;
+    let operation = eject_method(drive, &objects)?;
+    eject(&bus, &objects, &cards, drive_path.as_str(), operation)
+}
+
+fn eject_method(drive: &Props, objects: &Objects) -> Result<&'static str, String> {
+    if property(drive, "Ejectable") {
+        Ok("Eject")
+    } else if property(drive, "CanPowerOff") {
+        if let Some(sibling) = drive
+            .get("SiblingId")
+            .and_then(glib::Variant::str)
+            .filter(|s| !s.is_empty())
+            && objects
+                .values()
+                .filter_map(|o| o.get(DRIVE))
+                .filter(|d| d.get("SiblingId").and_then(glib::Variant::str) == Some(sibling))
+                .count()
+                > 1
+        {
+            return Err(crate::tr(
+                "This drive shares power with other drives. Unmount its volumes separately.",
+            ));
+        }
+        Ok("PowerOff")
+    } else {
+        Err(crate::tr(
+            "This drive cannot be ejected. Unmount its volumes separately.",
+        ))
+    }
+}
+
+fn eject(
+    bus: &gio::DBusConnection,
+    objects: &Objects,
+    cards: &[Card],
+    drive_path: &str,
+    operation: &str,
+) -> Result<(), String> {
+    use glib::variant::ToVariant;
+    let call = |path: &str, iface: &str, method: &str| {
+        bus.call_sync(
+            Some(SERVICE),
+            path,
+            iface,
+            method,
+            Some(&(Props::new(),).to_variant()),
+            None,
+            gio::DBusCallFlags::NONE,
+            60_000,
+            gio::Cancellable::NONE,
+        )
+        .map_err(|e| e.to_string())
+    };
+    // Never force an unmount. The Files helper owns only its private mounts.
+    for (object, interfaces) in objects {
+        let Some(block) = interfaces.get(BLOCK) else {
+            continue;
+        };
+        if block.get("Drive").and_then(glib::Variant::str) != Some(drive_path) {
+            continue;
+        }
+        let Some(points) = interfaces
+            .get(FS)
+            .and_then(|props| props.get("MountPoints"))
+        else {
+            continue;
+        };
+        if points.n_children() == 0 {
+            continue;
+        }
+        let managed = cards.iter().find_map(|card| {
+            let CardId::Device {
+                path,
+                mountpoint: Some(point),
+            } = &card.id
+            else {
+                return None;
+            };
+            (card.volume.as_ref()?.managed && is_device(block, path)).then_some((path, point))
+        });
+        if let Some((device, target)) = managed {
+            let out = Command::new("/usr/bin/pkexec")
+                .arg(ufm_mount::plan::HELPER)
+                .arg("device-unmount")
+                .arg("--device")
+                .arg(device)
+                .arg("--target")
+                .arg(target)
+                .output()
+                .map_err(|e| e.to_string())?;
+            if !out.status.success() {
+                return Err(format!(
+                    "{} {}",
+                    crate::tr("Could not unmount the volume."),
+                    String::from_utf8_lossy(&out.stderr).trim()
+                ));
+            }
+        } else {
+            call(object.as_str(), FS, "Unmount")?;
+        }
+    }
+    call(drive_path, DRIVE, operation).map(|_| ())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn volumes(node: &Value) -> Vec<Volume> {
+        let mut cards = Vec::new();
+        visit(node, &FsInfo::new(), &mut cards, false, None);
+        cards.into_iter().filter_map(|c| c.volume).collect()
+    }
+
+    #[test]
+    fn eject_prefers_media_eject_and_refuses_shared_power() {
+        use glib::variant::ToVariant;
+        let mut drive = Props::from([
+            ("CanPowerOff".into(), true.to_variant()),
+            ("SiblingId".into(), "usb".to_variant()),
+        ]);
+        assert_eq!(eject_method(&drive, &Objects::new()).unwrap(), "PowerOff");
+        let mut objects = Objects::new();
+        for path in ["/disk1", "/disk2"] {
+            objects.insert(
+                glib::variant::ObjectPath::try_from(path).unwrap(),
+                std::collections::HashMap::from([(DRIVE.into(), drive.clone())]),
+            );
+        }
+        let reply = (objects,).to_variant();
+        assert_eq!(reply.type_().as_str(), "(a{oa{sa{sv}}})");
+        let (objects,) = reply.get::<(Objects,)>().unwrap();
+        assert!(eject_method(&drive, &objects).is_err());
+        drive.insert("Ejectable".into(), true.to_variant());
+        assert_eq!(eject_method(&drive, &objects).unwrap(), "Eject");
+        assert!(eject_method(&Props::new(), &objects).is_err());
+    }
+
+    #[test]
+    fn properties_selects_even_a_protected_partition_without_formatting() {
+        let disk = serde_json::json!({"path":"/dev/sda","type":"disk","ro":true,
+            "disk-seq":17,"children":[{"path":"/dev/sda2","type":"part",
+            "fstype":"ext4","size":4096,"ro":true,"mountpoints":["/"]}]});
+        let volume = volumes(&disk).remove(0);
+        let rows = volume.menu();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].action, "win.drive-properties");
+        assert_eq!(rows[0].target.as_ref(), Some(&volume.token));
+        assert_eq!(
+            disks_args(std::path::Path::new("/dev/sda2"), false)
+                .iter()
+                .map(|s| s.to_str().unwrap())
+                .collect::<Vec<_>>(),
+            ["gnome-disks", "--block-device", "/dev/sda2"]
+        );
+    }
+
+    #[test]
+    fn only_blank_internal_or_writable_removable_volumes_offer_format() {
+        let mut disk = serde_json::json!({"path":"/dev/sdb","type":"disk","size":4096,
+            "disk-seq":17,"ro":false,"maj:min":"8:16"});
+        let blank = volumes(&disk).remove(0);
+        assert!(blank.blank && blank.format && !blank.eject);
+        assert_eq!(
+            disks_args(std::path::Path::new("/dev/sdb"), true)
+                .iter()
+                .map(|s| s.to_str().unwrap())
+                .collect::<Vec<_>>(),
+            [
+                "gnome-disks",
+                "--block-device",
+                "/dev/sdb",
+                "--format-device"
+            ]
+        );
+        disk["fstype"] = "ext4".into();
+        assert!(!volumes(&disk)[0].format);
+        disk["tran"] = "usb".into();
+        let usb = volumes(&disk).remove(0);
+        assert!(usb.format && usb.eject && usb.mount && !usb.blank);
+        disk["disk-seq"] = 18.into();
+        assert_ne!(usb.token, volumes(&disk)[0].token);
+        disk["ro"] = true.into();
+        assert!(!volumes(&disk)[0].format && volumes(&disk)[0].eject);
+        disk["ro"] = false.into();
+        for signature in ["crypto_LUKS", "linux_raid_member", "LVM2_member", "unknown"] {
+            disk["fstype"] = signature.into();
+            assert!(!volumes(&disk)[0].format);
+        }
+    }
+
+    #[test]
+    fn a_system_mount_protects_the_entire_disk_including_blank_siblings() {
+        let mut disk = serde_json::json!({"path":"/dev/sdb","type":"disk","size":4096,
+            "disk-seq":17,"ro":false,"pttype":"gpt","children":[
+            {"type":"part","path":"/dev/sdb1","pttype":"gpt","ro":false,"size":2048},
+            {"type":"part","path":"/dev/sdb2","fstype":"ext4","size":2048,"ro":false}]});
+        let parts = volumes(&disk);
+        assert_eq!(parts.len(), 2);
+        assert!(parts[0].format && !parts[1].format);
+        disk["rm"] = true.into();
+        for point in ["/", "/boot/efi", "/home", "/var/home", "[SWAP]"] {
+            disk["children"][1]["mountpoints"] = serde_json::json!([point]);
+            assert!(volumes(&disk).iter().all(|v| !v.format && !v.eject));
+        }
+        disk["children"] = serde_json::json!([]);
+        assert!(volumes(&disk).is_empty());
+    }
 
     #[test]
     fn usb_transport_marks_children_removable_even_when_rm_is_false() {

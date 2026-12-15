@@ -16,9 +16,7 @@
 //! when it fires — at press time rather than setup time, because cells are
 //! recycled and a position remembered at setup goes stale. Menus over empty space
 //! come from a second gesture on the list widget itself ([`background`]), which
-//! fires only when the press did not land on a row; it decides that with `pick()`,
-//! which is enough here because a press over a row picks a widget inside that
-//! row, and that widget is a descendant of the list rather than the list.
+//! runs in the bubble phase once a cell has had the chance to claim the press.
 //!
 //! The menu itself is one [`Popup`] per window, reused: its model is swapped for
 //! each opening, and because it is parented to the window its `win.` rows resolve
@@ -130,6 +128,7 @@ pub fn attach(
     let gesture = gtk::GestureClick::new();
     gesture.set_button(3);
     let on_press = Rc::clone(on_press);
+    gesture.set_propagation_phase(gtk::PropagationPhase::Capture);
     let weak = item.downgrade();
     gesture.connect_pressed(move |controller, n_press, x, y| {
         if n_press != 1 {
@@ -138,6 +137,7 @@ pub fn attach(
         let (Some(item), Some(widget)) = (weak.upgrade(), controller.widget()) else {
             return;
         };
+        controller.set_state(gtk::EventSequenceState::Claimed);
         let target = Target::Row {
             position: item.position(),
             in_current,
@@ -163,15 +163,9 @@ pub fn background(on_press: &ContextHandler, in_current: bool) -> gtk::GestureCl
         let Some(widget) = controller.widget() else {
             return;
         };
-        // A press over a row picks a widget inside that row, which is a
-        // descendant of the list rather than the list itself. Anything else —
-        // nothing at all, or the list — is the folder showing through.
-        let claimed = widget
-            .pick(x, y, gtk::PickFlags::DEFAULT)
-            .is_some_and(|hit| hit != widget);
-        if claimed {
-            return;
-        }
+        // Row gestures claim their sequence before this bubble handler. Internal
+        // list children also occupy blank space, including the empty status page.
+        controller.set_state(gtk::EventSequenceState::Claimed);
         on_press(&widget, Target::Background { in_current }, x, y);
     });
     gesture
@@ -554,7 +548,10 @@ impl MenuRow {
             "win.bookmark-up" => "go-up-symbolic",
             "win.bookmark-down" => "go-down-symbolic",
             "win.remove-bookmark" | "win.forget-share" => "list-remove-symbolic",
-            "win.disconnect" => "media-eject-symbolic",
+            "win.terminal" => "utilities-terminal-symbolic",
+            "win.drive-properties" => "document-properties-symbolic",
+            "win.format-volume" => "drive-harddisk-symbolic",
+            "win.eject" | "win.unmount-volume" | "win.disconnect" => "media-eject-symbolic",
             "win.reconnect" => "view-refresh-symbolic",
             "win.autostart-share" => "system-run-symbolic",
             "win.place-tab" => "tab-new-symbolic",
@@ -656,7 +653,7 @@ impl Popup {
     #[must_use]
     pub fn install(window: &gtk::ApplicationWindow) -> Rc<Self> {
         let menu =
-            gtk::PopoverMenu::from_model_full(&gio::Menu::new(), gtk::PopoverMenuFlags::NESTED);
+            gtk::PopoverMenu::from_model_full(&gio::Menu::new(), gtk::PopoverMenuFlags::SLIDING);
         menu.add_css_class("ufm-context-menu");
         menu.set_parent(window);
         menu.set_has_arrow(false);
@@ -733,10 +730,6 @@ impl Popup {
         self.show_model(window, &model(rows), spot);
     }
 
-    pub fn refresh_icons(&self) {
-        show_row_icons(self.menu.upcast_ref());
-    }
-
     pub fn show_model(
         &self,
         window: &gtk::ApplicationWindow,
@@ -748,7 +741,7 @@ impl Popup {
             return;
         }
         self.menu.set_menu_model(Some(model));
-        self.refresh_icons();
+        self.menu.set_visible_submenu(Some("main"));
         // Anchor the leading corner to the pointer. GTK can flip or slide
         // the surface at a monitor edge. Finish all model changes before map.
         self.menu.set_position(gtk::PositionType::Bottom);
@@ -766,8 +759,9 @@ impl Popup {
         let id = glib::idle_add_local_once(move || {
             pending.take();
             if let Some(menu) = menu.upgrade()
-                && menu.root().is_some()
+                && menu.parent().is_some_and(|p| p.is_mapped())
             {
+                show_row_icons(menu.upcast_ref());
                 menu.popup();
             }
         });
@@ -824,8 +818,19 @@ fn pointing_to(
     ))
 }
 
-/// GTK creates the GMenu icon but hides it in labelled rows. Reveal only
-/// icon-bearing menu items, leaving GTK in charge of focus and activation.
+pub fn terminal_row(location: &ufm_core::Location) -> Option<MenuRow> {
+    let ufm_core::Location::File { path } = location else {
+        return None;
+    };
+    path.is_absolute().then(|| MenuRow {
+        label: super::window::mark("Open in Terminal"),
+        action: "win.terminal",
+        target: Some(gio::File::for_path(path).uri().to_string()),
+    })
+}
+
+/// GTK hides the GMenu icon on labelled rows. Reveal only the existing
+/// menu-item images before layout. GTK still owns activation and navigation.
 pub(super) fn show_row_icons(widget: &gtk::Widget) {
     let row = widget.accessible_role() == gtk::AccessibleRole::MenuItem;
     let mut child = widget.first_child();
@@ -844,13 +849,13 @@ pub(super) fn show_row_icons(widget: &gtk::Widget) {
 }
 
 pub(super) fn menu_item(label: &str, action: &str, icon: &str) -> gio::MenuItem {
-    let item = gio::MenuItem::new(Some(label), Some(action));
+    let item = gio::MenuItem::new(Some(&crate::tr(label)), Some(action));
     item.set_icon(&gio::ThemedIcon::new(icon));
     item
 }
 
 pub(super) fn submenu(label: &str, menu: &gio::Menu, icon: &str) -> gio::MenuItem {
-    let item = gio::MenuItem::new_submenu(Some(label), menu);
+    let item = gio::MenuItem::new_submenu(Some(&crate::tr(label)), menu);
     item.set_icon(&gio::ThemedIcon::new(icon));
     item
 }
@@ -886,6 +891,11 @@ pub fn compact(entries: &[Entry], scope: Scope, trash: bool, compress: bool) -> 
         if entries.len() == 1 {
             open.append_item(&Open.item());
             if rows.contains(&Open) {
+                if entries[0].kind.is_dir()
+                    && let Some(row) = terminal_row(&entries[0].location)
+                {
+                    open.append_item(&row.item());
+                }
                 open.append_item(&menu_item(
                     "Open in New Tab",
                     "win.folder-tab",
@@ -1038,7 +1048,12 @@ mod tests {
         assert_eq!(
             sections(&menu),
             vec![
-                vec!["Open", "Open in New Tab", "Open in Other Pane"],
+                vec![
+                    "Open",
+                    "Open in Terminal",
+                    "Open in New Tab",
+                    "Open in Other Pane"
+                ],
                 vec!["Cut", "Copy", "Star"],
                 vec!["Rename", "Move to Trash", "More Actions"],
                 vec!["Properties"],
@@ -1117,6 +1132,15 @@ mod tests {
                 "{row:?} does not activate a window action"
             );
         }
+    }
+
+    #[test]
+    fn terminal_target_is_one_local_directory_uri() {
+        let path = std::path::Path::new("/tmp/a b#1");
+        let row = terminal_row(&ufm_core::Location::file(path)).unwrap();
+        assert_eq!(row.target.as_deref(), Some("file:///tmp/a%20b%231"));
+        assert!(terminal_row(&ufm_core::Location::computer()).is_none());
+        assert!(terminal_row(&ufm_core::Location::file("relative")).is_none());
     }
 
     #[test]
@@ -1526,6 +1550,22 @@ mod tests {
             settle();
             assert!(popup.is_visible());
             assert_eq!(popup.menu.halign(), gtk::Align::Start);
+            // Icon metadata alone is insufficient. GTK can hide the image
+            // beside a label even when the menu model includes an icon.
+            fn mapped_icon(widget: &gtk::Widget) -> bool {
+                if let Some(image) = widget.downcast_ref::<gtk::Image>() {
+                    return image.is_mapped() && image.gicon().is_some();
+                }
+                let mut child = widget.first_child();
+                while let Some(w) = child {
+                    if mapped_icon(&w) {
+                        return true;
+                    }
+                    child = w.next_sibling();
+                }
+                false
+            }
+            assert!(mapped_icon(popup.menu.upcast_ref()));
             let height = popup.menu.height();
             let scroll = popup
                 .menu
@@ -1536,6 +1576,22 @@ mod tests {
             assert!(adjustment.upper() <= adjustment.page_size() + 1.);
             settle();
             assert_eq!(popup.menu.height(), height);
+            for _ in 0..2 {
+                popup.menu.set_visible_submenu(Some("More Actions"));
+                settle();
+                assert_eq!(
+                    popup.menu.visible_submenu().as_deref(),
+                    Some("More Actions")
+                );
+                assert!(mapped_icon(popup.menu.upcast_ref()));
+                popup.menu.set_visible_submenu(Some("Compress"));
+                settle();
+                assert_eq!(popup.menu.visible_submenu().as_deref(), Some("Compress"));
+                show();
+                settle();
+                assert!(popup.is_visible());
+                assert_eq!(popup.menu.visible_submenu().as_deref(), Some("main"));
+            }
             popup.detach();
             window.close();
         });

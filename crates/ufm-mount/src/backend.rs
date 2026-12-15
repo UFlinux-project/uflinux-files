@@ -9,16 +9,13 @@
 //! | SMB | `mount(2)` with `cifs`, through the helper | root |
 //! | NFS | `mount(2)` with `nfs`, through the helper | root |
 //! | SFTP | `sshfs` | user |
-//! | WebDAV | `rclone mount`, else `mount.davfs` | user |
-//! | FTP | `rclone mount`, else `lftp mount` | user |
+//! | WebDAV | `rclone mount` | user |
+//! | FTP | `rclone mount` | user |
 //!
 //! A password never reaches argv. SMB gets a `credentials=` file the caller
 //! writes at `0600` and deletes afterwards; rclone gets `RCLONE_CONFIG_UFM_PASS`,
-//! whose *name* is in the plan but whose value is not; `lftp` gets a netrc file.
-//! [`SecretUse`] names which channel a plan uses, and
-//! [`crate::credentials::write_secret`] is there for a helper that wants the
-//! password on stdin — none of the ones here do, since a mount has to survive
-//! this process and re-read its password later.
+//! whose *name* is in the plan but whose value is not.
+//! The runner uses `rclone obscure -` with a private stdin pipe.
 
 use std::path::{Path, PathBuf};
 
@@ -37,11 +34,8 @@ const RCLONE_REMOTE: &str = "ufm";
 /// the plaintext password out of the file on disk.
 pub const RCLONE_PASS_ENV: &str = "RCLONE_CONFIG_UFM_PASS";
 
-/// Where `rclone` looks for its config, pointing at the file this module writes.
+/// All options are per-child environment values. Ignore personal rclone config.
 pub const RCLONE_CONFIG_ENV: &str = "RCLONE_CONFIG";
-
-/// Where `lftp` looks for its netrc file.
-pub const LFTP_NETRC_ENV: &str = "LFTP_NETRC";
 
 /// The directories searched for a helper. `$PATH` alone is not enough: the
 /// system administrators' mount helpers live in `/sbin` and `/usr/sbin`, which a
@@ -168,10 +162,6 @@ pub enum Backend {
     Sshfs { program: PathBuf },
     /// `rclone mount`, which handles both WebDAV and FTP.
     Rclone { program: PathBuf },
-    /// `mount.davfs`, the fallback for WebDAV.
-    Davfs { program: PathBuf },
-    /// `lftp mount`, the fallback for FTP.
-    Lftp { program: PathBuf },
 }
 
 impl Backend {
@@ -187,9 +177,7 @@ impl Backend {
                 .find(program)
                 .map(|p| match program {
                     "sshfs" => Self::Sshfs { program: p },
-                    "rclone" => Self::Rclone { program: p },
-                    "mount.davfs" => Self::Davfs { program: p },
-                    _ => Self::Lftp { program: p },
+                    _ => Self::Rclone { program: p },
                 })
                 .ok_or_else(|| {
                     Error::Mount(format!(
@@ -218,11 +206,7 @@ impl Backend {
             Protocol::Smb => helper().map(|helper| Self::Cifs { helper }),
             Protocol::Nfs => helper().map(|helper| Self::Nfs { helper }),
             Protocol::Sftp => want("sshfs", Protocol::Sftp.packages()),
-            // rclone first: one process for both WebDAV and FTP, a write cache,
-            // and no setuid binary. davfs2 and lftp are the fallbacks because
-            // they are what the base image already pulls in.
-            Protocol::WebDav => want("rclone", "rclone").or_else(|_| want("mount.davfs", "davfs2")),
-            Protocol::Ftp => want("rclone", "rclone").or_else(|_| want("lftp", "lftp")),
+            Protocol::WebDav | Protocol::Ftp => want("rclone", "rclone"),
         }
     }
 
@@ -233,10 +217,8 @@ impl Backend {
         match self {
             Self::Cifs { .. } => "cifs-utils",
             Self::Nfs { .. } => "nfs-utils",
-            Self::Sshfs { .. } => "sshfs-fuse",
+            Self::Sshfs { .. } => "sshfs",
             Self::Rclone { .. } => "rclone",
-            Self::Davfs { .. } => "davfs2",
-            Self::Lftp { .. } => "lftp",
         }
     }
 
@@ -248,8 +230,6 @@ impl Backend {
             Self::Nfs { .. } => "NFS (kernel)",
             Self::Sshfs { .. } => "SFTP (sshfs)",
             Self::Rclone { .. } => "rclone",
-            Self::Davfs { .. } => "WebDAV (davfs2)",
-            Self::Lftp { .. } => "FTP (lftp)",
         }
     }
 
@@ -257,24 +237,8 @@ impl Backend {
     pub const fn privilege(&self) -> Privilege {
         match self {
             Self::Cifs { .. } | Self::Nfs { .. } => Privilege::Root,
-            Self::Sshfs { .. } | Self::Rclone { .. } | Self::Davfs { .. } | Self::Lftp { .. } => {
-                Privilege::User
-            }
+            Self::Sshfs { .. } | Self::Rclone { .. } => Privilege::User,
         }
-    }
-
-    /// Whether mounting leaves a process of ours running in the foreground.
-    ///
-    /// Every backend but `lftp` either hands the mount to the kernel or forks
-    /// itself into the background, so its plan can be run to completion. `lftp
-    /// mount` is the exception: it serves the filesystem for as long as the
-    /// `lftp` process lives, so its plan has to be spawned with
-    /// [`Command::serve`] and left alone. A caller that waited for it would hang
-    /// for the lifetime of the share, and one that killed it on exit would take
-    /// the mount with it.
-    #[must_use]
-    pub const fn serves(&self) -> bool {
-        matches!(self, Self::Lftp { .. })
     }
 
     /// Whether the program this backend needs is present. A backend chosen at
@@ -289,10 +253,9 @@ impl Backend {
     pub fn program_name(&self) -> String {
         match self {
             Self::Cifs { helper } | Self::Nfs { helper } => helper.to_string_lossy().into_owned(),
-            Self::Sshfs { program }
-            | Self::Rclone { program }
-            | Self::Davfs { program }
-            | Self::Lftp { program } => program.to_string_lossy().into_owned(),
+            Self::Sshfs { program } | Self::Rclone { program } => {
+                program.to_string_lossy().into_owned()
+            }
         }
     }
 
@@ -302,17 +265,37 @@ impl Backend {
     /// When the returned plan's [`SecretUse`] is [`SecretUse::File`], the caller
     /// must write [`MountTarget::credential_path`] at `0600` with the bytes from
     /// [`credential_bytes`] before running it, and remove the file afterwards.
-    /// davfs2 is the exception: it only ever reads its own secrets file, so the
-    /// caller appends the returned line to `~/.davfs2/secrets` instead and
-    /// leaves [`MountTarget::credential_path`] alone.
     pub fn mount(&self, target: &MountTarget, password: Option<&Secret>) -> Result<Plan> {
+        let share = target.share;
+        if share.host.starts_with('-')
+            || share.host.contains(['/', '@'])
+            || share
+                .host
+                .chars()
+                .any(|c| c.is_whitespace() || c.is_control())
+            || share
+                .user
+                .as_deref()
+                .is_some_and(|s| s.starts_with('-') || s.chars().any(char::is_control))
+            || share.resource.chars().any(char::is_control)
+            || share
+                .options
+                .iter()
+                .any(|(_, v)| v.contains(',') || v.chars().any(char::is_control))
+            || password.is_some_and(|p| p.expose().contains(['\r', '\n', '\0']))
+        {
+            return Err(Error::Mount(
+                "Invalid server, account or connection option".into(),
+            ));
+        }
+        if share.protocol.uses_password() && share.user.is_none() && password.is_some() {
+            return Err(Error::Mount("Enter a user name for this password".into()));
+        }
         match self {
             Self::Cifs { helper } => self.mount_cifs(helper, target, password),
             Self::Nfs { helper } => self.mount_nfs(helper, target),
             Self::Sshfs { program } => self.mount_sshfs(program, target),
             Self::Rclone { program } => self.mount_rclone(program, target, password),
-            Self::Davfs { program } => self.mount_davfs(program, target, password),
-            Self::Lftp { program } => self.mount_lftp(program, target, password),
         }
     }
 
@@ -342,24 +325,27 @@ impl Backend {
                 share.user.as_deref().unwrap_or("the share")
             )));
         }
-        let mut options = vec![format!(
-            "uid={}",
-            share.option("uid").map_or_else(own_uid, String::from)
-        )];
+        let uid = own_uid();
+        let gid = ufm_core::paths::gid().to_string();
+        if share.option("uid").is_some_and(|id| id != uid)
+            || share.option("gid").is_some_and(|id| id != gid)
+        {
+            return Err(Error::Mount("SMB ownership must match your account".into()));
+        }
+        let mut options = vec![
+            format!("uid={uid}"),
+            format!("gid={gid}"),
+            "dir_mode=0700".into(),
+            "file_mode=0600".into(),
+        ];
+        if let Some(port) = share.port {
+            options.push(format!("port={port}"));
+        }
         if guest {
             options.push("guest".into());
         } else {
-            if let Some(user) = &share.user {
-                options.push(format!("username={user}"));
-            }
-            if let Some(domain) = share.option("domain") {
-                options.push(format!("domain={domain}"));
-            }
-            // A password mount gets owner-only modes: the share is one user's
-            // files, and the mount point is not the only thing keeping them
-            // private.
-            options.push("dir_mode=0700".into());
-            options.push("file_mode=0600".into());
+            // The credentials file also carries the username and domain. Do not
+            // duplicate them as comma-separated options (names may contain spaces).
             options.push(format!(
                 "credentials={}",
                 display(&target.credential_path())
@@ -393,6 +379,9 @@ impl Backend {
     fn mount_nfs(&self, helper: &Path, target: &MountTarget) -> Result<Plan> {
         let share = target.share;
         let mut options = Vec::new();
+        if let Some(port) = share.port {
+            options.push(format!("port={port}"));
+        }
         if let Some(vers) = share.option("vers") {
             options.push(format!("vers={vers}"));
         }
@@ -429,7 +418,7 @@ impl Backend {
             .arg("-o")
             .arg("reconnect,ServerAliveInterval=15,ServerAliveCountMax=3")
             .arg("-o")
-            .arg("Cache=yes,CacheTimeout=30");
+            .arg("dir_cache=yes,dcache_timeout=30,BatchMode=yes,ConnectTimeout=15");
         if share.port_used() != Protocol::Sftp.default_port(false) {
             command = command.arg("-p").arg(share.port_used().to_string());
         }
@@ -467,7 +456,6 @@ impl Backend {
                 share.user.as_deref().unwrap_or("this share")
             )));
         }
-        let config = target.credential_path();
         let kind = match share.protocol {
             Protocol::WebDav => "webdav",
             Protocol::Ftp => "ftp",
@@ -480,26 +468,55 @@ impl Backend {
         };
         let command = Command::new(program)
             .arg("mount")
-            .arg(rclone_remote(share, kind))
+            .arg(rclone_remote(share))
             .arg(display(target.mountpoint))
-            // rclone needs its config to be a file it can read; the password is
-            // in the environment, not in it.
-            .env(RCLONE_CONFIG_ENV, display(&config))
+            .env(RCLONE_CONFIG_ENV, "/dev/null")
             .env("RCLONE_CONFIG_UFM_TYPE", kind)
-            .env("RCLONE_CONFIG_UFM_URL", share.backend_url())
-            .env("RCLONE_CONFIG_UFM_VENDOR", "other")
-            // Writes go through a local cache, so an application that opens a
-            // file for writing does not fail outright.
-            .arg("--vfs-cache-mode")
-            .arg("writes")
-            .arg("--dir-cache-time")
-            .arg("30s")
-            .arg("--daemon");
-        let command = match share.user {
-            Some(ref user) => command
-                .env("RCLONE_CONFIG_UFM_USER", user.clone())
-                .secret(SecretUse::Env(RCLONE_PASS_ENV)),
-            None => command.secret(SecretUse::None),
+            .arg("--cache-dir")
+            .arg(display(
+                &ufm_core::paths::cache_root()
+                    .join("uflinux-files/rclone")
+                    .join(share.slug()),
+            ))
+            .with_args([
+                "--vfs-cache-mode",
+                "writes",
+                "--vfs-write-back",
+                "0s",
+                "--dir-cache-time",
+                "30s",
+                "--buffer-size",
+                "2M",
+                "--contimeout",
+                "15s",
+                "--timeout",
+                "30s",
+                "--daemon",
+                "--daemon-wait",
+                "40s",
+            ]);
+        let command = if share.protocol == Protocol::Ftp {
+            command
+                .env("RCLONE_CONFIG_UFM_HOST", &share.host)
+                .env("RCLONE_CONFIG_UFM_PORT", share.port_used().to_string())
+                .env("RCLONE_CONFIG_UFM_TLS", share.tls.to_string())
+                .env(
+                    "RCLONE_CONFIG_UFM_USER",
+                    share.user.as_deref().unwrap_or("anonymous"),
+                )
+                .secret(SecretUse::Env(RCLONE_PASS_ENV))
+        } else {
+            // A WebDAV account may have no access above its collection.
+            let command = command
+                .env("RCLONE_CONFIG_UFM_URL", share.backend_url())
+                .env("RCLONE_CONFIG_UFM_VENDOR", "other");
+            if let Some(user) = &share.user {
+                command
+                    .env("RCLONE_CONFIG_UFM_USER", user)
+                    .secret(SecretUse::Env(RCLONE_PASS_ENV))
+            } else {
+                command
+            }
         };
         let command = if share.read_only() {
             command.arg("--read-only")
@@ -507,81 +524,6 @@ impl Backend {
             command
         };
         Ok(Plan::user(command, target.mountpoint))
-    }
-
-    #[allow(clippy::unused_self, clippy::unnecessary_wraps)]
-    fn mount_davfs(
-        &self,
-        program: &Path,
-        target: &MountTarget,
-        password: Option<&Secret>,
-    ) -> Result<Plan> {
-        let share = target.share;
-        let mut options = vec![format!("uid={}", own_uid()), "noauto".into()];
-        if password.is_some() {
-            options.push("file_mode=0600".into());
-            options.push("dir_mode=0700".into());
-        }
-        if share.read_only() {
-            options.push("ro".into());
-        } else {
-            options.push("rw".into());
-        }
-        // davfs2 reads the password from its own secrets file, keyed by URL, so
-        // the plan carries no secret and the caller appends to that file first.
-        let command = Command::new(program)
-            .arg(share.backend_url())
-            .arg(display(target.mountpoint))
-            .arg("-o")
-            .arg(join_options(&options))
-            .secret(if password.is_some() {
-                SecretUse::File
-            } else {
-                SecretUse::None
-            });
-        Ok(Plan::user(command, target.mountpoint))
-    }
-
-    #[allow(clippy::unused_self)]
-    fn mount_lftp(
-        &self,
-        program: &Path,
-        target: &MountTarget,
-        password: Option<&Secret>,
-    ) -> Result<Plan> {
-        let share = target.share;
-        let mut command = Command::new(program)
-            .arg("-e")
-            .arg(format!(
-                "mount '{}' ; wait",
-                display(target.mountpoint).replace('\'', "'\\''")
-            ))
-            .arg(share.backend_url())
-            // `lftp` reads a netrc file named by `$LFTP_NETRC`; the password is
-            // never an argument, where `-u user:password` would put it.
-            .env(LFTP_NETRC_ENV, display(&target.credential_path()));
-        if let Some(user) = &share.user {
-            command = command.arg("-u").arg(user.clone());
-        }
-        if password.is_none() && share.user.is_some() {
-            return Err(Error::Mount(format!(
-                "{}: a password is needed for {}",
-                share.label(),
-                share.user.as_deref().unwrap_or("this share")
-            )));
-        }
-        // `lftp mount` has no read-only option and `lftp` has no `-o`, so `?ro`
-        // cannot be expressed here. The record keeps the flag and the UI refuses
-        // writes to an FTP mount marked read-only rather than pretending the
-        // kernel is enforcing something it is not.
-        Ok(Plan::user(
-            command.secret(if password.is_some() {
-                SecretUse::File
-            } else {
-                SecretUse::None
-            }),
-            target.mountpoint,
-        ))
     }
 
     /// The plan that detaches this mount. FUSE backends unmount through
@@ -613,7 +555,7 @@ impl Backend {
                 .clone_program(helper.clone()),
                 target.mountpoint,
             )),
-            Self::Sshfs { .. } | Self::Rclone { .. } | Self::Davfs { .. } | Self::Lftp { .. } => {
+            Self::Sshfs { .. } | Self::Rclone { .. } => {
                 let program = paths
                     .find("fusermount3")
                     .or_else(|| paths.find("fusermount"))
@@ -632,14 +574,13 @@ impl Backend {
     }
 }
 
-/// The remote argument rclone takes: `webdav:` for a share root, `webdav:a/b`
-/// for a subdirectory. A root spelled `webdav:/` is read as a path that does not
-/// exist, and a missing colon makes rclone look for a remote named `webdav`.
-fn rclone_remote(share: &Share, kind: &str) -> String {
-    match share.resource.strip_prefix('/') {
-        Some("") | None => format!("{kind}:"),
-        Some(path) => format!("{kind}:{path}"),
-    }
+fn rclone_remote(share: &Share) -> String {
+    let path = if share.protocol == Protocol::Ftp {
+        share.resource.trim_start_matches('/')
+    } else {
+        ""
+    };
+    format!("{RCLONE_REMOTE}:{path}")
 }
 
 fn own_uid() -> String {
@@ -651,47 +592,24 @@ fn display(path: &Path) -> String {
 }
 
 /// The bytes to write to a mount's credential file, in the format that backend
-/// expects. `None` means the backend needs no file at all.
+/// expects. An empty buffer means the backend needs no file.
 pub fn credential_bytes(backend: &Backend, target: &MountTarget, password: &Secret) -> Vec<u8> {
     let user = target.share.user.as_deref().unwrap_or("");
     match backend {
         // `mount.cifs` credentials files are `key=value` lines.
         Backend::Cifs { .. } => {
+            let (domain, user) = user
+                .split_once('\\')
+                .map_or((None, user), |(domain, user)| (Some(domain), user));
             let mut out = format!("username={user}\npassword={}\n", password.expose());
-            if let Some(domain) = target.share.option("domain") {
+            if let Some(domain) = target.share.option("domain").or(domain) {
                 out.push_str("domain=");
                 out.push_str(domain);
                 out.push('\n');
             }
             out.into_bytes()
         }
-        // davfs2 secrets are `<url> <user> <password>`, one mount per line.
-        Backend::Davfs { .. } => format!(
-            "{} {} {}\n",
-            target.share.backend_url(),
-            user,
-            password.expose()
-        )
-        .into_bytes(),
-        // rclone keeps the password in the environment, so the config file it
-        // reads has no secret in it and can be world-readable without worry.
-        Backend::Rclone { .. } => format!(
-            "[{RCLONE_REMOTE}]\ntype = {}\nurl = {}\nvendor = other\nuser = {user}\n",
-            match target.share.protocol {
-                Protocol::Ftp => "ftp",
-                _ => "webdav",
-            },
-            target.share.backend_url()
-        )
-        .into_bytes(),
-        // netrc, which `lftp` and `curl` both understand.
-        Backend::Lftp { .. } => format!(
-            "machine {} login {user} password {}\n",
-            target.share.host,
-            password.expose()
-        )
-        .into_bytes(),
-        Backend::Nfs { .. } | Backend::Sshfs { .. } => Vec::new(),
+        Backend::Rclone { .. } | Backend::Nfs { .. } | Backend::Sshfs { .. } => Vec::new(),
     }
 }
 
@@ -769,7 +687,7 @@ mod tests {
         assert!(!joined.contains("hunter2"), "{joined}");
         assert!(joined.contains("cifs"), "{joined}");
         assert!(joined.contains("//srv/Users/alice"), "{joined}");
-        assert!(joined.contains("username=alice"), "{joined}");
+        assert!(!joined.contains("username="), "{joined}");
         assert!(joined.contains("dir_mode=0700"), "{joined}");
         assert!(
             joined.contains(&format!("credentials={}", t.credential_path().display())),
@@ -807,14 +725,14 @@ mod tests {
     #[test]
     fn smb_options_are_passed_through_and_read_only_is_honoured() {
         let dir = installed(&["uflinux-files-mount"]);
-        let s = share("smb://alice@srv/Users?vers=2.0&domain=WORK&ro&uid=2000");
+        let s = share("smb://alice@srv:444/Users?vers=2.0&domain=WORK&ro");
         let backend = Backend::for_share(&s, &Paths::only(dir.path())).expect("backend");
         let root = tempfile::tempdir().expect("root");
         let plan = backend
             .mount(&target(&s, root.path()), Some(&Secret::from("pw")))
             .expect("plan");
         let joined = plan.command().argv().join(",");
-        for expected in ["vers=2.0", "domain=WORK", "ro", "uid=2000"] {
+        for expected in ["vers=2.0", "port=444", "ro", "uid=", "gid="] {
             assert!(
                 joined.contains(expected),
                 "{expected} missing from {joined}"
@@ -872,7 +790,7 @@ mod tests {
 
     #[test]
     fn webdav_prefers_rclone_and_keeps_the_password_out_of_arguments() {
-        let dir = installed(&["rclone", "mount.davfs"]);
+        let dir = installed(&["rclone"]);
         let s = share("davs://alice@host:8443/files");
         let backend = Backend::for_share(&s, &Paths::only(dir.path())).expect("backend");
         assert!(matches!(backend, Backend::Rclone { .. }));
@@ -883,14 +801,14 @@ mod tests {
             .expect("plan");
         let joined = plan.command().argv().join(" ");
         assert!(!joined.contains("hunter2"), "{joined}");
-        assert!(joined.contains("webdav:files"), "{joined}");
+        assert!(joined.contains("ufm:"), "{joined}");
         assert!(joined.contains("--daemon"), "{joined}");
         assert!(joined.contains("--vfs-cache-mode writes"), "{joined}");
         assert_eq!(plan.secret_use(), SecretUse::Env(RCLONE_PASS_ENV));
         let env = plan.command().environment();
         assert!(
             env.iter()
-                .any(|(k, v)| k == RCLONE_CONFIG_ENV && v == &display(&t.credential_path())),
+                .any(|(k, v)| k == RCLONE_CONFIG_ENV && v == "/dev/null"),
             "{env:?}"
         );
         assert!(
@@ -901,46 +819,24 @@ mod tests {
     }
 
     #[test]
-    fn webdav_falls_back_to_davfs2_when_rclone_is_absent() {
-        let dir = installed(&["mount.davfs"]);
-        let s = share("webdav://host/dav");
-        let backend = Backend::for_share(&s, &Paths::only(dir.path())).expect("backend");
-        assert!(matches!(backend, Backend::Davfs { .. }));
-        let root = tempfile::tempdir().expect("root");
+    fn ftp_uses_the_configured_remote_and_separate_host_port_and_tls() {
+        let dir = installed(&["rclone"]);
+        let s = share("ftps://bob@host:999/pub/files?ro");
+        let backend = Backend::for_share(&s, &Paths::only(dir.path())).unwrap();
         let plan = backend
-            .mount(&target(&s, root.path()), Some(&Secret::from("hunter2")))
-            .expect("plan");
-        let joined = plan.command().argv().join(" ");
-        assert!(!joined.contains("hunter2"), "{joined}");
-        assert!(joined.contains("http://host:80/dav"), "{joined}");
-        assert!(joined.contains("rw"), "{joined}");
-        assert_eq!(plan.secret_use(), SecretUse::File);
-    }
-
-    #[test]
-    fn ftp_falls_back_to_lftp_and_uses_a_netrc_file() {
-        let dir = installed(&["lftp"]);
-        let s = share("ftp://bob@files.example/pub");
-        let backend = Backend::for_share(&s, &Paths::only(dir.path())).expect("backend");
-        assert!(matches!(backend, Backend::Lftp { .. }));
-        let root = tempfile::tempdir().expect("root");
-        let t = target(&s, root.path());
-        let plan = backend
-            .mount(&t, Some(&Secret::from("hunter2")))
-            .expect("plan");
-        let joined = plan.command().argv().join(" ");
-        assert!(!joined.contains("hunter2"), "{joined}");
-        assert!(joined.contains("-u bob"), "{joined}");
-        assert!(joined.contains("mount '"), "{joined}");
-        assert!(joined.contains("ftp://files.example:21/pub"), "{joined}");
-        assert!(
-            plan.command()
-                .environment()
-                .iter()
-                .any(|(k, _)| k == LFTP_NETRC_ENV),
-            "{:?}",
-            plan.command().environment()
-        );
+            .mount(&target(&s, dir.path()), Some(&Secret::from("pw")))
+            .unwrap();
+        let env = plan.command().environment();
+        for (key, value) in [
+            ("HOST", "host"),
+            ("PORT", "999"),
+            ("TLS", "true"),
+            ("USER", "bob"),
+        ] {
+            assert!(env.contains(&(format!("RCLONE_CONFIG_UFM_{key}"), value.to_string())));
+        }
+        let args = plan.command().argv().join(" ");
+        assert!(args.contains("ufm:pub/files") && args.contains("--read-only"));
     }
 
     #[test]
@@ -949,9 +845,9 @@ mod tests {
         for (input, package) in [
             ("smb://srv/share", "uflinux-files"),
             ("nfs://srv/export", "uflinux-files"),
-            ("sftp://srv/data", "sshfs-fuse"),
-            ("webdav://srv/dav", "davfs2"),
-            ("ftp://srv/pub", "lftp"),
+            ("sftp://srv/data", "sshfs"),
+            ("webdav://srv/dav", "rclone"),
+            ("ftp://srv/pub", "rclone"),
         ] {
             let s = share(input);
             let err = Backend::for_share(&s, &Paths::only(dir.path())).unwrap_err();
@@ -1030,28 +926,6 @@ mod tests {
         assert!(text.contains("password=hunter2\n"), "{text}");
         assert!(text.contains("domain=WORK\n"), "{text}");
 
-        let webdav = share("davs://alice@host/files");
-        let bytes = credential_bytes(
-            &Backend::Davfs {
-                program: "/usr/sbin/mount.davfs".into(),
-            },
-            &target(&webdav, root.path()),
-            &secret,
-        );
-        let text = String::from_utf8(bytes).expect("utf8");
-        assert_eq!(text, "https://host:443/files alice hunter2\n");
-
-        let ftp = share("ftp://bob@host/pub");
-        let bytes = credential_bytes(
-            &Backend::Lftp {
-                program: "/usr/bin/lftp".into(),
-            },
-            &target(&ftp, root.path()),
-            &secret,
-        );
-        let text = String::from_utf8(bytes).expect("utf8");
-        assert_eq!(text, "machine host login bob password hunter2\n");
-
         let rclone = share("webdav://alice@host/dav");
         let bytes = credential_bytes(
             &Backend::Rclone {
@@ -1062,8 +936,7 @@ mod tests {
         );
         let text = String::from_utf8(bytes).expect("utf8");
         assert!(!text.contains("hunter2"), "{text}");
-        assert!(text.contains("[ufm]"), "{text}");
-        assert!(text.contains("user = alice"), "{text}");
+        assert!(text.is_empty());
 
         let nfs = share("nfs://srv/export");
         assert!(
@@ -1081,14 +954,11 @@ mod tests {
     #[test]
     fn an_rclone_remote_at_the_root_of_a_share_names_the_remote_alone() {
         assert_eq!(
-            rclone_remote(&share("webdav://host"), "webdav"),
-            "webdav:",
+            rclone_remote(&share("webdav://host")),
+            "ufm:",
             "a trailing slash would point one level too deep"
         );
-        assert_eq!(
-            rclone_remote(&share("webdav://host/a/b"), "webdav"),
-            "webdav:a/b"
-        );
+        assert_eq!(rclone_remote(&share("webdav://host/a/b")), "ufm:");
     }
 
     #[test]
@@ -1105,12 +975,6 @@ mod tests {
             },
             Backend::Rclone {
                 program: "/usr/bin/rclone".into(),
-            },
-            Backend::Davfs {
-                program: "/usr/sbin/mount.davfs".into(),
-            },
-            Backend::Lftp {
-                program: "/usr/bin/lftp".into(),
             },
         ];
         for backend in backends {

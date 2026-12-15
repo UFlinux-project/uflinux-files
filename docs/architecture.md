@@ -325,16 +325,10 @@ Disconnect — offering both would offer a command known to fail. An `Absent` ro
 Disconnect for the opposite reason: there is nothing to detach, and a row that reports
 success for work there was no need to do teaches the user nothing.
 
-Reconnect is offered only when it can be answered without asking anyone anything, which
-is `Runner::can_reconnect`: the two protocols that authenticate without a password (NFS
-with the client's identity, SFTP with a key) always qualify, the three that take one
-(SMB, WebDAV, FTP) only when a password was saved. The alternative — always offer the row
-and prompt when the password turns out to be missing — was rejected because Reconnect
-exists to be the row that costs one click, and a row that opens a dialog is a different
-command wearing its name. It also means the row can be wrong in exactly one direction: if
-the password was dropped from another window while the menu sat open, the mount fails and
-the backend's own reason lands in the banner, which is the same path a wrong answer takes
-everywhere else.
+Disconnected rows offer Reconnect. Guest access, SSH keys and saved server
+passwords allow a direct attempt. When a named account needs a password,
+Reconnect… opens the connection dialog with the address filled in. Local
+polkit authorization still applies to SMB and NFS.
 
 Every row targets the record's id rather than its position, for the reason a bookmark row
 targets its URI: a position is a fact about a rendering, and a menu can sit open across a
@@ -343,19 +337,12 @@ actions are STRING-targeted and never disabled — the menu is the gate, so the 
 answer to a request about a share that has gone is a banner saying so rather than a
 greyed row that never explains itself.
 
-Disconnect reuses the card's path: a worker, `Event::Unmounted`, and a repaint from the
-event that also fixes the cards. Reconnect runs on a worker too and reports through
-`Event::Mounted`, which is what keeps a row that just started working from claiming
-otherwise. Forget runs inline, because dropping a line from a JSON file the window already
-holds needs no thread — and because it is the one row of the three that has to be careful.
-`Runner::forget_share` re-reads mountinfo before acting and refuses a share the kernel
-still reports `Mounted`: the record is the only handle on a live mount, and deleting it
-would leave a mount point no window can eject any more. A `Stale` share is allowed
-through without a detach, which is the useful case — the entry is dead, the user wants the
-row gone, and the sweep at next session start detaches what is left.
+Disconnect, Reconnect and Forget run on workers. Disconnect retains the
+record and the saved password. Forget checks mountinfo again, refuses a live
+mount and detaches a stale one before removing the credentials and record.
+The window reloads the table when the worker reports completion.
 
-The login row runs inline for the same reason Forget does — one small file is rewritten
-and no helper runs — and its action toggles rather than sets, because the row it comes
+The login row updates a single flag inline. Its action toggles the setting because the row it comes
 from is a label that already says the opposite of the current answer and carries no
 boolean of its own. `Runner::set_autostart` answers whether the flag changed, and the
 banner says which of the four things happened: it will now, it will no longer, it already

@@ -31,6 +31,7 @@ use crate::ui::popup::MenuRow;
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Place {
     Device {
+        volume: Option<super::devices::Volume>,
         path: PathBuf,
         mountpoint: Option<PathBuf>,
         label: String,
@@ -279,26 +280,16 @@ type Opened = Rc<dyn Fn(&Place)>;
 /// record id, never an index, since an index is a fact about a rendering that the
 /// next rebuild may have changed and a menu can stay open across a rebuild.
 ///
-/// Two kinds of row have anything to say about themselves. A bookmark, because
-/// the user named it and put it there and can un-name it. A mount, because the
-/// share is a record the user made and because the answer to "what could be done
-/// with this?" depends on the kernel's state — which is why [`Place::Mount`] car-
-/// ries a [`MountState`] and why the arms below read it. The standard places are
-/// derived from the filesystem, so renaming `Documents` would be a name with
-/// nothing behind it, and they get no menu. A row with no rows is no menu at all
-/// rather than a popover with nothing in it.
-///
-/// Each state is offered what it can actually do, and no more: a `Reconnect` on a
-/// share that is already connected, or a `Disconnect` on one that was never
-/// mounted, both fail with an honest but useless complaint, and a `Reconnect` for
-/// a share whose password was never saved would fail before reaching the network.
-/// The gate is the menu rather than the actions, which stay enabled always:
-/// between opening a menu and pressing a row the state can change underneath, and
-/// the answer to acting on a share that no longer wants that action is a banner
-/// that says so, which is the same answer the card's buttons give.
+/// Device actions target the current volume identity. Disconnected shares
+/// offer a prefilled dialog when a server password is missing. Browsable
+/// places also get the standard folder actions when the menu is built.
 #[must_use]
 pub fn menu_for(place: &Place) -> Vec<MenuRow> {
     match place {
+        Place::Device {
+            volume: Some(volume),
+            ..
+        } => volume.menu(),
         Place::Bookmark(bookmark) => {
             let uri = bookmark.location.to_string();
             vec![
@@ -342,8 +333,15 @@ pub fn menu_for(place: &Place) -> Vec<MenuRow> {
             let mut rows = Vec::new();
             if *state != MountState::Absent {
                 rows.push(row("Disconnect", "win.disconnect"));
-            } else if *can_reconnect {
-                rows.push(row("Reconnect", "win.reconnect"));
+            } else {
+                rows.push(row(
+                    if *can_reconnect {
+                        "Reconnect"
+                    } else {
+                        super::window::mark("Reconnect…")
+                    },
+                    "win.reconnect",
+                ));
             }
             if let Some(enabled) = autostart {
                 rows.push(row(
@@ -445,7 +443,14 @@ impl Panel {
                 item.set_icon_name(Some(&icon));
                 item.set_drag_motion_activate(false);
                 item.set_tooltip(Some(&glib::markup_escape_text(&p.label())));
-                if matches!(
+                if let Place::Device {
+                    volume: Some(volume),
+                    ..
+                } = p
+                    && (volume.eject || volume.managed)
+                {
+                    item.set_suffix(Some(&super::devices::eject_button(volume)));
+                } else if matches!(
                     p,
                     Place::Mount {
                         state: MountState::Stale,
@@ -522,6 +527,7 @@ impl Panel {
             };
             let mut rows = menu_for(&place);
             if browsable(&place) {
+                rows.extend(super::popup::terminal_row(&place.location()));
                 for (label, action) in [
                     ("Open in New Tab", "win.place-tab"),
                     ("Open in Other Pane", "win.place-split"),
@@ -536,7 +542,13 @@ impl Panel {
             for row in rows {
                 menu.append_item(&row.item());
             }
-            super::popup::show_row_icons(list.upcast_ref());
+            // AdwSidebar builds its popover after setup-menu returns.
+            let list = list.downgrade();
+            glib::idle_add_local_once(move || {
+                if let Some(list) = list.upgrade() {
+                    super::popup::show_row_icons(list.upcast_ref());
+                }
+            });
         });
         use gtk::gdk::{DragAction, FileList};
         self.list.setup_drop_target(
@@ -760,15 +772,10 @@ mod tests {
             labels(MountState::Absent, true),
             ["Reconnect", "Connect at Login", "Forget"]
         );
-        // Never mounted and the password was not saved. Reconnecting would fail
-        // before reaching the network, so the row is left out rather than shown
-        // disabled — the Connect dialog is where that answer gets given. The login
-        // row stays, because it promises a preference and not a mount: the session
-        // run refuses such a share and reports the refusal.
+        // Reconnecting without stored credentials opens a prefilled dialog.
         assert_eq!(
             labels(MountState::Absent, false),
-            ["Connect at Login", "Forget"],
-            "a share that would have to be asked is not offered a one-click mount"
+            ["Reconnect…", "Connect at Login", "Forget"]
         );
         for row in menu_for(&mount(MountState::Absent, true)) {
             assert!(

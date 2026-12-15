@@ -17,21 +17,20 @@
 //! cleanly after daemonising. The table records intent and the last error;
 //! [`MountState`] decides what the Network group shows.
 //!
-//! **A password is on disk only while the mount is being established.** The
-//! credential file is written immediately before the plan runs and removed on
-//! every path out of [`Runner::mount`], including the error paths. A crash in
-//! between leaves an orphan that `--sweep-mounts` removes, which is why the file
-//! is named after the share rather than at random.
+//! SMB uses a private, short-lived credentials file. The saved store is separate
+//! and updated only after a successful connection with the user's consent.
 
 use std::io::ErrorKind;
+#[cfg(test)]
 use std::os::unix::fs::PermissionsExt as _;
 use std::path::{Path, PathBuf};
 
+use crate::tr;
 use ufm_core::error::{Error, Result};
 use ufm_mount::backend::{Backend, MountTarget, Paths as SearchPaths, credential_bytes};
 use ufm_mount::credentials::{CredentialStore, FileStore, Secret};
 use ufm_mount::monitor::{MountState, Observer};
-use ufm_mount::plan::{PKEXEC, Plan};
+use ufm_mount::plan::{PKEXEC, Plan, SecretUse};
 use ufm_mount::sweep::{Action, Options as SweepOptions, Sweep, SweepItem};
 use ufm_mount::table::{MountRecord, MountTable};
 use ufm_mount::uri::Share;
@@ -40,12 +39,12 @@ use ufm_mount::uri::Share;
 /// Only the desktop talks to PAM. This call carries no passwords or share data.
 fn ensure_authorization_agent() -> std::result::Result<(), String> {
     let bus = gio::bus_get_sync(gio::BusType::Session, None::<&gio::Cancellable>)
-        .map_err(|_| "The desktop session bus is unavailable. Sign in again.".to_string())?;
+        .map_err(|_| tr("The desktop session bus is unavailable. Sign in again."))?;
     bus.call_sync(Some("org.uflinux.Desktop"), "/org/uflinux/Desktop/Authorization",
         "org.uflinux.Desktop.Authorization1", "EnsureAuthorizationAgent",
         None, Some(glib::VariantTy::UNIT), gio::DBusCallFlags::NO_AUTO_START,
         5000, None::<&gio::Cancellable>)
-        .map(|_| ()).map_err(|_| "The desktop authentication agent is unavailable. Check that UFlinux Desktop is running and try again.".to_owned())
+        .map(|_| ()).map_err(|_| tr("The desktop authentication agent is unavailable. Check that UFlinux Desktop is running and try again."))
 }
 
 /// The idle limit for the auto-unmount that runs when the last window closes.
@@ -252,6 +251,20 @@ pub struct Runner {
     table: MountTable,
     observer: Observer,
     store: FileStore,
+    saved_addresses: std::cell::OnceCell<std::collections::BTreeSet<String>>,
+}
+
+struct ChangeLock(std::fs::File);
+
+impl Drop for ChangeLock {
+    fn drop(&mut self) {
+        use std::os::fd::AsRawFd;
+        // SAFETY: explicitly unlock this descriptor before close, even if a
+        // concurrently spawned process still holds a copy until exec.
+        unsafe {
+            libc::flock(self.0.as_raw_fd(), libc::LOCK_UN);
+        }
+    }
 }
 
 impl Runner {
@@ -264,6 +277,7 @@ impl Runner {
         let table = MountTable::try_load_at(&layout.config_dir, &layout.mount_root)
             .unwrap_or_else(|_| MountTable::new(&layout.config_dir, &layout.mount_root));
         Self {
+            saved_addresses: std::cell::OnceCell::new(),
             store: FileStore::at(layout.config_dir.join("credentials.json")),
             observer: Observer::at(&layout.mountinfo),
             layout,
@@ -276,6 +290,23 @@ impl Runner {
         &self.table
     }
 
+    /// A UI repaint must never stat a remote mount or read credentials per row.
+    pub fn listed_credentials(&self, share: &Share) -> bool {
+        !share.protocol.uses_password()
+            || share.user.is_none()
+            || self
+                .saved_addresses
+                .get_or_init(|| self.store.saved_addresses())
+                .contains(&share.display())
+    }
+
+    pub fn listed_mount(&self, path: &Path) -> bool {
+        self.observer
+            .points()
+            .iter()
+            .any(|point| point.path == path)
+    }
+
     /// The state of one record, against the mount table as last read.
     #[must_use]
     pub fn state(&self, id: &str) -> MountState {
@@ -286,6 +317,7 @@ impl Runner {
 
     /// Re-read the kernel's mount table, so a badge reflects what happened while a
     /// directory listing was being read.
+    #[cfg(test)]
     pub fn refresh(&mut self) {
         self.observer.reload();
     }
@@ -302,6 +334,7 @@ impl Runner {
     /// than propagated: a half-written read must not throw away the records this
     /// runner already had.
     pub fn reload(&mut self) {
+        self.saved_addresses.take();
         if let Ok(table) = MountTable::try_load_at(&self.layout.config_dir, &self.layout.mount_root)
         {
             self.table = table;
@@ -321,6 +354,9 @@ impl Runner {
     /// Returns whether the answer changed, so a caller can say "now this share
     /// connects at login" instead of repeating that back after a no-op.
     pub fn set_autostart(&mut self, id: &str, autostart: bool) -> bool {
+        let Ok(_lock) = self.lock_changes() else {
+            return false;
+        };
         if !self.table.set_autostart(id, autostart) {
             return false;
         }
@@ -334,11 +370,39 @@ impl Runner {
     /// from dropping a share someone is using. Called when a listing is read
     /// through a mount point, not when a window is merely open.
     pub fn touch(&mut self, id: &str) {
+        let Ok(_lock) = self.lock_changes() else {
+            return;
+        };
         if self.table.touch(id) {
             // Best effort: losing the timestamp costs one unmount at the wrong
             // moment, and the next listing sets it again.
             let _ = self.table.save();
         }
+    }
+
+    // A worker, an idle sweep and a second process must not concurrently edit
+    // the same table, prepare the same directory or sweep live credentials.
+    fn lock_changes(&mut self) -> Result<ChangeLock> {
+        use std::os::fd::AsRawFd;
+        use std::os::unix::fs::OpenOptionsExt;
+        std::fs::create_dir_all(&self.layout.config_dir)?;
+        let lock = std::fs::File::options()
+            .write(true)
+            .create(true)
+            .mode(0o600)
+            .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+            .open(self.layout.config_dir.join(".mounts.lock"))?;
+        // SAFETY: the live file owns this descriptor until the guard is dropped.
+        if unsafe { libc::flock(lock.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+            return Err(Error::Mount(crate::tr(
+                "Another network operation is in progress. Try again shortly.",
+            )));
+        }
+        if MountTable::path_at(&self.layout.config_dir).exists() {
+            self.table = MountTable::try_load_at(&self.layout.config_dir, &self.layout.mount_root)?;
+        }
+        self.observer.reload();
+        Ok(ChangeLock(lock))
     }
 
     /// Connect to `share`, with `password` when the caller has one.
@@ -356,12 +420,26 @@ impl Runner {
     /// there is no error a caller could act on that the record does not carry.
     #[must_use]
     pub fn mount(&mut self, share: &Share, password: Option<&Secret>) -> Report {
+        self.connect(share, password, true)
+    }
+
+    /// Mount with the save preference supplied by the connection dialog.
+    pub fn connect(&mut self, share: &Share, password: Option<&Secret>, keep: bool) -> Report {
+        let _lock = match self.lock_changes() {
+            Ok(lock) => lock,
+            Err(e) => return Report::failed(&share.slug(), text(&e)),
+        };
+        if let Some(record) = self.table.find(share)
+            && self.observer.state(&record.mountpoint) != MountState::Absent
+        {
+            return Report::failed(
+                &record.id,
+                tr("{share} is already mounted. Disconnect it first.")
+                    .replace("{share}", &share.label()),
+            );
+        }
         let label = share.label();
-        // A password the caller just typed is the one to use and, once the mount
-        // works, the one to cache. Otherwise the stored one is read here, into a
-        // local that is dropped when this function returns, so it is on disk no
-        // longer than the plan that needs it. `Secret` is deliberately not `Clone`,
-        // which is why the choice is made by reference and made once.
+        // Only a successful connection can replace a remembered server password.
         let typed = password.filter(|given| !given.is_empty());
         let stored = if typed.is_some() {
             None
@@ -373,9 +451,15 @@ impl Runner {
             let record = self.table.add(share);
             (record.id.clone(), record.mountpoint.clone())
         };
+        if let Err(e) = self.table.save() {
+            return Report::failed(&id, text(&e));
+        }
         match self.mount_with(share, &mountpoint, secret) {
             Ok(()) => {
-                if let Some(given) = typed {
+                if !keep && typed.is_some() && self.has_password(share) {
+                    let _ = self.forget(share);
+                }
+                if keep && let Some(given) = typed {
                     // A copy, because the caller keeps its own and `Secret` is not
                     // `Clone`. Failing to cache costs a second prompt, not the
                     // mount, so the error is not the user's problem here.
@@ -393,7 +477,7 @@ impl Runner {
         }
     }
 
-    /// Detach a share and forget it, which is what Eject means.
+    /// Detach but keep the share available for manual reconnect.
     ///
     /// Already-gone counts as success: the state the user asked for is the state
     /// the system is in, and a retry after a lost reply should not look like a
@@ -402,22 +486,31 @@ impl Runner {
     /// outcome worse than a card that says "still mounted".
     #[must_use]
     pub fn unmount(&mut self, id: &str) -> Report {
+        let _lock = match self.lock_changes() {
+            Ok(lock) => lock,
+            Err(e) => return Report::failed(id, text(&e)),
+        };
         let Some(record) = self.table.get(id).cloned() else {
-            self.retire(id);
-            return Report::done(id, "that share is not connected");
+            return Report::done(id, tr("That share is not connected."));
         };
         let label = record.label();
-        let outcome = self.detach(&record).map_err(|e| e.to_string());
+        let outcome = if self.observer.state(&record.mountpoint) == MountState::Absent {
+            Ok(())
+        } else {
+            self.detach(&record).map_err(|e| e.to_string())
+        };
         self.observer.reload();
         if self.observer.state(&record.mountpoint) == MountState::Absent {
             // The empty mount point goes too: a later mount recreates it, and
             // leaving it behind is the leftover the sweep exists to clean up.
             let _ = std::fs::remove_dir(&record.mountpoint);
-            self.retire(id);
-            return Report::done(id, format!("{label} is disconnected"));
+            self.unpublish(&record);
+            let _ = self.table.save();
+            return Report::done(id, tr("{share} is disconnected.").replace("{share}", &label));
         }
         let message = match outcome {
-            Ok(()) => format!("{label} is still mounted; something is using it"),
+            Ok(()) => tr("{share} is still mounted because it is in use.")
+                .replace("{share}", &label),
             Err(message) => message,
         };
         self.table.record_failure(id, message.clone());
@@ -429,7 +522,7 @@ impl Runner {
     #[must_use]
     pub fn reconnect(&mut self, id: &str) -> Report {
         let Some(share) = self.table.get(id).map(|record| record.share.clone()) else {
-            return Report::failed(id, "that share is no longer listed");
+            return Report::failed(id, tr("That share is no longer listed."));
         };
         self.mount(&share, None)
     }
@@ -451,24 +544,11 @@ impl Runner {
         self.store.get(share).is_some()
     }
 
-    /// Whether [`Self::reconnect`] could finish without asking anyone anything,
-    /// which is what decides whether a Reconnect row is worth offering.
-    ///
-    /// Reconnect deliberately has no password argument: it exists to be the row
-    /// that costs a click, so a share whose password was never saved can only
-    /// fail, and a row that is known in advance to fail should not be on screen.
-    /// The two protocols that authenticate without one — NFS with the client's
-    /// identity, SFTP with a key — are therefore always reconnectable, and the
-    /// three that take one only when something was stored. An empty stored
-    /// password counts as nothing stored, which matches [`Self::mount`]: it
-    /// would refuse the same share for the same reason.
-    ///
-    /// This settles the credential half only. Whether the share is still listed,
-    /// and whether its mount point is already alive, are the caller's questions,
-    /// because the caller is the thing holding the kernel's answer.
+    /// Whether reconnect can proceed without a server password prompt.
+    /// Guest access, SSH keys and NFS use no stored password.
     #[must_use]
     pub fn can_reconnect(&self, share: &Share) -> bool {
-        !share.protocol.uses_password() || self.has_password(share)
+        !share.protocol.uses_password() || share.user.is_none() || self.has_password(share)
     }
 
     /// Mount every share the user marked connect-at-login, and say what happened
@@ -512,21 +592,28 @@ impl Runner {
             .collect();
         for (id, label, share, state) in marked {
             let (attempted, ok, message) = match state {
-                MountState::Mounted => (false, true, format!("{label} was already connected")),
+                MountState::Mounted => (
+                    false,
+                    true,
+                    tr("{share} was already connected.").replace("{share}", &label),
+                ),
                 MountState::Stale => (
                     false,
                     false,
-                    format!("{label} is mounted but nothing answers there; clean it up first"),
+                    tr("{share} is mounted but nothing answers there, so clean it up first.")
+                        .replace("{share}", &label),
                 ),
                 MountState::Absent if !self.can_reconnect(&share) => (
                     false,
                     false,
-                    format!("{label} needs a password that was never remembered"),
+                    tr("{share} needs a password that was never remembered.")
+                        .replace("{share}", &label),
                 ),
                 MountState::Absent if share.protocol.requires_authorization() => (
                     false,
                     false,
-                    format!("{label} needs desktop authentication. Reconnect from Network."),
+                    tr("{share} needs desktop authentication. Reconnect from Network.")
+                        .replace("{share}", &label),
                 ),
                 MountState::Absent => {
                     let report = self.mount(&share, None);
@@ -552,20 +639,16 @@ impl Runner {
     /// leftovers to rot, and a leftover password file is the last thing that
     /// should rot — so a note does not become an `Err`.
     pub fn sweep(&mut self, options: &SweepOptions) -> Result<Sweep> {
-        self.observer.reload();
+        let _lock = self.lock_changes()?;
         let mut sweep = Sweep::scan(&self.table, &self.observer, &self.layout.search, options);
         sweep.apply_files()?;
         let outcomes: Vec<std::result::Result<(), String>> = detachables(&sweep)
             .iter()
             .map(|item| match item.plan() {
-                Some(plan) => {
-                    let serves = item
-                        .id
-                        .as_deref()
-                        .and_then(|id| self.table.get(id))
-                        .is_some_and(|record| backend_serves(&record.share, &self.layout.search));
-                    run_plan(plan, serves, &self.layout.pkexec).map_err(|e| e.to_string())
-                }
+                Some(plan) => plan
+                    .run(&self.layout.pkexec)
+                    .status()
+                    .map_err(|e| e.to_string()),
                 None => Err("a detach with no command to run".to_string()),
             })
             .collect();
@@ -577,11 +660,17 @@ impl Runner {
                 // The detach worked, so the share is no longer connected and the
                 // mount point is empty. Both eject paths end the same way.
                 Ok(()) => {
-                    let _ = std::fs::remove_dir(&item.path);
-                    sweep.record_done(&item);
-                    self.retire(id);
+                    self.observer.reload();
+                    if self.observer.state(&item.path) == MountState::Absent {
+                        let _ = std::fs::remove_dir(&item.path);
+                        sweep.record_done(&item);
+                        if let Some(record) = self.table.get(id) {
+                            self.unpublish(record);
+                        }
+                    }
                 }
                 Err(message) => {
+                    sweep.record_note(format!("{id}: {message}"));
                     self.table.record_failure(id, message);
                 }
             }
@@ -642,27 +731,47 @@ impl Runner {
     /// for the reason [`Self::unmount`] gives for keeping a record when a detach
     /// fails: a mount point with no card and no row is one nobody can let go of
     /// again from this window, which is worse than a row that will not go away.
-    /// A stale mount point is a different answer — there is nothing mounted to
-    /// strand, and the directory is the leftover the sweep exists for — so a
-    /// dead share is dropped without argument.
+    /// A stale endpoint must be detached before the record can be removed.
     ///
     /// The state is asked of a fresh read rather than of whatever the last
     /// listing saw, because the question is being asked of a menu that may have
     /// been open while the share was connecting somewhere else.
     #[must_use]
     pub fn forget_share(&mut self, id: &str) -> Report {
+        let _lock = match self.lock_changes() {
+            Ok(lock) => lock,
+            Err(e) => return Report::failed(id, text(&e)),
+        };
         let Some(record) = self.table.get(id).cloned() else {
-            return Report::done(id, "that share is no longer listed");
+            return Report::done(id, tr("That share is no longer listed."));
         };
         self.observer.reload();
         if self.observer.state(&record.mountpoint) == MountState::Mounted {
             return Report::failed(
                 id,
-                format!("{} is still connected; disconnect it first", record.label()),
+                tr("{share} is still connected. Disconnect it first.")
+                    .replace("{share}", &record.label()),
             );
         }
-        self.retire(id);
-        Report::done(id, format!("{} is no longer listed", record.label()))
+        if self.observer.state(&record.mountpoint) == MountState::Stale {
+            if let Err(error) = self.detach(&record) {
+                return Report::failed(id, text(&error));
+            }
+            self.observer.reload();
+            if self.observer.state(&record.mountpoint) != MountState::Absent {
+                return Report::failed(id, crate::tr("The share is still mounted."));
+            }
+        }
+        if let Err(e) = self.forget(&record.share) {
+            return Report::failed(id, text(&e));
+        }
+        self.table.remove(id);
+        if let Err(e) = self.table.save() {
+            return Report::failed(id, text(&e));
+        }
+        self.unpublish(&record);
+        let _ = std::fs::remove_dir(&record.mountpoint);
+        Report::done(id, tr("{share} is no longer listed.").replace("{share}", &record.label()))
     }
 
     /// Build the plan for `share`, run it, then ask the kernel whether it worked.
@@ -685,21 +794,47 @@ impl Runner {
         // directory would change the remote server's root directory.
         self.observer.reload();
         if self.observer.state(mountpoint) != MountState::Absent {
-            return Err(format!(
-                "{} is already mounted. Disconnect it first.",
-                share.label()
-            ));
+            return Err(tr("{share} is already mounted. Disconnect it first.")
+                .replace("{share}", &share.label()));
         }
         plan.prepare().map_err(|e| text(&e))?;
         self.execute(&backend, &target, &plan, secret)?;
         self.observer.reload();
         match self.observer.state(mountpoint) {
-            MountState::Mounted => Ok(()),
-            MountState::Stale => Err(format!(
-                "{label} is mounted but nothing answers there",
-                label = share.label()
-            )),
-            MountState::Absent => Err(format!("{} did not mount", share.label())),
+            MountState::Mounted => {
+                // Some servers (notably WebDAV) authenticate on the first
+                // directory request. Opening the directory alone is insufficient.
+                let probe = std::fs::read_dir(mountpoint)
+                    .and_then(|mut entries| entries.next().transpose().map(|_| ()));
+                if let Err(error) = probe {
+                    let message = format!(
+                        "{} {error}",
+                        crate::tr(
+                            "Cannot read the server folder. Check the address, login and permissions."
+                        )
+                    );
+                    let detach = backend
+                        .unmount(&target, &self.layout.search)
+                        .map_err(|e| text(&e))
+                        .and_then(|plan| self.execute(&backend, &target, &plan, None));
+                    self.observer.reload();
+                    if self.observer.state(mountpoint) == MountState::Absent {
+                        let _ = std::fs::remove_dir(mountpoint);
+                    } else {
+                        return Err(format!(
+                            "{message} {}",
+                            detach
+                                .err()
+                                .unwrap_or_else(|| crate::tr("The share is still mounted."))
+                        ));
+                    }
+                    return Err(message);
+                }
+                Ok(())
+            }
+            MountState::Stale => Err(tr("{share} is mounted but unresponsive.")
+                .replace("{share}", &share.label())),
+            MountState::Absent => Err(tr("{share} did not mount.").replace("{share}", &share.label())),
         }
     }
 
@@ -730,46 +865,43 @@ impl Runner {
         plan: &Plan,
         secret: Option<&Secret>,
     ) -> std::result::Result<(), String> {
+        let mut command = plan.run(&self.layout.pkexec);
         let path = target.credential_path();
-        let mut written = false;
-        if let Some(password) = secret.filter(|_| plan.secret_use().wanted()) {
-            let bytes = credential_bytes(backend, target, password);
-            let outcome = if bytes.is_empty() {
-                Ok(())
-            } else if matches!(backend, Backend::Davfs { .. }) {
-                append_davfs_secret(&bytes).map_err(|e| text(&e))
-            } else {
-                write_credential(&path, &bytes).map_err(|e| text(&e))
-            };
-            if let Err(message) = outcome {
-                let _ = std::fs::remove_file(&path);
-                return Err(message);
+        let credential = match plan.secret_use() {
+            SecretUse::Env(key) => {
+                let anonymous = Secret::from("anonymous@");
+                let password = secret.unwrap_or(&anonymous);
+                let mut child = std::process::Command::new(command.program())
+                    .args(["obscure", "-"])
+                    .stdin(std::process::Stdio::piped())
+                    .stdout(std::process::Stdio::piped())
+                    .stderr(std::process::Stdio::null())
+                    .spawn()
+                    .map_err(|e| e.to_string())?;
+                let sent = ufm_mount::credentials::write_secret(&mut child.stdin, password, &path);
+                let output = child.wait_with_output().map_err(|e| e.to_string())?;
+                sent.map_err(|e| text(&e))?;
+                let token = String::from_utf8_lossy(&output.stdout);
+                if !output.status.success() || token.trim().is_empty() {
+                    return Err(crate::tr("Could not prepare the server password."));
+                }
+                command = command.env(key, token.trim());
+                None
             }
-            written = true;
-        }
-        let outcome =
-            run_plan(plan, backend.serves(), &self.layout.pkexec).map_err(|e| e.to_string());
-        if written {
-            let _ = std::fs::remove_file(&path);
+            SecretUse::File => {
+                let password = secret.ok_or_else(|| crate::tr("A password is required."))?;
+                write_credential(&path, &credential_bytes(backend, target, password))
+                    .map_err(|e| text(&e))?;
+                Some(path)
+            }
+            SecretUse::None => None,
+            SecretUse::Stdin => return Err(crate::tr("Unsupported authentication method.")),
+        };
+        let outcome = command.status().map_err(|e| e.to_string());
+        if let Some(file) = credential {
+            let _ = std::fs::remove_file(file);
         }
         outcome
-    }
-
-    /// Drop a record and its symlink, which is where both eject paths end.
-    ///
-    /// The saved password is deliberately left alone here. Both eject paths end up
-    /// in this function, and neither is a statement that the user never wants that
-    /// server again — Disconnect means the mount is not wanted now, and Forget
-    /// means the row is not wanted — while the password is what the connect dialog
-    /// needs the next time the share is typed in. What has to not survive is an
-    /// entry no record explains any more, and that is the sweep's question, asked
-    /// of the whole table at once rather than of one share at a time: see
-    /// [`ufm_mount::sweep::Sweep::prune_saved_passwords`]. One rule, one place.
-    fn retire(&mut self, id: &str) {
-        if let Some(record) = self.table.remove(id) {
-            self.unpublish(&record);
-        }
-        let _ = self.table.save();
     }
 
     /// Create the symlink other applications see and describe the result. A
@@ -778,9 +910,12 @@ impl Runner {
     /// cannot reach `$XDG_RUNTIME_DIR`.
     fn publish(&self, label: &str, mountpoint: &Path) -> String {
         let dir = &self.layout.network_dir;
-        let plain = format!("{label} is connected");
+        let plain = tr("{share} is connected.").replace("{share}", label);
         if let Err(e) = std::fs::create_dir_all(dir) {
             return format!("{plain} ({e})");
+        }
+        if !safe_label(label) {
+            return plain;
         }
         let link = dir.join(label);
         if link == mountpoint {
@@ -790,11 +925,11 @@ impl Runner {
             if e.kind() != ErrorKind::AlreadyExists {
                 return Err(e);
             }
-            // Either this share reconnected, or two shares chose the same label.
-            // Replacing is right in the first case, and the second is rare enough
-            // that last mount winning is acceptable — the mount point itself is
-            // always unambiguous.
-            std::fs::remove_file(&link).and_then(|()| std::os::unix::fs::symlink(mountpoint, &link))
+            if std::fs::read_link(&link).is_ok_and(|target| target == mountpoint) {
+                Ok(())
+            } else {
+                Err(e)
+            }
         });
         match outcome {
             Ok(()) => format!("{label} — {}", link.display()),
@@ -805,6 +940,9 @@ impl Runner {
     /// Remove a share's symlink, leaving alone a link that points somewhere else:
     /// a folder the user made by hand with the same name is theirs to keep.
     fn unpublish(&self, record: &MountRecord) {
+        if !safe_label(&record.label()) {
+            return;
+        }
         let link = self.layout.network_dir.join(record.label());
         let Ok(target) = std::fs::read_link(&link) else {
             return;
@@ -815,29 +953,10 @@ impl Runner {
     }
 }
 
-/// Whether detaching this share leaves a process of ours to look after.
-///
-/// The sweep hands over plans rather than backends, so the answer is rebuilt from
-/// the record's share: it depends only on which helper the protocol would use, and
-/// rebuilding it costs one lookup of a program the plan names anyway.
-fn backend_serves(share: &Share, search: &SearchPaths) -> bool {
-    Backend::for_share(share, search).is_ok_and(|backend| backend.serves())
-}
-
-/// Run one plan: wait for the ones that finish, leave the ones that serve alone.
-///
-/// [`Plan::run`] is what is executed rather than the plan's own command, so that a
-/// `cifs` or `nfs` plan goes through `pkexec` with the polkit action named — the
-/// helper is not setuid, and running it directly as the user would fail with
-/// `EPERM` rather than a message that says what to do about it.
-fn run_plan(plan: &Plan, serves: bool, pkexec: &Path) -> std::result::Result<(), Error> {
-    let command = plan.run(pkexec);
-    if serves {
-        // `lftp mount` *is* the mount: waiting for it would block for the life of
-        // the share, and killing it on exit would take the share with it.
-        return command.serve().map(|_| ());
-    }
-    command.status()
+fn safe_label(label: &str) -> bool {
+    !matches!(label, "" | "." | "..")
+        && !label.contains('/')
+        && !label.chars().any(char::is_control)
 }
 
 /// The items in a sweep that carry a detach, in order, so their outcomes can be
@@ -859,30 +978,9 @@ fn write_credential(path: &Path, bytes: &[u8]) -> std::result::Result<(), Error>
     let dir = path.parent().unwrap_or(Path::new("."));
     std::fs::create_dir_all(dir)
         .map_err(|e| Error::Mount(format!("cannot create {}: {e}", dir.display())))?;
-    std::fs::set_permissions(dir, std::fs::Permissions::from_mode(0o700))
+    ufm_mount::plan::protect(dir)
         .map_err(|e| Error::Mount(format!("cannot protect {}: {e}", dir.display())))?;
     ufm_core::atomic::write_atomic(path, bytes, 0o600)
-}
-
-/// davfs2 reads only `~/.davfs2/secrets`, so its line is appended there rather
-/// than written as a file of ours. The mode matters: davfs2 refuses to use a
-/// secrets file another user can read.
-fn append_davfs_secret(bytes: &[u8]) -> std::result::Result<(), Error> {
-    use std::io::Write as _;
-    use std::os::unix::fs::OpenOptionsExt as _;
-    let path = ufm_core::paths::home().join(".davfs2").join("secrets");
-    if let Some(dir) = path.parent() {
-        std::fs::create_dir_all(dir)
-            .map_err(|e| Error::Mount(format!("cannot create {}: {e}", dir.display())))?;
-    }
-    let mut file = std::fs::OpenOptions::new()
-        .create(true)
-        .append(true)
-        .mode(0o600)
-        .open(&path)
-        .map_err(|e| Error::Mount(format!("cannot open {}: {e}", path.display())))?;
-    file.write_all(bytes)
-        .map_err(|e| Error::Mount(format!("cannot write {}: {e}", path.display())))
 }
 
 /// The message from an error, which is already a sentence and never holds a
@@ -911,14 +1009,7 @@ mod tests {
 
     /// Every helper a test might need, so a missing stub reads as "that backend
     /// is not installed" rather than as a confusing spawn error.
-    const HELPERS: &[&str] = &[
-        "uflinux-files-mount",
-        "sshfs",
-        "rclone",
-        "mount.davfs",
-        "lftp",
-        "fusermount3",
-    ];
+    const HELPERS: &[&str] = &["uflinux-files-mount", "sshfs", "rclone", "fusermount3"];
 
     impl Fixture {
         fn new() -> Self {
@@ -1025,6 +1116,101 @@ mod tests {
 
     fn point(fixture: &Fixture, share: &Share) -> PathBuf {
         fixture.path("mnt").join(share.slug())
+    }
+
+    #[test]
+    fn both_rclone_protocols_use_stdin_and_never_save_an_unchecked_password() {
+        for address in ["davs://ada@host/files", "ftp://ada@host/pub"] {
+            let fixture = Fixture::new();
+            let share = share(address);
+            let path = point(&fixture, &share);
+            let kernel = line(&path, "fuse.rclone");
+            fixture.stub(
+                "rclone",
+                &format!(
+                    r#"#!/bin/sh
+set -eu
+case "$*" in *temporary-password*) exit 12;; esac
+if [ "$1" = obscure ]; then
+    test "$2" = -
+    read -r password
+    test "$password" = temporary-password
+    printf '%s\n' obscured
+    exit 0
+fi
+test "$RCLONE_CONFIG_UFM_PASS" = obscured
+test "$RCLONE_CONFIG_UFM_USER" = ada
+test "$RCLONE_CONFIG" = /dev/null
+test ! -e '{}/credentials.json'
+echo '{}' > '{}'
+"#,
+                    fixture.layout.config_dir.display(),
+                    kernel,
+                    fixture.layout.mountinfo.display()
+                ),
+            );
+            let mut runner = fixture.runner();
+            let result = runner.connect(&share, Some(&Secret::from("temporary-password")), false);
+            assert!(result.ok, "{}", result.message);
+            assert!(!runner.has_password(&share));
+            assert!(
+                !fs::read_to_string(fixture.path("conf/mounts.json"))
+                    .unwrap()
+                    .contains("temporary-password")
+            );
+        }
+    }
+
+    #[test]
+    fn an_unreadable_mount_is_detached_before_saving_credentials() {
+        let fixture = Fixture::new();
+        let share = share("davs://ada@host/private");
+        let target = point(&fixture, &share);
+        // The helper reports success, but reading the mount as a directory fails.
+        fixture.stub(
+            "rclone",
+            &format!(
+                r#"#!/bin/sh
+set -eu
+if [ "$1" = obscure ]; then
+    read -r password
+    echo token
+    exit 0
+fi
+rmdir '{target}'
+touch '{target}'
+echo '{line}' > '{mountinfo}'
+"#,
+                target = target.display(),
+                line = line(&target, "fuse.rclone"),
+                mountinfo = fixture.layout.mountinfo.display()
+            ),
+        );
+        fixture.stub("fusermount3", &detach(&fixture.layout.mountinfo));
+        let mut runner = fixture.runner();
+        let report = runner.connect(&share, Some(&Secret::from("sample")), true);
+        assert!(!report.ok);
+        assert_eq!(runner.state(&share.slug()), MountState::Absent);
+        assert!(!runner.has_password(&share));
+        assert!(runner.table().find(&share).unwrap().last_error.is_some());
+        assert!(!fixture.path("net/private").is_symlink());
+    }
+
+    #[test]
+    fn changes_serialize_and_reload_the_other_windows_records() {
+        let fixture = Fixture::new();
+        let mut first = fixture.runner();
+        let mut second = fixture.runner();
+        let lock = first.lock_changes().unwrap();
+        assert!(second.lock_changes().is_err());
+        drop(lock);
+        let one = share("sftp://host/data");
+        let two = share("sftp://host/photos");
+        for (runner, share) in [(&mut first, &one), (&mut second, &two)] {
+            fixture.fuse_helper("sshfs", &point(&fixture, share), "fuse.sshfs");
+            assert!(runner.mount(share, None).ok);
+        }
+        assert_eq!(fixture.runner().table().iter().count(), 2);
     }
 
     #[test]
@@ -1164,7 +1350,7 @@ mod tests {
         let report = runner.unmount(&report.id.expect("an id"));
         assert!(report.ok, "{}", report.message);
         assert!(!link.exists(), "the symlink goes with the mount");
-        assert!(runner.table().is_empty());
+        assert!(runner.table().contains(&share));
         assert!(!target.exists(), "and so does the empty mount point");
     }
 
@@ -1176,7 +1362,7 @@ mod tests {
         let id = runner.list(&share).id.clone();
         let report = runner.unmount(&id);
         assert!(report.ok, "{}", report.message);
-        assert!(runner.table().is_empty(), "and the record is gone");
+        assert!(runner.table().contains(&share));
     }
 
     #[test]
@@ -1217,7 +1403,7 @@ mod tests {
     }
 
     #[test]
-    fn a_sweep_detaches_a_stale_mount_and_forgets_the_share() {
+    fn a_sweep_detaches_a_stale_mount_and_keeps_the_share() {
         let fixture = Fixture::new();
         let share = share("sftp://host/data");
         let target = point(&fixture, &share);
@@ -1230,8 +1416,10 @@ mod tests {
         let _ = runner.list(&share);
         let options = runner.leftover_options();
         let sweep = runner.sweep(&options).expect("sweep");
-        assert_eq!(sweep.plans().len(), 1, "{}", sweep.summary());
-        assert!(runner.table().is_empty(), "the detach succeeded");
+        assert!(sweep.plans().is_empty(), "{}", sweep.summary());
+        assert_eq!(sweep.removed().len(), 1);
+        assert!(sweep.removed()[0].plan().is_some());
+        assert!(runner.table().contains(&share));
         assert_eq!(runner.state(&share.slug()), MountState::Absent);
     }
 
@@ -1252,12 +1440,14 @@ mod tests {
         runner.refresh();
         let options = runner.idle_options(60);
         let sweep = runner.sweep(&options).expect("sweep");
-        assert_eq!(sweep.plans().len(), 1, "{}", sweep.summary());
+        assert!(sweep.plans().is_empty(), "{}", sweep.summary());
+        assert_eq!(sweep.removed().len(), 1);
+        assert!(sweep.removed()[0].plan().is_some());
         assert!(
             runner.table().get(&busy.slug()).is_some(),
             "a share that was just used stays mounted"
         );
-        assert!(runner.table().get(&idle.slug()).is_none());
+        assert!(runner.table().get(&idle.slug()).is_some());
     }
 
     #[test]
@@ -1345,7 +1535,7 @@ mod tests {
     }
 
     #[test]
-    fn a_share_whose_mount_point_died_can_be_forgotten_without_detaching() {
+    fn a_share_whose_mount_point_died_is_detached_before_forgetting() {
         let fixture = Fixture::new();
         let share = share("sftp://host/data");
         let target = point(&fixture, &share);
@@ -1386,7 +1576,7 @@ mod tests {
         // without it, `mount` refuses the share before reaching the network and
         // the row would be a promise the menu knew it could not keep.
         let smb = share("smb://user@srv/share");
-        let webdav = share("davs://host/files");
+        let webdav = share("davs://user@host/files");
         let ftp = share("ftp://user@host/pub");
         for share in [&smb, &webdav, &ftp] {
             assert!(!runner.can_reconnect(share), "{}", share.display());
@@ -1488,7 +1678,7 @@ mod tests {
     }
 
     #[test]
-    fn letting_go_of_a_share_leaves_its_password_for_the_sweep_to_reclaim() {
+    fn disconnect_keeps_the_password_until_explicit_forget() {
         let fixture = Fixture::new();
         let share = share("smb://user@srv/share");
         let target = point(&fixture, &share);
@@ -1507,17 +1697,11 @@ mod tests {
             runner.has_password(&share),
             "an unmount is not a reason to forget a password"
         );
-        // The share is unmounted and unlisted now, so the next sweep — the one the
-        // window runs on its timer, or `--sweep-mounts` at session start — is the
-        // thing that notices.
-        let sweep = runner
-            .sweep(&runner.leftover_options())
-            .expect("leftover sweep");
-        assert!(sweep.notes().is_empty(), "{}", sweep.summary());
-        assert!(
-            !runner.has_password(&share),
-            "a password with no record to explain it does not survive a sweep"
-        );
+        runner.sweep(&runner.leftover_options()).expect("sweep");
+        assert!(runner.has_password(&share));
+        assert!(runner.forget_share(&id).ok);
+        assert!(!runner.has_password(&share));
+        assert!(!runner.table().contains(&share));
     }
 
     #[test]
@@ -1725,6 +1909,7 @@ mod tests {
         let mut runner = fixture.runner();
         for share in [&mounted, &skipped] {
             let id = runner.list(share).id.clone();
+            runner.table.save().expect("persist listed share");
             runner.set_autostart(&id, true);
         }
         let login = runner.connect_at_login();

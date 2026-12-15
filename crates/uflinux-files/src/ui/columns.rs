@@ -612,6 +612,14 @@ fn pane_press(
     let store = store.clone();
     let selection = selection.clone();
     Rc::new(move |widget, mut target, x, y| {
+        if let Some(idx) = inner
+            .panes
+            .borrow()
+            .iter()
+            .position(|pane| pane.location == location)
+        {
+            inner.active.set(idx);
+        }
         let in_current = inner
             .panes
             .borrow()

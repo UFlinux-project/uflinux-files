@@ -184,7 +184,7 @@ impl Default for Preferences {
             show_hidden: false,
             show_toolbar: true,
             thumbnails: true,
-            automatic_preview: true,
+            automatic_preview: false,
             preview_width_px: 320,
             sidebar_width_px: 220,
             panel_mode: PanelMode::Visible,
@@ -530,6 +530,15 @@ mod tests {
         let prefs = Preferences::load(&path).unwrap();
         assert_eq!(prefs.icon_scale, 16);
         assert!(prefs.show_hidden, "the rest of the file must survive");
+    }
+
+    #[test]
+    fn preview_is_opt_in_independently_of_thumbnails() {
+        let prefs: Preferences = serde_json::from_str("{}").unwrap();
+        assert!(!prefs.automatic_preview);
+        assert!(prefs.thumbnails);
+        let prefs: Preferences = serde_json::from_str(r#"{"automatic_preview":true}"#).unwrap();
+        assert!(prefs.automatic_preview);
     }
 
     #[test]

@@ -30,16 +30,6 @@ pub const CSS: &str = r"
     padding: 6px;
     border-radius: 6px;
 }
-button.ufm-shortcut {
-    min-width: 88px;
-    min-height: 66px;
-    padding: 10px;
-    border-radius: 10px;
-}
-button.ufm-shortcut:hover {
-    background-color: alpha(currentColor, 0.08);
-}
-
 box.ufm-drive {
     min-width: 204px;
     min-height: 76px;
@@ -211,7 +201,6 @@ mod tests {
         // without a rule is a style that silently does nothing.
         let classes = [
             "ufm-cell",
-            "ufm-shortcut",
             "ufm-drive",
             "ufm-header",
             "ufm-header-active",

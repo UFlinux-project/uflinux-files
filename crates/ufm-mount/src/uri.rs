@@ -84,7 +84,8 @@ impl Protocol {
     #[must_use]
     pub const fn wire_scheme(self, tls: bool) -> &'static str {
         match (self, tls) {
-            (Self::WebDav | Self::Ftp, true) => "https",
+            (Self::WebDav, true) => "https",
+            (Self::Ftp, true) => "ftps",
             (Self::WebDav, false) => "http",
             (Self::Ftp, false) => "ftp",
             _ => self.scheme(),
@@ -110,9 +111,8 @@ impl Protocol {
         match self {
             Self::Smb => "cifs-utils",
             Self::Nfs => "nfs-utils",
-            Self::Sftp => "sshfs-fuse",
-            Self::WebDav => "davfs2 or rclone",
-            Self::Ftp => "rclone or lftp",
+            Self::Sftp => "sshfs",
+            Self::WebDav | Self::Ftp => "rclone",
         }
     }
 
@@ -205,6 +205,20 @@ pub struct ParsedUri {
 impl Share {
     /// Parse a share URI. See the module docs for the grammar.
     pub fn parse(input: &str) -> Result<ParsedUri> {
+        Self::parse_inner(input).map_err(|error| {
+            if input.split_once("://").is_some_and(|(_, s)| {
+                s.split('/')
+                    .next()
+                    .is_some_and(|a| a.contains('@') && a.contains(':'))
+            }) {
+                Error::InvalidLocation("Invalid server address or account details".into())
+            } else {
+                error
+            }
+        })
+    }
+
+    fn parse_inner(input: &str) -> Result<ParsedUri> {
         let input = input.trim();
         if input.is_empty() {
             return Err(Error::InvalidLocation("no address given".into()));
@@ -361,7 +375,15 @@ impl Share {
             self.protocol.wire_scheme(self.tls),
             wrap6(&self.host),
             self.port_used(),
-            self.resource
+            self.resource.bytes().fold(String::new(), |mut url, b| {
+                use std::fmt::Write;
+                if b.is_ascii_alphanumeric() || b"/-._~".contains(&b) {
+                    url.push(char::from(b));
+                } else {
+                    let _ = write!(url, "%{b:02X}");
+                }
+                url
+            })
         )
     }
 
@@ -677,7 +699,7 @@ mod tests {
         let ftps = share("ftps://ftp.example.org/pub");
         assert_eq!(ftps.port_used(), 990);
         assert_eq!(ftps.protocol, Protocol::Ftp);
-        assert_eq!(ftps.backend_url(), "https://ftp.example.org:990/pub");
+        assert_eq!(ftps.backend_url(), "ftps://ftp.example.org:990/pub");
     }
 
     #[test]

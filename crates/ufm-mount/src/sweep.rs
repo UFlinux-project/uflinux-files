@@ -190,7 +190,7 @@ impl Sweep {
             }
         }
         sweep.orphan_credentials(table, observer, options);
-        sweep.orphan_dirs(table);
+        sweep.orphan_dirs(table, observer);
         sweep
     }
 
@@ -268,14 +268,21 @@ impl Sweep {
     /// are removed: a non-empty one may hold files from a mount that died while
     /// something still had it open, and deleting those would be the sweep causing
     /// the data loss it exists to prevent.
-    fn orphan_dirs(&mut self, table: &MountTable) {
+    fn orphan_dirs(&mut self, table: &MountTable, observer: &Observer) {
         // The mount root not existing yet is normal, not an error.
         let Ok(entries) = std::fs::read_dir(table.mount_root()) else {
             return;
         };
         for entry in entries.flatten() {
             let path = entry.path();
-            if !path.is_dir() || table.mountpoints().contains(&path) {
+            if entry.file_name() == "devices"
+                || table.mountpoints().contains(&path)
+                || observer
+                    .points()
+                    .iter()
+                    .any(|point| point.path.starts_with(&path))
+                || !entry.file_type().is_ok_and(|ty| ty.is_dir())
+            {
                 continue;
             }
             let name = path
@@ -287,7 +294,7 @@ impl Sweep {
             let children = match std::fs::read_dir(&path) {
                 // A mount point that holds even one entry may hold a user's
                 // files, so emptiness is checked before anything is proposed.
-                Ok(children) => children.count(),
+                Ok(mut children) => usize::from(children.next().is_some()),
                 Err(e) => {
                     self.notes
                         .push(format!("cannot read {}: {e}", path.display()));
@@ -385,7 +392,9 @@ impl Sweep {
     /// [`Sweep::summary`] and [`Sweep::removed`] say so. A caller that forgets
     /// this prints a sweep that detached three shares as one that did nothing.
     pub fn record_done(&mut self, item: &SweepItem) {
-        self.done.push(item.clone());
+        if let Some(position) = self.items.iter().position(|pending| pending == item) {
+            self.done.push(self.items.remove(position));
+        }
     }
 
     /// Perform the file removals — empty directories and leftover credential
@@ -795,7 +804,7 @@ mod tests {
             sweep
                 .notes()
                 .iter()
-                .any(|n| n.contains("sshfs-fuse") || n.contains("fusermount")),
+                .any(|n| n.contains("sshfs") || n.contains("fusermount")),
             "{:?}",
             sweep.notes()
         );

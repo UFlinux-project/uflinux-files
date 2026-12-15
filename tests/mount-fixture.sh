@@ -509,8 +509,8 @@ JSON
         fail "the sweep deleted a file inside a directory it only reported on"
     grep -q "\"$LIVE_ID\"" "$WORK/conf/mounts.json" ||
         fail "the live share disappeared from the table" "$(cat "$WORK/conf/mounts.json")"
-    grep -q "\"$GONE_ID\"" "$WORK/conf/mounts.json" &&
-        fail "a detached share is still listed as though it were connectable" \
+    grep -q "\"$GONE_ID\"" "$WORK/conf/mounts.json" ||
+        fail "a disconnected share was forgotten" \
         "$(cat "$WORK/conf/mounts.json")"
     ok "the table on disk matches what is actually mounted"
 
@@ -528,11 +528,9 @@ JSON
         fail "the report says a detach happened but the mount is still there" "$report"
     [ ! -e "$WORK/ufm/$LIVE_ID" ] ||
         fail "an idle share was detached but its mount point was left behind"
-    # And the password goes with it. The record was the only thing explaining that
-    # entry, and the sweep that removed the record is the run that notices.
-    grep -q 'srv/live' "$WORK/conf/credentials.json" &&
-        fail "a saved password outlived the record that explained it" \
-        "$(cat "$WORK/conf/credentials.json")"
+    # Disconnect preserves the record and saved login for Reconnect.
+    grep -q 'srv/live' "$WORK/conf/credentials.json" ||
+        fail "disconnect discarded a saved password"
     ok "an idle share is detached without privilege and its mount point with it"
 
     # The user's own files, left where they were.

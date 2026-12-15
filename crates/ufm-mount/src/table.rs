@@ -153,7 +153,22 @@ impl MountTable {
         let stored: Stored = ufm_core::atomic::read_json(&path)?;
         let mut table = Self::new(config, mount_root);
         table.mounts = stored.mounts;
+        let mut seen = std::collections::HashSet::new();
         for record in &mut table.mounts {
+            if record.id.is_empty()
+                || record.id == "devices"
+                || record.id == "."
+                || record.id == ".."
+                || !record
+                    .id
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'-' | b'_'))
+                || !seen.insert(record.id.clone())
+            {
+                return Err(ufm_core::error::Error::Config(
+                    "Invalid mount directory name".into(),
+                ));
+            }
             record.mountpoint = mount_root.join(&record.id);
         }
         Ok(table)

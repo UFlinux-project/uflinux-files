@@ -34,9 +34,7 @@ pub enum SecretUse {
     /// argv is, and `rclone` reads a password this way.
     Env(&'static str),
     /// A file the caller writes at `0600` before running the plan and removes
-    /// afterwards: `mount.cifs`'s `credentials=`, davfs2's secrets file, lftp's
-    /// netrc. A file rather than stdin because these helpers re-read it after a
-    /// reconnect, when there is no stdin left to read from.
+    /// afterwards. Used by mount.cifs for credentials.
     File,
 }
 
@@ -220,33 +218,6 @@ impl Command {
         })
     }
 
-    /// Spawn without waiting, for a plan whose process *is* the mount.
-    ///
-    /// `lftp mount` serves its filesystem for as long as the `lftp` process
-    /// lives, so running that plan to completion would block forever and killing
-    /// it on exit would take the share with it. Stderr is inherited rather than
-    /// piped: nothing would read a pipe for the lifetime of a mount, and a full
-    /// pipe stops the daemon that owns it. What it prints ends up in the session
-    /// log, which is where a mount that dies on its own should be visible.
-    pub fn serve(&self) -> Result<std::process::Child> {
-        let mut builder = std::process::Command::new(&self.program);
-        builder
-            .args(&self.args)
-            .stdin(std::process::Stdio::null())
-            .stdout(std::process::Stdio::null())
-            .stderr(std::process::Stdio::inherit());
-        for (key, value) in &self.env {
-            builder.env(key, value);
-        }
-        builder.spawn().map_err(|e| {
-            Error::Mount(format!(
-                "{}: cannot start {} ({e})",
-                self.name(),
-                self.program.display()
-            ))
-        })
-    }
-
     /// Run to completion and report the exit status, with the helper's stderr
     /// turned into a message that is safe to show.
     pub fn status(&self) -> Result<()> {
@@ -405,21 +376,6 @@ impl Plan {
         // A volume mounted first can leave ufm/ at the session's default
         // mode. Only repair an existing parent for the managed runtime path.
         let runtime = PathBuf::from(format!("/run/user/{}/ufm", ufm_core::paths::uid()));
-        let protect = |path: &Path| -> io::Result<()> {
-            use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
-            let dir = std::fs::File::options()
-                .read(true)
-                .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW)
-                .open(path)?;
-            let meta = dir.metadata()?;
-            if meta.uid() != ufm_core::paths::uid() {
-                return Err(io::ErrorKind::PermissionDenied.into());
-            }
-            if meta.mode() & 0o777 != 0o700 {
-                dir.set_permissions(Permissions::from_mode(0o700))?;
-            }
-            Ok(())
-        };
         let mut builder = std::fs::DirBuilder::new();
         builder.mode(0o700);
         if root == runtime || !root.exists() {
@@ -492,6 +448,23 @@ pub(crate) fn join_options(options: &[String]) -> String {
 pub(crate) fn sane_program(name: &OsStr) -> bool {
     let text = name.to_string_lossy();
     !text.is_empty() && !text.contains(' ') && !text.contains('\n')
+}
+
+/// Open the directory itself before adjusting its permissions.
+pub fn protect(path: &Path) -> io::Result<()> {
+    use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
+    let dir = std::fs::File::options()
+        .read(true)
+        .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW)
+        .open(path)?;
+    let meta = dir.metadata()?;
+    if meta.uid() != ufm_core::paths::uid() {
+        return Err(io::ErrorKind::PermissionDenied.into());
+    }
+    if meta.mode() & 0o777 != 0o700 {
+        dir.set_permissions(Permissions::from_mode(0o700))?;
+    }
+    Ok(())
 }
 
 #[cfg(test)]

@@ -42,6 +42,11 @@ pub const LIST_ICON: i32 = 16;
 /// Resolve regular theme artwork at a color-capable size, then scale to the row.
 /// Some themes intentionally supply monochrome artwork for their 16px names.
 pub(super) fn regular_icon(image: &gtk::Image, name: &str, size: i32) {
+    if let Some(icon) = super::folders::icon(name) {
+        image.set_from_gicon(&icon);
+        image.set_pixel_size(size);
+        return;
+    }
     let theme = gtk::IconTheme::for_display(&image.display());
     let paintable = theme.lookup_icon(
         name,
@@ -296,6 +301,7 @@ impl View {
             .title(crate::tr("Loading…"))
             .child(&empty_button)
             .build();
+        empty.add_controller(popup::background(&on_press, true));
         root.add_overlay(&empty);
         let status = Rc::new(Status::new());
         *status.empty.borrow_mut() = Some((empty, empty_button));
@@ -1003,7 +1009,7 @@ fn list_factory(
 }
 
 /// A two-line, ellipsised, wrapping name label.
-fn name_label() -> gtk::Label {
+pub(super) fn name_label() -> gtk::Label {
     let label = gtk::Label::new(None);
     label.set_wrap(true);
     label.set_lines(2);

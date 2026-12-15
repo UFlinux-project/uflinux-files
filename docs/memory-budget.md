@@ -248,7 +248,7 @@ and the desktop-icons model at 200 items.
 
 ## What is deliberately not budgeted
 
-The external programs — `7z`, `bsdtar`, `pdftotext`, `rclone`, `mount.davfs`,
+The external programs — `7z`, `bsdtar`, `pdftotext`, `rclone`,
 `sshfs`, the codecs — are not counted here. They run as children, they are what makes
 a 24 MiB daemon able to read a PDF, and their cost is paid by whoever asked. A
 thumbnailer for video is left to the freedesktop thumbnailer spec for the same reason:

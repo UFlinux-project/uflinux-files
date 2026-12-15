@@ -25,3 +25,8 @@ Compile with LOCALEDIR pointing at the staged usr/share/locale directory to
 test locally. Translate complete user-facing messages at the display boundary.
 Use literal tr calls in Rust and mark for strings looked up later. Keep action
 ids, D-Bus payloads and machine output stable.
+
+Before releasing these translations, run `make check-complete` or run the
+Localization workflow with `require_complete` enabled. Record fluent review of
+deletion and authentication text for each locale against the release revision,
+including confirmations and polkit prompts.

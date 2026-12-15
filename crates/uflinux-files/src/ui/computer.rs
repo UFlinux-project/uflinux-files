@@ -49,6 +49,7 @@ pub enum CardId {
 #[derive(Debug, Clone, PartialEq)]
 pub struct Card {
     pub id: CardId,
+    pub volume: Option<super::devices::Volume>,
     /// The card's name: "Home", "System", the label a share was given.
     pub label: String,
     /// The path under the name, so a card can be recognised by where it is.
@@ -97,7 +98,15 @@ where
         // The mount point stands in for a capacity line when the filesystem
         // reports no size at all, which is what a stale share looks like.
         card.usage = capacity(&hints).unwrap_or_else(|| detail.clone());
-        card.detail = detail;
+        card.detail = if state.alive() && record.share.read_only() {
+            crate::tr("Read-only")
+        } else {
+            record
+                .last_error
+                .clone()
+                .filter(|_| !state.alive())
+                .unwrap_or_else(|| record.share.display())
+        };
         card.fraction = hints.used_fraction();
         card.state = Some(state.label());
         // A share the kernel no longer has is still listed — the record is the
@@ -127,6 +136,7 @@ fn local<H: FnMut(&Path) -> FsHints>(
         icon: icon.to_string(),
         state: None,
         can_open: true,
+        volume: None,
         can_disconnect: false,
     }
 }
@@ -148,6 +158,7 @@ fn share_card(share: &Share) -> Card {
         usage: String::new(),
         state: None,
         can_open: false,
+        volume: None,
         can_disconnect: true,
     }
 }
@@ -168,10 +179,43 @@ fn capacity(hints: &FsHints) -> Option<String> {
 /// cannot outlive the callbacks it was wired with.
 struct Hooks {
     on_open: RefCell<Option<Open>>,
+    on_menu: RefCell<Option<CardMenu>>,
     on_unmount: RefCell<Option<Unmount>>,
     on_shortcut: RefCell<Option<Box<dyn Fn(Location)>>>,
     on_device: RefCell<Option<Box<dyn Fn(PathBuf, Option<PathBuf>)>>>,
     on_connect: RefCell<Option<Box<dyn Fn()>>>,
+}
+
+type CardMenu = Box<dyn Fn(&CardId, &gtk::Widget, Option<(f64, f64)>)>;
+
+fn attach_menu(widget: &impl IsA<gtk::Widget>, hooks: &Rc<Hooks>, id: CardId) {
+    let click = gtk::GestureClick::new();
+    click.set_button(3);
+    click.set_propagation_phase(gtk::PropagationPhase::Capture);
+    let menu_hooks = hooks.clone();
+    let target = id.clone();
+    click.connect_pressed(move |gesture, _, x, y| {
+        if let Some(widget) = gesture.widget()
+            && let Some(show) = menu_hooks.on_menu.borrow().as_ref()
+        {
+            gesture.set_state(gtk::EventSequenceState::Claimed);
+            show(&target, &widget, Some((x, y)));
+        }
+    });
+    widget.add_controller(click);
+    let group = gio::SimpleActionGroup::new();
+    let action = gio::SimpleAction::new("context-menu", None);
+    let weak = widget.as_ref().downgrade();
+    let hooks = hooks.clone();
+    action.connect_activate(move |_, _| {
+        if let Some(widget) = weak.upgrade()
+            && let Some(show) = hooks.on_menu.borrow().as_ref()
+        {
+            show(&id, &widget, None);
+        }
+    });
+    group.add_action(&action);
+    widget.insert_action_group("card", Some(&group));
 }
 
 type Open = Box<dyn Fn(CardId)>;
@@ -237,7 +281,7 @@ impl Volumes {
             let id = current
                 .borrow()
                 .iter()
-                .find(|r| r.root == *row && r.card.can_open)
+                .find(|r| r.root == *row && r.card.activatable())
                 .map(|r| r.card.id.clone());
             if let Some(id) = id {
                 hooks.open(id);
@@ -254,10 +298,9 @@ impl Volumes {
         self.section.set_visible(!cards.is_empty());
         let mut rows = self.rows.borrow_mut();
         rows.retain(|row| {
-            if cards
-                .iter()
-                .any(|c| c.id == row.card.id && c.state == row.card.state)
-            {
+            if cards.iter().any(|c| {
+                c.id == row.card.id && c.state == row.card.state && c.volume == row.card.volume
+            }) {
                 true
             } else {
                 self.list.remove(&row.root);
@@ -286,10 +329,16 @@ struct VolumeRow {
     bar: gtk::ProgressBar,
 }
 
+impl Card {
+    fn activatable(&self) -> bool {
+        self.can_open || self.volume.as_ref().is_some_and(|v| v.blank && v.format)
+    }
+}
+
 impl VolumeRow {
     fn new(card: &Card, hooks: &Rc<Hooks>) -> Self {
         let root = gtk::ListBoxRow::builder()
-            .activatable(card.can_open)
+            .activatable(card.activatable())
             .build();
         root.set_widget_name(CARD);
         let body = gtk::Box::new(gtk::Orientation::Horizontal, 14);
@@ -314,31 +363,34 @@ impl VolumeRow {
         lines.append(&info);
         lines.append(&bar);
         body.append(&lines);
-        if let CardId::Device { path, mountpoint } = &card.id
-            && hooks.on_device.borrow().is_some()
-            && (card.state == Some("Not mounted")
-                || mountpoint
-                    .as_ref()
-                    .is_some_and(|p| p.starts_with(paths::mount_root().join("devices"))))
-        {
-            let button = if mountpoint.is_some() {
-                let b = gtk::Button::from_icon_name("media-eject-symbolic");
-                b.add_css_class("flat");
-                b.set_tooltip_text(Some(&crate::tr("Safely Unmount")));
-                b
-            } else {
-                gtk::Button::with_label(&crate::tr("Mount"))
-            };
-            button.set_valign(gtk::Align::Center);
-            let (hooks, path, mount) = (hooks.clone(), path.clone(), mountpoint.clone());
-            button.connect_clicked(move |_| {
-                if let Some(callback) = hooks.on_device.borrow().as_ref() {
-                    callback(path.clone(), mount.clone());
+        if hooks.on_device.borrow().is_some() {
+            attach_menu(&root, hooks, card.id.clone());
+            if let Some(volume) = &card.volume {
+                if volume.blank && volume.format {
+                    let button = gtk::Button::with_label(&crate::tr("Format…"));
+                    button.set_action_target_value(Some(&volume.token.to_variant()));
+                    button.set_action_name(Some("win.format-volume"));
+                    button.set_valign(gtk::Align::Center);
+                    body.append(&button);
+                } else if volume.mount
+                    && let CardId::Device { path, .. } = &card.id
+                {
+                    let button = gtk::Button::with_label(&crate::tr("Mount"));
+                    button.set_valign(gtk::Align::Center);
+                    let (hooks, path) = (hooks.clone(), path.clone());
+                    button.connect_clicked(move |_| {
+                        if let Some(callback) = hooks.on_device.borrow().as_ref() {
+                            callback(path.clone(), None);
+                        }
+                    });
+                    body.append(&button);
                 }
-            });
-            body.append(&button);
-        } else if card.can_open {
-            body.append(&gtk::Image::from_icon_name("go-next-symbolic"));
+                if volume.eject || volume.managed {
+                    body.append(&super::devices::eject_button(volume));
+                } else if card.can_open {
+                    body.append(&gtk::Image::from_icon_name("go-next-symbolic"));
+                }
+            }
         }
         root.set_child(Some(&body));
         let mut row = Self {
@@ -396,6 +448,77 @@ impl ComputerView {
         Self::build_view(false, true)
     }
 
+    fn preferred_folders(page: &gtk::Box, hooks: &Rc<Hooks>, picker: bool) {
+        let heading = gtk::Label::new(Some(&crate::tr("Preferred Folders")));
+        heading.add_css_class("heading");
+        heading.set_xalign(0.0);
+        page.append(&heading);
+        let shortcuts = gtk::FlowBox::new();
+        shortcuts.add_css_class("ufm-grid");
+        shortcuts.set_homogeneous(true);
+        shortcuts.set_activate_on_single_click(true);
+        shortcuts.set_selection_mode(gtk::SelectionMode::None);
+        shortcuts.set_min_children_per_line(1);
+        shortcuts.set_max_children_per_line(8);
+        let mut destinations = Vec::new();
+        for (name, icon) in [
+            ("Home", "user-home"),
+            ("Desktop", "user-desktop"),
+            ("Recent", "document-open-recent"),
+            ("Starred", "starred"),
+            ("Documents", "folder-documents"),
+            ("Downloads", "folder-download"),
+            ("Music", "folder-music"),
+            ("Videos", "folder-videos"),
+            ("Pictures", "folder-pictures"),
+            ("Network", "network-workgroup"),
+        ] {
+            let location = match icon {
+                "document-open-recent" => Location::parse("recent://").ok(),
+                "starred" => Location::parse("starred://").ok(),
+                "network-workgroup" if picker => None,
+                "network-workgroup" => Location::parse("network://").ok(),
+                _ => super::folders::location(icon),
+            };
+            let Some(location) = location else {
+                continue;
+            };
+            if destinations.contains(&location)
+                || location.as_path().is_some_and(|path| !path.is_dir())
+            {
+                continue;
+            }
+            let tile = gtk::FlowBoxChild::new();
+            let cell = gtk::Box::new(gtk::Orientation::Vertical, 4);
+            cell.add_css_class("ufm-cell");
+            cell.set_width_request(106);
+            let image = gtk::Image::new();
+            super::view::regular_icon(&image, icon, super::view::GRID_ICON);
+            cell.append(&image);
+            let label = super::view::name_label();
+            label.set_justify(gtk::Justification::Center);
+            label.set_xalign(0.5);
+            label.set_label(&crate::tr(name));
+            cell.append(&label);
+            tile.set_child(Some(&cell));
+            tile.update_property(&[gtk::accessible::Property::Label(&crate::tr(name))]);
+            if !picker && let Location::File { path } = &location {
+                attach_menu(&tile, hooks, CardId::Local(path.clone()));
+            }
+            shortcuts.append(&tile);
+            destinations.push(location);
+        }
+        let shortcut_hooks = hooks.clone();
+        shortcuts.connect_child_activated(move |_, tile| {
+            if let Some(location) = destinations.get(tile.index() as usize)
+                && let Some(callback) = shortcut_hooks.on_shortcut.borrow().as_ref()
+            {
+                callback(location.clone());
+            }
+        });
+        page.append(&shortcuts);
+    }
+
     fn build_view(network_only: bool, picker: bool) -> Self {
         let flow = gtk::FlowBox::new();
         flow.set_homogeneous(true);
@@ -411,6 +534,7 @@ impl ComputerView {
 
         let hooks = Rc::new(Hooks {
             on_open: RefCell::new(None),
+            on_menu: RefCell::new(None),
             on_unmount: RefCell::new(None),
             on_shortcut: RefCell::new(None),
             on_device: RefCell::new(None),
@@ -434,107 +558,12 @@ impl ComputerView {
         page.set_margin_start(24);
         page.set_margin_end(24);
         page.set_margin_bottom(24);
-        let heading = gtk::Label::new(Some(&crate::tr("Preferred Folders")));
-        heading.add_css_class("heading");
-        heading.set_xalign(0.0);
-        page.append(&heading);
-        let shortcuts = gtk::FlowBox::new();
-        shortcuts.set_selection_mode(gtk::SelectionMode::None);
-        shortcuts.set_min_children_per_line(1);
-        shortcuts.set_max_children_per_line(8);
-        shortcuts.set_column_spacing(8);
-        shortcuts.set_row_spacing(8);
-        for (name, icon, location) in [
-            ("Home", "user-home", Some(Location::file(paths::home()))),
-            (
-                "Desktop",
-                "user-desktop",
-                Some(Location::file(paths::desktop_dir())),
-            ),
-            (
-                "Recent",
-                "document-open-recent",
-                Location::parse("recent://").ok(),
-            ),
-            ("Starred", "starred", Location::parse("starred://").ok()),
-            (
-                "Documents",
-                "folder-documents",
-                Some(Location::file(paths::user_dir(
-                    "XDG_DOCUMENTS_DIR",
-                    "Documents",
-                ))),
-            ),
-            (
-                "Downloads",
-                "folder-download",
-                Some(Location::file(paths::user_dir(
-                    "XDG_DOWNLOAD_DIR",
-                    "Downloads",
-                ))),
-            ),
-            (
-                "Music",
-                "folder-music",
-                Some(Location::file(paths::user_dir("XDG_MUSIC_DIR", "Music"))),
-            ),
-            (
-                "Videos",
-                "folder-videos",
-                Some(Location::file(paths::user_dir("XDG_VIDEOS_DIR", "Videos"))),
-            ),
-            (
-                "Pictures",
-                "folder-pictures",
-                Some(Location::file(paths::user_dir(
-                    "XDG_PICTURES_DIR",
-                    "Pictures",
-                ))),
-            ),
-            (
-                "Network",
-                "network-workgroup",
-                Location::parse("network://").ok(),
-            ),
-        ] {
-            if picker && name == "Network" {
-                continue;
-            }
-            let Some(location) = location else {
-                continue;
-            };
-            if let Some(path) = location.as_path()
-                && !path.is_dir()
-            {
-                continue;
-            }
-            let button = gtk::Button::new();
-            button.add_css_class("flat");
-            button.add_css_class("ufm-shortcut");
-            let box_ = gtk::Box::new(gtk::Orientation::Vertical, 6);
-            box_.set_valign(gtk::Align::Center);
-            let image = super::symbolic_image(icon, "folder-symbolic", 32);
-            box_.append(&image);
-            box_.append(&gtk::Label::new(Some(name)));
-            button.set_child(Some(&box_));
-            let hooks = Rc::clone(&hooks);
-            button.connect_clicked(move |_| {
-                if let Some(callback) = hooks.on_shortcut.borrow().as_ref() {
-                    callback(location.clone());
-                }
-            });
-            shortcuts.append(&button);
-        }
-        page.append(&shortcuts);
-        heading.set_visible(!network_only);
-        shortcuts.set_visible(!network_only);
-        let connect = gtk::Button::with_label(&crate::tr("Connect to Server…"));
-        connect.add_css_class("suggested-action");
-        connect.set_action_name(Some("win.connect"));
-        connect.set_halign(gtk::Align::Start);
-        connect.set_visible(network_only);
-        page.append(&connect);
         let volumes = if network_only {
+            let connect = gtk::Button::with_label(&crate::tr("Connect to Server…"));
+            connect.add_css_class("suggested-action");
+            connect.set_action_name(Some("win.connect"));
+            connect.set_halign(gtk::Align::Start);
+            page.append(&connect);
             let heading = gtk::Label::new(Some(&crate::tr("Network")));
             heading.add_css_class("heading");
             heading.set_xalign(0.);
@@ -542,6 +571,7 @@ impl ComputerView {
             page.append(&flow);
             None
         } else {
+            Self::preferred_folders(&page, &hooks, picker);
             let title = gtk::Label::new(Some(&crate::tr("Storage")));
             title.add_css_class("title-3");
             title.set_xalign(0.);
@@ -649,6 +679,10 @@ impl ComputerView {
     }
 
     /// What happens when a card is activated. The window navigates.
+    pub fn on_menu(&self, f: impl Fn(&CardId, &gtk::Widget, Option<(f64, f64)>) + 'static) {
+        *self.hooks.on_menu.borrow_mut() = Some(Box::new(f));
+    }
+
     pub fn on_open(&self, f: impl Fn(CardId) + 'static) {
         *self.hooks.on_open.borrow_mut() = Some(Box::new(f));
     }
@@ -728,13 +762,20 @@ fn build(card: &Card, hooks: &Rc<Hooks>) -> gtk::FlowBoxChild {
         let actions = gtk::MenuButton::new();
         actions.set_icon_name("open-menu-symbolic");
         let menu = gio::Menu::new();
-        menu.append(Some(&crate::tr("Reconnect")), Some(&format!("win.reconnect('{}')", id)));
-        menu.append(Some(&crate::tr("Forget")), Some(&format!("win.forget-share('{}')", id)));
+        menu.append(
+            Some(&crate::tr("Reconnect")),
+            Some(&format!("win.reconnect('{id}')")),
+        );
+        menu.append(
+            Some(&crate::tr("Forget")),
+            Some(&format!("win.forget-share('{id}')")),
+        );
         actions.set_menu_model(Some(&menu));
         body.append(&actions);
     }
     let child = gtk::FlowBoxChild::new();
     child.set_widget_name(CARD);
+    attach_menu(&child, hooks, card.id.clone());
     child.set_child(Some(&body));
     child.set_tooltip_text(Some(&card.detail));
     child.set_sensitive(card.can_open || matches!(card.id, CardId::Mount(_)));
@@ -744,7 +785,9 @@ fn build(card: &Card, hooks: &Rc<Hooks>) -> gtk::FlowBoxChild {
     // explicit name, so it wins over whatever a walk of the subtree would
     // have collected.
     child.update_property(&[gtk::accessible::Property::Label(&card.label)]);
-    let slot = RefCell::new(card.can_open.then_some(card.id.clone()));
+    let slot = RefCell::new(
+        (card.can_open || card.state == Some("Not connected")).then_some(card.id.clone()),
+    );
     unsafe { child.set_data::<RefCell<Option<CardId>>>(SLOT, slot) };
     child
 }
@@ -856,7 +899,7 @@ mod tests {
             id.starts_with("nas-filmy-"),
             "the slug names the share: {id}"
         );
-        assert_eq!(card.detail, format!("/run/user/1000/ufm/{id}"));
+        assert_eq!(card.detail, "smb://nas/filmy");
         assert_eq!(card.state, Some("Connected"));
         assert!(card.can_open);
         assert!(card.can_disconnect);
@@ -879,7 +922,7 @@ mod tests {
         assert!(card.can_disconnect, "the button is how it gets fixed");
         assert_eq!(card.fraction, None, "a dead mount reports no size");
         // With nothing to show, the mount point stands in for a capacity line.
-        assert_eq!(card.usage, card.detail);
+        assert_eq!(card.detail, "nfs://host/export");
         assert!(card.usage.starts_with("/m/host-export-"), "{}", card.usage);
         assert_eq!(card.icon, "network-server");
     }
@@ -921,6 +964,35 @@ mod tests {
     }
 
     #[test]
+    fn preferred_folders_use_one_activatable_tile_and_a_full_colour_icon() {
+        super::super::tk::ui(|| {
+            let view = ComputerView::new();
+            let page = gtk::Box::new(gtk::Orientation::Vertical, 0);
+            ComputerView::preferred_folders(&page, &view.hooks, false);
+            let shortcuts = page
+                .last_child()
+                .unwrap()
+                .downcast::<gtk::FlowBox>()
+                .unwrap();
+            let tile = shortcuts.child_at_index(0).unwrap();
+            let cell = tile.child().unwrap().downcast::<gtk::Box>().unwrap();
+            assert!(cell.has_css_class("ufm-cell"));
+            let image = cell
+                .first_child()
+                .unwrap()
+                .downcast::<gtk::Image>()
+                .unwrap();
+            assert_eq!(image.pixel_size(), super::super::view::GRID_ICON);
+            assert!(image.gicon().unwrap().is::<gio::BytesIcon>());
+            let opened = Rc::new(RefCell::new(Vec::new()));
+            let calls = opened.clone();
+            view.on_shortcut(move |place| calls.borrow_mut().push(place));
+            shortcuts.emit_by_name::<()>("child-activated", &[&tile]);
+            assert_eq!(*opened.borrow(), [Location::file(paths::home())]);
+        });
+    }
+
+    #[test]
     fn cards_are_built_and_repainted() {
         super::super::tk::ui(|| {
             let view = ComputerView::new();
@@ -934,6 +1006,7 @@ mod tests {
                 usage: "1.0 GB free of 2.0 GB".into(),
                 state: None,
                 can_open: true,
+                volume: None,
                 can_disconnect: false,
             };
             view.set_cards(std::slice::from_ref(&card));
@@ -968,6 +1041,7 @@ mod tests {
                 usage: "/".into(),
                 state: None,
                 can_open: false,
+                volume: None,
                 can_disconnect: false,
             };
             let live = Card {
@@ -979,6 +1053,7 @@ mod tests {
                 usage: "/m/nas-filmy".into(),
                 state: Some("Connected"),
                 can_open: true,
+                volume: None,
                 can_disconnect: true,
             };
             view.set_cards(&[dead.clone(), live.clone()]);
@@ -1017,6 +1092,7 @@ mod tests {
                 usage: "/m/nas-filmy".into(),
                 state: Some("Connected"),
                 can_open: true,
+                volume: None,
                 can_disconnect: true,
             }]);
             let child = view.flow.child_at_index(0).expect("the card");

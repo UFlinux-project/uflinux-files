@@ -1,10 +1,7 @@
 //! The privileged helper: `/usr/libexec/uflinux-files-mount`.
 //!
-//! SMB and NFS are kernel filesystems, so attaching one needs `mount(2)`, so
-//! something here has to run as root. UFLinux has no `udisks2` to ask, so the
-//! file manager builds a [`Plan`] in `ufm-mount`, wraps it in `pkexec` with the
-//! `org.uflinux.files.mount` action, and runs this program. That is the whole
-//! privilege boundary, and it is deliberately narrow:
+//! Files invokes this helper through polkit for kernel SMB and NFS mounts
+//! and for local filesystems in the private device directory.
 //!
 //! * the argv shape is fixed by [`ufm_mount::plan::helper_argv`], which this
 //!   file parses rather than re-derives, so planner and helper cannot drift;
@@ -48,7 +45,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
 use std::time::Duration;
 
-use ufm_mount::credentials::read_protected_by;
+use ufm_mount::credentials::Secret;
 use ufm_mount::monitor::{MountState, observe};
 
 /// The filesystem types this helper will touch. The two kernel filesystems, and
@@ -143,8 +140,30 @@ fn dispatch(argv: &[String]) -> Result<u8, String> {
     }
     let request = parse(argv)?;
     let owner = owner()?;
-    let request = check(&request, owner)?;
-    Ok(run(&request))
+    let mut request = check(&request, owner)?;
+    // Pin the validated contents in an anonymous root-owned file for mount.cifs.
+    // The original, user-writable pathname must not be resolved again by mount.
+    let snapshot = if let Some(contents) = check_credentials(&request, owner)? {
+        use std::os::fd::AsRawFd;
+        let mut file = tempfile::tempfile_in("/run").map_err(|e| e.to_string())?;
+        file.write_all(contents.expose().as_bytes())
+            .map_err(|e| e.to_string())?;
+        for option in &mut request.options {
+            if option.starts_with("credentials=") {
+                *option = format!(
+                    "credentials=/proc/{}/fd/{}",
+                    std::process::id(),
+                    file.as_raw_fd()
+                );
+            }
+        }
+        Some(file)
+    } else {
+        None
+    };
+    let code = run(&request);
+    drop(snapshot);
+    Ok(code)
 }
 
 /// Local volumes have a separate, fixed argument shape and mount root. They do
@@ -396,6 +415,12 @@ fn split_options(raw: &str) -> Result<Vec<String>, String> {
 }
 
 /// Only the options produced by the network planner cross the privilege boundary.
+#[allow(unsafe_code)]
+fn account_group(uid: u32) -> Option<u32> {
+    // SAFETY: the single-threaded helper copies the gid before any other NSS call.
+    unsafe { libc::getpwuid(uid).as_ref().map(|account| account.pw_gid) }
+}
+
 fn check_options(request: &Request, owner: u32) -> Result<(), String> {
     let mut keys = std::collections::HashSet::new();
     for option in &request.options {
@@ -408,6 +433,10 @@ fn check_options(request: &Request, owner: u32) -> Result<(), String> {
             (_, "vers", Some(v)) => {
                 !v.is_empty() && v.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'.')
             }
+            (_, "port", Some(port)) => port.parse::<u16>().is_ok_and(|p| p > 0),
+            ("cifs", "gid", Some(id)) => id
+                .parse::<u32>()
+                .is_ok_and(|gid| account_group(owner) == Some(gid)),
             ("cifs", "uid", Some(id)) => id.parse::<u32>() == Ok(owner),
             ("cifs", "username" | "domain", Some(v)) => !v.is_empty(),
             ("cifs", "credentials", Some(v)) => Path::new(v).is_absolute(),
@@ -430,9 +459,20 @@ fn check_options(request: &Request, owner: u32) -> Result<(), String> {
 fn matches_mount(request: &Request, point: &ufm_mount::monitor::MountPoint) -> bool {
     let same_type =
         request.fstype == point.fstype || (request.fstype == "nfs" && point.fstype == "nfs4");
-    same_type
-        && request.source.trim_end_matches('/') == point.source.trim_end_matches('/')
-        && request.target == point.path
+    let source = request.source.trim_end_matches('/');
+    let mounted = point.source.trim_end_matches('/');
+    // The CIFS kernel client can report just //host/share for a prefixpath mount.
+    let same_share = request.fstype == "cifs"
+        && mounted.starts_with("//")
+        && mounted[2..]
+            .split('/')
+            .filter(|part| !part.is_empty())
+            .count()
+            == 2
+        && source
+            .strip_prefix(mounted)
+            .is_some_and(|tail| tail.starts_with('/'));
+    same_type && (source == mounted || same_share) && request.target == point.path
 }
 
 fn check(request: &Request, owner: u32) -> Result<Request, String> {
@@ -466,7 +506,6 @@ fn check(request: &Request, owner: u32) -> Result<Request, String> {
     } else {
         check_target(request, owner)?;
     }
-    check_credentials(request, owner)?;
     check_password_channel(request)?;
     let mut checked = request.clone();
     if request.verb == Verb::Mount {
@@ -487,8 +526,20 @@ fn check_source(request: &Request) -> Result<(), String> {
     if source.starts_with('-') {
         return Err(format!("source {source:?} cannot start with -"));
     }
-    if source.chars().any(|c| c.is_whitespace() || c.is_control()) {
-        return Err(format!("source {source:?} contains a space"));
+    let host = match request.fstype {
+        "cifs" => source.strip_prefix("//").and_then(|s| s.split_once('/')),
+        "nfs" => source.split_once(":/"),
+        _ => None,
+    };
+    if host.is_none_or(|(host, path)| {
+        host.is_empty()
+            || host.starts_with('-')
+            || host.contains('/')
+            || host.chars().any(char::is_whitespace)
+            || (request.fstype == "cifs" && path.is_empty())
+    }) || source.chars().any(char::is_control)
+    {
+        return Err(format!("Invalid share source {source:?}"));
     }
     match request.fstype {
         "cifs" if !source.starts_with("//") => Err(format!(
@@ -586,13 +637,13 @@ fn check_empty(target: &Path) -> Result<(), String> {
 /// A `credentials=` file is a file the caller names and root reads. Refuse it
 /// unless the caller owns it and nobody else can read it, which is what stops
 /// `--options credentials=/etc/shadow` from meaning anything.
-fn check_credentials(request: &Request, owner: u32) -> Result<(), String> {
+fn check_credentials(request: &Request, owner: u32) -> Result<Option<Secret>, String> {
     let Some(option) = request
         .options
         .iter()
         .find(|o| o.starts_with("credentials="))
     else {
-        return Ok(());
+        return Ok(None);
     };
     let path = Path::new(option.trim_start_matches("credentials="));
     if !path.is_absolute() {
@@ -601,12 +652,8 @@ fn check_credentials(request: &Request, owner: u32) -> Result<(), String> {
             path.display()
         ));
     }
-    // Reading it is the check: `read_protected_by` refuses a file the caller
-    // does not own or that anyone else can read, and its message names the path
-    // without the password, which is the only thing in the file. The value
-    // itself is dropped here — `mount.cifs` reads the file, not us.
-    read_protected_by(path, owner)
-        .map(drop)
+    ufm_mount::credentials::protected_contents(path, owner)
+        .map(|contents| Some(Secret::from(contents)))
         .map_err(|e| e.to_string())
 }
 
@@ -1236,6 +1283,39 @@ mod tests {
         assert!(!matches_mount(&r, &point));
         let bad = request(Verb::Mount, "cifs", "//server/share", path, "guest,uid=0");
         assert!(check_options(&bad, 1000).is_err());
+    }
+
+    #[test]
+    fn smb_permissions_ports_and_nested_mounts_are_scoped_to_the_owner_and_share() {
+        let owner = uid();
+        let gid = account_group(owner).unwrap();
+        let mut r = request(
+            Verb::Mount,
+            "cifs",
+            "//host/Team Share/data",
+            Path::new("/target"),
+            &format!("guest,uid={owner},gid={gid},port=1445,file_mode=0600,dir_mode=0700"),
+        );
+        check_options(&r, owner).unwrap();
+        check_source(&r).unwrap();
+        for bad in [
+            format!("guest,gid={}", gid.wrapping_add(1)),
+            "guest,port=0".into(),
+            "guest,port=65536".into(),
+            "guest,file_mode=0666".into(),
+        ] {
+            r.options = split_options(&bad).unwrap();
+            assert!(check_options(&r, owner).is_err());
+        }
+        let mut point = ufm_mount::monitor::MountPoint {
+            path: "/target".into(),
+            source: "//host/Team Share".into(),
+            fstype: "cifs".into(),
+            read_only: false,
+        };
+        assert!(matches_mount(&r, &point));
+        point.source = "//host/Team".into();
+        assert!(!matches_mount(&r, &point));
     }
 
     #[test]

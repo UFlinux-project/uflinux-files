@@ -2059,13 +2059,7 @@ fn compose_checked(
 
 /// `N items`, spelled out for one.
 pub(crate) fn count(n: usize) -> String {
-    let template = gettextrs::dngettext(
-        "uflinux-files",
-        "{count} item",
-        "{count} items",
-        u32::try_from(n).unwrap_or(u32::MAX),
-    );
-    template.replace("{count}", &ufm_core::regional::number(n as f64, 0))
+    crate::trn("{count} item", "{count} items", n)
 }
 
 /// Put what happened in front of what went wrong, for the banner.

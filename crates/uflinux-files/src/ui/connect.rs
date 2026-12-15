@@ -49,6 +49,8 @@ const ESCAPE: &AsciiSet = &CONTROLS
     .add(b'?')
     .add(b'#');
 
+const USER_ESCAPE: &AsciiSet = &ESCAPE.add(b'\\').add(b'/');
+
 /// The protocol the chooser selects to start with: the one a desktop user is
 /// most likely to have been pointed at.
 const DEFAULT_PROTOCOL: u32 = 0;
@@ -62,6 +64,32 @@ const DEFAULT_PROTOCOL: u32 = 0;
 pub fn open(parent: &gtk::ApplicationWindow, handle: &Handle) {
     let dialog = build(Some(handle));
     dialog.present(Some(parent));
+}
+
+pub fn reconnect(parent: &gtk::ApplicationWindow, handle: &Handle, share: Share) {
+    let form = compose();
+    let index = Protocol::ALL
+        .iter()
+        .position(|p| *p == share.protocol)
+        .unwrap_or_default();
+    form.protocols.set_selected(index as u32);
+    let mut address = if share.host.contains(':') {
+        format!("[{}]", share.host)
+    } else {
+        share.host.clone()
+    };
+    if let Some(port) = share.port {
+        address.push_str(&format!(":{port}"));
+    }
+    form.host.set_text(&address);
+    form.share.set_text(&share.resource);
+    form.user
+        .set_text(share.user.as_deref().unwrap_or_default());
+    form.tls.set_active(share.tls);
+    form.remember.set_active(false);
+    wire(&form, Some(handle.clone()), Some(share));
+    form.window.present(Some(parent));
+    form.password.grab_focus();
 }
 
 /// Every widget the dialog owns, so that building them and wiring them can be
@@ -88,7 +116,7 @@ struct Form {
 /// presenting the dialog is what makes it transient, and that is [`open`]'s call.
 fn build(handle: Option<&Handle>) -> adw::Dialog {
     let form = compose();
-    wire(&form, handle.cloned());
+    wire(&form, handle.cloned(), None);
     form.window
 }
 
@@ -195,7 +223,7 @@ fn compose() -> Form {
 ///
 /// `handle` is owned here rather than borrowed: a signal handler outlives the
 /// call that installs it, and the queue end has to last as long as the dialog.
-fn wire(form: &Form, handle: Option<Handle>) {
+fn wire(form: &Form, handle: Option<Handle>, previous: Option<Share>) {
     // Which fields mean something depends on the protocol: NFS authenticates
     // with the client's identity and SFTP with a key, so a password box for
     // either is a promise the mount cannot keep.
@@ -206,14 +234,21 @@ fn wire(form: &Form, handle: Option<Handle>) {
         &form.remember,
         &form.tls,
     );
+    form.user
+        .set_visible(selected(&form.protocols) != Some(Protocol::Nfs));
     form.protocols.connect_selected_notify({
+        let user = form.user.clone();
         let share = form.share.clone();
         let password = form.password.clone();
         let remember = form.remember.clone();
         let tls = form.tls.clone();
         // No trailing comma: the closure is the block's value, and a comma would
         // turn it into a statement of unit type.
-        move |picker| apply_protocol(picker, &share, &password, &remember, &tls)
+        move |picker| {
+            user.set_visible(selected(picker) != Some(Protocol::Nfs));
+            password.set_text("");
+            apply_protocol(picker, &share, &password, &remember, &tls);
+        }
     });
 
     form.cancel.connect_clicked({
@@ -237,14 +272,19 @@ fn wire(form: &Form, handle: Option<Handle>) {
             let Some(protocol) = selected(&protocols) else {
                 return;
             };
+            let username = user.text();
             let uri = build_uri(
                 protocol,
                 &host.text(),
                 &share.text(),
-                &user.text(),
+                if protocol == Protocol::Nfs {
+                    ""
+                } else {
+                    username.as_str()
+                },
                 tls.is_visible() && tls.is_active(),
             );
-            let parsed = match Share::parse(&uri) {
+            let mut parsed = match Share::parse(&uri) {
                 Ok(parsed) => parsed,
                 Err(error) => {
                     status.set_label(&error.to_string());
@@ -256,9 +296,11 @@ fn wire(form: &Form, handle: Option<Handle>) {
                 window.close();
                 return;
             };
-            // "Do not remember" is carried to the worker as a flag rather than
-            // applied here: `Runner::mount` caches whatever it is handed, and a
-            // password that failed to mount was never stored in the first place.
+            if let Some(share) = &previous
+                && share.display() == parsed.share.display()
+            {
+                parsed.share.options.clone_from(&share.options);
+            }
             let secret = if protocol.uses_password() && !password.text().is_empty() {
                 Some(Secret::from(password.text().to_string()))
             } else {
@@ -267,11 +309,12 @@ fn wire(form: &Form, handle: Option<Handle>) {
             password.set_text("");
             let result = mount(handle, parsed.share, secret, remember.is_active());
             button.set_sensitive(false);
-            status.set_text(if protocol.requires_authorization() {
-                "Connecting… Enter your local account password when prompted."
+            let message = if protocol.requires_authorization() {
+                crate::tr("Connecting… Enter your local account password when prompted.")
             } else {
-                "Connecting…"
-            });
+                crate::tr("Connecting…")
+            };
+            status.set_text(&message);
             status.set_visible(true);
             let window = window.downgrade();
             let status = status.clone();
@@ -353,7 +396,7 @@ fn build_uri(protocol: Protocol, host: &str, share: &str, user: &str, tls: bool)
     out.push_str("://");
     let user = user.trim();
     if !user.is_empty() {
-        out.push_str(&utf8_percent_encode(user, ESCAPE).to_string());
+        out.push_str(&utf8_percent_encode(user, USER_ESCAPE).to_string());
         out.push('@');
     }
     out.push_str(host.trim());
@@ -393,14 +436,7 @@ fn mount(
         .stack_size(256 * 1024)
         .spawn(move || {
             let mut runner = Runner::open(Layout::system());
-            let typed = password.is_some();
-            let report = runner.mount(&share, password.as_ref());
-            if typed && report.ok && !keep {
-                // The box said not to keep it. A password already on disk from
-                // an earlier connect is left alone, because `typed` is only true
-                // for one entered in this dialog.
-                let _ = runner.forget(&share);
-            }
+            let report = runner.connect(&share, password.as_ref(), keep);
             let _ = tx.send(report.clone());
             worker.send(Event::Mounted { report });
         });
@@ -503,6 +539,14 @@ mod tests {
         let parsed = Share::parse(&uri).expect("an encoded user parses");
         assert_eq!(parsed.share.user.as_deref(), Some("ada@corp"));
         assert_eq!(parsed.share.host, "box");
+    }
+
+    #[test]
+    fn smb_domain_names_are_not_parsed_as_path_components() {
+        let uri = build_uri(Protocol::Smb, "box", "share", r"CORP\ada", false);
+        let parsed = Share::parse(&uri).unwrap();
+        assert_eq!(parsed.share.user.as_deref(), Some(r"CORP\ada"));
+        assert_eq!(parsed.share.resource, "/share");
     }
 
     #[test]

@@ -1,7 +1,7 @@
 DOMAIN = uflinux-files
 LOCALEDIR ?= /usr/share/locale
 POS := $(sort $(wildcard *.po))
-.PHONY: pot update check install $(DOMAIN).pot
+.PHONY: pot update check check-complete install $(DOMAIN).pot
 pot: $(DOMAIN).pot
 $(DOMAIN).pot:
 	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -L Rust -ktr -kmark -ktranslate -ktrn:1,2 -kdngettext:2,3 -ktrc:1c,2 -o $@ $$(find ../crates/uflinux-files/src -name "*.rs" | LC_ALL=C sort)
@@ -16,6 +16,10 @@ check:
 	done < GNOME-LINGUAS
 	@set -e; for po in $(POS); do msgfmt --check -o /dev/null "$$po"; done
 	@msgcmp cs.po $(DOMAIN).pot
+check-complete:
+	@set -eu; stage=$$(mktemp -d); trap 'rm -rf "$$stage"' EXIT; \
+	$(MAKE) install DESTDIR="$$stage"; \
+	sh check-coverage.sh "$$stage$(LOCALEDIR)" $(DOMAIN)
 install: check
 	@set -e; for po in $(POS); do \
 	  dir="$(DESTDIR)$(LOCALEDIR)/$${po%.po}/LC_MESSAGES"; \

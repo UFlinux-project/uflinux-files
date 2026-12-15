@@ -1,18 +1,16 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-files
 pkgver=0.1.0
-pkgrel=18
+pkgrel=19
 pkgdesc="UFLinux file manager: GTK4 browsing, archives, mounts and search"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux-files}"
 arch="x86_64 aarch64 ppc64le s390x riscv64"
 license="GPL-3.0-only"
 # Image formats and archive codecs are required runtime capabilities.
 # The loader metapackage tracks every Glycin loader supplied by Alpine.
-depends="uflinux-files-mount-helper=$pkgver-r$pkgrel uflinux-files-searchd=$pkgver-r$pkgrel desktop-file-utils hicolor-icon-theme lsblk libadwaita
+depends="uflinux-files-mount-helper=$pkgver-r$pkgrel uflinux-files-searchd=$pkgver-r$pkgrel desktop-file-utils hicolor-icon-theme rclone sshfs fuse3 gnome-disk-utility ptyxis lsblk libadwaita
 	glycin-loaders-all 7zip libarchive-tools gzip bzip2 xz zstd lz4"
-# Not `udisks2`: UFLinux has no udisks2, so SMB and NFS go through our own
-# polkit action and /usr/libexec/uflinux-files-mount. The session agent that
-# answers the pkexec prompt is the one uflinux-desktop already registers.
+# UDisks handles eject. SMB and NFS use the dedicated polkit helper.
 # `pango-dev` and `cairo-dev` are direct, not inherited: the throughput graph in
 # the transfer dialog is drawn by `plotters-gtk4`, whose backend links
 # `pangocairo` to lay out what text it draws at all. gtk4.0-dev happens to pull
@@ -120,10 +118,7 @@ package() {
 		"$pkgdir/usr/share/polkit-1/actions/org.uflinux.files.mount.policy"
 	install -Dm644 data/50-uflinux-files.rules \
 		"$pkgdir/usr/share/polkit-1/rules.d/50-uflinux-files.rules"
-	# Not /etc/davfs2/davfs2.conf.d: davfs2 reads two files and has no include
-	# directive, so this ships as the template Files copies to ~/.davfs2 once.
-	install -Dm644 data/davfs2.conf \
-		"$pkgdir/usr/share/uflinux-files/davfs2.conf"
+	install -Dm644 data/papirus/NOTICE "$pkgdir/usr/share/licenses/$pkgname/Papirus-NOTICE"
 	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 	install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 	make -C po DESTDIR="$pkgdir" install
@@ -149,14 +144,11 @@ desktop() {
 }
 mount_helper() {
 	pkgdesc="Privileged mount helper for UFLinux Files"
-	# cifs-utils/nfs-utils are the mount helpers the two kernel filesystems
-	# actually call; sshfs-fuse and davfs2 are the unprivileged paths and belong
-	# to the main package's recommends instead.
 	depends="polkit-elogind cifs-utils nfs-utils blkid mount umount"
-	amove usr/libexec/uflinux-files-mount usr/share/polkit-1 usr/share/uflinux-files
+	amove usr/libexec/uflinux-files-mount usr/share/polkit-1
 }
 # Filled in by scripts/files-source.py --update; empty here so the recipe still
 # parses as shell before a bundle has been generated.
 sha512sums="
-401f98c2df3ead1cf8bb077f538c373b8fe8caee7f16cf772b9a1468b9f30963c8007581230c2e7228261ea434e71d6ab7bb254cab21dfbc7e9e2e791031f999  uflinux-files-0.1.0.tar
+c8666978bc1e7c3f3b69f02e8ad245ec9913fe2ef3a038ffc2e205bfe335dfa9437b1686e55ae0329f6dba2be43270177e6a80e41ab8938c2d38491adb1cb7eb  uflinux-files-0.1.0.tar
 "

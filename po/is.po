@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-files\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Icelandic\n"
@@ -16,9 +17,12 @@ msgid ""
 "\n"
 "Usage:\n"
 "  uflinux-files [PATH|URL ...]          open a window, one tab per location\n"
-"  uflinux-files --sweep-mounts          clean up dead mounts and leftover files\n"
-"  uflinux-files --connect-at-login      mount the shares marked connect at login\n"
-"  uflinux-files --desktop-icons         draw the desktop, if no shell is drawing it\n"
+"  uflinux-files --sweep-mounts          clean up dead mounts and leftover "
+"files\n"
+"  uflinux-files --connect-at-login      mount the shares marked connect at "
+"login\n"
+"  uflinux-files --desktop-icons         draw the desktop, if no shell is "
+"drawing it\n"
 "  uflinux-files --version\n"
 "\n"
 "Options for --sweep-mounts:\n"
@@ -34,13 +38,97 @@ msgid ""
 "  --version              print the version\n"
 msgstr ""
 
+msgid "The desktop session bus is unavailable. Sign in again."
+msgstr ""
+
+msgid ""
+"The desktop authentication agent is unavailable. Check that UFlinux Desktop "
+"is running and try again."
+msgstr ""
+
+msgid "Another network operation is in progress. Try again shortly."
+msgstr ""
+
+#, rust-format
+msgid "{share} is already mounted. Disconnect it first."
+msgstr ""
+
+msgid "That share is not connected."
+msgstr ""
+
+#, rust-format
+msgid "{share} is disconnected."
+msgstr ""
+
+#, rust-format
+msgid "{share} is still mounted because it is in use."
+msgstr ""
+
+msgid "That share is no longer listed."
+msgstr ""
+
+#, rust-format
+msgid "{share} was already connected."
+msgstr ""
+
+#, rust-format
+msgid "{share} is mounted but nothing answers there, so clean it up first."
+msgstr ""
+
+#, rust-format
+msgid "{share} needs a password that was never remembered."
+msgstr ""
+
+#, rust-format
+msgid "{share} needs desktop authentication. Reconnect from Network."
+msgstr ""
+
+#, rust-format
+msgid "{share} is still connected. Disconnect it first."
+msgstr ""
+
+msgid "The share is still mounted."
+msgstr ""
+
+#, rust-format
+msgid "{share} is no longer listed."
+msgstr ""
+
+msgid ""
+"Cannot read the server folder. Check the address, login and permissions."
+msgstr ""
+
+#, rust-format
+msgid "{share} is mounted but unresponsive."
+msgstr ""
+
+#, rust-format
+msgid "{share} did not mount."
+msgstr ""
+
+msgid "Could not prepare the server password."
+msgstr ""
+
+msgid "A password is required."
+msgstr ""
+
+msgid "Unsupported authentication method."
+msgstr ""
+
+#, rust-format
+msgid "{share} is connected."
+msgstr ""
+
 msgid "Could not read clipboard files."
 msgstr ""
 
 msgid "Cannot start a reader."
 msgstr ""
 
-msgid "Safely Unmount"
+msgid "Read-only"
+msgstr ""
+
+msgid "Format…"
 msgstr ""
 
 msgid "Mount"
@@ -98,12 +186,43 @@ msgstr "Tengjast"
 msgid "Connect to Server"
 msgstr "Tengjast þjóni"
 
+msgid "Connecting… Enter your local account password when prompted."
+msgstr ""
+
+msgid "Connecting…"
+msgstr ""
+
 msgid "The connection worker stopped. Try again."
 msgstr ""
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Snið"
+
+msgid "Unmount"
+msgstr ""
+
+msgid "Eject"
+msgstr ""
+
+msgid "Properties"
+msgstr ""
+
+msgid "Could not open GNOME Disks."
+msgstr ""
+
+msgid "The drive changed or is no longer available."
+msgstr ""
+
+msgid ""
+"This drive shares power with other drives. Unmount its volumes separately."
+msgstr ""
+
+msgid "This drive cannot be ejected. Unmount its volumes separately."
+msgstr ""
+
+msgid "Could not unmount the volume."
+msgstr ""
 
 msgid "Open With"
 msgstr ""
@@ -122,6 +241,9 @@ msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Reconnect…"
+msgstr ""
 
 msgid "File name"
 msgstr ""
@@ -170,6 +292,15 @@ msgstr ""
 msgid "Choose a local folder or a connected drive"
 msgstr ""
 
+msgid "Loading…"
+msgstr ""
+
+msgid "Folder unavailable"
+msgstr ""
+
+msgid "Open in Terminal"
+msgstr ""
+
 msgid "No visible items"
 msgstr ""
 
@@ -188,9 +319,6 @@ msgid "Play preview"
 msgstr ""
 
 msgid "This media cannot be played here."
-msgstr ""
-
-msgid "Properties"
 msgstr ""
 
 msgid "Copy Location"
@@ -350,15 +478,40 @@ msgstr ""
 msgid "Empty folder"
 msgstr "Tóm mappa"
 
-msgid "Loading…"
+msgid "Columns"
 msgstr ""
 
-msgid "Columns"
+msgid "Restore Selected"
+msgstr ""
+
+msgid "Empty Trash…"
 msgstr ""
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Aðalvalmynd"
+
+msgid "Could not start loading this collection."
+msgstr ""
+
+msgid "Trash is empty"
+msgstr ""
+
+msgid "No recent files"
+msgstr ""
+
+msgid "Nothing starred yet"
+msgstr ""
+
+#, rust-format
+msgid "{available} · {unavailable} unavailable"
+msgstr ""
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr ""
+
+msgid "Restore this item from Trash before opening it."
+msgstr ""
 
 msgid "Toggle Sidebar (F9)"
 msgstr ""
@@ -388,6 +541,9 @@ msgid "Address"
 msgstr "Vistfang"
 
 msgid "Filter names in this folder"
+msgstr ""
+
+msgid "No matches. Clear the search to show all items."
 msgstr ""
 
 # Matched against installed GNOME translation catalogs.
@@ -438,6 +594,18 @@ msgstr ""
 msgid "Sort By"
 msgstr ""
 
+msgid "This volume cannot be opened."
+msgstr ""
+
+msgid "Drive ejected."
+msgstr ""
+
+msgid "Drive operation failed."
+msgstr ""
+
+msgid "The mount point is in use."
+msgstr ""
+
 msgid "Volume mounted"
 msgstr ""
 
@@ -447,7 +615,48 @@ msgstr ""
 msgid "Could not change the volume mount"
 msgstr ""
 
+msgid "Disconnect the stale share before reconnecting."
+msgstr ""
+
+msgid "Could not save the login preference. Try again shortly."
+msgstr ""
+
 msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+
+msgid "Could not read the dropped files."
+msgstr ""
+
+#, rust-format
+msgid "Bookmark removed for {name}"
+msgstr ""
+
+#, rust-format
+msgid "Bookmarked {name}"
+msgstr ""
+
+#, rust-format
+msgid "Permanently delete {count} item?"
+msgid_plural "Permanently delete {count} items?"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "These items cannot be recovered from Trash."
+msgstr ""
+
+msgid "Delete Permanently"
+msgstr ""
+
+msgid "The rar command is required to create RAR archives."
+msgstr ""
+
+msgid "This folder is unavailable."
+msgstr ""
+
+msgid "Could not open Terminal."
+msgstr ""
+
+msgid "Send via Bluetooth…"
 msgstr ""
 
 msgid "Parent folders"

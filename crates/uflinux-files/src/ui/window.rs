@@ -18,7 +18,6 @@
 
 use std::cell::Cell;
 use std::cell::RefCell;
-use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::Command as OsCommand;
 use std::rc::{Rc, Weak};
@@ -74,8 +73,11 @@ use tabs::Deck;
 // also how a change to a file two windows share reaches both of them: see
 // [`living`].
 thread_local! {
+    static STALE_MOUNTS: RefCell<std::collections::HashSet<PathBuf>> = RefCell::new(std::collections::HashSet::new());
+    static CHECKING_MOUNTS: Cell<bool> = const { Cell::new(false) };
     static DEVICES: RefCell<Vec<Card>> = const { RefCell::new(Vec::new()) };
-    static ATTEMPTED: RefCell<std::collections::HashSet<PathBuf>> = RefCell::new(std::collections::HashSet::new());
+    static ATTEMPTED: RefCell<std::collections::HashSet<String>> = RefCell::new(std::collections::HashSet::new());
+    static DRIVE_BUSY: RefCell<std::collections::HashSet<PathBuf>> = RefCell::default();
     static OPEN: RefCell<Vec<Window>> = const { RefCell::new(Vec::new()) };
 }
 
@@ -269,11 +271,33 @@ fn mount_points(shared: &Shared) -> Vec<PathBuf> {
 /// `statvfs` is worth less than being uniformly right.
 fn follow_mounts(shared: &Rc<Shared>) -> Followed {
     let was = mount_points(shared);
+    let connected: Vec<_> = {
+        let state = shared.state.borrow();
+        state
+            .runner
+            .table()
+            .iter()
+            .filter(|r| state.runner.listed_mount(&r.mountpoint))
+            .map(|r| r.mountpoint.clone())
+            .collect()
+    };
     {
         shared.state.borrow_mut().runner.reload();
     }
     shared.readers.clear_fs_cache();
-    let now = mount_points(shared);
+    let now: Vec<_> = {
+        let state = shared.state.borrow();
+        STALE_MOUNTS.with_borrow_mut(|stale| stale.retain(|p| state.runner.listed_mount(p)));
+        state
+            .runner
+            .table()
+            .iter()
+            .filter(|r| {
+                !connected.contains(&r.mountpoint) || display_state(&state.runner, &r.id).alive()
+            })
+            .map(|r| r.mountpoint.clone())
+            .collect()
+    };
     Followed {
         places: places(shared),
         cards: card_data(shared),
@@ -290,16 +314,8 @@ fn follow_mounts(shared: &Rc<Shared>) -> Followed {
 /// a sweep detaching something while nobody was looking — without a new call in
 /// `ufm-mount` and without the asker describing what it did.
 ///
-/// The asker is in the list like everyone else, so its own repaint is this
-/// call's job rather than a second copy of it. What stays with the asker is
-/// where it goes and what it says: [`navigate`] and [`show_banner`] belong to
-/// the window the user pressed, for the reason [`repaint_places`] gives.
-///
-/// Nothing here moves a window off the folder it is showing. A window standing
-/// in a share another window let go is looking at rows that no longer exist, and
-/// it was told nothing while it looked at them; what it gets instead is the
-/// cached listing dropped, so the next look at that folder is a real read rather
-/// than the vanished files served from memory.
+/// Tabs inside a detached share return to Network and drop their cached listings.
+/// Other tabs keep their current location.
 fn tell_windows_about_mounts() {
     for other in living() {
         let followed = follow_mounts(&other.shared);
@@ -313,6 +329,14 @@ fn tell_windows_about_mounts() {
         }
         for path in &followed.lost {
             other.shared.readers.invalidate_around(path);
+        }
+        if followed
+            .current
+            .as_ref()
+            .and_then(Location::as_path)
+            .is_some_and(|p| followed.lost.iter().any(|lost| p.starts_with(lost)))
+        {
+            navigate(&other, Location::Virtual(VirtualDir::Network), true);
         }
     }
 }
@@ -382,6 +406,7 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
                     .first()
                     .is_some_and(|first| first.window == ctx.window)
             {
+                check_mounts(&ctx);
                 show_cards(&ctx);
             }
             glib::ControlFlow::Continue
@@ -773,10 +798,10 @@ fn build_page(ctx: &Ctx, view: &View) {
     let content = &ctx.body;
     content.append(&ctx.banner);
     for (label, action) in [
-        ("Restore Selected", "win.restore-trash"),
-        ("Empty Trash…", "win.empty-trash"),
+        (mark("Restore Selected"), "win.restore-trash"),
+        (mark("Empty Trash…"), "win.empty-trash"),
     ] {
-        let button = gtk::Button::with_label(label);
+        let button = gtk::Button::with_label(&crate::tr(label));
         button.set_action_name(Some(action));
         ctx.trash_actions.append(&button);
     }
@@ -1140,8 +1165,7 @@ impl State {
 
 impl State {
     fn new(start: &Location) -> Self {
-        let mut runner = Runner::open(Layout::system());
-        runner.refresh();
+        let runner = Runner::open(Layout::system());
         let mut history = History::default();
         history.push(start.clone());
         Self {
@@ -1350,7 +1374,7 @@ fn navigate(ctx: &Ctx, location: Location, record: bool) {
     // than the folder being left. For a virtual location this also clears the
     // override the cards left in the status bar.
     view.set_entries(Vec::new());
-    view.set_status(Some("Loading…"));
+    view.set_status(Some(&crate::tr("Loading…")));
     // A synthesized collection has no reader, and a worker that cannot answer a
     // location reports that as a failure — which is how `computer://` used to
     // arrive with a banner saying it was not a local path. The two that are
@@ -1422,6 +1446,70 @@ fn select_place(ctx: &Ctx, location: &Location) {
             None => panel.clear_selection(),
         }
     }
+}
+
+fn display_state(runner: &Runner, id: &str) -> ufm_mount::MountState {
+    use ufm_mount::MountState;
+    let Some(record) = runner.table().get(id) else {
+        return MountState::Absent;
+    };
+    if !runner.listed_mount(&record.mountpoint) {
+        MountState::Absent
+    } else if STALE_MOUNTS.with_borrow(|stale| stale.contains(&record.mountpoint)) {
+        MountState::Stale
+    } else {
+        MountState::Mounted
+    }
+}
+
+// One outstanding probe for all windows, separate from local hotplug discovery.
+// A stuck FUSE daemon must never hold up a window or queue more probes.
+fn check_mounts(ctx: &Ctx) {
+    let points = {
+        let state = ctx.shared.state.borrow();
+        state
+            .runner
+            .table()
+            .iter()
+            .map(|r| {
+                (
+                    r.mountpoint.clone(),
+                    state.runner.listed_mount(&r.mountpoint),
+                )
+            })
+            .collect::<Vec<_>>()
+    };
+    if points.is_empty() || CHECKING_MOUNTS.with(|busy| busy.replace(true)) {
+        return;
+    }
+    glib::spawn_future_local(async move {
+        let reply = gio::spawn_blocking(move || {
+            let observer = ufm_mount::monitor::Observer::new();
+            let mut changed = false;
+            let mut stale = std::collections::HashSet::new();
+            for (path, was_mounted) in points {
+                let entry = observer.points().iter().find(|p| p.path == path);
+                changed |= was_mounted != entry.is_some();
+                if entry.is_some_and(ufm_mount::monitor::MountPoint::fuse)
+                    && observer.state(&path).needs_detach()
+                {
+                    stale.insert(path);
+                }
+            }
+            (changed, stale)
+        })
+        .await;
+        CHECKING_MOUNTS.set(false);
+        if let Ok((changed, stale)) = reply
+            && STALE_MOUNTS.with_borrow_mut(|old| {
+                let refresh = changed || *old != stale;
+                *old = stale;
+                refresh
+            })
+        {
+            tell_windows_about_mounts();
+        }
+    });
 }
 
 /// Put the current cards on screen, and the count of them in the status bar.
@@ -1564,7 +1652,7 @@ fn load_collection(ctx: &Ctx, dir: VirtualDir) {
         handle.send(Event::Failed {
             read,
             location: Location::Virtual(dir),
-            message: "Could not start loading this collection.".into(),
+            message: crate::tr("Could not start loading this collection."),
         });
     }
 }
@@ -1572,15 +1660,12 @@ fn load_collection(ctx: &Ctx, dir: VirtualDir) {
 /// The cards for the My Computer view, read from the window's own mount table and
 /// filesystem capabilities.
 ///
-/// The kernel's table is re-read first: a share that died while this window was
-/// open is a card that should say so, and the alternative is a badge that says
-/// "Connected" about a mount point that is empty.
+/// Use the latest mount snapshot. FUSE probes run in `check_mounts`.
 fn card_data(shared: &Rc<Shared>) -> Vec<Card> {
-    let mut state = shared.state.borrow_mut();
-    state.runner.refresh();
+    let state = shared.state.borrow();
     computer::cards(
         state.runner.table(),
-        |id| state.runner.state(id),
+        |id| display_state(&state.runner, id),
         |path| {
             if path == std::path::Path::new("/") || path == paths::home() {
                 shared.hints(path)
@@ -1836,15 +1921,18 @@ fn apply(ctx: &Ctx, mut event: Event) {
             let empty = filtered.is_empty();
             view.set_entries(filtered);
             match location.virtual_dir() {
-                Some(VirtualDir::Trash) if empty => view.set_status(Some("Trash is empty")),
-                Some(VirtualDir::Recent) if empty => view.set_status(Some("No recent files")),
+                Some(VirtualDir::Trash) if empty => view.set_status(Some(&crate::tr("Trash is empty"))),
+                Some(VirtualDir::Recent) if empty => view.set_status(Some(&crate::tr("No recent files"))),
                 Some(VirtualDir::Starred) => {
                     let shown = ctx.shared.state.borrow().shown.len();
                     let missing = ctx.shared.starred.borrow().len().saturating_sub(shown);
                     if shown == 0 && missing == 0 {
-                        view.set_status(Some("Nothing starred yet"));
+                        view.set_status(Some(&crate::tr("Nothing starred yet")));
                     } else if missing > 0 {
-                        view.set_status(Some(&format!("{shown} items · {missing} not available")));
+                        let text = crate::tr("{available} · {unavailable} unavailable")
+                            .replace("{available}", &ops::count(shown))
+                            .replace("{unavailable}", &ufm_core::regional::number(missing as f64, 0));
+                        view.set_status(Some(&text));
                     }
                 }
                 _ => {}
@@ -1863,7 +1951,7 @@ fn apply(ctx: &Ctx, mut event: Event) {
             // The failure replaces any operation message: it is the newer fact
             // about this folder, and a strip holding both would have to choose.
             *ctx.shared.spoken.borrow_mut() = None;
-            view.set_status(Some("Could not load this location. Press F5 to retry."));
+            view.set_status(Some(&crate::tr("Could not load this location. Press F5 to retry.")));
             show_banner(ctx, &format!("{}: {message}", location.display()));
         }
         Event::Mounted { report } => mounted(ctx, report),
@@ -1902,25 +1990,17 @@ fn apply(ctx: &Ctx, mut event: Event) {
             ctx.devices_loading.set(false);
             let present: std::collections::HashSet<_> = cards
                 .iter()
-                .filter_map(|c| {
-                    if let CardId::Device { path, .. } = &c.id {
-                        Some(path.clone())
-                    } else {
-                        None
-                    }
-                })
+                .filter_map(|card| card.volume.as_ref().map(|volume| volume.token.as_str()))
                 .collect();
-            ATTEMPTED.with(|seen| seen.borrow_mut().retain(|p| present.contains(p)));
+            ATTEMPTED.with_borrow_mut(|seen| seen.retain(|token| present.contains(token.as_str())));
             for card in &cards {
-                if let CardId::Device { path, mountpoint } = &card.id {
-                    let fresh = ATTEMPTED.with(|seen| seen.borrow_mut().insert(path.clone()));
-                    if fresh
-                        && mountpoint.is_none()
-                        && card.icon == "drive-removable-media"
-                        && card.state == Some("Not mounted")
-                    {
-                        device_action(ctx, path.clone(), None);
-                    }
+                if let CardId::Device { path, mountpoint } = &card.id
+                    && let Some(volume) = &card.volume
+                    && ATTEMPTED.with_borrow_mut(|seen| seen.insert(volume.token.clone()))
+                    && mountpoint.is_none()
+                    && volume.automount
+                {
+                    device_action(ctx, path.clone(), None);
                 }
             }
             let lost: Vec<_> = DEVICES.with(|devices| {
@@ -1933,7 +2013,7 @@ fn apply(ctx: &Ctx, mut event: Event) {
                             mountpoint: Some(mount),
                         } = &old.id
                         {
-                            if !present.contains(path) {
+                            if mount != Path::new("/") && !cards.iter().any(|c| matches!(&c.id,CardId::Device{ path:p,mountpoint:Some(m) } if p == path && m == mount)) {
                                 return Some(mount.clone());
                             }
                         }
@@ -1942,10 +2022,10 @@ fn apply(ctx: &Ctx, mut event: Event) {
                     .collect()
             });
             let changed = DEVICES.with(|devices| *devices.borrow() != cards);
-            DEVICES.with(|devices| *devices.borrow_mut() = cards.clone());
             if !changed {
                 return;
             }
+            DEVICES.with_borrow_mut(|devices| devices.clone_from(&cards));
             for other in living() {
                 other.computer.set_devices(cards.clone());
                 other.network.set_devices(cards.clone());
@@ -2379,7 +2459,7 @@ fn activate_entry(ctx: &Ctx, entry: &Entry) {
         .as_ref()
         .is_some_and(|here| here.virtual_dir() == Some(VirtualDir::Trash))
     {
-        show_banner(ctx, "Restore this item from Trash before opening it.");
+        show_banner(ctx, &crate::tr("Restore this item from Trash before opening it."));
         return;
     }
     if entry.navigable()
@@ -2457,13 +2537,11 @@ fn places(shared: &Rc<Shared>) -> Vec<Place> {
     DEVICES.with(|devices| {
         places.extend(devices.borrow().iter().filter_map(|card| {
             if let CardId::Device { path, mountpoint } = &card.id {
-                if matches!(
-                    card.state,
-                    Some("No disc" | "No readable disc" | "Unformatted")
-                ) {
+                if matches!(card.state, Some("No disc" | "No readable disc")) {
                     return None;
                 }
                 Some(Place::Device {
+                    volume: card.volume.clone(),
                     path: path.clone(),
                     mountpoint: mountpoint.clone(),
                     label: card.label.clone(),
@@ -2509,8 +2587,8 @@ fn mount_place(runner: &Runner, record: &MountRecord) -> Place {
     Place::Mount {
         id: record.id.clone(),
         label: record.share.label(),
-        state: runner.state(&record.id),
-        can_reconnect: runner.can_reconnect(&record.share),
+        state: display_state(runner, &record.id),
+        can_reconnect: runner.listed_credentials(&record.share),
         // Let users turn off an existing mark, including one from a previous release.
         autostart: (record.autostart || !record.share.protocol.requires_authorization())
             .then_some(record.autostart),
@@ -2788,7 +2866,7 @@ fn folder_filter(ctx: &Ctx) -> gtk::SearchEntry {
             if let Some(view) = ctx.view.upgrade() {
                 view.set_entries(filtered.clone());
                 if filtered.is_empty() && !text.is_empty() {
-                    view.set_status(Some("No matches. Clear the search to show all items."));
+                    view.set_status(Some(&crate::tr("No matches. Clear the search to show all items.")));
                 }
             }
             let current = ctx.shared.state.borrow().current.clone();
@@ -2917,11 +2995,24 @@ fn wire_handlers(panel: &Rc<Panel>, view: &Rc<View>, columns: &Rc<Columns>, ctx:
             }
             if let Place::Device {
                 path,
+                volume,
                 mountpoint: None,
                 ..
             } = place
             {
-                start_device_action(&ctx, path.clone(), None, true);
+                if let Some(v) = volume {
+                    if v.blank && v.format {
+                        run_drive_action(&ctx, "format-volume", &v.token);
+                    } else if v.mount {
+                        start_device_action(&ctx, path.clone(), None, true);
+                    } else {
+                        show_banner(&ctx, &crate::tr("This volume cannot be opened."));
+                    }
+                }
+            } else if let Place::Mount { id, state, .. } = place
+                && !state.alive()
+            {
+                reconnect_row(&ctx, id);
             } else {
                 navigate(&ctx, place.location(), true);
             }
@@ -2995,6 +3086,47 @@ fn wire_handlers(panel: &Rc<Panel>, view: &Rc<View>, columns: &Rc<Columns>, ctx:
             open_card(&ctx, id)
         }
     });
+    for page in [&ctx.computer, &ctx.network] {
+        let slot = ctx.slot.downgrade();
+        page.on_menu(move |id, widget, point| {
+            let Some(ctx) = by_slot(&slot) else { return };
+            let Some(window) = ctx.window.upgrade() else {
+                return;
+            };
+            let mut rows = Vec::new();
+            let folder = match id {
+                CardId::Local(path) => Some(Location::file(path.clone())),
+                CardId::Device { path, mountpoint } => {
+                    if let Some(v) = DEVICES.with_borrow(|cards| {
+                        cards
+                            .iter()
+                            .find(|c| matches!(&c.id, CardId::Device {path:p,..} if p == path))
+                            .and_then(|c| c.volume.clone())
+                    }) {
+                        rows = v.menu();
+                    }
+                    mountpoint.clone().map(Location::file)
+                }
+                CardId::Mount(id) => {
+                    let state = ctx.shared.state.borrow();
+                    let Some(record) = state.runner.table().get(id) else {
+                        return;
+                    };
+                    rows = super::panel::menu_for(&mount_place(&state.runner, record));
+                    display_state(&state.runner, id)
+                        .alive()
+                        .then(|| Location::file(record.mountpoint.clone()))
+                }
+            };
+            if let Some(row) = folder.as_ref().and_then(popup::terminal_row) {
+                rows.insert(0, row);
+            }
+            if !rows.is_empty() {
+                ctx.popup
+                    .show_rows(&window, &rows, point.map(|(x, y)| (widget, x, y)));
+            }
+        });
+    }
     ctx.network.on_unmount({
         let slot = ctx.slot.downgrade();
         move |id| {
@@ -3054,14 +3186,30 @@ fn open_card(ctx: &Ctx, id: CardId) {
             mountpoint: Some(path),
             ..
         } => Location::file(path),
-        CardId::Device {
+        ref device @ CardId::Device {
             mountpoint: None, ..
-        } => return,
+        } => {
+            if let Some(v) = DEVICES.with_borrow(|cards| {
+                cards
+                    .iter()
+                    .find(|c| &c.id == device)
+                    .and_then(|c| c.volume.clone())
+            }) && v.blank
+                && v.format
+            {
+                run_drive_action(ctx, "format-volume", &v.token);
+            }
+            return;
+        }
         // The mount point comes from the table rather than from a rule about where
         // mount points are made: the record is what the mount was made against,
         // and a card whose share has since been re-mounted elsewhere should open
         // where the record says it is now.
         CardId::Mount(id) => {
+            if !display_state(&ctx.shared.state.borrow().runner, &id).alive() {
+                reconnect_row(ctx, &id);
+                return;
+            }
             let state = ctx.shared.state.borrow();
             match state.runner.table().get(&id) {
                 Some(record) => Location::file(record.mountpoint.clone()),
@@ -3072,6 +3220,55 @@ fn open_card(ctx: &Ctx, id: CardId) {
         }
     };
     navigate(ctx, location, true);
+}
+
+fn run_drive_action(ctx: &Ctx, action: &str, token: &str) {
+    let Some((card, volume)) = DEVICES.with_borrow(|cards| {
+        cards.iter().find_map(|card| {
+            let volume = card.volume.as_ref()?;
+            (volume.token == token).then(|| (card.id.clone(), volume.clone()))
+        })
+    }) else {
+        return;
+    };
+    if action == "unmount-volume" {
+        if volume.managed
+            && let CardId::Device {
+                path,
+                mountpoint: Some(point),
+            } = card
+        {
+            device_action(ctx, path, Some(point));
+        }
+        return;
+    }
+    let operation = match action {
+        "drive-properties" => devices::DriveAction::Properties,
+        "format-volume" => devices::DriveAction::Format,
+        "eject" => devices::DriveAction::Eject,
+        _ => return,
+    };
+    let drive = volume.drive;
+    if !DRIVE_BUSY.with_borrow_mut(|busy| busy.insert(drive.clone())) {
+        return;
+    }
+    let slot = ctx.slot.downgrade();
+    glib::spawn_future_local(async move {
+        let outcome =
+            gio::spawn_blocking(move || devices::drive_operation(&volume.token, operation)).await;
+        DRIVE_BUSY.with_borrow_mut(|busy| busy.remove(&drive));
+        if let Some(ctx) = by_slot(&slot) {
+            match outcome {
+                Ok(Ok(())) if operation == devices::DriveAction::Eject => {
+                    show_banner(&ctx, &crate::tr("Drive ejected."));
+                }
+                Ok(Ok(())) => (),
+                Ok(Err(message)) => show_banner(&ctx, &message),
+                Err(_) => show_banner(&ctx, &crate::tr("Drive operation failed.")),
+            }
+            show_cards(&ctx);
+        }
+    });
 }
 
 fn device_action(ctx: &Ctx, device: PathBuf, mountpoint: Option<PathBuf>) {
@@ -3088,53 +3285,72 @@ fn start_device_action(ctx: &Ctx, device: PathBuf, mountpoint: Option<PathBuf>, 
     let root = PathBuf::from(format!("/run/user/{}/ufm/devices", paths::uid()));
     let mounting = mountpoint.is_none();
     let target = mountpoint.unwrap_or_else(|| root.join(name));
-    if mounting {
-        if let Err(error) = std::fs::create_dir_all(&target) {
-            show_banner(ctx, &format!("Cannot prepare device mount: {error}"));
-            return;
-        }
-        for path in [
-            root.parent().expect("device mount root has a parent"),
-            root.as_path(),
-            target.as_path(),
-        ] {
-            if let Err(error) =
-                std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o700))
-            {
-                show_banner(ctx, &format!("Cannot prepare device mount: {error}"));
-                return;
-            }
-        }
-    }
     thread::spawn(move || {
-        static MOUNT_QUEUE: std::sync::Mutex<()> = std::sync::Mutex::new(());
-        let _guard = MOUNT_QUEUE
+        let _guard = devices::DRIVE_QUEUE
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        use std::os::unix::fs::OpenOptionsExt;
-        let lock_path = root.join(format!(
-            ".{}.lock",
-            device.file_name().unwrap_or_default().to_string_lossy()
-        ));
-        let lock = std::fs::OpenOptions::new()
-            .create(true)
-            .write(true)
-            .mode(0o600)
-            .open(lock_path);
-        if let Ok(lock) = &lock {
+        let prepare = || -> std::io::Result<std::fs::File> {
             use std::os::fd::AsRawFd;
-            // SAFETY: the descriptor remains open for the duration of this operation.
-            unsafe {
-                libc::flock(lock.as_raw_fd(), libc::LOCK_EX);
+            use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
+            let make_private = |path: &Path| {
+                if let Err(e) = std::fs::DirBuilder::new().mode(0o700).create(path)
+                    && e.kind() != std::io::ErrorKind::AlreadyExists
+                {
+                    return Err(e);
+                }
+                ufm_mount::plan::protect(path)
+            };
+            make_private(root.parent().unwrap())?;
+            make_private(&root)?;
+            let lock = std::fs::OpenOptions::new()
+                .create(true)
+                .write(true)
+                .mode(0o600)
+                .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+                .open(root.join(format!(
+                    ".{}.lock",
+                    device.file_name().unwrap().to_string_lossy()
+                )))?;
+            // SAFETY: the lock file stays open until the helper exits.
+            if unsafe { libc::flock(lock.as_raw_fd(), libc::LOCK_EX) } != 0 {
+                return Err(std::io::Error::last_os_error());
             }
-        }
-        if mounting
-            && ufm_mount::monitor::Observer::new()
+            Ok(lock)
+        };
+        let report = |success, message, target| {
+            handle.send(Event::DeviceAction {
+                message,
+                success,
+                target,
+                mounted: mounting,
+                open_after,
+            })
+        };
+        let _lock = match prepare() {
+            Ok(lock) => lock,
+            Err(error) => return report(false, error.to_string(), target),
+        };
+        if mounting {
+            let observer = ufm_mount::monitor::Observer::new();
+            if let Some(point) = observer
                 .points()
                 .iter()
-                .any(|p| Path::new(&p.source) == device)
-        {
-            return;
+                .find(|p| Path::new(&p.source) == device)
+            {
+                return report(true, String::new(), point.path.clone());
+            }
+            if observer.points().iter().any(|p| p.path == target) {
+                return report(false, crate::tr("The mount point is in use."), target);
+            }
+            use std::os::unix::fs::DirBuilderExt;
+            if let Err(error) = std::fs::DirBuilder::new().mode(0o700).create(&target)
+                && error.kind() != std::io::ErrorKind::AlreadyExists
+            {
+                return report(false, error.to_string(), target);
+            }
+            if let Err(error) = ufm_mount::plan::protect(&target) {
+                return report(false, error.to_string(), target);
+            }
         }
         let action = if mounting {
             "device-mount"
@@ -3220,6 +3436,18 @@ fn wire_actions(app: &gtk::Application, window: &gtk::ApplicationWindow, ctx: &C
     actions.extend(op_actions(ctx));
     actions.extend(bookmark_actions(ctx));
     actions.extend(mount_actions(ctx));
+    for name in ["format-volume", "eject", "unmount-volume", "drive-properties"] {
+        let action = gio::SimpleAction::new(name, Some(glib::VariantTy::STRING));
+        let slot = ctx.slot.downgrade();
+        action.connect_activate(move |_, value| {
+            if let Some(ctx) = by_slot(&slot)
+                && let Some(token) = value.and_then(glib::Variant::str)
+            {
+                run_drive_action(&ctx, name, token);
+            }
+        });
+        actions.push(Rc::new(action));
+    }
     actions.extend(context_actions(ctx));
     for action in &actions {
         ActionMapExt::add_action(window, action.as_ref());
@@ -3242,9 +3470,7 @@ fn wire_actions(app: &gtk::Application, window: &gtk::ApplicationWindow, ctx: &C
 /// open — another window, the sweep on its timer, the share's own daemon dying — so
 /// each handler asks again and says what it finds.
 ///
-/// Two of the four run on a worker because both block on a helper process. The other
-/// two edit one small file and answer in the same turn, which is why they do not
-/// share a shape even though they share a menu.
+/// Disconnect, Reconnect and Forget may all need a helper and run on workers.
 fn mount_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
     let disconnect = gio::SimpleAction::new("disconnect", Some(glib::VariantTy::STRING));
     disconnect.connect_activate({
@@ -3318,15 +3544,35 @@ fn share_named(parameter: Option<&glib::Variant>) -> Option<String> {
 /// Reconnect wants too: the point of the row is to be standing in the share
 /// afterwards, and the share's own contents are the success message.
 ///
-/// A share whose password was never saved gets the backend's sentence about needing
-/// one, shown as a banner. Reconnect deliberately has no password argument — it is
-/// the row that costs one click — and [`panel::menu_for`] leaves the row out of the
-/// menu for exactly that share, so reaching this function with such a share means
-/// the answer was stored or forgotten while the menu was open.
 fn reconnect_row(ctx: &Ctx, id: &str) {
     let Some(handle) = ctx.handle.borrow().clone() else {
         return;
     };
+    let retry = {
+        let state = ctx.shared.state.borrow();
+        let Some(record) = state.runner.table().get(id) else {
+            return;
+        };
+        if display_state(&state.runner, id) == ufm_mount::MountState::Stale {
+            drop(state);
+            show_banner(
+                ctx,
+                &crate::tr("Disconnect the stale share before reconnecting."),
+            );
+            return;
+        }
+        (!state.runner.can_reconnect(&record.share)
+            || record.last_error.is_some()
+                && record.share.protocol.uses_password()
+                && record.share.user.is_some())
+        .then(|| record.share.clone())
+    };
+    if let Some(share) = retry
+        && let Some(window) = ctx.window.upgrade()
+    {
+        connect::reconnect(&window, &handle, share);
+        return;
+    }
     let id = id.to_string();
     let spawned = thread::Builder::new()
         .stack_size(256 * 1024)
@@ -3352,29 +3598,16 @@ fn reconnect_row(ctx: &Ctx, id: &str) {
 
 /// Stop listing a share, from the sidebar row that named it.
 ///
-/// Inline rather than on a worker, unlike the other two rows in the same menu:
-/// [`Runner::forget_share`] runs no command — it refuses a share the kernel still
-/// reports as mounted and otherwise edits one small file — so there is nothing to
-/// wait for, and a row that had to be answered from a worker would repaint the
-/// sidebar a frame later for no reason.
-///
-/// The refusal is the answer worth designing for, and it is why this does not reuse
-/// [`unmount_card`]: letting go of a live share and taking its row away are two
-/// decisions, and a menu row that silently did both would be a Disconnect row under
-/// another name.
+/// The worker detaches stale endpoints first. Live shares require Disconnect.
 fn forget_share(ctx: &Ctx, id: &str) {
-    let report = {
-        let mut state = ctx.shared.state.borrow_mut();
-        state.runner.forget_share(id)
+    let Some(handle) = ctx.handle.borrow().clone() else {
+        return;
     };
-    // The row and the card follow the table, in every window. Re-probing the
-    // filesystems is the one thing this now does that it did not need before:
-    // nothing was unmounted, so no fact about a filesystem changed, and what is
-    // paid for is one `statvfs` each for the places the sidebar shows.
-    tell_windows_about_mounts();
-    if !report.ok {
-        show_banner(ctx, &report.message);
-    }
+    let id = id.to_owned();
+    gio::spawn_blocking(move || {
+        let report = Runner::open(Layout::system()).forget_share(&id);
+        handle.send(Event::Unmounted { report });
+    });
 }
 
 /// Flip whether a share connects at login, from the sidebar row that named it.
@@ -3386,8 +3619,7 @@ fn forget_share(ctx: &Ctx, id: &str) {
 /// the press found. A menu left open across a change in another window therefore
 /// acts on the state as it is now, which is what the other three rows do too.
 ///
-/// Inline like [`forget_share`], for the same reason: one small file is rewritten
-/// and no helper runs, so a worker would only delay the repaint by a frame.
+/// This changes one preference and never launches a mount helper.
 fn set_share_autostart(ctx: &Ctx, id: &str) {
     let wanted = {
         let state = ctx.shared.state.borrow();
@@ -3397,12 +3629,28 @@ fn set_share_autostart(ctx: &Ctx, id: &str) {
             .get(id)
             .is_some_and(|record| record.autostart)
     };
-    ctx.shared
+    let saved = ctx
+        .shared
         .state
         .borrow_mut()
         .runner
         .set_autostart(id, wanted);
     tell_windows_about_mounts();
+    if !saved
+        && !ctx
+            .shared
+            .state
+            .borrow()
+            .runner
+            .table()
+            .get(id)
+            .is_some_and(|r| r.autostart == wanted)
+    {
+        show_banner(
+            ctx,
+            &crate::tr("Could not save the login preference. Try again shortly."),
+        );
+    }
 }
 
 /// Where the window can go: back, forward, up, and a re-read of where we are.
@@ -3534,7 +3782,7 @@ fn view_actions(app: &gtk::Application, ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>>
                         });
                     }
                     Ok(Err(message)) => show_banner(&ctx, &message),
-                    Err(_) => show_banner(&ctx, "Could not read the dropped files."),
+                    Err(_) => show_banner(&ctx, &crate::tr("Could not read the dropped files.")),
                 }
             });
         }
@@ -4169,6 +4417,16 @@ fn sync_ops(ctx: &Ctx) {
         let picked = targets(ctx);
         let local_selection =
             !picked.is_empty() && picked.iter().all(|entry| entry.location.is_real());
+        // For search and collection results the parent can differ for each item.
+        let editable = local_selection
+            && (ctx.writable.get()
+                || !ctx
+                    .shared
+                    .state
+                    .borrow()
+                    .current
+                    .as_ref()
+                    .is_some_and(Location::is_real));
         enable(&window, "restore-trash", in_trash && !picked.is_empty());
         enable(
             &window,
@@ -4178,11 +4436,11 @@ fn sync_ops(ctx: &Ctx) {
         enable(
             &window,
             "rename",
-            !in_trash && local_selection && picked.len() == 1,
+            !in_trash && editable && picked.len() == 1,
         );
-        enable(&window, "trash", !in_trash && local_selection);
-        enable(&window, "delete", local_selection);
-        enable(&window, "cut", !in_trash && local_selection);
+        enable(&window, "trash", !in_trash && editable);
+        enable(&window, "delete", editable);
+        enable(&window, "cut", !in_trash && editable);
         enable(&window, "copy", local_selection);
         let other = ctx
             .deck
@@ -4193,14 +4451,17 @@ fn sync_ops(ctx: &Ctx) {
             enable(
                 &window,
                 name,
-                local_selection && !in_trash && other.as_ref().is_some_and(Location::is_real),
+                local_selection
+                    && (name == "copy-other" || editable)
+                    && !in_trash
+                    && other.as_ref().is_some_and(Location::is_real),
             );
         }
         enable(&window, "expand", picked.len() == 1);
         enable(
             &window,
             "new-folder",
-            !in_trash && target_folder(ctx).is_some(),
+            !in_trash && ctx.writable.get() && target_folder(ctx).is_some(),
         );
         enable(&window, "drop-files", !in_trash);
     }
@@ -4262,7 +4523,7 @@ fn bookmark_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
             let Some(_) = edit_bookmarks(&ctx.shared, |bookmarks| {
                 let message = if bookmarks.find(&folder).is_some() {
                     bookmarks.remove(&folder);
-                    format!("Bookmark removed for {name}")
+                    crate::tr("Bookmark removed for {name}").replace("{name}", &name)
                 } else {
                     // No label, so the row says the folder's own name. That is the
                     // right default rather than a placeholder: the name a person
@@ -4270,7 +4531,7 @@ fn bookmark_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
                     // `Rename` on the sidebar's menu is there for the times it is
                     // not.
                     bookmarks.add(folder.clone(), None);
-                    format!("Bookmarked {name}")
+                    crate::tr("Bookmarked {name}").replace("{name}", &name)
                 };
                 Some(message)
             }) else {
@@ -4408,7 +4669,7 @@ fn remove_bookmark_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
                 let at = bookmarks.find(&location)?;
                 let name = bookmarks.items[at].display();
                 bookmarks.remove(&location);
-                Some(format!("Bookmark removed for {name}"))
+                Some(crate::tr("Bookmark removed for {name}").replace("{name}", &name))
             }) else {
                 return;
             };
@@ -4558,9 +4819,13 @@ fn discard_action(name: &'static str, permanent: bool, ctx: &Ctx) -> Rc<gio::Sim
                 };
                 let dialog = gtk::AlertDialog::builder()
                     .modal(true)
-                    .message(format!("Permanently delete {} item(s)?", picked.len()))
-                    .detail("These items cannot be recovered from Trash.")
-                    .buttons(["Cancel", "Delete Permanently"])
+                    .message(crate::trn(
+                        "Permanently delete {count} item?",
+                        "Permanently delete {count} items?",
+                        picked.len(),
+                    ))
+                    .detail(crate::tr("These items cannot be recovered from Trash."))
+                    .buttons([crate::tr("Cancel"), crate::tr("Delete Permanently")])
                     .cancel_button(0)
                     .default_button(0)
                     .build();
@@ -4621,12 +4886,14 @@ fn sync_paste(ctx: &Ctx) {
 /// real folder to put it in. One answer for the action's sensitivity and for
 /// whether the context menu offers the row at all.
 fn can_paste(ctx: &Ctx) -> bool {
-    ctx.shared
-        .state
-        .borrow()
-        .current
-        .as_ref()
-        .is_some_and(Location::is_real)
+    ctx.writable.get()
+        && ctx
+            .shared
+            .state
+            .borrow()
+            .current
+            .as_ref()
+            .is_some_and(Location::is_real)
         && ctx
             .window
             .upgrade()
@@ -4671,6 +4938,30 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
         }
     });
 
+    let terminal = gio::SimpleAction::new("terminal", Some(glib::VariantTy::STRING));
+    terminal.connect_activate({
+        let slot = ctx.slot.downgrade();
+        move |_, value| {
+            let Some(uri) = value
+                .and_then(glib::Variant::str)
+                .filter(|s| s.starts_with("file:///"))
+            else {
+                return;
+            };
+            let Some(path) = gio::File::for_uri(uri).path() else {
+                return;
+            };
+            let slot = slot.clone();
+            glib::spawn_future_local(async move {
+                let result = gio::spawn_blocking(move || launch_terminal(&path)).await;
+                if let Ok(Err(message)) = result
+                    && let Some(ctx) = by_slot(&slot)
+                {
+                    show_banner(&ctx, &message);
+                }
+            });
+        }
+    });
     let menu = gio::SimpleAction::new("context-menu", None);
     menu.connect_activate({
         let ctx = ctx.clone();
@@ -4678,6 +4969,12 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
             let Some(window) = ctx.window.upgrade() else {
                 return;
             };
+            if let Some(focus) = GtkWindowExt::focus(&window)
+                && gtk::prelude::WidgetExt::activate_action(&focus, "card.context-menu", None)
+                    .is_ok()
+            {
+                return;
+            }
             // No pointer, so the menu points at the focused row instead. The rows
             // are the ones for the folder on screen, which is what a keyboard user
             // standing in a folder means by "the menu here".
@@ -4764,7 +5061,7 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
                 && let Some((window, handle)) = sink_for(&ctx)
             {
                 if format.extension == ".rar" && glib::find_program_in_path("rar").is_none() {
-                    show_banner(&ctx, "The rar command is required to create RAR archives.");
+                    show_banner(&ctx, &crate::tr("The rar command is required to create RAR archives."));
                     return;
                 }
                 create::ask_archive(
@@ -4780,6 +5077,7 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
     });
     vec![
         Rc::new(send),
+        Rc::new(terminal),
         Rc::new(open),
         Rc::new(menu),
         Rc::new(preview),
@@ -4788,6 +5086,21 @@ fn context_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
         Rc::new(document),
         Rc::new(compress),
     ]
+}
+
+fn launch_terminal(path: &Path) -> Result<(), String> {
+    if !path.is_absolute() || !path.is_dir() {
+        return Err(crate::tr("This folder is unavailable."));
+    }
+    let args: [&std::ffi::OsStr; 4] = [
+        "ptyxis".as_ref(),
+        "--new-window".as_ref(),
+        "--working-directory".as_ref(),
+        path.as_os_str(),
+    ];
+    gio::Subprocess::newv(&args, gio::SubprocessFlags::NONE)
+        .map(|_| ())
+        .map_err(|e| format!("{} {e}", crate::tr("Could not open Terminal.")))
 }
 
 fn bluetooth_paths(entries: &[Entry]) -> Option<Vec<&Path>> {
@@ -4827,16 +5140,27 @@ fn prepare_folder_menu(ctx: &Ctx, location: &Location) {
     if let Some(old) = ctx.writable_query.take() {
         old.cancel();
     }
-    let Some(path) = location.as_path() else {
+    let Location::File { path } = location else {
         return;
     };
+    if ctx
+        .shared
+        .state
+        .borrow()
+        .runner
+        .table()
+        .iter()
+        .any(|record| record.share.read_only() && path.starts_with(&record.mountpoint))
+    {
+        return;
+    }
     if let Some(deck) = ctx.deck.upgrade() {
         deck.templates
             .prepare(ctx.shared.prefs.borrow().show_hidden);
     }
     let cancel = gio::Cancellable::new();
     ctx.writable_query.replace(Some(cancel.clone()));
-    let writable = Rc::downgrade(&ctx.writable);
+    let slot = ctx.slot.downgrade();
     let token = cancel.clone();
     gio::File::for_path(path).query_info_async(
         "access::can-write",
@@ -4845,9 +5169,12 @@ fn prepare_folder_menu(ctx: &Ctx, location: &Location) {
         Some(&cancel),
         move |result| {
             if !token.is_cancelled()
-                && let Some(writable) = writable.upgrade()
+                && let Some(ctx) = by_slot(&slot)
             {
-                writable.set(result.is_ok_and(|info| info.boolean("access::can-write")));
+                ctx.writable
+                    .set(result.is_ok_and(|info| info.boolean("access::can-write")));
+                sync_ops(&ctx);
+                sync_paste(&ctx);
             }
         },
     );
@@ -4892,11 +5219,23 @@ fn open_context(
     {
         let section = gio::Menu::new();
         section.append_item(&popup::menu_item(
-            "Send via Bluetooth…",
+            mark("Send via Bluetooth…"),
             "win.send-bluetooth",
             "bluetooth-symbolic",
         ));
         model.append_section(None, &section);
+    }
+    if picked.is_empty() && !in_trash(ctx) {
+        let folder = if columns_on(ctx) {
+            ctx.columns.active_location()
+        } else {
+            target_folder(ctx)
+        };
+        if let Some(row) = folder.as_ref().and_then(popup::terminal_row) {
+            let section = gio::Menu::new();
+            section.append_item(&row.item());
+            model.append_section(None, &section);
+        }
     }
     if picked.is_empty()
         && in_current
@@ -4998,29 +5337,22 @@ fn sweep_on_idle(shared: Weak<Shared>) {
         let Some(shared) = shared.upgrade() else {
             return glib::ControlFlow::Break;
         };
-        // The window is not the place to report a mount it failed to release: a
-        // banner would interrupt reading for something the user cannot act on.
-        // What it does have to do is forget the listings that were read through a
-        // share that has just gone away: a cached folder on a detached mount is a
-        // folder whose rows no longer exist, and the next visit would paint them.
-        // The borrow ends with the call: the sweep writes the table, and following
-        // it wants to borrow the same state.
-        let swept = {
-            let mut state = shared.state.borrow_mut();
-            state.runner.auto_unmount()
-        };
-        if let Ok(sweep) = swept.as_ref()
-            && !sweep.removed().is_empty()
-        {
-            // The paths named here are the ones no record covers — a leftover
-            // credential file, a mount point whose share was forgotten first — so
-            // no window's own table can have listed them and the broadcast below
-            // has no way to know to drop them.
-            for item in sweep.removed() {
-                shared.readers.invalidate_around(&item.path);
+        drop(shared);
+        // Detaching stale FUSE mounts can block. Only one sweep may run.
+        glib::spawn_future_local(async {
+            let result =
+                gio::spawn_blocking(|| Runner::open(Layout::system()).auto_unmount()).await;
+            if let Ok(Ok(sweep)) = result
+                && !sweep.removed().is_empty()
+            {
+                for ctx in living() {
+                    for item in sweep.removed() {
+                        ctx.shared.readers.invalidate_around(&item.path);
+                    }
+                }
+                tell_windows_about_mounts();
             }
-            tell_windows_about_mounts();
-        }
+        });
         glib::ControlFlow::Continue
     });
 }
@@ -6261,4 +6593,6 @@ fn step_preview(ctx: &Ctx, next: bool) {
     }
 }
 
-const fn mark(text: &str) -> &str { text }
+pub(super) const fn mark(text: &str) -> &str {
+    text
+}
