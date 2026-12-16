@@ -788,3 +788,94 @@ msgstr "Spárovaná karta"
 
 msgid "Authenticate to manage protected files in this tab."
 msgstr "Pro správu chráněných souborů na této kartě se ověřte."
+
+msgid "Link Target"
+msgstr "Cíl odkazu"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Cíl odkazu není dostupný nebo je neplatný."
+
+msgid "Could not create link."
+msgstr "Odkaz se nepodařilo vytvořit."
+
+msgid "New Shortcut"
+msgstr "Nový zástupce"
+
+msgid "File, folder or web address"
+msgstr "Soubor, složka nebo webová adresa"
+
+msgid "Destination folder"
+msgstr "Cílová složka"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Složka plochy není dostupná."
+
+msgid "Paste as Link"
+msgstr "Vložit jako odkaz"
+
+msgid "Open Target Location"
+msgstr "Otevřít umístění cíle"
+
+msgid "Create Symbolic Link"
+msgstr "Vytvořit symbolický odkaz"
+
+msgid "Create Desktop Shortcut"
+msgstr "Vytvořit zástupce na ploše"
+
+msgid "New Shortcut…"
+msgstr "Nový zástupce…"
+
+msgid "Show file extensions"
+msgstr "Zobrazovat přípony souborů"
+
+msgid "File previews"
+msgstr "Náhledy souborů"
+
+msgid "Icon size"
+msgstr "Velikost ikon"
+
+msgid "Zoom out"
+msgstr "Oddálit"
+
+msgid "Zoom in"
+msgstr "Přiblížit"
+
+msgid "Reset zoom"
+msgstr "Obnovit výchozí velikost"
+
+msgid "(empty file)"
+msgstr "(prázdný soubor)"
+
+msgid "(cannot be shown)"
+msgstr "(náhled není k dispozici)"
+
+msgid "Next File"
+msgstr "Další soubor"
+
+msgid "Previous File"
+msgstr "Předchozí soubor"
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Open With…"
+msgstr "Otevřít v aplikaci…"
+
+msgid "Expand Preview"
+msgstr "Zvětšit náhled"
+
+msgid "Close Preview"
+msgstr "Zavřít náhled"
+
+msgid "Select a file to preview"
+msgstr "Vyberte soubor pro zobrazení náhledu"
+
+msgid "Original location: {path}\nDeleted: {date}"
+msgstr "Původní umístění: {path}\nOdstraněno: {date}"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "Vybrána {count} položka · velikost souborů {size}"
+msgstr[1] "Vybrány {count} položky · velikost souborů {size}"
+msgstr[2] "Vybráno {count} položek · velikost souborů {size}"

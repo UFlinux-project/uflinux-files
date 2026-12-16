@@ -37,166 +37,194 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — файл, архив болон сүлжээний хуваалцалтыг шалгах\n"
+"\n"
+"Хэрэглээ:\n"
+"  uflinux-files [PATH|URL ...]          цонх нээх, байршил бүрт нэг таб\n"
+"  uflinux-files --sweep-mounts          ажиллахаа больсон маунт болон үлдэгдэл файлуудыг цэвэрлэх\n"
+"  uflinux-files --connect-at-login      нэвтрэх үед холбох гэж тэмдэглэгдсэн хуваалцалтуудыг маунтлах\n"
+"  uflinux-files --desktop-icons         хэрэв шелл түүнийг зурж байхгүй бол десктопыг зурагла\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts — Сонголтууд:\n"
+"  --idle-after SECONDS   мөн дор хаяж энэ хугацаанд ашиглагдаагүй хуваалцалтыг салга\n"
+"  --json                 хийгдсэнийг нэг JSON объектоор мэдээл\n"
+"\n"
+"--connect-at-login — Сонголтууд:\n"
+"  --json                 оролдсоныг нэг JSON объектоор мэдээл\n"
+"\n"
+"Бусад сонголтууд:\n"
+"  --new-window           нээлттэй цонхыг фокуслохын оронд шинэ цонх нээх\n"
+"  -h, --help             энэ текстийг харуулах\n"
+"  --version              хувилбарыг хэвлэх\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Десктоп сессийн бус ашиглах боломжгүй байна. Дахин нэвтэрнэ үү."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Десктопын баталгаажуулалтын агент ашиглах боломжгүй байна. UFlinux Десктоп "
+"ажиллаж байгаа эсэхийг шалгаж, дахин оролдоно уу."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Өөр сүлжээний үйлдэл явагдаж байна. Удахгүй дахин оролдоно уу."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} аль хэдийн маунтлагдсан байна. Эхлээд түүнийг салгана уу."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Тэр хуваалцалт холбогдоогүй байна."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} салагдсан байна."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} ашиглагдаж байгаа тул одоо ч маунтлагдсан хэвээр байна."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Тэр хуваалцалт цаашид жагсаалтад байхгүй."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} аль хэдийн холбогдсон байсан."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} маунтлагдсан боловч тэнд юу ч хариу өгөхгүй байна, тиймээс эхлээд "
+"цэвэрлэнэ үү."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share}-д хэзээ ч санаж байгаагүй нууц үг шаардлагатай."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share}-д десктопын баталгаажуулалт шаардлагатай. Сүлжээнээс дахин холбоно "
+"уу."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} одоо ч холбогдсон байна. Эхлээд түүнийг салга."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Хуваалцалт одоо ч монтилсон байна."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} цаашид жагсаалтад гарахгүй."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Серверийн хавтасыг уншиж чадахгүй байна. Хаяг, нэвтрэлт болон эрхийг шалгана"
+" уу."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} монтилсон боловч хариу өгөхгүй байна."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} монтилсангүй."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Серверийн нууц үгийг бэлтгэж чадсангүй."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Нууц үг шаардлагатай."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Дэмжигдэхгүй баталгаажуулалтын арга."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} холбогдсон байна."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Клипбордын файлуудыг уншиж чадсангүй."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Уншигчийг эхлүүлж чадахгүй байна."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Зөвхөн унших"
 
 msgid "Format…"
-msgstr ""
+msgstr "Формат…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Маунтлах"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Илүүд үзсэн хавтаснууд"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Серверт холбогдох…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "Сүлжээ"
 
 msgid "Storage"
-msgstr ""
+msgstr "Хадгалах орон зай"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Салгах"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Дахин холбогдох"
 
 msgid "Forget"
-msgstr ""
+msgstr "Мартах"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "Хавтас дахь файлыг зөвхөн та хуулж буй файл илүү шинэ байвал солино."
 
 msgid "Server type"
-msgstr ""
+msgstr "Серверийн төрөл"
 
 msgid "Password"
-msgstr ""
+msgstr "Нууц үг"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Аюулгүй холболт ашиглах"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Энэ нууц үгийг санах"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "Таслан зогсоох"
 
 msgid "Connect"
-msgstr ""
+msgstr "Холбогдох"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect to Server"
 msgstr "Сервер рүү холбох"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Холбогдож байна… Асуухад локал дансны нууц үгээ оруулна уу."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Холбож байна…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Холболтын ажиллагаа зогссон. Дахин оролдоно уу."
 
 msgid "Format"
-msgstr ""
+msgstr "Формат"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Унмаунтлах"
 
 msgid "Eject"
 msgstr "Түлхэх"
@@ -206,354 +234,362 @@ msgid "Properties"
 msgstr "Тодруулга"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disks-ыг нээж чадсангүй."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Драйв өөрчлөгдсөн эсвэл цаашид ашиглах боломжгүй болсон."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Энэ драйв бусад драйвтай цахилгаан эрчим хүчийг хуваалцдаг. Түүний "
+"эзэлхүүнүүдийг тус тусад нь унмаунт хий."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"Энэ драйвыг гаргаж болохгүй. Түүний эзэлхүүнүүдийг тус тусад нь унмаунт хий."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Эзэлхүүнийг унмаунт хийж чадсангүй."
 
 msgid "Open With"
-msgstr ""
+msgstr "Дараах програмаар нээ"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Энэ файлд зориулсан програм бүртгэгдээгүй."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Хавсаргах зүйл байхгүй."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Нэр шаардлагатай."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} зүйл"
+msgstr[1] "{count} зүйлс"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Дахин холбох…"
 
 msgid "File name"
-msgstr ""
+msgstr "Файлын нэр"
 
 msgid "_Cancel"
-msgstr ""
+msgstr "_Цуцлах"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Хавтасны байршил"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Энэ хавтсыг хайх"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Үзэх ба эрэмбэлэх"
 
 msgid "File _name"
-msgstr ""
+msgstr "Файлын _нэр"
 
 msgid "File type"
-msgstr ""
+msgstr "Файлын төрөл"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Options"
 msgstr "Сонголтууд"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Өөр файлын нэр эсвэл хавтас сонгоно уу"
 
 msgid "Folder name"
-msgstr ""
+msgstr "Хавтасны нэр"
 
 msgid "Create"
 msgstr "Үүсгэх"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Хавтас үүсгэж чадсангүй"
 
 msgid "Replace"
-msgstr ""
+msgstr "Солих"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Абсолют зам эсвэл орон нутгийн файлын URI оруулна уу"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Орон нутгийн хавтас эсвэл холбогдсон диск сонгоно уу"
 
 msgid "Loading…"
-msgstr ""
+msgstr "Ачаалж байна…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Хавтас боломжгүй"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Терминалд нээх"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Харагдах зүйл байхгүй"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
 msgstr "Урьдчилан харах"
 
 msgid "Contents"
-msgstr ""
+msgstr "Агуулга"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Уншиж байна…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Урьдчилсан үзүүлбэрийг тоглох"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Энэ медиаг энд тоглуулах боломжгүй."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Байршлыг хуулах"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "Эцэг хавтас нээх"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "Зөвшөөрөл"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Юу ч уншигдахгүй байв"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Файл, аппыг хайх"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Хаана хайх вэ"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Хайлтын хүрээ"
 
 msgid "Load More"
-msgstr ""
+msgstr "Дахин ачаалах"
 
 msgid "Searching…"
-msgstr ""
+msgstr "Хайж байна…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Тэр хайлтыг илгээхэд хэт урт."
 
 msgid "No matches"
-msgstr ""
+msgstr "Тохирох зүйл байхгүй"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Хайлт ажиллаж байхгүй. Эхлүүл uflinux-searchd, эсвэл гарч ороод дахин ор."
 
 msgid "Search took too long to answer. Try again."
 msgstr ""
+"Хайлтын хариу авахад хэт урт хугацаа шаардлагатай болсон. Дахин оролдоно уу."
 
 msgid "The index is being rebuilt. Try again in a moment."
 msgstr ""
+"Индекс дахин бүтээгдэж байна. Хэсэг хугацааны дараа дахин оролдоно уу."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Нэгэн зэрэг харуулахад хэт олон тохиролцоо байна. Хайлтыг нарийсгана уу."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Хайлтын индекс энэ асуултыг үгүйсгэв."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Файлууд"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Шилжүүлгийг цуцлах"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Цаг хугацааны явцад шилжүүлгийн хурд, хамгийн сүүлийнх нь баруун талд"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "Нэр"
 
 msgid "Items left"
-msgstr ""
+msgstr "Үлдсэн зүйлс"
 
 msgid "Time left"
-msgstr ""
+msgstr "Үлдсэн хугацаа"
 
 msgid "From"
-msgstr ""
+msgstr "Эхнээс"
 
 msgid "To"
-msgstr ""
+msgstr "Чиглэл рүү"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Бага дэлгэрэнгүй мэдээлэл"
 
 msgid "More Details"
-msgstr ""
+msgstr "Илүү их дэлгэрэнгүй мэдээлэл"
 
 msgid "Resume"
-msgstr ""
+msgstr "Үргэлжлүүлэх"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "Зогсоолт"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Шилжүүлэх хурд"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Хэмжих хурд…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cбүрэн дууссан"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "Цуцлагдсан"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Хэсэгчлэн дууссан"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Шилжүүлэлт бүтэлгүйтсэн"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Цуцлах…"
 
 msgid "Paused"
-msgstr ""
+msgstr "Зогсоосон"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Бэлтгэж байна…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Зогсоосон · {percent}% cдуусгах"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cдуусгах"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Зогсоосон · {written} бичсэн"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} одоогоор"
 
 msgid "File Operations"
-msgstr ""
+msgstr "Файлын үйлдлүүд"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Бүгдийг зогсоох"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Бүгдийг цуцлах"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Шилжүүлгийн дэлгэрэнгүй мэдээллийг харуулах"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Ухраах нь зогссон"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "Хоосон хавтас"
 
 msgid "Columns"
-msgstr ""
+msgstr "Баганууд"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Сонгосныг сэргээх"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Хогийн савыг хоослох…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Үндсэн цэс"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Энэ цуглуулгыг ачаалахыг эхлүүлж чадсангүй."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Хогийн сав хоосон"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Сүүлийн үеийн файл байхгүй"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Одоогоор юу ч одтой тэмдэглэгдээгүй"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} хүртээмжгүй"
 
 msgid "Could not load this location. Press F5 to retry."
 msgstr ""
+"Энэ байршлыг ачаалахыг эхлүүлж чадсангүй. Дахин оролдохын тулд F5 дарна уу."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Энэ зүйлийг нээхийн өмнө Хогийн саваас сэргээх."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Хажуугийн самбарыг асаах/унтраах (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Бүх табыг харуулах"
 
 msgid "Back"
-msgstr ""
+msgstr "Буцах"
 
 msgid "Forward"
-msgstr ""
+msgstr "Урагш"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Үндсэн цэс"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Харах ба эрэмбэлэх"
 
 msgid "Search files"
-msgstr ""
+msgstr "Файлуудыг хайх"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Хаяг"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Энэ хавтас дахь нэрсийг шүүх"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "Тохирох зүйл байхгүй. Бүх зүйлийг харуулахын тулд хайлтыг цэвэрлэ."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
 msgstr "Гарын шорткат"
 
 msgid "Undo"
-msgstr ""
+msgstr "Устгах"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "Хажуугийн самбар"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Автомат урьдчилсан хараал"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Шинэ хавтас"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "Нуугдмал файлуудыг харуулах"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Зурагны урьдчилсан хараалт"
 
 msgid "New window"
-msgstr ""
+msgstr "Шинэ цонх"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -564,118 +600,122 @@ msgid "Type"
 msgstr "Төрөл"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Өөрчлөгдсөн огноо"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Урвуу дараалал"
 
 msgid "View"
-msgstr ""
+msgstr "Харах"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Аргаар эрэмбэлэх"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Диск гаргагдсан."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Дискийн үйлдэл бүтэлгүйтсэн."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Багц суулгагдсан"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Багцыг арилгахад аюулгүй"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Дахин холбохоос өмнө хугацаа нь өнгөрсөн хуваалцлыг салгана уу."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"Нэвтрэх тохиргоог хадгалах боломжгүй болсон. Удахгүй дахин оролдоно уу."
 
 msgid "Only local files and mounted shares can be dropped."
 msgstr ""
+"Зөвхөн орон нутгийн файлууд болон маунт хийсэн хуваалцалтуудыг устгаж болно."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Устгасан файлуудыг уншиж чадсангүй."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "{name}-ийн төлөө тэмдэглэлийн хавтас арилгагдлаа."
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "{name}-ийг тэмдэглэлийн хавтасанд оруулав."
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} зүйлийг байнгын устгах уу?"
+msgstr[1] "{count} зүйлийг байнгын устгах уу?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Эдгээр зүйлийг Хогны савнаас сэргээж чадахгүй."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Бүрмөсөн устгах"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR архив үүсгэхийн тулд rar команд шаардлагатай."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Энэ хавтас ашиглах боломжгүй."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Терминалыг нээж чадсангүй."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Bluetooth-ээр дамжуулан илгээх…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Эцэг хавтаснууд"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Хаах"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Шинэ хавтас (Ctrl+T)"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Manager"
 msgstr "Файл менежер"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Файл, архив болон сүлжээний хуваалцсан зүйлсийг шалгана уу"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "хавтас;менежер;шалгах;диск;баримт бичиг;архив;"
 
 msgid "New Window"
-msgstr ""
+msgstr "Шинэ цонх"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Миний компьютер"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Сүлжээний хуваалцалтад холбогдох"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Сүлжээний хуваалцалтад холбогдохын тулд локальны тооцооны дансны нууц үгээ "
+"оруулаарай."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Удирдлагатай сүлжээний хуваалцалтаас салгах"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Удирдлагатай сүлжээний хуваалцалтаас салгах."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -684,11 +724,141 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Локаль эзэлхүүнийг аюулгүйгээр унмаунтлаарай"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Локаль эзэлхүүнийг аюулгүйгээр унмаунтлаарай."
 
 
 msgid "Rename"
 msgstr "Сольж нэрлэх"
+
+
+msgid "Save"
+msgstr "Хадгалах"
+
+msgid "Enter Administrator Mode"
+msgstr "Администраторын горимд орох"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Эзэлхүүн"
+
+msgid "Exit"
+msgstr "Гарах"
+
+msgid "Exit Administrator Mode"
+msgstr "Администраторын горимоос гарах"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Администраторын баталгаажуулалт цуцлагдсан эсвэл бүтэлгүйтсэн."
+
+msgid "Absolute path"
+msgstr "Абсолют зам"
+
+msgid "Parent Folder"
+msgstr "Эцэг хавтас"
+
+msgid "Reload"
+msgstr "Дахин ачаалах"
+
+msgid "New File"
+msgstr "Шинэ файл"
+
+msgid "Copy To…"
+msgstr "… руу хуулах"
+
+msgid "Move To…"
+msgstr "… руу шилжүүлэх"
+
+msgid "Save or cancel the current edit first."
+msgstr "Одоогийн засварыг эхлээд хадгалах эсвэл цуцлах."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Администраторын горим нь зөвхөн орон нутгийн хавтсыг дэмждэг."
+
+msgid "Working…"
+msgstr "Ажиллаж байна…"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Энэ хавтанд хамгаалагдсан файлуудыг удирдахын тулд баталгаажуулаарай."
+
+msgid "Administrator Mode"
+msgstr "Администраторын горим"
+
+msgid "Could not complete the operation"
+msgstr "Үйлдлийг дуусгаж чадсангүй"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Администраторын холболт хаагдлаа. Гарч, дахин оролдоно уу."
+
+msgid "Select a file or folder first."
+msgstr "Эхлээд файл эсвэл хавтас сонгоно уу."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} болон түүний бүх агуулгыг бүрмөсөн устгах уу?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Шинэ нэрийг оруулан, бүрэн очих замыг оруулна уу."
+
+msgid "Invalid name or path"
+msgstr "Хүчингүй нэр эсвэл зам"
+
+msgid "Paired tab"
+msgstr "Жуужилсан хавтас"
+
+
+msgid "New Shortcut"
+msgstr "Шинэ товчлуур"
+
+msgid "New Shortcut…"
+msgstr "Шинэ товчлол…"
+
+msgid "Destination folder"
+msgstr "Чиглэлийн хавтас"
+
+msgid "Link Target"
+msgstr "Холбоосын зорилт"
+
+msgid "Paste as Link"
+msgstr "Холбоос болгон наа"
+
+msgid "Open Target Location"
+msgstr "Нээлттэй зорилтын байршил"
+
+msgid "Create Symbolic Link"
+msgstr "Символик холбоос үүсгэх"
+
+msgid "File, folder or web address"
+msgstr "Файл, хавтас эсвэл вэб хаяг"
+
+msgid "Could not create link."
+msgstr "Холбоос үүсгэж чадсангүй."
+
+msgid "The Desktop folder is unavailable."
+msgstr "Десктоп хавтас ашиглах боломжгүй байна."
+
+msgid "Create Desktop Shortcut"
+msgstr "Ажлын хавтангийн товчлуур үүсгэх"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Холбоосын зорилт хүртээмжгүй эсвэл хүчингүй байна."
+
+msgid "Show file extensions"
+msgstr "Файлын өргөтгөлүүдийг харуулах"
+
+msgid "File previews"
+msgstr "Файлын урьдчилсан харагдац"
+
+msgid "Icon size"
+msgstr "Дүрсний хэмжээ"
+
+msgid "Zoom out"
+msgstr "Жижигрүүлэх"
+
+msgid "Zoom in"
+msgstr "Томруулах"
+
+msgid "Reset zoom"
+msgstr "Хэмжээг сэргээх"

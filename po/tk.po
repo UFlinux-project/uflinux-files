@@ -37,140 +37,167 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — faýllary, arhiwleri we tor paýlanyşlaryny gözden geçirmek\n"
+"\n"
+"Ulanylyşy:\n"
+"  uflinux-files [PATH|URL ...]          bir penjire açmak, her ýer üçin bir tab\n"
+"  uflinux-files --sweep-mounts          işlemeýän montajlary we galan faýllary arassalamak\n"
+"  uflinux-files --connect-at-login      giriş wagtynda birikdir diýlip bellenen paýlanyşlary montirlemek\n"
+"  uflinux-files --desktop-icons         eger shell ony çekmeýän bolsa, iş stoluny çek\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts üçin opsiýalar:\n"
+"  --idle-after SECONDS   şeýle hem iň azyndan şunça wagt ulanylmadyk paýlaşylmalary aýyr\n"
+"  --json                 edilenleri bir JSON obýekt hökmünde hasaba ber\n"
+"\n"
+"--connect-at-login üçin opsiýalar:\n"
+"  --json                 edilen synanyşygy bir JSON obýekt hökmünde hasaba ber\n"
+"\n"
+"Beýleki wariantlar:\n"
+"  --new-window           açyk penjireni fokuslamagyň ýerine täze penjire aç\n"
+"  -h, --help             bu teksti görkez\n"
+"  --version              wersiýany çap et\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Desktop sessiýa şinasy elýeterli däl. Täzeden giriň."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Desktop autentifikasiýa agenti elýeterli däl. UFlinux Desktopyň "
+"işleýändigine göz ýetiriň we täzeden synanyşyň."
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
+"Başga bir tor amaly dowam edýär. Azajyk wagtdan soň täzeden synanyşyň."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} eýýäm montirlenen. Ilki ony aýyryp goýuň."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Ol paýlaşylýan resurs birikdirilmedik."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} aýrylan."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} henizem montirlenen, sebäbi ulanylýar."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Ol paýlaşylýan resurs indi sanawda ýok."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} eýýäm birikdirilen."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} montirlenen, ýöne ol ýerde hiç zat jogap bermeýär, şonuň üçin ilki "
+"ony arassalaň."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} hiç wagt ýatlanmadyk parola talap edýär."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} desktop autentifikasiýasyny talap edýär. Tor arkaly täzeden "
+"birikdiriň."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} henizem birikdirilen. Ilki ony aýyr."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Paýlaşylýan ýer henizem oturdylan."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} indi sanawda ýok."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
+msgstr "Serwer papkasyny okap bolmaýar. Salgy, login we ygtyýarlyklary barla."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} oturdylan, ýöne jogap bermeýär."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} oturulmady."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Serwer parolyny taýýarlap bolmady."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Parol gerek."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Goldanmaýan autentifikasiýa usuly."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} birikdirilen."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Klipbord faýllaryny okap bolmady."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Okyjyny başlap bolmaýar."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Diňe okamak"
 
 msgid "Format…"
-msgstr ""
+msgstr "Format…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Birikdirmek"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Ileri tutulýan papkalary"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Serwer bilen birikmek…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "Şebeke"
 
 msgid "Storage"
-msgstr ""
+msgstr "Saklaýyş"
 
 msgid "Disconnect"
 msgstr "Aýyr"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Täzeden birikdir"
 
 msgid "Forget"
-msgstr ""
+msgstr "Ýatdan çykar"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "Papkadaky faýly diňe göçürip alýan faýlyňyz has täze bolsa çalşyryň."
 
 msgid "Server type"
-msgstr ""
+msgstr "Serwer görnüşi"
 
 msgid "Password"
 msgstr "Parol"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Howpsuz birikmäni ulanyň"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Bu paroly ýatda saklaň"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -184,217 +211,222 @@ msgid "Connect to Server"
 msgstr "Gullukçiýa Baglan"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Birikilýär… Çagyrylanda ýerli hasabyňyzyň parolyny giriziň."
 
 msgid "Connecting…"
 msgstr "Birleşýär…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Birikme işçisi togtady. Täzeden synanyşyň."
 
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Aýyrmak"
 
 msgid "Eject"
-msgstr ""
+msgstr "Çykarmak"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Häsiýetler"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disks açylyp bilinmedi."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Disk üýtgedildi ýa-da indi elýeterli däl."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Bu disk beýleki diskler bilen energiýany paýlaşýar. Onuň tomalaryny aýratyn "
+"aýyr."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "Bu diski çykaryp bolmaýar. Onuň tomalaryny aýratyn aýyr."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Tom aýrylyp bilinmedi."
 
 msgid "Open With"
-msgstr ""
+msgstr "Açmak üçin"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Bu faýl üçin hiç hili programma hasaba alnan däl."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Ýapşyryjak zat ýok."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "At gerek."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} zat"
+msgstr[1] "{count} zatlar"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Täzeden birikdir…"
 
 msgid "File name"
-msgstr ""
+msgstr "Faýlyň ady"
 
 msgid "_Cancel"
-msgstr ""
+msgstr "_Ýatyrmak"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Papkanyň ýerleşişi"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Şu papkada gözlemek"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Görkezmek we tertipleşdirmek"
 
 msgid "File _name"
-msgstr ""
+msgstr "Faýlyň _adyny"
 
 msgid "File type"
-msgstr ""
+msgstr "Faýl görnüşi"
 
 msgid "Options"
 msgstr "Sazlamalar"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Başga faýl adyny ýa-da papkany saýlaň"
 
 msgid "Folder name"
-msgstr ""
+msgstr "Papka ady"
 
 msgid "Create"
 msgstr "Döret"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Papka döredilip bilinmedi"
 
 msgid "Replace"
-msgstr ""
+msgstr "Çalyşmak"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Absolýut ýoly ýa-da lokal faýl URI-sini giriziň"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Ýerli papka ýa-da birikdirilen disk saýla"
 
 msgid "Loading…"
 msgstr "Ýüklenýär…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Papka elýeterli däl"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Terminalda aç"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Görünýän elementler ýok"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
 msgstr "Ön Namaýyş"
 
 msgid "Contents"
-msgstr ""
+msgstr "Mazmun"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Okalýar…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Deslapky görkezilişi oýna"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Bu media bu ýerde oýnalyp bilinmez."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Ýerleşişi köçüri"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "Ene papkany aç"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "Ejaza"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Hiç zat okalyp bilinmedi"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Faýllary we programmalary gözle"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Nirede gözlemeli"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Gözleg gerimi"
 
 msgid "Load More"
-msgstr ""
+msgstr "Has köp ýükle"
 
 msgid "Searching…"
-msgstr ""
+msgstr "Gözleýär…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Şol gözleg ibermek üçin gaty uzyn."
 
 msgid "No matches"
-msgstr ""
+msgstr "Laýyk netije ýok"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Gözleg işlemeýär. uflinux-searchd başla, ýa-da ulanyjy hasabatyndan çykyp, "
+"ýene gir."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Gözleg jogap bermek üçin gaty köp wagt aldy. Täzeden synanyş."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Indeks täzeden gurulýar. Birazdan täzeden synanyş."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Bir wagtyň özünde görkezmek üçin laýyk netijeler gaty köp. Gözlegi daraldy."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Gözleg indeksi bu soragy ret etdi."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Faýllar"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Geçirişi ýatyry"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Wagt boýunça geçiriş tizligi, iň täzesi sag tarapda"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "Ad"
 
 msgid "Items left"
-msgstr ""
+msgstr "Galan maddalar"
 
 msgid "Time left"
-msgstr ""
+msgstr "Galan wagt"
 
 msgid "From"
-msgstr ""
+msgstr "Başlangyç"
 
 msgid "To"
-msgstr ""
+msgstr "Ahyrky nokat"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Azajyk maglumat"
 
 msgid "More Details"
-msgstr ""
+msgstr "Köp maglumat"
 
 msgid "Resume"
 msgstr "Dowam etdiriň"
@@ -403,153 +435,154 @@ msgid "Pause"
 msgstr "Gatnaş"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Geçiriş tizligi"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Ölçeýiş tizligi…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% ctamamlandy"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "Ýatyryldy"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Bölekleýin tamamlandy"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Geçiriş şowsuz boldy"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Ýatyrmak…"
 
 msgid "Paused"
-msgstr ""
+msgstr "Duraldyryldy"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Taýýarlanýar…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Duraldyryldy · {percent}% ctamamlandy"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% ctamamlandy"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Duraldyryldy · {written} ýazyldy"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} şu wagta çenli"
 
 msgid "File Operations"
-msgstr ""
+msgstr "Faýl amallary"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Hemmesini duraldyr"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Hemmesini ýatyr"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Geçiriş jikme-jikliklerini görkez"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Yzyna gaýtarmak bes edildi"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "Boş papka"
 
 msgid "Columns"
-msgstr ""
+msgstr "Sütünler"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Saýlananlary dikelt"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Zibil gutusyny boşat…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Esasy menýu"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Bu ýygyndyny ýüklemegi başlap bilmedik."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Zibil gutusy boş"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Soňky faýllar ýok"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Entek hiç zat ýyldyzlanmady"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} elýeterli däl"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "Bu ýeri ýüklemek mümkin boldy. Täzeden synanyşmak üçin F5 basyň."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Bu elementi açmazdan ozal Zibil gutusyndan dikelt."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Gapdal paneli açmak/ýapmak (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Ähli tablary görkez"
 
 msgid "Back"
 msgstr "Yza"
 
 msgid "Forward"
-msgstr ""
+msgstr "Öňe geçir"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Esasy menýu"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Görkeziş we tertipleme"
 
 msgid "Search files"
-msgstr ""
+msgstr "Faýllary gözlemek"
 
 msgid "Address"
-msgstr ""
+msgstr "Salgy"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Bu papkadaky atlary süzmek"
 
 msgid "No matches. Clear the search to show all items."
 msgstr ""
+"Laýyk gelýän zat ýok. Ähli elementleri görkezmek üçin gözlegi arassala."
 
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Klawiatura gysga ýollary"
 
 msgid "Undo"
 msgstr "Yza gaýtaryň"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "Gapdal panel"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Awtomatik deslapky görnüş"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Täze papka"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "Gizlenen faýllary görkez"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Suratlaryň deslapky görnüşleri"
 
 msgid "New window"
-msgstr ""
+msgstr "Täze penjire"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -560,118 +593,118 @@ msgid "Type"
 msgstr "Hil"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Üýtgedilen senesi"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "ters tertip"
 
 msgid "View"
-msgstr ""
+msgstr "Görkez"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sortla"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Disk çykaryldy."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Diskiň işlemegi şowsuz boldy."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Montirlenen tom"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Aýyrmaga howpsuz tom"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Täzelenmedik paýlaşmany täzeden birikdirmezden ozal aýyr."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "Giriş saýlawyny saklap bolmady. Azajyk wagtdan soň gaýtadan synanyş."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "Diňe lokal faýllar we montirlenen paýlaşmalar aýrylyp bilner."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Aýrylan faýllary okap bolmady."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "{name} üçin bokmak aýryldy"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "{name} bokmaça goşuldy"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} elementi hemişelik ýok etmek isleýärsiňizmi?"
+msgstr[1] "{count} elementi hemişelik ýok etmek isleýärsiňizmi?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Bu zatlar Çöp kutusyndan dikeldilip bilinmez."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Hemişelik ýok et"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR arhiwlerini döretmek üçin rar buýrugy zerur."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Bu papka elýeterli däl."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Terminal açylyp bilinmedi."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Bluetooth arkaly iber…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Ene papkalary"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Ýap"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Täze tab (Ctrl+T)"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Manager"
 msgstr "Faýl Müdiri"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Faýllary, arhiwleri we tor paýlanyşlary gözläň"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "papka;menedžer;gözlemek;disk;resminama;arhiw;"
 
 msgid "New Window"
-msgstr ""
+msgstr "Täze penjire"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Meniň kompýuterim"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Tor paýlanyşyna birik"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "Tor paýlanyşyna birikmek üçin ýerli hasabyňyzyň parolyny giriziň."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Dolandyrylýan tor paýlanyşyny aýyr"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Dolandyrylýan tor paýlanyşyny aýyr."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -680,10 +713,10 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Ýerli tomu howpsuz aýyryň"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Ýerli tomu howpsuz aýyryň."
 
 
 msgid "Rename"
@@ -691,3 +724,130 @@ msgstr "Adyuny Ewez et"
 
 msgid "Save"
 msgstr "Ýatda sakla"
+
+
+msgid "Enter Administrator Mode"
+msgstr "Administrator režimine geçiň"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Tom"
+
+msgid "Administrator Mode"
+msgstr "Administrator režimi"
+
+msgid "Exit"
+msgstr "Çyk"
+
+msgid "Exit Administrator Mode"
+msgstr "Administrator režiminden çyk"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Administrator autentifikasiýasy ýatyryldy ýa-da şowsuz boldy."
+
+msgid "Absolute path"
+msgstr "Absolýut ýol"
+
+msgid "Parent Folder"
+msgstr "Ene papka"
+
+msgid "Reload"
+msgstr "Täzeden ýükle"
+
+msgid "New File"
+msgstr "Täze faýl"
+
+msgid "Copy To…"
+msgstr "…-e köpüri"
+
+msgid "Move To…"
+msgstr "…-e geç"
+
+msgid "Save or cancel the current edit first."
+msgstr "Ilki häzirki düzedişleri sakla ýa-da ýatyr."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Administrator režimi diňe lokal papkalary goldaýar."
+
+msgid "Working…"
+msgstr "Işleýär…"
+
+msgid "Could not complete the operation"
+msgstr "Amaly tamamlap bolmady"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Administrator birikmesi ýapyldy. Çyk we täzeden synanyş."
+
+msgid "Select a file or folder first."
+msgstr "Ilki faýl ýa-da papka saýla."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} we onuň ähli mazmunyny hemişelik ýok etmek isleýärsiňmi?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Täze ady hem goşup, doly barýan ýoluny gir."
+
+msgid "Invalid name or path"
+msgstr "Nädogry at ýa-da ýol"
+
+msgid "Paired tab"
+msgstr "Jübütlenen tab"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Bu tabda goragly faýllary dolandyrmak üçin autentifikasiýa geçiň."
+
+
+msgid "Destination folder"
+msgstr "Barýan papka"
+
+msgid "Link Target"
+msgstr "Baglanyşyk nyşany"
+
+msgid "New Shortcut"
+msgstr "Täze gysga ýol"
+
+msgid "New Shortcut…"
+msgstr "Täze gysga ýol…"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Desktop papkasy elýeterli däl."
+
+msgid "File, folder or web address"
+msgstr "Faýl, papka ýa-da web salgy"
+
+msgid "Could not create link."
+msgstr "Baglanyşyk döredilip bilinmedi."
+
+msgid "Create Symbolic Link"
+msgstr "Simwolik baglanyşyk döret"
+
+msgid "Open Target Location"
+msgstr "Açyk Nyşanyň Ýerleşişi"
+
+msgid "Paste as Link"
+msgstr "Saglyk baglanyşygy hökmünde ýapışdyr"
+
+msgid "Create Desktop Shortcut"
+msgstr "Desktopyň gysga ýoly döret"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Baglanyşyk nyşany elýeterli däl ýa-da nädogry."
+
+msgid "Show file extensions"
+msgstr "Faýl giňeltmelerini görkez"
+
+msgid "File previews"
+msgstr "Faýllaryň deslapky görnüşi"
+
+msgid "Icon size"
+msgstr "Nyşan ölçegi"
+
+msgid "Zoom out"
+msgstr "Kiçelt"
+
+msgid "Zoom in"
+msgstr "Ulalt"
+
+msgid "Reset zoom"
+msgstr "Ölçegi dikelt"

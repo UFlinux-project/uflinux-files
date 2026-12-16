@@ -24,31 +24,7 @@ fn owned_directory(path: &Path) -> bool {
     fs::symlink_metadata(path).is_ok_and(|m| m.is_dir() && m.uid() == paths::uid())
 }
 
-pub fn roots() -> Vec<(PathBuf, Option<PathBuf>)> {
-    let mut roots = vec![(paths::trash_dir(), None)];
-    if let Ok(mounts) = fs::read_to_string("/proc/self/mountinfo") {
-        for line in mounts.lines() {
-            let Some(raw) = line.split_whitespace().nth(4) else {
-                continue;
-            };
-            let mount = PathBuf::from(
-                raw.replace("\\040", " ")
-                    .replace("\\011", "\t")
-                    .replace("\\134", "\\"),
-            );
-            let uid = paths::uid();
-            for root in [
-                mount.join(format!(".Trash-{uid}")),
-                mount.join(".Trash").join(uid.to_string()),
-            ] {
-                if owned_directory(&root) && !roots.iter().any(|(held, _)| *held == root) {
-                    roots.push((root, Some(mount.clone())));
-                }
-            }
-        }
-    }
-    roots
-}
+pub use paths::trash_roots as roots;
 
 fn parse(root: &Path, mount: Option<&Path>, info: PathBuf) -> Option<Item> {
     let name = info.file_name()?.to_str()?.strip_suffix(".trashinfo")?;

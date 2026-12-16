@@ -125,8 +125,11 @@ pub struct Preferences {
     pub sort: SortKey,
     pub sorts: HashMap<String, SortKey>,
     pub show_hidden: bool,
+    pub show_extensions: bool,
+    /// Step indices for grid, list and Miller columns respectively.
+    pub zoom_steps: [u8; 3],
     pub show_toolbar: bool,
-    /// Show a picture of a picture instead of a generic icon.
+    /// Request thumbnails for local images, videos, audio and documents.
     ///
     /// On by default, and switchable, because reading a folder of camera JPEGs is
     /// the one thing in a file manager that costs a low-end machine real work.
@@ -182,6 +185,8 @@ impl Default for Preferences {
             sort: SortKey::default(),
             sorts: HashMap::new(),
             show_hidden: false,
+            show_extensions: false,
+            zoom_steps: [2, 0, 1],
             show_toolbar: true,
             thumbnails: true,
             automatic_preview: false,

@@ -37,521 +37,547 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — فایلونه، آرشیفونه او د شبکې شریکې فولډرونه وګورئ\n"
+"\n"
+"کارول:\n"
+"  uflinux-files [PATH|URL ...]          یو کړکۍ پرانیزئ، هر ځای لپاره یو ټاب\n"
+"  uflinux-files --sweep-mounts          مړې ماونټونه او پاتې فایلونه پاک کړئ\n"
+"  uflinux-files --connect-at-login      هغه شریکې فولډرونه چې د ننوتلو پر مهال «connect» نښه شوي، ماونټ کړئ\n"
+"  uflinux-files --desktop-icons         ډیسکټاپ رسم کړه، که هېڅ شیل یې نه رسموي\n"
+"  uflinux-files --version\n"
+"\n"
+"د --sweep-mounts انتخابونه:\n"
+"  --idle-after SECONDS   همدارنګه هغه شریکې برخې جلا کړه چې لږ تر لږه دومره موده نه دي کارول شوې\n"
+"  --json                 هغه څه چې ترسره شوي، د یو JSON آبجکټ په توګه راپور کړه\n"
+"\n"
+"د --connect-at-login انتخابونه:\n"
+"  --json                 هغه څه راپور کړه چې هڅه وشوه، د یو JSON object په توګه\n"
+"\n"
+"نور انتخابونه:\n"
+"  --new-window           د یوې خلاصې کړکۍ پر فوکس کولو بدله، یوه نوې کړکۍ پرانیزه\n"
+"  -h, --help             دا متن وښایه\n"
+"  --version              نسخه چاپ کړه\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "د ډیسکټاپ سیشن بس نه شته. بیا ننوځه."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"د ډیسکټاپ د تصدیق ایجنټ نه شته. وګوره چې UFlinux ډیسکټاپ روان دی او بیا هڅه "
+"وکړه."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "بله شبکه‌ایزه عملیه روانه ده. ژر بیا هڅه وکړه."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} لا دمخه ماونټ شوی دی. لومړی یې جلا کړه."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "هغه شیر نه دی وصل شوی."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} جلا شوی دی."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} لا هم ماونټ دی ځکه چې کارول کیږي."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "هغه شیر نور په لیست کې نه دی."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} لا دمخه وصل و."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
+msgstr "{share} ماونټ دی خو هلته هیڅ څه ځواب نه ورکوي، نو لومړی یې پاک کړه."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} ته داسې پاسورډ ته اړتیا ده چې هیڅکله یاد نه شوی."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} ته د ډیسکټاپ تصدیق ته اړتیا ده. له شبکې څخه بیا وصل شه."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} لا هم وصل دی. لومړی یې جلا کړه."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "شریک شوی حجم لا هم ماونټ شوی دی."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} نور په لیست کې نه دی."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
+msgstr "د سرور فولډر نشي لوستل کېدای. پته، لاګین او اجازې وګوره."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} ماونټ شوی خو ځواب نه ورکوي."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} ماونټ نه شو."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "د سرور پاسورډ چمتو کول نشو کېدای."
 
 msgid "A password is required."
-msgstr ""
+msgstr "پاسورډ ته اړتیا ده."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "د تصدیق نه ملاتړېدونکې طریقه."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} وصل دی."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "د کلپبورډ فایلونه نشي لوستل کېدای."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "ریډر نشي پیلول کېدای."
 
 msgid "Read-only"
 msgstr "يواز-لوستی"
 
 msgid "Format…"
-msgstr ""
+msgstr "فارمټ…"
 
 msgid "Mount"
-msgstr ""
+msgstr "نصب کړه"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "غوره فولډرونه"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "له سرور سره ونښلوه…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "ځال"
 
 msgid "Storage"
-msgstr ""
+msgstr "ذخیره"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "قطع کړه"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "بیا ونښلوه"
 
 msgid "Forget"
-msgstr ""
+msgstr "هېر کړه"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"په فولډر کې فایل یوازې هغه وخت بدل کړه چې هغه چې ته یې کاپي کوې نوی وي."
 
 msgid "Server type"
-msgstr ""
+msgstr "د سرور ډول"
 
 msgid "Password"
-msgstr ""
+msgstr "پاسورډ"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "خوندي اړیکه وکاروه"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "دا پاسورډ په یاد وساته"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "بندول"
 
 msgid "Connect"
-msgstr ""
+msgstr "نښلول"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect to Server"
 msgstr "پالنګر سره نښلېدل"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "نښلېدل… کله چې وغوښتل شي، خپل د محلي حساب پاسورډ دننه کړه."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "نښلول…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "د اړیکې کارکوونکی ودرېد. بیا هڅه وکړه."
 
 msgid "Format"
-msgstr ""
+msgstr "فارمټ"
 
 msgid "Unmount"
-msgstr ""
+msgstr "انماونټ"
 
 msgid "Eject"
-msgstr ""
+msgstr "ایجکټ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "ځانتياوې"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "د GNOME ډیسکونه نشو پرانیستل کېدای."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "ډرایو بدله شوې ده یا نوره شتون نلري."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"دا ډرایو له نورو ډرایوونو سره بریښنا شریکوي. د هغې والیومونه جلا انماونټ "
+"کړئ."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "دا ډرایو نشي ایجکټ کېدای. د هغې والیومونه جلا انماونټ کړئ."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "والیوم نشو انماونټ کېدای."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "پرانيستل پر"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "د دې فایل لپاره هیڅ اپلیکیشن ثبت نه دی شوی."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "د چسپولو لپاره هیڅ شی نشته."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "یو نوم ته اړتیا ده."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} توکی"
+msgstr[1] "{count} توکي"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "بیا ونښلوه…"
 
 msgid "File name"
-msgstr ""
+msgstr "د فایل نوم"
 
 msgid "_Cancel"
-msgstr ""
+msgstr "_لغوه کړه"
 
 msgid "Folder location"
-msgstr ""
+msgstr "د فولډر موقعیت"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "په دې فولډر کې لټون وکړه"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "وګوره او ترتیب کړه"
 
 msgid "File _name"
-msgstr ""
+msgstr "د فایل _نوم"
 
 msgid "File type"
-msgstr ""
+msgstr "د فایل ډول"
 
 msgid "Options"
-msgstr ""
+msgstr "انتخابونه"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "بل د فایل نوم یا فولډر غوره کړه"
 
 msgid "Folder name"
-msgstr ""
+msgstr "د فولډر نوم"
 
 msgid "Create"
 msgstr "جوړول"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "نشو کولی فولډر جوړ کړو"
 
 msgid "Replace"
-msgstr ""
+msgstr "بدل کړه"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "یو مطلق لار یا د محلي فایل URI دننه کړئ"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "یو محلي فولډر یا نښلول شوی ډرایو غوره کړئ"
 
 msgid "Loading…"
-msgstr ""
+msgstr "ډاونلوډ کېږي…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "فولډر شتون نلري"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "په ټرمینل کې خلاص کړئ"
 
 msgid "No visible items"
-msgstr ""
+msgstr "هیڅ لیدل کېدونکي توکي نشته"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
 msgstr "مخکوت"
 
 msgid "Contents"
-msgstr ""
+msgstr "منځپانګه"
 
 msgid "Reading…"
-msgstr ""
+msgstr "لوستل…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "مخکتنه وګرځوئ"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "دا رسنیز مواد دلته نشي لوبول کېدای."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "موقعیت کاپي کړئ"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "مور فولډر خلاص کړئ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "پرېښلې"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "هیڅ شی نشو لوستل کېدای"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "فایلونه او اپلیکیشنونه وپلټئ"
 
 msgid "Where to look"
-msgstr ""
+msgstr "چېرته وګورئ"
 
 msgid "Search scope"
-msgstr ""
+msgstr "د لټون ساحه"
 
 msgid "Load More"
-msgstr ""
+msgstr "نور بار کړئ"
 
 msgid "Searching…"
-msgstr ""
+msgstr "لټون کېږي…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "هغه لټون دومره اوږد دی چې نشي لېږل کېدای."
 
 msgid "No matches"
-msgstr ""
+msgstr "هیڅ سمون نشته"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"لټون نه روان دی. پیل کړئ uflinux-searchd، یا له حساب څخه ووځئ او بیا ننوځئ."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "د لټون ځواب ته رسېدل ډېر وخت ونیو. بیا هڅه وکړئ."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "انډیکس بیا جوړېږي. لږ وروسته بیا هڅه وکړئ."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "دومره ډېرې سمونې شته چې په یو وخت کې نشي ښودل کېدای. لټون محدود کړئ."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "د لټون انډیکس دا پوښتنه رد کړه."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "دوتنې"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "لېږد لغوه کړئ"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "د وخت په تېرېدو سره د لېږد سرعت، تر ټولو نوی په ښي اړخ کې"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "نوم"
 
 msgid "Items left"
-msgstr ""
+msgstr "پاتې شوي توکي"
 
 msgid "Time left"
-msgstr ""
+msgstr "پاتې وخت"
 
 msgid "From"
-msgstr ""
+msgstr "له"
 
 msgid "To"
-msgstr ""
+msgstr "ته"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "لږ تفصیلات"
 
 msgid "More Details"
-msgstr ""
+msgstr "ډېر تفصیلات"
 
 msgid "Resume"
-msgstr ""
+msgstr "بیا دوام ورکړئ"
 
 msgid "Pause"
-msgstr ""
+msgstr "ودرول"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "د لېږد سرعت"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "د سرعت اندازه کول…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cبشپړ"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "لغوه شو"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "جزوي بشپړ"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "لېږد ناکام شو"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "لغوه کول…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "ځنډېدلی"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "چمتو کول…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "ودرول شو · {percent}% cبشپړ"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cبشپړ"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "ودرول شو · {written} لیکل شو"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} تر دې دمه"
 
 msgid "File Operations"
-msgstr ""
+msgstr "د فایل عملیات"
 
 msgid "Pause All"
-msgstr ""
+msgstr "ټول ودروه"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "ټول لغوه کړه"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "د لېږد تفصیلات وښایه"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "بیرته اخیستنه ودرول شوه"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "خالي فولډر"
 
 msgid "Columns"
-msgstr ""
+msgstr "کالمونه"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "ټاکل شوي بیا رغوي"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "خالي کثافات…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "اصلي مینو"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "نشو کولی دا ټولګه بار کړم."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "کثافات خالي دي"
 
 msgid "No recent files"
-msgstr ""
+msgstr "هېڅ وروستي فایلونه نشته"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "تر اوسه هېڅ شی ستوری نه دی شوی"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} نه شته"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "نشو کولی دا ځای بار کړم. د بیا هڅې لپاره F5 فشار کړئ."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "دا توکی له کثافاتو څخه بیرته راوګرځوه، مخکې له دې چې یې پرانیزې."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "د اړخي مینو بدلون (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "ټول ټبونه وښایه"
 
 msgid "Back"
-msgstr ""
+msgstr "شاته"
 
 msgid "Forward"
-msgstr ""
+msgstr "مخکې"
 
 msgid "Main menu"
-msgstr ""
+msgstr "اصلي مینو"
 
 msgid "View and sort"
-msgstr ""
+msgstr "وګوره او ترتیب کړه"
 
 msgid "Search files"
-msgstr ""
+msgstr "فایلونه وپلټه"
 
 msgid "Address"
-msgstr ""
+msgstr "پته"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "په دې فولډر کې نومونه فلټر کړه"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "هیڅ سمون نشته. لټون پاک کړه تر څو ټول توکي وښایه."
 
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "د کیبورډ لنډې لارې"
 
 msgid "Undo"
-msgstr ""
+msgstr "بېرته واخله"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "د اړخ بار"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "اتوماتیک مخکتنه"
 
 msgid "New Folder"
-msgstr ""
+msgstr "نوی فولډر"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "پټ فایلونه وښایه"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "د انځورونو مخکتنې"
 
 msgid "New window"
-msgstr ""
+msgstr "نوی کړکۍ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -562,118 +588,118 @@ msgid "Type"
 msgstr "ډول"
 
 msgid "Date modified"
-msgstr ""
+msgstr "د بدلون نېټه"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "برعکس ترتیب"
 
 msgid "View"
-msgstr ""
+msgstr "وګوره"
 
 msgid "Sort By"
-msgstr ""
+msgstr "د ترتیب له مخې"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "ډرایو ویستل شو."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "د ډرایو عملیه ناکامه شوه."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "حجم نصب شوی"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "حجم د لرې کولو وړ دی"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "مخکې له بیا نښلولو، زوړ شریک جلا کړئ."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "د ننوتلو ترجیح نشوه خوندي کېدای. ژر بیا هڅه وکړئ."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "یوازې محلي فایلونه او نصب شوي شریکان د لرې کولو وړ دي."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "د لرې شوو فایلونو لوستل نشو کولای."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "بوکمارک د {name} لپاره لرې شو"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "د {name} په توګه بوکمارک شوی"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "آیا غواړئ {count} توکی په تلپاتې ډول حذف کړئ؟"
+msgstr[1] "آیا غواړئ {count} توکي په تلپاتې ډول حذف کړئ؟"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "دا توکي له کثافاتو څخه بیرته نشي راګرځول کېدای."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "په تلپاتې ډول حذف کړئ"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "د RAR آرشیفونو جوړولو لپاره د rar کمانډ ته اړتیا ده."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "دا فولډر نه شته."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "نشو کولای چې ټرمینل پرانیزم."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "د Bluetooth له لارې ولېږه…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "مور فولډرونه"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "رد کړه"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "نوی ټب (Ctrl+T)"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Manager"
 msgstr "دوتنه سمبالګر"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "فایلونه، آرشیفونه او د شبکې شریکې فولډرونه وګورئ"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "فولډر؛مدیر؛کتنه؛ډیسک؛سند؛آرشیف؛;"
 
 msgid "New Window"
-msgstr ""
+msgstr "نوی کړکۍ"
 
 msgid "My Computer"
-msgstr ""
+msgstr "زما کمپیوټر"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "له شبکې شریک فولډر سره ونښلئ"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "د شبکې شریک فولډر سره د نښلولو لپاره خپل محلي حساب پټنوم داخل کړئ."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "یو مدیر شوی د شبکې شریک فولډر جلا کړئ"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "یو مدیر شوی د شبکې شریک فولډر جلا کړئ."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -682,11 +708,141 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "یو محلي حجم په خوندي ډول انماونټ کړئ"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "یو محلي حجم په خوندي ډول انماونټ کړئ."
 
 
 msgid "Rename"
 msgstr "بيانومول"
+
+
+msgid "Save"
+msgstr "خوندي کړه"
+
+msgid "Enter Administrator Mode"
+msgstr "د ادمین حالت ته ننوځئ"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} والیوم"
+
+msgid "Administrator Mode"
+msgstr "د ادمین حالت"
+
+msgid "Exit"
+msgstr "ووځه"
+
+msgid "Exit Administrator Mode"
+msgstr "له ادمین حالت څخه ووځه"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "د ادمین تصدیق لغوه شو یا ناکام شو."
+
+msgid "Absolute path"
+msgstr "مطلق لار"
+
+msgid "Parent Folder"
+msgstr "مور فولډر"
+
+msgid "Reload"
+msgstr "بیا بار کړه"
+
+msgid "New File"
+msgstr "نوی فایل"
+
+msgid "Copy To…"
+msgstr "دې ته کاپي کړه…"
+
+msgid "Move To…"
+msgstr "د ... ته لاړ شه…"
+
+msgid "Save or cancel the current edit first."
+msgstr "لومړی اوسنی سمون خوندي کړئ یا لغوه یې کړئ."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "د مدیر حالت یوازې محلي فولډرونه ملاتړ کوي."
+
+msgid "Working…"
+msgstr "کار روان دی…"
+
+msgid "Could not complete the operation"
+msgstr "عملیه نشوه بشپړولی"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "د مدیر اړیکه وتړل شوه. ووځئ او بیا هڅه وکړئ."
+
+msgid "Select a file or folder first."
+msgstr "لومړی یو فایل یا فولډر غوره کړئ."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} او ټول منځپانګې یې په تلپاتې ډول حذف کړئ؟"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "بشپړ د منزل لار ولیکئ، په شمول د نوي نوم."
+
+msgid "Invalid name or path"
+msgstr "نامعتبر نوم یا لار"
+
+msgid "Paired tab"
+msgstr "جوړه شوی ټب"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "په دې ټب کې د ساتل شوو فایلونو د مدیریت لپاره تصدیق وکړئ."
+
+
+msgid "Link Target"
+msgstr "د لینک هدف"
+
+msgid "New Shortcut"
+msgstr "نوی لنډلاره"
+
+msgid "Destination folder"
+msgstr "د مقصد فولډر"
+
+msgid "New Shortcut…"
+msgstr "نوی شارټکټ…"
+
+msgid "Create Symbolic Link"
+msgstr "سمبولیک لینک جوړ کړه"
+
+msgid "Open Target Location"
+msgstr "د هدف موقعیت خلاص کړه"
+
+msgid "Could not create link."
+msgstr "نشو کولی لینک جوړ کړم."
+
+msgid "Paste as Link"
+msgstr "د لینک په توګه نصب کړه"
+
+msgid "File, folder or web address"
+msgstr "فایل، فولډر یا وېب پته"
+
+msgid "The link target is unavailable or invalid."
+msgstr "د لینک هدف نه شته یا نامعتبر دی."
+
+msgid "The Desktop folder is unavailable."
+msgstr "د ډیسکټاپ فولډر شتون نلري."
+
+msgid "Create Desktop Shortcut"
+msgstr "د ډیسکټاپ لنډلاره جوړه کړه"
+
+msgid "Show file extensions"
+msgstr "د دوتنو شاتړي ښکاره کول"
+
+msgid "File previews"
+msgstr "د دوتنو مخکتنه"
+
+msgid "Icon size"
+msgstr "د انځورن کچه"
+
+msgid "Zoom out"
+msgstr "کوچنی کول"
+
+msgid "Zoom in"
+msgstr "لوی کول"
+
+msgid "Reset zoom"
+msgstr "اصلي کچې ته ستنېدل"

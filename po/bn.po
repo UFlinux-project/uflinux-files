@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — ফাইল, আর্কাইভ এবং নেটওয়ার্ক শেয়ার ব্রাউজ করুন\n"
+"\n"
+"ব্যবহার:\n"
+"  uflinux-files [PATH|URL ...]          একটি উইন্ডো খুলুন, প্রতিটি অবস্থানের জন্য একটি ট্যাব\n"
+"  uflinux-files --sweep-mounts          মৃত মাউন্ট এবং অবশিষ্ট ফাইল পরিষ্কার করুন\n"
+"  uflinux-files --connect-at-login      লগইনের সময় connect চিহ্নিত শেয়ারগুলো মাউন্ট করুন\n"
+"  uflinux-files --desktop-icons         ডেস্কটপ আঁকুন, যদি কোনো শেল এটি না আঁকে\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts — অপশনসমূহ:\n"
+"  --idle-after SECONDS   অন্তত এতক্ষণ ধরে ব্যবহৃত না হওয়া শেয়ারগুলিও ডিট্যাচ করুন\n"
+"  --json                 যা করা হয়েছে তা একটি JSON অবজেক্ট হিসেবে রিপোর্ট করুন\n"
+"\n"
+"--connect-at-login — অপশনসমূহ:\n"
+"  --json                 যা চেষ্টা করা হয়েছে তা একটি JSON অবজেক্ট হিসেবে রিপোর্ট করুন\n"
+"\n"
+"অন্যান্য বিকল্প:\n"
+"  --new-window           ইতিমধ্যে খোলা একটি উইন্ডোতে ফোকাস করার পরিবর্তে নতুন একটি উইন্ডো খুলুন\n"
+"  -h, --help             এই টেক্সটটি দেখান\n"
+"  --version              সংস্করণটি প্রিন্ট করুন\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "ডেস্কটপ সেশন বাসটি অনুপলব্ধ। আবার লগ ইন করুন।"
@@ -785,3 +805,58 @@ msgstr "অবৈধ নাম বা পথ"
 
 msgid "Paired tab"
 msgstr "জোড়া ট্যাব"
+
+
+msgid "Link Target"
+msgstr "লিঙ্ক টার্গেট"
+
+msgid "New Shortcut"
+msgstr "নতুন শর্টকাট"
+
+msgid "New Shortcut…"
+msgstr "নতুন শর্টকাট…"
+
+msgid "Destination folder"
+msgstr "গন্তব্য ফোল্ডার"
+
+msgid "Open Target Location"
+msgstr "ওপেন টার্গেট অবস্থান"
+
+msgid "Could not create link."
+msgstr "লিঙ্ক তৈরি করা যায়নি।"
+
+msgid "Paste as Link"
+msgstr "লিংক হিসেবে পেস্ট করুন"
+
+msgid "Create Symbolic Link"
+msgstr "সিম্বলিক লিঙ্ক তৈরি করুন"
+
+msgid "File, folder or web address"
+msgstr "ফাইল, ফোল্ডার বা ওয়েব ঠিকানা"
+
+msgid "The Desktop folder is unavailable."
+msgstr "ডেস্কটপ ফোল্ডারটি অনুপলব্ধ।"
+
+msgid "The link target is unavailable or invalid."
+msgstr "লিঙ্ক টার্গেটটি অনুপলব্ধ বা অবৈধ।"
+
+msgid "Create Desktop Shortcut"
+msgstr "ডেস্কটপ শর্টকাট তৈরি করুন"
+
+msgid "Show file extensions"
+msgstr "ফাইলের এক্সটেনশন দেখান"
+
+msgid "File previews"
+msgstr "ফাইলের পূর্বরূপ"
+
+msgid "Icon size"
+msgstr "আইকনের আকার"
+
+msgid "Zoom out"
+msgstr "ছোট করুন"
+
+msgid "Zoom in"
+msgstr "বড় করুন"
+
+msgid "Reset zoom"
+msgstr "জুম পুনঃস্থাপন করুন"

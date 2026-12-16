@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — fayllar, arxivlar va tarmoq ulanishlarini ko‘rib chiqish\n"
+"\n"
+"Foydalanish:\n"
+"  uflinux-files [PATH|URL ...]          oyna ochish, har bir joy uchun bitta tab\n"
+"  uflinux-files --sweep-mounts          ishlamayotgan mount’lar va qoldiq fayllarni tozalash\n"
+"  uflinux-files --connect-at-login      kirishda “connect” belgilangan ulanishlarni mount qilish\n"
+"  uflinux-files --desktop-icons         ish stolini chizing, agar hech qanday shell uni chizmasa\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts uchun variantlar:\n"
+"  --idle-after SECONDS   shuningdek, kamida shuncha vaqt davomida ishlatilmagan umumiy resurslarni ajratib oling\n"
+"  --json                 bajarilgan ishlarni bitta JSON obyekti sifatida hisobot qiling\n"
+"\n"
+"--connect-at-login uchun variantlar:\n"
+"  --json                 qilinishga urinishgan narsani bitta JSON obyekti sifatida hisobot qil\n"
+"\n"
+"Boshqa variantlar:\n"
+"  --new-window           ochiq oynani fokuslash o‘rniga yangi oynani och\n"
+"  -h, --help             ushbu matnni ko‘rsat\n"
+"  --version              versiyani chop et\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Stol sessiyasi avtobusi mavjud emas. Yana kirishni amalga oshiring."
@@ -138,7 +158,7 @@ msgid "Format…"
 msgstr "Formatlash…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Tog'"
 
 msgid "Preferred Folders"
 msgstr "Afzal qilingan papkalar"
@@ -203,7 +223,7 @@ msgid "The connection worker stopped. Try again."
 msgstr "Ulanish ishchi moduli to‘xtadi. Yana urinib ko‘ring."
 
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 msgid "Unmount"
 msgstr "O'chirish"
@@ -807,3 +827,58 @@ msgstr "Noto‘g‘ri nom yoki yo‘l"
 
 msgid "Paired tab"
 msgstr "Juftlangan tab"
+
+
+msgid "Link Target"
+msgstr "Havola maqsadi"
+
+msgid "Destination folder"
+msgstr "Manzil papkasi"
+
+msgid "New Shortcut"
+msgstr "Yangi qisqartma"
+
+msgid "New Shortcut…"
+msgstr "Yangi qisqartma…"
+
+msgid "Could not create link."
+msgstr "Havola yaratilmasdi."
+
+msgid "The Desktop folder is unavailable."
+msgstr "Desktop papkasi mavjud emas."
+
+msgid "Paste as Link"
+msgstr "Havola sifatida joylashtir"
+
+msgid "Open Target Location"
+msgstr "Ochiq maqsad joylashuvi"
+
+msgid "File, folder or web address"
+msgstr "Fayl, papka yoki veb manzili"
+
+msgid "Create Symbolic Link"
+msgstr "Simvolik havolani yaratish"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Havola maqsadi mavjud emas yoki nojoiz."
+
+msgid "Create Desktop Shortcut"
+msgstr "Stol yorlig‘ini yaratish"
+
+msgid "Show file extensions"
+msgstr "Fayl kengaytmalarini koʻrsatish"
+
+msgid "File previews"
+msgstr "Fayllarni oldindan koʻrish"
+
+msgid "Icon size"
+msgstr "Belgi oʻlchami"
+
+msgid "Zoom out"
+msgstr "Kichraytirish"
+
+msgid "Zoom in"
+msgstr "Kattalashtirish"
+
+msgid "Reset zoom"
+msgstr "Masshtabni tiklash"

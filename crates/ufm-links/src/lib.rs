@@ -1,0 +1,244 @@
+//! Non-executable desktop links. Only the provider's existing application
+//! launcher handles Type=Application.
+use gio::prelude::*;
+use std::io::{self, Read};
+use std::os::unix::fs::OpenOptionsExt;
+use std::path::{Path, PathBuf};
+
+const GROUP: &str = "Desktop Entry";
+pub const INSTALLER: &str = "/usr/share/applications/org.uflinux.Installer.desktop";
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Target {
+    Local(PathBuf),
+    Web(String),
+    Computer,
+    Trash,
+}
+
+impl Target {
+    #[must_use]
+    pub fn parse(input: &str) -> Option<Self> {
+        if input.chars().any(char::is_control) {
+            return None;
+        }
+        match input {
+            "computer://" => return Some(Self::Computer),
+            "trash://" => return Some(Self::Trash),
+            _ if Path::new(input).is_absolute() => return Some(Self::Local(input.into())),
+            _ => {}
+        }
+        if input.chars().any(char::is_whitespace) {
+            return None;
+        }
+        let uri = glib::Uri::parse(input, glib::UriFlags::NONE).ok()?;
+        if uri.userinfo().is_some() {
+            return None;
+        }
+        match uri.scheme().as_str() {
+            "file"
+                if uri.host().is_none_or(|h| h.is_empty() || h == "localhost")
+                    && uri.query().is_none()
+                    && uri.fragment().is_none() =>
+            {
+                let (path, _) = glib::filename_from_uri(input).ok()?;
+                path.is_absolute().then_some(Self::Local(path))
+            }
+            "http" | "https" if uri.host().is_some_and(|h| !h.is_empty()) => {
+                Some(Self::Web(input.to_owned()))
+            }
+            _ => None,
+        }
+    }
+
+    #[must_use]
+    pub fn uri(&self) -> String {
+        match self {
+            Self::Local(path) => gio::File::for_path(path).uri().to_string(),
+            Self::Web(url) => url.clone(),
+            Self::Computer => "computer://".into(),
+            Self::Trash => "trash://".into(),
+        }
+    }
+
+    #[must_use]
+    pub fn icon(&self) -> &'static str {
+        match self {
+            Self::Local(path) if path.is_dir() => "folder",
+            Self::Local(_) => "text-x-generic",
+            Self::Web(_) => "web-browser",
+            Self::Computer => "computer",
+            Self::Trash => "user-trash",
+        }
+    }
+
+    #[must_use]
+    pub fn desktop_entry(&self, name: &str) -> String {
+        let key = glib::KeyFile::new();
+        key.set_string(GROUP, "Type", "Link");
+        key.set_string(GROUP, "Name", name);
+        key.set_string(GROUP, "Icon", self.icon());
+        key.set_string(GROUP, "URL", &self.uri());
+        key.to_data().to_string()
+    }
+
+    /// Files handles its own virtual directories without a `GVfs` backend.
+    pub fn launch(&self) -> Result<(), String> {
+        let uri = self.uri();
+        if matches!(self, Self::Computer | Self::Trash)
+            || matches!(self, Self::Local(p) if p.is_dir())
+        {
+            // Let GIO reap the child even when a running Files instance
+            // handles the request and its second process exits immediately.
+            return gio::Subprocess::newv(
+                &["uflinux-files".as_ref(), uri.as_ref()],
+                gio::SubprocessFlags::NONE,
+            )
+            .map(|_| ())
+            .map_err(|e| e.message().to_string());
+        }
+        gio::AppInfo::launch_default_for_uri(&uri, gio::AppLaunchContext::NONE)
+            .map_err(|e| e.message().to_string())
+    }
+}
+
+#[derive(Debug)]
+pub struct Shortcut {
+    pub name: String,
+    pub target: Target,
+}
+
+/// Only examine bounded regular files. A .desktop FIFO must never stall a scan.
+/// Ordinary application entries and plain files are left to their usual handler.
+pub fn read(path: &Path) -> io::Result<Option<Shortcut>> {
+    if path.extension().is_none_or(|ext| ext != "desktop") {
+        return Ok(None);
+    }
+    let file = std::fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NONBLOCK | libc::O_NOFOLLOW)
+        .open(path)?;
+    if !file.metadata()?.is_file() {
+        return Err(io::ErrorKind::InvalidData.into());
+    }
+    let mut data = String::new();
+    file.take(65537).read_to_string(&mut data)?;
+    if data.len() > 65536 || data.contains('\0') {
+        return Err(io::ErrorKind::InvalidData.into());
+    }
+    let key = glib::KeyFile::new();
+    if key.load_from_data(&data, glib::KeyFileFlags::NONE).is_err()
+        || key.string(GROUP, "Type").as_deref() != Ok("Link")
+    {
+        return Ok(None);
+    }
+    let target = key
+        .string(GROUP, "URL")
+        .ok()
+        .filter(|url| !url.starts_with('/'))
+        .and_then(|url| Target::parse(&url))
+        .ok_or(io::ErrorKind::InvalidData)?;
+    let name = key
+        .locale_string(GROUP, "Name", None)
+        .ok()
+        .filter(|name| !name.trim().is_empty() && !name.chars().any(char::is_control))
+        .ok_or(io::ErrorKind::InvalidData)?
+        .to_string();
+    Ok(Some(Shortcut { name, target }))
+}
+
+/// Resolve relative symlinks and bounded chains of desktop links on activation.
+/// Copy, trash and rename always keep the original directory entry.
+pub fn resolve(path: &Path) -> io::Result<Target> {
+    let mut path = path.to_owned();
+    for _ in 0..32 {
+        if path.is_symlink() {
+            path = path.canonicalize()?;
+        }
+        let meta = path.metadata()?;
+        if meta.is_dir() {
+            return Ok(Target::Local(path));
+        }
+        if !meta.is_file() {
+            return Err(io::ErrorKind::InvalidData.into());
+        }
+        match read(&path)? {
+            Some(Shortcut {
+                target: Target::Local(next),
+                ..
+            }) => path = next,
+            Some(shortcut) => return Ok(shortcut.target),
+            None => return Ok(Target::Local(path)),
+        }
+    }
+    Err(io::Error::from_raw_os_error(libc::ELOOP))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::{fs, os::unix::fs::symlink};
+    #[test]
+    fn escaped_link_and_relative_symlink_round_trip() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("číslo 1 #%.txt");
+        fs::write(&file, "").unwrap();
+        let link = dir.path().join("example.desktop");
+        let target = Target::Local(file.clone());
+        fs::write(&link, target.desktop_entry("A \\ B")).unwrap();
+        assert_eq!(read(&link).unwrap().unwrap().name, "A \\ B");
+        let alias = dir.path().join("alias");
+        symlink("example.desktop", &alias).unwrap();
+        assert_eq!(resolve(&alias).unwrap(), target);
+        fs::remove_file(file).unwrap();
+        assert!(resolve(&alias).is_err());
+    }
+    #[test]
+    fn desktop_links_never_use_exec_and_cannot_inject_fields() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("site.desktop");
+        fs::write(
+            &path,
+            "[Desktop Entry]\nType=Link\nName=Site\nURL=https://example.org\nExec=false\n",
+        )
+        .unwrap();
+        assert_eq!(
+            resolve(&path).unwrap(),
+            Target::Web("https://example.org".into())
+        );
+        let data = Target::Computer.desktop_entry("name\nExec=unexpected");
+        assert!(!data.lines().any(|line| line.starts_with("Exec=")));
+        fs::write(
+            &path,
+            "[Desktop Entry]\nType=Link\nName=Site\nURL=javascript:alert(1)\n",
+        )
+        .unwrap();
+        assert!(resolve(&path).is_err());
+    }
+
+    #[test]
+    fn loops_and_unsupported_addresses_are_rejected() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("loop.desktop");
+        fs::write(&file, Target::Local(file.clone()).desktop_entry("loop")).unwrap();
+        assert!(resolve(&file).is_err());
+        for url in [
+            "javascript:alert(1)",
+            "file://evil/dir",
+            "https:",
+            "ssh://example.org",
+            "https://a\nExec=bad",
+            "relative",
+        ] {
+            assert!(Target::parse(url).is_none(), "{url}");
+        }
+        for url in [
+            "https://example.org/a?q=1",
+            "http://example.org",
+            "trash://",
+            "computer://",
+        ] {
+            assert_eq!(Target::parse(url).unwrap().uri(), url);
+        }
+    }
+}

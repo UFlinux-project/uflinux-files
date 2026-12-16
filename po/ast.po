@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — navegar por ficheiros, arquivos e comparticións de rede\n"
+"\n"
+"Uso:\n"
+"  uflinux-files [PATH|URL ...]          abrir un ventá, unha pestana por ubicación\n"
+"  uflinux-files --sweep-mounts          limpar montaxes mortas e ficheiros restantes\n"
+"  uflinux-files --connect-at-login      montar as comparticións marcadas como conectar ao iniciar sesión\n"
+"  uflinux-files --desktop-icons         dibuxa l'escriptori, si ningun shell non o está dibuxando\n"
+"  uflinux-files --version\n"
+"\n"
+"Opciones para --sweep-mounts:\n"
+"  --idle-after SECONDS   tamén desacopla compartimentos que non se usen durante almenos esti períodu\n"
+"  --json                 informa sobre o que se fixo como un sol obxecto JSON\n"
+"\n"
+"Opciones para --connect-at-login:\n"
+"  --json                 informa sobre o que se intentou como un obxecto JSON\n"
+"\n"
+"Outras opcións:\n"
+"  --new-window           abrir unha nova ventá en lugar de centrar unha aberta\n"
+"  -h, --help             mostrar este texto\n"
+"  --version              imprimir a versión\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr ""
@@ -791,3 +811,58 @@ msgstr "Autentícate para xestionar fitxeros protexidos nesta ficha."
 #, rust-format
 msgid "{size} Volume"
 msgstr "{size} Volumen"
+
+
+msgid "New Shortcut"
+msgstr "Atajo nouvu"
+
+msgid "New Shortcut…"
+msgstr "Atajo novo…"
+
+msgid "Link Target"
+msgstr "Xeitu de destino"
+
+msgid "Destination folder"
+msgstr "Carpeta de destín"
+
+msgid "Could not create link."
+msgstr "Non puido crear enlace."
+
+msgid "Paste as Link"
+msgstr "Pegar como ligazón"
+
+msgid "Create Symbolic Link"
+msgstr "Crear enllazu simbólicu"
+
+msgid "File, folder or web address"
+msgstr "Fitxer, carpeta o dirección web"
+
+msgid "Open Target Location"
+msgstr "Ubicación obxectivo abierta"
+
+msgid "The Desktop folder is unavailable."
+msgstr "A carpeta Escritorio non está dispoñible."
+
+msgid "Create Desktop Shortcut"
+msgstr "Crear atalaxe de escritorio"
+
+msgid "The link target is unavailable or invalid."
+msgstr "A obxectivo de ligazón non está dispoñible ou non é válido."
+
+msgid "Show file extensions"
+msgstr "Amosar les estensiones de ficheru"
+
+msgid "File previews"
+msgstr "Vistes previes de ficheros"
+
+msgid "Icon size"
+msgstr "Tamañu de los iconos"
+
+msgid "Zoom out"
+msgstr "Alloñar"
+
+msgid "Zoom in"
+msgstr "Averar"
+
+msgid "Reset zoom"
+msgstr "Restablecer el zoom"

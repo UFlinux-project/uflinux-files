@@ -37,520 +37,554 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — ངོ་བརྒྱུད་ཡིག་ཆ། རྩིས་ཐོའི་གསོག་ཉར། ཨདྲ་རྒྱའི་མཉམ་སྤྱོད་བཅས\n"
+"\n"
+"འཛུལ་སྤྱོད།\n"
+"  uflinux-files [PATH|URL ...]          ໂຕ້ຖຽງ་ཞིག་ཕྱེ། ཡུལ་གནས་རེར ཐາດໜຶ່ງ\n"
+"  uflinux-files --sweep-mounts          མཁོ་མེད་པའི་མའོන්ට് ແລະ ���ົດີ རູ່ ཡིག་ཆ་བཅོས་སྒྲིག\n"
+"  uflinux-files --connect-at-login      གཙང་འཛུལ་སྐབས “connect” ແຕ້ມ་ཡོད་པའི ມິດເຊີ ມອນຕ്\n"
+"  uflinux-files --desktop-icons         ཡུལ་ངོས་འབྲི་རྒྱུ།གལ་ཏེ་ཧེལ་གྱིས་དེ་འབྲི་མི་བྱེད་ན།\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts་ཡི་གདམ་གསེས་རྣམ་གྲངས།\n"
+"  --idle-after SECONDS   དེ་བཞིན་མི་སྤྱོད་པའི་མ་རྐང་དེ་མ་མཐར་ཡང་དུས་ཚོད་འདི་འདྲའི་རིང་ལ་ཁ་བྲལ་བ་བཟོ།\n"
+"  --json                 བསྒྲུབས་པའི་དོན་དག་JSON་ཡོ་བྱད་གཅིག་ཏུ་སྙན་སེང་ཞུ།\n"
+"\n"
+"--connect-at-login་གྱི་གདམ་གསེས་རྣམས།\n"
+"  --json                 JSON object་གཅིག་ཏུ་ཇི་ཞིག་བརྩོན་ལེན་བྱས་པ་སྙན་སེང་འབུལ་དགོས།\n"
+"\n"
+"ཇམ་གཞན་པ་:\n"
+"  --new-window           ཤེལ་ཕྱེ་ཡོད་པ་ཞིག་ལ་focus་བྱེད་རྒྱུའི་ཆ་མེད་པར་སྟེགས་བུ་གསར་བ་ཞིག་ཕྱེ་དགོས།\n"
+"  -h, --help             ���་ཀ་འདི་མངོན་དུ་འཇུག་དགོས།\n"
+"  --version              version་པར་འདོན་དགོས།\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "ཡུལ་ངོས་ཀྱི་སེའུ་ཧྲན་པัส་བེད་སྤྱོད་བྱེད་མི་ཐུབ། ཡང་བསྐྱར་ཞུགས་རོགས།"
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"ཡུལ་ངོས་ཀྱི་དཔང་དཔོག་ཏང་ཅི་བེད་སྤྱོད་བྱེད་མི་ཐུབ། UFlinux "
+"ཡུལ་ངོས་འཁོར་སྐྱོད་བྱེད་བཞིན་པ་ཞིབ་བཤེར་བྱས་རྗེས་ཡང་བསྐྱར་ཚོད་ལྟ་རོགས།"
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "ཨུ་ཐུལ་གཞན་པ་ཞིག་འཁོར་བཞིན་ཡོད། ཅུང་ཙམ་ནང་ཡང་བསྐྱར་ཚོད་ལྟ་རོགས།"
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} ཇི་མ་གཏོགས་བཀལ་ཟིན། ཐོག་མར་དེ་ཁ་འབྲལ་རོགས།"
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "ཁོངས་སྤྱོད་དེ་སྦྲེལ་མེད།"
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} ཁ་འབྲལ་ཡོད།"
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} འདི་དུང་བཀལ་ཡོད། འཁོར་སྤྱོད་བྱེད་བཞིན་པའི་རྐྱེན་གྱིས།"
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "ཁོངས་སྤྱོད་དེ་ད་ནས་མི་འདུས།"
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} ཇི་མ་གཏོགས་སྦྲེལ་ཟིན་པ་རེད།"
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} བཀལ་ཡོད་འོན་ཀྱང་དེ་ནས་ཅི་ཡང་ལན་མི་འབུལ། "
+"དེའི་ཕྱིར་ཐོག་མར་དེ་གཙང་སྦྲ་རོགས།"
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} ཡི་དུ་ནམ་ཡང་ད"
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share}ལ་ཀོང་ཐོག་དཔང་རྟགས་བཅོས་བྱ་དགོས། ཨདྲ་འཕྲིན་ནས་བསྐྱར་སྦྲེལ་བྱོས།"
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} འདི་དུང་འབྲེལ་ཡོད་ཡོད། ཐོག་མར་དེ་ཁ་བྲལ་དུ་བཅུག"
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "སྤྱི་སྤྱོད་དེ་འདི་དུང་སྒྲིག་སྦྱོར་བྱས་ཡོད།"
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} ད་ནས་མི་འདུས་ཡོད།"
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"ཞབས་ཞུའི་ཆས་པར་གྱི་ཡོགས་པར་ཀློག་མི་ཐུབ། འཁོར་སྡོད་གནས་དང་། ཨུགས་འཇུག། "
+"ཆོག་མཆན་བཅས་ཞིབ་བཤེར་བྱོས"
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} སྒྲིག་སྦྱོར་བྱས་ཡོད་འོན་ཀྱང་ལན་མི་འབུལ།"
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} སྒྲིག་སྦྱོར་མ་བྱུང་།"
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "ཞབས་ཞུའི་ཆས་པར་གྱི་གསང་སྤྱོད་གྲ་སྒྲིག་བྱེད་མ་ཐུབ"
 
 msgid "A password is required."
-msgstr ""
+msgstr "གསང་སྤྱོད་ཅིག་དགོས།"
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "དེ་ལ་རྒྱབ་སྐྱོར་མི་བྱེད་པའི ངོས་འཛིན་བྱེད་ཐབས།"
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} མཉམ་འབྲེལ་ཡོད།"
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "ཁ"
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "ອ່ານ་ཆས་ཞིག་འགོ་ཚུགས་མི་ཐུབ།"
 
 msgid "Read-only"
 msgstr "ཀློག་འཇུག་ཁོ་ན"
 
 msgid "Format…"
-msgstr ""
+msgstr "སྒྲིག་གཞི།…"
 
 msgid "Mount"
-msgstr ""
+msgstr "མའོན།"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "ཡངས་བའི་ཡོག་སྒམ།"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "ཞབས་ཞུ་འདོན་སྤྲོད་ཆས་དང་སྦྲེལ།…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "དྲ་བ"
 
 msgid "Storage"
-msgstr ""
+msgstr "���ཞིང་བཅོས།"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "སྦྲེལ་མཚམས་བཅད།"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "ངැນསྦྲེལ།"
 
 msgid "Forget"
-msgstr ""
+msgstr "མརྗེད།"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"རང་གིས་རྒྱུན་བསྐྱར་བྱེད་བཞིན་པའི་ཡིག་ཆ་གསར་བ་ཡིན་ན་མ་གཏོགས "
+"ཡོག་སྒམ་ནང་གི་ཡིག་ཆ་བརྗེ་མི་དགོ།"
 
 msgid "Server type"
-msgstr ""
+msgstr "ཞབས་ཞུ་འདོན་སྤྲོད་ཆས་ཀྱི་རིགས།"
 
 msgid "Password"
-msgstr ""
+msgstr "སྒོ་ཀོད་ཚིག"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "འགན་སྲུང་ཡོད་པའི་སྦྲེལ་མཐུད་བཀོལ།"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "དྲིས་ཨང་གྲངས་འདི་དྲན།"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "རྩིས་མེད་གཏོང"
 
 msgid "Connect"
-msgstr ""
+msgstr "མཐུད།"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect to Server"
 msgstr "ཞབས་ཞུ་བ་དང་སྦྲེལ་མཐུད་བྱེད་པ"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "སྦྲེལ་བཞིན་ཡོད། ངེས་ལེན་བྱུང་དུས"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "མཐུད་བཞིན་ཡོད…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "ཁོངས་སྦྲེལ་བྱ་བ་བྱེད་མཁན་བསྡད་སོང། ཡང་བསྐྱར་ཚོད་ལྟ་བྱོས།"
 
 msgid "Format"
-msgstr ""
+msgstr "སྒྲིག་གཞི།"
 
 msgid "Unmount"
-msgstr ""
+msgstr "འབེབས་མེད་པར་འཇོག"
 
 msgid "Eject"
-msgstr ""
+msgstr "ཕྱིར་འདོན་པ།"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "ངོ་བོ"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disks བཏོན་མི་ཐུབ།"
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "ཊི་ཝ་བསྒྱུར་སོང་བའམ་ད་ནས་བཟུང་བེད་སྤྱོད་བྱེད་མི་ཐུབ།"
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"ཊི་ཝ་འདིས་ནུས་པ་གཞན་གྱི་ཊི་ཝ་དང་མཉམ་སྤྱོད་བྱེད་བཞིན་ཡོད། "
+"བོལྷམ་དེ་དག་ཁེར་རྐྱང་དུ་འབེབས་མེད་པར་འཇོག"
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "ཊི་ཝ་འདི་བཏོན་མི་ཐུབ། བོལྷམ་དེ་དག་ཁེར་རྐྱང་དུ་འབེབས་མེད་པར་འཇོག"
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "བོལྷམ་དེ་འབེབས་མེད་པར་འཇོག་མི་ཐུབ།"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "ཁ་ཕྱེ་བྱེད"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "ངར་ཡིག་འདིའི་ཆེད་དུ་ཨང་ཀི་ཞིག་ཐོ་འགོད་བྱས་མེ"
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "སྦྱར་དགོས་པའི་དངོས་པོ་མེད།"
 
 msgid "A name is needed."
-msgstr ""
+msgstr "བྱང་ཞིག་དགོས།"
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
+msgstr[0] "{count} སྒྲིག་ཆས།"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "ངැབས་བསྐྱར་སྦྲེལ…"
 
 msgid "File name"
-msgstr ""
+msgstr "ངོ་མ་"
 
 msgid "_Cancel"
-msgstr ""
+msgstr "_མེད་པར་གཏོང"
 
 msgid "Folder location"
-msgstr ""
+msgstr "བུག་མའི་གནས།"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "བུག་མ་འདིར་འཚོལ་བ།"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "ངོ་ལྟ་དང་གྲས་བཀོད།"
 
 msgid "File _name"
-msgstr ""
+msgstr "ངོ་མ་ _name"
 
 msgid "File type"
-msgstr ""
+msgstr "ངོ་རིགས།"
 
 msgid "Options"
-msgstr ""
+msgstr "ཐབས་གདམས་"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "ངོ་མ་གཞན་པའམ་བུག་མ་གཞན་པ་འདེམས།"
 
 msgid "Folder name"
-msgstr ""
+msgstr "བུག་མའི་མིང་"
 
 msgid "Create"
-msgstr ""
+msgstr "གསར་འཛུགས་བྱེད་པ།"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "བུག་མ་གསར་སྐྲུན་བྱེད་མ་ཐུབ།"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "ཚབ་བཅུག"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "ཕལ་མེད་ལམ་ཐིག་ ຫຼື ཡུལ་དེ་གའི་ངོ་URI་ཞིག་ནང་འཇུག"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "ཡུལ་སྐོར་ཡིག་ཆའི་སྒམ་ཞིག་ངམ་འབྲེལ་མཐུད་བྱས་པའི་ཏི་རུའུ་ཞིག་འདེམས་རོགས"
 
 msgid "Loading…"
-msgstr ""
+msgstr "མཛུབ་འདོན་བྱེད་བཞིན་ཡོད…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "ཡིག་ཆའི་སྒམ་བེད་སྤྱོད་བྱེད་མི་ཐུབ།"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "ཐེར་མིན་ནང་ཕྱེ་རོགས"
 
 msgid "No visible items"
-msgstr ""
+msgstr "རྒྱུ་ཆ་མཐོང་ཐུབ་པ་མེད།"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
 msgstr "སྔོན་ལྟ"
 
 msgid "Contents"
-msgstr ""
+msgstr "འདྲི་གཞི།"
 
 msgid "Reading…"
-msgstr ""
+msgstr "���ንባብ་བྱེད་བཞིན་ཡོད…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "���ድመ་ལྟ་སྒྲ་སྒྲོག"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "���ዲያ་འདི་འདིར་སྒྲ་སྒྲོག་བྱེད་མི་ཐུབ།"
 
 msgid "Copy Location"
-msgstr ""
+msgstr "አቀማመጥ་ལེན་རོགས"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "���ባት་ཡིག་ཆའི་སྒམ་ཕྱེ་རོགས"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "ཆོག་འཆན"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "���ገር་ཅི་ཡང་དུ་བཀོལ"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "ངັງ་པ་དང་བྱ་ཐོ"
 
 msgid "Where to look"
-msgstr ""
+msgstr "ངེས་འཚོལ་བྱ་ས་"
 
 msgid "Search scope"
-msgstr ""
+msgstr "འཚོལ་བའི་ཁྱབ་ཁོངས།"
 
 msgid "Load More"
-msgstr ""
+msgstr "དེ་བས་མང་པོ་བསྣན།"
 
 msgid "Searching…"
-msgstr ""
+msgstr "འཚོལ་བཞིན་ཡོད…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "འཚོལ་བ་དེ་བསྐུར་བར་ཧ་ཅང་རིང་བ་རེད།"
 
 msgid "No matches"
-msgstr ""
+msgstr "�འདྲ་མཐུན་མེད།"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"ངེས་འཚོལ་འཁོར་སྐྱོད་མི་འགྲོ། uflinux-searchd འགོ་རྩོམ་དང་། "
+"�མིན་ན་ཕྱིར་ཕུད་ནས་ཡང་བསྐྱར་ནང་འཛུལ་བྱོས།"
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "འཚོལ་བར་དྲིས་ལན་འདེབས་པར་དུས་ཧ་ཅང་རིང་བ་རེད།ཡང་བསྐྱར་ཚོད་ལྟ་རོགས།"
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "སྟོན་གྲངས་བསྐྱར་འཛུགས་བྱེད་བཞིན་ཡོད།ཅུང་ཙམ་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་རོགས།"
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "གཅིག་པུར་སྟོན་བའི་འདྲ་མཐུན་གྲངས་ཧ་ཅང་མང་བ་རེད།འཚོལ་བ་དམ་པོར་བཏང་རོགས།"
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "འཚོལ་བའི་སྟོན་གྲངས་ཀྱིས་འདྲི་བ་འདི་དང་ལེན་མ་བྱས།"
 
 msgid "Files"
-msgstr ""
+msgstr "ངོ་མ།"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "བརྒྱུད་སྤྲོད་མེད་"
 
 msgid "Transfer speed over time, newest on the right"
 msgstr ""
+"ཡུན་རིང་ལྟར་གྱི་བརྒྱུད་སྤྲོད་མྱུར་ཚད། ཁྱོན་ཡག་པོ་ཆེས་གསར་བ་གཡས་ཕྱོགས་སུ།"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "མིང"
 
 msgid "Items left"
-msgstr ""
+msgstr "ལྷག་པའི་རྒྱུ་ཆ།"
 
 msgid "Time left"
-msgstr ""
+msgstr "���ོ་བའི་དུས་ཚོད།"
 
 msgid "From"
-msgstr ""
+msgstr "ནས།"
 
 msgid "To"
-msgstr ""
+msgstr "བར།"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "ཞིབ་ཕྲའི་གནས་ཚུལ་ཉུང་བ།"
 
 msgid "More Details"
-msgstr ""
+msgstr "ཞིབ་ཕྲའི་གནས་ཚུལ་མང་བ།"
 
 msgid "Resume"
-msgstr ""
+msgstr "མུ་མཐུད།"
 
 msgid "Pause"
-msgstr ""
+msgstr "མཚམས་འཇོག"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "བརྒྱུད་སྤྲོད་མྱུར་ཚད།"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "ཚད་འཇལ་མྱུར་ཚད…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cའགྲུབ་སོང་།"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "མེད་པར་བཟོས།"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "ཆ་ཤས་འགྲུབ་སོང་།"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "ཕྱིར་སྤོ་ཕམ་སོང་།"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "དོར་བཞིན་ཡོད…"
 
 msgid "Paused"
-msgstr ""
+msgstr "བཀག་འདུག"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "ཕြེལ་བཞིན་ཡོད…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "བཀག་འདུག · {percent}% cཚར་སོང་།"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cཚར་སོང་།"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "བཀག་འདུག · {written} ཟློས་བྲིས་བྱས་ཟིན།"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} ད་བར་"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "ཡིག་ཆ་བཀོལ་སྤྱོད"
 
 msgid "Pause All"
-msgstr ""
+msgstr "ཡོད་ཚད་བཀག"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "ཡོད་ཚད་དོར"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "ཕྱིར་སྤོའི་ཞིབ་ཕྲའི་གནས་ཚུལ་སྟོན།"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "ཕྱིར་འགྱུར་བཀག་པ་"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "བོགས་སྟོང་གི་ཡོགས་པ།"
 
 msgid "Columns"
-msgstr ""
+msgstr "ཟུར་བ།"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "དམིགས་འཛུགས་བྱས་པ་སླར་གསོ།"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "བརྒྱབ་སྟོང་གཙང་དུ་གཏོང་…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "���ོན་མིག་གཙོ་བོ།"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "ངོ་བསྡུ་འདི་བསྐུར་འགོ་ཚུགས་མ་ཐུབ།"
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "བརྒྱབ་སྟོང་སྟོང་རེད།"
 
 msgid "No recent files"
-msgstr ""
+msgstr "���་ཕྱིན་གྱི་ཡིག་ཆ་མེད།"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "ད་དུང་ཅི་ཡང་སྐར་མ་བཀོད་མེད།"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} ཬེད་པ།"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "ས་གནས་འདི་བསྐུར་མ་ཐུབ། F5 དབངས་ནས་བསྐྱར་ཚོད་ལྟ་བྱོས།"
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "དེ་ཕྱེས་གོང་གད་སྙིགས་ནས་རྒྱུ་ཆ་འདི་སླར་གསོ་བྱོས།"
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "���གས་པང་བརྗེ་རེས་བྱེད་པ། (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "ཐབས་སྒྲོམ་ཡོད་ཚད་སྟོན།"
 
 msgid "Back"
-msgstr ""
+msgstr "ཕྱིར་"
 
 msgid "Forward"
-msgstr ""
+msgstr "འདི་མདུན་སྤེལ།"
 
 msgid "Main menu"
-msgstr ""
+msgstr "���ོགས་མི་གཙོ་བོ།"
 
 msgid "View and sort"
-msgstr ""
+msgstr "ངོར་བ་དང་གྲས་བཀོད།"
 
 msgid "Search files"
-msgstr ""
+msgstr "ངོ་བ་ཡིག་ཆ་འཚོལ།"
 
 msgid "Address"
-msgstr ""
+msgstr "འཁོར་སྡོད།"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "ཡོག་སྒམ་འདིའི་མིང་གྲུབ་བཤེར།"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "ཨུལ་མེད། ངོ་བ་གཙང་བཀྲུས་ནས་རྒྱུ་ཆ་ཡོད་ཚད་སྟོན།"
 
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "སྒོ་ཀུན་མྱུར་ལམ།"
 
 msgid "Undo"
-msgstr ""
+msgstr "ཕྱིར་འགྱུར་བཤེར་དགོས།"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "འགྲམ་སྒྲོན།"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "རང་འགུལ་སྔོན་ལྟ།"
 
 msgid "New Folder"
-msgstr ""
+msgstr "ཡིག་ཆས་གསར་བ།"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "སྦས་ཡོད་ཡིག་ཆ་མངོན་པར་འཇུག"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "༁ྲི་པར་སྔོན་ལྟ།"
 
 msgid "New window"
-msgstr ""
+msgstr "ཀླད་གཡོགས་གསར་བ།"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -561,116 +595,117 @@ msgid "Type"
 msgstr "རིགས"
 
 msgid "Date modified"
-msgstr ""
+msgstr "གསོག་སྒམ་བཟོ་བཅོས་བྱས་པའི་ཉིན་མོ།"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "སྒྲིག་ལམ་ལྡོག་པ།"
 
 msgid "View"
-msgstr ""
+msgstr "ངོར་བལྟ་བ།"
 
 msgid "Sort By"
-msgstr ""
+msgstr "སྒྲིག་སྟངས།"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "གསོག་སྒམ་བཏུས་པ།"
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Driveབཀོལ་སྤྱོད་ཕམ་སོང་།"
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Volumeབསྡུས་ཟིན།"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Volumeབཤུ་རྒྱུར་བདེ་འཇགས།"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "ངැབས་བསྐྱར་སྦྲེལ་གོང་དུ་དུས་ཡུན་རིང་པོ་སོང་བའི shareབཅད་རོགས།"
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "login preferenceབསྐྱུར་མ་ཐུབ།ཅུང་ཙམ་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་རོགས།"
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "local fileདང་བསྡུས་ཟིན་པའི shareམ་གཏོགས dropབྱེད་མི་ཆོག"
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "dropབྱས་པའི fileཀློག་མ་ཐུབ།"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "{name}ལ་དམིགས་ནས bookmarkབཤུས་སོང་།"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "{name}ལ་bookmarkབཞག་ཡོད།"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
+msgstr[0] "{count}དངོས་པོ་རྒྱུན་མཐུད་ངང་བསུབ་རྒྱུ་ཡིན་ནམ།"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "སྒྲིག་ཆ་འདི་དག་Trashནས་སླར་གསོ་བྱེད་མི་ཐུབ།"
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "ཡུན་རིང་བསུབ་རྒྱུ།"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR archiveབཟོ་བར་rar commandདགོས།"
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "ཡོངས་བསྒྲིགས་འདི་བེད་སྤྱོད་བྱེད་མི་ཐུབ།"
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Terminal ཕྱེ་མ་ཐུབ།"
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Bluetooth ຜ່ານ་ནས་བསྐུར་རོགས…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "මව ཡོངས་བསྒྲིགས"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "ཕྱིར་འཐེན།"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "ཐབ་གསར་(Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "ངོ་བཅོས་དོ་དམ་པ།"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "ངོ་བཅོས་དང་། རྟེན་རྫས། ཨདྲ་འཕྲིན་མཉམ་སྤྱོད་བཅས་ལ་གཟིགས།"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "བུམ་པ།དོ་དམ་པ།འཚོལ་ཞིབ།སྡེར།ཡིག་ཆ།རྟེན་རྫས།;"
 
 msgid "New Window"
-msgstr ""
+msgstr "བཀའ་གསར།"
 
 msgid "My Computer"
-msgstr ""
+msgstr "ངའི་རྩིས་འཁོར།"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "ཨདྲ་འཕྲིན་མཉམ་སྤྱོད་དང་སྦྲེལ།"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"ཨདྲ་འཕྲིན་མཉམ་སྤྱོད་དང་སྦྲེལ་ཆེད་ཁྱོད་ཀྱི་ས་གནས་རྩིས་ཐོའི་གསང་བརྡ་འཇུག།"
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "གཉེར་སྐྱོང་བྱེད་པའི་ཨདྲ་འཕྲིན་མཉམ་སྤྱོད་དང་ཁ་བྲལ།"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "གཉེར་སྐྱོང་བྱེད་པའི་དྲ་རྒྱའི་མཉམ་སྤྱོད་ས་ཆ་ཁ་འབྲལ་རོགས།"
 
 msgid "Mount a local volume"
 msgstr ""
@@ -679,7 +714,143 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "⟦1⟧ ཡུལ་སྐོར་བོलিউම් ���ደገኛ አል"
 
 msgid "Safely unmount a local volume."
+msgstr "ས་གནས་བོलি�ューム་བདེ་འཇགས་ངང་མུན་ཐར་གཏོང་རོགས།"
+
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} བོལྷམ།"
+
+msgid "Authenticate to manage protected files in this tab."
 msgstr ""
+"⟦1⟧ "
+"དུམ་བུ་འདིའི་ནང་གི་སྲུང་སྐྱོབ་བྱས་པའི་ཡིག་ཆ་དོ་དམ་བྱེད་པར་ངོས་འཛིན་བྱ་རོགས།"
+
+msgid "Exit"
+msgstr "���ጪ་འབུད"
+
+msgid "Exit Administrator Mode"
+msgstr "Administrator Mode ���ጪ་འབུད"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Administrator ອະນຸມັດ་ཞིབ་བཤེར་མེད་པར་བཟོས་པའམ་ཕམ་ཁ་བྱུང་།"
+
+msgid "Parent Folder"
+msgstr "මව ཡོངས་བསྒྲིགས"
+
+msgid "Invalid name or path"
+msgstr "ནམ་སྤྱོད་མི་ཆོག་པའི་མིང་ ຫམ་ལམ།"
+
+msgid "Paired tab"
+msgstr "བཀོད་གཉིས་པའི་ཐབ།"
+
+msgid "Copy To…"
+msgstr "…ལ་རྒྱུགས་བཤུ་བྱེད།"
+
+msgid "Move To…"
+msgstr "…ལ་སྤོ།"
+
+msgid "Rename"
+msgstr "ཨོངས་མིང་བསྒྱུར།"
+
+msgid "Save"
+msgstr "���ས་པར་འཇོག"
+
+
+msgid "Administrator Mode"
+msgstr "ངོ་འཛིན་པའི་རྣམ་པ།"
+
+msgid "Absolute path"
+msgstr "ཕལ་མེད་ལམ།"
+
+msgid "Reload"
+msgstr "ངැར་བསྐྱར་འཇུག"
+
+msgid "New File"
+msgstr "ངོ་མ་གསར།"
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} ཡི་ནང་དོན་ཡོད་ཚད་རྒྱུན་མཐུད་ངང་བསུབ་རྒྱུ་ཡིན་ནམ།"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "ཨང་གསར་འདོགས་པ་ཚུད་པའི་མཐར་སླེབས་ས་ཀྱི་ལམ་ཡོངས་འཇུག་རོགས།"
+
+msgid "Administrator Mode only supports local folders."
+msgstr "���ධිකාරී ���්‍රිතය་སྥራው አካባቢያዊ ፎልደሮችን ብቻ ይደግፋል።"
+
+
+msgid "New Shortcut"
+msgstr "མཐུད་ལམ་གསར།"
+
+msgid "Link Target"
+msgstr "ཟུང་འབྲེལ་དམིགས་ཡུལ།"
+
+msgid "Working…"
+msgstr "བྱ་བ་སྒྲུབ་བཞིན་ཡོད།"
+
+msgid "Enter Administrator Mode"
+msgstr "དོ་དམ་པའི་རྣམ་པར་ཞུགས།"
+
+msgid "Could not create link."
+msgstr "སྦྲེལ་མཐུད་བཟོ་མི་ཐུབ།"
+
+msgid "Could not complete the operation"
+msgstr "བྱ་རིམ་ལེགས་འགྲུབ་བྱེད་མ་ཐུབ།"
+
+msgid "Paste as Link"
+msgstr "ལིངས་རུ་འགེལ"
+
+msgid "New Shortcut…"
+msgstr "མཐུད་ལམ་གསར།…"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Desktop་ཡིག་ཚོགས་མེད།"
+
+msgid "Destination folder"
+msgstr "གནས་ཡུལ་ཡོངས་བསྒྲིགས"
+
+msgid "Save or cancel the current edit first."
+msgstr "སྔོན་ལ་ད་ལྟའི་བཟོ་བཅོས་གསོག་པའམ་མེད་པར་བཟོ།"
+
+msgid "Select a file or folder first."
+msgstr "ཐོག་མར་ཡིག་ཆ་ངམ་ཡིག་ཆའི་སྒྲོམ་པ་གཅིག་འདེམས་རོགས།"
+
+msgid "File, folder or web address"
+msgstr "ཡིག་ཆ།ཡོངས་བསྒྲིགས།ཡང་ན་དྲ་གྱི་གནས་ཚུལ"
+
+msgid "Create Symbolic Link"
+msgstr "སྟོན་རྟགས་སྦྲེལ་མཐུད་བཟོ།"
+
+msgid "The link target is unavailable or invalid."
+msgstr "སྦྲེལ་མཚམས་དམིགས་ཡུལ་བེད་སྤྱོད་བྱེད་མི་རུང་བའམ་ནོར་འཁྲུལ་ཡིན།"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "དོ་དམ་པའི་སྦྲེལ་མཐུད་བཅད་པ་རེད།ཕྱིར་འབུད་ནས་སླར་ཡང་ཚོད་ལྟ་བྱོས།"
+
+msgid "Open Target Location"
+msgstr "གཏིང་མཚོན་དམིགས་ཡུལ་གནས་ཡུལ་ཕྱེ་རྒྱུ།"
+
+msgid "Create Desktop Shortcut"
+msgstr "ཡོངས་ཁྱབ་གྲུབ་ཆའི་མགྱོགས་ལམ་བཟོ།"
+
+msgid "Show file extensions"
+msgstr "ཡིག་ཆའི་རྒྱ་སྐྱེད་མིང་སྟོན།"
+
+msgid "File previews"
+msgstr "ཡིག་ཆ་སྔོན་ལྟ།"
+
+msgid "Icon size"
+msgstr "རིས་རྟགས་ཆེ་ཆུང་།"
+
+msgid "Zoom out"
+msgstr "ཆུང་དུ་གཏོང་།"
+
+msgid "Zoom in"
+msgstr "ཆེ་རུ་གཏོང་།"
+
+msgid "Reset zoom"
+msgstr "ཆེ་ཆུང་སོར་ཆུད།"

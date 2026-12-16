@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — navige nan fichye, achiv ak pataj rezo\n"
+"\n"
+"Itilizasyon:\n"
+"  uflinux-files [PATH|URL ...]          ouvri yon fenèt, yon tab pou chak kote\n"
+"  uflinux-files --sweep-mounts          netwaye montaj ki mouri yo ak fichye ki rete yo\n"
+"  uflinux-files --connect-at-login      monte pataj ki make \"connect at login\" yo\n"
+"  uflinux-files --desktop-icons         desine desktop la, si pa gen okenn shell k ap desine l\n"
+"  uflinux-files --version\n"
+"\n"
+"Opsyon pou --sweep-mounts:\n"
+"  --idle-after SECONDS   tou detache pataj ki pa itilize pandan omwen tan sa a\n"
+"  --json                 rapòte sa ki te fèt kòm yon sèl objè JSON\n"
+"\n"
+"Opsyon pou --connect-at-login:\n"
+"  --json                 rapòte sa yo te eseye kòm yon sèl objè JSON\n"
+"\n"
+"Lòt opsyon:\n"
+"  --new-window           ouvri yon nouvo fenèt olye pou w konsantre sou yon fenèt ki deja ouvè\n"
+"  -h, --help             montre tèks sa a\n"
+"  --version              enprime vèsyon an\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Bus sesyon biwo a pa disponib. Antre ankò."
@@ -754,3 +774,58 @@ msgstr "Non oswa chemen ki pa valab"
 
 msgid "Paired tab"
 msgstr "Tab ki make kòm pè"
+
+
+msgid "Link Target"
+msgstr "Sib lyen an"
+
+msgid "Destination folder"
+msgstr "Dossier destinasyon"
+
+msgid "New Shortcut"
+msgstr "Nouvo kout chemen"
+
+msgid "Open Target Location"
+msgstr "Ouvri Kote Sib la"
+
+msgid "Paste as Link"
+msgstr "Kolè kòm lyen"
+
+msgid "New Shortcut…"
+msgstr "Nouvo kout chemen…"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Dossier Desktop la pa disponib."
+
+msgid "Create Symbolic Link"
+msgstr "Kreye Lyen Simbolik"
+
+msgid "Could not create link."
+msgstr "Pa t kapab kreye lyen an."
+
+msgid "File, folder or web address"
+msgstr "Fichye, dosye oswa adrès wèb"
+
+msgid "Create Desktop Shortcut"
+msgstr "Kreye Kouti Desktop"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Sib lyen an pa disponib oswa li pa valab."
+
+msgid "Show file extensions"
+msgstr "Montre ekstansyon fichye yo"
+
+msgid "File previews"
+msgstr "Apèsi fichye yo"
+
+msgid "Icon size"
+msgstr "Gwosè ikon yo"
+
+msgid "Zoom out"
+msgstr "Redui"
+
+msgid "Zoom in"
+msgstr "Agrandi"
+
+msgid "Reset zoom"
+msgstr "Reyajiste gwosè a"

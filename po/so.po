@@ -37,630 +37,674 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — baadh faylalka, kaydka iyo wadaagga shabakadda\n"
+"\n"
+"Isticmaalka:\n"
+"  uflinux-files [PATH|URL ...]          fur daaqad, hal tab oo loogu talagalay meel kasta\n"
+"  uflinux-files --sweep-mounts          nadiifi mount-yada dhintay iyo faylalka hadhay\n"
+"  uflinux-files --connect-at-login      mount wadaagyada lagu calaamadeeyay \"connect at login\"\n"
+"  uflinux-files --desktop-icons         sawir desktop-ka, haddii aanay shell-ku sawirinayn\n"
+"  uflinux-files --version\n"
+"\n"
+"Xulashooyinka --sweep-mounts:\n"
+"  --idle-after SECONDS   sidoo kale kala sooc wadaagga aan la isticmaalin ugu yaraan muddadan dhererka ah\n"
+"  --json                 soo sheeg waxa la sameeyay sida hal shay JSON ah\n"
+"\n"
+"Xulashooyinka --connect-at-login:\n"
+"  --json                 soo sheeg waxa la isku dayay sida hal JSON object\n"
+"\n"
+"Ikhtiyaarro kale:\n"
+"  --new-window           fur daaqad cusub halkii laga diiradda saari lahaa mid furan\n"
+"  -h, --help             muuji qoraalkan\n"
+"  --version              daabac nooca\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Bus-ka kalfadhiga desktop-ka ma heli karo. Mar kale gal."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Wakiilka xaqiijinta desktop-ka ma heli karo. Hubi in UFlinux Desktop uu "
+"shaqaynayo oo mar kale isku day."
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
+"Hawl kale oo shabakadeed ayaa socota. Wax yar ka dib mar kale isku day."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} horey ayaa loo rakibay. Marka hore ka gooy."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Qaybtaas la wadaago lama xirin."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} waa go'an."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} wali waa la rakibay sababtoo ah waxaa la isticmaalayaa."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Qaybtaas la wadaago hadda lama liis geliyo."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} horey ayaa loo xiray."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} waa la rakibay laakiin waxba kuma jawaabo halkaas, sidaas darteed "
+"marka hore nadiifi."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr ""
+"{share} waxay u baahan tahay eray sirta ah oo marnaba aan la xusuusan."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} waxay u baahan tahay xaqiijinta desktop-ka. Mar kale ku xir "
+"Shabakadda."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} wali waa ku xiran. Marka hore ka gooy."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Qaybta la wadaago wali waa la rakibay."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} mar dambe lama liis geliyo."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Lama akhriyi karo faylalka server-ka. Hubi cinwaanka, gelitaanka iyo fasaxa."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} waa la rakibay laakiin ma jawaabo."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} ma rakiban."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Lama diyaarin karin erayga sirta ah ee server-ka."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Waxaa loo baahan yahay eray sirta ah."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Habka xaqiijinta la taageerayo maaha."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} waa ku xiran."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Lama akhriyi karin faylalka clipboard-ka."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Lama bilaabi karo akhriye."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Akhris oo keliya"
 
 msgid "Format…"
-msgstr ""
+msgstr "Qaabee…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Ku rakib"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Folders-ka la doorbiday"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Ku xir Server…"
 
 msgid "Network"
-msgstr ""
+msgstr "Shabakad"
 
 msgid "Storage"
-msgstr ""
+msgstr "Kaydinta"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Ka gooy xiriirka"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Mar kale ku xir"
 
 msgid "Forget"
-msgstr ""
+msgstr "Illoobi"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"Beddel faylka ku jira folder-ka kaliya haddii kii aad nuqulaysid uu ka cusub"
+" yahay."
 
 msgid "Server type"
-msgstr ""
+msgstr "Nooca Server"
 
 msgid "Password"
-msgstr ""
+msgstr "Erayga sirta ah"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Isticmaal xiriir ammaan ah"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Xusuusnow erayga sirta ah ee kani"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Jooji"
 
 msgid "Connect"
-msgstr ""
+msgstr "Xiriir"
 
 msgid "Connect to Server"
-msgstr ""
+msgstr "Ku xir Server"
 
 msgid "Connecting… Enter your local account password when prompted."
 msgstr ""
+"Isku xir… Geli erayga sirta ah ee akoonkaaga maxalliga ah marka la weydiiyo."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Isku xiraya…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Shaqaalaha isku xirka wuu joogsaday. Isku day mar kale."
 
 msgid "Format"
-msgstr ""
+msgstr "Qaabeyn"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Ka-saar rakibidda"
 
 msgid "Eject"
-msgstr ""
+msgstr "Ka soo bixi"
 
 msgid "Properties"
-msgstr ""
+msgstr "Sifooyinka"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Lama furi karin GNOME Disks."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Drive-ka wuu isbeddelay ama mar dambe lama heli karo."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Drive-kan wuxuu awood la wadaagaan drive-yo kale. Si gooni ah uga-saar "
+"rakibidda muggihiisa."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"Drive-kan lama soo bixin karo. Si gooni ah uga-saar rakibidda muggihiisa."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Lama ka-saar karin rakibidda mugga."
 
 msgid "Open With"
-msgstr ""
+msgstr "Ku fur"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Ma jiro barnaamij la diiwaangeliyay faylkan."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Wax la dhejiyo ma jiro."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Magac ayaa loo baahan yahay."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} shay"
+msgstr[1] "{count} shayyo"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Mar kale ku xir…"
 
 msgid "File name"
-msgstr ""
+msgstr "Magaca faylka"
 
 msgid "_Cancel"
-msgstr ""
+msgstr "_Jooji"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Goobta folder-ka"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Baadho folder-kan"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Eeg oo kala saar"
 
 msgid "File _name"
-msgstr ""
+msgstr "Magaca faylka _ (_N)"
 
 msgid "File type"
-msgstr ""
+msgstr "Nooca faylka"
 
 msgid "Options"
-msgstr ""
+msgstr "Ikhtiyaarro"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Dooro magac fayl ama folder kale"
 
 msgid "Folder name"
-msgstr ""
+msgstr "Magaca folder-ka"
 
 msgid "Create"
-msgstr ""
+msgstr "Abuur"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Lama abuuri karin folder-ka"
 
 msgid "Replace"
-msgstr ""
+msgstr "Beddel"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Geli waddo buuxda ama URI fayl maxalli ah"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Dooro folder maxalli ah ama drive ku xiran"
 
 msgid "Loading…"
-msgstr ""
+msgstr "La soo dejinayo…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Folder-ka lama heli karo"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Fur Terminal-ka"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Ma jiraan waxyaabo muuqda"
 
 msgid "Preview"
-msgstr ""
+msgstr "Eeg hore"
 
 msgid "Contents"
-msgstr ""
+msgstr "Waxa ku jira"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Akhrinaya…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Daawashada horudhaca"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Warbaahintan halkan lama ciyaari karo."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Koobi goobta"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "Furo faylka waalidka"
 
 msgid "Permissions"
-msgstr ""
+msgstr "Ogolaanshaha"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Waxba lama akhrin karin"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Raadi faylal iyo abkaal"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Xaggee la raadinayo"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Baaxadda raadinta"
 
 msgid "Load More"
-msgstr ""
+msgstr "Soo rar wax dheeraad ah"
 
 msgid "Searching…"
-msgstr ""
+msgstr "Raadinaysa…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Raadintaa aad bay u dheer tahay in la diro."
 
 msgid "No matches"
-msgstr ""
+msgstr "Ma jiraan natiijooyin iswaafaqsan"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
+msgstr "Raadinta ma socoto. Bilow uflinux-searchd, ama ka bax oo dib u gal."
 
 msgid "Search took too long to answer. Try again."
 msgstr ""
+"Raadintu waxay qaadataay waqti aad u dheer si ay uga jawaabto. Isku day mar "
+"kale."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Index-ka dib ayaa loo dhisayaa. Isku day mar kale daqiiqad ka dib."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Waxaa jira tiro aad u badan oo natiijooyin ah oo hal mar la muujin karo. "
+"Xaddid raadinta."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Index-ka raadintu wuu diiday weyddiintaan."
 
 msgid "Files"
-msgstr ""
+msgstr "Faylal"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Jooji wareejinta"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Xawaaraha wareejinta muddada, kan ugu dambeeyay dhanka midig"
 
 msgid "Name"
-msgstr ""
+msgstr "Magac"
 
 msgid "Items left"
-msgstr ""
+msgstr "Waxyaabaha hadhay"
 
 msgid "Time left"
-msgstr ""
+msgstr "Waqtiga hadhay"
 
 msgid "From"
-msgstr ""
+msgstr "Laga bilaabo"
 
 msgid "To"
-msgstr ""
+msgstr "Ilaa"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Faahfaahin yar"
 
 msgid "More Details"
-msgstr ""
+msgstr "Faahfaahin dheeraad ah"
 
 msgid "Resume"
-msgstr ""
+msgstr "Sii wad"
 
 msgid "Pause"
-msgstr ""
+msgstr "Joogsii"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Xawaaraha wareejinta"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Xawaaraha cabbirka…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cdhamaystiran"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "La joojiyay"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Qayb ahaan dhamaystiran"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Wareejintu way guuldareysatay"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Joojinayo…"
 
 msgid "Paused"
-msgstr ""
+msgstr "Waa la hakaday"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Diyaarinayo…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Waa la hakaday · {percent}% cdhamaystiran"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cdhamaystiran"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Waa la hakaday · {written} la qoray"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} ilaa hadda"
 
 msgid "File Operations"
-msgstr ""
+msgstr "Hawlaha Faylka"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Hakayso Dhammaan"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Jooji Dhammaan"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Muuji faahfaahinta wareejinta"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Joojinta dib-u-noqodka waa la joojiyay"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "Folder madhan"
 
 msgid "Columns"
-msgstr ""
+msgstr "Tiirarka"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Soo celi Waxa La Doortay"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Madhi Qashinka…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Menu-ga Ugu Muhiimsan"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Ma aanan bilaabin rarista ururintan."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Qashinku waa madhan yahay"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Faylal dhawaanahan ma jiraan"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Weli waxba lagama calaamadeeyin xiddig"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} lama heli karo"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "Ma aanan rarin goobtan. Riix F5 si aad dib u isku daydo."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Soo celi shaygan Qashinka ka hor intaadan furin."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Beddel Dhinaca (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Muuji Dhammaan Tab-yada"
 
 msgid "Back"
-msgstr ""
+msgstr "Gadaal"
 
 msgid "Forward"
-msgstr ""
+msgstr "U gudbi"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Menu-ka ugu weyn"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Daawo oo kala saar"
 
 msgid "Search files"
-msgstr ""
+msgstr "Raadi faylalka"
 
 msgid "Address"
-msgstr ""
+msgstr "Ciwaan"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Sifee magacyada galkan ku jira"
 
 msgid "No matches. Clear the search to show all items."
 msgstr ""
+"Ma jiro wax la helo. Tirtir raadinta si aad u muujiso dhammaan qaybaha."
 
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Dabagalka kiiboodhka"
 
 msgid "Undo"
-msgstr ""
+msgstr "Tirtir"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "Darbiga dhinaca"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Muuqaal hore oo otomaatig ah"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Gal cusub"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "Muuji faylalka qarsoon"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Muuqaallada hore ee sawirrada"
 
 msgid "New window"
-msgstr ""
+msgstr "Daaqad cusub"
 
 msgid "Size"
-msgstr ""
+msgstr "Cabbir"
 
 msgid "Type"
-msgstr ""
+msgstr "Nooc"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Taariikhda wax ka beddelka"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Kala-soocidda rogan"
 
 msgid "View"
-msgstr ""
+msgstr "Arag"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Kala-sooc"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Drive-ka waa la soo saaray."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Hawsha drive-ka way fashilantay."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Volume-ka waa la rakibay"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Volume-ka si badbaado leh ayaa loo saari karaa"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Ka gooy wadaagga duugan ka hor inta aan dib loo xirin."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"Ma aan la kaydin karin doorbidka gelitaanka. Mar kale isku day dhawaan."
 
 msgid "Only local files and mounted shares can be dropped."
 msgstr ""
+"Kaliya faylalka maxalliga ah iyo wadaagga la rakibay ayaa la tuuri karaa."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Ma aan la akhrin karin faylalkii la tuuray."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Buugga calaamadaha waa la tirtiray {name}"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Waxaa lagu calaamadeeyay buugga calaamadaha {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Si joogto ah u tirtir {count} shay?"
+msgstr[1] "Si joogto ah u tirtir {count} shay?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Shayyadan lama soo kaban karo Qashinka."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Si joogto ah u tirtir"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "Amarka rar waa loo baahan yahay si loo abuuro kaydka RAR."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Folderkani ma heli karo."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Ma aan la furin karin Terminal."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Ii dir iyada oo loo marayo Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Folders-ka waalidka"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Xiro"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Tab cusub (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Maareeyaha Faylalka"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Baadho faylalka, kaydka iyo wadaagga shabakadda"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "folder;maareeyaha;baadho;disk;dukumeenti;arkayn;"
 
 msgid "New Window"
-msgstr ""
+msgstr "Daaqad Cusub"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Kombuyuutarkayga"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Ku xir qayb wadaag oo shabakadeed"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Geli erayga sirta ah ee akoonkaaga maxalliga ah si aad ugu xirto qaybta "
+"wadaagga shabakadda."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Ka gooy qayb wadaag oo shabakadeed oo la maareeyo"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Ka gooy qayb wadaag oo shabakadeed oo la maareeyo."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -669,7 +713,141 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Si badbaado leh uga fur volume maxalli ah"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Si badbaado leh uga fur volume maxalli ah."
+
+
+msgid "Rename"
+msgstr "Magac beddel"
+
+msgid "Save"
+msgstr "Kaydi"
+
+msgid "Enter Administrator Mode"
+msgstr "Gal Habka Maamulaha"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Mugga"
+
+msgid "Administrator Mode"
+msgstr "Habka Maamulaha"
+
+msgid "Exit"
+msgstr "Bax"
+
+msgid "Exit Administrator Mode"
+msgstr "Ka bax Habka Maamulaha"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Aqoonsiga Maamulaha waa la joojiyay ama wuu guuldarraystay."
+
+msgid "Absolute path"
+msgstr "Waddada buuxda"
+
+msgid "Parent Folder"
+msgstr "Folder-ka Waalidka"
+
+msgid "Reload"
+msgstr "Dib u soo dejiso"
+
+msgid "New File"
+msgstr "Fayl Cusub"
+
+msgid "Copy To…"
+msgstr "Koobi u samee…"
+
+msgid "Move To…"
+msgstr "U guuri…"
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Habka Maamulaha wuxuu kaliya taageeraa folder-yada maxalliga ah."
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Aqoonsanaado si aad u maamusho faylalka la ilaaliyo ee tabkan."
+
+msgid "Working…"
+msgstr "Shaqaynaya…"
+
+msgid "Could not complete the operation"
+msgstr "Ma aanan dhamaystiri karin hawsha"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Xiriirka maamulaha waa la xidhay. Bax oo dib isku day."
+
+msgid "Select a file or folder first."
+msgstr "Marka hore dooro fayl ama folder."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Si joogto ah u tirtir {path} iyo dhammaan waxa ku jira?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Geli dariiqa goobta buuxa, oo ay ku jirto magaca cusub."
+
+msgid "Invalid name or path"
+msgstr "Magac ama dariiq aan sax ahayn"
+
+msgid "Paired tab"
+msgstr "Tab isku xiran"
+
+
+msgid "Save or cancel the current edit first."
+msgstr "Marka hore kaydi ama jooji tafatirka hadda jira."
+
+
+msgid "Paste as Link"
+msgstr "Ku dheji sidii xiriir"
+
+msgid "New Shortcut…"
+msgstr "Dabacsanaan Cusub…"
+
+msgid "Create Symbolic Link"
+msgstr "Samee Xiriir Calaamadeed"
+
+msgid "Open Target Location"
+msgstr "Meesha bartilmaameedka fur"
+
+msgid "Link Target"
+msgstr "bartilmaameedka xiriirka"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Foldarka Desktop ma heli karo."
+
+msgid "Destination folder"
+msgstr "Folder-ka meesha loo socdo"
+
+msgid "New Shortcut"
+msgstr "Kordhinta Degdegga ah ee Cusub"
+
+msgid "Could not create link."
+msgstr "Lama abuuri karin xiriirka."
+
+msgid "File, folder or web address"
+msgstr "Fayl, fowlder ama ciwaan web"
+
+msgid "Create Desktop Shortcut"
+msgstr "Samee Kordhinta Miiska"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Yoolka xiriirka ma heli karo ama waa mid aan ansax ahayn."
+
+msgid "Show file extensions"
+msgstr "Muuji kordhinnada faylasha"
+
+msgid "File previews"
+msgstr "Hordhaca faylasha"
+
+msgid "Icon size"
+msgstr "Cabbirka astaamaha"
+
+msgid "Zoom out"
+msgstr "Yaree"
+
+msgid "Zoom in"
+msgstr "Weynee"
+
+msgid "Reset zoom"
+msgstr "Soo celi cabbirka"

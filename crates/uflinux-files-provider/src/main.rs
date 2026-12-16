@@ -153,6 +153,31 @@ struct Live {
 }
 
 impl Live {
+    // Reuse the desktop watcher, including when the first trash operation
+    // creates the files directory after login.
+    fn watch_trash(&self) {
+        let mut wanted = Vec::new();
+        if self.service.upgrade().is_some_and(|s| s.shows_trash()) {
+            for (root, _) in ufm_core::paths::trash_roots() {
+                let files = root.join("files");
+                if let Some(dir) = files.ancestors().take(3).find(|p| p.is_dir()) {
+                    wanted.push(dir.to_owned());
+                }
+            }
+        }
+        for dir in self.watcher.watched() {
+            if dir != self.desktop
+                && Some(dir.as_path()) != self.desktop.parent()
+                && !wanted.contains(&dir)
+            {
+                self.watcher.unwatch(&dir);
+            }
+        }
+        for dir in wanted {
+            self.watcher.watch(&dir);
+        }
+    }
+
     /// Start watching. `None` when inotify or a wake descriptor cannot be created, which
     /// leaves the provider serving from a model that only the rescan timer updates.
     fn start(service: Weak<Service>, desktop: &Path) -> Option<Arc<Self>> {
@@ -200,6 +225,7 @@ impl Live {
             self.watcher.watch(&self.desktop);
         }
 
+        self.watch_trash();
         let interval = if self.watcher.watched().contains(&self.desktop) {
             RESCAN
         } else {
@@ -240,8 +266,12 @@ impl Live {
         {
             self.rearm();
             self.read();
-        } else if ready.contains(&self.desktop) {
+        } else if ready
+            .iter()
+            .any(|dir| Some(dir.as_path()) != self.desktop.parent())
+        {
             self.read();
+            self.watch_trash();
         }
     }
 

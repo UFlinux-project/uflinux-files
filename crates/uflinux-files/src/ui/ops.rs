@@ -46,7 +46,7 @@ const COPY_FLAGS: gio::FileCopyFlags = gio::FileCopyFlags::NOFOLLOW_SYMLINKS;
 /// Metadata flags for [`gio::FileExt::copy_attributes`]. `ALL_METADATA` asks
 /// for everything the filesystem can carry, including the timestamps that a
 /// plain copy would leave at now.
-const META_FLAGS: gio::FileCopyFlags = gio::FileCopyFlags::ALL_METADATA;
+const META_FLAGS: gio::FileCopyFlags = gio::FileCopyFlags::ALL_METADATA.union(COPY_FLAGS);
 
 /// The attributes an enumeration has to return for the recursion to work: the
 /// name to recurse on, and the type to decide whether to.
@@ -769,7 +769,7 @@ pub(super) fn split_name(name: &str) -> (&str, &str) {
 pub(crate) fn exists(location: &Location) -> bool {
     location
         .as_path()
-        .is_some_and(|path| gio::File::for_path(path).query_exists(NO_CANCEL))
+        .is_some_and(|path| path.symlink_metadata().is_ok())
 }
 
 /// The `GIO` handle for a location, when it is a path the kernel can see.
@@ -2352,6 +2352,34 @@ mod tests {
         );
         clipboard.clear();
         assert!(clipboard.is_empty());
+    }
+
+    #[test]
+    fn copy_move_and_delete_a_directory_link_leave_its_target_alone() {
+        let dir = tempfile::tempdir().unwrap();
+        let target = dir.path().join("original");
+        fs::create_dir(&target).unwrap();
+        fs::write(target.join("important"), "kept").unwrap();
+        let source = dir.path().join("source");
+        std::os::unix::fs::symlink("original", &source).unwrap();
+        let copy = dir.path().join("copy");
+        let brake = Brake::new();
+        copy_file(
+            &gio::File::for_path(&source),
+            &gio::File::for_path(&copy),
+            COPY_FLAGS,
+            &brake,
+            None,
+        )
+        .unwrap();
+        assert_eq!(copy.read_link().unwrap(), PathBuf::from("original"));
+        let moved = gio::File::for_path(dir.path().join("renamed"));
+        gio::File::for_path(&copy)
+            .move_(&moved, COPY_FLAGS, NO_CANCEL, None)
+            .unwrap();
+        remove_all(&moved, &brake).unwrap();
+        assert!(source.is_symlink());
+        assert_eq!(fs::read(target.join("important")).unwrap(), b"kept");
     }
 
     #[test]

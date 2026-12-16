@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — bla gjennom filar, arkiv og nettverksdelingar\n"
+"\n"
+"Bruk:\n"
+"  uflinux-files [PATH|URL ...]          opne eit vindauge, éin tabell per stad\n"
+"  uflinux-files --sweep-mounts          rydde opp i døde monteringar og attverande filar\n"
+"  uflinux-files --connect-at-login      montere delingane som er merkte «connect ved innlogging»\n"
+"  uflinux-files --desktop-icons         teikn skrivebordet, dersom ingen shell tek seg av å teikne det\n"
+"  uflinux-files --version\n"
+"\n"
+"Alternativ for --sweep-mounts:\n"
+"  --idle-after SECONDS   også kople frå delingar som ikkje er brukte i minst denne tida\n"
+"  --json                 rapporter kva som vart gjort som eitt JSON-objekt\n"
+"\n"
+"Alternativ for --connect-at-login:\n"
+"  --json                 rapporter det som vart forsøkt, som eitt JSON-objekt\n"
+"\n"
+"Andre alternativ:\n"
+"  --new-window           opne eit nytt vindauge i staden for å fokusere eit opent vindauge\n"
+"  -h, --help             vis denne teksten\n"
+"  --version              skriv ut versjonen\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Skrivebordsseansesambandet er ikkje tilgjengeleg. Logg deg inn igjen."
@@ -662,7 +682,7 @@ msgid "Could not open Terminal."
 msgstr "Kunne ikkje opne terminalen."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Send via Bluetooth…"
 
 msgid "Parent folders"
 msgstr "Overordna mapper"
@@ -792,3 +812,58 @@ msgstr "Ugyldig namn eller veg"
 
 msgid "Paired tab"
 msgstr "Parvis tabulator"
+
+
+msgid "Link Target"
+msgstr "Lenke mål"
+
+msgid "Destination folder"
+msgstr "Målmappe"
+
+msgid "Paste as Link"
+msgstr "Lim inn som lenke"
+
+msgid "New Shortcut"
+msgstr "Ny gjenveg"
+
+msgid "New Shortcut…"
+msgstr "Ny hurtigkommando…"
+
+msgid "File, folder or web address"
+msgstr "Fil, mappe eller nettadresse"
+
+msgid "Open Target Location"
+msgstr "Opna målposisjon"
+
+msgid "Could not create link."
+msgstr "Kunne ikkje opprette lenke."
+
+msgid "The Desktop folder is unavailable."
+msgstr "Desktop-mappa er ikkje tilgjengeleg."
+
+msgid "Create Symbolic Link"
+msgstr "Oppretta symbolisk lenkje"
+
+msgid "Create Desktop Shortcut"
+msgstr "Opprett skrivebordsgåve"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Lenket mål er ikkje tilgjengeleg eller ugyldig."
+
+msgid "Show file extensions"
+msgstr "Vis filendingar"
+
+msgid "File previews"
+msgstr "Førehandsvising av filer"
+
+msgid "Icon size"
+msgstr "Ikonstorleik"
+
+msgid "Zoom out"
+msgstr "Zoom ut"
+
+msgid "Zoom in"
+msgstr "Zoom inn"
+
+msgid "Reset zoom"
+msgstr "Nullstill zoom"

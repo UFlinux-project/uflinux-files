@@ -37,517 +37,538 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — ፋይሎችን፣ መዝገቦችን እና የኔትወርክ ማጋራቶችን መመልከት\n"
+"\n"
+"አጠቃቀም:\n"
+"  uflinux-files [PATH|URL ...]          መስኮት ማክፈት፣ ለእያንዳንዱ ቦታ አንድ ታብ\n"
+"  uflinux-files --sweep-mounts          የሞቱ ማውንቶችን እና የቀሩ ፋይሎችን ማጽዳት\n"
+"  uflinux-files --connect-at-login      በመግቢያ ጊዜ ያገናኙ ተብሎ የተለዩ ማጋራቶችን ማውንቅ\n"
+"  uflinux-files --desktop-icons         ዴስክቶፕን መሳል፣ ሼል ካልሰለው\n"
+"  uflinux-files --version\n"
+"\n"
+"ለ--sweep-mounts አማራጮች:\n"
+"  --idle-after ሰከንዶች   እንዲሁም ለቢያንስ ይህ ጊዜ ያልተጠቀሙ ማጋራቶችን መለየት\n"
+"  --json                 የተደረገውን እንደ አንድ JSON ኦብጀክት ሪፖርት ማድረግ\n"
+"\n"
+"ለ--connect-at-login አማራጮች:\n"
+"  --json                 የተሞከረውን እንደ አንድ JSON ኦብጀክት ሪፖርት ማድረግ\n"
+"\n"
+"ሌሎች አማራጮች:\n"
+"  --new-window           ክፍት ያለውን መስኮት በማተኮር ምትኩ አዲስ መስኮት ማክፈት\n"
+"  -h, --help             ይህን ጽሑፍ ማሳየት\n"
+"  --version              ስሪቱን ማተም\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "የዴስክቶፕ ሴሽን ባስ አልተገኘም። እንደገና ይግቡ።"
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"የዴስክቶፕ ማረጋገጫ ኤጀንት አልተገኘም። UFlinux ዴስክቶፕ እየሰራ መሆኑን ያረጋግጡ እና እንደገና ይሞክሩ።"
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "ሌላ የኔትወርክ ሥራ እየተካሄደ ነው። በቅርቡ እንደገና ይሞክሩ።"
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} አስቀድመው ተጭኗል። መጀመሪያ አግናኙን ያቋርጡ።"
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "ያ ማጋራት አልተገናኘም።"
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} ከኔትወርክ ተለይቷል።"
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} አሁንም ተጭኗል ምክንያቱም ጥቅም ላይ ነው።"
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "ያ ማጋራት ከእንግዲህ አልተዘረዘረም።"
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} አስቀድ"
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
+msgstr "{share} ተጭኗል ግን በዚያ ምንም አይመልስም፣ ስለዚህ መጀመሪያ አጽድቅበት።"
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} በጭራሽ ያልተታወሰ የይለፍ ቃል ይፈልጋል።"
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} የዴስክቶፕ ማረጋገጫ ይፈልጋል። ከኔትወርክ እንደገ"
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} አሁንም ተገናኝቷል። መጀመሪያ አግናኙን ያቋርጡ።"
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "ማጋራቱ አሁንም ተጭኗል።"
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} ከእንግዲህ አልተዘረዘረም።"
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
+msgstr "የአገልጋዩን ፎልደር ማንበብ አልተቻለም። አድራሻውን፣ መግቢያውን እና ፈቃዶቹን ያረጋግጡ።"
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} ተጭኗል ግን ምላሽ አይሰጥም።"
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} አልተጭነም።"
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "የአገልጋዩን የይለፍ ቃል ማዘጋጀት አልተቻለም።"
 
 msgid "A password is required."
-msgstr ""
+msgstr "የይለፍ ቃል ያስፈ"
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "የማይደገፍ የማረጋገጫ ዘዴ።"
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} ተገናኝቷል።"
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "የክሊፕቦርድ ፋይሎችን ማንበብ አልተቻለም።"
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "አንባቢ መጀመር አይቻልም።"
 
 msgid "Read-only"
-msgstr ""
+msgstr "ለንባብ ብቻ"
 
 msgid "Format…"
-msgstr ""
+msgstr "ቅርጸት…"
 
 msgid "Mount"
-msgstr ""
+msgstr "ማያያዝ"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "የሚመረጡ ፎልደሮች"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "ከአገልጋይ ጋር መገናኘት…"
 
 msgid "Network"
-msgstr ""
+msgstr "ኔትወርክ"
 
 msgid "Storage"
-msgstr ""
+msgstr "ማከማቻ"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "አገናኝን ያቋርጥ"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "እንደገና መገናኘት"
 
 msgid "Forget"
-msgstr ""
+msgstr "ማስታወሻ ማስወገድ"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "በፎልደሩ ውስጥ ያለውን ፋይል ይተኩ፣ ነገር ግን እየተቀዳው ያለው አዲስ ከሆነ ብቻ።"
 
 msgid "Server type"
-msgstr ""
+msgstr "የአገልጋይ ዓይነት"
 
 msgid "Password"
-msgstr ""
+msgstr "የይለፍ ቃል"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "ደህንነ"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "ይህን የይለፍ ቃል ያስታውሱ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "ተወው"
 
 msgid "Connect"
-msgstr ""
+msgstr "ግንኙነት አድርግ"
 
 msgid "Connect to Server"
-msgstr ""
+msgstr "ከሰርቨር ጋር ተገናኝ"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "ማገናኘት… በሚጠየቅበት ጊዜ የአካባቢዎን የመለያ የይለፍ ቃል ይተይቡ።"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "እየተገናኘ…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "የግንኙነት ሠራተኛው ቆመ። እንደገና ይሞክሩ።"
 
 msgid "Format"
-msgstr ""
+msgstr "ቅርጸት"
 
 msgid "Unmount"
-msgstr ""
+msgstr "ማውረድ"
 
 msgid "Eject"
-msgstr ""
+msgstr "ማውጣት"
 
 msgid "Properties"
-msgstr ""
+msgstr "ባህሪያት"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disks መክፈት አልተቻለም።"
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "ድራይቩ ተለወጠ ወይም ከእንግዲህ የማይገኝ ነው።"
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
-msgstr ""
+msgstr "ይህ ድራይቭ ከሌሎች ድራይቮች ጋር ኃይልን"
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "ይህ ድራይቭ መውጣት አይ"
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "መጠኑን ማውረድ አልተቻለም።"
 
 msgid "Open With"
-msgstr ""
+msgstr "በዚህ ክፍት"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "ለዚህ ፋይል የተመዘገበ መተግበሪያ የለም።"
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "ለመጣበቅ ነገር የለም።"
 
 msgid "A name is needed."
-msgstr ""
+msgstr "ስም ያስፈልጋል።"
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} ንጥሎች"
+msgstr[1] "{count} ንጥሎች"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "እንደገና ተገናኝ…"
 
 msgid "File name"
-msgstr ""
+msgstr "የፋይል ስም"
 
 msgid "_Cancel"
-msgstr ""
+msgstr "_አስረካ"
 
 msgid "Folder location"
-msgstr ""
+msgstr "የፎልደር ቦታ"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "በዚህ ፎልደር ውስጥ ፈልግ"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "ይመልከቱ እና ይስተካከሉ"
 
 msgid "File _name"
-msgstr ""
+msgstr "የፋይል ስም (_N)"
 
 msgid "File type"
-msgstr ""
+msgstr "የፋይል ዓይነት"
 
 msgid "Options"
-msgstr ""
+msgstr "አማራጮች"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "የተለየ የፋይል ስም ወይም የፎልደር ስም ይምረጡ"
 
 msgid "Folder name"
-msgstr ""
+msgstr "የፎልደር ስም"
 
 msgid "Create"
-msgstr ""
+msgstr "ፍጥረ"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "ፎልደሩን መፍጠር አልተቻለም"
 
 msgid "Replace"
-msgstr ""
+msgstr "ተተኪ"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "ፍጹም መንገድ ወይም የአካባቢ ፋይል URI ይግቡ"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "የአካባቢ ፎልደር ወይም የተገናኘ ድራይቭ ይምረጡ"
 
 msgid "Loading…"
-msgstr ""
+msgstr "እየተጫነ…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "ፎልደሩ አልተገኘም"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "በተርሚናል ውስጥ ክፈት"
 
 msgid "No visible items"
-msgstr ""
+msgstr "የሚታዩ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
 msgstr "ቅድመ ዕይታ"
 
 msgid "Contents"
-msgstr ""
+msgstr "ይዘቶች"
 
 msgid "Reading…"
-msgstr ""
+msgstr "እየተነበበ…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "የመጫወት ቅድመ-እይታ"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "ይህ ሚዲያ እዚህ መጫወት አይቻልም።"
 
 msgid "Copy Location"
-msgstr ""
+msgstr "የቅጂ ቦታ"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "ዋናውን ፎልደር ክፈት"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "ፈቃዶች"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "ምንም ማንበብ አልተቻለም"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "ፋይሎችንና መተግበሪያዎችን ፈልግ"
 
 msgid "Where to look"
-msgstr ""
+msgstr "የት መፈለግ"
 
 msgid "Search scope"
-msgstr ""
+msgstr "የፍለጋ ስፋት"
 
 msgid "Load More"
-msgstr ""
+msgstr "ተጨማሪ አትም"
 
 msgid "Searching…"
-msgstr ""
+msgstr "እየፈለግን ነው…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "ያ ፍለጋ ለመላክ በጣም ረጅም ነው።"
 
 msgid "No matches"
-msgstr ""
+msgstr "ምንም የሚመሳሰሉ ነገሮች የሉም"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
+msgstr "ፍለጋው አይሰራም። uflinux-searchd ጀምር፣ ወይም ከመለያህ"
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "ፍለጋው መልስ ለመስጠት በጣም ረጅም ጊዜ"
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "ኢንዴክሱ እየተገነባ ነው። ትንሽ በኋላ እንደገና ይሞክሩ።"
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "በአንድ ጊዜ ለማሳየት በጣም ብዙ የሚመሳሰሉ ውጤቶች አሉ። ፍለጋውን ያጠባሩ።"
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "የፍለጋ ኢንዴክሱ ይህን ጥያቄ ውድቅ አደረገ።"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "ፋይሎች"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "ሽግግሩን ያስተላልፉ"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "የሽግግር ፍጥነት በጊዜ ሂደት፣ አዲሱ በቀኝ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "ስም"
 
 msgid "Items left"
-msgstr ""
+msgstr "የቀሩ ንጥሎ"
 
 msgid "Time left"
-msgstr ""
+msgstr "የቀረ ጊዜ"
 
 msgid "From"
-msgstr ""
+msgstr "ከ"
 
 msgid "To"
-msgstr ""
+msgstr "ወደ"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "ያነሱ ዝርዝሮች"
 
 msgid "More Details"
-msgstr ""
+msgstr "ተጨማሪ ዝርዝሮች"
 
 msgid "Resume"
-msgstr ""
+msgstr "ቀጥል"
 
 msgid "Pause"
-msgstr ""
+msgstr "አቆም"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "የማስተላለፍ ፍጥነት"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "ፍጥነትን መለካት…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cተጠናቀቀ"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "ተሰርዟል"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "በከፊል ተጠናቀቀ"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "ማስተላለፍ አልተሳካም"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "እየተሰረዘ…"
 
 msgid "Paused"
-msgstr ""
+msgstr "ተቆመ"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "እየተዘጋጀ…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "ተቆመ · {percent}% cተጠናቀቀ"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cተጠናቀቀ"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "ተቆመ · {written} ተጻፈ"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} እስካሁን"
 
 msgid "File Operations"
-msgstr ""
+msgstr "የፋይል ስራዎች"
 
 msgid "Pause All"
-msgstr ""
+msgstr "ሁሉንም አቆም"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "ሁሉንም ያስረክቡ"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "የማስተላለፍ ዝርዝሮችን ያሳዩ"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "መመለስ ተቆመ"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "ባዶ ፎልደር"
 
 msgid "Columns"
-msgstr ""
+msgstr "አምዶች"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "የተመረጡትን መልሰው ያስቀምጡ"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "ቆሻሻውን አዘውት…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "ዋና ምናሌ"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "ይህን ስብስብ ማጫን መጀመር አል"
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "ቆሻሻው ባዶ ነው"
 
 msgid "No recent files"
-msgstr ""
+msgstr "የቅርብ ጊዜ ፋይሎች የሉም"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "አሁንም ምንም ነገር ኮከብ አልተሰጠውም"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} የማይገኝ"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "ይህን ቦታ ማጫወት አልተቻለም። እንደገና ለመሞከር F5 ይጫኑ።"
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "ይህን ንጥል ከመክፈቱ በፊት ከቆሻሻ መደርደሪያ ይመልሱት።"
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "የጎን ምናሌ"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "ሁሉንም ታብሶች አሳይ"
 
 msgid "Back"
-msgstr ""
+msgstr "ወደ ኋላ"
 
 msgid "Forward"
-msgstr ""
+msgstr "ወደፊት"
 
 msgid "Main menu"
-msgstr ""
+msgstr "ዋና ምናሌ"
 
 msgid "View and sort"
-msgstr ""
+msgstr "ይመልከቱ እና ይስ"
 
 msgid "Search files"
-msgstr ""
+msgstr "ፋይሎችን ፍለግ"
 
 msgid "Address"
-msgstr ""
+msgstr "አድራሻ"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "በዚህ ፎልደር ውስጥ ያሉ ስሞችን ማጣሪያ አድርግ"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "ምንም የሚመሳሰል ነገር የለም። ሁሉንም ንጥሎች ለማሳየት ፍለጋውን ያጽዱ።"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
 msgstr "የፊደል ሠሌዳው አቋራጭ"
 
 msgid "Undo"
-msgstr ""
+msgstr "መልሶ ሰርዝ"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "የጎን ሰሌዳ"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "ራስ-ሰር ቅድመ እይታ"
 
 msgid "New Folder"
-msgstr ""
+msgstr "አዲስ ፎልደር"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "የተ"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "የምስል ቅድመ-እይታዎች"
 
 msgid "New window"
-msgstr ""
+msgstr "አዲስ መስኮት"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -558,117 +579,117 @@ msgid "Type"
 msgstr "ዓይነት"
 
 msgid "Date modified"
-msgstr ""
+msgstr "የተሻሻለበት ቀን"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "ተገላቢጦሽ ቅደም ተከተል"
 
 msgid "View"
-msgstr ""
+msgstr "ይመልከቱ"
 
 msgid "Sort By"
-msgstr ""
+msgstr "በዚህ መሰረት ያስተላልፉ"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "ድራይቭ ተጣልቷል።"
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "የድራይቭ ሥራ አልተሳካም።"
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "ቮሉም ተጭኗል"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "ቮሉም ለማስወገድ ደህንነቱ የተጠበቀ ነው"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "እንደገና ከማገናኘትዎ በፊት ያረጀውን ሻር ያላቅቁ።"
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "የመግቢያ ምርጫውን ማስቀመጥ አልተቻለም። በቅርቡ እንደ"
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "የአካባቢ ፋይሎች እና የተገጠሙ ማጋራቶች ብቻ ሊጣሉ ይች"
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "የተጣሉትን ፋይሎች ማንበብ አልተቻለም።"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "ለ{name} የቡክማርክ ተወግዷል"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "በመጽሐፍ ምልክት የተደረገ {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "በቋሚነት {count} ንጥሎችን ማስወገድ እንደሚፈልጉ?"
+msgstr[1] "በቋሚነት {count} ንጥሎችን ማስወገድ እንደሚፈልጉ?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "እነዚህ ንጥሎች ከቆሻሻ መመለስ አይቻልም።"
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "በቋሚነት ሰርዝ"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR መዝገቦችን ለመፍጠር የrar ትዕዛዝ ያስፈልጋል።"
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "ይህ ፎልደር አልተገኘም።"
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Terminal መክፈት አልተቻለም።"
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "በBluetooth በኩል ይላኩ…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "የወላጅ ፎልደሮች"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "ዝጋ"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "አዲስ ታብ (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "የፋይል አስተዳዳሪ"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "ፋይሎችን፣ መዝገቦችን እና የኔትወርክ መጋራቶችን ይመርምሩ"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "ፎልደር፤ አስተዳዳሪ፤ መመርመር፤ ዲስክ፤ ሰነድ፤ መጋዘን፤;"
 
 msgid "New Window"
-msgstr ""
+msgstr "አዲስ መስኮት"
 
 msgid "My Computer"
-msgstr ""
+msgstr "የእኔ ኮምፒውተር"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "ከኔትወርክ መጋራት"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "ከኔትወርክ መጋራት ጋር ለመገናኘት የአካባቢዎን የሂሳብ የይለፍ ቃል ያስገቡ።"
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "የሚተዳደር የኔትወርክ መጋራትን አላግኙ"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "የሚተዳደር የኔትወርክ መጋራትን አላግኙ።"
 
 msgid "Mount a local volume"
 msgstr ""
@@ -677,11 +698,142 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "የአካባቢ ቮሉም"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "የአካባቢ ቮልዩምን በደህንነት አስወግድ።"
 
 
 msgid "Rename"
 msgstr "እንደገና ሰይም"
+
+
+msgid "Save"
+msgstr "ማስቀመጥ"
+
+msgid "Enter Administrator Mode"
+msgstr "የአስተዳዳሪ ሁነታ ውስጥ ይግቡ"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} መጠን"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "በዚህ ትር ውስጥ የተጠበቁ ፋይሎችን ለማስተዳደር ማረጋገ"
+
+msgid "Absolute path"
+msgstr "ፍጹም መንገድ"
+
+msgid "Parent Folder"
+msgstr "የወላጅ ፎልደር"
+
+msgid "Reload"
+msgstr "እንደገና ጫን"
+
+msgid "New File"
+msgstr "አዲስ ፋይል"
+
+msgid "Copy To…"
+msgstr "ወደ… ቅጂ ስር"
+
+msgid "Move To…"
+msgstr "ወደ… አንቀሳቅስ"
+
+msgid "Save or cancel the current edit first."
+msgstr "አሁኑን ማርትዕ መጀመሪያ ያስቀምጥ ወይም ያስረክብ።"
+
+msgid "Administrator Mode only supports local folders."
+msgstr "የአስተዳዳሪ ሁነታ የአካባቢ ፎልደሮችን ብቻ ይደግፋል።"
+
+msgid "Working…"
+msgstr "እየሰራ…"
+
+msgid "Could not complete the operation"
+msgstr "ስራውን ማጠናቀቅ አልተቻለም"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "የአስተዳዳሪ ግ"
+
+msgid "Administrator Mode"
+msgstr "የአስተዳዳሪ ሁነታ"
+
+msgid "Exit"
+msgstr "ውጣ"
+
+msgid "Exit Administrator Mode"
+msgstr "ከአስተዳዳሪ ሁነታ ውጣ"
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} እና ሁሉንም ይዘቱን በቋሚነት ማስወገድ?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "አዲሱን ስም ጨምሮ ሙሉውን የመድረሻ መንገድ ይግቡ።"
+
+msgid "Invalid name or path"
+msgstr "ትክክል ያልሆነ ስም ወይም መንገድ"
+
+msgid "Paired tab"
+msgstr "ተጣምሮ ያለ ታብ"
+
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "የአስተዳዳሪ ማረጋገጫ ተሰርዟል ወይም አልተሳካም።"
+
+msgid "Select a file or folder first."
+msgstr "መጀመሪያ ፋይል ወይም ፎልደር ይምረጡ።"
+
+
+msgid "Link Target"
+msgstr "የአገናኝ ዒላማ"
+
+msgid "New Shortcut"
+msgstr "አዲስ የአጭር መንገድ"
+
+msgid "Destination folder"
+msgstr "የመድረሻ ፎልደር"
+
+msgid "Could not create link."
+msgstr "አገናኝ መፍጠር አልተቻለም።"
+
+msgid "New Shortcut…"
+msgstr "አዲስ ማስቀረቢያ…"
+
+msgid "Open Target Location"
+msgstr "ክፍት የዒላማ ቦታ"
+
+msgid "Paste as Link"
+msgstr "እንደ አገናኝ ይጣበቅ"
+
+msgid "File, folder or web address"
+msgstr "ፋይል፣ ፎልደር ወይም የድረ-ገጽ አድራሻ"
+
+msgid "Create Symbolic Link"
+msgstr "ሲምቦሊክ አገናኝ ፍጥረ"
+
+msgid "The Desktop folder is unavailable."
+msgstr "የዴስክቶፕ ፎልደር አልተገኘም።"
+
+msgid "The link target is unavailable or invalid."
+msgstr "የአገናኝ ዒላማው የማይገኝ ወይም ትክክል ያልሆነ ነው።"
+
+msgid "Create Desktop Shortcut"
+msgstr "የዴስክቶፕ ማስቀረቢያ ፈጥር"
+
+msgid "Show file extensions"
+msgstr "የፋይል ቅጥያዎችን አሳይ"
+
+msgid "File previews"
+msgstr "የፋይል ቅድመ እይታዎች"
+
+msgid "Icon size"
+msgstr "የአዶ መጠን"
+
+msgid "Zoom out"
+msgstr "አሳንስ"
+
+msgid "Zoom in"
+msgstr "አሳድግ"
+
+msgid "Reset zoom"
+msgstr "ነባሪውን መጠን መልስ"

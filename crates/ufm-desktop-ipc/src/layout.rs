@@ -221,12 +221,36 @@ impl Layout {
                 _ => fresh.push(index),
             }
         }
+        // Restore the user's placements first. Only the seeded shortcuts
+        // prefer a vertical stack on their first appearance.
+        let defaults = [
+            "uflinux-computer.desktop",
+            "uflinux-trash.desktop",
+            "uflinux-installer.desktop",
+        ];
+        let priority = |index: usize| {
+            defaults
+                .iter()
+                .position(|name| *name == model.items[index].id)
+                .unwrap_or(defaults.len())
+        };
+        fresh.sort_by_key(|index| priority(*index));
         for index in fresh {
             let id = model.items[index].id.clone();
             // The shell's first grid is the primary screen, which is where an
             // icon belongs when nothing says otherwise.
             let preferred = model.monitors.first().map_or(0, |g| g.monitor);
-            match model.first_free_anywhere(preferred) {
+            let initial = model.geometry(preferred).and_then(|grid| {
+                if !defaults.contains(&id.as_str()) {
+                    return None;
+                }
+                let occupied = model.occupied(preferred);
+                (0..grid.rows)
+                    .map(|row| DesktopSlot { col: 0, row })
+                    .find(|slot| !occupied.contains(slot))
+                    .map(|slot| Cell::new(preferred, slot))
+            });
+            match initial.or_else(|| model.first_free_anywhere(preferred)) {
                 Some(cell) => {
                     model.items[index].at = Some(cell);
                     out.placed += 1;
@@ -315,6 +339,27 @@ mod tests {
 
     fn cell(col: u16, row: u16) -> Cell {
         Cell::new(0, DesktopSlot { col, row })
+    }
+
+    #[test]
+    fn seeded_shortcuts_stack_below_existing_icons_and_remain_movable() {
+        let ids = [
+            "uflinux-trash.desktop",
+            "uflinux-installer.desktop",
+            "uflinux-computer.desktop",
+            "notes",
+        ];
+        let mut m = model(&ids);
+        let mut layout = Layout::new();
+        layout.set("notes", cell(0, 0));
+        layout.apply(&mut m);
+        assert_eq!(m.items[2].at, Some(cell(0, 1)));
+        assert_eq!(m.items[0].at, Some(cell(0, 2)));
+        assert_eq!(m.items[1].at, Some(cell(0, 3)));
+        layout.set(ids[2], cell(2, 1));
+        let mut next = model(&ids);
+        layout.apply(&mut next);
+        assert_eq!(next.items[2].at, Some(cell(2, 1)));
     }
 
     #[test]

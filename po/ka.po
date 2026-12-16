@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — ფაილების, არქივებისა და გაზიარებული ქსელური დოსიების გადახედვა\n"
+"\n"
+"გამოყენება:\n"
+"  uflinux-files [PATH|URL ...]          თითოეული მდებარეობის გახსნა ცალკე ფანჯარაში\n"
+"  uflinux-files --sweep-mounts          არაფუნქციონალური კავშირებისა და დარჩენილი ფაილების მოცილება\n"
+"  uflinux-files --connect-at-login      შერჩეული გაზიარებული დოსიების დაკავშირება შესვლისას\n"
+"  uflinux-files --desktop-icons         დესკტოპის ნახატიზაცია, თუ მას გარემო არ მართავს\n"
+"  uflinux-files --version\n"
+"\n"
+"პარამეტრები --sweep-mounts-ისთვის:\n"
+"  --idle-after SECONDS   გათიშოს ასევე დოსიები, რომლებიც არ გამოიყენება მინიმუმ მითითებული წამების განმავლობაში\n"
+"  --json                 შედეგის გამოტანა ერთ JSON ობიექტად\n"
+"\n"
+"პარამეტრები --connect-at-login-ისთვის:\n"
+"  --json                 დაკავშირების მცდელობების გამოტანა ერთ JSON ობიექტად\n"
+"\n"
+"დამატებითი პარამეტრები:\n"
+"  --new-window           ახალი ფანჯრის გახსნა არსებულზე გადართვის ნაცვლად\n"
+"  -h, --help             ამ დოკუმენტაციის ჩვენება\n"
+"  --version              ვერსიის გამოტანა\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "დესკტოპის სესიის ბუსი არააწყდება. კვლავ შეიყვანეთ პაროლი."
@@ -803,3 +823,58 @@ msgstr "წყვილირებული ჩანართ"
 
 msgid "Authenticate to manage protected files in this tab."
 msgstr "ა"
+
+
+msgid "Link Target"
+msgstr "ბმულის სამიზნე"
+
+msgid "New Shortcut"
+msgstr "ახალი მოკლე გზა"
+
+msgid "Paste as Link"
+msgstr "ჩასმა როგორც ბმული"
+
+msgid "New Shortcut…"
+msgstr "ახალი მოკლე ბილიკი…"
+
+msgid "Destination folder"
+msgstr "დანიშნულების საქაღალდე"
+
+msgid "Create Symbolic Link"
+msgstr "შექმენი სიმბოლური ბმული"
+
+msgid "Open Target Location"
+msgstr "ღია სამიზნის მდებარეობა"
+
+msgid "Could not create link."
+msgstr "ბმულის შექმნა ვერ მოხერხდა."
+
+msgid "File, folder or web address"
+msgstr "ფაილი, პორტფოლიო ან ვებ-მისამართი"
+
+msgid "The Desktop folder is unavailable."
+msgstr "დესკტოპის ჩანაწერი ხელმიუწვდომელია."
+
+msgid "The link target is unavailable or invalid."
+msgstr "ბმულის სამიზნე ხელმიუწვდომელია ან ბათილია."
+
+msgid "Create Desktop Shortcut"
+msgstr "შექმენი მაგიდის ბრტყელი ეკრანის დამაჩქარებელი"
+
+msgid "Show file extensions"
+msgstr "ფაილის გაფართოებების ჩვენება"
+
+msgid "File previews"
+msgstr "ფაილების წინასწარი ხედი"
+
+msgid "Icon size"
+msgstr "ხატულების ზომა"
+
+msgid "Zoom out"
+msgstr "დაპატარავება"
+
+msgid "Zoom in"
+msgstr "გადიდება"
+
+msgid "Reset zoom"
+msgstr "მასშტაბის აღდგენა"

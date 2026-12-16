@@ -159,6 +159,8 @@ impl Screen {
 #[derive(Clone)]
 struct Painted {
     writable: bool,
+    link: bool,
+    icon_name: String,
     button: gtk::Button,
     image: gtk::Image,
     label: gtk::Label,
@@ -726,7 +728,13 @@ fn redraw(inner: &Rc<Inner>) {
                 continue;
             };
             let painted = match old.get(&item.id) {
-                Some(painted) if painted.writable == model.writable => painted.clone(),
+                Some(painted)
+                    if painted.writable == model.writable
+                        && painted.link == item.link
+                        && painted.icon_name == item.icon_name() =>
+                {
+                    painted.clone()
+                }
                 _ => cell_widget(
                     model.writable,
                     item,
@@ -740,6 +748,7 @@ fn redraw(inner: &Rc<Inner>) {
             painted.button.set_tooltip_text(item.tooltip.as_deref());
             view.place(&painted, index, x, y);
             if view.thumbnails
+                && !item.link
                 && !view.asked.contains(&item.id)
                 && let Some(path) = model.path_in(&item.id)
             {
@@ -749,7 +758,10 @@ fn redraw(inner: &Rc<Inner>) {
             next.insert(item.id.clone(), painted);
         }
         for (id, painted) in &old {
-            if !next.contains_key(id) {
+            if next
+                .get(id)
+                .is_none_or(|current| current.button != painted.button)
+            {
                 view.unplace(painted);
             }
         }
@@ -789,7 +801,18 @@ fn cell_widget(
     label.add_css_class("ufm-name");
     let tile = gtk::Box::new(gtk::Orientation::Vertical, LABEL_GAP);
     tile.set_halign(gtk::Align::Center);
-    tile.append(&image);
+    if item.link {
+        let overlay = gtk::Overlay::new();
+        overlay.set_child(Some(&image));
+        let emblem = gtk::Image::from_icon_name("emblem-symbolic-link");
+        emblem.set_halign(gtk::Align::Start);
+        emblem.set_valign(gtk::Align::End);
+        emblem.set_pixel_size(16);
+        overlay.add_overlay(&emblem);
+        tile.append(&overlay);
+    } else {
+        tile.append(&image);
+    }
     tile.append(&label);
     let button = gtk::Button::new();
     button.set_child(Some(&tile));
@@ -888,6 +911,8 @@ fn cell_widget(
     }
     Painted {
         writable,
+        link: item.link,
+        icon_name: item.icon_name().to_owned(),
         button,
         image,
         label,

@@ -37,141 +37,167 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — chunguza faili, hifadhidata na sehemu za kushiriki kwenye mtandao\n"
+"\n"
+"Matumizi:\n"
+"  uflinux-files [PATH|URL ...]          fungua dirisha, tabu moja kwa mahali\n"
+"  uflinux-files --sweep-mounts          safisha mount zilizokufa na faili zilizobaki\n"
+"  uflinux-files --connect-at-login      weka mount kwenye sehemu zilizoainishwa \"unganisha wakati wa kuingia\"\n"
+"  uflinux-files --desktop-icons         chora desktop, ikiwa hakuna shell inachokichora\n"
+"  uflinux-files --version\n"
+"\n"
+"Chaguo za --sweep-mounts:\n"
+"  --idle-after SECONDS   pia toa mbali shares zisizotumika kwa angalau muda huu\n"
+"  --json                 ripoti kilichofanywa kama kitu kimoja cha JSON\n"
+"\n"
+"Chaguo za --connect-at-login:\n"
+"  --json                 ripoti kile kilichojaribiwa kama kitu kimoja cha JSON\n"
+"\n"
+"Chaguo nyingine:\n"
+"  --new-window           fungua dirisha jipya badala ya kuweka lengo kwenye dirisha lililofunguliwa\n"
+"  -h, --help             onyesha maandishi haya\n"
+"  --version              chapa toleo\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Busi ya sesheni ya desktop haiapatikani. Ingia tena."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Wakala wa uthibitishaji wa desktop haiapatikani. Hakikisha kuwa UFlinux "
+"Desktop inafanya kazi na jaribu tena."
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
+"Operesheni nyingine ya mtandao inaendelea. Jaribu tena baada ya muda mfupi."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} tayari imeunganishwa. Ondoa muunganisho wake kwanza."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Sehemu hiyo ya kushiriki haijaunganishwa."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} imekatwa muunganisho wake."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} bado imeunganishwa kwa sababu inatumika."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Sehemu hiyo ya kushiriki haijaorodheshwa tena."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} tayari ilikuwa imeunganishwa."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} imeunganishwa lakini hakuna kinachojibu hapo, kwa hivyo safisha "
+"kwanza."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} inahitaji nenosiri ambalo halikukumbukwa kamwe."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} inahitaji uthibitishaji wa desktop. Unganisha upya kutoka Mtandao."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} bado imeunganishwa. Tenganisha kwanza."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Sehemu ya kushiriki bado imewekwa."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} haitojiorodheshwa tena."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
+msgstr "Haiwezi kusoma folda ya server. Angalia anwani, kuingia na ruhusa."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} imewekwa lakini haijibu."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} haikawekwa."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Haikuwezekana kuandaa nenosiri la server."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Nenosiri linahitajika."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Mbinu ya uthibitishaji isiyoungwa mkono."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} imeunganishwa."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Haikuwezekana kusoma faili za clipboard."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Haiwezi kuanzisha kisomaji."
 
 msgid "Read-only"
-msgstr ""
+msgstr "Kusoma tu"
 
 msgid "Format…"
-msgstr ""
+msgstr "Muundo…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Unganisha"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Folda Zinazopendelewa"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Unganisha na Seva…"
 
 msgid "Network"
-msgstr ""
+msgstr "Mtandao"
 
 msgid "Storage"
-msgstr ""
+msgstr "Hifadhi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Disconnect"
 msgstr "Tenganisha"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Unganisha tena"
 
 msgid "Forget"
-msgstr ""
+msgstr "Sahau"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "Badilisha faili katika folda tu ikiwa ile unayoikopi ni mpya zaidi."
 
 msgid "Server type"
-msgstr ""
+msgstr "Aina ya seva"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Nenosiri"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Tumia muunganisho salama"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Kumbuka nenosiri hili"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -182,92 +208,96 @@ msgid "Connect"
 msgstr "Unganisha"
 
 msgid "Connect to Server"
-msgstr ""
+msgstr "Unganisha na Seva"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Kuunganisha… Ingiza nenosiri la akaunti yako ya ndani unapokutakiwa."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Inaunganisha…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Kazi ya muunganisho ilisimama. Jaribu tena."
 
 msgid "Format"
-msgstr ""
+msgstr "Umbo"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Ondoa kuunganishwa"
 
 msgid "Eject"
-msgstr ""
+msgstr "Toa"
 
 msgid "Properties"
-msgstr ""
+msgstr "Sifa"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Haikuwezekana kufungua GNOME Disks."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Kihifadhi kimebadilika au hakipo tena."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Kihifadhi hiki hushiriki nishati na vihifadhi vingine. Ondoa kuunganishwa "
+"kwa vipimo vyake kivyake."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"Kihifadhi hiki hakiwezi kutolewa. Ondoa kuunganishwa kwa vipimo vyake "
+"kivyake."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Haikuwezekana kuondoa uunganishwa wa upeo wa hifadhi."
 
 msgid "Open With"
-msgstr ""
+msgstr "Fungua Kwa"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Hakuna programu iliyosajiliwa kwa faili hii."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Hakuna kitu cha kupachika."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Jina linahitajika."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} kipengele"
+msgstr[1] "{count} vipengele"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Unganisha upya…"
 
 msgid "File name"
-msgstr ""
+msgstr "Jina la faili"
 
 msgid "_Cancel"
-msgstr ""
+msgstr "_Futa"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Mahali pa folda"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Tafuta katika folda hii"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Onyesha na Panga"
 
 msgid "File _name"
-msgstr ""
+msgstr "Jina la _faili"
 
 msgid "File type"
-msgstr ""
+msgstr "Aina ya faili"
 
 msgid "Options"
-msgstr ""
+msgstr "Chaguo"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Chagua jina la faili au folda tofauti"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
@@ -277,401 +307,409 @@ msgid "Create"
 msgstr "Unda"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Haikuwezekana kuunda folda"
 
 msgid "Replace"
-msgstr ""
+msgstr "Badilisha"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Ingiza njia kamili au URI ya faili ya ndani"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Chagua folda ya ndani au drive iliyounganishwa"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "Inapakia…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Folda haiapatikani"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Fungua katika Terminal"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Hakuna vitu vinavyoonekana"
 
 msgid "Preview"
-msgstr ""
+msgstr "Onyesho la awali"
 
 msgid "Contents"
-msgstr ""
+msgstr "Yaliyomo"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Inasoma…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Cheza onyesho la awali"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Media hii haiwezi kuchezwa hapa."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Nakili Mahali"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "Fungua Folda ya Jumla"
 
 msgid "Permissions"
-msgstr ""
+msgstr "Ruhusa"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Hakuna kitu kilichoweza kusomwa"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Tafuta faili na programu"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Wapi kutafuta"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Wigo wa utafutaji"
 
 msgid "Load More"
-msgstr ""
+msgstr "Pakia Zaidi"
 
 msgid "Searching…"
-msgstr ""
+msgstr "Inatafuta…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Utafutaji huo ni mrefu mno kusambazwa."
 
 msgid "No matches"
-msgstr ""
+msgstr "Hakuna matokeo yanayolingana"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Utafutaji hauko katika uendeshaji. Anza uflinux-searchd, au ingia tena baada"
+" ya kutoka nje."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Utafutaji ulichukua muda mrefu kupata jibu. Jaribu tena."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Fahirisi inajengwa upya. Jaribu tena baada ya muda mfupi."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Kuna vipimo vingi mno vya kufanana vinavyoweza kuonyeshwa kwa wakati mmoja. "
+"Punguza upeo wa utafutaji."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Fahirisi ya utafutaji ilikataa ombi hili la utafutaji."
 
 msgid "Files"
-msgstr ""
+msgstr "Faili"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Futa uhamishaji"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Kasi ya uhamishaji kwa muda, vipya zaidi upande wa kulia"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "Jina"
 
 msgid "Items left"
-msgstr ""
+msgstr "Vitu vilivyobaki"
 
 msgid "Time left"
-msgstr ""
+msgstr "Muda uliobaki"
 
 msgid "From"
-msgstr ""
+msgstr "Kutoka"
 
 msgid "To"
-msgstr ""
+msgstr "Kwenda"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Maelezo Machache"
 
 msgid "More Details"
-msgstr ""
+msgstr "Maelezo Zaidi"
 
 msgid "Resume"
-msgstr ""
+msgstr "Endelea"
 
 msgid "Pause"
-msgstr ""
+msgstr "Pausa"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Kasi ya uhamishaji"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Kasi ya upimaji…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cimewekwa kamilifu"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "Imefutwa"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Imewekwa kamilifu kwa sehemu"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Uhamishaji ulishindikana"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Inafutwa…"
 
 msgid "Paused"
-msgstr ""
+msgstr "Imesimamishwa"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Inatayarishwa…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Imesimamishwa · {percent}% cimewekwa kamilifu"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cimewekwa kamilifu"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Imesimamishwa · {written} imeandikwa"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} hadi sasa"
 
 msgid "File Operations"
-msgstr ""
+msgstr "Operesheni za Faili"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pausa Yote"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Futa Yote"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Onyesha maelezo ya uhamishaji"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Kufuta nyuma kimezimwa"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "Folda tupu"
 
 msgid "Columns"
-msgstr ""
+msgstr "Vipengele"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Rejesha Zilizochaguliwa"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Futa Taka Tupu…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Menyu Kuu"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Haikuwezekana kuanza kupakia mkusanyiko huu."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Taka ni tupu"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Hakuna faili za hivi karibuni"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Bado hakuna kitu kilichowekewa nyota"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} haijawapatikana"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "Haikuwezekana kupakia eneo hili. Bonyeza F5 kurudia."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Rejesha kipengele hiki kutoka Taka kabla ya kukifungua."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Badilisha Kando (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Onyesha Vitabu Vyote"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "Rudi"
 
 msgid "Forward"
-msgstr ""
+msgstr "Endelea"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Menyu kuu"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Ona na panga"
 
 msgid "Search files"
-msgstr ""
+msgstr "Tafuta faili"
 
 msgid "Address"
-msgstr ""
+msgstr "Anwani"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Chuja majina katika folda hii"
 
 msgid "No matches. Clear the search to show all items."
 msgstr ""
+"Hakuna matokeo yanayolingana. Futa utafutaji ili kuonyesha vitu vyote."
 
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Njia fupi za kibodi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Undo"
 msgstr "Tendua"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "Kando"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Onyesho la awali otomatiki"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Folda mpya"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "Onyesha faili zilizofichwa"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Onyesho la awali la picha"
 
 msgid "New window"
-msgstr ""
+msgstr "Dirisha jipya"
 
 msgid "Size"
-msgstr ""
+msgstr "Ukubwa"
 
 msgid "Type"
-msgstr ""
+msgstr "Aina"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Tarehe ya marekebisho"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Mpangilio wa kinyume"
 
 msgid "View"
-msgstr ""
+msgstr "Ona"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Panga Kwa"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Drive imeondolewa."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Uendeshaji wa drive ulishindikana."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Volume limeunganishwa"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Volume ni salama kuondolewa"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Tenganisha share iliyozoea kabla ya kuunganisha tena."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"Hakuwezekana huhifadhi mapendeleo ya kuingia. Jaribu tena hivi karibuni."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "Ni faili za ndani pekee na share zilizounganishwa zinaweza kutupwa."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Hakuweza kusoma faili zilizotupwa."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Alama ya vitabu imeondolewa kwa {name}"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Imewekwa alama ya vitabu {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Futa kwa kudumu {count} kipengele?"
+msgstr[1] "Futa kwa kudumu {count} vipengele?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Vitu hivi havijaweza kurudishwa kutoka Kichujio cha Taka."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Futa kwa Kudumu"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "Amri ya rar inahitajika kuunda hifadhidata za RAR."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Folda hii haiapatikani."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Hakuweza kufungua Terminal."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Tuma kupitia Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Folda za Mama"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Dismiss"
 msgstr "Ondoa"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Tabi Mpya (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Msimamizi wa Faili"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Chunguza faili, hifadhidata na sehemu za kushiriki mtandaoni"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "folda;msimamizi;chunguza;diski;hati;hifadhidata;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Dirisha Jipya"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Kompyuta Yangu"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Unganisha na sehemu ya kushiriki mtandaoni"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Ingiza nenosiri la akaunti yako ya ndani ili kuunganishwa na sehemu ya "
+"mtandao inayoshirikiwa."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Kutenganisha sehemu ya mtandao inayoshirikiwa inayosimamiwa"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Kutenganisha sehemu ya mtandao inayoshirikiwa inayosimamiwa."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -680,7 +718,141 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Ondoa kufungwa kwa kiasi cha ndani kwa usalama"
 
 msgid "Safely unmount a local volume."
+msgstr "Ondoa kufungwa kwa kiasi cha ndani kwa usalama."
+
+
+msgid "Rename"
+msgstr "Badilisha jina"
+
+msgid "Save"
+msgstr "Hifadhi"
+
+msgid "Enter Administrator Mode"
+msgstr "Ingia katika Hali ya Msimamizi"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Upeo wa Hifadhi"
+
+msgid "Exit Administrator Mode"
+msgstr "Toka katika Hali ya Msimamizi"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Uthibitishaji wa Msimamizi ulifutwa au ukashindikana."
+
+msgid "Absolute path"
+msgstr "Njia kamili"
+
+msgid "Parent Folder"
+msgstr "Folda ya Mama"
+
+msgid "Reload"
+msgstr "Pakia Upya"
+
+msgid "New File"
+msgstr "Faili Mpya"
+
+msgid "Copy To…"
+msgstr "Nakili Kwenda…"
+
+msgid "Move To…"
+msgstr "Hamisha Kwenda…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Hifadhi au futa marekebisho ya sasa kwanza."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Hali ya Msimamizi inasaidia tu folda za ndani."
+
+msgid "Working…"
+msgstr "Inafanya Kazi…"
+
+msgid "Could not complete the operation"
+msgstr "Haikuwezekana kukamilisha utendakazi"
+
+msgid "Administrator Mode"
+msgstr "Hali ya Msimamizi"
+
+msgid "Exit"
+msgstr "Toka"
+
+msgid "Authenticate to manage protected files in this tab."
 msgstr ""
+"Thibitisha utambulisho ili kusimamia faili zilizolindwa katika tabu hii."
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Muunganisho wa Msimamizi umefungwa. Toka nje na jaribu tena."
+
+msgid "Select a file or folder first."
+msgstr "Chagua faili au folda kwanza."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Futa kwa kudumu {path} pamoja na yaliyomo yake yote?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Ingiza njia kamili ya lengo, ikiwa ni pamoja na jina jipya."
+
+msgid "Invalid name or path"
+msgstr "Jina au njia isiyo sahihi"
+
+msgid "Paired tab"
+msgstr "Tabi iliyounganishwa"
+
+
+msgid "Destination folder"
+msgstr "Folda ya destinesheni"
+
+msgid "Link Target"
+msgstr "Lengo la Kiungo"
+
+msgid "Open Target Location"
+msgstr "Fungua Mahali pa Lengo"
+
+msgid "Paste as Link"
+msgstr "Ambatanisha kama Kiungo"
+
+msgid "Create Symbolic Link"
+msgstr "Unda Kiungo cha Isimboli"
+
+msgid "New Shortcut"
+msgstr "Njia Fupi Mpya"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Folda ya Desktop haiapatikani."
+
+msgid "New Shortcut…"
+msgstr "Ufupishaji Mpya…"
+
+msgid "Could not create link."
+msgstr "Haliwezi kuunda kiungo."
+
+msgid "File, folder or web address"
+msgstr "Faili, folda au anwani ya wavuti"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Lengo la kiungo halipo au halikubaliki."
+
+msgid "Create Desktop Shortcut"
+msgstr "Unda Kiungo cha Meza"
+
+msgid "Show file extensions"
+msgstr "Onyesha viendelezi vya faili"
+
+msgid "File previews"
+msgstr "Hakikisho la faili"
+
+msgid "Icon size"
+msgstr "Ukubwa wa ikoni"
+
+msgid "Zoom out"
+msgstr "Kuza nje"
+
+msgid "Zoom in"
+msgstr "Kuza ndani"
+
+msgid "Reset zoom"
+msgstr "Rejesha ukubwa"

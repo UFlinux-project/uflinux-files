@@ -24,6 +24,8 @@ bitflags! {
         const STARRED = 1 << 5;
         /// On a filesystem that has no trash can, so Delete is permanent here.
         const NO_TRASH = 1 << 6;
+        /// A non-executable desktop entry pointing to another location.
+        const SHORTCUT = 1 << 7;
     }
 }
 

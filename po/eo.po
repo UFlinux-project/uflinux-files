@@ -37,93 +37,117 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — trarigardi dosierojn, arkivojn kaj retnajn kunhavataĵojn\n"
+"\n"
+"Uzo:\n"
+"  uflinux-files [PATH|URL ...]          malfermi fenestron, unu tabulo por ĉiu loko\n"
+"  uflinux-files --sweep-mounts          purigi mortintajn muntadojn kaj restaĵajn dosierojn\n"
+"  uflinux-files --connect-at-login      munti la kunhavataĵojn markitajn \"konekti ĉe ensaluto\"\n"
+"  uflinux-files --desktop-icons         desegnu la labortablon, se neniu ŝelo ĝin desegnas\n"
+"  uflinux-files --version\n"
+"\n"
+"Opcioj por --sweep-mounts:\n"
+"  --idle-after SECONDS   ankaŭ malligu kunhavataĵojn neuzatajn dum almenaŭ tiom da tempo\n"
+"  --json                 raportu tion, kio estis farita, kiel unu JSON-objekton\n"
+"\n"
+"Opcioj por --connect-at-login:\n"
+"  --json                 raportu tion, kio estis provita, kiel unu JSON-objekto\n"
+"\n"
+"Aliaj opcioj:\n"
+"  --new-window           malfermu novan fenestron anstataŭ fokusi jam malfermitan fenestron\n"
+"  -h, --help             montru ĉi tiun tekston\n"
+"  --version              presu la version\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "La sesia buso de la labortablo ne estas disponebla. Ensalutu denove."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"La aŭtentiga agento de la labortablo ne estas disponebla. Kontrolu, ke "
+"UFlinux Labortablo funkcias, kaj provu denove."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Alia retpoentado estas en progreso. Provu denove baldaŭ."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} jam estas muntita. Unue malkonektu ĝin."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Tiu rimedo ne estas konektita."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} estas malkonektita."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} ankoraŭ estas muntita, ĉar ĝi estas uzata."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Tiu rimedo plu ne estas listigita."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} jam estis konektita."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
+msgstr "{share} estas muntita, sed nenio respondas tie, do unue purigu ĝin."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} bezonas pasvorton, kiu neniam estis memorita."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} bezonas aŭtentigon de la labortablo. Rekonektu el la Reto."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} ankoraŭ estas konektita. Unue malkonektu ĝin."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "La parto ankoraŭ estas muntita."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} plu ne aperas en la listo."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Ne eblas legi la dosierujon de la servilo. Kontrolu la adreson, ensaluton "
+"kaj permesojn."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} estas muntita sed ne respondas."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} ne muntiĝis."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Ne eblis prepari la pasvorton de la servilo."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Pasvorto estas postulata."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Nepoŝata aŭtentiga metodo."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} estas konektita."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Ne eblis legi la dosierojn de la kluĉtabulo."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Ne eblas komenci legilon."
 
 msgid "Read-only"
 msgstr "Nurlega"
@@ -132,13 +156,13 @@ msgid "Format…"
 msgstr "Strukturi…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Munti"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Preferataj dosierujoj"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Konekti al servilo…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -153,27 +177,29 @@ msgid "Disconnect"
 msgstr "Malkonekti"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Rekonektiĝu"
 
 msgid "Forget"
-msgstr ""
+msgstr "Forgesu"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"Anstataŭigu la dosieron en la dosierujo nur se tiu, kiun vi kopiadas, estas "
+"pli nova."
 
 msgid "Server type"
-msgstr ""
+msgstr "Tipo de servilo"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "Pasvorto"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Uzi sekuran konekton"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Memori ĉi tiun pasvorton"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -188,13 +214,13 @@ msgid "Connect to Server"
 msgstr "Konektiĝi al servilo"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Konektado… Enigu vian lokan kontpasvorton kiam oni petos."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Konektiĝante…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "La konekta laboranto ĉesis. Provu denove."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
@@ -211,99 +237,101 @@ msgid "Properties"
 msgstr "Ecoj"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Ne eblis malfermi GNOME Disks."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "La disko ŝanĝiĝis aŭ ne plu estas disponebla."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Ĉi tiu disko dividas potencon kun aliaj diskoj. Malmuntu ĝiajn volumenojn "
+"aparte."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "Ĉi tiun diskon ne eblas eltiri. Malmuntu ĝiajn volumenojn aparte."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Ne eblis malmunti la volumenon."
 
 msgid "Open With"
-msgstr ""
+msgstr "Malfermi per"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Neniu aplikaĵo estas registrita por ĉi tiu dosiero."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Nenio por alglui."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Necesas nomo."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} ero"
+msgstr[1] "{count} eroj"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Rekonekti…"
 
 msgid "File name"
-msgstr ""
+msgstr "Nomo de la dosiero"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Nuligi"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Loko de la dosierujo"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Serĉi en ĉi tiu dosierujo"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Vidi kaj ordigi"
 
 msgid "File _name"
-msgstr ""
+msgstr "Dosiera _nomo"
 
 msgid "File type"
-msgstr ""
+msgstr "Dosiera tipo"
 
 msgid "Options"
-msgstr ""
+msgstr "Opcioj"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Elektu alian dosieran nomon aŭ dosierujon"
 
 msgid "Folder name"
-msgstr ""
+msgstr "Nomo de dosierujo"
 
 msgid "Create"
 msgstr "Krei"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Ne eblis krei la dosierujon"
 
 msgid "Replace"
-msgstr ""
+msgstr "Anstataŭigi"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Enigu absolutan vojon aŭ lokan dosieran URI-on"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Elektu lokan dosierujon aŭ konektitan diskon"
 
 msgid "Loading…"
 msgstr "Ŝarĝado…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Dosierujo ne disponeblas"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Malfermi en Terminalo"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Neniu videbla ero"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -314,16 +342,16 @@ msgid "Contents"
 msgstr "Enhavo"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Legado…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Antaŭrigardo de ludo"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Ĉi tiu medio ne povas esti ludata ĉi tie."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Kopii lokon"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -334,64 +362,64 @@ msgid "Permissions"
 msgstr "Permesoj"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Nenio povis esti legita"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Serĉi dosierojn kaj aplikaĵojn"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Kie serĉi"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Ambito de serĉo"
 
 msgid "Load More"
-msgstr ""
+msgstr "Ŝargi pli"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "Serĉado…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Tiu serĉo estas tro longa por esti sendita."
 
 msgid "No matches"
-msgstr ""
+msgstr "Neniu kongruo"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
+msgstr "La serĉo ne funkcias. Komencu uflinux-searchd, aŭ eliru kaj reeniru."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "La serĉo daŭris tro longe por respondi. Provu denove."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "La indekso estas rekonstruata. Provu denove post momento."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "Estas tro multaj kongruoj por montri samtempe. Limigu la serĉon."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "La serĉa indekso rifuzis ĉi tiun demandon."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Dosieroj"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Nuligu la transdonon"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Transdona rapideco laŭ tempo, plej novaj dekstre"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "Nomo"
 
 msgid "Items left"
-msgstr ""
+msgstr "Restantaj eroj"
 
 msgid "Time left"
-msgstr ""
+msgstr "Restanta tempo"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -402,10 +430,10 @@ msgid "To"
 msgstr "Al"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Malpli da detaloj"
 
 msgid "More Details"
-msgstr ""
+msgstr "Pli da detaloj"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -416,110 +444,110 @@ msgid "Pause"
 msgstr "Paŭzigi"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Transdona rapideco"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Mezuras rapidon…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% ckompleta"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "Nuligita"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Partiale kompleta"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Transigo malsukcesis"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Nuligante…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "Paŭzigita"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Pretigante…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Pauzita · {percent}% ckompleta"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% ckompleta"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Pauzita · {written} skribita"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} ĝis nun"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Dosieraj operacioj"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pauzi ĉion"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Nuligi ĉion"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Montri detalojn de transigo"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Malfarado haltigita"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Malplena dosierujo"
 
 msgid "Columns"
-msgstr ""
+msgstr "Kolumnoj"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Restarigi Elektitan"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Malpleni Rubujon…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Ĉefa menuo"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Ne eblis komenci ŝargi ĉi tiun kolekton."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "La rubujo estas malplena"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Neniu lastatempa dosiero"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Nenio ankoraŭ markita per stelo"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} ne disponebla"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "Ne eblis ŝargi ĉi tiun lokon. Premu F5 por provi denove."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Restarigi ĉi tiun objekton el la Rubujo antaŭ ol malfermi ĝin."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Ŝalti/Ŝalti Malferman Panelon (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Montri Ĉiujn Tabulojn"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -530,23 +558,23 @@ msgid "Forward"
 msgstr "Antaŭen"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Ĉefa menuo"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Vidi kaj ordigi"
 
 msgid "Search files"
-msgstr ""
+msgstr "Serĉi dosierojn"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Adreso"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Filtri nomojn en ĉi tiu dosierujo"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "Neniu kongruo. Forviŝu la serĉon por montri ĉiujn erojn."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -561,7 +589,7 @@ msgid "Sidebar"
 msgstr "Flanka breto"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Aŭtomata antaŭrigardo"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
@@ -572,10 +600,10 @@ msgid "Show hidden files"
 msgstr "Montri kaŝitajn dosierojn"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Antaŭrigardoj de bildoj"
 
 msgid "New window"
-msgstr ""
+msgstr "Nova fenestro"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -585,120 +613,121 @@ msgid "Type"
 msgstr "Speco"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Dato de modifo"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Inversa ordo"
 
 # Matched against installed GNOME translation catalogs.
 msgid "View"
 msgstr "Vido"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Ordigi laŭ"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Disko eltirita."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "La funkciado de la pelilo malsukcesis."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Volumo muntita"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Volumo sekura por forigi"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Malkonektu la malnoviĝintan rimedon antaŭ ol rekonekti."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "Ne eblis konservi la preferon pri ensaluto. Provu denove baldaŭ."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "Nur lokaj dosieroj kaj muntitaj rimedoj povas esti forĵetitaj."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Ne eblis legi la forĵetitajn dosierojn."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Markilo forigita por {name}"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Markita kiel markilo {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ĉu forigi permanente {count} ero?"
+msgstr[1] "Ĉu forigi permanente {count} erojn?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Ĉi tiuj eroj ne povas esti restarigitaj el la Rubujo."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Forigi permanente"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "La komando rar estas necesa por krei RAR-arkivojn."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Ĉi tiu dosierujo ne estas disponebla."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Ne eblis malfermi Terminalon."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Sendu per Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Pli altaj dosierujoj"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Dismiss"
 msgstr "Rezigni"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Nova tabulo (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Dosiermanaĝero"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Esploru dosierojn, arkivojn kaj retnajn partaĵojn"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "dosiero;manaĝero;esplori;disko;dokumento;arkivo;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Nova fenestro"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Mia Komputilo"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Konektiĝu al retna partaĵo"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Enigu vian pasvorton de la loka konto por konektiĝi al la retna partaĵo."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Malkonekti administritan retnan partaĵon"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Malkonekti administritan retnan partaĵon."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -707,7 +736,140 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Sekure demontu lokan volumenon"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Sekure demontu lokan volumenon."
+
+
+msgid "Rename"
+msgstr "Renomi"
+
+msgid "Save"
+msgstr "Konservi"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volumeno"
+
+msgid "Enter Administrator Mode"
+msgstr "Eniri Administran Reĝimon"
+
+msgid "Administrator Mode"
+msgstr "Administrada reĝimo"
+
+msgid "Exit"
+msgstr "Eliri"
+
+msgid "Exit Administrator Mode"
+msgstr "Eliri el la administrada reĝimo"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "La aŭtentikigo de administranto estis nuligita aŭ malsukcesis."
+
+msgid "Absolute path"
+msgstr "Absoluta vojo"
+
+msgid "Parent Folder"
+msgstr "Pli alta dosierujo"
+
+msgid "Reload"
+msgstr "Reŝargi"
+
+msgid "New File"
+msgstr "Nova dosiero"
+
+msgid "Copy To…"
+msgstr "Kopii al…"
+
+msgid "Move To…"
+msgstr "Movu al…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Unue konservu aŭ nuligu la nunan redaktadon."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "La Administrada Reĝimo subtenas nur lokajn dosierujojn."
+
+msgid "Working…"
+msgstr "Laborante…"
+
+msgid "Could not complete the operation"
+msgstr "Ne eblis kompletigi la operacion"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "La konekto de la administranto fermiĝis. Eliru kaj provu denove."
+
+msgid "Select a file or folder first."
+msgstr "Unue elektu dosieron aŭ dosierujon."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Forviŝi permanente {path} kaj ĉiujn ĝiajn enhavojn?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Enigu la plenan celparton, inkluzive de la nova nomo."
+
+msgid "Invalid name or path"
+msgstr "Nevalida nomo aŭ parto"
+
+msgid "Paired tab"
+msgstr "Para tabulo"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Aŭtentikiĝu por administri protektitajn dosierojn en ĉi tiu tabulo."
+
+
+msgid "Link Target"
+msgstr "Celo de ligilo"
+
+msgid "New Shortcut"
+msgstr "Nova Ŝparvojo"
+
+msgid "Paste as Link"
+msgstr "Alglui kiel ligon"
+
+msgid "Destination folder"
+msgstr "Celo-dosierujo"
+
+msgid "Create Symbolic Link"
+msgstr "Krei Simbolan Ligilon"
+
+msgid "New Shortcut…"
+msgstr "Nova Ŝparvojo…"
+
+msgid "Open Target Location"
+msgstr "Malfermu Lokon de Celo"
+
+msgid "Could not create link."
+msgstr "Ne eblis krei ligon."
+
+msgid "The Desktop folder is unavailable."
+msgstr "La dosierujo Desktop ne estas disponebla."
+
+msgid "File, folder or web address"
+msgstr "Dosiero, dosierujo aŭ retadreso"
+
+msgid "Create Desktop Shortcut"
+msgstr "Krei rapidklavon por la labortablo"
+
+msgid "The link target is unavailable or invalid."
+msgstr "La celo de la ligilo ne estas disponebla aŭ estas nula."
+
+msgid "Show file extensions"
+msgstr "Montri dosierajn finaĵojn"
+
+msgid "File previews"
+msgstr "Dosieraj antaŭrigardoj"
+
+msgid "Icon size"
+msgstr "Bildsimbola grando"
+
+msgid "Zoom out"
+msgstr "Malpligrandigi"
+
+msgid "Zoom in"
+msgstr "Pligrandigi"
+
+msgid "Reset zoom"
+msgstr "Restarigi zomon"

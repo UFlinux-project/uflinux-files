@@ -240,6 +240,19 @@ fn properties(
     hero.add(&summary);
     main.add(&hero);
     let mut form = group(&main);
+    if let Some(path) = entry.location.as_path() {
+        let target = if entry.flags.contains(ufm_core::entry::EntryFlags::SYMLINK) {
+            path.read_link().ok().map(|path| path.display().to_string())
+        } else {
+            ufm_links::read(path)
+                .ok()
+                .flatten()
+                .map(|link| link.target.uri())
+        };
+        if let Some(target) = target {
+            form.add("target", &crate::tr("Link Target"), &target);
+        }
+    }
     if let Some(folder) = container_of(entry) {
         let row = adw::ActionRow::builder()
             .title(if entry.location.is_real() {

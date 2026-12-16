@@ -38,6 +38,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — прегледајте датотеке, архиве и мрежне ресурсе\n"
+"\n"
+"Употреба:\n"
+"  uflinux-files [PATH|URL ...]          отворите прозор, по један таб за сваку локацију\n"
+"  uflinux-files --sweep-mounts          очистите неактивне маунте и преостале датотеке\n"
+"  uflinux-files --connect-at-login      маунтујте ресурсе означене као Connect приликом пријављивања\n"
+"  uflinux-files --desktop-icons         нацртај радну површину, ако је не црта шел\n"
+"  uflinux-files --version\n"
+"\n"
+"Опције за --sweep-mounts:\n"
+"  --idle-after SECONDS   такође одвој подељене ресурсе који се најмање оволико дуго не користе\n"
+"  --json                 извести шта је урађено као један JSON објекат\n"
+"\n"
+"Опције за --connect-at-login:\n"
+"  --json                 извести о томе шта је покушано као један JSON објекат\n"
+"\n"
+"Друге опције:\n"
+"  --new-window           отворити нови прозор уместо фокусирања већ отвореног\n"
+"  -h, --help             приказати овај текст\n"
+"  --version              исписати верзију\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Аутобус сесије радне површине није доступан. Поново се пријавите."
@@ -789,3 +809,58 @@ msgstr "Неважеће име или пут"
 
 msgid "Paired tab"
 msgstr "Повезана картица"
+
+
+msgid "New Shortcut"
+msgstr "Нови пречица"
+
+msgid "Link Target"
+msgstr "Циљ линка"
+
+msgid "New Shortcut…"
+msgstr "Нови пречица…"
+
+msgid "Destination folder"
+msgstr "Фолдер одредишта"
+
+msgid "Paste as Link"
+msgstr "Лепи као линк"
+
+msgid "Open Target Location"
+msgstr "Отвори локацију циља"
+
+msgid "Create Symbolic Link"
+msgstr "Креирај симболичку везу"
+
+msgid "File, folder or web address"
+msgstr "Датотека, фолдер или веб-адреса"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Фолдер Радна површина није доступан."
+
+msgid "Could not create link."
+msgstr "Није било могуће креирати везу."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Циљ линка није доступан или је неважећи."
+
+msgid "Create Desktop Shortcut"
+msgstr "Креирај пречицу на радној површини"
+
+msgid "Show file extensions"
+msgstr "Prikaži nastavke datoteka"
+
+msgid "File previews"
+msgstr "Pregledi datoteka"
+
+msgid "Icon size"
+msgstr "Veličina ikona"
+
+msgid "Zoom out"
+msgstr "Umanji"
+
+msgid "Zoom in"
+msgstr "Uvećaj"
+
+msgid "Reset zoom"
+msgstr "Vrati povećanje"

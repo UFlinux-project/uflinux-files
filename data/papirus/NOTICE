@@ -5,3 +5,47 @@ Upstream sources are user-blue-home, folder-blue and folder-blue-
 {documents,download,pictures,music,video,templates,image-people,recent,
 favorites,network}. The desktop folder adapts folder-blue with a monitor
 emblem added by UFLinux. The other SVGs are unmodified.
+
+File icons in files/ are unmodified SVGs from the same Papirus release.
+https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/tree/20250201/Papirus/64x64
+Upstream files (after resolving theme aliases):
+apps/application-default-icon.svg
+apps/ark.svg
+apps/preferences-desktop-font.svg
+mimetypes/application-epub+zip.svg
+mimetypes/application-json.svg
+mimetypes/application-pdf.svg
+mimetypes/application-pgp-keys.svg
+mimetypes/application-pkix-cert.svg
+mimetypes/application-toml.svg
+mimetypes/application-vnd.oasis.opendocument.database.svg
+mimetypes/application-x-bittorrent.svg
+mimetypes/application-x-compress.svg
+mimetypes/application-x-iso.svg
+mimetypes/application-x-javascript.svg
+mimetypes/application-x-mswinurl.svg
+mimetypes/application-x-php.svg
+mimetypes/application-x-sqlite2.svg
+mimetypes/application-x-yaml.svg
+mimetypes/application-xml.svg
+mimetypes/audio-x-generic.svg
+mimetypes/image-x-generic.svg
+mimetypes/image-x-svg+xml.svg
+mimetypes/text-css.svg
+mimetypes/text-x-c++src.svg
+mimetypes/text-x-csrc.svg
+mimetypes/text-x-generic.svg
+mimetypes/text-x-go.svg
+mimetypes/text-x-java.svg
+mimetypes/text-x-log.svg
+mimetypes/text-x-lua.svg
+mimetypes/text-x-markdown.svg
+mimetypes/text-x-python.svg
+mimetypes/text-x-ruby.svg
+mimetypes/text-x-rust.svg
+mimetypes/text-x-script.svg
+mimetypes/video-x-generic.svg
+mimetypes/x-office-calendar.svg
+mimetypes/x-office-document.svg
+mimetypes/x-office-presentation.svg
+mimetypes/x-office-spreadsheet.svg

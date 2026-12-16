@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — faylları, arxivləri və şəbəkə paylaşımlarını gəzinti et\n"
+"\n"
+"İstifadə:\n"
+"  uflinux-files [PATH|URL ...]          bir pəncərə aç, hər yer üçün bir sekment\n"
+"  uflinux-files --sweep-mounts          işləməyən qoşulmaları və qalıq faylları təmizlə\n"
+"  uflinux-files --connect-at-login      giriş zamanı “connect” işarəsi olan paylaşımları qoş\n"
+"  uflinux-files --desktop-icons         əgər heç bir shell onu çəkmirsə, iş masasını çək\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts üçün seçimlər:\n"
+"  --idle-after SECONDS   həmçinin ən azı bu qədər müddət istifadə olunmayan paylaşımları ayır\n"
+"  --json                 edilənləri bir JSON obyekti kimi hesabatlaşdır\n"
+"\n"
+"--connect-at-login üçün seçimlər:\n"
+"  --json                 nəyin sınaqdan keçirildiyini bir JSON obyekti kimi bildir\n"
+"\n"
+"Digər seçimlər:\n"
+"  --new-window           açıq pəncərəni fokuslaşdırmaq əvəzinə yeni pəncərə aç\n"
+"  -h, --help             bu mətni göstər\n"
+"  --version              versiyanı çap et\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "İş masası sessiya şinasi mövcud deyil. Yenidən daxil olun."
@@ -789,3 +809,58 @@ msgstr "Bu sekimdə qorunan faylları idarə etmək üçün autentifikasiya edin
 #, rust-format
 msgid "{size} Volume"
 msgstr "{size} Həcm"
+
+
+msgid "New Shortcut"
+msgstr "Yeni qısayol"
+
+msgid "New Shortcut…"
+msgstr "Yeni qısayol…"
+
+msgid "Paste as Link"
+msgstr "Link kimi yapışdır"
+
+msgid "Destination folder"
+msgstr "Təyinat qovluğu"
+
+msgid "Link Target"
+msgstr "Bağlantı Hədəfi"
+
+msgid "Open Target Location"
+msgstr "Açıq Hədəf Yeri"
+
+msgid "Create Symbolic Link"
+msgstr "Simvolik əlaqə yaradın"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Desktop qovluğu əlçatan deyil."
+
+msgid "Could not create link."
+msgstr "Bağlantı yaradıla bilmədi."
+
+msgid "File, folder or web address"
+msgstr "Fayl, papka və ya veb ünvanı"
+
+msgid "Create Desktop Shortcut"
+msgstr "Masaüstü qısayolu yarat"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Bağlantı hədəfi mövcud deyil və ya etibarsızdır."
+
+msgid "Show file extensions"
+msgstr "Fayl uzantılarını göstər"
+
+msgid "File previews"
+msgstr "Fayllara önbaxış"
+
+msgid "Icon size"
+msgstr "İkon ölçüsü"
+
+msgid "Zoom out"
+msgstr "Kiçilt"
+
+msgid "Zoom in"
+msgstr "Böyüt"
+
+msgid "Reset zoom"
+msgstr "Miqyası sıfırla"

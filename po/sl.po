@@ -38,6 +38,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — pregledujte datoteke, arhive in omrežne deljene mapo\n"
+"\n"
+"Uporaba:\n"
+"  uflinux-files [PATH|URL ...]          odprite okno, ena zavihka na lokacijo\n"
+"  uflinux-files --sweep-mounts          očistite neuporabljene priklope in preostale datoteke\n"
+"  uflinux-files --connect-at-login      priključite deljene mape, označene z »poveži ob prijavi«\n"
+"  uflinux-files --desktop-icons         nariši delovno površino, če jo ne riše nobena lupina\n"
+"  uflinux-files --version\n"
+"\n"
+"Možnosti za --sweep-mounts:\n"
+"  --idle-after SECONDS   prav tako loči deljene mappe, ki niso v uporabi vsaj toliko časa\n"
+"  --json                 poročaj o tem, kaj je bilo storjeno, kot en objekt JSON\n"
+"\n"
+"Možnosti za --connect-at-login:\n"
+"  --json                 Poročaj o tem, kar je bilo poskušano, kot en objekt JSON\n"
+"\n"
+"Druge možnosti:\n"
+"  --new-window           Odpre novo okno namesto fokusiranja že odprtega\n"
+"  -h, --help             Prikaži ta besedilni del\n"
+"  --version              Izpiši različico\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Vozlišče sesije z delovnim mizo ni na voljo. Ponovno se prijavite."
@@ -807,3 +827,58 @@ msgstr "Zgornji zavihek"
 msgid "Authenticate to manage protected files in this tab."
 msgstr ""
 "Avtentificirajte se, da boste upravljali zaščitene datoteke na tem zavihku."
+
+
+msgid "New Shortcut"
+msgstr "Nova kratka pot"
+
+msgid "New Shortcut…"
+msgstr "Nova kratka pot…"
+
+msgid "Destination folder"
+msgstr "Papka za cilj"
+
+msgid "Link Target"
+msgstr "Cilj povezave"
+
+msgid "Paste as Link"
+msgstr "Prilepi kot povezavo"
+
+msgid "Open Target Location"
+msgstr "Odprti položaj tarče"
+
+msgid "Create Symbolic Link"
+msgstr "Ustvari simbolično povezavo"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Mapa Plošča ni na voljo."
+
+msgid "File, folder or web address"
+msgstr "Datoteka, mapo ali spletna naslova"
+
+msgid "Could not create link."
+msgstr "Povezavo ni bilo mogoče ustvariti."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Cilj povezave ni na voljo ali ni veljaven."
+
+msgid "Create Desktop Shortcut"
+msgstr "Ustvari skrajšavo na namizju"
+
+msgid "Show file extensions"
+msgstr "Pokaži pripone datotek"
+
+msgid "File previews"
+msgstr "Predogledi datotek"
+
+msgid "Icon size"
+msgstr "Velikost ikon"
+
+msgid "Zoom out"
+msgstr "Oddalji"
+
+msgid "Zoom in"
+msgstr "Približaj"
+
+msgid "Reset zoom"
+msgstr "Ponastavi povečavo"

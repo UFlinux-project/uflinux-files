@@ -42,7 +42,7 @@ pub const LIST_ICON: i32 = 16;
 /// Resolve regular theme artwork at a color-capable size, then scale to the row.
 /// Some themes intentionally supply monochrome artwork for their 16px names.
 pub(super) fn regular_icon(image: &gtk::Image, name: &str, size: i32) {
-    if let Some(icon) = super::folders::icon(name) {
+    if let Some(icon) = super::folders::icon(name).or_else(|| super::filetypes::icon(name)) {
         image.set_from_gicon(&icon);
         image.set_pixel_size(size);
         return;
@@ -172,9 +172,10 @@ pub struct View {
     selection: gtk::SelectionModel,
     grid: gtk::GridView,
     list: gtk::ColumnView,
-    icon_size: Rc<Cell<i32>>,
+    icon_size: Rc<IconCells>,
     mode: Cell<ViewMode>,
     suspended: Cell<Option<f64>>,
+    compact: Cell<bool>,
     key: RefCell<SortKey>,
     activators: Activators,
     status: Rc<Status>,
@@ -202,7 +203,7 @@ impl View {
                 .build()
                 .upcast()
         };
-        let icon_size = Rc::new(Cell::new(GRID_ICON));
+        let icon_size = Rc::new(IconCells::new(GRID_ICON));
         let contexts = Listeners::new();
         // A right-click on a row that is not the selected one selects it first, so
         // that the menu is built from the row under the pointer. A row already in a
@@ -234,7 +235,7 @@ impl View {
         grid.set_single_click_activate(false);
         grid.set_enable_rubberband(multiple);
         // GTK preallocates rows based on this bound even in narrow panes.
-        grid.set_max_columns(24);
+        grid.set_max_columns(6);
         grid.add_css_class("ufm-grid");
 
         let list = gtk::ColumnView::new(None::<gtk::MultiSelection>);
@@ -281,7 +282,19 @@ impl View {
             }
             adaptive.add_breakpoint(bp);
         }
-        stack.add_named(&grid_scroll, Some("grid"));
+        // GridView sizes its recycling pool from max-columns. Reserve only
+        // enough cells for the viewport, including before the first allocation.
+        let grid_bin = adw::BreakpointBin::new();
+        grid_bin.set_size_request(160, 100);
+        grid_bin.set_child(Some(&grid_scroll));
+        for (limit, cap) in [(636, 8u32), (848, 10), (1060, 12), (1272, 16), (1696, 24)] {
+            let breakpoint = adw::Breakpoint::new(
+                adw::BreakpointCondition::parse(&format!("min-width: {limit}px")).unwrap(),
+            );
+            breakpoint.add_setter(&grid, "max-columns", Some(&cap.to_value()));
+            grid_bin.add_breakpoint(breakpoint);
+        }
+        stack.add_named(&grid_bin, Some("grid"));
         stack.add_named(&adaptive, Some("list"));
         stack.set_hexpand(true);
         stack.set_vexpand(true);
@@ -315,6 +328,7 @@ impl View {
             icon_size,
             mode: Cell::new(ViewMode::Grid),
             suspended: Cell::new(None),
+            compact: Cell::new(false),
             key: RefCell::new(key),
             activators: Rc::new(RefCell::new(Vec::new())),
             status,
@@ -365,7 +379,39 @@ impl View {
     /// Replace the whole listing. Called once per navigation, and again when a
     /// watch event says the folder changed. The entries arrive sorted; sorting
     /// here as well would be a second pass over a list that can be large.
+    /// Hidden tabs already retain the full sorted listing in the window state.
+    /// Keep only the overview sample until presentation, unless a selection
+    /// would be lost. Other callers, including the picker, keep their model.
+    pub(super) fn set_listing(&self, entries: Vec<Entry>) {
+        let count = entries.len();
+        if self.suspended.get().is_some() && self.selected_count() == 0 && count > 128 {
+            self.set_entries(entries.into_iter().take(32).collect());
+            self.compact.set(true);
+            self.status.shown.set(count);
+            self.status.report();
+        } else {
+            self.set_entries(entries);
+        }
+    }
+
+    pub(super) fn compact_hidden(&self) {
+        if self.suspended.get().is_some() && self.selected_count() == 0 && self.len() > 128 {
+            self.store
+                .splice(32, self.store.n_items() - 32, &[] as &[Row]);
+            self.compact.set(true);
+        }
+    }
+
+    pub(super) fn restore_listing(&self, listing: impl FnOnce() -> Vec<Entry>) {
+        if self.compact.replace(false) {
+            let mut entries = listing();
+            sort_entries(&mut entries, *self.key.borrow());
+            self.set_entries(entries);
+        }
+    }
+
     pub fn set_entries(&self, entries: Vec<Entry>) {
+        self.compact.set(false);
         let selected = self.selected();
         let rows = Row::rows(entries);
         self.status.shown.set(rows.len());
@@ -386,6 +432,9 @@ impl View {
     /// Append one batch of a streaming read, so a large folder paints its first
     /// screenful before the read finishes.
     pub fn push_batch(&self, entries: &[Entry]) {
+        if self.suspended.get().is_some() {
+            return;
+        }
         let rows = Row::rows(entries.to_vec());
         self.status.shown.set(self.len() + rows.len());
         *self.status.said.borrow_mut() = None;
@@ -453,18 +502,24 @@ impl View {
     /// the window and built from views like this one; it shows the list
     /// presentation here so a view used as a pane is consistent with itself.
     pub fn set_mode(&self, mode: ViewMode) {
+        self.set_mode_at(
+            mode,
+            if mode == ViewMode::Grid {
+                GRID_ICON
+            } else {
+                LIST_ICON
+            },
+        );
+    }
+
+    pub fn set_mode_at(&self, mode: ViewMode, size: i32) {
         self.mode.set(mode);
         self.sync_models();
         match mode {
             ViewMode::Grid => self.stack.set_visible_child_name("grid"),
             ViewMode::List | ViewMode::Columns => self.stack.set_visible_child_name("list"),
         }
-        let icon = if mode == ViewMode::Grid {
-            GRID_ICON
-        } else {
-            LIST_ICON
-        };
-        self.set_icon_size(icon);
+        self.set_icon_size(size);
     }
 
     // Keep selection and rows in the model. Only visible presentations need
@@ -534,7 +589,7 @@ impl View {
     }
 
     pub fn set_icon_size(&self, size: i32) {
-        if self.icon_size.replace(size.clamp(16, 256)) == size.clamp(16, 256) {
+        if self.icon_size.size.replace(size.clamp(16, 256)) == size.clamp(16, 256) {
             return;
         }
         self.rebind();
@@ -545,13 +600,7 @@ impl View {
     /// changed — a thumbnail setting, an icon size — and the rows themselves have
     /// not.
     pub fn rebind(&self) {
-        // Splicing the same rows back in place is the only way to ask for a
-        // re-bind while keeping the selection, which a position-based update
-        // would have to rebuild by hand.
-        let selected = self.selected();
-        let rows: Vec<Row> = self.store.iter::<Row>().filter_map(Result::ok).collect();
-        self.store.splice(0, self.store.n_items(), &rows);
-        self.restore_selection(&selected);
+        self.icon_size.refresh(&self.thumbs);
     }
 
     /// Re-apply the star list to the rows already on screen and draw them again.
@@ -598,6 +647,10 @@ impl View {
     }
 
     #[must_use]
+    pub(super) fn rows(&self) -> Vec<Row> {
+        self.store.iter::<Row>().filter_map(Result::ok).collect()
+    }
+
     pub fn row_at(&self, position: u32) -> Option<Row> {
         self.store
             .item(position)
@@ -788,12 +841,75 @@ fn fire_selection(handlers: &Selections) {
     }
 }
 
+/// GTK can retain an identical row through a model splice. Refresh bound
+/// name cells directly so zooming never invalidates selection or scroll state.
+pub(super) struct IconCells {
+    pub(super) size: Cell<i32>,
+    items: RefCell<Vec<glib::WeakRef<gtk::ListItem>>>,
+}
+
+impl IconCells {
+    pub(super) fn new(size: i32) -> Self {
+        Self {
+            size: Cell::new(size),
+            items: RefCell::default(),
+        }
+    }
+
+    fn get(&self) -> i32 {
+        self.size.get()
+    }
+
+    fn track(&self, item: &gtk::ListItem) {
+        let mut items = self.items.borrow_mut();
+        if items.len() == items.capacity() {
+            items.retain(|weak| weak.upgrade().is_some());
+        }
+        items.push(item.downgrade());
+    }
+
+    pub(super) fn refresh(&self, thumbs: &Pipeline) {
+        self.items.borrow_mut().retain(|weak| {
+            let Some(item) = weak.upgrade() else {
+                return false;
+            };
+            if let Some(row) = item.item().and_downcast::<Row>() {
+                self.paint(&item, &row, thumbs);
+            }
+            true
+        });
+    }
+
+    fn paint(&self, item: &gtk::ListItem, row: &Row, thumbs: &Pipeline) {
+        let Some(cell) = item.child() else { return };
+        let found = parts(Some(&cell));
+        let size = self.get();
+        if cell.has_css_class("ufm-cell") {
+            cell.set_width_request(106.max(size + 16));
+        }
+        if let Some(image) = found.icon {
+            regular_icon(&image, &row.icon_name(), size);
+            thumbs.request(&image, row, size);
+        }
+        if let Some(label) = found.label {
+            label.set_text(&row.display_name());
+            label.set_tooltip_text(Some(&row.name()));
+        }
+        paint_badge(found.star.as_ref(), row, size);
+        if row.with(|e| super::clipboard::is_cut(&e.location)) {
+            cell.add_css_class("ufm-cut");
+        } else {
+            cell.remove_css_class("ufm-cut");
+        }
+    }
+}
+
 /// Grid and columns mode: icon above a wrapped name, centred.
 ///
 /// Shared with the column panes so that a folder looks the same in the grid and
 /// in a Miller column, and so there is one factory to keep correct.
 pub(super) fn grid_factory(
-    icon_size: Rc<Cell<i32>>,
+    icon_size: Rc<IconCells>,
     thumbs: Pipeline,
     on_press: &ContextHandler,
 ) -> gtk::SignalListItemFactory {
@@ -805,6 +921,7 @@ pub(super) fn grid_factory(
             return;
         };
         let cell = gtk::Box::new(gtk::Orientation::Vertical, 4);
+        size.track(item);
         cell.add_css_class("ufm-cell");
         cell.set_width_request(106);
         let image = gtk::Image::new();
@@ -831,30 +948,14 @@ pub(super) fn grid_factory(
         let Some(row) = item.item().and_then(|object| object.downcast::<Row>().ok()) else {
             return;
         };
-        let found = parts(item.child().as_ref());
-        if let Some(image) = found.icon {
-            image.set_pixel_size(icon_size.get());
-            regular_icon(&image, &row.icon_name(), icon_size.get());
-            thumbs.request(&image, &row, icon_size.get());
-        }
-        if let Some(label) = found.label {
-            label.set_text(&row.name());
-        }
-        paint_badge(found.star.as_ref(), &row, icon_size.get());
-        if let Some(cell) = item.child() {
-            if super::clipboard::is_cut(&row.entry().location) {
-                cell.add_css_class("ufm-cut");
-            } else {
-                cell.remove_css_class("ufm-cut");
-            }
-        }
+        icon_size.paint(item, &row, &thumbs);
     });
     factory
 }
 
 /// Compact horizontal rows for the Miller presentation.
 pub(super) fn column_factory(
-    size: Rc<Cell<i32>>,
+    size: Rc<IconCells>,
     thumbs: Pipeline,
     on_press: &ContextHandler,
 ) -> gtk::SignalListItemFactory {
@@ -922,6 +1023,27 @@ fn badge_size(icon_size: i32) -> i32 {
 fn paint_badge(badge: Option<&gtk::Image>, row: &Row, icon_size: i32) {
     let Some(badge) = badge else { return };
     let starred = row.with(|entry| entry.flags.contains(EntryFlags::STARRED));
+    if let Some(overlay) = badge.parent().and_downcast::<gtk::Overlay>() {
+        let linked = row.with(|entry| {
+            entry
+                .flags
+                .intersects(EntryFlags::SYMLINK | EntryFlags::SHORTCUT)
+        });
+        let emblem = badge.next_sibling().and_downcast::<gtk::Image>();
+        if linked || emblem.is_some() {
+            let emblem = emblem.unwrap_or_else(|| {
+                let image = gtk::Image::from_icon_name("emblem-symbolic-link");
+                image.add_css_class("ufm-link");
+                image.set_halign(gtk::Align::Start);
+                image.set_valign(gtk::Align::End);
+                image.set_accessible_role(gtk::AccessibleRole::Presentation);
+                overlay.add_overlay(&image);
+                image
+            });
+            emblem.set_pixel_size(badge_size(icon_size));
+            emblem.set_visible(linked);
+        }
+    }
     badge.set_pixel_size(badge_size(icon_size));
     badge.set_visible(starred);
     // The state travels with the visibility. A widget that is drawn and calls
@@ -934,7 +1056,7 @@ fn paint_badge(badge: Option<&gtk::Image>, row: &Row, icon_size: i32) {
 /// List mode: one column of the table.
 fn list_factory(
     column: Column,
-    icon_size: Rc<Cell<i32>>,
+    icon_size: Rc<IconCells>,
     thumbs: Pipeline,
     on_press: &ContextHandler,
 ) -> gtk::SignalListItemFactory {
@@ -960,6 +1082,7 @@ fn list_factory(
         // Every column carries the gesture, not just the name: a right-click on
         // a size or a date is still a right-click on that row.
         let cell: gtk::Widget = if column.is_name() {
+            size.track(item);
             let row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
             row.add_css_class("ufm-row");
             let image = gtk::Image::new();
@@ -982,27 +1105,13 @@ fn list_factory(
             return;
         };
         let text = match column {
-            Column::Name => row.name(),
+            Column::Name => return icon_size.paint(item, &row, &thumbs),
             Column::Size => row.size_label(),
             Column::Kind => row.kind_label(),
             Column::Modified => row.modified_label(),
         };
-        let found = parts(item.child().as_ref());
-        if let Some(image) = found.icon {
-            image.set_pixel_size(icon_size.get());
-            regular_icon(&image, &row.icon_name(), icon_size.get());
-            thumbs.request(&image, &row, icon_size.get());
-        }
-        if let Some(label) = found.label {
+        if let Some(label) = item.child().and_downcast::<gtk::Label>() {
             label.set_text(&text);
-        }
-        paint_badge(found.star.as_ref(), &row, icon_size.get());
-        if let Some(cell) = item.child() {
-            if super::clipboard::is_cut(&row.entry().location) {
-                cell.add_css_class("ufm-cut");
-            } else {
-                cell.remove_css_class("ufm-cut");
-            }
         }
     });
     factory
@@ -1057,7 +1166,7 @@ fn parts(child: Option<&gtk::Widget>) -> Parts {
     let mut candidates: Vec<gtk::Widget> = child.into_iter().cloned().collect();
     while let Some(widget) = candidates.pop() {
         if let Some(picture) = widget.downcast_ref::<gtk::Image>() {
-            if widget.has_css_class("ufm-chevron") {
+            if widget.has_css_class("ufm-chevron") || widget.has_css_class("ufm-link") {
                 continue;
             } else if widget.has_css_class("ufm-starred") {
                 found.star = Some(picture.clone());
@@ -1156,6 +1265,33 @@ mod tests {
             ]);
             assert_eq!(view.len(), 2);
             assert_eq!(view.row_at(0).expect("row").name(), "zebra");
+        });
+    }
+
+    #[test]
+    fn hidden_tabs_restore_large_listings_without_losing_a_selection() {
+        tk::ui(|| {
+            let view = View::new(SortKey::default(), Pipeline::new());
+            let listing = || {
+                (0..150)
+                    .map(|n| entry(&format!("item{n:03}"), EntryKind::File))
+                    .collect::<Vec<_>>()
+            };
+            view.set_listing(listing());
+            view.set_presented(false);
+            view.compact_hidden();
+            assert!(view.len() < 150);
+            view.set_listing(listing());
+            assert_eq!(view.status.shown.get(), 150);
+            view.restore_listing(listing);
+            view.set_presented(true);
+            assert_eq!(view.len(), 150);
+            view.select_position(149);
+            view.set_presented(false);
+            view.compact_hidden();
+            view.set_listing(listing());
+            view.restore_listing(|| panic!("selected rows must stay loaded"));
+            assert_eq!(view.selected()[0].name, "item149");
         });
     }
 

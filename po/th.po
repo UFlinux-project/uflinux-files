@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — เรียกดูไฟล์ ไฟล์เก็บถาวร และแชร์เครือข่าย\n"
+"\n"
+"การใช้งาน:\n"
+"  uflinux-files [PATH|URL ...]          เปิดหน้าต่าง โดยมีแท็บหนึ่งแท็บต่อตำแหน่ง\n"
+"  uflinux-files --sweep-mounts          กำจัดเมานต์ที่ไม่ใช้งานและไฟล์ที่เหลืออยู่\n"
+"  uflinux-files --connect-at-login      เมานต์แชร์ที่ทำเครื่องหมายว่าเชื่อมต่อเมื่อเข้าสู่ระบบ\n"
+"  uflinux-files --desktop-icons         วาดเดสก์ท็อป หากไม่มีเชลล์กำลังวาดมันอยู่\n"
+"  uflinux-files --version\n"
+"\n"
+"ตัวเลือกสำหรับ --sweep-mounts:\n"
+"  --idle-after SECONDS   นอกจากนี้ให้แยกแชร์ที่ไม่ได้ใช้งานเป็นเวลาอย่างน้อยเท่านี้\n"
+"  --json                 รายงานสิ่งที่ทำไปในรูปแบบอ็อบเจกต์ JSON เดียว\n"
+"\n"
+"ตัวเลือกสำหรับ --connect-at-login:\n"
+"  --json                 รายงานสิ่งที่พยายามทำในรูปแบบอ็อบเจกต์ JSON เดียว\n"
+"\n"
+"ตัวเลือกอื่น ๆ:\n"
+"  --new-window           เปิดหน้าต่างใหม่แทนการโฟกัสหน้าต่างที่เปิดอยู่\n"
+"  -h, --help             แสดงข้อความนี้\n"
+"  --version              พิมพ์เวอร์ชัน\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "บัสเซสชันเดสก์ท็อปไม่พร้อมใช้งาน โปรดเข้าสู่ระบบอีกครั้ง"
@@ -676,7 +696,7 @@ msgid "Browse files, archives and network shares"
 msgstr "เรียกดูไฟล์ ไฟล์เก็บถาวร และแชร์เครือข่าย"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "โฟลเดอร์;ผู้จัดการ;สำรวจ;ดิสก์;เอกสาร;คลังเก็บ;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
@@ -786,3 +806,58 @@ msgstr "ชื่อหรือพาธไม่ถูกต้อง"
 
 msgid "Paired tab"
 msgstr "แท็บคู่"
+
+
+msgid "New Shortcut"
+msgstr "ทางลัดใหม่"
+
+msgid "New Shortcut…"
+msgstr "ทางลัดใหม่…"
+
+msgid "Paste as Link"
+msgstr "วางเป็นลิงก์"
+
+msgid "Link Target"
+msgstr "เชื่อมโยงเป้าหมาย"
+
+msgid "Destination folder"
+msgstr "โฟลเดอร์ปลายทาง"
+
+msgid "Open Target Location"
+msgstr "เปิดตำแหน่งเป้าหมาย"
+
+msgid "Could not create link."
+msgstr "ไม่สามารถสร้างลิงก์ได้"
+
+msgid "Create Symbolic Link"
+msgstr "สร้างลิงก์เชิงสัญลักษณ์"
+
+msgid "The Desktop folder is unavailable."
+msgstr "โฟลเดอร์เดสก์ท็อปไม่พร้อมใช้งาน"
+
+msgid "File, folder or web address"
+msgstr "ไฟล์ โฟลเดอร์ หรือที่อยู่เว็บ"
+
+msgid "Create Desktop Shortcut"
+msgstr "สร้างทางลัดบนเดสก์ท็อป"
+
+msgid "The link target is unavailable or invalid."
+msgstr "เป้าหมายของลิงก์ไม่พร้อมใช้งานหรือไม่ถูกต้อง"
+
+msgid "Show file extensions"
+msgstr "แสดงนามสกุลไฟล์"
+
+msgid "File previews"
+msgstr "ตัวอย่างไฟล์"
+
+msgid "Icon size"
+msgstr "ขนาดไอคอน"
+
+msgid "Zoom out"
+msgstr "ซูมออก"
+
+msgid "Zoom in"
+msgstr "ซูมเข้า"
+
+msgid "Reset zoom"
+msgstr "รีเซ็ตการซูม"

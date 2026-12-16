@@ -15,6 +15,7 @@ name = "uflinux-files-provider"
 path = "src/main.rs"
 
 [dependencies]
+ufm-links.workspace = true
 ufm-core.workspace = true
 ufm-vfs.workspace = true
 ufm-desktop-ipc.workspace = true

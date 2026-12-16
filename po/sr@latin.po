@@ -34,6 +34,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — pregledajte datoteke, arhive i mrežne resurse\n"
+"\n"
+"Upotreba:\n"
+"  uflinux-files [PATH|URL ...]          otvorite prozor, jedan tab za svaku lokaciju\n"
+"  uflinux-files --sweep-mounts          očistite neaktivne maunte i preostale datoteke\n"
+"  uflinux-files --connect-at-login      mauntujte resurse označene kao Connect prilikom prijavljivanja\n"
+"  uflinux-files --desktop-icons         crtaj radnu površinu, ako je ne crta šel\n"
+"  uflinux-files --version\n"
+"\n"
+"Opcije za --sweep-mounts:\n"
+"  --idle-after SECONDS   takođe odvoji deljene resurse koji se najmanje ovoliko vremena ne koriste\n"
+"  --json                 izvesti šta je urađeno kao jedan JSON objekat\n"
+"\n"
+"Opcije za --connect-at-login:\n"
+"  --json                 izvesti šta je pokušano kao jedan JSON objekat\n"
+"\n"
+"Druge opcije:\n"
+"  --new-window           otvoriti novi prozor umesto fokusiranja već otvorenog\n"
+"  -h, --help             prikazati ovaj tekst\n"
+"  --version              ispisati verziju\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Autobus sesije radne površine nije dostupan. Ponovo se prijavite."
@@ -798,3 +818,58 @@ msgstr "Parna kartica"
 msgid "Authenticate to manage protected files in this tab."
 msgstr ""
 "Autentifikujte se da biste upravljali zaštićenim datotekama na ovoj kartici."
+
+
+msgid "Link Target"
+msgstr "Cilj linka"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Cilj veze nije dostupan ili je nevažeći."
+
+msgid "Could not create link."
+msgstr "Nije bilo moguće kreirati vezu."
+
+msgid "New Shortcut"
+msgstr "Novi prečica"
+
+msgid "File, folder or web address"
+msgstr "Fajl, folder ili veb adresa"
+
+msgid "Destination folder"
+msgstr "Folder odredišta"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Folder „Radna površina“ nije dostupan."
+
+msgid "New Shortcut…"
+msgstr "Novi prečica…"
+
+msgid "Paste as Link"
+msgstr "Lepi kao link"
+
+msgid "Open Target Location"
+msgstr "Otvori lokaciju cilja"
+
+msgid "Create Symbolic Link"
+msgstr "Kreiraj simbolički link"
+
+msgid "Create Desktop Shortcut"
+msgstr "Kreiraj prečicu na radnoj površini"
+
+msgid "Show file extensions"
+msgstr "Prikaži nastavke datoteka"
+
+msgid "File previews"
+msgstr "Pregledi datoteka"
+
+msgid "Icon size"
+msgstr "Veličina ikonica"
+
+msgid "Zoom out"
+msgstr "Umanji"
+
+msgid "Zoom in"
+msgstr "Uvećaj"
+
+msgid "Reset zoom"
+msgstr "Vrati uvećanje"

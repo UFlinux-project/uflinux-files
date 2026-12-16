@@ -37,140 +37,166 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — ගොනු, ගබඩා සහ ජාල බෙදාගැනීම් බැලීම\n"
+"\n"
+"භාවිතය:\n"
+"  uflinux-files [PATH|URL ...]          වින්ඩෝවක් විවෘත කරන්න, ස්ථානයකට ටැබ් එකක්\n"
+"  uflinux-files --sweep-mounts          මරණය වූ මවන්ට් සහ ඉතිරි ගොනු පිරිසිදු කරන්න\n"
+"  uflinux-files --connect-at-login      ලොග් වන විට connect ලෙස සලකුණු කර ඇති බෙදාගැනීම් මවන්ට් කරන්න\n"
+"  uflinux-files --desktop-icons         ෂෙල් එකක් එය ඇඳීමට නොමැති නම් ඩෙස්ක්ටොප් එක ඇඳන්න\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts සඳහා විකල්ප:\n"
+"  --idle-after SECONDS   අවම වශයෙන් මෙතරම් කාලයක් භාවිතා නොකළ ෂෙයර් ද වෙන් කරන්න\n"
+"  --json                 සිදු කළ දේ JSON ආකෘතියක එක් අයිතමයක් ලෙස වාර්තා කරන්න\n"
+"\n"
+"--connect-at-login සඳහා විකල්ප:\n"
+"  --json                 උත්සාහ කළ දේ JSON වස්තුවක් ලෙස වාර්තා කරන්න\n"
+"\n"
+"වෙනත් විකල්ප:\n"
+"  --new-window           විවෘත වී ඇති වින්ඩෝවක් කෙරෙහි අවධානය යොමු කිරීම වෙනුවට නව වින්ඩෝවක් විවෘත කරන්න\n"
+"  -h, --help             මෙම පෙළ පෙන්වන්න\n"
+"  --version              අනුවාදය මුද්‍රණය කරන්න\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "ඩෙස්ක්ටොප් සෙෂන් බසය ලබාගත නොහැක. නැවත සයින් වන්න."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"ඩෙස්ක්ටොප් තහවුරුකිරීමේ එජන්ට් ලබාගත නොහැක. UFlinux ඩෙස්ක්ටොප් ක්‍රියාත්මක "
+"වන බව පරීක්ෂා කර නැවත උත්සාහ කරන්න."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "තවත් ජාල ක්‍රියාවක් සිදුවෙමින් පවතී. ඉක්මනින් නැවත උත්සාහ කරන්න."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} දැනටමත් මවන්ට් කර ඇත. පළමුව එය විසන්ධි කරන්න."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "එම ෂෙයර් සම්බන්ධ නොවී ඇත."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} විසන්ධි වී ඇත."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} තවමත් මවන්ට් කර ඇත, මන්ද එය භාවිතයේ පවතී."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "එම ෂෙයර්"
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} දැනටමත් සම්බන්ධ වී තිබුණි."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} සවි කර ඇති නමුත් එහි කිසිවක් පිළිතුරු නොදෙයි; එබැවින් මුලින් එය "
+"පිරිසිදු කරන්න."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} සඳහා කිසිදා මතක නොතබා ගත් මුරපදයක් අව"
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} ටෙම්ප්ලේට් සත්‍යාපනය අවශ්‍ය වේ. ජාලයෙන් නැවත සම්බන්ධ වන්න."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} තවමත් සම්බන්ධ වී ඇත. මුලින් එය විසන්ධි කරන්න."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "ශේර් තවමත් මවන්ට් වී ඇත."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} තවදුරටත් ලැයිස්තුගත නොවේ."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
+msgstr "සර්වර් ෆෝල්ඩරය කියවිය නොහැක. ලිපිනය, ලොගින් සහ අවසරයන් පරීක්ෂා කරන්න."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} මවන්ට් වී ඇති නමුත් ප්‍රතිචාර නොදක්වයි."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} මවන්ට් වී නැත."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "සර්වර් මුරපදය සකස් කළ නොහැක."
 
 msgid "A password is required."
-msgstr ""
+msgstr "මුරපදයක් අවශ්‍ය"
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "සහාය නොදක්වන සත්‍යාපන ක්‍රමය."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} සම්බන්ධ වී ඇත."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "ක්ලිප්බෝඩ් ගොනු කියවිය නොහැකි විය."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "කියවනයක් ආරම්භ කළ නොහැක."
 
 msgid "Read-only"
 msgstr "කියවීම පමණයි"
 
 msgid "Format…"
-msgstr ""
+msgstr "ෆෝමැට්…"
 
 msgid "Mount"
-msgstr ""
+msgstr "මවන්ට්"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "ප්‍රියතම ෆෝල්ඩර්"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "සර්වරයට සම්බන්ධ වන්න…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "ජාලය"
 
 msgid "Storage"
-msgstr ""
+msgstr "ගබඩාව"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "විසන්ධි කරන්න"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "නැවත සම්බන්ධ වන්න"
 
 msgid "Forget"
-msgstr ""
+msgstr "මතක නොසිටීම"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"ඔබ පිටපත් කරන ලද ගොනුව නවතමය නම් පමණක් ෆෝල්ඩරයේ ඇති ගොනුව ප්‍රතිස්ථාපනය "
+"කරන්න."
 
 msgid "Server type"
-msgstr ""
+msgstr "සර්වර වර්ගය"
 
 msgid "Password"
-msgstr ""
+msgstr "මුරපදය"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "ආරක්ෂිත සම්බන්ධතාවයක් භාවිත කරන්න"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "මෙම මුරපදය මතක තබා ගන්න"
 
 msgid "Cancel"
 msgstr "අවලංගු කරන්න"
@@ -184,19 +210,19 @@ msgid "Connect to Server"
 msgstr "සේවාදායකයට සම්බන්ද වන්න"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "සම්බන්ධ වෙමින්… ඉල්ලීම"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "සම්බන්ධ වෙමින්…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "සම්බන්ධතා වර්කරය"
 
 msgid "Format"
-msgstr ""
+msgstr "ෆෝමැට්"
 
 msgid "Unmount"
-msgstr ""
+msgstr "අමවන්න"
 
 msgid "Eject"
 msgstr "ඉවත් කරන්න"
@@ -206,356 +232,359 @@ msgid "Properties"
 msgstr "වත්කම්"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disks විවෘත කළ නොහැක."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "ධාවකය වෙනස් වී ඇත හෝ තවදුරටත් ලබාගත නොහැක."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"මෙම ධාවකය වෙනත් ධාවක සමඟ බලය බෙදාගනී. එහි වොලියම් වෙන වෙනම අන්මවන්ට් කරන්න."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "මෙම ධාවකය ඉවත් කළ නොහැක. එහි වොලියම් වෙන වෙනම අන්මවන්ට් කරන්න."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "වොලියම අන්මවන්ට් කළ නොහැක."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "සමඟ විවෘත කරන්න"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "මෙම ගොනුව සඳහා කිසිදු යෙදුමක් ලිය"
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "ඇලවීමට කිසිවක් නැත."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "නමක් අවශ්‍යයි."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} අයිතම"
+msgstr[1] "{count} අයිතම"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "නැවත සම්බන්ධ වන්න…"
 
 msgid "File name"
-msgstr ""
+msgstr "ගොනු න"
 
 msgid "_Cancel"
-msgstr ""
+msgstr "_අවලංගු කරන්න"
 
 msgid "Folder location"
-msgstr ""
+msgstr "ෆෝල්ඩර පිහිටීම"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "මෙම ෆෝල්ඩරය සොයන්න"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "බැලීම සහ වර්ගීකරණය කිරීම"
 
 msgid "File _name"
-msgstr ""
+msgstr "ගොනු _name"
 
 msgid "File type"
-msgstr ""
+msgstr "ගොනු වර්ගය"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Options"
 msgstr "විකල්ප"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "වෙනත් ගොනු නාමයක් හෝ ෆෝල්ඩරයක් තෝරන්න"
 
 msgid "Folder name"
-msgstr ""
+msgstr "ෆෝල්ඩර නාමය"
 
 msgid "Create"
 msgstr "සාදන්න"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "ෆෝල්ඩරය නිර්මාණය කළ නොහැක"
 
 msgid "Replace"
-msgstr ""
+msgstr "ප්‍රතිස්ථාපනය කරන්න"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "නිරපේක්ෂ මාර්ගයක් හෝ ප්‍රාදේශීය ගොනු URI එකක"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "ප්‍රාදේශීය ෆෝල්ඩරයක් හෝ සම්බන්ධිත ධාවකයක් තෝරන්න"
 
 msgid "Loading…"
-msgstr ""
+msgstr "පැටවීම…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "ෆ"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "ටර්මිනල් හි විවෘත කරන්න"
 
 msgid "No visible items"
-msgstr ""
+msgstr "දෘශ්‍යමාන අයිතම නොමැත"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
 msgstr "පෙරදසුන"
 
 msgid "Contents"
-msgstr ""
+msgstr "අන්තර්ගතය"
 
 msgid "Reading…"
-msgstr ""
+msgstr "කියවමින්…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "පෙරදසුන වාදනය කරන්න"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "මෙම මීඩියා මෙහි වාදනය කළ නොහැක."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "ස්ථානය පිටපත් කරන්න"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "මව ෆෝල්ඩරය විවෘත කරන්න"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "අවසර"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "කිසිවක් කියවිය නොහැකි විය"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "ගොන"
 
 msgid "Where to look"
-msgstr ""
+msgstr "කොහෙන් බලාගන්න"
 
 msgid "Search scope"
-msgstr ""
+msgstr "සෙවුම් පරාසය"
 
 msgid "Load More"
-msgstr ""
+msgstr "තවත් පැටවීම"
 
 msgid "Searching…"
-msgstr ""
+msgstr "සොයමින්…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "එම සෙවුම යැවීමට ඉතා දිගුය."
 
 msgid "No matches"
-msgstr ""
+msgstr "ගැළපීම් නොමැත"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"සෙවුම ක්‍රියාත්මක නොවේ. uflinux-searchd ආරම්භ කරන්න, නැතහොත් පිටවී නැවත "
+"ඇතුළු වන්න."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "පිළිතුරු දීමට සෙවුමට ඉතා දිගු කාලයක් ගත විය. නැවත උත්සාහ කරන්න."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "ඉන්ඩෙක්සය නැවත ගොඩනඟමින් පවතී. මොහොතකින් නැවත උත්සාහ කරන්න."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "එකවර පෙන්වීමට ඉතා බොහෝ ගැළපීම් ඇත. සෙවුම පට"
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "සෙවුම් දර්ශකය මෙම ප්‍රශ්නය ප්‍රතික්ෂේප කළේය."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "ගොනු"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "මාරුව අවලංගු කරන්න"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "කාලයත් සමඟ සම්ප්‍රේෂණ වේගය, දකුණේ නවතම"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "නම"
 
 msgid "Items left"
-msgstr ""
+msgstr "ඉතිරි වූ අයිතම"
 
 msgid "Time left"
-msgstr ""
+msgstr "ඉතිරි වූ කාලය"
 
 msgid "From"
-msgstr ""
+msgstr "සිට"
 
 msgid "To"
-msgstr ""
+msgstr "වෙත"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "අඩු විස්තර"
 
 msgid "More Details"
-msgstr ""
+msgstr "වැඩි විස්තර"
 
 msgid "Resume"
-msgstr ""
+msgstr "නැවත ආරම්භ කරන්න"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "විරාමය"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "මාරු කිරීමේ වේගය"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "මැනීමේ වේගය…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cඅවසන්"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "අවලංගු කරන ලදී"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "අර්ධ වශයෙන් අවසන්"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "මාරු කිරීම අසාර්ථක විය"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "අවලංගු කරමින"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "නවතා ඇත"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "සකස් කරමින්…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "විරාමය · {percent}% cඅවසන් කරන්න"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cඅවසන් කරන්න"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "විරාමය · {written} ලියා ඇත"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} මේ වන විට"
 
 msgid "File Operations"
-msgstr ""
+msgstr "ගොනු ක්‍රියාකාරකම්"
 
 msgid "Pause All"
-msgstr ""
+msgstr "සියල්ල විරාම කරන්න"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "සියල්ල අවලංගු කරන්න"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "මාරු කිරීමේ විස්තර පෙන්වන්න"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "අවලංගු කිරීම නතර කර ඇ"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "බෑගත් ෆෝල්ඩර"
 
 msgid "Columns"
-msgstr ""
+msgstr "කෝලම්"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "තෝරාගත් දේ ප්‍රතිසාධනය කරන්න"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "කුණු පිරිසිදු කරන්න…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "ප්‍රධාන මෙනුව"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "මෙම එකතුව පැටවීම ආරම්භ කළ නොහැක."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "කුණු පිරිසිදුය"
 
 msgid "No recent files"
-msgstr ""
+msgstr "මෑතකාලීන ගොනු නොමැත"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "තවම කිසිවක් තාරකා සලකුණු කර නැත"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} ලබාගත නොහැක"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "මෙම ස්ථානය පැටවිය නොහැක. නැවත උත්සාහ කිරීමට F5 ඔබන්න."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "එය විවෘත කිරීමට පෙර මෙම අයිතමය කුණුකූඩයෙන් ප්‍රතිසා"
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "පාර්ශ්ව තීරුව සක්‍රිය/අක්‍රිය කරන්න (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "සියලුම ටැබ් පෙන්වන්න"
 
 msgid "Back"
-msgstr ""
+msgstr "පසුපසට"
 
 msgid "Forward"
-msgstr ""
+msgstr "ඉදිරියට"
 
 msgid "Main menu"
-msgstr ""
+msgstr "ප්‍රධාන මෙනුව"
 
 msgid "View and sort"
-msgstr ""
+msgstr "බැලීම සහ වර්ගීකරණය කිරීම"
 
 msgid "Search files"
-msgstr ""
+msgstr "ගොනු සොයන්න"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "ලිපිනය"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "මෙම ෆෝල්ඩරයේ නම් පෙරහන් කරන්න"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "ගැළපීම් නොමැත. සියලුම අයිතම පෙන්වීමට සෙවුම පිරිසිදු කරන්න."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
 msgstr "යතුරු පුවරු කෙටි මාර්‍ඟ"
 
 msgid "Undo"
-msgstr ""
+msgstr "අවලංගු කරන්න"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "පැති පුවර"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "ස්වයංක්‍රීය පෙරදසුන"
 
 msgid "New Folder"
-msgstr ""
+msgstr "නව ෆෝල්ඩරය"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "සඟවා ඇති ගොනු පෙන්වන්න"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "රූප පූර්වදර්ශන"
 
 msgid "New window"
-msgstr ""
+msgstr "නව වින්ඩෝ"
 
 msgid "Size"
 msgstr "විශාලත්වය"
@@ -565,118 +594,119 @@ msgid "Type"
 msgstr "වර්‍ගය"
 
 msgid "Date modified"
-msgstr ""
+msgstr "සංශෝධනය කළ දිනය"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "ප්‍රතිවිරුද්ධ අනුපිළිවෙල"
 
 msgid "View"
-msgstr ""
+msgstr "බලන්න"
 
 msgid "Sort By"
-msgstr ""
+msgstr "වර්ග කරන්න"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "ධාවකය ඉවත් කරන ලදී."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "ධාවක ක්‍රියාකාරිත්වය අසාර්ථක විය."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "වෝලියම් සවි කර ඇත"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "වෝලියම් ඉවත් කිරීමට ආරක්ෂිතය"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "නැවත සම්බන්ධ කිරීමට පෙර අවලංගු ශේර් විසන්ධ"
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "ලොගින් මනාපය සුරැකිය නොහැකි විය. ඉක්මනින් නැවත උත්සා"
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "ස්ථානීය ගොනු සහ සවි කළ හවුල්කාරත්වයන් පමණක් ඉවත් කළ හැක."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "ඉවත් කරන ලද ගොනු කියවිය නොහැක."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "{name} සඳහා බුක්මාර්කය ඉවත් කරන ලදී."
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "{name} බුක්මාර්ක් කරන ලදී."
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} අයිතම ස්ථිරවම මකා දැමීමටද?"
+msgstr[1] "{count} අයිතම ස්ථිරවම මකා දැමීමටද?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "මෙම අයිතම කසළ පෙට්ටියෙන් ප්‍රතිසාධනය කළ නොහැක."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "ස්ථිරව මකන්න"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR ලේඛනාගාර නිර්මාණය කිරීම සඳහා rar පණය අවශ්‍ය වේ."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "මෙම ෆෝල්ඩරය ලබාගත නොහැක."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Terminal විවෘත කළ නොහැක."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Bluetooth මගින් යැවීම…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "මව ෆෝල්ඩර"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "අවලංගු කරන්න"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "නව ටැබ් (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "ගොනු කළමනාකරු"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "ගොනු, ගබඩා සහ ජාල බෙදාගැනීම් ගවේෂණය කරන්න"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "පෝල්ඩරය;කළමනාකර;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "නව කවුළුව"
 
 msgid "My Computer"
-msgstr ""
+msgstr "මගේ පරිගණකය"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "ජාල බෙදාගැනීමකට සම්බන්ධ වන්න"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"ජාල බෙදාගැනීමට සම්බන්ධ වීමට ඔබේ ප්‍රාදේශීය ගිණුමේ මුරපදය ඇතුළත් කරන්න."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "කළමනාකරණය කරන ලද ජාල බෙදාගැනීමක් විසන්ධි කරන්න"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "කළමනාකරණය කරන ලද ජාල බෙදාගැන"
 
 msgid "Mount a local volume"
 msgstr ""
@@ -685,7 +715,141 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "ප්‍රාද"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "ස්ථානීය වෝලියමක් ආරක්ෂිතව අන්මවුන්ට් කරන්න."
+
+
+msgid "Save"
+msgstr "සුරකින්න"
+
+msgid "Enter Administrator Mode"
+msgstr "පරිපාලක මාදිලියට ඇතු"
+
+msgid "Exit Administrator Mode"
+msgstr "පරිපාලක මාදිලියෙන් පිටවීම"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "පරිපාලක සත්‍යාපනය අවලංගු කරන ලදී හෝ අසාර්ථක විය."
+
+msgid "Absolute path"
+msgstr "නිරපේක්ෂ මාර්ගය"
+
+msgid "Parent Folder"
+msgstr "මව පෝල්ඩරය"
+
+msgid "Reload"
+msgstr "නැවත පැටවීම"
+
+msgid "New File"
+msgstr "නව ගොනුව"
+
+msgid "Copy To…"
+msgstr "… වෙත පිටපත් කරන්න"
+
+msgid "Move To…"
+msgstr "… වෙත මාරු කරන්න"
+
+msgid "Rename"
+msgstr "නම වෙනස් කරන්න"
+
+msgid "Save or cancel the current edit first."
+msgstr "පළමුව වර්තමාන සංශෝධනය ස"
+
+msgid "Could not complete the operation"
+msgstr "ක්‍රියාවලිය අවසන් කළ නොහැක"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "පරිපාලක සම්බන්ධතාවය වසා දමන ලදී. පිටවී නැවත උත්සාහ කරන්න."
+
+msgid "Select a file or folder first."
+msgstr "මුලින් ගොනුවක් හෝ පෝල්ඩයක් තෝරන්න."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} සහ එහි අන්තර්ගතය සියල්ල ස්ථිරව මකා දැමීමටද?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "නව නම ඇතුළුව සම්පූර්ණ ගමනාන්ත මාර්ගය ඇතුළත් කරන්න."
+
+msgid "Invalid name or path"
+msgstr "අවසර නොලත් නම හෝ මාර්ගය"
+
+msgid "Paired tab"
+msgstr "යුගල කළ"
+
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} පරිමාව"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "මෙම ටැබ්හි ආරක්ෂිත ගොනු කළමනාකරණය කිරීම සඳහා සත්‍යාපනය සිදු කරන්න."
+
+msgid "Administrator Mode"
+msgstr "කළමනාකරු මාදිලිය"
+
+msgid "Exit"
+msgstr "පිටවීම"
+
+msgid "Administrator Mode only supports local folders."
+msgstr "කළමනාකරු මාදිලිය ස්ථානීය ෆ"
+
+msgid "Working…"
+msgstr "ක්‍රියාත්මක වෙමින්…"
+
+
+msgid "Link Target"
+msgstr "සබැඳි ඉලක්කය"
+
+msgid "Could not create link."
+msgstr "සබැඳිය නිර්මාණය කළ නොහැක."
+
+msgid "Destination folder"
+msgstr "ගමනාන්ත පෝල්ඩරය"
+
+msgid "New Shortcut"
+msgstr "නව සංක්ෂිප්ත මාර්ගය"
+
+msgid "The link target is unavailable or invalid."
+msgstr "සබැඳි ඉලක්කය ලබාගත නොහැකි හෝ අවලංගු වේ."
+
+msgid "File, folder or web address"
+msgstr "ෆයර්, ෆෝල්ඩර් හෝ වෙබ් ලිපිනය"
+
+msgid "New Shortcut…"
+msgstr "නව සංක්ෂිප්ත මාර්ගය…"
+
+msgid "Paste as Link"
+msgstr "සබැඳියක් ලෙස ඇලවීම"
+
+msgid "Open Target Location"
+msgstr "විවෘත ඉලක්ක ස්ථානය"
+
+msgid "The Desktop folder is unavailable."
+msgstr "ඩෙස්ක්ටොප් ෆෝල්ඩරය ලබාගත නොහැක."
+
+msgid "Create Symbolic Link"
+msgstr "සංකේතාත්මක සබැඳියක් නිර්මාණය කරන්න"
+
+msgid "Create Desktop Shortcut"
+msgstr "ඩෙස්ක්ටොප් ෂෝට්කට් නිර්මාණය කරන්න"
+
+msgid "Show file extensions"
+msgstr "ගොනු දිගු පෙන්වන්න"
+
+msgid "File previews"
+msgstr "ගොනු පෙරදසුන්"
+
+msgid "Icon size"
+msgstr "නිරූපක ප්‍රමාණය"
+
+msgid "Zoom out"
+msgstr "කුඩා කරන්න"
+
+msgid "Zoom in"
+msgstr "විශාල කරන්න"
+
+msgid "Reset zoom"
+msgstr "විශාලනය යළි සකසන්න"

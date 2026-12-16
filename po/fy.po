@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — bestudear bestannen, arkiven en netwurkdielen\n"
+"\n"
+"Gebrûk:\n"
+"  uflinux-files [PATH|URL ...]          iepenje in finster, ien tabel per lokaasje\n"
+"  uflinux-files --sweep-mounts          skjinmeitsje dode mounten en oerbleaune bestannen\n"
+"  uflinux-files --connect-at-login      montearje de dielen dy't markearre binne mei 'ferbine by oanmelden'\n"
+"  uflinux-files --desktop-icons         tekenje it buroblêd, as gjin shell it tekent\n"
+"  uflinux-files --version\n"
+"\n"
+"Opsjes foar --sweep-mounts:\n"
+"  --idle-after SEKONDEN   ek dielen losmeitsje dy't net brûkt binne foar op syn minst sa lang\n"
+"  --json                 rapportearje wat dien is as ien JSON-objekt\n"
+"\n"
+"Opsjes foar --connect-at-login:\n"
+"  --json                 rapportearje wat besocht is as ien JSON-objekt\n"
+"\n"
+"Oare opsjes:\n"
+"  --new-window           iepenje in nij finster yn steat fan fokus te setten op in iepen finster\n"
+"  -h, --help             werjaan dit tekst\n"
+"  --version              printe de ferzje\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "De desktopsesjebus is net beskikber. Melde dy opnij oan."
@@ -313,41 +333,41 @@ msgstr ""
 "in in"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Kies in lokale map of in ferbûne skiif"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "Lade…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Map net beskikber"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Iepenje yn Terminal"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Geen sichtbere items"
 
 msgid "Preview"
-msgstr ""
+msgstr "Foarbyld"
 
 msgid "Contents"
-msgstr ""
+msgstr "Ynhâld"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Lêze…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Foarbyld spylje"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Dit media kin hjir net spile wurde."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Lokaasje kopyearje"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "Behearmap iepenje"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
@@ -692,7 +712,7 @@ msgid "New Window"
 msgstr "Nij Finster"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Myn kompjûter"
 
 msgid "Connect to a network share"
 msgstr "Ferbine mei in netwurkdiel"
@@ -792,3 +812,62 @@ msgstr "Peerde tab"
 
 msgid "Authenticate to manage protected files in this tab."
 msgstr "Autentifisearje om beskerme bestannen yn dizze tab te behearjen."
+
+
+msgid "Link Target"
+msgstr "Linkdoel"
+
+msgid "Destination folder"
+msgstr "Doelmap"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volume"
+
+msgid "New Shortcut"
+msgstr "Nije fluchtoetse"
+
+msgid "Paste as Link"
+msgstr "As keppeling pleatsje"
+
+msgid "New Shortcut…"
+msgstr "Nije fluchtoetse…"
+
+msgid "File, folder or web address"
+msgstr "Bestân, mappe of webadres"
+
+msgid "Open Target Location"
+msgstr "Lokaasje fan it iepen doel"
+
+msgid "The Desktop folder is unavailable."
+msgstr "De map Desktop is net beskikber."
+
+msgid "Could not create link."
+msgstr "Koe net in keppeling meitsje."
+
+msgid "Create Desktop Shortcut"
+msgstr "Shortcut op it skermmeitsje"
+
+msgid "Create Symbolic Link"
+msgstr "Symboalyske keppeling meitsje"
+
+msgid "The link target is unavailable or invalid."
+msgstr "It doel fan de keppeling is net beskikber of net jildich."
+
+msgid "Show file extensions"
+msgstr "Triemtaheaksels sjen litte"
+
+msgid "File previews"
+msgstr "Triemfoarbylden"
+
+msgid "Icon size"
+msgstr "Byldkaikegrutte"
+
+msgid "Zoom out"
+msgstr "Utzoome"
+
+msgid "Zoom in"
+msgstr "Ynzoome"
+
+msgid "Reset zoom"
+msgstr "Zoom weromsette"

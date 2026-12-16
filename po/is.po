@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — skoða skrár, safn og netdeilingar\n"
+"\n"
+"Notkun:\n"
+"  uflinux-files [PATH|URL ...]          opna glugga, einn flipa fyrir hverja staðsetningu\n"
+"  uflinux-files --sweep-mounts          hreinsa upp dauðar tengingar og afgangsskrár\n"
+"  uflinux-files --connect-at-login      tengja deilingarnar sem merktar eru „tengja við innskráningu“\n"
+"  uflinux-files --desktop-icons         teikna skjáborðið, ef enginn skel teiknar það\n"
+"  uflinux-files --version\n"
+"\n"
+"Valkostir fyrir --sweep-mounts:\n"
+"  --idle-after SECONDS   aftengja einnig deilingar sem ekki hafa verið notaðar í að minnsta kosti svona lengi\n"
+"  --json                 skýra frá því hvað var gert sem eitt JSON-hlut︎\n"
+"\n"
+"Valkostir fyrir --connect-at-login:\n"
+"  --json                 skýra frá því hvað var reynt sem eitt JSON-hlut︎\n"
+"\n"
+"Aðrir valkostir:\n"
+"  --new-window           opna nýjan glugga í stað þess að einbeita sér að opnum glugga\n"
+"  -h, --help             sýna þennan texta\n"
+"  --version              prenta út útgáfuna\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Skjáborðssessíubussinn er ekki í boði. Skráðu þig inn aftur."
@@ -798,3 +818,58 @@ msgstr "Ógilt nafn eða slóð"
 
 msgid "Paired tab"
 msgstr "Pöruður flipi"
+
+
+msgid "Destination folder"
+msgstr "Áfangamappa"
+
+msgid "Link Target"
+msgstr "Tengilmark"
+
+msgid "Paste as Link"
+msgstr "Líma sem hlekk"
+
+msgid "New Shortcut"
+msgstr "Ný flýtileið"
+
+msgid "New Shortcut…"
+msgstr "Ný flýtileið…"
+
+msgid "Create Symbolic Link"
+msgstr "Búa til táknræna tengingu"
+
+msgid "Open Target Location"
+msgstr "Opna staðsetning markmiðs"
+
+msgid "Create Desktop Shortcut"
+msgstr "Búa til skjáborðshraðflutning"
+
+msgid "Could not create link."
+msgstr "Tókst ekki að búa til tengil."
+
+msgid "File, folder or web address"
+msgstr "Skrá, möppa eða vefslóð"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Skjáborðsmöppan er ekki í boði."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Tengilmarkmiðið er ekki tiltækt eða ógilt."
+
+msgid "Show file extensions"
+msgstr "Sýna skráarendingar"
+
+msgid "File previews"
+msgstr "Forskoðun skráa"
+
+msgid "Icon size"
+msgstr "Stærð tákna"
+
+msgid "Zoom out"
+msgstr "Minnka"
+
+msgid "Zoom in"
+msgstr "Stækka"
+
+msgid "Reset zoom"
+msgstr "Endurstilla aðdrátt"

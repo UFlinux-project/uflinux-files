@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — blêr deur lêers, argiewes en netwerkdele\n"
+"\n"
+"Gebruik:\n"
+"  uflinux-files [PATH|URL ...]          maak 'n venster oop, een tab per ligging\n"
+"  uflinux-files --sweep-mounts          ruim dode monteerings en oorblywende lêers op\n"
+"  uflinux-files --connect-at-login      monteer die dele wat by aanmelding as \"verbind\" gemerk is\n"
+"  uflinux-files --desktop-icons         teken die skryfborde, indien geen skel nie dit teken\n"
+"  uflinux-files --version\n"
+"\n"
+"Opsies vir --sweep-mounts:\n"
+"  --idle-after SECONDS   skei ook gedeelde lêers wat ten minste so lank nie gebruik word nie\n"
+"  --json                 rapporteer wat gedoen is as een JSON-objek\n"
+"\n"
+"Opsies vir --connect-at-login:\n"
+"  --json                 rapporteer wat probeer is as een JSON-objek\n"
+"\n"
+"Ander opsies:\n"
+"  --new-window           'n Nuwe venster oopmaak in plaas daarvan om op 'n oop venster te fokus\n"
+"  -h, --help             hierdie teks wys\n"
+"  --version              die weergawe druk\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Die skryfbordsessiebus is nie beskikbaar nie. Meld weer aan."
@@ -793,3 +813,62 @@ msgstr "Gepaarde tab"
 #, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Permanent verwyder {path} en al sy inhoud?"
+
+
+msgid "New Shortcut"
+msgstr "Nuwe kortpad"
+
+msgid "New Shortcut…"
+msgstr "Nuwe kortpad…"
+
+msgid "Paste as Link"
+msgstr "Plak as skakel"
+
+msgid "Open Target Location"
+msgstr "Oop Teikenligging"
+
+msgid "Link Target"
+msgstr "Skakeldoelwit"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volume"
+
+msgid "Destination folder"
+msgstr "Bestemmingslêergids"
+
+msgid "Could not create link."
+msgstr "Kon geen skakel skep nie."
+
+msgid "File, folder or web address"
+msgstr "Lêer, lêergids of webadres"
+
+msgid "Create Symbolic Link"
+msgstr "Simboliese skakel skep"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Die Desktop-lêergids is nie beskikbaar nie."
+
+msgid "Create Desktop Shortcut"
+msgstr "Desktop-spoorskakel skep"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Die skakeldoelwit is nie beskikbaar of ongeldig nie."
+
+msgid "Show file extensions"
+msgstr "Wys lêeruitbreidings"
+
+msgid "File previews"
+msgstr "Lêervoorskoue"
+
+msgid "Icon size"
+msgstr "Ikoongrootte"
+
+msgid "Zoom out"
+msgstr "Zoem uit"
+
+msgid "Zoom in"
+msgstr "Zoem in"
+
+msgid "Reset zoom"
+msgstr "Herstel zoem"

@@ -38,6 +38,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — brabhsáil comhad, cartlann agus comhroinnte líonra\n"
+"\n"
+"Úsáid:\n"
+"  uflinux-files [PATH|URL ...]          oscail fuinneog, aon thab in aghaidh suímh\n"
+"  uflinux-files --sweep-mounts          glan suas mountaí marbha agus comhaid atá fágtha\n"
+"  uflinux-files --connect-at-login      mount na comhroinnte atá marcáilte le connect ag logáil isteach\n"
+"  uflinux-files --desktop-icons         tarraing an deasc, mura bhfuil aon scannán ag tarraingt di\n"
+"  uflinux-files --version\n"
+"\n"
+"Roghanna do --sweep-mounts:\n"
+"  --idle-after SECONDS   scar freisin comhroinnte nach bhfuil in úsáid ar feadh tréimhse chomh fada leis seo ar a laghad\n"
+"  --json                 tuairiscigh cad a rinneadh mar aon réad JSON\n"
+"\n"
+"Roghanna do --connect-at-login:\n"
+"  --json                 tuairiscigh cad a rinneadh iarracht air mar aon réad JSON\n"
+"\n"
+"Roghanna eile:\n"
+"  --new-window           oscail fuinneog nua in ionad fócas a chur ar fhuinneog atá oscailte\n"
+"  -h, --help             taispeáin an téacs seo\n"
+"  --version              clódáil an leagan\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Níl bus seisiúin deisce ar fáil. Sínigh isteach arís."
@@ -809,3 +829,58 @@ msgstr "Tab péireáilte"
 
 msgid "Authenticate to manage protected files in this tab."
 msgstr "Fíoraigh chun comhaid chosanta a bhainistiú sa tab seo."
+
+
+msgid "Link Target"
+msgstr "Sprioc Naisc"
+
+msgid "Paste as Link"
+msgstr "Greamaigh mar Nasc"
+
+msgid "New Shortcut"
+msgstr "Giorrúchán Nua"
+
+msgid "Create Symbolic Link"
+msgstr "Nasc Siombalach a Chruthú"
+
+msgid "New Shortcut…"
+msgstr "Giorrúchán Nua…"
+
+msgid "Destination folder"
+msgstr "Foilseachán cinn scríbe"
+
+msgid "Open Target Location"
+msgstr "Suíomh Sprioc Oscailte"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Níl fillteán an Deasc ar fáil."
+
+msgid "Could not create link."
+msgstr "Níor éirigh leis an nasc a chruthú."
+
+msgid "File, folder or web address"
+msgstr "Comhad, fillteán nó seoladh gréasáin"
+
+msgid "Create Desktop Shortcut"
+msgstr "Giorrúchán deasc a chruthú"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Níl sprioc an naisc ar fáil nó tá sí neamhbhailí."
+
+msgid "Show file extensions"
+msgstr "Taispeáin síntí comhad"
+
+msgid "File previews"
+msgstr "Réamhamhairc comhad"
+
+msgid "Icon size"
+msgstr "Méid na ndeilbhíní"
+
+msgid "Zoom out"
+msgstr "Súmáil amach"
+
+msgid "Zoom in"
+msgstr "Súmáil isteach"
+
+msgid "Reset zoom"
+msgstr "Athshocraigh an súmáil"

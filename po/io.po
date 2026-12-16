@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — trarigardu dosierojn, arkivojn kaj retnajn dividojn\n"
+"\n"
+"Uzo:\n"
+"  uflinux-files [PATH|URL ...]          malfermu fenestron, unu tabulo por loko\n"
+"  uflinux-files --sweep-mounts          purigu mortintajn muntadojn kaj restantajn dosierojn\n"
+"  uflinux-files --connect-at-login      muntu la dividojn markitajn kiel konekti ĉe eniro\n"
+"  uflinux-files --desktop-icons         desegnu la labortablon, se neniu ŝelo ĝin desegnas\n"
+"  uflinux-files --version\n"
+"\n"
+"Opcioj por --sweep-mounts:\n"
+"  --idle-after SEKUNDOJ   ankaŭ dekonektu dividojn neuzatajn dum almenaŭ tiom da tempo\n"
+"  --json                 raportu, kio estis farita, kiel unu JSON-objekto\n"
+"\n"
+"Opcioj por --connect-at-login:\n"
+"  --json                 raportu, kio estis provita, kiel unu JSON-objekto\n"
+"\n"
+"Aliaj opcioj:\n"
+"  --new-window           malfermu novan fenestron anstataŭ fokusi jam malfermitan fenestron\n"
+"  -h, --help             montru ĉi tiun tekston\n"
+"  --version              presu la version\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "La buso de sesio de skribotablo ne estas disponebla. Ensalutu denove."
@@ -772,3 +792,58 @@ msgstr "Nevalida nomo aŭ vojo"
 
 msgid "Paired tab"
 msgstr "Paria tabulo"
+
+
+msgid "New Shortcut…"
+msgstr "Nova Shortcut…"
+
+msgid "Destination folder"
+msgstr "Cesto de cello"
+
+msgid "Link Target"
+msgstr "Celo de ligilo"
+
+msgid "New Shortcut"
+msgstr "Nova Ŝparvojo"
+
+msgid "Create Symbolic Link"
+msgstr "Kreu Simbola Ligilo"
+
+msgid "Paste as Link"
+msgstr "Kolekti kiel ligilo"
+
+msgid "Open Target Location"
+msgstr "Malfermu Loko de Celo"
+
+msgid "Could not create link."
+msgstr "Ne povis krei ligon."
+
+msgid "The Desktop folder is unavailable."
+msgstr "La dosiero Desktop ne estas disponebla."
+
+msgid "File, folder or web address"
+msgstr "Dosiero, dosierujo aŭ retpoŝto"
+
+msgid "Create Desktop Shortcut"
+msgstr "Kreu rapidklavon por skribotablo"
+
+msgid "The link target is unavailable or invalid."
+msgstr "La celo de ligilo ne estas disponebla aŭ estas nula."
+
+msgid "Show file extensions"
+msgstr "Montrez la extensi di arkivi"
+
+msgid "File previews"
+msgstr "Previdi di arkivi"
+
+msgid "Icon size"
+msgstr "Grandeso di ikoni"
+
+msgid "Zoom out"
+msgstr "Mikrigar"
+
+msgid "Zoom in"
+msgstr "Grandigar"
+
+msgid "Reset zoom"
+msgstr "Restaurar la grandeso"

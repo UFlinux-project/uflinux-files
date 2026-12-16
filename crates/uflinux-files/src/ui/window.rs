@@ -65,7 +65,9 @@ use super::watch::Live;
 use super::{trash, undo};
 use crate::runner::{Layout, Report, Runner};
 mod admin;
+mod links;
 mod tabs;
+mod zoom;
 use tabs::Deck;
 
 // The windows this process has open. A window leaves the list when it is
@@ -432,13 +434,15 @@ fn build_tab(deck: &Rc<Deck>, start: Location, mode: ViewMode, slot: gtk::Box) -
     let popup = deck.popup.clone();
     let preview = deck.preview.clone();
     let view = Rc::new(View::new(key, thumbs.clone()));
-    view.set_mode(mode);
+    super::filetypes::SHOW_EXTENSIONS.set(prefs.show_extensions);
+    view.set_mode_at(mode, zoom::pixels(&prefs, mode));
     let columns = Rc::new(Columns::new(
         Arc::clone(&readers),
         key,
         prefs.show_hidden,
         thumbs.clone(),
     ));
+    columns.set_icon_size(zoom::pixels(&prefs, ViewMode::Columns));
     let banner = banner_bar();
     let address = gtk::Entry::new();
     address.set_text(&address_text(&start));
@@ -476,6 +480,7 @@ fn build_tab(deck: &Rc<Deck>, start: Location, mode: ViewMode, slot: gtk::Box) -
         admin_header: admin::header(),
         normal: gtk::Box::new(gtk::Orientation::Vertical, 0),
         body: gtk::Box::new(gtk::Orientation::Vertical, 0),
+        zoom: gtk::Adjustment::new(0., 0., 8., 1., 1., 0.),
         header: adw::HeaderBar::new(),
         header_tint: Rc::default(),
         title: gtk::Stack::new(),
@@ -1031,6 +1036,7 @@ struct Ctx {
     /// The header bar, stored rather than fetched from the window: an
     /// `AdwApplicationWindow` has no titlebar to fetch it from. `header` fills it
     /// in and the toolbar shows it. Its title widget is the address field.
+    zoom: gtk::Adjustment,
     header: adw::HeaderBar,
     header_tint: Rc<Cell<Option<HeaderTint>>>,
     /// The header's title: the address, the folder filter and the whole-directory
@@ -1420,7 +1426,10 @@ fn show_location(ctx: &Ctx, location: &Location, view: &View) {
     let mode = ctx.mode.get();
     let key = ctx.shared.prefs.borrow().sort_for(location);
     let child = presentation(location, mode);
-    view.set_mode(flat_mode(mode, child));
+    view.set_mode_at(
+        flat_mode(mode, child),
+        zoom::pixels(&ctx.shared.prefs.borrow(), flat_mode(mode, child)),
+    );
     retitle_view_page(ctx);
     view.resort(key);
     ctx.columns.resort(key);
@@ -1847,6 +1856,12 @@ impl ufm_vfs::ListingSink for Sink {
     fn sorted(&mut self, entries: &[Entry]) {
         self.final_entries.clear();
         self.final_entries.extend_from_slice(entries);
+        for entry in &mut self.final_entries {
+            if self.cancel.is_cancelled() {
+                break;
+            }
+            links::describe(entry);
+        }
     }
 }
 
@@ -1931,7 +1946,7 @@ fn apply(ctx: &Ctx, mut event: Event) {
                 return;
             }
             let empty = filtered.is_empty();
-            view.set_entries(filtered);
+            view.set_listing(filtered);
             match location.virtual_dir() {
                 Some(VirtualDir::Trash) if empty => {
                     view.set_status(Some(&crate::tr("Trash is empty")))
@@ -2342,7 +2357,13 @@ fn found(ctx: &Ctx, page: Found) {
     let filtered = filter(&entries, &ctx.shared.state.borrow().query);
     ctx.shared.state.borrow_mut().results = Some(entries);
     ctx.columns.forget();
-    view.set_mode(flat_mode(ctx.mode.get(), "view"));
+    view.set_mode_at(
+        flat_mode(ctx.mode.get(), "view"),
+        zoom::pixels(
+            &ctx.shared.prefs.borrow(),
+            flat_mode(ctx.mode.get(), "view"),
+        ),
+    );
     ctx.modes.set_visible_child_name("view");
     view.set_entries(filtered);
     view.set_status(Some(&page.status));
@@ -2490,6 +2511,13 @@ fn activate_entry(ctx: &Ctx, entry: &Entry) {
             ctx,
             &crate::tr("Restore this item from Trash before opening it."),
         );
+        return;
+    }
+    if let Some(path) = entry.location.as_path()
+        && (entry.flags.contains(EntryFlags::SYMLINK)
+            || (entry.name.ends_with(".desktop") && !entry.kind.is_dir()))
+    {
+        links::open(ctx, path, false);
         return;
     }
     if entry.navigable()
@@ -2737,6 +2765,7 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
     view_menu.update_property(&[gtk::accessible::Property::Label(&crate::tr(
         "View and sort",
     ))]);
+    zoom::controls(ctx, &view_menu);
     controls.prepend(&view_menu);
     let search_button = gtk::Button::from_icon_name("system-search-symbolic");
     search_button.set_tooltip_text(Some(&crate::tr("Search files")));
@@ -2947,7 +2976,11 @@ fn menu() -> gio::Menu {
     create.append(Some(&crate::tr("New Folder")), Some("win.new-folder"));
     let show = gio::Menu::new();
     show.append(Some(&crate::tr("Show hidden files")), Some("win.hidden"));
-    show.append(Some(&crate::tr("Picture previews")), Some("win.thumbnails"));
+    show.append(
+        Some(&crate::tr("Show file extensions")),
+        Some("win.extensions"),
+    );
+    show.append(Some(&crate::tr("File previews")), Some("win.thumbnails"));
     let network = gio::Menu::new();
     network.append(Some(&crate::tr("Connect to Server…")), Some("win.connect"));
     let search = gio::Menu::new();
@@ -2996,6 +3029,9 @@ fn view_menu() -> gio::Menu {
             Some(&format!("win.sort('{value}')")),
         );
     }
+    let zoom = gio::MenuItem::new(None, None);
+    zoom.set_attribute_value("custom", Some(&"zoom".to_variant()));
+    view.append_item(&zoom);
     view.append_section(Some(&crate::tr("View")), &modes);
     view.append_section(Some(&crate::tr("Sort By")), &sorting);
     view
@@ -3394,7 +3430,9 @@ fn unmount_card(ctx: &Ctx, id: &str) {
 fn wire_actions(app: &gtk::Application, window: &gtk::ApplicationWindow, ctx: &Ctx) {
     let mut actions = nav_actions(ctx);
     actions.extend(view_actions(app, ctx));
+    actions.extend(zoom::actions(ctx));
     actions.extend(op_actions(ctx));
+    actions.extend(links::actions(ctx));
     actions.extend(bookmark_actions(ctx));
     actions.extend(mount_actions(ctx));
     for name in [
@@ -3937,7 +3975,10 @@ fn mode_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
                 child
             };
             if let Some(view) = ctx.view.upgrade() {
-                view.set_mode(flat_mode(mode, child));
+                view.set_mode_at(
+                    flat_mode(mode, child),
+                    zoom::pixels(&ctx.shared.prefs.borrow(), flat_mode(mode, child)),
+                );
             }
             retitle_view_page(&ctx);
             ctx.modes.set_visible_child_name(child);
@@ -3948,10 +3989,7 @@ fn mode_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
             // first time: the chain has to be built, and any pane that was
             // dropped while hidden has to come back.
             if columns && !was_columns && child == "columns" {
-                let (current, shown) = {
-                    let state = ctx.shared.state.borrow();
-                    (state.current.clone(), state.shown.clone())
-                };
+                let current = ctx.shared.state.borrow().current.clone();
                 if let Some(location) = current {
                     ctx.columns.show_chain(&location);
                     // The chain leaves the deepest pane to a read the window
@@ -3966,10 +4004,16 @@ fn mode_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
                     if let Some(read) = read {
                         ctx.columns.expect_leaf(read);
                     } else {
-                        ctx.columns.fill_leaf(&location, &shown);
-                        let query = ctx.shared.state.borrow().query.clone();
-                        if !query.is_empty() {
-                            ctx.columns.set_filter(&location, &filter(&shown, &query));
+                        let state = ctx.shared.state.borrow();
+                        if state.query.is_empty()
+                            && let Some(view) = ctx.view.upgrade()
+                        {
+                            drop(state);
+                            ctx.columns.share_leaf(&location, &view);
+                        } else {
+                            ctx.columns.fill_leaf(&location, &state.shown);
+                            ctx.columns
+                                .set_filter(&location, &filter(&state.shown, &state.query));
                         }
                     }
                 }
@@ -5174,6 +5218,14 @@ fn open_context(
         in_trash(ctx),
         create::source_folder(picked).is_some(),
     );
+    if !in_trash(ctx) {
+        links::menu(
+            &model,
+            picked,
+            in_current && ctx.writable.get() && target_folder(ctx).is_some(),
+            in_current && can_paste(ctx),
+        );
+    }
     if !in_trash(ctx)
         && bluetooth_paths(picked).is_some()
         && Path::new("/etc/uflinux/bluetooth-enabled").exists()
@@ -5230,6 +5282,12 @@ fn open_context(
 /// The keyboard. Set on the application rather than the window, so a shortcut
 /// works in every window the session opens.
 fn install_accels(app: &gtk::Application) {
+    app.set_accels_for_action(
+        "win.zoom-in",
+        &["<Ctrl>plus", "<Ctrl>equal", "<Ctrl>KP_Add"],
+    );
+    app.set_accels_for_action("win.zoom-out", &["<Ctrl>minus", "<Ctrl>KP_Subtract"]);
+    app.set_accels_for_action("win.zoom-reset", &["<Ctrl>0", "<Ctrl>KP_0"]);
     app.set_accels_for_action("win.back", &["<Alt>Left"]);
     app.set_accels_for_action("win.forward", &["<Alt>Right"]);
     app.set_accels_for_action("win.up", &["<Alt>Up"]);
@@ -5748,6 +5806,42 @@ mod tests {
                 assert_eq!(ctx.shared.state.borrow().current.as_ref(), Some(&folder));
                 assert!(columns_on(ctx));
             })
+        });
+    }
+
+    #[test]
+    fn zoom_and_extension_actions_track_the_active_tab() {
+        super::super::tk::ui(|| {
+            with_navigation_window(|ctx, _| {
+                let window = ctx.window.upgrade().unwrap();
+                let original = ctx.shared.prefs.borrow().clone();
+                for mode in ["grid", "list", "columns"] {
+                    gtk::prelude::WidgetExt::activate_action(
+                        &window,
+                        "win.mode",
+                        Some(&mode.to_variant()),
+                    )
+                    .unwrap();
+                    for command in ["win.zoom-reset", "win.zoom-in"] {
+                        gtk::prelude::WidgetExt::activate_action(&window, command, None).unwrap();
+                    }
+                    assert_eq!(
+                        zoom::pixels(&ctx.shared.prefs.borrow(), ctx.mode.get()),
+                        match mode {
+                            "grid" => 80,
+                            "list" => 20,
+                            _ => 24,
+                        }
+                    );
+                }
+                gtk::prelude::WidgetExt::activate_action(&window, "win.extensions", None).unwrap();
+                assert_ne!(
+                    ctx.shared.prefs.borrow().show_extensions,
+                    original.show_extensions
+                );
+                gtk::prelude::WidgetExt::activate_action(&window, "win.extensions", None).unwrap();
+                edit_prefs(&ctx.shared, |p| p.zoom_steps = original.zoom_steps);
+            });
         });
     }
 

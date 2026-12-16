@@ -41,6 +41,7 @@ mod css;
 #[cfg(feature = "desktop-icons")]
 pub(crate) mod desktop;
 mod extract;
+mod filetypes;
 mod folders;
 mod job;
 mod jobs;

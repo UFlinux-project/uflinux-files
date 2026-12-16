@@ -37,93 +37,125 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — கோப்புகள், காப்பகங்கள் மற்றும் நெட்வொர்க் பகிர்வுகளை உலாவு\n"
+"\n"
+"பயன்பாடு:\n"
+"  uflinux-files [PATH|URL ...]          ஒரு சாளரத்தைத் திற, ஒவ்வொரு இடத்திற்கும் ஒரு தாப்\n"
+"  uflinux-files --sweep-mounts          செயலிழந்த மவுண்ட்கள் மற்றும் மீதமுள்ள கோப்புகளை சுத்தம் செய்\n"
+"  uflinux-files --connect-at-login      உள்நுழையும்போது இணைக்கவும் என குறிக்கப்பட்ட பகிர்வுகளை மவுண்ட் செய்\n"
+"  uflinux-files --desktop-icons         ஷெல் அதை வரையவில்லை என்றால், டெஸ்க்டாப்பை வரை\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts — விருப்பங்கள்:\n"
+"  --idle-after SECONDS   குறைந்தது இவ்வளவு காலம் பயன்படுத்தப்படாத ஷேர்களையும் பிரிக்க\n"
+"  --json                 செய்யப்பட்டவற்றை ஒரு JSON ஆப்ஜெக்டாக அறிக்கையிட\n"
+"\n"
+"--connect-at-login — விருப்பங்கள்:\n"
+"  --json                 முயற்சிக்கப்பட்டவற்றை ஒரு JSON ஆப்ஜெக்டாக அறிக்கையிட\n"
+"\n"
+"பிற விருப்பங்கள்:\n"
+"  --new-window           திறந்திருக்கும் ஒன்றில் கவனம் செலுத்துவதற்குப் பதிலாக புதிய சாளரத்தைத் திற\n"
+"  -h, --help             இந்த உரையைக் காட்டு\n"
+"  --version              பதிப்பை அச்சிடு\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "டெஸ்க்டாப் செஷன் பஸ் கிடைக்கவில்லை. மீண்டும் உள்நுழையவும்."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"டெஸ்க்டாப் அங்கீகார ஏஜென்ட் கிடைக்கவில்லை. UFlinux டெஸ்க்டாப் இயங்குவதைச் "
+"சரிபார்த்து, மீண்டும் முயற்சிக்கவும்."
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
+"மற்றொரு நெட்வொர்க் செயல்பாடு நடைபெற்றுக்கொண்டிருக்கிறது. சிறிது நேரத்தில் "
+"மீண்டும் முயற்சிக்கவும்."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr ""
+"{share} ஏற்கனவே மவுண்ட் செய்யப்பட்டுள்ளது. முதலில் அதைத் துண்டிக்கவும்."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "அந்த ஷேர் இணைக்கப்படவில்லை."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} துண்டிக்கப்பட்டுள்ளது."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr ""
+"{share} இன்னும் மவுண்ட் செய்யப்பட்டுள்ளது, ஏனெனில் அது பயன்பாட்டில் உள்ளது."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "அந்த ஷேர் இனி பட்டியலிடப்படவில்லை."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} ஏற்கனவே இணைக்கப்பட்டிருந்தது."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} மவுண்ட் செய்யப்பட்டுள்ளது, ஆனால் அங்கு எதுவும் பதிலளிக்கவில்லை; எனவே"
+" முதலில் அதைச் சுத்தம் செய்யுங்கள்."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} ஒருபோதும் நினைவில் வைக்கப்படாத கடவுச்சொல்லைத் தே"
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} டெஸ்க்டாப் அங்கீகாரம் தேவை. நெட்வொர்க்கிலிருந்து மீண்டும் "
+"இணைக்கவும்."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} இன்னும் இணைக்கப்பட்டுள்ளது. முதலில் அதைத் துண்டிக்கவும்."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "ஷேர் இன்னும் மவுண்ட் செய்யப்பட்டுள்ளது."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} இனி பட்டியலிடப்படவில்லை."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"சர்வர் ஃபோல்டரைப் படிக்க முடியவில்லை. முகவரி, உள்நுழைவு மற்றும் அனுமதிகளைச் "
+"சரிபார்க்கவும்."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} மவுண்ட் செய்யப்பட்டுள்ளது, ஆனால் பதிலளிக்கவில்லை."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} மவுண்ட் செய்யப்படவில்லை."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "சர்வர் கடவுச்சொல்லைத் தயாரிக்க முடியவில்லை."
 
 msgid "A password is required."
-msgstr ""
+msgstr "ஒரு கடவுச்சொல் தேவை."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "ஆதர"
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} இணைக்கப்பட்டுள்ளது."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "கிளிப்போர்டு கோப்புகளைப் படிக்க முடியவில்லை."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "ஒரு வாசகத்தைத் தொடங்க முடியவில்லை."
 
 msgid "Read-only"
 msgstr "வாசிக்க-மட்டும்"
@@ -132,46 +164,48 @@ msgid "Format…"
 msgstr "வடிவமைப்பு…"
 
 msgid "Mount"
-msgstr ""
+msgstr "மவுண்ட்"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "விருப்பமான ஃபோல்டர்கள்"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "சர்வருடன் இணை…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "பிணையம்"
 
 msgid "Storage"
-msgstr ""
+msgstr "சேமிப்பு"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "துண்டிக்க"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "மீண்டும் இணை"
 
 msgid "Forget"
-msgstr ""
+msgstr "மறந்துவிடு"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"நீங்கள் நகலெடுக்கும் கோப்பு புதியதாக இருந்தால் மட்டும், ஃபோல்டரில் உள்ள "
+"கோப்பை மாற்றுங்கள்."
 
 msgid "Server type"
-msgstr ""
+msgstr "சர்வர் வகை"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "கடவுச்சொல்"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "பாதுகாப்பான இணைப்பைப் பயன்படுத்து"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "இந்தக் கடவுச்சொல்லை நினைவில் வை"
 
 msgid "Cancel"
 msgstr "ரத்து செய்"
@@ -185,18 +219,20 @@ msgstr "சேவகனுடன் இணை"
 
 msgid "Connecting… Enter your local account password when prompted."
 msgstr ""
+"இணைந்து கொண்டிருக்கிறது… கேட்கப்படும்போது உங்கள் உள்ளூர் கணக்கு கடவுச்சொல்லை"
+" உள்ளிடுங்கள"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "இணைக்கப்படுகிறது…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "இணைப்பு வேலையாள் நின்றுவிட்டது. மீண்டும் முயற்சி ச"
 
 msgid "Format"
-msgstr ""
+msgstr "வடிவம்"
 
 msgid "Unmount"
-msgstr ""
+msgstr "அன்மவுண்ட் செய்"
 
 msgid "Eject"
 msgstr "வெளியேற்று"
@@ -206,102 +242,106 @@ msgid "Properties"
 msgstr "பண்புகள்"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disks-ஐத் திறக்க முடியவில்லை."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "டிரைவ் மாறியுள்ளது அல்லது இனி கிடைக்கவில்லை."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"இந்த டிரைவ் மற்ற டிரைவ்களுடன் மின்சாரத்தைப் பகிர்கிறது. அதன் வால்யூம்களைத் "
+"தனித்தனியாக அன்மவுண்ட் செய்யவும்."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"இந்த டிரைவை எஜெக்ட் செய்ய முடியாது. அதன் வால்யூம்களைத் தனித்தனியாக "
+"அன்மவுண்ட் செய்யவும்."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "வால்யூமை அன்மவுண்ட் செய்ய முடியவில்லை."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "இதனால் திற"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "இந்த கோப்புக்கு எந்தப் பயன்பாடும் பதிவு செய்யப்"
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "ஒட்டுவதற்கு எதுவும் இல்லை."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "ஒரு பெயர் தேவை."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} பொருள்"
+msgstr[1] "{count} பொருட்கள்"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "மீண்டும் இணை…"
 
 msgid "File name"
-msgstr ""
+msgstr "கோப்புப் பெயர்"
 
 msgid "_Cancel"
 msgstr "ரத்து (_C)"
 
 msgid "Folder location"
-msgstr ""
+msgstr "கோப்புறை இருப்பிடம்"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "இந்தக் கோப்புறையைத் தே"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "பார் மற்றும் வரிசைப்படுத்து"
 
 msgid "File _name"
-msgstr ""
+msgstr "கோப்பு _name"
 
 msgid "File type"
-msgstr ""
+msgstr "கோப்பு வகை"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Options"
 msgstr "தேர்வுகள்"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "வேறு ஒரு கோப்புப் பெயர் அல்லது கோப்புறையைத் தேர்ந்தெடு"
 
 msgid "Folder name"
-msgstr ""
+msgstr "கோப்புறைப் பெயர்"
 
 msgid "Create"
 msgstr "உருவாக்கு"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "கோப்புறையை உருவாக்க முடியவில்லை"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "(_R) மாற்று"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "முழுமையான பாதை அல்லது உள்ளூர் கோப்பு URI-ஐ உள்ளிடு"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "உள்ளூர் கோப்புறை அல்லது இணைக்கப்பட்ட இயக்கியைத் தேர்ந்தெடு"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "ஏற்றுகிறது..."
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "கோப்பு"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "டெர்மினலில் திற"
 
 msgid "No visible items"
-msgstr ""
+msgstr "காணக்கூடிய உருப்படிகள் இல்லை"
 
 msgid "Preview"
 msgstr "முன்தோற்றம்"
@@ -311,205 +351,209 @@ msgid "Contents"
 msgstr "உள்ளடக்கங்கள்"
 
 msgid "Reading…"
-msgstr ""
+msgstr "படித்துக்கொண்டிருக்கிறது…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "இயக்க முன்னோட்டம்"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "இந்த ஊடகத்தை இங்கே இயக்க முடியாது."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "இருப்பிடத்தை நகலெடு"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "பெற்றோர் கோப்புறையைத் திற"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "அனுமதிகள்"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "எதையும் படிக்க முடியவில்லை"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "கோப்புகள் மற்றும் செயலிகளைத் தேடு"
 
 msgid "Where to look"
-msgstr ""
+msgstr "எங்கு தேடுவது"
 
 msgid "Search scope"
-msgstr ""
+msgstr "தேடல் வரம்பு"
 
 msgid "Load More"
-msgstr ""
+msgstr "மேலும் ஏற்று"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "தேடுகிறது..."
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "அந்தத் தேடல் அனுப்ப மிக நீளமானது."
 
 msgid "No matches"
-msgstr ""
+msgstr "பொருத்தங்கள் இல்லை"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
+msgstr "தேடல் இயங்கவில்லை. uflinux-searchd ஐத் தொடங்கு, அல்லது வெளியேறி மீண"
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "தேடல் பதிலளிக்க மிக அதிக நேரம் எடுத்தது."
 
 msgid "The index is being rebuilt. Try again in a moment."
 msgstr ""
+"இண்டெக்ஸ் மறுகட்டமைக்கப்படுகிறது. சிறிது நேரத்தில் மீண்டும் முயற்சி "
+"செய்யவும்."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"ஒரே நேரத்தில் காட்ட மிக அதிகமான பொருத்தங்கள் உள்ளன. தேடலைக் குறுக்கிடுங்கள்."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "தேடல் இண்டெக்ஸ் இந்தக் கேள்வியை நிராகரித்தது."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "கோப்புகள்"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "மாற்றத்தை ரத்து செய்"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "காலப்போக்கில் மாற்ற வேகம், வலதுபுறம் சமீபத்தியவை"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "பெயர்"
 
 msgid "Items left"
-msgstr ""
+msgstr "மீதமுள்ள பொருட்கள்"
 
 msgid "Time left"
-msgstr ""
+msgstr "மீதமுள்ள நேரம்"
 
 msgid "From"
-msgstr ""
+msgstr "இருந்து"
 
 msgid "To"
-msgstr ""
+msgstr "செல்ல"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "குறைவான விவரங்கள்"
 
 msgid "More Details"
-msgstr ""
+msgstr "அதிக விவரங்கள்"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
 msgstr "மீண்டும் தொடர்"
 
 msgid "Pause"
-msgstr ""
+msgstr "இடைநிறுத்த"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "மாற்று வேகம்"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "வேகம் அளவிடுதல்…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cமுழுமையானது"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "ரத்து செய்யப்பட்டது"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "பகுதியளவு முழுமையானது"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "மாற்றம் தோல்வியடைந்தது"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "ரத்து செய்து கொண்டிருக்கிறது…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "இடை நிறுத்தப்பட்டது"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "தயாரித்து கொண்டிருக்கிறது…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "நிறுத்தப்பட்டது · {percent}% cமுழுமையானது"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cமுழுமையானது"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "நிறுத்தப்பட்டது · {written} எழு"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} இதுவரை"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "கோப்பு செயல்கள்"
 
 msgid "Pause All"
-msgstr ""
+msgstr "அனைத்தையும் நிறுத்து"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "அனைத்தையும் ரத்து செய்"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "மாற்ற விவரங்களைக் காட்டு"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "ரத்து செய்வது நிறுத்தப்பட்டது"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "காலி கோப்புறை"
 
 msgid "Columns"
-msgstr ""
+msgstr "நிரல்கள்"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "தேர்ந்தெடுத்தவற்றை மீட்டெடு"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "குப்பைத் தொட்டியைக் காலி செய்…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "முதன்மை மெனு"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "இந்தத் தொகுப்பை ஏற்றத் தொடங்க முடியவில்லை."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "குப்பைத் தொட்டி கா"
 
 msgid "No recent files"
-msgstr ""
+msgstr "சமீபத்திய கோப்புகள் இல்லை"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "இன்னும் எதுவும் நட்சத்திரமிடப்படவில்லை"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} கிடைக்கவில்லை"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "இந்த இடத்தை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்க F5 ஐ அழுத்தவும்."
 
 msgid "Restore this item from Trash before opening it."
 msgstr ""
+"இதைத் திறப்பதற்கு முன் குப்பைத் தொட்டியிலிருந்து இந்தப் பொருளை மீட்டெடு"
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "பக்கவாட்டுப் பட்டியை மாற்று (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "அனைத்து தாவல்களையும் காட்டு"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -520,23 +564,25 @@ msgid "Forward"
 msgstr "அனுப்பு"
 
 msgid "Main menu"
-msgstr ""
+msgstr "முதன்மை மெனு"
 
 msgid "View and sort"
-msgstr ""
+msgstr "பார்க்கவும் வரிசைப்படுத்தவும்"
 
 msgid "Search files"
-msgstr ""
+msgstr "கோப்புகள"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "முகவரி"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "இந்"
 
 msgid "No matches. Clear the search to show all items."
 msgstr ""
+"எந்தப் பொருட்களும் பொருந்தவில்லை. அனைத்துப் பொருட்களையும் காட்ட, தேடலை "
+"நீக்கவும்."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -546,22 +592,22 @@ msgid "Undo"
 msgstr "செயல் நீக்கு"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "பக்கவாட்டுப் பட்டியல்"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "தானியங்கி முன்னோட்டம்"
 
 msgid "New Folder"
-msgstr ""
+msgstr "புதிய கோப்புறை"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "மறைக்கப்பட்ட கோப்புகளைக் காட்டு"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "படங்களின் முன்னோட்டங்கள்"
 
 msgid "New window"
-msgstr ""
+msgstr "புதிய சாளரம்"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -572,118 +618,122 @@ msgid "Type"
 msgstr "வகை"
 
 msgid "Date modified"
-msgstr ""
+msgstr "திருத்தப்பட்ட தேதி"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "தலைகீழ் வரிசை"
 
 msgid "View"
-msgstr ""
+msgstr "பார்"
 
 msgid "Sort By"
-msgstr ""
+msgstr "வரிசைப்படுத்து"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "டிரைவ் வெளியேற்றப்பட்ட"
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "டிரைவ் செயல்பாடு தோல்வியடைந்தது."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "தொகுப்பு இணைக்கப்பட்டுள்ளது"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "தொகுப்பை அகற்றுவது பாதுகாப்பானது"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "மீண்டும் இணைப்பதற்கு முன் பழைய பகிர்வைத் துண்டிக்கவும்."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"உள்நுழைவு விருப்பத்தைச் சேமிக்க முடியவில்லை. சிறிது நேரத்தில் மீண்டும் "
+"முயற்சி செய்யவும்."
 
 msgid "Only local files and mounted shares can be dropped."
 msgstr ""
+"உள்ளூர் கோப்புகள் மற்றும் இணைக்கப்பட்ட பகிர்வுகள் மட்டுமே நீக்கப்படலாம்."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "நீக்கப்பட்ட கோப்புகளைப் படிக்க முடியவில்லை."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "{name}-க்காக புத்தகக் குறிச்சொல் நீக்கப்பட்டது"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "புத்தகக் குறியீடு {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} உருப்படியை நிரந்தரமாக நீக்குவதா?"
+msgstr[1] "{count} உருப்படிகளை நிரந்தரமாக நீக்குவதா?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "இ"
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "நிரந்தரமாக நீக்கு"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR காப்பகங்களை உருவாக்க RAR கட்டளை தேவை."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "இந்த கோப்புறை கிடைக்கவில்லை."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "டெர்மினலைத் திறக்க முடியவில்லை."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Bluetooth மூலம் அனுப்பு…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "பெற்றோர் கோப்புறைகள்"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "மூடு"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "புதிய டேப் (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "கோப்பு மேலாளர்"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "கோப்புகள், காப்பகங்கள் மற்றும் நெட்வொர்க் பகிர்வுகளை உலாவு"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "கோப்புறை;மேலாளர்;ஆராய்;வட்டு;ஆவணம்;காப்பகம்;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "புதிய சாளரம்"
 
 msgid "My Computer"
-msgstr ""
+msgstr "எனது கணினி"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "ஒரு நெட்வொர்க் பகிர்வுடன் இணை"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"நெட்வொர்க் பகிர்வுடன் இணைய, உங்கள் உள்ளூர் கணக்கு கடவுச்சொல்லை உள்ளிடவும்."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "நிர்வகிக்கப்படும் நெட்வொர்க் பகிர்வைத் துண்டிக்க"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "நிர்வகிக்கப்படும் நெட்வொர்க் பகிர்வைத் துண்டிக்க."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -692,7 +742,141 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "உள்ளூர் வால்யூமை பாதுகாப்பாக அன்மவுண்ட் செய்"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "உள"
+
+
+msgid "Rename"
+msgstr "பெயர் மா"
+
+msgid "Save"
+msgstr "ச"
+
+msgid "Enter Administrator Mode"
+msgstr "நிர்வாகி பயன்முறைக்குள் நுழைக"
+
+msgid "Administrator Mode"
+msgstr "நிர்வாகி பயன்முறை"
+
+msgid "Exit"
+msgstr "வெளியேறு"
+
+msgid "Exit Administrator Mode"
+msgstr "நிர்வாகி பயன்முறையிலிருந்து வெளியேறு"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "நிர்வாகி அங்கீகாரம் ரத்து செய்யப்பட்டது அல்லது தோல்வியடைந்தது."
+
+msgid "Absolute path"
+msgstr "முழுமையான பாதை"
+
+msgid "Parent Folder"
+msgstr "பெற்றோர் கோப்புறை"
+
+msgid "Reload"
+msgstr "மறுஏற்ற"
+
+msgid "Move To…"
+msgstr "…க்கு நகர்…"
+
+msgid "Save or cancel the current edit first."
+msgstr "முதலில் தற்போதைய திருத்தத்தை சேமி அல்லது ரத்து செய்."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "நிர்வாகி பயன்முறை உள்ளூர் கோப்புறைகளை மட்டுமே ஆதரிக்கிறது."
+
+msgid "Working…"
+msgstr "செயல்படுகிறது…"
+
+msgid "Could not complete the operation"
+msgstr "செயல்பாட்டை முடிக்க முடியவில்லை"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "நிர்வாகி இணைப்பு மூடப்பட்டது. வெளியேறி மீண்டும் முயற்சி செய்."
+
+msgid "Select a file or folder first."
+msgstr "முதலில் ஒரு கோப்பு அல்லது கோப்புறையைத் தேர்ந்தெடுக்கவும்."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} மற்றும் அதன் அனைத்து உள்ளடக்கங்களையும் நிரந்தரமாக நீ"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "இந்த"
+
+
+msgid "Invalid name or path"
+msgstr "செல்லாத பெயர் அல்லது பாதை"
+
+msgid "Paired tab"
+msgstr "இணைக்கப்பட்ட டேப்"
+
+msgid "New File"
+msgstr "புதிய கோப்பு"
+
+msgid "Copy To…"
+msgstr "இங்கே நகலெடு…"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "புதிய பெயர் உட்பட முழு இலக்குப் பாதையை உள்ளிட"
+
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} அளவு"
+
+msgid "Link Target"
+msgstr "இணைப்பு இலக்கு"
+
+msgid "New Shortcut"
+msgstr "புதிய சுருக்கவழி"
+
+msgid "Destination folder"
+msgstr "இலக்கு கோப்புறை"
+
+msgid "Could not create link."
+msgstr "இணைப்பை உருவாக்க முடியவில்லை."
+
+msgid "Paste as Link"
+msgstr "இணைப்பாக ஒட்டு"
+
+msgid "New Shortcut…"
+msgstr "புதிய சுருக்கவழி…"
+
+msgid "File, folder or web address"
+msgstr "கோப்பு, கோப்புறை அல்லது இணைய முகவரி"
+
+msgid "Open Target Location"
+msgstr "திறந்த இலக்கு இருப்பிடம்"
+
+msgid "The link target is unavailable or invalid."
+msgstr "இணைப்பு இலக்கு கிடைக்காதது அல்லது செல்லாதது."
+
+msgid "Create Symbolic Link"
+msgstr "சின்னப் பிணைப்பை உருவாக்கு"
+
+msgid "The Desktop folder is unavailable."
+msgstr "டெஸ்க்டாப் கோப்புறை கிடைக்கவில்லை."
+
+msgid "Create Desktop Shortcut"
+msgstr "டெஸ்க்டாப் சுருக்கத்தை உருவாக்கு"
+
+msgid "Show file extensions"
+msgstr "கோப்பு நீட்டிப்புகளைக் காட்டு"
+
+msgid "File previews"
+msgstr "கோப்பு முன்னோட்டங்கள்"
+
+msgid "Icon size"
+msgstr "சின்னத்தின் அளவு"
+
+msgid "Zoom out"
+msgstr "சிறிதாக்கு"
+
+msgid "Zoom in"
+msgstr "பெரிதாக்கு"
+
+msgid "Reset zoom"
+msgstr "அளவை மீட்டமை"

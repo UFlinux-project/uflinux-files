@@ -28,6 +28,7 @@ mod imp {
     #[derive(Default)]
     pub struct RowPriv {
         pub(crate) entry: RefCell<Option<Entry>>,
+        pub(crate) ambiguous: std::cell::Cell<bool>,
     }
 
     #[glib::object_subclass]
@@ -87,6 +88,14 @@ impl Row {
     }
 
     #[must_use]
+    pub fn display_name(&self) -> String {
+        if self.imp().ambiguous.get() || super::filetypes::SHOW_EXTENSIONS.get() {
+            return self.name();
+        }
+        self.with(|e| super::filetypes::short_name(e).to_owned())
+    }
+
+    #[must_use]
     pub fn is_dir(&self) -> bool {
         self.with(|e| e.kind.is_dir())
     }
@@ -97,20 +106,30 @@ impl Row {
     /// not the model, so every mode asks for the same name.
     #[must_use]
     pub fn icon_name(&self) -> String {
-        let entry = self.entry();
-        if entry.kind == EntryKind::Archive {
-            return "package-x-generic".to_string();
-        }
-        if entry.flags.contains(EntryFlags::BROKEN) {
-            return "image-missing".to_string();
-        }
-        if entry.kind.is_dir()
-            && let Some(path) = entry.location.as_path()
-            && let Some(name) = super::folders::name(path)
-        {
-            return name.to_owned();
-        }
-        entry.kind.icon_name().to_string()
+        self.with(|entry| {
+            if entry.flags.contains(EntryFlags::BROKEN) {
+                return "image-missing".to_string();
+            }
+            if entry.flags.contains(EntryFlags::SHORTCUT) {
+                return entry.icon_key.clone();
+            }
+            if entry.kind.is_dir()
+                && let Some(path) = entry.location.as_path()
+                && let Some(name) = super::folders::name(path)
+            {
+                return name.to_owned();
+            }
+            if let Some(icon) = super::filetypes::artwork_name(entry) {
+                return icon.to_owned();
+            }
+            if entry.kind == EntryKind::Archive {
+                return "package-x-generic".into();
+            }
+            if let Some(mime) = &entry.mime {
+                return mime.replace('/', "-");
+            }
+            entry.kind.icon_name().to_string()
+        })
     }
 
     /// The secondary column: size for files, item count for folders. Folders
@@ -142,7 +161,24 @@ impl Row {
 
     #[must_use]
     pub fn rows(entries: Vec<Entry>) -> Vec<Self> {
-        entries.into_iter().map(Self::new).collect()
+        let mut names = std::collections::HashMap::with_capacity(entries.len());
+        let mut ambiguous = vec![false; entries.len()];
+        for (i, entry) in entries.iter().enumerate() {
+            if let Some(other) = names.insert(super::filetypes::short_name(entry), i) {
+                ambiguous[i] = true;
+                ambiguous[other] = true;
+            }
+        }
+        drop(names);
+        entries
+            .into_iter()
+            .zip(ambiguous)
+            .map(|(entry, conflict)| {
+                let row = Self::new(entry);
+                row.imp().ambiguous.set(conflict);
+                row
+            })
+            .collect()
     }
 }
 
@@ -225,8 +261,36 @@ mod tests {
         let mut archive = entry("trip.zip", EntryKind::Archive);
         archive.mime = Some("application/zip".to_string());
         let row = Row::new(archive);
-        assert_eq!(row.icon_name(), "package-x-generic");
+        assert_eq!(row.icon_name(), "application-x-compress");
         assert_eq!(row.kind_label(), "Archive");
+    }
+
+    #[test]
+    fn extensions_only_change_unambiguous_display_labels() {
+        let file = |name| entry(name, EntryKind::File);
+        let rows = Row::rows(vec![
+            file("one.pdf"),
+            file("one.txt"),
+            file("two.tar.gz"),
+            file("abc.TXT"),
+        ]);
+        assert_eq!(rows[0].display_name(), "one.pdf");
+        assert_eq!(rows[1].display_name(), "one.txt");
+        assert_eq!(rows[2].display_name(), "two");
+        assert_eq!(rows[3].display_name(), "abc");
+        assert_eq!(rows[3].name(), "abc.TXT");
+        for name in [
+            ".config.json",
+            "x.unknown",
+            "y.pdf.exe",
+            "data.txt.jpg",
+            "go.sh",
+        ] {
+            assert_eq!(Row::new(file(name)).display_name(), name);
+        }
+        let mut executable = file("go.txt");
+        executable.mode = Some(0o755);
+        assert_eq!(Row::new(executable).display_name(), "go.txt");
     }
 
     #[test]

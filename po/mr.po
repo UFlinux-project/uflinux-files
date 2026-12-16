@@ -37,93 +37,118 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — फाइल्स, आर्काइव्ह्ज आणि नेटवर्क शेअर्स ब्राउझ करा\n"
+"\n"
+"वापर:\n"
+"  uflinux-files [PATH|URL ...]          एक विंडो उघडा, प्रत्येक स्थानासाठी एक टॅब\n"
+"  uflinux-files --sweep-mounts          मृत माउंट्स आणि शिल्लक फाइल्स साफ करा\n"
+"  uflinux-files --connect-at-login      लॉगिनवेळी कनेक्ट असे चिन्हांकित केलेले शेअर्स माउंट करा\n"
+"  uflinux-files --desktop-icons         डेस्कटॉप काढा, जर कोणतेही शेल तो काढत नसेल तर\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts साठी पर्याय:\n"
+"  --idle-after SECONDS   तसेच किमान इतका काळ वापरले न गेलेले शेअर्स डिटॅच करा\n"
+"  --json                 काय केले गेले ते एका JSON ऑब्जेक्टमध्ये रिपोर्ट करा\n"
+"\n"
+"--connect-at-login साठी पर्याय:\n"
+"  --json                 जे प्रयत्न केले गेले ते एका JSON ऑब्जेक्ट म्हणून रिपोर्ट करा\n"
+"\n"
+"इतर पर्याय:\n"
+"  --new-window           उघडलेली विंडो फोकस करण्याऐवजी नवीन विंडो उघडा\n"
+"  -h, --help             हा मजकूर दाखवा\n"
+"  --version              आवृत्ती प्रिंट करा\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "डेस्कटॉप सत्र बस उपलब्ध नाही. पुन्हा लॉग इन करा."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"डेस्कटॉप प्रमाणीकरण एजंट उपलब्ध नाही. UFlinux डेस्कटॉप चालू आहे याची तपासणी "
+"करा आणि पुन्हा प्रयत्न करा."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "दुसरी नेटवर्क क्रिया सुरू आहे. थोड्या वेळाने पुन्हा प्रयत्न करा."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} आधीच माउंट केलेले आहे. आधी ते डिस्कनेक्ट करा."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "ते शेअर कनेक्ट नाही."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} डिस्कनेक्ट आहे."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} अजूनही माउंट केलेले आहे कारण ते वापरात आहे."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "ते शेअर आता यादीत नाही."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} आधीच कनेक्ट होते."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} माउंट केलेले आहे पण तिथे काहीही प्रतिसाद देत नाही, म्हणून आधी ते साफ"
+" करा."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} साठी असा पासवर्ड आवश्यक आहे जो कधीही लक्षात ठेवला गेला नाही."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} साठी डेस्कटॉप प्रमाणीकरण आवश्यक आहे. नेटवर्कवरून पुन्हा कनेक्ट करा."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} अजूनही कनेक्टेड आहे. आधी ते डिस्कनेक्ट करा."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "शेअर अजूनही माउंटेड आहे."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} आता सूचीबद्ध नाही."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
+msgstr "सर्व्हर फोल्डर वाचता येत नाही. पत्ता, लॉगिन आणि परवानग्या तपासा."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} माउंटेड आहे पण प्रतिसाद देत नाही."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} माउंट झाले नाही."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "सर्व्हर पासवर्ड तयार करता आला नाही."
 
 msgid "A password is required."
-msgstr ""
+msgstr "पासवर्ड आवश्यक आहे."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "अनुपस्थित प्रमाणीकरण पद्धत."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} कनेक्टेड आहे."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "क्लिपबोर्ड फाइल्स वाचता आल्या नाहीत."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "रीडर सुरू करता येत नाही."
 
 msgid "Read-only"
 msgstr "फक्त-वाचतायेण्याजोगी"
@@ -132,46 +157,46 @@ msgid "Format…"
 msgstr "रूपण..."
 
 msgid "Mount"
-msgstr ""
+msgstr "माउंट"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "पसंतीचे फोल्डर"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "सर्व्हरशी कनेक्ट करा…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "नेटवर्क"
 
 msgid "Storage"
-msgstr ""
+msgstr "स्टोरेज"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "डिस्कनेक्ट"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "पुन्हा जोडा"
 
 msgid "Forget"
-msgstr ""
+msgstr "विसर"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "तुम्ही कॉपी करत असलेली फाइल नवीन असल्यासच फोल्डरमधील फाइल बदला."
 
 msgid "Server type"
-msgstr ""
+msgstr "सर्व्हर प्रकार"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "पासवर्ड"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "सुरक्षित कनेक्शन वापरा"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "हा पासवर्ड लक्षात ठेवा"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -185,19 +210,19 @@ msgid "Connect to Server"
 msgstr "सर्व्हरशी जुळवणी करा"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "कनेक्ट होत आहे… विचारल्यावर तुमचा स्थानिक खाते पासवर्ड टाका."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "कनेक्ट होत आहे…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "कनेक्शन वर्कर थांबला. पुन्हा प्रयत्न करा."
 
 msgid "Format"
-msgstr ""
+msgstr "फॉरमॅट"
 
 msgid "Unmount"
-msgstr ""
+msgstr "अनमाउंट करा"
 
 msgid "Eject"
 msgstr "बाहेर काढा"
@@ -207,103 +232,106 @@ msgid "Properties"
 msgstr "गुणधर्म"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disks उघडता आले नाही."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "ड्राइव्ह बदलला आहे किंवा आता उपलब्ध नाही."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"हा ड्राइव्ह इतर ड्राइव्हसोबत वीज सामायिक करतो. त्याचे व्हॉल्यूम स्वतंत्रपणे "
+"अनमाउंट करा."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
+"हा ड्राइव्ह बाहेर काढता येत नाही. त्याचे व्हॉल्यूम स्वतंत्रपणे अनमाउंट करा."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "व्हॉल्यूम अनमाउंट करता आले नाही."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "च्यासह उघडा"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "या फाइलसाठी कोणतेही अनुप्रयोग नोंदणीकृत नाहीत."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "पेस्ट करण्यासारखे काही नाही."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "नाव आवश्यक आहे."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} आयटम"
+msgstr[1] "{count} आयटम्स"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "पुन्हा जोडा…"
 
 msgid "File name"
-msgstr ""
+msgstr "फाइलचे नाव"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "रद्द करा (_C)"
 
 msgid "Folder location"
-msgstr ""
+msgstr "फोल्डरचे स्थान"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "या फोल्डरमध्ये शोधा"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "पहा आणि क्रमवारी लावा"
 
 msgid "File _name"
-msgstr ""
+msgstr "फाइल _name"
 
 msgid "File type"
-msgstr ""
+msgstr "फाइल प्रकार"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Options"
 msgstr "पर्याय"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "वेगळे फाइलनाव किंवा फोल्डर निवडा"
 
 msgid "Folder name"
-msgstr ""
+msgstr "फोल्डरनाव"
 
 msgid "Create"
 msgstr "तयार करा"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "फोल्डर तयार करता आले नाही"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "बदला"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "अॅब्सोल्यूट पाथ किंवा स्थानिक फाइल URI टाका"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "स्थानिक फोल्डर किंवा कनेक्टेड ड्राइव्ह निवडा"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "लोड करत आहे..."
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "फोल्डर उपलब्ध नाही"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "टर्मिनलमध्ये उघडा"
 
 msgid "No visible items"
-msgstr ""
+msgstr "कोणतेही दृश्यमान आयटम नाहीत"
 
 msgid "Preview"
 msgstr "पूर्वदृश्य"
@@ -313,204 +341,206 @@ msgid "Contents"
 msgstr "अंतर्भुत माहिती"
 
 msgid "Reading…"
-msgstr ""
+msgstr "वाचत आहे…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "प्रीव्ह्यू प्ले करा"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "हे मीडिया येथे प्ले करता येत नाही."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "स्थान कॉपी करा"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "पॅरेंट फोल्डर उघडा"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "परवानगी"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "काहीही वाचता आले नाही"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "फाइल्स आणि ॲप्स शोधा"
 
 msgid "Where to look"
-msgstr ""
+msgstr "कुठे शोधावे"
 
 msgid "Search scope"
-msgstr ""
+msgstr "शोधाची व्याप्ती"
 
 msgid "Load More"
-msgstr ""
+msgstr "अधिक लोड करा"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "शोधत आहे..."
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "तो शोध पाठवण्यासाठी खूप लांब आहे."
 
 msgid "No matches"
-msgstr ""
+msgstr "कोणतेही जुळणारे नाही"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"शोध सुरू नाही. uflinux-searchd सुरू करा, किंवा लॉग आउट करून पुन्हा लॉग इन "
+"करा."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "उत्तर मिळण्यासाठी शोधाला खूप वेळ लागला. पुन्हा प्रयत्न करा."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "इंडेक्स पुन्हा तयार केला जात आहे. थोड्या वेळाने पुन्हा प्रयत्न करा."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "एकाच वेळी दाखवण्यासाठी खूप जास्त मॅचेस आहेत. शोध संकुचित करा."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "शोध इंडेक्सने हा क्वेरी नाकारला."
 
 msgid "Files"
 msgstr "फाइल्स्"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "हस्तांतरण रद्द करा"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "कालांतरानुसार हस्तांतरण गती, उजवीकडे सर्वात नवीन"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "नाव"
 
 msgid "Items left"
-msgstr ""
+msgstr "शिल्लक आयटम"
 
 msgid "Time left"
-msgstr ""
+msgstr "शिल्लक वेळ"
 
 msgid "From"
-msgstr ""
+msgstr "येथून"
 
 msgid "To"
-msgstr ""
+msgstr "तिथे"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "कमी तपशील"
 
 msgid "More Details"
-msgstr ""
+msgstr "अधिक तपशील"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
 msgstr "पुन्हा सुरू करा"
 
 msgid "Pause"
-msgstr ""
+msgstr "पॉज"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "हस्तांतरण गती"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "गती मोजत आहे…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cपूर्ण"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "रद्द केले"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "अंशतः पूर्ण"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "हस्तांतरण अयशस्वी"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "रद्द करत आहे…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "थांबलेले"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "तयार करत आहे…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "स्थगित · {percent}% cपूर्ण"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cपूर्ण"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "स्थगित · {written} लिहिले"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} आतापर्यंत"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "फाइल कार्यपद्धती"
 
 msgid "Pause All"
-msgstr ""
+msgstr "सर्व स्थगित करा"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "सर्व रद्द करा"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "हस्तांतरण तपशील दाखवा"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "रद्द करणे थांबवले"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "रिकामी फोल्डर"
 
 msgid "Columns"
-msgstr ""
+msgstr "स्तंभ"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "निवडलेले पुनर्स्थापित करा"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "रिकामा कचरा…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "मुख्य मेनू"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "हा संग्रह लोड करणे सुरू करता आले नाही."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "कचरा रिकामा आहे"
 
 msgid "No recent files"
-msgstr ""
+msgstr "अलीकडील फाइल्स नाहीत"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "अद्याप काहीही स्टार केलेले नाही"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} उपलब्ध नाही"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "हे स्थान लोड करता आले नाही. पुन्हा प्रयत्न करण्यासाठी F5 दाबा."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "हे आयटम उघडण्यापूर्वी कचऱ्यातून पुनर्संचयित करा."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "साइडबार स्विच करा (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "सर्व टॅब दाखवा"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -521,23 +551,23 @@ msgid "Forward"
 msgstr "पुढे"
 
 msgid "Main menu"
-msgstr ""
+msgstr "मुख्य मेनू"
 
 msgid "View and sort"
-msgstr ""
+msgstr "पहा आणि क्रमवारी लावा"
 
 msgid "Search files"
-msgstr ""
+msgstr "फाइल्स शोधा"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "पत्ता"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "या फोल्डरमधील नावे फिल्टर करा"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "कोणतेही जुळणारे नाही. सर्व आयटम दाखवण्यासाठी शोध साफ करा."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -548,22 +578,22 @@ msgid "Undo"
 msgstr "पूर्ववत् करा"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "साइडबार"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "स्वयंचलित पूर्वावलोकन"
 
 msgid "New Folder"
-msgstr ""
+msgstr "नवीन फोल्डर"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "लपलेली फाइल्स दाखवा"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "प्रतिमा पूर्वावलोकने"
 
 msgid "New window"
-msgstr ""
+msgstr "नवीन विंडो"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -574,118 +604,118 @@ msgid "Type"
 msgstr "प्रकार"
 
 msgid "Date modified"
-msgstr ""
+msgstr "सुधारित तारीख"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "उलट क्रम"
 
 msgid "View"
-msgstr ""
+msgstr "पहा"
 
 msgid "Sort By"
-msgstr ""
+msgstr "क्रमाने लावा"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "ड्राइव्ह बाहेर काढला."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "ड्राइव्ह क्रिया अयशस्वी झाली."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "व्हॉल्यूम माउंट केले."
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "काढण्यास सुरक्षित आकारमान"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "पुन्हा जोडण्यापूर्वी एक्सपायर झालेले शेअर डिस्कनेक्ट करा."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "लॉगिन प्राधान्य जतन करता आले नाही. थोड्या वेळाने पुन्हा प्रयत्न करा."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "केवळ स्थानिक फाइल्स आणि माउंट केलेले शेअर्स ड्रॉप करता येतात."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "ड्रॉप केलेल्या फाइल्स वाचता आल्या नाहीत."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "{name} साठी बुकमार्क काढून टाकला"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "{name} ला बुकमार्क केले"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} आयटम कायमस्वरूपी हटवायचा?"
+msgstr[1] "{count} आयटम कायमस्वरूपी हटवायचे?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "ही आयटम्स ट्रॅशमधून पुनर्प्राप्त करता येणार नाहीत."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "कायमस्वरूपी हटवा"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR आर्काइव्ह तयार करण्यासाठी rar कमांड आवश्यक आहे."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "ही फोल्डर उपलब्ध नाही."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "टर्मिनल उघडता आले नाही."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Bluetooth द्वारे पाठवा…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "पॅरेंट फोल्डर्स"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "बंद करा"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "नवीन टॅब (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "फाइल मॅनेजर"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "फाइल्स, आर्काइव्ह्ज आणि नेटवर्क शेअर्स ब्राउझ करा"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "फोल्डर;मॅनेजर;शोधा;डिस्क;दस्तऐवज;आर्काइव्ह;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "नविन पटल"
 
 msgid "My Computer"
-msgstr ""
+msgstr "माय कॉम्प्युटर"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "नेटवर्क शेअरशी कनेक्ट होणे"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "नेटवर्क शेअरशी कनेक्ट होण्यासाठी तुमचा स्थानिक खाते पासवर्ड टाका."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "व्यवस्थापित नेटवर्क शेअर कनेक्ट काढणे"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "व्यवस्थापित नेटवर्क शेअर कनेक्ट काढणे."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -694,7 +724,140 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "स्थानिक व्हॉल्यूम सुरक्षितपणे अनमाउंट करा"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "स्थानिक व्हॉल्यूम सुरक्षितपणे अनमाउंट करा."
+
+
+msgid "Rename"
+msgstr "पुनर्नाव द्या"
+
+msgid "Save"
+msgstr "जतन करा"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} व्हॉल्यूम"
+
+msgid "Enter Administrator Mode"
+msgstr "प्रशासक मोडमध्ये प्रवेश करा"
+
+msgid "Administrator Mode"
+msgstr "प्रशासक मोड"
+
+msgid "Exit"
+msgstr "बाहेर पडा"
+
+msgid "Exit Administrator Mode"
+msgstr "प्रशासक मोडमधून बाहेर पडा"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "प्रशासक प्रमाणीकरण रद्द केले गेले किंवा अयशस्वी झाले."
+
+msgid "Absolute path"
+msgstr "अॅब्सोल्यूट पाथ"
+
+msgid "Parent Folder"
+msgstr "पॅरेंट फोल्डर"
+
+msgid "Reload"
+msgstr "पुन्हा लोड करा"
+
+msgid "New File"
+msgstr "नवीन फाइल"
+
+msgid "Copy To…"
+msgstr "… मध्ये कॉपी करा"
+
+msgid "Move To…"
+msgstr "… मध्ये हलवा"
+
+msgid "Save or cancel the current edit first."
+msgstr "प्रथम सध्याचे संपादन जतन करा किंवा रद्द करा."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "प्रशासक मोड केवळ स्थानिक फोल्डर्सना समर्थन देतो."
+
+msgid "Working…"
+msgstr "कार्यरत…"
+
+msgid "Could not complete the operation"
+msgstr "क्रिया पूर्ण करता आली नाही"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "प्रशासक कनेक्शन बंद झाले. बाहेर पडा आणि पुन्हा प्रयत्न करा."
+
+msgid "Select a file or folder first."
+msgstr "प्रथम एक फाइल किंवा फोल्डर निवडा."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} आणि त्यातील सर्व सामग्री कायमस्वरूपी हटवायची?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "नवीन नावासह संपूर्ण गंतव्य मार्ग प्रविष्ट करा."
+
+msgid "Invalid name or path"
+msgstr "अवैध नाव किंवा मार्ग"
+
+msgid "Paired tab"
+msgstr "जोडलेला टॅब"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "या टॅबमधील संरक्षित फाइल्स व्यवस्थापित करण्यासाठी प्रमाणीकरण करा."
+
+
+msgid "Link Target"
+msgstr "लिंक लक्ष्य"
+
+msgid "New Shortcut"
+msgstr "नवीन शॉर्टकट"
+
+msgid "Destination folder"
+msgstr "गंतव्य फोल्डर"
+
+msgid "New Shortcut…"
+msgstr "नवीन शॉर्टकट…"
+
+msgid "Open Target Location"
+msgstr "ओपन टार्गेट स्थान"
+
+msgid "Paste as Link"
+msgstr "लिंक म्हणून पेस्ट करा"
+
+msgid "Could not create link."
+msgstr "लिंक तयार करता आला नाही."
+
+msgid "Create Symbolic Link"
+msgstr "प्रतीकात्मक लिंक तयार करा"
+
+msgid "File, folder or web address"
+msgstr "फाइल, फोल्डर किंवा वेब पत्ता"
+
+msgid "The Desktop folder is unavailable."
+msgstr "डेस्कटॉप फोल्डर उपलब्ध नाही."
+
+msgid "Create Desktop Shortcut"
+msgstr "डेस्कटॉप शॉर्टकट तयार करा"
+
+msgid "The link target is unavailable or invalid."
+msgstr "लिंक टार्गेट उपलब्ध नाही किंवा अवैध आहे."
+
+msgid "Show file extensions"
+msgstr "फाइल विस्तार दाखवा"
+
+msgid "File previews"
+msgstr "फाइल पूर्वदृश्ये"
+
+msgid "Icon size"
+msgstr "चिन्हाचा आकार"
+
+msgid "Zoom out"
+msgstr "लहान करा"
+
+msgid "Zoom in"
+msgstr "मोठे करा"
+
+msgid "Reset zoom"
+msgstr "झूम पूर्ववत करा"

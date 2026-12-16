@@ -1,14 +1,14 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-files
 pkgver=0.1.0
-pkgrel=20
+pkgrel=21
 pkgdesc="UFLinux file manager: GTK4 browsing, archives, mounts and search"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux-files}"
 arch="x86_64 aarch64 ppc64le s390x riscv64"
 license="GPL-3.0-only"
 # Image formats and archive codecs are required runtime capabilities.
 # The loader metapackage tracks every Glycin loader supplied by Alpine.
-depends="uflinux-files-mount-helper=$pkgver-r$pkgrel uflinux-files-searchd=$pkgver-r$pkgrel desktop-file-utils hicolor-icon-theme rclone sshfs fuse3 gnome-disk-utility udisks2 ptyxis lsblk libadwaita
+depends="uflinux-files-mount-helper=$pkgver-r$pkgrel uflinux-files-searchd=$pkgver-r$pkgrel desktop-file-utils ffmpeg poppler-utils unzip hicolor-icon-theme rclone sshfs fuse3 gnome-disk-utility udisks2 ptyxis lsblk libadwaita
 	glycin-loaders-all 7zip libarchive-tools gzip bzip2 xz zstd lz4"
 # UDisks handles local mounts and eject. SMB and NFS use the dedicated polkit helper.
 # `pango-dev` and `cairo-dev` are direct, not inherited: the throughput graph in
@@ -150,5 +150,5 @@ mount_helper() {
 # Filled in by scripts/files-source.py --update; empty here so the recipe still
 # parses as shell before a bundle has been generated.
 sha512sums="
-c8666978bc1e7c3f3b69f02e8ad245ec9913fe2ef3a038ffc2e205bfe335dfa9437b1686e55ae0329f6dba2be43270177e6a80e41ab8938c2d38491adb1cb7eb  uflinux-files-0.1.0.tar
+a8b2f58fe8165bed2a1b4f85cda059a143c37a3451c2ca0b803a0b7034759411385e115f848c6f9a5071eedc148304a355b4a3c3c8a4539abda152520007ce81  uflinux-files-0.1.0.tar
 "

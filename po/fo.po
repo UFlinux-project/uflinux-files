@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — fara í gegnum skrár, arkiv og netdeilingar\n"
+"\n"
+"Notkun:\n"
+"  uflinux-files [PATH|URL ...]          opna glugga, ein flipa á stað\n"
+"  uflinux-files --sweep-mounts          hreinsa upp dáin tengingar og afgangsskrár\n"
+"  uflinux-files --connect-at-login      tengja deilingarnar sem eru merktar \"connect at login\"\n"
+"  uflinux-files --desktop-icons         teikna skjáborðið, ef engin skel er að teikna það\n"
+"  uflinux-files --version\n"
+"\n"
+"Valmöguleikar fyrir --sweep-mounts:\n"
+"  --idle-after SECONDS   einnig aftengja deilingar sem hava ekki verið notaðar í minnst svona langan tíma\n"
+"  --json                 tilkynna hvað var gert sem eitt JSON-hlut\n"
+"\n"
+"Valmöguleikar fyrir --connect-at-login:\n"
+"  --json                 skildra hvað var reynt sem eitt JSON-objekt\n"
+"\n"
+"Aðrar valkostir:\n"
+"  --new-window           opna nýtt glugga í staðinn fyri að fókusa á opnaðan glugga\n"
+"  -h, --help             sýna þennan texta\n"
+"  --version              prenta útgáfuni\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Skjáborðssesjonsbussen er ikki tilgjengeleg. Signaðu þig inn aftur."
@@ -796,3 +816,58 @@ msgstr "Ógilt nafn eða leið"
 
 msgid "Paired tab"
 msgstr "Parrað flugblað"
+
+
+msgid "Paste as Link"
+msgstr "Lím sem tengil"
+
+msgid "Destination folder"
+msgstr "Destinasjonsmappa"
+
+msgid "Link Target"
+msgstr "Tilgangur tengils"
+
+msgid "New Shortcut"
+msgstr "Ný flýtilykl"
+
+msgid "New Shortcut…"
+msgstr "Ný skammvegur…"
+
+msgid "Could not create link."
+msgstr "Gat ikki skapa tengil."
+
+msgid "Create Symbolic Link"
+msgstr "Búðu til symbolsk tenging"
+
+msgid "Open Target Location"
+msgstr "Opna staðsetning markmiðs"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Desktop-mappað er ekki tiltækt."
+
+msgid "File, folder or web address"
+msgstr "Skjal, mappa eða vefslóð"
+
+msgid "Create Desktop Shortcut"
+msgstr "Búð til skjóttgongu á skjáborðinu"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Tilgangsstøðin í tengingunni er ekki tilgjengeg eða ógild."
+
+msgid "Show file extensions"
+msgstr "Vís fílendingar"
+
+msgid "File previews"
+msgstr "Undansýning av fílum"
+
+msgid "Icon size"
+msgstr "Stødd á íkonum"
+
+msgid "Zoom out"
+msgstr "Minka"
+
+msgid "Zoom in"
+msgstr "Størra"
+
+msgid "Reset zoom"
+msgstr "Endurstilla stødd"

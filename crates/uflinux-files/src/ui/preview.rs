@@ -159,11 +159,11 @@ pub fn arrived(token: u64, text: Option<&str>) {
     PENDING.with(|pending| {
         let list = pending.borrow();
         if let Some(item) = list.iter().find(|item| item.token == token) {
-            item.label.set_label(match text {
-                Some("") => "(empty file)",
-                Some(text) => text,
-                None => "(cannot be shown)",
-            });
+            match text {
+                Some("") => item.label.set_label(&crate::tr("(empty file)")),
+                Some(text) => item.label.set_label(text),
+                None => item.label.set_label(&crate::tr("(cannot be shown)")),
+            }
         }
     });
 }
@@ -254,11 +254,11 @@ fn facts(entry: &Entry) -> gtk::Grid {
 /// no mode bits reads as a short preview rather than as a broken one.
 fn facts_of(entry: &Entry) -> Vec<(String, String)> {
     let mut rows = vec![
-        ("Size".to_string(), entry.size_label()),
-        ("Modified".to_string(), entry.modified_label()),
+        (crate::tr("Size"), entry.size_label()),
+        (crate::tr("Date modified"), entry.modified_label()),
     ];
     if let Some(mode) = entry.permissions() {
-        rows.push(("Permissions".to_string(), mode));
+        rows.push((crate::tr("Permissions"), mode));
     }
     rows
 }
@@ -584,7 +584,13 @@ impl Inspector {
         let bar = adw::HeaderBar::new();
         for (icon, next) in [("go-previous-symbolic", false), ("go-next-symbolic", true)] {
             let button = gtk::Button::from_icon_name(icon);
-            button.set_tooltip_text(Some(if next { "Next File" } else { "Previous File" }));
+            let label = if next {
+                crate::tr("Next File")
+            } else {
+                crate::tr("Previous File")
+            };
+            button.set_tooltip_text(Some(&label));
+            button.update_property(&[gtk::accessible::Property::Label(&label)]);
             let step = step.clone();
             button.connect_clicked(move |_| step(next));
             bar.pack_start(&button);
@@ -592,11 +598,11 @@ impl Inspector {
         if browser {
             let menu = gio::Menu::new();
             for (label, action) in [
-                ("Open", "win.open"),
-                ("Open With…", "win.open-with"),
-                ("Properties", "win.properties"),
+                (crate::tr("Open"), "win.open"),
+                (crate::tr("Open With…"), "win.open-with"),
+                (crate::tr("Properties"), "win.properties"),
             ] {
-                menu.append(Some(label), Some(action));
+                menu.append(Some(&label), Some(action));
             }
             bar.pack_end(
                 &gtk::MenuButton::builder()
@@ -648,11 +654,20 @@ impl Inspector {
         title.set_margin_bottom(0);
         bar.append(&title);
         for (icon, label, action) in [
-            ("view-fullscreen-symbolic", "Expand Preview", "win.expand"),
-            ("window-close-symbolic", "Close Preview", "win.preview"),
+            (
+                "view-fullscreen-symbolic",
+                crate::tr("Expand Preview"),
+                "win.expand",
+            ),
+            (
+                "window-close-symbolic",
+                crate::tr("Close Preview"),
+                "win.preview",
+            ),
         ] {
             let button = gtk::Button::from_icon_name(icon);
-            button.set_tooltip_text(Some(label));
+            button.set_tooltip_text(Some(&label));
+            button.update_property(&[gtk::accessible::Property::Label(&label)]);
             button.set_action_name(Some(action));
             bar.append(&button);
         }
@@ -680,7 +695,7 @@ impl Inspector {
             automatic: automatic_action(),
             manual: Cell::new(None),
         };
-        inspector.placeholder("Select a file to preview");
+        inspector.placeholder(&crate::tr("Select a file to preview"));
         inspector
     }
 
@@ -728,17 +743,18 @@ impl Inspector {
         self.clear(window);
         let [entry] = entries else {
             if entries.is_empty() {
-                self.placeholder("Select a file to preview");
+                self.placeholder(&crate::tr("Select a file to preview"));
             } else {
                 let bytes = entries
                     .iter()
                     .filter(|e| !e.kind.is_dir())
                     .fold(0u64, |sum, e| sum.saturating_add(e.size));
-                self.placeholder(&format!(
-                    "{} items selected · {} in files",
+                let message = crate::trn(
+                    "{count} item selected · {size} in files",
+                    "{count} items selected · {size} in files",
                     entries.len(),
-                    ufm_core::entry::human_size(bytes)
-                ));
+                );
+                self.placeholder(&message.replace("{size}", &ufm_core::entry::human_size(bytes)));
             }
             return;
         };
@@ -829,11 +845,12 @@ impl Inspector {
             glib::spawn_future_local(async move {
                 let item = gio::spawn_blocking(move || super::trash::find(&location)).await;
                 if let (Some(details), Ok(Some(item))) = (details.upgrade(), item) {
-                    details.set_text(&format!(
-                        "Original location: {}\nDeleted: {}",
-                        item.original.display(),
-                        item.deleted
-                    ));
+                    let message = crate::tr("Original location: {path}\nDeleted: {date}");
+                    details.set_text(
+                        &message
+                            .replace("{date}", &item.deleted)
+                            .replace("{path}", &item.original.to_string_lossy()),
+                    );
                 }
             });
         }
@@ -943,19 +960,19 @@ mod tests {
             child_count: None,
             icon_key: "computer".to_string(),
         };
-        assert_eq!(keys(&bare), ["Size", "Modified"]);
+        assert_eq!(keys(&bare), ["Size", "Date modified"]);
     }
 
     #[test]
     fn a_file_with_mode_bits_says_so_and_a_folder_still_gets_a_preview() {
         assert!(
-            keys(&on_disk("note.txt", Some("text/plain"))).contains(&"Permissions".to_string())
+            keys(&on_disk("note.txt", Some("text/plain"))).contains(&crate::tr("Permissions"))
         );
         // A folder is the common case for the key, and the popover answers it
         // with its child count — the same number the list view's column says.
         let mut dir = folder("one");
         dir.child_count = Some(3);
-        assert_eq!(keys(&dir), ["Size", "Modified", "Permissions"]);
+        assert_eq!(keys(&dir), ["Size", "Date modified", "Permissions"]);
     }
 
     #[test]

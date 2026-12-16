@@ -37,6 +37,8 @@
 //! blocking call, and a caller that cannot afford to block calls it from a
 //! worker thread and gets back owned bytes to paint from.
 
+pub mod media;
+
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
@@ -119,6 +121,27 @@ pub fn bytes(job: &Job) -> Option<Vec<u8>> {
     Some(png)
 }
 
+/// Files can request media previews. The lightweight desktop provider keeps
+/// using the image-only path.
+#[must_use]
+pub fn preview(job: &Job, cancel: impl Fn() -> bool) -> Option<Vec<u8>> {
+    if cancel() {
+        return None;
+    }
+    if !media::supported(&job.path, 0) {
+        return bytes(job);
+    }
+    if let Some(png) = cached(job) {
+        return Some(png);
+    }
+    let png = media::extract(job, &cancel)?;
+    if cancel() {
+        return None;
+    }
+    store(job, &png);
+    Some(png)
+}
+
 /// Read a cached thumbnail, if one exists and is not older than its source.
 #[must_use]
 pub fn cached(job: &Job) -> Option<Vec<u8>> {
@@ -134,7 +157,13 @@ pub fn cached(job: &Job) -> Option<Vec<u8>> {
         // entry is not provably stale, so it is used.
         _ => true,
     };
-    fresh.then(|| std::fs::read(&path).ok()).flatten()
+    if !fresh {
+        return None;
+    }
+    let bytes = std::fs::read(&path).ok()?;
+    let (width, height) = png_size(&bytes)?;
+    let edge = u32::from(width.max(height));
+    (edge >= job.size && edge <= MAX_SIZE && width > 0 && height > 0).then_some(bytes)
 }
 
 /// Decode and encode a thumbnail, without looking at the cache.

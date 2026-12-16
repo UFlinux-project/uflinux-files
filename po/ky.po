@@ -37,118 +37,146 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — файлдарды, архивдерди жана тармактык бөлүштүрүлгөн ресурстарды карап чыгуу\n"
+"\n"
+"Колдонуу:\n"
+"  uflinux-files [PATH|URL ...]          терезе ачуу, ар бир жайгашкан жер үчүн бир вкладка\n"
+"  uflinux-files --sweep-mounts          иштебей калган маунттарды жана калдык файлдарды тазалоо\n"
+"  uflinux-files --connect-at-login      кириш учурунда «connect» деп белгиленген бөлүштүрүлгөн ресурстарды маунттоо\n"
+"  uflinux-files --desktop-icons         эгер шелл аны сүрөттөп жатпаса, десктопту сүрөттө\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts үчүн опциялар:\n"
+"  --idle-after SECONDS   ошондой эле жок дегенде ушунча убакыт бою колдонулбаган шерлерди ажырат\n"
+"  --json                 жасалгандарды бир JSON объектиси катары билдир\n"
+"\n"
+"--connect-at-login үчүн опциялар:\n"
+"  --json                 аткарылган аракеттерди бир JSON объектиси катары билдир\n"
+"\n"
+"Башка варианттар:\n"
+"  --new-window           ачык терезени фокустоо ордуна жаңы терезе ач\n"
+"  -h, --help             ушул текстти көрсөт\n"
+"  --version              версияны басып чыгар\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Рабочий стол сессиясынын автобусу жеткиликсиз. Кайра кириңиз."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Рабочий столдун аутентификация агенти жеткиликсиз. UFlinux Рабочий стол "
+"иштеп жатканын текшерип, кайра аракет кылыңыз."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Башка тармактык операция уланууда. Жакында кайра аракет кылыңыз."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} алдыңырак туташтырылган. Аны адегенде ажыратыңыз."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Ошол бөлүштүрүлгөн ресурс туташтырылган эмес."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} ажыратылган."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} дагы эле туташтырылган, анткени ал колдонулуп жатат."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Ошол бөлүштүрүлгөн ресурс эми тизмеде көрсөтүлбөйт."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} алдыңырак туташтырылган."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} туташтырылган, бирок ал жерде эч нерсе жооп бербейт, ошондуктан аны "
+"адегенде тазалаңыз."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} эч качан эстелип калбаган сырсөздү талап кылат."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} рабочий столдун аутентификациясын талап кылат. Тармак аркылуу кайра "
+"туташыңыз."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} дагы эле туташкан. Аны адегенде ажыратыңыз."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Бөлүштүрүү дагы эле тиркелген."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} эми тизмеде көрсөтүлбөйт."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Сервердин каталогун окуу мүмкүн эмес. Даректи, киришти жана уруксаттарды "
+"текшериңиз."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} тиркелген, бирок жооп бербейт."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} тиркелген эмес."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Сервердин сырсөзүн даярдоо мүмкүн болгон жок."
 
 msgid "A password is required."
-msgstr ""
+msgstr "Сырсөз талап кылынат."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Колдоого алынбаган аутентификация ыкмасы."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} туташкан."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Клипборддогу файлдарды окуу мүмкүн болгон жок."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Окугучту баштоо мүмкүн эмес."
 
 msgid "Read-only"
 msgstr "Окуу гана"
 
 msgid "Format…"
-msgstr ""
+msgstr "Форматтоо…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Орнотуу"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Артыкчылыктуу каталогдор"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Серверге туташуу…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "Тармак"
 
 msgid "Storage"
-msgstr ""
+msgstr "Сактоо"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Ажыратуу"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Reconnect"
@@ -161,18 +189,19 @@ msgstr "Унутуу"
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"Каталогдогу файлды көчүрүп жаткан файл жаңыраак болсо гана алмаштырыңыз."
 
 msgid "Server type"
-msgstr ""
+msgstr "Сервердин түрү"
 
 msgid "Password"
-msgstr ""
+msgstr "Сырсөз"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Коопсуз туташууну колдонуу"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Бул сырсөздү эстеп калуу"
 
 msgid "Cancel"
 msgstr "Айынуу"
@@ -186,19 +215,19 @@ msgid "Connect to Server"
 msgstr "Серверге туташуу"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Туташуу… Суралганда жергиликтүү аккаунтуңуздун сырсөзүн киргизиңиз."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Туташууда…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Туташуу процессору токтоду. Кайра аракет кылыңыз."
 
 msgid "Format"
-msgstr ""
+msgstr "Форматтоо"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Ажыратуу"
 
 msgid "Eject"
 msgstr "Чыгаруу"
@@ -208,355 +237,360 @@ msgid "Properties"
 msgstr "Өзгөчөлүктөр"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disks ачыла алган жок."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Диск өзгөрдү же эми жеткиликтүү эмес."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Бул диск башка дисктер менен электр кубатын бөлүшөт. Анын томдорун өз-өзүнчө"
+" ажыратыңыз."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "Бул дискти чыгарууга болбойт. Анын томдорун өз-өзүнчө ажыратыңыз."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Томду ажыратуу мүмкүн болгон жок."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "Башка менен ачуу"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Бул файл үчүн эч кандай колдонмо катталган жок."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Чаптоого эч нерсе жок."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Аталыш керек."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} элемент"
+msgstr[1] "{count} элементтер"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Кайра туташтыр…"
 
 msgid "File name"
-msgstr ""
+msgstr "Файлдын аталышы"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Айынуу"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Каталогдун жайгашкан жери"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Бул каталогду изде"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Көрүү жана иреттөө"
 
 msgid "File _name"
-msgstr ""
+msgstr "Файл _name"
 
 msgid "File type"
-msgstr ""
+msgstr "Файл түрү"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Options"
 msgstr "Параметрлер"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Башка файл атын же каталогду тандаңыз"
 
 msgid "Folder name"
-msgstr ""
+msgstr "Каталог аты"
 
 msgid "Create"
 msgstr "Түзүү"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Каталог түзүү мүмкүн болгон жок"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "Алмаштыруу"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Абсолюттук жолду же локалдык файл URIсин киргизиңиз"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Локалдык каталогду же туташтырылган дискти тандаңыз"
 
 msgid "Loading…"
-msgstr ""
+msgstr "Жүктөлүүдө…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Каталог жеткиликсиз"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Терминалда ачуу"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Көрүнүп турган элементтер жок"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
 msgstr "Алдын ала көрүү"
 
 msgid "Contents"
-msgstr ""
+msgstr "Мазмуну"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Окулууда…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Ойнотууну алдын ала көрүү"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Бул медиа бул жерде ойнотулбайт."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Жайгашкан жерди көчүрүү"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "Ата каталогун ачуу"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "Укуктар"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Эч нерсе окула алган жок"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Файлдарды жана колдонмолорду издөө"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Кайдан издөө керек"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Издөө диапазону"
 
 msgid "Load More"
-msgstr ""
+msgstr "Кошумча жүктөө"
 
 msgid "Searching…"
-msgstr ""
+msgstr "Издөө уланууда…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Бул издөө жөнөтүү үчүн өтө узун."
 
 msgid "No matches"
-msgstr ""
+msgstr "Дал келүүлөр жок"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
+msgstr "Издөө иштеп жатпайт. uflinux-searchd баштаңыз, же кирип-чыгыңыз."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "Издөө жооп алуу үчүн өтө узакка созулду. Кайра аракет кылыңыз."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Индекс кайра түзүлүүдө. Бир аздан кийин кайра аракет кылыңыз."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "Бир убакта көрсөтүүгө өтө көп дал келүүлөр бар. Издөөнү тарытыңыз."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Издөө индекси бул суроону четке кагды."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Файлдар"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Өткөрүп берүүнү жокко чыгаруу"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Өткөрүп берүү ылдамдыгы убакыт боюнча, эң жаңысы оң жакта"
 
 msgid "Name"
 msgstr "Ат"
 
 msgid "Items left"
-msgstr ""
+msgstr "Калган элементтер"
 
 msgid "Time left"
-msgstr ""
+msgstr "Калган убакыт"
 
 msgid "From"
-msgstr ""
+msgstr "Баштапкы"
 
 msgid "To"
-msgstr ""
+msgstr "Аяктоочу"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Азыраак маалымат"
 
 msgid "More Details"
-msgstr ""
+msgstr "Көбүрөөк маалымат"
 
 msgid "Resume"
-msgstr ""
+msgstr "Улантуу"
 
 msgid "Pause"
-msgstr ""
+msgstr "Токтотуу"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Өткөрүп берүү ылдамдыгы"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Өлчөө ылдамдыгы…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cбүттү"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "Жокко чыгарылды"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Жарым-жартылай бүттү"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Өткөрүп берүү ийгиликсиз аяктады"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Жокко чыгарууда…"
 
 msgid "Paused"
-msgstr ""
+msgstr "Токтотулду"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Даярдалууда…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Токтотулду · {percent}% cбүттү"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cбүттү"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Токтотулду · {written} жазылды"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} ушул убакка чейин"
 
 msgid "File Operations"
-msgstr ""
+msgstr "Файл операциялары"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Баарын токтотуу"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Баарын жокко чыгаруу"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Өткөрүп берүүнүн чоо-жайын көрсөтүү"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Кайтаруу токтотулду"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "Бош каталог"
 
 msgid "Columns"
-msgstr ""
+msgstr "Багандар"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Тандалгандарды калыбына келтирүү"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Кошумча кутуну бошотуу…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Негизги меню"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Бул коллекцияны жүктөөнү баштоого мүмкүн болгон жок."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Таштанды кутусу бош"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Жакында жүктөлгөн файлдар жок"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Азырынча эч нерсе жылдызча менен белгиленген эмес"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} жеткиликсиз"
 
 msgid "Could not load this location. Press F5 to retry."
 msgstr ""
+"Бул жайгашкан жерди жүктөө мүмкүн болгон жок. Кайра аракет кылуу үчүн F5 "
+"басыңыз."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Бул элементти ачуудан мурун Таштанды кутусунан калыбына келтириңиз."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Каптал панелди ачуу/жабуу (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Бардык үзүндүлөрдү көрсөт"
 
 msgid "Back"
-msgstr ""
+msgstr "Артка"
 
 msgid "Forward"
-msgstr ""
+msgstr "Алдыга"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Негизги меню"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Көрүү жана иреттөө"
 
 msgid "Search files"
-msgstr ""
+msgstr "Файлдарды издөө"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Дареги"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Бул каталогдогу аталыштарды чыпкалоо"
 
 msgid "No matches. Clear the search to show all items."
 msgstr ""
+"Дал келген нерсе жок. Бардык элементтерди көрсөтүү үчүн издөөнү тазалаңыз."
 
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Клавиатура аркылуу жарлыктар"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Undo"
 msgstr "Жокко чыгаруу"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "Каптал панель"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Автоматтык алдын ала көрүү"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Жаңы каталог"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "Жашыруун файлдарды көрсөтүү"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Сүрөттөрдүн алдын ала көрүнүштөрү"
 
 msgid "New window"
-msgstr ""
+msgstr "Жаңы терезе"
 
 msgid "Size"
 msgstr "Көлөм"
@@ -565,118 +599,123 @@ msgid "Type"
 msgstr "Түр"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Өзгөртүлгөн күнү"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Тескери тартип"
 
 msgid "View"
-msgstr ""
+msgstr "Көрүү"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Сорттоо боюнча"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Драйв чыгарылды."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Драйв операциясы ийгиликсиз аяктады."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Том тиркелген"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Томду алып салууга коопсуз"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Кайра туташтыруудан мурун эскирген бөлүштү ажыратыңыз."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"Киришүү артыкчылыгын сактоого мүмкүн болгон жок. Жакында кайра аракет "
+"кылыңыз."
 
 msgid "Only local files and mounted shares can be dropped."
 msgstr ""
+"Тек жергиликтүү файлдар жана тиркелген бөлүштөр гана ташталышы мүмкүн."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Ташталган файлдарды окууга мүмкүн болгон жок."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "{name} үчүн бетбелги алынып салынды"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Белгиленген {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} элементти туруктуу жок кылуу керекпи?"
+msgstr[1] "{count} элементти туруктуу жок кылуу керекпи?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Бул элементтерди Таштандыдан калыбына келтирүү мүмкүн эмес."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Толугу менен жок кыл"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR архивдерин түзүү үчүн rar буйругу талап кылынат."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Бул каталог жеткиликсиз."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Терминалды ачуу мүмкүн болгон жок."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Bluetooth аркылуу жибер…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Үстүнкү каталогдор"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Жап"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Жаңы үстүнкү көрсөткүч (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "Файл менеджери"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Файлдарды, архивдерди жана тармактык бөлүшүлүштөрдү карап чыгуу"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "каталог;менеджер;изилдөө;диск;документ;архив;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "Жаңы терезе"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Менин компьютерим"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Тармактык бөлүшүлүшкө туташуу"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Тармактык бөлүшүлүшкө туташуу үчүн жергиликтүү аккаунтуңуздун сырсөзүн "
+"киргизиңиз."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Башкарылуучу тармактык бөлүшүлүштөн ажыратуу"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Башкарылуучу тармактык бөлүштү ажыратыңыз."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -685,7 +724,142 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Жергиликтүү томду коопсуз түрдө ажыратыңыз"
 
 msgid "Safely unmount a local volume."
+msgstr "Жергиликтүү томду коопсуз түрдө ажыратыңыз."
+
+
+msgid "Rename"
+msgstr "Аталышын өзгөртүү"
+
+msgid "Save"
+msgstr "Сактоо"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Объект"
+
+msgid "Enter Administrator Mode"
+msgstr "Администратор режимине кириңиз"
+
+msgid "Authenticate to manage protected files in this tab."
 msgstr ""
+"Ушул баракчадагы корголгон файлдарды башкаруу үчүн аутентификациялаңыз."
+
+msgid "Absolute path"
+msgstr "Абсолюттук жол"
+
+msgid "Parent Folder"
+msgstr "Үстөм каталог"
+
+msgid "Reload"
+msgstr "Кайра жүктөө"
+
+msgid "New File"
+msgstr "Жаңы файл"
+
+msgid "Copy To…"
+msgstr "…га көчүрүү"
+
+msgid "Move To…"
+msgstr "…га жылдыруу"
+
+msgid "Save or cancel the current edit first."
+msgstr "Азыркы өзгөртүүнү алгач сактаңыз же жокко чыгарыңыз."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Администратор режими жергиликтүү каталогдорду гана колдойт."
+
+msgid "Working…"
+msgstr "Иштеп жатат…"
+
+msgid "Could not complete the operation"
+msgstr "Операцияны аяктоого мүмкүн болгон жок"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Администратордун туташуусу жабылды. Чыгып, кайра аракет кылыңыз."
+
+msgid "Select a file or folder first."
+msgstr "Алгач файл же каталог тандаңыз."
+
+msgid "Administrator Mode"
+msgstr "Администратор режими"
+
+msgid "Exit"
+msgstr "Чык"
+
+msgid "Exit Administrator Mode"
+msgstr "Администратор режиминен чык"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr ""
+"Администраторду аутентификациялоо жокко чыгарылды же ийгиликсиз аяктады."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} жана анын бардык мазмунун туруктуу жок кылуу?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Жаңы аталышын кошкондо, толук багыт жолун киргизиңиз."
+
+msgid "Invalid name or path"
+msgstr "Жараксыз аталыш же жол"
+
+msgid "Paired tab"
+msgstr "Жупташкан үстүнкү көрсөткүч"
+
+
+msgid "Destination folder"
+msgstr "Багыт кутусу"
+
+msgid "Link Target"
+msgstr "Шилтеме максаты"
+
+msgid "New Shortcut"
+msgstr "Жаңы жарлык"
+
+msgid "New Shortcut…"
+msgstr "Жаңы жарлык…"
+
+msgid "Paste as Link"
+msgstr "Шилтеме катары чапта"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Desktop каталогу жеткиликсиз."
+
+msgid "File, folder or web address"
+msgstr "Файл, каталог же веб-дарек"
+
+msgid "Open Target Location"
+msgstr "Ачык максаттын жайгашуусу"
+
+msgid "Create Symbolic Link"
+msgstr "Символикалык шилтеме түз"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Шилтеме багыты жеткиликсиз же жараксыз."
+
+msgid "Could not create link."
+msgstr "Шилтеме түзүү мүмкүн болгон жок."
+
+msgid "Create Desktop Shortcut"
+msgstr "Рабочий столго жарлык түзүү"
+
+msgid "Show file extensions"
+msgstr "Файл кеңейтүүлөрүн көрсөтүү"
+
+msgid "File previews"
+msgstr "Файлдарды алдын ала көрүү"
+
+msgid "Icon size"
+msgstr "Сүрөтчөлөрдүн өлчөмү"
+
+msgid "Zoom out"
+msgstr "Кичирейтүү"
+
+msgid "Zoom in"
+msgstr "Чоңойтуу"
+
+msgid "Reset zoom"
+msgstr "Масштабды калыбына келтирүү"

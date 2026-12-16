@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — 파일, 아카이브 및 네트워크 공유 탐색\n"
+"\n"
+"사용법:\n"
+"  uflinux-files [PATH|URL ...]          창을 열고, 위치마다 탭 하나씩 사용\n"
+"  uflinux-files --sweep-mounts          더 이상 사용되지 않는 마운트와 남아 있는 파일 정리\n"
+"  uflinux-files --connect-at-login      로그인 시 연결 표시된 공유를 마운트\n"
+"  uflinux-files --desktop-icons         셸이 데스크톱을 그리고 있지 않다면 데스크톱을 그리기\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts 옵션:\n"
+"  --idle-after SECONDS   최소 이 기간 동안 사용되지 않은 공유도 분리하기\n"
+"  --json                 수행된 내용을 하나의 JSON 객체로 보고하기\n"
+"\n"
+"--connect-at-login 옵션:\n"
+"  --json                 시도된 내용을 하나의 JSON 객체로 보고하십시오\n"
+"\n"
+"기타 옵션:\n"
+"  --new-window           열려 있는 창에 포커스를 맞추는 대신 새 창을 엽니다\n"
+"  -h, --help             이 텍스트를 표시합니다\n"
+"  --version              버전을 출력합니다\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "데스크톱 세션 버스가 사용할 수 없습니다. 다시 로그인하세요."
@@ -356,7 +376,7 @@ msgid "No matches"
 msgstr "일치 항목 없음"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
+msgstr "검색이 실행되고 있지 않습니다. 시작 uflinux-searchd하거나, 로그아웃한 후 다시 로그인하세요."
 
 msgid "Search took too long to answer. Try again."
 msgstr "검색에 응답하는 데 너무 오래 걸렸습니다. 다시 시도해 보세요."
@@ -651,7 +671,7 @@ msgid "Could not open Terminal."
 msgstr "터미널을 열 수 없었습니다."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Bluetooth로 보내기…"
 
 msgid "Parent folders"
 msgstr "상위 폴더"
@@ -779,3 +799,57 @@ msgstr "잘못된 이름 또는 경로"
 
 msgid "Paired tab"
 msgstr "짝지어진 탭"
+
+msgid "Link Target"
+msgstr "링크 대상"
+
+msgid "The link target is unavailable or invalid."
+msgstr "링크 대상을 사용할 수 없거나 올바르지 않습니다."
+
+msgid "Could not create link."
+msgstr "링크를 만들 수 없습니다."
+
+msgid "New Shortcut"
+msgstr "새 바로 가기"
+
+msgid "File, folder or web address"
+msgstr "파일, 폴더 또는 웹 주소"
+
+msgid "Destination folder"
+msgstr "대상 폴더"
+
+msgid "The Desktop folder is unavailable."
+msgstr "바탕 화면 폴더를 사용할 수 없습니다."
+
+msgid "Paste as Link"
+msgstr "링크로 붙여넣기"
+
+msgid "Open Target Location"
+msgstr "대상 위치 열기"
+
+msgid "Create Symbolic Link"
+msgstr "심볼릭 링크 만들기"
+
+msgid "Create Desktop Shortcut"
+msgstr "바탕 화면에 바로 가기 만들기"
+
+msgid "New Shortcut…"
+msgstr "새 바로 가기…"
+
+msgid "Show file extensions"
+msgstr "파일 확장자 표시"
+
+msgid "File previews"
+msgstr "파일 미리 보기"
+
+msgid "Icon size"
+msgstr "아이콘 크기"
+
+msgid "Zoom out"
+msgstr "축소"
+
+msgid "Zoom in"
+msgstr "확대"
+
+msgid "Reset zoom"
+msgstr "확대 비율 초기화"

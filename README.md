@@ -120,13 +120,18 @@ authentication.
   repaints instead of walking the directory again — the same path a mounted share
   would otherwise pay a round trip for. Whatever changes a folder drops its entry,
   which is why watching and caching are the same feature seen from two sides.
-- **Picture previews**: images are decoded at the size of the cell on one worker,
-  started when the first folder needs one, with a queue that drops the oldest
-  request when a scroll outruns the decoder — so the cost of previews is the
-  viewport's and not the folder's. The cache follows the freedesktop thumbnail
-  spec, so pictures already drawn by other software are read rather than decoded,
-  and the desktop provider and the file manager share one implementation of the
-  key and the freshness rule. Off with one click in the view menu.
+- **File previews** in the main menu enables local image previews, video frames,
+  PDF first pages, embedded audio covers and embedded OpenDocument and Microsoft
+  Office previews. Files uses one bounded background queue per window and the
+  thumbnail cache. FFmpeg, pdftoppm and unzip run only when needed. Missing
+  previews fall back to file icons. Network and administrator locations skip
+  automatic thumbnail generation.
+- **View and sort** has a stepped icon size control. Use Ctrl+scroll or Ctrl++
+  and Ctrl+− to zoom, and Ctrl+0 to reset the current view. Grid, list and
+  columns remember sizes independently.
+- **Show file extensions** in the main menu defaults to off. Executables,
+  unknown types, dotfiles, suspicious double extensions and conflicting labels
+  keep their full names. Rename and Properties always use the complete name.
 - **Properties** on `<Alt>Return`: what a thing is, where it lives, when it
   changed, its mode bits, owner and group — every row drawn from what the listing
   already holds, so the dialog appears at once. A folder's total is the one fact

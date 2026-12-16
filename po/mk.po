@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — прегледувај датотеки, архиви и мрежни споделени ресурси\n"
+"\n"
+"Употреба:\n"
+"  uflinux-files [PATH|URL ...]          отвори прозорец, по еден таб за секое место\n"
+"  uflinux-files --sweep-mounts          отстрани мртви маунтирања и остаточни датотеки\n"
+"  uflinux-files --connect-at-login      маунтирај ги споделените ресурси означени како „connect at login“\n"
+"  uflinux-files --desktop-icons         нацртај го работниот плот, ако никаков шел не го црта\n"
+"  uflinux-files --version\n"
+"\n"
+"Опции за --sweep-mounts:\n"
+"  --idle-after SECONDS   исто така одвои споделени ресурси што не се користат најмалку толку долго\n"
+"  --json                 извести што е направено како еден JSON објект\n"
+"\n"
+"Опции за --connect-at-login:\n"
+"  --json                 извести за она што беше обидено како еден JSON објект\n"
+"\n"
+"Други опции:\n"
+"  --new-window           отвори нов прозорец наместо да се фокусира отворен прозорец\n"
+"  -h, --help             прикажи го овој текст\n"
+"  --version              испечати ја верзијата\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr ""
@@ -799,3 +819,58 @@ msgstr "Парна картичка"
 msgid "Authenticate to manage protected files in this tab."
 msgstr ""
 "Аутентифицирај се за да управуваш со заштитени датотеки на оваа картичка."
+
+
+msgid "New Shortcut"
+msgstr "Нов скратен пат"
+
+msgid "Link Target"
+msgstr "Цел на линкот"
+
+msgid "Paste as Link"
+msgstr "Лепи како линк"
+
+msgid "New Shortcut…"
+msgstr "Нов скратокопче…"
+
+msgid "Destination folder"
+msgstr "Фолдер за дестинација"
+
+msgid "Open Target Location"
+msgstr "Отвори локација на целта"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Фолдерот „Desktop“ не е достапен."
+
+msgid "Could not create link."
+msgstr "Не можеше да се создаде врска."
+
+msgid "Create Symbolic Link"
+msgstr "Креирај симболичка врска"
+
+msgid "File, folder or web address"
+msgstr "Датотека, фолдер или веб-адреса"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Целта на линкот е недостапна или невалидна."
+
+msgid "Create Desktop Shortcut"
+msgstr "Креирај пречика на работната површина"
+
+msgid "Show file extensions"
+msgstr "Прикажи ги наставките на датотеките"
+
+msgid "File previews"
+msgstr "Прегледи на датотеки"
+
+msgid "Icon size"
+msgstr "Големина на иконите"
+
+msgid "Zoom out"
+msgstr "Намали"
+
+msgid "Zoom in"
+msgstr "Зголеми"
+
+msgid "Reset zoom"
+msgstr "Врати ја големината"

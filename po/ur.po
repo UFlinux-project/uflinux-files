@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — فائلیں، آرکائیوز اور نیٹ ورک شیئرز براؤز کریں\n"
+"\n"
+"استعمال:\n"
+"  uflinux-files [PATH|URL ...]          ایک ونڈو کھولیں، ہر مقام کے لیے ایک ٹیب\n"
+"  uflinux-files --sweep-mounts          غیر فعال ماؤنٹس اور باقی رہ جانے والی فائلیں صاف کریں\n"
+"  uflinux-files --connect-at-login      لاگ ان کے وقت \"connect\" کے نشان والے شیئرز ماؤنٹ کریں\n"
+"  uflinux-files --desktop-icons         ڈیسک ٹاپ کھینچو، اگر کوئی شیل اسے نہیں کھینچ رہا\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts کے لیے اختیارات:\n"
+"  --idle-after SECONDS   نیز کم از کم اتنی مدت تک غیر استعمال شدہ شیئرز کو الگ کر دو\n"
+"  --json                 جو کچھ کیا گیا اسے ایک JSON آبجیکٹ کے طور پر رپورٹ کرو\n"
+"\n"
+"--connect-at-login کے لیے اختیارات:\n"
+"  --json                 جو کوشش کی گئی اسے ایک JSON آبجیکٹ کے طور پر رپورٹ کریں\n"
+"\n"
+"دیگر اختیارات:\n"
+"  --new-window           کھلی ونڈو پر فوکس کرنے کے بجائے نئی ونڈو کھولیں\n"
+"  -h, --help             یہ متن دکھائیں\n"
+"  --version              ورژن پرنٹ کریں\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "ڈیسک ٹاپ سیشن بس دستیاب نہیں ہے۔ دوبارہ لاگ ان کریں۔"
@@ -766,3 +786,58 @@ msgstr "جوڑا گیا ٹیب"
 
 msgid "Authenticate to manage protected files in this tab."
 msgstr "اس ٹیب میں محفوظ فائلوں کا انتظام کرنے کے لیے توثیق کریں۔"
+
+
+msgid "Destination folder"
+msgstr "منزل فولڈر"
+
+msgid "New Shortcut"
+msgstr "نیا شارٹ کٹ"
+
+msgid "Link Target"
+msgstr "لنک ٹارگٹ"
+
+msgid "New Shortcut…"
+msgstr "نیا شارٹ کٹ…"
+
+msgid "Create Symbolic Link"
+msgstr "علامتی لنک بنائیں"
+
+msgid "Open Target Location"
+msgstr "ٹارگٹ کا مقام کھولیں"
+
+msgid "Paste as Link"
+msgstr "لنک کے طور پر پیسٹ کریں"
+
+msgid "File, folder or web address"
+msgstr "فائل، فولڈر یا ویب ایڈریس"
+
+msgid "Could not create link."
+msgstr "لنک بنانا ممکن نہ ہو سکا۔"
+
+msgid "The Desktop folder is unavailable."
+msgstr "ڈیسک ٹاپ فولڈر دستیاب نہیں ہے۔"
+
+msgid "Create Desktop Shortcut"
+msgstr "ڈیسک ٹاپ شارٹ کٹ بنائیں"
+
+msgid "The link target is unavailable or invalid."
+msgstr "لنک ٹارگٹ دستیاب نہیں یا غیر معتبر ہے۔"
+
+msgid "Show file extensions"
+msgstr "فائل ایکسٹینشن دکھائیں"
+
+msgid "File previews"
+msgstr "فائلوں کا پیش منظر"
+
+msgid "Icon size"
+msgstr "آئیکن کا سائز"
+
+msgid "Zoom out"
+msgstr "چھوٹا کریں"
+
+msgid "Zoom in"
+msgstr "بڑا کریں"
+
+msgid "Reset zoom"
+msgstr "زوم بحال کریں"

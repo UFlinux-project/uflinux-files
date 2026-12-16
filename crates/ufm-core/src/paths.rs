@@ -116,6 +116,37 @@ pub fn network_dir() -> PathBuf {
         .join("Network")
 }
 
+/// Home and user-owned per-volume trash locations shared by both desktop clients.
+#[must_use]
+pub fn trash_roots() -> Vec<(PathBuf, Option<PathBuf>)> {
+    use std::{fs, os::unix::fs::MetadataExt};
+    let mut roots = vec![(trash_dir(), None)];
+    if let Ok(mounts) = fs::read_to_string("/proc/self/mountinfo") {
+        for line in mounts.lines() {
+            let Some(raw) = line.split_whitespace().nth(4) else {
+                continue;
+            };
+            let mount = PathBuf::from(
+                raw.replace("\\040", " ")
+                    .replace("\\011", "\t")
+                    .replace("\\134", "\\"),
+            );
+            let uid = uid();
+            for root in [
+                mount.join(format!(".Trash-{uid}")),
+                mount.join(".Trash").join(uid.to_string()),
+            ] {
+                if fs::symlink_metadata(&root).is_ok_and(|m| m.is_dir() && m.uid() == uid)
+                    && !roots.iter().any(|(held, _)| *held == root)
+                {
+                    roots.push((root, Some(mount.clone())));
+                }
+            }
+        }
+    }
+    roots
+}
+
 /// The user's Desktop directory, honouring `XDG_DESKTOP_DIR` from
 /// `user-dirs.dirs` because the desktop icons have to appear exactly where the
 /// user's file manager writes them.

@@ -37,93 +37,121 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — ဖိုင်များ၊ အာကိုင်ဗ်များနှင့် ကွန်ရက်မျှဝေမှုများကို ကြည့်ရှုစူးစမ်းပါ\n"
+"\n"
+"အသုံးပြုပုံ:\n"
+"  uflinux-files [PATH|URL ...]          ဝင်းဒိုးတစ်ခုဖွင့်ပါ၊ နေရာတစ်ခုလျှင် တဘ်တစ်ခု\n"
+"  uflinux-files --sweep-mounts          အသုံးမပြုနိုင်တော့သော မောင့်များနှင့် ကျန်ရှိနေသော ဖိုင်များကို ရှင်းလင်းပါ\n"
+"  uflinux-files --connect-at-login      လော့ဂ်အင်ဝင်သည့်အခါ connect ဟု အမှတ်အသားပြုထားသော မျှဝေမှုများကို မောင့်လုပ်ပါ\n"
+"  uflinux-files --desktop-icons         shell က ဒက်စ်တော့ကို မဆွဲနေဘူးဆိုရင် ဒက်စ်တော့ကို ဆွဲပါ\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts အတွက် ရွေးချယ်စရာများ:\n"
+"  --idle-after SECONDS   အနည်းဆုံး ဒီအချိန်အတိုင်းအတာအထိ မသုံးတဲ့ share တွေကိုလည်း ခွဲထုတ်ပါ\n"
+"  --json                 လုပ်ဆောင်ခဲ့သည့်အရာများကို JSON object တစ်ခုတည်းအဖြစ် အစီရင်ခံပါ\n"
+"\n"
+"--connect-at-login အတွက် ရွေးချယ်စရာများ:\n"
+"  --json                 ကြိုးစားခဲ့သည့်အရာကို JSON object တစ်ခုအဖြစ် အစီရင်ခံပါ\n"
+"\n"
+"အခြားရွေးချယ်စရာများ:\n"
+"  --new-window           ဖွင့်ထားသော ဝင်းဒိုးတစ်ခုကို focus လုပ်မည့်အစား ဝင်းဒိုးအသစ်တစ်ခု ဖွင့်ပါ\n"
+"  -h, --help             ဤစာသားကို ပြပါ\n"
+"  --version              ဗားရှင်းကို ပရင့်ထုတ်ပါ\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "ဒက်စ်တော့ ဆက်ရှင် ဘတ်စ်သည် အသုံးမပြုနိုင်ပါ။ ထပ်မံဝင်ရောက်ပါ။"
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"ဒက်စ်တော့ အတည်ပြုခြင်း အေးဂျင့်သည် အသုံးမပြုနိုင်ပါ။ UFlinux ဒက်စ်တော့ "
+"လည်ပတ်နေကြောင်း စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။"
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
+"အခြားကွန်ရက်လုပ်ဆောင်ချက်တစ်ခု လုပ်ဆောင်နေပါသည်။ မကြာမီ ထပ်မံကြိုးစားပါ။"
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} ကို တပ်ဆင်ထားပြီးဖြစ်ပါသည်။ ဦးစွာ ၎င်းကို ချိတ်ဆက်မှုဖြုတ်ပါ။"
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "ထိုမျှဝေမှုသည် ချိတ်ဆက်မထားပါ။"
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} သည် ချိတ်ဆက်မှု ပြတ်တောက်နေသည်။"
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} သည် အသုံးပြုနေဆဲဖြစ်သောကြောင့် မောင့်ထားဆဲဖြစ်သည်။"
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "ထို share ကို စာရင်းတွင် မပြထားတော့ပါ။"
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} သည် ယခင်ကတည်းက ချိတ်ဆက်ပြီးဖြစ်သည်။"
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} ကို တပ်ဆင်ထားပေမယ့် အဲဒီမှာ ဘာမှ တုံ့ပြန်မှုမရှိဘူး၊ ဒါကြောင့် "
+"အရင်ဆုံး သန့်ရှင်းရေးလုပ်လိုက်ပါ။"
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} သည် တစ်ခါမျှ မမှတ်မိဖူးသော စကားဝှက်တစ်ခု လိုအပ်သည်။"
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} သည် ဒက်စ်တော့ အတည်ပြုခြင်း လိုအပ်သည်။ Network မှ ပြန်လည်ချိတ်ဆက်ပါ။"
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} သည် ချိတ်ဆက်ထားဆဲဖြစ်သည်။ ၎င်းကို ဦးစွာ ချိတ်ဆက်မှုဖြတ်ပါ။"
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "share သည် mount လုပ်ထားဆဲဖြစ်သည်။"
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} ကို စာရင်းတွင် မပြထားတော့ပါ။"
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"server folder ကို ဖတ်၍မရပါ။ address၊ login နှင့် permissions တို့ကို "
+"စစ်ဆေးပါ။"
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} သည် mount လုပ်ထားသော်လည်း တုံ့ပြန်မှုမရှိပါ။"
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} သည် mount မဖြစ်ခဲ့ပါ။"
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "server password ကို ပြင်ဆင်၍မရခဲ့ပါ။"
 
 msgid "A password is required."
-msgstr ""
+msgstr "password တစ်ခု လိုအပ်"
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "ပံ့ပ"
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} သည် ချိတ်ဆက်ထားသည်။"
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "ကလစ်ပဘော့ ဖိုင်များကို ဖတ်၍မရပါ။"
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "ဖတ်ရှုသူကို စတင်၍မရပါ။"
 
 msgid "Read-only"
 msgstr "ဖတ်၍သာရ"
@@ -132,13 +160,13 @@ msgid "Format…"
 msgstr "ပုံစံချ…"
 
 msgid "Mount"
-msgstr ""
+msgstr "တောင်"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "ဦးစားပေး ဖိုလ်ဒါများ"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Server သို့ ချိတ်ဆက်…"
 
 msgid "Network"
 msgstr "ဆက်သွယ်ရေးကွန်ရက်"
@@ -152,7 +180,7 @@ msgid "Disconnect"
 msgstr "ဖြတ်ချမည်"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "ပြန်လည်ချိတ်ဆက်ပါ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Forget"
@@ -161,19 +189,21 @@ msgstr "မေ့သွားပြီ။"
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"သင်ကူးယူနေသည့် ဖိုင်က ပိုမိုနောက်ကျနေမှသာ ဖိုလ်ဒါအတွင်းရှိ ဖိုင်ကို "
+"အစားထိုးပါ။"
 
 msgid "Server type"
-msgstr ""
+msgstr "Server အမျိုးအစား"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "စကားဝှက်"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "လုံခြုံသော ချိတ်ဆက်မှုကို အသုံးပြုပါ"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "ဤစကားဝှက်ကို မှတ်ထားပါ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -183,16 +213,16 @@ msgid "Connect"
 msgstr "ချိတ်ဆက်မည်"
 
 msgid "Connect to Server"
-msgstr ""
+msgstr "ဆာဗာနှင့် ချိတ်ဆက်ပါ"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "ချိတ်ဆက်နေပါသည်… တောင်းဆိုလာသောအခါ သ"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "ချိတ်ဆက်နေပ"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "ချိတ်ဆက်မှု အလုပ်သမား ရပ်တန့်သွားပါသည်။ ထပ်မံကြိုးစားပါ။"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
@@ -209,119 +239,122 @@ msgid "Properties"
 msgstr "အချက်အလက်များ"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "GNOME Disks ကို မဖွင့်နိုင်ခဲ့ပါ။"
 
 msgid "The drive changed or is no longer available."
 msgstr ""
+"ဒရိုက်သည် ပြောင်းလဲသွားခဲ့သည် သို့မဟုတ် ယခုအခါ ရရှိနိုင်တော့ခြင်း မရှိပါ။"
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"ဤဒရိုက်သည် အခြားဒရိုက်များနှင့် ပါဝါကို မျှဝေသုံးစွဲနေပါသည်။ ၎င်း၏ "
+"ဗော်လျူးများကို သီးခြားစီ အန်မောင့် လုပ်ပါ။"
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "ဤဒရိုက်ကို ထုတ"
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "ဗော်လျူးကို အန်မောင့် မလုပ်နိုင်ခဲ့ပါ။"
 
 msgid "Open With"
-msgstr ""
+msgstr "ဖွင့်ရန်"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "ဤဖိုင်အတွက် မှတ်ပုံတင်ထားသော အပလီကေးရှင်း မရှိပါ။"
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "ကူးထည့်စရာ ဘာမှမရှ"
 
 msgid "A name is needed."
-msgstr ""
+msgstr "အမည်တစ်ခု လိုအပ်သည်။"
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
+msgstr[0] "{count} ပစ္စည်းများ"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "ပြန်ချိတ်ဆက်…"
 
 msgid "File name"
-msgstr ""
+msgstr "ဖိုင်အမည်"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_ပယ်ဖျက်"
 
 msgid "Folder location"
-msgstr ""
+msgstr "ဖိုလ်ဒါတည်နေရာ"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "ဤဖိုလ်ဒါကို ရှာပါ"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "ကြည့်ရှုရန်နှင့် စီစဉ်ရန်"
 
 msgid "File _name"
-msgstr ""
+msgstr "ဖိုင် _name"
 
 msgid "File type"
-msgstr ""
+msgstr "ဖိုင်အမျိုးအစား"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Options"
 msgstr "ရွေးချယ်စရာများ"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "အခြားဖိုင်အမည် သို့မဟုတ် ဖိုလ်ဒါကို ရွေးချယ်ပါ"
 
 msgid "Folder name"
-msgstr ""
+msgstr "ဖိုလ်ဒါအမည်"
 
 msgid "Create"
 msgstr "ဖန်တီး"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "ဖိုလ်ဒါကို ဖန်တီး၍မရပါ"
 
 msgid "Replace"
-msgstr ""
+msgstr "အစားထိုးရန်"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "အကြွင်းမဲ့လမ်းကြောင်း သို့မဟုတ် ဒေသတွင်းဖိုင် URI ကို"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "ဒေသတွင်းဖိုလ်ဒါ သို့မဟုတ် ချိတ်ဆက်"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "တွန်းတင်နေသည်…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "ဖိုလ်ဒါ မရနိုင်ပါ"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Terminal တွင် ဖွင့်ပါ"
 
 msgid "No visible items"
-msgstr ""
+msgstr "မြင်နိုင်သော အရာများ မရှိပါ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
 msgstr "ကြိုတင်ကြည့်ရှုရန်"
 
 msgid "Contents"
-msgstr ""
+msgstr "မာတိကာ"
 
 msgid "Reading…"
-msgstr ""
+msgstr "ဖတ်နေသည်…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "ကစားမှု ကြိုတင်ကြည့်ရှုခြင်း"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "ဤမီဒီယာကို ဤနေရာတွင် ကစား၍မရပါ။"
 
 msgid "Copy Location"
-msgstr ""
+msgstr "တည်နေရာကို ကူးယူရန်"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Parent Folder"
@@ -332,63 +365,67 @@ msgid "Permissions"
 msgstr "ခွင့်ပြုချက်များ"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "ဘာကိုမှ ဖတ်၍မရပါ။"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "ဖိုင်များနှင့် အက်ပ်များကို ရှာဖွေရန်"
 
 msgid "Where to look"
-msgstr ""
+msgstr "ဘယ်နေရာတွင် ရှာရမည်နည်း"
 
 msgid "Search scope"
-msgstr ""
+msgstr "ရှာဖွေမှု အတိုင်းအတာ"
 
 msgid "Load More"
-msgstr ""
+msgstr "နောက်ထပ်ဖွင့်ရ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "ရှာနေသည်…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "ထိုရှာဖွေမှုသည် ပို့ရန် အလွန်ရှည်လွန်းပါသည်။"
 
 msgid "No matches"
 msgstr "ကိုက်ညီမှု မတွေ့ပါ"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"ရှာဖွေမှု မလည်ပတ်နေပါ။ စတင် uflinux-searchd သို့မဟုတ် လော့ဂ်အောက်ချပြီး "
+"ပြန်ဝင်ပါ။"
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "ရှာဖွေမှုသည် အဖြေပြန်ရရန် အချိန်အလွန်ကြာမြင့်ခဲ့သည်။ ထပ်မံကြိုးစားပါ။"
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "အညွှန်းကို ပြန်လည်တည်ဆောက်နေပါသည်။ ခဏအကြာတွင် ထပ်မံကြိုးစားကြည့်ပါ။"
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"တစ်ချိန်တည်းတွင် ပြသရန် ကိုက်ညီမှုများ အလွန်များနေပါသည်။ ရှာဖွေမှုကို "
+"ကျဉ်းမြောင်းပါ။"
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "ရှာဖွေမှုအညွှန်းက ဤမေးမြန်းချက်ကို ပယ်ချခဲ့ပါသည်။"
 
 msgid "Files"
 msgstr "ဖိုင်"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "လွှဲပြောင်းမှ"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "အချိန်နှင့်အမျှ လွှဲပြောင်းနှုန်း၊ ညာဘက်တွင် နောက်ဆုံးအချက်"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "အမည်"
 
 msgid "Items left"
-msgstr ""
+msgstr "ကျန်ရှိသော ပစ္စ"
 
 msgid "Time left"
-msgstr ""
+msgstr "ကျန်ရှိသောအချိန်"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -399,10 +436,10 @@ msgid "To"
 msgstr "သို့"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "အသေးစိတ် နည်းပါးခြင်း"
 
 msgid "More Details"
-msgstr ""
+msgstr "အသေးစိတ် ထပ်မံ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -413,109 +450,109 @@ msgid "Pause"
 msgstr "ခဏနား"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "လွှဲပြောင်းနှုန်း"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "တိုင်းတာနှုန်း…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "၁၀၀% cပြည့်စုံ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "ပယ်ဖျက်လိုက်သည်"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "တစ်စိတ်တစ်ပိုင်း ပြီးစီးသည်"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "လွှဲပြောင်းမှု မအောင်မြင်ပါ"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "ပယ်ဖျက်နေသည်…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "ခေတ္တရပ်နားတယ်"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "ပြင်ဆင်နေသည်…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "ရပ်ဆိုင်းထားသည် · {percent}% cပြီးစီးရန်"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cပြီးစီးပြီ"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "ရပ်ဆိုင်းထားသည် · {written} ရေးသားပြီးပြီ"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} ယခုအချိန်အထ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "ဖိုင်လုပ်ဆောင်ချက်များ"
 
 msgid "Pause All"
-msgstr ""
+msgstr "အားလုံးကို ရပ"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "အားလုံးကို ပယ်ဖျက်ရန်"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "လွှဲပြောင်းမှုအသေးစိတ်ကို ပြပါ"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "ပြန်ရုပ်သိမ်းခြင်းကို ရပ်တန့်ထားပါသည်"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "ဖိုင်တွဲအလွတ်"
 
 msgid "Columns"
-msgstr ""
+msgstr "ကော်လံများ"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "ရွေးချယ်ထားသည်များကို ပြန်လည်ရယူရန်"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "အမှိုက်ပုံးကို ဖယ်ရှားရန်…"
 
 msgid "Main Menu"
 msgstr "ပင်မမီနူး"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "ဤစုစည်းမှုကို ဖွင့်တင်ရန် မစတင်နိုင်ခဲ့ပါ။"
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "အမှိုက်ပုံးသည် ဗလာဖြစ်နေသည်"
 
 msgid "No recent files"
-msgstr ""
+msgstr "မကြာသေးမီက ဖိုင်များ မရှိပါ"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "မည်သည့်အရာကိုမျှ ကြယ်အမှတ်အသား မပြုရသေး"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} မရနိုင်ပါ"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "ဤတည်နေရာကို ဖွင"
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "၎င်းကို မဖွင့်မီ ဤအရာကို အမှိုက်ပုံးမှ ပြန်လည်ရယူပါ။"
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "ဘေးဘားကို ဖွင့်/ပိတ်ရန် (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "တက်ဘ်အားလုံးကို ပြရန်"
 
 msgid "Back"
 msgstr "နောက်သို့"
@@ -524,23 +561,23 @@ msgid "Forward"
 msgstr "ရှေ့သို့"
 
 msgid "Main menu"
-msgstr ""
+msgstr "ပင်မမီနူး"
 
 msgid "View and sort"
-msgstr ""
+msgstr "ကြည့်ရှုရန်နှင့် စီစဉ်ရန်"
 
 msgid "Search files"
-msgstr ""
+msgstr "ဖိုင်များကို ရှာဖွေရန်"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "နေရပ်လိပ်စာ"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "ဤဖိုလ်ဒါရှိ အမည်များကို စစ်ထုတ်ရန်"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "ကိုက်ညီမှုမရှိပါ။ အရာအားလုံးကို ပြရန်"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -555,20 +592,20 @@ msgid "Sidebar"
 msgstr "ဘေးတန်း"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "အလိုအလျောက် ကြိုတင်ကြည့်ရှုခြင်"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
 msgstr "ဖိုင်တွဲအသစ်"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "ဖုံးကွယ်ထားသော ဖိုင်များကို ပြပါ"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "ပုံကြိုကြည့်ရှုမှုများ"
 
 msgid "New window"
-msgstr ""
+msgstr "ဝင်းဒိုးအသစ်"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -579,117 +616,117 @@ msgid "Type"
 msgstr "အမျိုးအစား"
 
 msgid "Date modified"
-msgstr ""
+msgstr "ပြင်ဆင်သည့်ရက်စွဲ"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "ပြောင်းပြန်အစီအစဉ်"
 
 msgid "View"
-msgstr ""
+msgstr "ကြည့်ရှုရန်"
 
 msgid "Sort By"
-msgstr ""
+msgstr "အလိုက်စီရန်"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Drive ထုတ်ပယ်ခံရသည်။"
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Drive လုပ်ဆောင်ချက် မအောင်မြင်ပါ။"
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Volume တပ်ဆင်ထားသည်"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Volume ကို ဖယ်ရှားရန် ဘေးကင်းသည်"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "ပြန်လည်ချိတ်ဆက်မီ stale share ကို ဖြုတ်ပါ။"
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "login preference ကို သိမ်းဆည်း၍ မရပါ။ မကြာမီ ထပ်စမ်းကြည့်ပါ။"
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "local files နှင့် တပ်"
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "ဖယ်ရှားလိုက်သော ဖိုင်များကို ဖတ်၍မရပါ။"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "{name} အတွက် ဘွတ်မာ့ခ်ကို"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "စာအုပ်မှတ်သားထားသည် {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
+msgstr[0] "{count} ပစ္စည်းများကို အပြီးအပိုင် ဖျက်ပါမည်လား?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "ဤအရာများကို အမှိုက်ပုံးမှ ပြန်လည်ရယူ၍မရပါ။"
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "အပြီးတိုင်ဖျက်ရန်"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR ဖိုင်တွဲများ ဖန်တီးရန် rar command လိုအပ်ပါသည်။"
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "ဤဖိုလ်ဒါကို အသုံးမပြုနိုင်ပါ။"
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Terminal ကို ဖွင့်၍မရပါ။"
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Bluetooth မှတစ်ဆင့် ပေးပို့ရန်…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "မိဘဖိုလ်ဒါများ"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "ပယ်ဖျက်ရန်"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "တဘ်အသစ် (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "ဖ"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "ဖိုင်များ၊ မော်ကွန်းတိုက်များနှင့် ကွန်ရက်မျှဝေမှုများကို ကြည့်ရှုပါ"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "ဖိုလ်ဒါ;မန်နေဂျာ;စူးစမ်းရှာဖွေ;ဒစ်ခ်;စာရွက်စာတမ်း;အာကိုင်ဗ်;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "ဝင်းဒိုးအသစ်"
 
 msgid "My Computer"
-msgstr ""
+msgstr "ကျွန်ုပ်၏ကွန်ပျူတာ"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "ကွန်ရက်မျှဝေမှုသို့ ချိတ်ဆက်ပါ"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "ကွန်ရက်မျှဝေခြင်းသို့ ချိတ်ဆက်ရန် သင့်ဒေသခံအကောင့်စကားဝှက်ကို ထည့်ပါ။"
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "စီမံခန့်ခွဲထားသော ကွန်ရက်မျှဝေမှုကို ချိတ်ဖြုတ်ပါ"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "စီမံခန့်ခွဲထားသော ကွန်ရက်မျှဝေမှုကို ချိတ်ဖြုတ်ပါ။"
 
 msgid "Mount a local volume"
 msgstr ""
@@ -698,11 +735,144 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "ဒေသတွင်း ဗော်လျူမ်ကို ဘေးကင်းစွာ မွန်းတ်ဖြုတ်ပါ"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "ဒေသတွင်း ဗိုလျူမ်ကို ဘေးကင်းစွာ မွန့်တင်ဖြ"
 
 
 msgid "Save"
 msgstr "သိမ်းဆည်းမည်"
+
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "ဤတဘ်ရှိ ကာ"
+
+msgid "Absolute path"
+msgstr "အကြွင်းမဲ့လမ်းကြောင်း"
+
+msgid "Parent Folder"
+msgstr "မိဘဖိုလ်ဒါ"
+
+msgid "Reload"
+msgstr "ပြန်လည်တင်သွင်းရန်"
+
+msgid "New File"
+msgstr "ဖိုင်အသစ်"
+
+msgid "Copy To…"
+msgstr "…သို့ ကူးယူရန်"
+
+msgid "Move To…"
+msgstr "…သို့ ရွှေ့ရန်"
+
+msgid "Rename"
+msgstr "အမည်ပြောင်းရန်"
+
+msgid "Save or cancel the current edit first."
+msgstr "လက်ရှိတည်းဖြတ်မှုကို ဦးစွာ သိမ်းဆည်းပါ သို့မဟုတ် ပယ်ဖျက်ပါ။"
+
+msgid "Administrator Mode only supports local folders."
+msgstr "အက်ဒမင်နီစထရေတာမုဒ်သည် ဒေ"
+
+msgid "Administrator Mode"
+msgstr "အက်ဒမင်"
+
+msgid "Select a file or folder first."
+msgstr "ပထမဦးစွာ ဖိုင် သို့မဟုတ် ဖိုလ်ဒါတစ်ခုကို ရွေးချယ်ပါ။"
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} နှင့် ၎င်း၏ အကြောင်းအရာအားလုံးကို အပြီးအပိုင် ဖျက်ပါမည်လား။"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "အမည်အသစ်အပါအဝင် ဦးတည်ရာလမ်းကြောင်းအပြည့်အစုံကို ထည့်ပါ။"
+
+msgid "Invalid name or path"
+msgstr "မှန်ကန်သောအမည် သို့မဟုတ် လမ်းကြောင်း မဟုတ်ပါ။"
+
+msgid "Paired tab"
+msgstr "တွဲဖက်ထားသော တဘ်"
+
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr ""
+"အက်ဒမင်နီတရေတာ အထောက်အထားစစ်ဆေးမှုကို ပယ်ဖျက်လိုက်သည် သို့မဟုတ် "
+"မအောင်မြင်ခဲ့ပါ။"
+
+msgid "Working…"
+msgstr "လုပ်ဆောင်နေပါသည်…"
+
+msgid "Could not complete the operation"
+msgstr "လုပ်ဆောင်ချက်ကိ"
+
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} ထုထည်"
+
+msgid "Link Target"
+msgstr "လင့်ခ် ပစ်မှတ်"
+
+msgid "Exit"
+msgstr "ထွက်ရန်"
+
+msgid "Enter Administrator Mode"
+msgstr "အက်ဒမင်နီတရေတာ မုဒ်သို့ ဝင်ရောက်ပါ"
+
+msgid "New Shortcut"
+msgstr "ဖြတ်လမ်းအသစ်"
+
+msgid "Exit Administrator Mode"
+msgstr "အက်ဒမင်နီတရေတာ မုဒ်မှ ထွက်ရန်"
+
+msgid "Could not create link."
+msgstr "လင့်ခ် မဖန်တီးနိုင်ခဲ့ပါ။"
+
+msgid "Destination folder"
+msgstr "ဦးတည်ရာ ဖိုလ်ဒါ"
+
+msgid "New Shortcut…"
+msgstr "ခလုတ်တိုအသစ်…"
+
+msgid "Paste as Link"
+msgstr "လင့်ခ်အဖြစ် ကပ်ရန်"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Desktop ဖိုလ်ဒါကို အသုံးမပြုနိုင်ပါ။"
+
+msgid "File, folder or web address"
+msgstr "ဖိုင်၊ ဖိုလ်ဒါ သို့မဟုတ် ဝက်ဘ်လိပ်စာ"
+
+msgid "Open Target Location"
+msgstr "ပစ်မှတ်တည်နေရာ ဖွင့်ရန်"
+
+msgid "Create Desktop Shortcut"
+msgstr "ဒက်စ်တော့ ဖြတ်လမ်း ဖန်တီးရန်"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "အက်ဒမင်နီထရေတာ ချိတ်ဆက်မှု ပိတ်သွားပါပြီ။ ထွက်ပြီး ထပ်စမ်းကြည့်ပါ။"
+
+msgid "Create Symbolic Link"
+msgstr "သင်္ကေတဆိုင်ရာ လင့်ခ် ဖန်တီးရန်"
+
+msgid "The link target is unavailable or invalid."
+msgstr "လင့်ခ်ပစ်မှတ်သည် အသုံးပြု၍မရနိုင် သို့မဟုတ် မှားယွင်းနေပါသည်။"
+
+msgid "Show file extensions"
+msgstr "ဖိုင်အဆက်များ ပြပါ"
+
+msgid "File previews"
+msgstr "ဖိုင်အကြိုကြည့်ရှုမှု"
+
+msgid "Icon size"
+msgstr "အိုင်ကွန်အရွယ်အစား"
+
+msgid "Zoom out"
+msgstr "ချုံ့ရန်"
+
+msgid "Zoom in"
+msgstr "ချဲ့ရန်"
+
+msgid "Reset zoom"
+msgstr "မူလအရွယ် ပြန်ထားရန်"

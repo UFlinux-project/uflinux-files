@@ -291,7 +291,7 @@ pub(super) fn document(handle: &Handle, jobs: &Jobs, source: PathBuf, folder: Pa
                 }
                 let temp = scratch(&folder)?;
                 let staged = temp.path().join("document");
-                copy(&source, &staged, brake).map_err(io::Error::other)?;
+                copy_template(&source, &staged, brake)?;
                 let mut previous = None;
                 loop {
                     let name = ops::unique_name(&name, |candidate| {
@@ -442,6 +442,35 @@ fn scratch(folder: &Path) -> io::Result<tempfile::TempDir> {
     tempfile::Builder::new()
         .prefix(".ufm-create-")
         .tempdir_in(folder)
+}
+
+fn copy_template(source: &Path, target: &Path, brake: &Brake) -> io::Result<()> {
+    use std::os::{fd::AsRawFd, unix::fs::OpenOptionsExt};
+    let from = fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+        .open(source)?;
+    let meta = from.metadata()?;
+    if !meta.is_file() || brake.pulled() {
+        return Err(io::Error::from(io::ErrorKind::Interrupted));
+    }
+    let to = fs::File::create_new(target)?;
+    // SAFETY: two owned file descriptors, staged in the private job directory.
+    if unsafe { libc::ioctl(to.as_raw_fd(), libc::FICLONE, from.as_raw_fd()) } == 0 {
+        use std::os::unix::fs::PermissionsExt;
+        return to.set_permissions(fs::Permissions::from_mode(
+            meta.permissions().mode() & 0o777,
+        ));
+    }
+    let error = io::Error::last_os_error();
+    drop(to);
+    fs::remove_file(target)?;
+    match error.raw_os_error() {
+        Some(libc::EXDEV | libc::EOPNOTSUPP | libc::ENOTTY | libc::EINVAL | libc::ENOSYS) => {
+            copy(source, target, brake).map_err(io::Error::other)
+        }
+        _ => Err(error),
+    }
 }
 
 fn copy(source: &Path, target: &Path, brake: &Brake) -> Result<(), glib::Error> {
@@ -670,6 +699,20 @@ mod tests {
         fs::remove_file(&target).unwrap();
         publish(&source, &target, &Brake::new()).unwrap();
         assert_eq!(fs::read_to_string(&target).unwrap(), "new");
+    }
+
+    #[test]
+    fn creating_a_template_copy_preserves_the_original_and_never_takes_a_name() {
+        let temp = tempfile::tempdir().unwrap();
+        let source = temp.path().join("template.md");
+        let target = temp.path().join("new.md");
+        fs::write(&source, "original").unwrap();
+        copy_template(&source, &target, &Brake::new()).unwrap();
+        assert_eq!(fs::read(&target).unwrap(), b"original");
+        fs::write(&target, "edited").unwrap();
+        assert_eq!(fs::read(&source).unwrap(), b"original");
+        assert!(copy_template(&source, &target, &Brake::new()).is_err());
+        assert_eq!(fs::read(&target).unwrap(), b"edited");
     }
 
     #[test]

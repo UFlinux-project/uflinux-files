@@ -63,6 +63,8 @@ PNG=$DESKTOP/pic.png
 
 XDG_RUNTIME_DIR=$ROOT/runtime
 HOME=$ROOT/home
+unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME
+mkdir -p "$HOME/.local/share/Trash/files"
 export XDG_RUNTIME_DIR HOME
 
 # One request, one reply. The body is a single JSON string and the interface declares one
@@ -112,7 +114,7 @@ seen() {
     return 1
 }
 
-"$BIN" >"$ROOT/provider.log" 2>&1 &
+PATH="$ROOT/bin:$PATH" "$BIN" >"$ROOT/provider.log" 2>&1 &
 pid=$!
 # The provider reads the directory before it takes the name, so by the time the object
 # answers the first model exists. The loop covers process start, not the read.
@@ -301,6 +303,41 @@ esac
 # machine has installed, so a renderer cannot be talked into launching a path by naming it.
 expect "a launch of an unknown id is a D-Bus error" "$IFACE.Error.NoItem" \
     "$(call Launch '{"method":"launch","id":"gone.txt"}')"
+
+# The desktop provider resolves collection links itself, including on a
+# system without GVfs. A stub records the argument without opening a window.
+mkdir "$ROOT/bin"
+cat >"$ROOT/bin/uflinux-files" <<'STUB'
+#!/bin/sh
+echo "$1" >"$HOME/launched"
+STUB
+chmod +x "$ROOT/bin/uflinux-files"
+cat >"$DESKTOP/uflinux-trash.desktop" <<'LINK'
+[Desktop Entry]
+Type=Link
+Name=Recycle Bin
+URL=trash://
+Exec=false
+LINK
+wait_icon() {
+    i=0
+    while [ "$i" -lt 50 ]; do
+        current=$(call GetModel '{"method":"get-model"}')
+        case "$current" in *"$1"*) break ;; esac
+        i=$((i + 1))
+        sleep 0.1
+    done
+    expect "shortcut icon updated" "$1" "$current"
+}
+wait_icon '"name":"Recycle Bin"'
+expect "desktop link is activated" '"reply":"ok"' "$(call Launch '{"method":"launch","id":"uflinux-trash.desktop"}')"
+i=0
+while [ ! -s "$HOME/launched" ] && [ "$i" -lt 50 ]; do i=$((i + 1)); sleep 0.1; done
+expect "the collection opens in Files" "trash://" "$(cat "$HOME/launched")"
+: >"$HOME/.local/share/Trash/files/discarded"
+wait_icon '"icon":"user-trash-full"'
+rm -f "$HOME/.local/share/Trash/files/"*
+wait_icon '"icon":"user-trash"'
 
 # `SIGTERM` is how a session stops the provider. The name has to go back, or a provider
 # restarted during an upgrade would find the bus still claiming it.

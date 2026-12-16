@@ -37,108 +37,131 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — ກວດເບິ່ງໄຟລ໌, ອາກາຣິວ ແລະ ຊ່ອງແບ່ງປັນເຄືອຂ່າຍ\n"
+"\n"
+"ການນຳໃຊ້:\n"
+"  uflinux-files [PATH|URL ...]          ເປີດໜ້າຕ່າງໜຶ່ງ, ໜຶ່ງແທັບຕໍ່ທີ່ຕັ້ງ\n"
+"  uflinux-files --sweep-mounts          ລຶບການມັດທີ່ໝົດການໃຊ້ ແລະ ໄຟລ໌ທີ່ເຫຼືອ\n"
+"  uflinux-files --connect-at-login      ມັດຊ່ອງແບ່ງປັນທີ່ມີເຄື່ອງໝາຍ connect ໃນເວລາເຂົ້າສະໝັກຊື່\n"
+"  uflinux-files --desktop-icons         ແຕ້ມໜ້າເຮັດວຽກ, ຖ້າບໍ່ມີ shell ກຳລັງແຕ້ມມັນ\n"
+"  uflinux-files --version\n"
+"\n"
+"ຕົວເລືອກສຳລັບ --sweep-mounts:\n"
+"  --idle-after SECONDS   ຍັງແຍກ shares ທີ່ບໍ່ໄດ້ໃຊ້ ຢ່າງໜ້ອຍເປັນໄລຍະນີ້\n"
+"  --json                 ລາຍງານສິ່ງທີ່ໄດ້ເຮັດແລ້ວໃນຮູບແບບ object JSON ດຽວ\n"
+"\n"
+"ຕົວເລືອກສຳລັບ --connect-at-login:\n"
+"  --json                 ລາຍງານສິ່ງທີ່ໄດ້ພະຍາຍາມເປັນໂອບເຈັກໂຊນໜຶ່ງ\n"
+"\n"
+"ທາງເລືອກອື່ນໆ:\n"
+"  --new-window           ເປີດໜ້າຕ່າງໃໝ່ແທນທີ່ຈະເນັ້ນໜ້າຕ່າງທີ່ເປີດຢູ່ແລ້ວ\n"
+"  -h, --help             ສະແດງຂໍ້ຄວາມນີ້\n"
+"  --version              ພິມເວີຊັນ\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "ບັສເຊສຊັນໜ້າຈໍເຮັດວຽກບໍ່ໄດ້. ໃຫ້ເຂົ້າສະໝັກອີກຄັ້ງ."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"ເອັກເທນຕິເຟກຊັນໜ້າຈໍເຮັດວຽກບໍ່ໄດ້. ກວດໃຫ້ແນ່ໃຈວ່າ UFlinux ໜ້າຈໍເຮັດວຽກຢູ່ "
+"ແລ້ວລອງອີກຄັ້ງ."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "ມີການດຳເນີນການເຄືອຂ່າຍອີກຢ່າງໜຶ່ງຢູ່ໃນຂະບວນການ. ລອງອີກຄັ້ງໃນໄວໆນີ້."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} ຖືກມັດຕ໌ແລ້ວ. ໃຫ້ຕັດການເຊື່ອມຕໍ່ມັນກ່ອນ."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "ຊາຣ໌ນັ້ນບໍ່ໄດ້ເຊື່ອມຕໍ່."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} ຖືກຕັດການເຊື່ອມຕໍ່ແລ້ວ."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} ຍ"
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "ສ່ວນນັ້ນບໍ່ໄດ້ຖືກລາຍຊື່ແລ້ວ."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} ໄດ້ຖືກເຊື່ອມຕໍ່ແລ້ວ."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} ຖືກຕິດຕັ້ງແລ້ວ ແຕ່ບໍ່ມີຫຍັງຕອບຢູ່ທີ່ນັ້ນ ດັ່ງນັ້ນຈຶ່ງຄວນລຶບມັນອອກກ່ອ"
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} ຕ້ອງການລະຫັດຜ່ານທີ່ບໍ່ເຄີຍຖືກຈື່ໄວ້."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
+msgstr "{share} ຕ້ອງການການຢັ້ງຢືນດ້ວຍເດສກທັອບ. ເຊື່ອມຕໍ່ຄືນຈາກເຄືອຂ່າຍ."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} ຍັງເຊື່ອມຕໍ່ຢູ່. ໃຫ້ຕັດການເຊື່ອມຕໍ່ມັນກ່ອນ."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "ພາກສ່ວນຮ່ວມຍັງຖືກມັດຕິງຢູ່."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} ບໍ່ປາກົດຢູ່ໃນລາຍການອີກແລ້ວ."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
+msgstr "ອ່ານໂຟ່ນເຊີເວີບໍ່ໄດ້. ກວດທີ່ຢູ່, ການເຂົ້າສູ່ລະບົບ ແລະ ສິດອະນຸຍາດ."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} ຖືກມັດຕິງແລ້ວ ແຕ່ບໍ່ຕອບສະໜອງ."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} ບໍ່ໄດ້ຖືກມັດຕິງ."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "ບໍ່ສາມາດກະກຽມ"
 
 msgid "A password is required."
-msgstr ""
+msgstr "ຕ້ອງມີລະຫັດຜ່ານ."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "ວິທີການຢືນຢັນບໍ່ໄດ້ຮັບການສະໜັບສະໜູນ."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} ເຊື່ອມຕໍ່ແລ້ວ."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "ອ່ານໄຟລ໌ໃນຄ"
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "ບໍ່ສາມາດເລີ່ມເຄື່ອງອ່ານໄດ້."
 
 msgid "Read-only"
 msgstr "ອ່ານ​ຢ່າງ​ດຽວ"
 
 msgid "Format…"
-msgstr ""
+msgstr "ຮູບແບບ…"
 
 msgid "Mount"
-msgstr ""
+msgstr "ຕິດຕັ້ງ"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "ໂຟ່ນເດີທີ່ຕ້ອງການ"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "ເຊື່ອມຕໍ່ກັບເຊີເວີ…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -153,27 +176,27 @@ msgid "Disconnect"
 msgstr "ຕັດການເຊື່ອມຕໍ່"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "ເຊື່ອມຕໍ່ຄືນໃໝ່"
 
 msgid "Forget"
-msgstr ""
+msgstr "ລືມ"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
+msgstr "ແທນໄຟລ໌ໃນໂຟ່ນເດີພຽງແຕ່ຖ້າໄຟລ໌ທີ່ທ່ານກຳລັງຄັດລອກເປັນເວີຊັນໃໝ່ກວ່າ."
 
 msgid "Server type"
-msgstr ""
+msgstr "ປະເພດເຊີເວີ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "ລະຫັດຜ່ານ"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "ໃຊ້ການເຊື່ອມຕໍ່ທີ່ປອດໄພ"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "ຈື່ລະຫັດຜ່ານນີ້ໄວ້"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -184,207 +207,210 @@ msgid "Connect"
 msgstr "ເຊື່ອມຕໍ່"
 
 msgid "Connect to Server"
-msgstr ""
+msgstr "ເຊື່ອມຕໍ່ກັບເຊີບເວີ"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "ກຳລັງເຊື່ອ"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "ກຳລັງເຊື່ອມຕໍ່…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "ຜູ້ປະຕິບັດການເຊື່ອມຕໍ່ໄດ້ຢຸດ. ລອງອີກເທື່ອໜຶ່ງ."
 
 msgid "Format"
-msgstr ""
+msgstr "ຮູບແບບ"
 
 msgid "Unmount"
-msgstr ""
+msgstr "ຖອດມັນອອກ"
 
 msgid "Eject"
 msgstr "ນຳ​ອອກ"
 
 msgid "Properties"
-msgstr ""
+msgstr "ຄຸນສົມບັດ"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "ບໍ່ສາມາດເປີດ GNOME Disks ໄດ້."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "ແທັກໄດຣວໄດ້ປ່ຽນ ຫຼື ບໍ່ມີໃຫ້ໃຊ້ອີກແລ້ວ."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"ແທັກໄດຣວນີ້ແບ່ງປັນກຳລັງກັບແທັກໄດຣວອື່ນໆ. ຈົ່ງຖອດມັນຕ໌ໂວລູມຂອງມັນແຍກຕ່າງຫາກ."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "ບໍ່ສາມາດດຶງແທັກໄດຣວນີ້ອອກໄດ້. ຈົ່ງຖອດມັນຕ໌ໂວລູມ"
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "ບໍ່ສາມາດຖອດມັນຕ໌ໂວລູມໄດ້."
 
 msgid "Open With"
-msgstr ""
+msgstr "ເປີດດ້ວຍ"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "ບໍ່ມີການລົງທະບຽນຄຳຮ້ອງສຳລັບໄຟລ໌ນີ້."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "ບໍ່ມີຫຍັງໃຫ້ຕິດ."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "ຕ້ອງການຊື່."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
+msgstr[0] "ສິ່ງຂອງ {count}"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "ເຊື່ອມຕໍ່ຄືນ…"
 
 msgid "File name"
-msgstr ""
+msgstr "ຊື່ໄຟລ໌"
 
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_ຍົກເລີກ"
 
 msgid "Folder location"
-msgstr ""
+msgstr "ຕຳແໜ່ງໂຟເດີ"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "ຄົ້ນຫາໃນໂຟເດີນີ້"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "ເບິ່ງ ແລະ ຈັດລຽງ"
 
 msgid "File _name"
-msgstr ""
+msgstr "ຊື່ໄຟລ໌ (_N)"
 
 msgid "File type"
-msgstr ""
+msgstr "ປະເພດໄຟລ໌"
 
 msgid "Options"
-msgstr ""
+msgstr "ຕົວເລືອກ"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "ເລືອກຊື່ໄຟລ໌ ຫຼື ໂຟເດີອື່ນ"
 
 msgid "Folder name"
-msgstr ""
+msgstr "ຊື່ໂຟເດີ"
 
 msgid "Create"
 msgstr "ສ້າງ"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "ບໍ່ສາມາດສ້າງໂຟເດີໄດ້"
 
 msgid "Replace"
-msgstr ""
+msgstr "ແທນທີ່"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "ປ້ອນເສັ້ນທາງສະໝິດ ຫຼື URI ໄຟລ໌ທ້ອງຖິ່ນ"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "ເລືອ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "ກຳລັງໂຫຼດ…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "ໂຟ່ລ໌ບໍ"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "ເປີດໃນ Terminal"
 
 msgid "No visible items"
-msgstr ""
+msgstr "ບໍ່ມີລາຍການທີ່ເຫັນໄດ້"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
 msgstr "ຕົວຢ່າງ"
 
 msgid "Contents"
-msgstr ""
+msgstr "ເນື້ອຫາ"
 
 msgid "Reading…"
-msgstr ""
+msgstr "ກຳລັງອ່ານ…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "ຫຼິ້ນການເບິ່ງຕົວຢ່າງ"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "ສື່ນີ້ບໍ່ສາມາດຫຼິ້ນໄດ້ຢູ່ທີ່ນີ້."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "ຄັດລອກຕຳແໜ່ງ"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "ເປີດໂຟ່ນເດີພໍ່"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "ການ​ອະ​ນຸ​ຍາດ"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "ບໍ່ສາມາດອ່ານຫຍັງໄດ້"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "ຄົ້ນຫ"
 
 msgid "Where to look"
-msgstr ""
+msgstr "ຈຸດທີ່ຈະຄົ້ນຫາ"
 
 msgid "Search scope"
-msgstr ""
+msgstr "ຂອບເຂດການຄົ້ນຫາ"
 
 msgid "Load More"
-msgstr ""
+msgstr "ໂຫຼດເພີ່ມເຕີມ"
 
 msgid "Searching…"
-msgstr ""
+msgstr "ກຳລັງຄົ້ນຫາ…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "ການຄົ້ນຫານັ້ນຍາວເກີນໄປທີ່ຈະສົ່ງ."
 
 msgid "No matches"
-msgstr ""
+msgstr "ບໍ່ມີຜົນກົງກັນ"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"ການຄົ້ນຫາບໍ່ໄດ້ເຮັດວຽກຢູ່. ເລີ່ມ uflinux-searchd, ຫຼື ອອກຈາກລະບົບ "
+"ແລ້ວເຂົ້າຄືນໃໝ່."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "ການຄົ້ນຫາໃຊ້ເວລາດົນເກີນໄປໃນການຕອບ. ລອງອີກເທື່ອ."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "ດັດຊະນີກຳລັງຖືກສ້າງຄືນໃໝ່. ລອງອີກເທື່ອໃນອີກບໍ່ດົນ."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
+msgstr "ມີຜົນທີ່ກົງກັນຫຼາຍເກີນໄ"
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "ດັດຊະນີການຄົ້ນຫາໄດ້"
 
 msgid "Files"
-msgstr ""
+msgstr "ໄຟລ໌"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "ຍົກເລີກການໂອນ"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "ຄວາມໄວການໂອນຕາມເວລາ, ລ່າສຸດຢູ່ທາງຂວາ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "ຊື່"
 
 msgid "Items left"
-msgstr ""
+msgstr "ລາຍການທີ່ເຫຼືອ"
 
 msgid "Time left"
-msgstr ""
+msgstr "ເວລາທີ່ເຫຼືອ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -395,10 +421,10 @@ msgid "To"
 msgstr "ເຖິງ"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "ລາຍລະອຽດ"
 
 msgid "More Details"
-msgstr ""
+msgstr "ລາຍລະອຽດເພີ່ມເຕີມ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
@@ -409,106 +435,106 @@ msgid "Pause"
 msgstr "ຢຸດຊົ່ວຄາວ"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "ຄວາມໄວໃນການຖ່າຍທອດ"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "ຄວາມໄວໃນການວັດແທກ…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cສຳເລັດ"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "ຍົກເລີກແລ້ວ"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "ສຳເລັດບາງສ່ວນ"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "ການຖ່າຍທອດລົ້ມເຫຼວ"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "ກຳລັງຍົກເລີກ…"
 
 msgid "Paused"
-msgstr ""
+msgstr "ຢຸດຊົ່ວຄາວ"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "ກຳລັງກະກຽມ…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "ຢຸດຊົ່ວຄາວ · {percent}% cສຳເລັດ"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cສຳເລັດ"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "ຢຸດຊົ່ວຄາວ · {written} ຂຽນແລ້ວ"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} ຈົນເຖິງຕອນນີ້"
 
 msgid "File Operations"
-msgstr ""
+msgstr "ການດຳເນີນການໄຟລ໌"
 
 msgid "Pause All"
-msgstr ""
+msgstr "ຢຸດທັງໝົດ"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "ຍົກເລີກທັງໝົດ"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "ສະແດງລາຍລະອຽດການໂອນ"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "ການຖອນກັບຄືນໄດ້ຢຸດແລ້ວ"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "ໂຟ່ລ໌ຫວ່າງ"
 
 msgid "Columns"
-msgstr ""
+msgstr "ຄໍລຳ"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "ຟື້ນຟູສິ່ງທີ່ເລ"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "ລຶບຂີ້ເຫຍື້ອ…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "ເມນູຫຼັກ"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "ບໍ່ສາມາດເລີ່ມໂຫຼດຊຸດນີ້ໄດ້."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "ຂອງເສດເປົ່າແລ້ວ"
 
 msgid "No recent files"
-msgstr ""
+msgstr "ບໍ່ມີໄຟລ໌ຫຼ້າສຸດ"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "ຍັງບໍ່ມີສິ່ງໃດຖືກໝາຍດ້ວຍດາວ"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} ບໍ່ສາມາດໃຊ້ໄດ້"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "ບໍ່ສາມາດໂຫຼດຕຳແໜ່ງນີ້ໄດ້. ກົດ F5 ເພື່ອລອງອີກຄັ້ງ."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "ຟື້ນຟູລາຍການນີ້ຈາກຂອງເສດກ່ອ"
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "ປ່ຽນແຜ່ນຂ້າງ (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "ສະແດງແທັບທັງໝົດ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -519,23 +545,23 @@ msgid "Forward"
 msgstr "ໄປໜ້າ"
 
 msgid "Main menu"
-msgstr ""
+msgstr "ເມນູຫຼັກ"
 
 msgid "View and sort"
-msgstr ""
+msgstr "ການເບິ່ງ ແລະ ການຈັດລຽງ"
 
 msgid "Search files"
-msgstr ""
+msgstr "ຄົ້ນຫາໄຟລ໌"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "ທີ່ຢູ່"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "ກັ່ນຕອງຊື່ໃນໂຟ່ນນີ້"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "ບໍ່ພົບສິ່ງທີ່ກົງກັນ. ລຶບການຄົ້ນຫາເພື່ອສະແດງທຸກລາຍການ."
 
 msgid "Keyboard Shortcuts"
 msgstr "ທາງ​ລັດ​ແປ້ນ​ພິມ"
@@ -545,141 +571,141 @@ msgid "Undo"
 msgstr "ຍົກເລີກການກະທຳ"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "ແຖບຂ້າງ"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "ການເບິ່ງຕົວຢ່າງອັດຕະໂນມັດ"
 
 msgid "New Folder"
-msgstr ""
+msgstr "ໂຟ່ນໃໝ່"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "ສະແດງໄຟລ໌ທີ່ຖືກເຊື່ອງ"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "ກ"
 
 msgid "New window"
-msgstr ""
+msgstr "ໜ້າຕ່າງໃໝ່"
 
 msgid "Size"
-msgstr ""
+msgstr "ຂະໜາດ"
 
 msgid "Type"
-msgstr ""
+msgstr "ປະເພດ"
 
 msgid "Date modified"
-msgstr ""
+msgstr "ວັນທີທີ່ແກ້"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "ລຳດັບກົງກັນຂ້າມ"
 
 msgid "View"
-msgstr ""
+msgstr "ການເບິ່ງ"
 
 msgid "Sort By"
-msgstr ""
+msgstr "ຈັດລຽງຕາມ"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "ໄດຣວ໌ຖືກດຶງອອກແລ້ວ."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "ການເຮັດວຽກຂອງໄດຣວ໌ລົ້ມເຫຼວ."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "ໂວລູມຖືກມັດຕໍ່ແລ້ວ"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "ໂວລູມປອດໄພທີ່ຈະຖອດອອກ"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "ຕັດການເຊື່ອມຕໍ່ແຊຣີທີ່ໝົດອາຍຸກ່ອນຈະເຊື່ອມຕໍ່ຄືນ."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "ບໍ່ສາມາດບັນທຶກການຕັ້ງຄ່າການເຂົ້າສູ່ລະບົບ"
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "ມີພຽງແຕ່ໄຟລ໌ທ້ອງຖິ່ນ ແລະ ແຊຣສທີ່ມັດຕິງແລ້ວເທົ່ານັ້ນ ທີ່ສາມາດຖິ້ມໄດ້."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "ອ່ານໄຟລ໌ທີ່ຖິ້ມແ"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "ລຶບໄຊດ໌ເຮັດໝາຍໄວ້ ສຳລັບ {name}"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "ເພີ່ມໃສ່ບັນຊີຫນັງສືທີ່ຕ້ອງການ {name}"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
+msgstr[0] "ລຶບ {count} ລາຍການຢ່າງຖາວອນບໍ?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "ລາຍການເຫຼົ່ານີ້ບໍ່ສາມາດເອົາຄືນຈາກຂີ້ເຫຍື້ອໄດ້."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "ລຶບຢ່າງຖາວອນ"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "ຕ້ອງໃຊ້ຄຳສັ່ງ rar ເພື່ອສ້າງໄຟລ໌ RAR."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "ໂຟ່ນນີ້ບໍ່ສາມາດເຂົ້າເຖິງໄດ້."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "ເປີດ Terminal ບໍ່ໄດ້."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "ສົ່ງຜ່ານ Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "ໂຟ່ນພໍ່"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "ປິດ"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "ແທັບໃໝ່ (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "ຕົວຈັດການໄຟລ໌"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "ຄົ້ນຫາໄຟລ໌, ອາກາຣິວ ແລະ ການແບ່ງປັນເຄືອຂ່າຍ"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "ໂຟເດີ;ຜູ້ຈັດການ;ສຳຫຼວດ;ແຜ່ນດິສກ;ເອກະສານ;ຄັງເກັບຂໍ້ມູນ;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
 msgstr "ໜ້າຕ່າງໃໝ່"
 
 msgid "My Computer"
-msgstr ""
+msgstr "ຄອມພິວເຕີຂອງຂ້ອຍ"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "ເຊື່ອມຕໍ່ກັບ"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
+msgstr "ປ້ອນລະຫັດຜ່ານບັນຊີທ້ອງຖິ່ນ"
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "ຕັດການເຊື່ອມຕໍ່ກັບການແບ່ງປັນເຄືອຂ່າຍທີ່ຖືກຈັດການ"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "ຕັດການເຊື່ອມຕໍ່ກັບການແບ່ງປັນເຄືອຂ່າຍທີ່ຖືກຈັດການ."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -688,7 +714,141 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "ຖອດພາກສ່ວນຂະໜາດບໍລິສຸດທ້ອງຖິ່ນອອກຢ່"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "ຖອດເວລົມທ້ອງຖິ່ນອອກຢ່າງປອດໄພ."
+
+
+msgid "Save"
+msgstr "ບັນທຶກ"
+
+msgid "Enter Administrator Mode"
+msgstr "ເຂົ້າຮູບແບບຜູ້ຈັດການ"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} ໂວລູມ"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "ຢືນຢັນຕົວຕົນເພື່ອຈັດການໄຟລ໌ທີ່ໄ"
+
+msgid "Parent Folder"
+msgstr "ໂຟ່ນເດີພໍ່"
+
+msgid "Reload"
+msgstr "ໂຫຼດຄືນ"
+
+msgid "New File"
+msgstr "ໄຟລ໌ໃໝ່"
+
+msgid "Copy To…"
+msgstr "ຄັດລອກໄປ…"
+
+msgid "Move To…"
+msgstr "ຍ້າຍໄປ…"
+
+msgid "Rename"
+msgstr "ປ່ຽນຊື່"
+
+msgid "Save or cancel the current edit first."
+msgstr "ບັນທຶກ ຫຼື ຍົກເລີກການແກ້ໄຂປັດຈຸບັນກ່ອນ."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "ໂໝດຜູ້ຈັດການສະໜັບສະໜູນພຽງແຕ່ໂຟ່ນເດີທ້ອງຖິ່ນເທົ່ານັ້ນ."
+
+msgid "Working…"
+msgstr "ກຳລັງເຮັດວຽກ…"
+
+msgid "Could not complete the operation"
+msgstr "ບໍ່ສາມາດດຳເນີນການ"
+
+msgid "Administrator Mode"
+msgstr "ໂໝດຜູ້ຈັດການ"
+
+msgid "Exit"
+msgstr "ອອກ"
+
+msgid "Exit Administrator Mode"
+msgstr "ອອກຈາກໂໝດຜູ້ຈັດການ"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "ກາ"
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "ລຶບ {path} ແລະ ເນື້ອຫາທັງໝົດຂອງມັນຢ່າງຖາວອນບໍ?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "ປ້ອນເສັ້ນທາງຈຸດໝາຍປາຍທາງທັງໝົດ ລວມທັງຊື່ໃໝ່."
+
+msgid "Invalid name or path"
+msgstr "ຊື່ ຫຼື ເສັ້ນທາງບໍ່ຖືກຕ້ອງ"
+
+msgid "Paired tab"
+msgstr "ແທັບຄູ່"
+
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "ການເຊື່ອມຕໍ່ຂອງຜູ້ຈັດການຖືກປິດແລ້ວ. ອອກ ແລ້ວລອງອີກເທື່ອໜຶ່ງ."
+
+msgid "Select a file or folder first."
+msgstr "ເລືອກໄຟລ໌ ຫຼື ໂຟ່ນເດີກ່ອນ."
+
+
+msgid "Link Target"
+msgstr "ເປົ້າໝາຍລິງກ໌"
+
+msgid "Absolute path"
+msgstr "ເສັ້ນທາງສະໝັກ"
+
+msgid "New Shortcut"
+msgstr "ທາງຫຍໍ້ໃໝ່"
+
+msgid "Could not create link."
+msgstr "ສ້າງລິນກໍບໍ່ໄດ້."
+
+msgid "New Shortcut…"
+msgstr "ທາງຫຍໍ້ໃໝ່…"
+
+msgid "Paste as Link"
+msgstr "ຕິດຄືກັບລິ້ງ"
+
+msgid "Destination folder"
+msgstr "ໂຟເດີຈຸດໝາຍປາຍທາງ"
+
+msgid "File, folder or web address"
+msgstr "ໄຟລ໌, ໂຟເດີ ຫຼື ທີ່ຢູ່ເວັບ"
+
+msgid "Create Symbolic Link"
+msgstr "ສ້າງລິນກ໌ສັນຍະລັກ"
+
+msgid "Open Target Location"
+msgstr "ເປີດຕຳແໜ່ງເປົ້າໝາຍ"
+
+msgid "The link target is unavailable or invalid."
+msgstr "ເປົ້າໝາຍລິນກໍບໍ່ສາມາດໃຊ້ໄດ້ ຫຼື ບໍ່ຖືກຕ້ອງ."
+
+msgid "The Desktop folder is unavailable."
+msgstr "ໂຟ່ນເດສກທອບແມ່ນບໍ່ສາມາດໃຊ້ໄດ້."
+
+msgid "Create Desktop Shortcut"
+msgstr "ສ້າງທາງຫຍໍ້ເດີສະເຕັບ"
+
+msgid "Show file extensions"
+msgstr "ສະແດງນາມສະກຸນໄຟລ໌"
+
+msgid "File previews"
+msgstr "ຕົວຢ່າງໄຟລ໌"
+
+msgid "Icon size"
+msgstr "ຂະໜາດໄອຄອນ"
+
+msgid "Zoom out"
+msgstr "ຫຍໍ້"
+
+msgid "Zoom in"
+msgstr "ຂະຫຍາຍ"
+
+msgid "Reset zoom"
+msgstr "ຕັ້ງການຊູມຄືນ"

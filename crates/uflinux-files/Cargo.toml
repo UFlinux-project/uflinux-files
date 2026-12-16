@@ -24,6 +24,7 @@ default = []
 desktop-icons = ["dep:gtk4-layer-shell"]
 
 [dependencies]
+ufm-links.workspace = true
 gettext-rs = { version = "0.7", features = ["gettext-system"] }
 ufm-core.workspace = true
 ufm-vfs.workspace = true

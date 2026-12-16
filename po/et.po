@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — sirvi faile, arhiive ja võrgujagamisi\n"
+"\n"
+"Kasutus:\n"
+"  uflinux-files [PATH|URL ...]          avage aken, üks vahekaart asukoha kohta\n"
+"  uflinux-files --sweep-mounts          puhastage surnud mount-id ja jäänukfailed\n"
+"  uflinux-files --connect-at-login      mountige sisselogimisel „connect“-iga märgitud jagamised\n"
+"  uflinux-files --desktop-icons         joonistage töölaud, kui seda ei joonista shell\n"
+"  uflinux-files --version\n"
+"\n"
+"Valikud --sweep-mounts jaoks:\n"
+"  --idle-after SECONDS   eemaldage ka vähemalt nii kaua aega kasutamata jäänud jagamised\n"
+"  --json                 raporteerige tehtu ühe JSON-objektina\n"
+"\n"
+"Valikud --connect-at-login jaoks:\n"
+"  --json                 raporteerige katsetatu ühe JSON-objektina\n"
+"\n"
+"Muud valikud:\n"
+"  --new-window           avage uus aken selle asemel, et keskenduda avatud aknale\n"
+"  -h, --help             näidake seda teksti\n"
+"  --version              prindige versioon\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Töölauaseansi bus pole saadaval. Logi uuesti sisse."
@@ -785,3 +805,58 @@ msgstr "Paaritud vahekaart"
 
 msgid "Authenticate to manage protected files in this tab."
 msgstr "Autentige end, et sellel vahekaardil kaitstud faile hallata."
+
+
+msgid "Destination folder"
+msgstr "Sihtkaust"
+
+msgid "Paste as Link"
+msgstr "Kleepi lingina"
+
+msgid "Link Target"
+msgstr "Lingi siht"
+
+msgid "New Shortcut"
+msgstr "Uus otsetee"
+
+msgid "New Shortcut…"
+msgstr "Uus otsetee…"
+
+msgid "Create Symbolic Link"
+msgstr "Loo sümboliline link"
+
+msgid "File, folder or web address"
+msgstr "Fail, kaust või veebiaadress"
+
+msgid "Open Target Location"
+msgstr "Avage sihtmärgi asukoht"
+
+msgid "Could not create link."
+msgstr "Linki ei õnnestunud luua."
+
+msgid "The Desktop folder is unavailable."
+msgstr "Töölauakataloog ei ole saadaval."
+
+msgid "Create Desktop Shortcut"
+msgstr "Loo töölaua otsetee"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Linksi siht pole saadaval või on kehtetu."
+
+msgid "Show file extensions"
+msgstr "Kuva faililaiendid"
+
+msgid "File previews"
+msgstr "Failide eelvaated"
+
+msgid "Icon size"
+msgstr "Ikoonide suurus"
+
+msgid "Zoom out"
+msgstr "Vähenda"
+
+msgid "Zoom in"
+msgstr "Suurenda"
+
+msgid "Reset zoom"
+msgstr "Lähtesta suum"

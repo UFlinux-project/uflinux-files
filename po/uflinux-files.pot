@@ -301,16 +301,64 @@ msgstr ""
 msgid "Open in Terminal"
 msgstr ""
 
+msgid "(empty file)"
+msgstr ""
+
+msgid "(cannot be shown)"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Date modified"
+msgstr ""
+
+msgid "Permissions"
+msgstr ""
+
 msgid "No visible items"
 msgstr ""
 
 msgid "Preview"
 msgstr ""
 
+msgid "Next File"
+msgstr ""
+
+msgid "Previous File"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Open With…"
+msgstr ""
+
+msgid "Expand Preview"
+msgstr ""
+
+msgid "Close Preview"
+msgstr ""
+
+msgid "Select a file to preview"
+msgstr ""
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Contents"
 msgstr ""
 
 msgid "Reading…"
+msgstr ""
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
 msgstr ""
 
 msgid "Play preview"
@@ -319,13 +367,13 @@ msgstr ""
 msgid "This media cannot be played here."
 msgstr ""
 
+msgid "Link Target"
+msgstr ""
+
 msgid "Copy Location"
 msgstr ""
 
 msgid "Open Parent Folder"
-msgstr ""
-
-msgid "Permissions"
 msgstr ""
 
 msgid "Nothing could be read"
@@ -552,19 +600,16 @@ msgstr ""
 msgid "Show hidden files"
 msgstr ""
 
-msgid "Picture previews"
+msgid "Show file extensions"
+msgstr ""
+
+msgid "File previews"
 msgstr ""
 
 msgid "New window"
 msgstr ""
 
-msgid "Size"
-msgstr ""
-
 msgid "Type"
-msgstr ""
-
-msgid "Date modified"
 msgstr ""
 
 msgid "Reverse order"
@@ -699,10 +744,55 @@ msgstr ""
 msgid "Invalid name or path"
 msgstr ""
 
+msgid "The link target is unavailable or invalid."
+msgstr ""
+
+msgid "Could not create link."
+msgstr ""
+
+msgid "New Shortcut"
+msgstr ""
+
+msgid "File, folder or web address"
+msgstr ""
+
+msgid "Destination folder"
+msgstr ""
+
+msgid "The Desktop folder is unavailable."
+msgstr ""
+
+msgid "New Shortcut…"
+msgstr ""
+
+msgid "Paste as Link"
+msgstr ""
+
+msgid "Open Target Location"
+msgstr ""
+
+msgid "Create Symbolic Link"
+msgstr ""
+
+msgid "Create Desktop Shortcut"
+msgstr ""
+
 msgid "New Tab (Ctrl+T)"
 msgstr ""
 
 msgid "Paired tab"
+msgstr ""
+
+msgid "Icon size"
+msgstr ""
+
+msgid "Zoom out"
+msgstr ""
+
+msgid "Zoom in"
+msgstr ""
+
+msgid "Reset zoom"
 msgstr ""
 
 msgid "File Manager"

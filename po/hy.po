@@ -37,521 +37,557 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — դիտել ֆայլեր, արխիվներ և ցանցային համօգտագործվող ռեսուրսներ\n"
+"\n"
+"Օգտագործում:\n"
+"  uflinux-files [PATH|URL ...]          բացել պատուհան, յուրաքանչյուր տեղադրության համար՝ մեկ ներդիր\n"
+"  uflinux-files --sweep-mounts          մաքրել չգործող մաունթները և մնացած ֆայլերը\n"
+"  uflinux-files --connect-at-login      մաունթել մուտքի ժամանակ «connect» նշված համօգտագործվող ռեսուրսները\n"
+"  uflinux-files --desktop-icons         գծիր աշխատասեղանը, եթե ոչ մի shell չի գծում այն\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts — Ընտրանքներ:\n"
+"  --idle-after SECONDS   նաև անջատիր կիսված ռեսուրսները, որոնք առնվազն այսքան ժամանակ չեն օգտագործվել\n"
+"  --json                 հաղորդիր, թե ինչ է արվել, որպես մեկ JSON օբյեկտ\n"
+"\n"
+"--connect-at-login — Ընտրանքներ:\n"
+"  --json                 հաղորդիր, թե ինչ է փորձվել, որպես մեկ JSON օբյեկտ\n"
+"\n"
+"Այլ տարբերակներ:\n"
+"  --new-window           նոր պատուհան բացել՝ բաց պատուհանի վրա ֆոկուսավորելու փոխարեն\n"
+"  -h, --help             ցուցադրել այս տեքստը\n"
+"  --version              տպել տարբերակը\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "Աշխատասեղանի սեսիայի ավտոբուսը հասանելի չէ։ Նորից մուտք գործեք։"
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"Աշխատասեղանի նույնականացման գործակալը հասանելի չէ։ Ստուգեք, որ UFlinux "
+"Աշխատասեղանը աշխատում է, և նորից փորձեք։"
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "Այլ ցանցային գործողություն է ընթանում։ Շուտով նորից փորձեք։"
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share}-ն արդեն մոնտաժված է։ Նախ անջատեք այն։"
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "Այդ համօգտագործվող ռեսուրսը միացված չէ։"
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share}-ն անջատված է։"
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share}-ն դեռ մոնտաժված է, քա"
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "Այդ կիսվածքն այլևս ցուցակված չէ։"
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} արդեն միացված էր։"
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share}-ը մոնտաժված է, բայց այնտեղ ոչինչ չի պատասխանում, ուստի նախ մաքրիր "
+"այն։"
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share}-ին պետք է գաղտնաբ"
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share}-ին անհրաժեշտ է դեսկտոպային նույնականացում։ Նորից միացեք ցանցից։"
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} դեռ միացված է։ Նախ անջատեք այն։"
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "Համօգտագործվող ռեսուրսը դեռ մոնտաժված է։"
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share}-ն այլևս ցուցակված չէ։"
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"Հնարավոր չէ կարդալ սերվերի պանակը։ Ստուգեք հասցեն, մուտքը և "
+"թույլտվությունները։"
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share}-ն մոնտաժված է, բայց չի պատասխանում։"
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share}-ը չմոնտաժվեց։"
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "Հնարավոր չեղավ պատրաստել սերվե"
 
 msgid "A password is required."
-msgstr ""
+msgstr "Գաղտնաբառ է պահանջվում։"
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "Չաջակցվող նույնականացման մեթոդ։"
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} միացված է։"
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "Չհաջողվեց կարդալ կտրոն"
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "Հնարավոր չէ գործարկել ընթերցիչ։"
 
 msgid "Read-only"
-msgstr ""
+msgstr "Միայն ընթերցում"
 
 msgid "Format…"
-msgstr ""
+msgstr "Ձևաչափ…"
 
 msgid "Mount"
-msgstr ""
+msgstr "Մոնտաժել"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "Նախընտրելի պանակներ"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "Միանալ սերվերին…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
 msgstr "Ցանց"
 
 msgid "Storage"
-msgstr ""
+msgstr "Պահոց"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Անջատել"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "Վերակապվել"
 
 msgid "Forget"
-msgstr ""
+msgstr "Մոռացիր"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"փոխարինել պանակում գտնվող ֆայլը միայն այն դեպքում, եթե ձեր պատճենահանածը "
+"ավելի նոր է։"
 
 msgid "Server type"
-msgstr ""
+msgstr "Սերվերի տեսակ"
 
 msgid "Password"
-msgstr ""
+msgstr "Գաղտնաբառ"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "Օգտագործել անվտանգ միացում"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "Հիշել այս գաղտնաբառը"
 
 msgid "Cancel"
 msgstr "Չեղարկել"
 
 msgid "Connect"
-msgstr ""
+msgstr "Միացնել"
 
 msgid "Connect to Server"
 msgstr "Միանալ սերվերին"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
+msgstr "Մ"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Միացում…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "Միացման աշխատողը կանգ առավ։ Փորձեք նորից։"
 
 msgid "Format"
-msgstr ""
+msgstr "Ֆորմատ"
 
 msgid "Unmount"
-msgstr ""
+msgstr "Ապամոնտաժել"
 
 msgid "Eject"
-msgstr ""
+msgstr "Դուրս հանել"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Properties"
 msgstr "Հատկություններ"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "Չհաջողվեց բացել GNOME Disks-ը։"
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "Դիսկը փոխվել է կամ այլևս հասանելի չէ։"
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"Այս դիսկը էներգիա է կիսում այլ դիսկերի հետ։ Ապամոնտաժեք դրա տարածքները "
+"առանձին։"
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "Այս դիսկը հնարավոր չէ դուրս քաշել։ Ապամոնտա"
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "Չհաջողվեց ապամոնտաժել տարածքը։"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "Բացել ծրագրով"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "Այս ֆայլի համար գրանցված հավելված չկա։"
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "Տեղադրելու բա"
 
 msgid "A name is needed."
-msgstr ""
+msgstr "Անուն է պետք։"
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} տարրեր"
+msgstr[1] "{count} տարրեր"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "Վերամիացնել…"
 
 msgid "File name"
-msgstr ""
+msgstr "Ֆայլի անուն"
 
 msgid "_Cancel"
-msgstr ""
+msgstr "_Չեղարկել"
 
 msgid "Folder location"
-msgstr ""
+msgstr "Պանակի տեղադրություն"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "Որոնել այս պանակում"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "Դիտել և դասավորել"
 
 msgid "File _name"
-msgstr ""
+msgstr "Ֆայլի _անուն"
 
 msgid "File type"
-msgstr ""
+msgstr "Ֆայլի տեսակ"
 
 msgid "Options"
-msgstr ""
+msgstr "Ընտրանքներ"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "Ընտրել այլ ֆայլի անուն կամ պանակ"
 
 msgid "Folder name"
-msgstr ""
+msgstr "Պանակի անուն"
 
 msgid "Create"
 msgstr "Ստեղծել"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "Չհաջողվեց ստեղծել պանակը"
 
 msgid "Replace"
-msgstr ""
+msgstr "Փոխարինիր"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "Մուտքագրիր բացարձակ ուղի կամ տեղական ֆայլի URI"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "Ընտրեք տեղական պանակ կամ միացված սկավառակ"
 
 msgid "Loading…"
-msgstr ""
+msgstr "Բեռնում…"
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "Պանակը հասանելի չէ"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "Բացել տերմինալում"
 
 msgid "No visible items"
-msgstr ""
+msgstr "Տեսանելի տարրեր չկան"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
 msgstr "Նախադիտում"
 
 msgid "Contents"
-msgstr ""
+msgstr "Բովանդակություն"
 
 msgid "Reading…"
-msgstr ""
+msgstr "Կարդացում…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "Նվագարկել նախադիտումը"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "Այս մեդիան այստեղ հնարավոր չէ նվագարկել։"
 
 msgid "Copy Location"
-msgstr ""
+msgstr "Պատճենել տեղադրո"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "Բացիր ծնող պանակը"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "Թույլտվություններ"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "Ոչինչ հնարա"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "Որոնել ֆայլեր և հավելվածներ"
 
 msgid "Where to look"
-msgstr ""
+msgstr "Որտեղ փնտրել"
 
 msgid "Search scope"
-msgstr ""
+msgstr "Որոնման շրջանակ"
 
 msgid "Load More"
-msgstr ""
+msgstr "Ավելին բեռնել"
 
 msgid "Searching…"
-msgstr ""
+msgstr "Որոնում է…"
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "Այդ որոնումը չափազանց երկար է՝ ուղարկելու համար։"
 
 msgid "No matches"
-msgstr ""
+msgstr "Համապատասխանութ"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"Որոնումը չի ընթանում։ Սկսել uflinux-searchd, կամ դուրս գալ և նորից մուտք "
+"գործել։"
 
 msgid "Search took too long to answer. Try again."
 msgstr ""
+"Որոնումը չափազանց երկար ժամանակ պահանջեց պատասխանելու համար։ Փորձեք նորից։"
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "Ինդեքսը վերակառուցվում է։ Մի փո"
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"Միաժամանակ ցուցադրելու համար չափազանց շատ համապատասխանություններ կան։ "
+"Նեղացրեք որոնումը։"
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "Որոնման"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Ֆայլեր"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "Չեղարկել փոխանցումը"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "Փոխանցման արագությունը ժամանակի ընթացքում, ամենանորը՝ աջում"
 
 msgid "Name"
 msgstr "Անուն"
 
 msgid "Items left"
-msgstr ""
+msgstr "Մնացած տարրեր"
 
 msgid "Time left"
-msgstr ""
+msgstr "Մնացած ժամանակ"
 
 msgid "From"
-msgstr ""
+msgstr "Այստեղից"
 
 msgid "To"
-msgstr ""
+msgstr "Մինչև"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "Ավելի քիչ մանրամասներ"
 
 msgid "More Details"
-msgstr ""
+msgstr "Ավելի շատ մանրամասներ"
 
 msgid "Resume"
-msgstr ""
+msgstr "Ամփոփագիր"
 
 msgid "Pause"
-msgstr ""
+msgstr "Դադար"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "Փոխանցման արագություն"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "Չափման արագություն…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cավարտված"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancelled"
 msgstr "Չեղյալ է համառվել"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "Մասամբ ավարտված"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "Փո"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "Չեղարկում…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "Կանգնեցված է"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "Պատրաստում…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Դադար · {percent}% cավարտիր"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cավարտիր"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "Դադար · {written} գրված"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} առայժմ"
 
 msgid "File Operations"
-msgstr ""
+msgstr "Ֆայլերի գործողություններ"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Դադարեցնել բոլորը"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "Չեղարկել բոլորը"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "Ցուցադրել փոխանցման մանրամասները"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "Հետարկումը դադարեցվա"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "Դատարկ պանակ"
 
 msgid "Columns"
-msgstr ""
+msgstr "Սյունակնե"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "Վերականգնել ընտրվածը"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Դատարկել աղբը…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "Հիմնական ընտրացանկ"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "Չհաջողվեց սկսել այս հավաքածուի բեռնումը։"
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "Աղբը դատարկ է"
 
 msgid "No recent files"
-msgstr ""
+msgstr "Վերջին ֆայլեր չկան"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "Դեռ ոչինչ աստղանիշված չէ"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} հասանելի չէ"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "Չհաջողվեց բեռնել այս տեղը։ Սեղմեք F5՝ կրկին փորձելու համար։"
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "Վերականգնել այս տարրը Աղբարկղից մինչև դրա բացումը։"
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "Փոխարկել կ"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "Ցուցադրել բոլոր ներդիրները"
 
 msgid "Back"
-msgstr ""
+msgstr "Հետ"
 
 msgid "Forward"
-msgstr ""
+msgstr "Առաջ"
 
 msgid "Main menu"
-msgstr ""
+msgstr "Հիմնական ընտրացանկ"
 
 msgid "View and sort"
-msgstr ""
+msgstr "Դիտել և դասավորել"
 
 msgid "Search files"
-msgstr ""
+msgstr "Որոնել ֆայլեր"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "Հասցե"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "Զտել անունները այս պանակում"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
+msgstr "Համապատասխանություններ չկան։ Մաքրել որոնումը՝ բոլոր տարրերը ցու"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
 msgstr "Ստեղնաշարի ստեղների համադրություն"
 
 msgid "Undo"
-msgstr ""
+msgstr "Հետարկել"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "կողային վահանակ"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "Ավտոմատ նախադիտում"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Նոր պանակ"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "Ցուցադրել թաքնված ֆայլերը"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "Պատկերների նախադիտումներ"
 
 msgid "New window"
-msgstr ""
+msgstr "Նոր պատուհան"
 
 msgid "Size"
 msgstr "Չափսը"
@@ -561,118 +597,122 @@ msgid "Type"
 msgstr "Տեսակը"
 
 msgid "Date modified"
-msgstr ""
+msgstr "Փոփոխված ամսաթիվ"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "Հակադարձ կարգ"
 
 msgid "View"
-msgstr ""
+msgstr "Դիտել"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Դասավորել ըստ"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "Դիսկը դուրս է քաշվել։"
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "Դիսկի գործողությունը ձախողվեց։"
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "Տոմսատետրը մոնտաժված է"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "Տոմսատետրը կարելի է ապահով հանել"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "Անջատեք ժամկետանց համօգտագործ"
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
+msgstr "Չհաջողվեց պահպանել մուտքի նախընտրությ"
 
 msgid "Only local files and mounted shares can be dropped."
 msgstr ""
+"Միայն տեղական ֆայլերը և մոնտաժված համօգտագործվող ռեսուրսները կարող են "
+"հեռացվել։"
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "Չհաջողվեց կարդալ թողնված ֆայլերը։"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Էջանիշը հեռացվել է {name}-ի համար։"
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "Էջանիշավորված է {name}։"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Մշտապես ջնջե՞լ {count} տարրեր։"
+msgstr[1] "Մշտապես ջնջե՞լ {count} տարրեր։"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "Այս տարրերը հնարավոր չէ վերականգնել Աղբից։"
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Մշտապես ջնջել"
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "RAR արխիվներ ստեղծելու համար անհրաժեշտ է rar հրամանը։"
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "Այս պանակը հասանելի չէ։"
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "Չհաջ"
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "Ուղարկել Bluetooth-ի միջոցով…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "Ծնող պանակներ"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Մերժել"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "Նոր ներդիր (Ctrl+T)"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Manager"
 msgstr "Ֆայլի մենեջեր"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "Դիտել ֆայլեր, արխիվներ և ցանցային համօգտագործվող ռես"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "պանակ;կառավարիչ;ուսումնասիրել;սկավառակ;փաստաթուղթ;արխիվ;"
 
 msgid "New Window"
-msgstr ""
+msgstr "Նոր պատուհան"
 
 msgid "My Computer"
-msgstr ""
+msgstr "Իմ համակարգիչը"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "Միացել ցանցային համօգտագործվող ռեսուրսին"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"Մուտքագրեք ձեր տեղական հաշվի գաղտնաբառը՝ ցանցային համօգտագործվող ռեսուրսին "
+"միանալու համար։"
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "Անջատել կառավարվող ցանցային համօգտագործվող ռեսուրսը"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "Անջատե"
 
 msgid "Mount a local volume"
 msgstr ""
@@ -681,11 +721,142 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "Ապամոնտաժեք տեղական ծավալը ապահով կերպով"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "Ապամոնտաժեք տեղական ծավալը ապահով կերպով։"
 
 
 msgid "Rename"
 msgstr "Վերանվանում"
+
+
+msgid "Save"
+msgstr "Պահպանել"
+
+msgid "Enter Administrator Mode"
+msgstr "Մուտք գո"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Տարածք"
+
+msgid "Exit Administrator Mode"
+msgstr "Դուրս գալ Ադմինիստրատորի ռեժիմից"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Ադմինիստրատորի նույնականացումը չեղարկվել է կամ ձախողվել է։"
+
+msgid "Absolute path"
+msgstr "Բացարձակ ուղի"
+
+msgid "Parent Folder"
+msgstr "Հոր պանակ"
+
+msgid "Reload"
+msgstr "Վերաբեռնել"
+
+msgid "New File"
+msgstr "Նոր ֆայլ"
+
+msgid "Copy To…"
+msgstr "Պատճենել…"
+
+msgid "Move To…"
+msgstr "Տեղափոխել…"
+
+msgid "Save or cancel the current edit first."
+msgstr "Նախ պահպանեք կամ չեղարկեք ընթացիկ խմբագրումը։"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Ադմինիստրատորի միացումը փակվել է։ Դուրս գացեք և նորից փորձեք։"
+
+msgid "Select a file or folder first."
+msgstr "Նախ ընտրեք ֆայլ կամ պանակ։"
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Մշտապես ջնջե՞լ {path}-ը և դրա ողջ բովանդակությունը։"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Մուտքագրեք նպատակակետի ամբողջական ուղին՝ ներառյալ նոր անվանումը։"
+
+msgid "Invalid name or path"
+msgstr "Անվավեր անվանում կամ ուղի"
+
+msgid "Paired tab"
+msgstr "Զուգա"
+
+
+msgid "Administrator Mode"
+msgstr "Ադմինիստրատորի ռեժիմ"
+
+msgid "Exit"
+msgstr "Դուրս գալ"
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Ադմինիստրատորի"
+
+msgid "Working…"
+msgstr "Աշխատում է…"
+
+msgid "Could not complete the operation"
+msgstr "Չհաջողվեց ավարտել գործողությունը"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Նույնականացել՝ այս ներդիրում պաշտպանված ֆայ"
+
+
+msgid "Link Target"
+msgstr "Հղման թիրախ"
+
+msgid "New Shortcut"
+msgstr "Նոր դյուրանցում"
+
+msgid "Destination folder"
+msgstr "Նպատակակետի պանակ"
+
+msgid "File, folder or web address"
+msgstr "Ֆայլ, պանակ կամ վեբ հասցե"
+
+msgid "Could not create link."
+msgstr "Հնարավոր չեղավ հղում ստեղծել։"
+
+msgid "New Shortcut…"
+msgstr "Նոր դյուրանցում…"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Հղման թիրախը հասանելի չէ կամ անվավեր է։"
+
+msgid "Paste as Link"
+msgstr "Տեղադրիր որպես հղում"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Աշխատասեղանի պանակը հասանելի չէ։"
+
+msgid "Open Target Location"
+msgstr "Բացիր թիրախի տեղորոշումը"
+
+msgid "Create Symbolic Link"
+msgstr "Ստեղծել սիմվոլիկ հղում"
+
+msgid "Create Desktop Shortcut"
+msgstr "Ստեղծել աշխատասեղանի դյուրանցում"
+
+msgid "Show file extensions"
+msgstr "Ցուցադրել ֆայլերի ընդլայնումները"
+
+msgid "File previews"
+msgstr "Ֆայլերի նախադիտում"
+
+msgid "Icon size"
+msgstr "Պատկերակների չափը"
+
+msgid "Zoom out"
+msgstr "Փոքրացնել"
+
+msgid "Zoom in"
+msgstr "Մեծացնել"
+
+msgid "Reset zoom"
+msgstr "Վերականգնել մասշտաբը"

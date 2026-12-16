@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — naviga per files, archivos e compartimentos rete\n"
+"\n"
+"Uso:\n"
+"  uflinux-files [PATH|URL ...]          aperia un fenestra, un tabula per loco\n"
+"  uflinux-files --sweep-mounts          purga montos mortos e files restantes\n"
+"  uflinux-files --connect-at-login      monta los compartimentos marcatos connectar al login\n"
+"  uflinux-files --desktop-icons         desegna la scrivania, si nullo scarto la desegna\n"
+"  uflinux-files --version\n"
+"\n"
+"Optiones pro --sweep-mounts:\n"
+"  --idle-after SECONDS   anke separa compartimenti non usatos per almenu tantum tempus\n"
+"  --json                 reporta quod factum est ut unum objectum JSON\n"
+"\n"
+"Optiones pro --connect-at-login:\n"
+"  --json                 reporta quod fuit tentatum ut unum objectum JSON\n"
+"\n"
+"Alia optiones:\n"
+"  --new-window           aper unum novum fenestrum pro loco de focari in uno aperto\n"
+"  -h, --help             monstra hoc textum\n"
+"  --version              stampa la versione\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "La bus de sessione de escritorio non est dispunibila. Entra denovo."
@@ -679,7 +699,7 @@ msgid "Browse files, archives and network shares"
 msgstr "Navega per ficheros, archivos e compartimentos rete"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "foldero;administratore;esplorare;disco;documento;archivio;"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Window"
@@ -786,3 +806,62 @@ msgstr "Nomo o via invalida"
 
 msgid "Paired tab"
 msgstr "Tabulacion apparia"
+
+
+msgid "Destination folder"
+msgstr "Cartulario de destinatione"
+
+msgid "New Shortcut"
+msgstr "Nova scorciatoia"
+
+msgid "Link Target"
+msgstr "Celo de ligamento"
+
+msgid "New Shortcut…"
+msgstr "Nova scorciatoia…"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volume"
+
+msgid "Paste as Link"
+msgstr "Incolla como ligamento"
+
+msgid "Open Target Location"
+msgstr "Locus de Target Apertus"
+
+msgid "Could not create link."
+msgstr "Non potuit creari ligamento."
+
+msgid "File, folder or web address"
+msgstr "Archivo, carpeta o adresso web"
+
+msgid "The Desktop folder is unavailable."
+msgstr "La cartella Desktop non est disponibile."
+
+msgid "Create Symbolic Link"
+msgstr "Crea ligamento simbolicus"
+
+msgid "Create Desktop Shortcut"
+msgstr "Crea atajo de scrinio"
+
+msgid "The link target is unavailable or invalid."
+msgstr "La meta de ligamento non est disponibila vel invalida."
+
+msgid "Show file extensions"
+msgstr "Monstrar extensiones de file"
+
+msgid "File previews"
+msgstr "Previsualisationes de files"
+
+msgid "Icon size"
+msgstr "Dimension del icones"
+
+msgid "Zoom out"
+msgstr "Reducer"
+
+msgid "Zoom in"
+msgstr "Aggrandir"
+
+msgid "Reset zoom"
+msgstr "Restablir le zoom"

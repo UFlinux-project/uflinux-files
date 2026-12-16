@@ -38,6 +38,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — прегледај датотеке, архиве и мрежне ресурсе\n"
+"\n"
+"Употреба:\n"
+"  uflinux-files [PATH|URL ...]          отвори прозор, један таб по локацији\n"
+"  uflinux-files --sweep-mounts          очисти неактивне маунте и преостале датотеке\n"
+"  uflinux-files --connect-at-login      маунтирај ресурсе означене „повежи приликом пријављивања“\n"
+"  uflinux-files --desktop-icons         цртај радну површину, ако је не црта шел\n"
+"  uflinux-files --version\n"
+"\n"
+"Опције за --sweep-mounts:\n"
+"  --idle-after SECONDS   такође одвоји дељене ресурсе који се најмање оволико времена не користе\n"
+"  --json                 извести шта је урађено као један JSON објекат\n"
+"\n"
+"Опције за --connect-at-login:\n"
+"  --json                 извести шта је покушано као један JSON објекат\n"
+"\n"
+"Друге опције:\n"
+"  --new-window           отворити нови прозор уместо фокусирања већ отвореног\n"
+"  -h, --help             приказати овај текст\n"
+"  --version              исписати верзију\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr ""
@@ -716,3 +736,58 @@ msgstr ""
 
 msgid "Safely unmount a local volume."
 msgstr ""
+
+
+msgid "Create Symbolic Link"
+msgstr "Креирај симболички линк"
+
+msgid "Create Desktop Shortcut"
+msgstr "Креирај пречицу на радној површини"
+
+msgid "Destination folder"
+msgstr "Фолдер одредишта"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Фолдер Радна површина није доступан."
+
+msgid "New Shortcut…"
+msgstr "Нови пречица…"
+
+msgid "Paste as Link"
+msgstr "Лепи као везу"
+
+msgid "Open Target Location"
+msgstr "Отвори циљну локацију"
+
+msgid "Link Target"
+msgstr "Циљ везе"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Циљ везе није доступан или је неважећи."
+
+msgid "Could not create link."
+msgstr "Није било могуће креирати везу."
+
+msgid "New Shortcut"
+msgstr "Нова пречица"
+
+msgid "File, folder or web address"
+msgstr "Датотека, фолдер или веб адреса"
+
+msgid "Show file extensions"
+msgstr "Прикажи наставке датотека"
+
+msgid "File previews"
+msgstr "Прегледи датотека"
+
+msgid "Icon size"
+msgstr "Величина иконица"
+
+msgid "Zoom out"
+msgstr "Умањи"
+
+msgid "Zoom in"
+msgstr "Увећај"
+
+msgid "Reset zoom"
+msgstr "Врати увећање"

@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — explorar fichiers, arxius e particions de rete\n"
+"\n"
+"Utilizacion:\n"
+"  uflinux-files [PATH|URL ...]          obrir una finestra, una pestaña per ubicació\n"
+"  uflinux-files --sweep-mounts          netejar muntatges morts e fichiers restants\n"
+"  uflinux-files --connect-at-login      muntar las particions marcatas connectar al login\n"
+"  uflinux-files --desktop-icons         dibuïs l'escriptori, si cap shell non lo dibuixa\n"
+"  uflinux-files --version\n"
+"\n"
+"Opcions per --sweep-mounts:\n"
+"  --idle-after SECONDS   deconnecta tanben las comparticions que no son utilizadas durant almenys aquest temps\n"
+"  --json                 reporta què s'ha fet com un sol objecte JSON\n"
+"\n"
+"Opcions per --connect-at-login:\n"
+"  --json                 reportar lo que s'ha intentat com un sol objecte JSON\n"
+"\n"
+"Altres opcions:\n"
+"  --new-window           obrir una nova finestra en lloc de centrar-ne una oberta\n"
+"  -h, --help             mostrar aquest text\n"
+"  --version              imprimir la versió\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "El bus de sessió de bureau non está disponible. Connecta't de nou."
@@ -802,3 +822,58 @@ msgstr "Onglet en parella"
 
 msgid "Authenticate to manage protected files in this tab."
 msgstr "Autenticar-se per gestionar fichiers protegits en aquest onglet."
+
+
+msgid "New Shortcut"
+msgstr "Nouvel atajo"
+
+msgid "Destination folder"
+msgstr "Dossier de destinació"
+
+msgid "Create Symbolic Link"
+msgstr "Crear liga simbòlica"
+
+msgid "New Shortcut…"
+msgstr "Nouva raccourci…"
+
+msgid "Link Target"
+msgstr "Destinació del lencet"
+
+msgid "The Desktop folder is unavailable."
+msgstr "La carpeta Desktop non está disponible."
+
+msgid "Paste as Link"
+msgstr "Enganhar com copiar-enganhar"
+
+msgid "Open Target Location"
+msgstr "Ubicació de l'objectiu obert"
+
+msgid "File, folder or web address"
+msgstr "Fichier, carpeta o adreça web"
+
+msgid "Could not create link."
+msgstr "Non s'è pogut crear el lenc."
+
+msgid "Create Desktop Shortcut"
+msgstr "Crear atajo de escritori"
+
+msgid "The link target is unavailable or invalid."
+msgstr "L'objectiu de l'enllaç non està disponible o non és valid."
+
+msgid "Show file extensions"
+msgstr "Mostrar las extensions de fichièrs"
+
+msgid "File previews"
+msgstr "Apercebuts dels fichièrs"
+
+msgid "Icon size"
+msgstr "Talha de las icònas"
+
+msgid "Zoom out"
+msgstr "Alunhar"
+
+msgid "Zoom in"
+msgstr "Aprochar"
+
+msgid "Reset zoom"
+msgstr "Reïnicializar lo zoom"

@@ -83,7 +83,7 @@ struct Pane {
     pointer_moved: Cell<bool>,
     /// The listing as read, before re-sorting. Kept so that changing the sort
     /// order costs no disk access.
-    entries: RefCell<Vec<Entry>>,
+    entries: RefCell<Vec<Row>>,
     /// The request this pane expects. Path equality alone cannot distinguish an
     /// old read from a later visit to the same folder.
     waiting: RefCell<Option<ReadId>>,
@@ -101,7 +101,7 @@ struct Inner {
     /// Every pane draws its icons at the same size, so the cell the factories
     /// read is shared rather than built per pane: a size that only one column
     /// knew about could not be changed by anything that changes the others.
-    icon_size: Rc<Cell<i32>>,
+    icon_size: Rc<super::view::IconCells>,
     /// Previews for the rows of every pane. Shared with the view, which is the
     /// same rows in a different presentation.
     thumbs: Pipeline,
@@ -145,7 +145,7 @@ impl Columns {
             readers,
             key: RefCell::new(key),
             show_hidden: Cell::new(show_hidden),
-            icon_size: Rc::new(Cell::new(20)),
+            icon_size: Rc::new(super::view::IconCells::new(20)),
             thumbs,
             handle: RefCell::new(None),
             active: Cell::new(0),
@@ -312,8 +312,15 @@ impl Columns {
         let Some(pane) = self.pane_for(location) else {
             return;
         };
-        *pane.entries.borrow_mut() = entries.to_vec();
-        paint(&pane, entries);
+        cache_rows(&pane, Row::rows(entries.to_vec()));
+    }
+
+    /// The grid and columns have independent selections, but can share
+    /// immutable rows when switching modes in the same folder.
+    pub(super) fn share_leaf(&self, location: &Location, view: &super::view::View) {
+        if let Some(pane) = self.pane_for(location) {
+            cache_rows(&pane, view.rows());
+        }
     }
 
     /// Re-order the rows already on screen, from the cached listing. The cache
@@ -323,18 +330,22 @@ impl Columns {
     pub fn resort(&self, key: SortKey) {
         *self.inner.key.borrow_mut() = key;
         for pane in self.inner.panes.borrow().iter() {
-            let mut entries = pane.entries.borrow_mut();
+            let mut entries: Vec<_> = pane.entries.borrow().iter().map(Row::entry).collect();
             sort_entries(&mut entries, key);
-            paint(pane, &entries);
+            cache_rows(pane, Row::rows(entries));
         }
         // The selected position survives a re-sort, so the row under the keyboard
         // is usually a different file afterwards.
         fire_selection(&self.inner);
     }
 
-    /// Show or hide dotfiles. Every cached listing was read under the old rule,
-    /// so the whole chain is dropped rather than re-read here: the window
-    /// navigates straight after this, which rebuilds the chain and reads it.
+    pub(super) fn set_icon_size(&self, size: i32) {
+        if self.inner.icon_size.size.replace(size) != size {
+            self.rebind();
+        }
+    }
+
+    /// Changing dotfile visibility invalidates every cached listing.
     pub fn set_show_hidden(&self, show: bool) {
         if self.inner.show_hidden.replace(show) != show {
             self.forget();
@@ -353,15 +364,7 @@ impl Columns {
     /// to something a factory reads has to reach them here rather than through
     /// the view.
     pub fn rebind(&self) {
-        for pane in self.inner.panes.borrow().iter() {
-            let entries: Vec<_> = pane
-                .store
-                .iter::<Row>()
-                .filter_map(Result::ok)
-                .map(|row| row.entry())
-                .collect();
-            paint(pane, &entries);
-        }
+        self.inner.icon_size.refresh(&self.inner.thumbs);
     }
 
     /// Re-apply the star list to every pane's rows and draw them again. The
@@ -427,12 +430,7 @@ impl Columns {
                     return;
                 }
                 pane.waiting.borrow_mut().take();
-                // `clone_from` rather than an assignment: the previous listing is
-                // usually a few hundred entries of the same shape, and reusing
-                // its allocations is the difference between one allocation and
-                // one per row on a folder the user opens twice.
-                pane.entries.borrow_mut().clone_from(entries);
-                paint(&pane, entries);
+                cache_rows(&pane, Row::rows(entries.clone()));
                 fire_selection(&self.inner);
                 // Back to the top of a column that was replaced. Guarded,
                 // because `scroll_to` asserts on a position in an empty model
@@ -609,9 +607,11 @@ fn pane_press(
     selection: &gtk::MultiSelection,
 ) -> ContextHandler {
     let on_press = inner.contexts.handler();
+    let weak = Rc::downgrade(&inner);
     let store = store.clone();
     let selection = selection.clone();
     Rc::new(move |widget, mut target, x, y| {
+        let Some(inner) = weak.upgrade() else { return };
         if let Some(idx) = inner
             .panes
             .borrow()
@@ -774,23 +774,35 @@ fn start(inner: &Rc<Inner>, pane: &Pane) {
     if spawned.is_err() {
         // Out of threads. The pane says so rather than staying empty quietly.
         pane.waiting.borrow_mut().take();
-        pane.scroll.set_tooltip_text(Some(&crate::tr("Cannot start a reader.")));
+        pane.scroll
+            .set_tooltip_text(Some(&crate::tr("Cannot start a reader.")));
     }
 }
 
 /// Replace a pane's rows. The store is spliced whole rather than patched, which
 /// is one model change for GTK to react to instead of one per row.
 fn paint(pane: &Pane, entries: &[Entry]) {
+    paint_rows(pane, &Row::rows(entries.to_vec()));
+}
+
+fn cache_rows(pane: &Pane, rows: Vec<Row>) {
+    paint_rows(pane, &rows);
+    pane.entries.replace(rows);
+}
+
+fn paint_rows(pane: &Pane, rows: &[Row]) {
     let selected: std::collections::HashSet<_> = (0..pane.store.n_items())
         .filter(|position| pane.selection.is_selected(*position))
         .filter_map(|position| pane.store.item(position).and_downcast::<Row>())
         .map(|row| row.entry().location)
         .collect();
-    let rows = Row::rows(entries.to_vec());
-    pane.store.splice(0, pane.store.n_items(), &rows);
+    pane.store.splice(0, pane.store.n_items(), rows);
     pane.selection.unselect_all();
-    for (position, entry) in (0_u32..).zip(entries) {
-        if selected.contains(&entry.location) {
+    if selected.is_empty() {
+        return;
+    }
+    for (position, row) in (0_u32..).zip(rows) {
+        if row.with(|entry| selected.contains(&entry.location)) {
             pane.selection.select_item(position, false);
         }
     }
@@ -830,9 +842,12 @@ fn rebuild_track(inner: &Rc<Inner>, next: &[Rc<Pane>]) {
         drag.connect_drag_update(move |_, x, _| {
             scroll.set_width_request((width.get() + x as i32).clamp(160, 600))
         });
-        let tracked = inner.clone();
+        let weak = Rc::downgrade(inner);
         let scroll = pane.scroll.clone();
         drag.connect_drag_end(move |_, _, _| {
+            let Some(tracked) = weak.upgrade() else {
+                return;
+            };
             let widths = {
                 let mut widths = tracked.widths.borrow_mut();
                 if widths.len() <= index {
@@ -885,15 +900,20 @@ fn fire_selection(inner: &Rc<Inner>) {
 /// does not steal the arrow keys from a pane the user is reading.
 fn wire(pane: &Pane, inner: &Rc<Inner>) {
     let store = pane.store.clone();
-    let handlers = Rc::clone(inner);
+    let handlers = Rc::downgrade(inner);
     pane.list.connect_activate(move |_list, position| {
-        open(&handlers, &store, position);
+        if let Some(inner) = handlers.upgrade() {
+            open(&inner, &store, position);
+        }
     });
 
     let focus = gtk::EventControllerFocus::new();
-    let tracked = Rc::clone(inner);
+    let weak = Rc::downgrade(inner);
     let location = pane.location.clone();
     focus.connect_enter(move |_focus| {
+        let Some(tracked) = weak.upgrade() else {
+            return;
+        };
         tracked.active.set(
             tracked
                 .panes
@@ -909,9 +929,12 @@ fn wire(pane: &Pane, inner: &Rc<Inner>) {
     pane.list.add_controller(focus);
 
     // Track the pane whose selection changed before notifying window actions.
-    let tracked = Rc::clone(inner);
+    let weak = Rc::downgrade(inner);
     pane.selection
         .connect_selection_changed(move |selection, _, _| {
+            let Some(tracked) = weak.upgrade() else {
+                return;
+            };
             if !selection.selection().is_empty() {
                 let at = tracked
                     .panes
@@ -950,8 +973,11 @@ fn wire(pane: &Pane, inner: &Rc<Inner>) {
 fn install_keys(inner: &Rc<Inner>) {
     let keys = gtk::EventControllerKey::new();
     keys.set_propagation_phase(gtk::PropagationPhase::Capture);
-    let tracked = Rc::clone(inner);
+    let weak = Rc::downgrade(inner);
     keys.connect_key_pressed(move |_controller, key, _code, _modifiers| {
+        let Some(tracked) = weak.upgrade() else {
+            return Propagation::Proceed;
+        };
         let active = tracked.panes.borrow().get(tracked.active.get()).cloned();
         let Some(pane) = active else {
             return Propagation::Proceed;
@@ -1283,7 +1309,7 @@ mod tests {
                 .entries
                 .borrow()
                 .iter()
-                .map(|entry| entry.name.clone())
+                .map(Row::name)
                 .collect();
             assert_eq!(names, vec!["b", "a"]);
         });
@@ -1295,7 +1321,8 @@ mod tests {
             let columns = columns();
             columns.show_chain(&location("/home/u"));
             for index in 0..columns.pane_locations().len() {
-                *pane_at(index, &columns).entries.borrow_mut() = vec![file("a"), file("b")];
+                *pane_at(index, &columns).entries.borrow_mut() =
+                    Row::rows(vec![file("a"), file("b")]);
             }
             columns.set_filter(&location("/home/u"), &[file("a")]);
             assert_eq!(columns.pane_len(2), 1);

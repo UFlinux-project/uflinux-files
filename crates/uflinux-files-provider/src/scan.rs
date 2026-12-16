@@ -200,9 +200,40 @@ fn writable(dir: &gio::File) -> bool {
         .is_ok_and(|info| !info.boolean("filesystem::readonly"))
 }
 
+fn trash_full() -> bool {
+    ufm_core::paths::trash_roots().iter().any(|(root, _)| {
+        std::fs::read_dir(root.join("files")).is_ok_and(|mut dir| dir.next().is_some())
+    })
+}
+
 /// One entry, as the model describes it.
 fn describe(child: &gio::File, info: &gio::FileInfo, name: &str) -> Item {
-    let launcher = is_launcher(name);
+    let launcher = is_launcher(name) && info.file_type() == gio::FileType::Regular;
+    if launcher
+        && !info.is_symlink()
+        && let Some(path) = child.path()
+    {
+        match ufm_links::read(&path) {
+            Ok(Some(link)) => {
+                let mut item = Item::new(name, link.name, Kind::File);
+                item.link = true;
+                item.tooltip = Some(link.target.uri());
+                item.icon = match &link.target {
+                    ufm_links::Target::Trash if trash_full() => "user-trash-full",
+                    ufm_links::Target::Local(path) if !path.exists() => "image-missing",
+                    _ => link.target.icon(),
+                }
+                .into();
+                return item;
+            }
+            Err(_) => {
+                let mut item = Item::new(name, name, Kind::File);
+                item.icon = "image-missing".into();
+                return item;
+            }
+            Ok(None) => (),
+        }
+    }
     let parsed = launcher
         .then(|| gio::DesktopAppInfo::from_filename(child.path().unwrap_or_default()))
         .flatten();
@@ -223,6 +254,10 @@ fn describe(child: &gio::File, info: &gio::FileInfo, name: &str) -> Item {
             .and_then(icon_names)
             .unwrap_or_default(),
     };
+    item.link = info.is_symlink();
+    if item.link && info.file_type() == gio::FileType::SymbolicLink {
+        item.icon = "image-missing".into();
+    }
     item.tooltip = tooltip(info, parsed.as_ref());
     item
 }

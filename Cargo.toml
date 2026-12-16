@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
 members = [
+	"crates/ufm-links",
 	"crates/ufm-core",
 	"crates/ufm-vfs",
 	"crates/ufm-archive",
@@ -45,6 +46,7 @@ repository = "https://github.com/UFlinux-project/uflinux-files"
 authors = ["UFlinux contributors <noreply@example.invalid>"]
 
 [workspace.dependencies]
+ufm-links = { path = "crates/ufm-links" }
 ufm-core = { path = "crates/ufm-core" }
 ufm-vfs = { path = "crates/ufm-vfs" }
 ufm-archive = { path = "crates/ufm-archive" }

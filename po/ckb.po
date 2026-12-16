@@ -37,108 +37,135 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — پێداچوونەوە بە فایلەکان، ئەرشیفەکان و هاوبەشکردنەکانی تۆڕ\n"
+"\n"
+"بەکارهێنان:\n"
+"  uflinux-files [PATH|URL ...]          پەنجەرەیەک بکەرەوە، یەک تاب بۆ هەر شوێنێک\n"
+"  uflinux-files --sweep-mounts          پاککردنەوەی ماونتە مردووەکان و فایلە ماوەکان\n"
+"  uflinux-files --connect-at-login      ماونتکردنی ئەو هاوبەشکردنانەی کە لە کاتی چوونەژوورەوە بە نیشانەی connect نیشان دراون\n"
+"  uflinux-files --desktop-icons         ڕووکاری مێزەکاری وێنا بکە، ئەگەر هیچ شێلێک ئەوەی وێنا ناکات\n"
+"  uflinux-files --version\n"
+"\n"
+"هەڵبژاردنەکان بۆ --sweep-mounts:\n"
+"  --idle-after SECONDS   هەروەها ئەو هاوبەشییانە جیا بکەرەوە کە لانیکەم بۆ ئەم ماوەیە بەکارنەهێنراون\n"
+"  --json                 ئەوەی کراوە وەک یەک ئۆبجێکتی JSON ڕاپۆرت بکە\n"
+"\n"
+"هەڵبژاردنەکان بۆ --connect-at-login:\n"
+"  --json                 ئەوەی هەوڵدرا ڕاپۆرت بکە وەک یەک ئۆبجێکتی JSON\n"
+"\n"
+"هەڵبژاردنەکانی تر:\n"
+"  --new-window           پەنجەرەیەکی نوێ بکەرەوە لە جیاتی فۆکوسکردنی پەنجەرەیەکی کراوە\n"
+"  -h, --help             ئەم دەقە پیشان بدە\n"
+"  --version              وەشانەکە چاپ بکە\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
+msgstr "بەسی سێشنی دێسکتۆپ بەردەست نییە. دووبارە تۆماربکەرەوە."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
+"ئاژانتی پشتڕاستکردنەوەی دێسکتۆپ بەردەست نییە. سەرنج بدە کە UFlinux دێسکتۆپ "
+"کاردەکات و دووبارە هەوڵبدە."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
+msgstr "کردارێکی تری تۆڕ لە جێبەجێکردندایە. بەم زووانە دووبارە هەوڵبدە."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
-msgstr ""
+msgstr "{share} پێشتر مۆنت کراوە. سەرەتا لێی جیابکەرەوە."
 
 msgid "That share is not connected."
-msgstr ""
+msgstr "ئەو شێردارە بەستراو نییە."
 
 #, rust-format
 msgid "{share} is disconnected."
-msgstr ""
+msgstr "{share} جیابووەتەوە."
 
 #, rust-format
 msgid "{share} is still mounted because it is in use."
-msgstr ""
+msgstr "{share} هێشتا مۆنت کراوە چونکە بەکاردێت."
 
 msgid "That share is no longer listed."
-msgstr ""
+msgstr "ئەو شێردارە چیتر لیست نەکراوە."
 
 #, rust-format
 msgid "{share} was already connected."
-msgstr ""
+msgstr "{share} پێشتر بەسترابووەوە."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
+"{share} مۆنت کراوە بەڵام هیچ شتێک لەوێ وەڵام نادات، بۆیە سەرەتا پاکی "
+"بکەرەوە."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
-msgstr ""
+msgstr "{share} پێویستی بە وشەی نهێنییەکە هەیە کە هەرگیز لەبیر نەکراوەتەوە."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
+"{share} پێویستی بە پشتڕاستکردنەوەی دێسکتۆپ هەیە. لە تۆڕەوە دووبارە ببەستەوە."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
-msgstr ""
+msgstr "{share} هێشتا پەیوەستە. سەرەتا لێی جیابکەرەوە."
 
 msgid "The share is still mounted."
-msgstr ""
+msgstr "هاوبەشکردنەکە هێشتا مۆنت کراوە."
 
 #, rust-format
 msgid "{share} is no longer listed."
-msgstr ""
+msgstr "{share} چیتر لیست نەکراوە."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
+"ناتوانرێت فۆلدەری سێرڤەر بخوێنرێتەوە. ناونیشان، تۆماربوون و مۆڵەتەکان "
+"بپشکنە."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
-msgstr ""
+msgstr "{share} مۆنت کراوە بەڵام وەڵام ناداتەوە."
 
 #, rust-format
 msgid "{share} did not mount."
-msgstr ""
+msgstr "{share} مۆنت نەبوو."
 
 msgid "Could not prepare the server password."
-msgstr ""
+msgstr "نەتوانرا وشەی نهێنی سێرڤەر ئامادە بکرێت."
 
 msgid "A password is required."
-msgstr ""
+msgstr "پێویست بە وشەی نهێنییە."
 
 msgid "Unsupported authentication method."
-msgstr ""
+msgstr "شێوازی پشتڕاستکردنەوەی ناسپێردراو."
 
 #, rust-format
 msgid "{share} is connected."
-msgstr ""
+msgstr "{share} پەیوەستە."
 
 msgid "Could not read clipboard files."
-msgstr ""
+msgstr "نەتوانرا فایلەکانی کلیپبۆرد بخوێنرێنەوە."
 
 msgid "Cannot start a reader."
-msgstr ""
+msgstr "ناتوانرێت خوێنەرێک دەستپێبکرێت."
 
 msgid "Read-only"
 msgstr "تەنها خوێندنەوە"
 
 msgid "Format…"
-msgstr ""
+msgstr "فۆرمات…"
 
 msgid "Mount"
-msgstr ""
+msgstr "ماونت"
 
 msgid "Preferred Folders"
-msgstr ""
+msgstr "فۆلدەرە پەسەندکراوەکان"
 
 msgid "Connect to Server…"
-msgstr ""
+msgstr "ببەستەوە بە سێرڤەر…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network"
@@ -152,27 +179,28 @@ msgid "Disconnect"
 msgstr "بێ پەیوەندیە"
 
 msgid "Reconnect"
-msgstr ""
+msgstr "دووبارە پەیوەندیکردنەوە"
 
 msgid "Forget"
-msgstr ""
+msgstr "لەبیر بکە"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
+"فایلەکە لە فۆلدەرەکەدا جێگۆڕکێ بکە تەنها ئەگەر ئەوەی کۆپی دەکەیت نوێتر بێت."
 
 msgid "Server type"
-msgstr ""
+msgstr "جۆری سێرڤەر"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
 msgstr "تێپەڕەوشە"
 
 msgid "Use a secure connection"
-msgstr ""
+msgstr "پەیوەندییەکی ئارام بەکاربهێنە"
 
 msgid "Remember this password"
-msgstr ""
+msgstr "ئەم وشەی نهێنییە بپارێزە"
 
 msgid "Cancel"
 msgstr "هه‌ڵوه‌شاندنه‌وه‌"
@@ -187,12 +215,13 @@ msgstr "پەیوەندی گرتن بەڕاژەوە"
 
 msgid "Connecting… Enter your local account password when prompted."
 msgstr ""
+"پەیوەستبوون… کاتێک داوای لێکرا، وشەی نهێنیی هەژماری ناوخۆیی خۆت بنووسە."
 
 msgid "Connecting…"
-msgstr ""
+msgstr "پەیوەندیدان…"
 
 msgid "The connection worker stopped. Try again."
-msgstr ""
+msgstr "کارکەری پەیوەندی وەستا. دووبارە هەوڵبدە."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
@@ -209,42 +238,44 @@ msgid "Properties"
 msgstr "تایبەتمەندی"
 
 msgid "Could not open GNOME Disks."
-msgstr ""
+msgstr "نەتوانرا GNOME Disks بکرێتەوە."
 
 msgid "The drive changed or is no longer available."
-msgstr ""
+msgstr "درایڤەکە گۆڕاوە یان چیتر بەردەست نییە."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
+"ئەم درایڤە وزە لەگەڵ درایڤەکانی تر هاوبەش دەکات. ڤۆلیومەکانی بە جیا ئەنماونت"
+" بکە."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
+msgstr "ناتوانرێت ئەم درایڤە دەربهێنرێت. ڤۆلیومەکانی بە جیا ئەنماونت بکە."
 
 msgid "Could not unmount the volume."
-msgstr ""
+msgstr "نەتوانرا ڤۆلیومەکە ئەنماونت بکرێت."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
 msgstr "بیکەرەوە لەڕێگەی"
 
 msgid "No application is registered for this file."
-msgstr ""
+msgstr "هیچ ئەپلیکەیشنێک بۆ ئەم فایلە تۆمار نەکراوە."
 
 msgid "Nothing to paste."
-msgstr ""
+msgstr "هیچ شتێک نییە بۆ لکاندن."
 
 msgid "A name is needed."
-msgstr ""
+msgstr "پێویست بە ناوێکە."
 
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} توخم"
+msgstr[1] "{count} توخمەکان"
 
 msgid "Reconnect…"
-msgstr ""
+msgstr "دووبارە پەیوەندی بکە…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File name"
@@ -255,25 +286,25 @@ msgid "_Cancel"
 msgstr "_پاشگەزبوونەوە"
 
 msgid "Folder location"
-msgstr ""
+msgstr "شوێنی فۆلدەر"
 
 msgid "Search this folder"
-msgstr ""
+msgstr "لەم فۆلدەرەدا بگەڕێ"
 
 msgid "View and Sort"
-msgstr ""
+msgstr "ببینە و ڕیزبەندی بکە"
 
 msgid "File _name"
-msgstr ""
+msgstr "فایل _name"
 
 msgid "File type"
-msgstr ""
+msgstr "جۆری فایل"
 
 msgid "Options"
 msgstr "هەڵبژاردنەکان"
 
 msgid "Choose a different file name or folder"
-msgstr ""
+msgstr "ناوی فایل یان پۆشەرێکی جیاواز هەڵبژێرە"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Folder name"
@@ -284,30 +315,30 @@ msgid "Create"
 msgstr "دروستکردن"
 
 msgid "Could not create the folder"
-msgstr ""
+msgstr "نەتوانرا پۆشەرەکە دروست بکرێت"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "جێگرتنەوە"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr ""
+msgstr "ڕێڕەوێکی مطلق یان URIی فایلی ناوخۆیی داخڵ بکە"
 
 msgid "Choose a local folder or a connected drive"
-msgstr ""
+msgstr "پۆشەرێکی ناوخۆیی یان درایڤێکی پەیوەست هەڵبژێرە"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Loading…"
 msgstr "باردەکرێت..."
 
 msgid "Folder unavailable"
-msgstr ""
+msgstr "پۆشەر بەردەست نییە"
 
 msgid "Open in Terminal"
-msgstr ""
+msgstr "لە تێرمیناڵدا بکەرەوە"
 
 msgid "No visible items"
-msgstr ""
+msgstr "هیچ توخمێکی دیار نییە"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -318,83 +349,86 @@ msgid "Contents"
 msgstr "ناوەڕۆک"
 
 msgid "Reading…"
-msgstr ""
+msgstr "خوێندنەوە…"
 
 msgid "Play preview"
-msgstr ""
+msgstr "پێشبینین پەخش بکە"
 
 msgid "This media cannot be played here."
-msgstr ""
+msgstr "ئەم میدیایە ناتوانرێت لێرە پەخش بکرێت."
 
 msgid "Copy Location"
-msgstr ""
+msgstr "شوێن کۆپی بکە"
 
 msgid "Open Parent Folder"
-msgstr ""
+msgstr "فۆلدەری باوک بکەرەوە"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
 msgstr "دەسەڵاتەکان"
 
 msgid "Nothing could be read"
-msgstr ""
+msgstr "هیچ شتێک نەتوانرا بخوێنرێتەوە"
 
 msgid "Search files and apps"
-msgstr ""
+msgstr "فایل و ئەپەکان بگەڕێ"
 
 msgid "Where to look"
-msgstr ""
+msgstr "لە کوێ بگەڕێیت"
 
 msgid "Search scope"
-msgstr ""
+msgstr "مەودای گەڕان"
 
 msgid "Load More"
-msgstr ""
+msgstr "زیاتر باربکەرەوە"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Searching…"
 msgstr "گەڕان..."
 
 msgid "That search is too long to send."
-msgstr ""
+msgstr "ئەو گەڕانە زۆر درێژە بۆ ناردن."
 
 msgid "No matches"
 msgstr "هیچ هاوکێشەیەک نییە"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
+"گەڕانەکە کار ناکات. دەست پێبکە uflinux-searchd، یان لۆگ ئاوت بکە و دووبارە "
+"لۆگ ئین بکە."
 
 msgid "Search took too long to answer. Try again."
-msgstr ""
+msgstr "گەڕانەکە زۆر کاتی خایاند بۆ وەڵامدانەوە. دووبارە هەوڵبدە."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
+msgstr "ئیندێکسەکە دووبارە دروست دەکرێتەوە. کەمێک دواتر دووبارە هەوڵبدە."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
+"زۆر زۆر ئەنجام هەیە بۆ پیشاندان لە یەک کاتدا. مەودای گەڕان تەسک بکەرەوە."
 
 msgid "The search index rejected this query."
-msgstr ""
+msgstr "ئیندێکسی گەڕان ئەم پرسیارەی ڕەتکردەوە."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "پەڕگەکان"
 
 msgid "Cancel transfer"
-msgstr ""
+msgstr "هەڵوەشاندنەوەی گواستنەوە"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
+msgstr "خێرایی گواستنەوە بەپێی کات، نوێترین لە لای ڕاست"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "ناو"
 
 msgid "Items left"
-msgstr ""
+msgstr "بڕی ئایتمە ماوەکان"
 
 msgid "Time left"
-msgstr ""
+msgstr "کاتی ماوە"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -405,119 +439,119 @@ msgid "To"
 msgstr "بۆ"
 
 msgid "Fewer Details"
-msgstr ""
+msgstr "وردەکاری کەمتر"
 
 msgid "More Details"
-msgstr ""
+msgstr "وردەکاری زیاتر"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Resume"
 msgstr "بەردەوامبوونەوە"
 
 msgid "Pause"
-msgstr ""
+msgstr "وەستان"
 
 msgid "Transfer speed"
-msgstr ""
+msgstr "خێرایی گواستنەوە"
 
 msgid "Measuring speed…"
-msgstr ""
+msgstr "پێوانەکردنی خێرایی…"
 
 msgid "100% complete"
-msgstr ""
+msgstr "100% cتەواو"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "هەڵوەشێنراوەتەوە"
 
 msgid "Partially completed"
-msgstr ""
+msgstr "بەشەکی تەواو"
 
 msgid "Transfer failed"
-msgstr ""
+msgstr "گواستنەوە شکستی هێنا"
 
 msgid "Cancelling…"
-msgstr ""
+msgstr "هەڵوەشاندنەوە…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Paused"
 msgstr "ڕاگیرا"
 
 msgid "Preparing…"
-msgstr ""
+msgstr "ئامادەکردن…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "وەستاو · {percent}% cتەواو"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% cتەواو"
 
 #, rust-format
 msgid "Paused · {written} written"
-msgstr ""
+msgstr "وەستاو · {written} نووسراو"
 
 #, rust-format
 msgid "{written} so far"
-msgstr ""
+msgstr "{written} تا ئێستا"
 
 msgid "File Operations"
-msgstr ""
+msgstr "کردارەکانی فایل"
 
 msgid "Pause All"
-msgstr ""
+msgstr "هەمووی وەستێنە"
 
 msgid "Cancel All"
-msgstr ""
+msgstr "هەمووی هەڵوەشێنەوە"
 
 msgid "Show transfer details"
-msgstr ""
+msgstr "وردەکارییەکانی گواستنەوە پیشان بدە"
 
 msgid "Undoing stopped"
-msgstr ""
+msgstr "پاشگەزبوونەوە وەستاوە"
 
 msgid "Empty folder"
-msgstr ""
+msgstr "فۆلدەری بەتاڵ"
 
 msgid "Columns"
-msgstr ""
+msgstr "ستوونەکان"
 
 msgid "Restore Selected"
-msgstr ""
+msgstr "ئەوەی هەڵبژێردراوە گەڕێنەوە"
 
 msgid "Empty Trash…"
-msgstr ""
+msgstr "سەبەتە بەتاڵ بکە…"
 
 msgid "Main Menu"
-msgstr ""
+msgstr "مێنیوی سەرەکی"
 
 msgid "Could not start loading this collection."
-msgstr ""
+msgstr "نەتوانرا ئەم کۆکراوەیە باربکرێت."
 
 msgid "Trash is empty"
-msgstr ""
+msgstr "سەبەتە بەتاڵە"
 
 msgid "No recent files"
-msgstr ""
+msgstr "هیچ فایلێکی نوێ نییە"
 
 msgid "Nothing starred yet"
-msgstr ""
+msgstr "هێشتا هیچ شتێک بە ئەستێرە نیشانە نەکراوە"
 
 #, rust-format
 msgid "{available} · {unavailable} unavailable"
-msgstr ""
+msgstr "{available} · {unavailable} بەردەست نییە"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
+msgstr "نەتوانرا ئەم شوێنە باربکرێت. F5 دابگرە بۆ هەوڵێکی دووبارە."
 
 msgid "Restore this item from Trash before opening it."
-msgstr ""
+msgstr "ئەم توخمە لە سەبەتەوە گەڕێنەوە پێش کردنەوەی."
 
 msgid "Toggle Sidebar (F9)"
-msgstr ""
+msgstr "لایەنی لاتەنیشت کارپێبکە (F9)"
 
 msgid "Show All Tabs"
-msgstr ""
+msgstr "هەموو تابەکان پیشان بدە"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
@@ -528,23 +562,25 @@ msgid "Forward"
 msgstr "بڕۆ پێشەوە"
 
 msgid "Main menu"
-msgstr ""
+msgstr "مێنیوی سەرەکی"
 
 msgid "View and sort"
-msgstr ""
+msgstr "بینین و ڕیزکردن"
 
 msgid "Search files"
-msgstr ""
+msgstr "گەڕان لە فایلەکاندا"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Address"
 msgstr "ناونیشان"
 
 msgid "Filter names in this folder"
-msgstr ""
+msgstr "ناوەکان لەم فۆلدەرەدا فلتەر بکە"
 
 msgid "No matches. Clear the search to show all items."
 msgstr ""
+"هیچ دەستکەوتێک نییە. گەڕانەکە پاک بکەرەوە بۆ ئەوەی هەموو توخمەکان پیشان "
+"بدرێن."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -555,23 +591,23 @@ msgid "Undo"
 msgstr "گەڕانەوە"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "لایەنی لاتەنیشت"
 
 msgid "Automatic Preview"
-msgstr ""
+msgstr "پێشبینینی خۆکار"
 
 # Matched against installed GNOME translation catalogs.
 msgid "New Folder"
 msgstr "بوخچەی نوێ"
 
 msgid "Show hidden files"
-msgstr ""
+msgstr "فایلە شاراوەکان پیشان بدە"
 
 msgid "Picture previews"
-msgstr ""
+msgstr "پێشبینینی وێنەکان"
 
 msgid "New window"
-msgstr ""
+msgstr "پەنجەرەی نوێ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Size"
@@ -582,117 +618,119 @@ msgid "Type"
 msgstr "جۆر"
 
 msgid "Date modified"
-msgstr ""
+msgstr "بەرواری دەستکاریکردن"
 
 msgid "Reverse order"
-msgstr ""
+msgstr "ڕیزبەندی پێچەوانە"
 
 msgid "View"
-msgstr ""
+msgstr "بینین"
 
 msgid "Sort By"
-msgstr ""
+msgstr "پۆلێنکردن بەپێی"
 
 msgid "This volume cannot be opened."
 msgstr ""
 
 msgid "Drive ejected."
-msgstr ""
+msgstr "درایڤ دەرهێنرا."
 
 msgid "Drive operation failed."
-msgstr ""
+msgstr "کارکردنی درایڤ شکستی هێنا."
 
 msgid "The mount point is in use."
 msgstr ""
 
 msgid "Volume mounted"
-msgstr ""
+msgstr "ڤۆلیوم مۆنت کراوە"
 
 msgid "Volume safe to remove"
-msgstr ""
+msgstr "ڤۆلیوم بەسەلامەتی دەتوانرێت لاببرێت"
 
 msgid "Could not change the volume mount"
 msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
+msgstr "پێش دووبارە پەیوەستکردنەوە، شەیری کۆن جیا بکەرەوە."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
+"نەتوانرا هەڵبژاردەی چوونەژوورەوە پاشەکەوت بکرێت. دواتر کەمێک هەوڵێکی تر بدە."
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
+msgstr "تەنها فایلە ناوخۆییەکان و شەیرە مۆنتکراوەکان دەتوانرێن فڕێ بدرێن."
 
 msgid "Could not read the dropped files."
-msgstr ""
+msgstr "نەتوانرا فایلە فڕێدراوەکان بخوێنرێنەوە."
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "بوکمارک بۆ {name} لابرا."
 
 #, rust-format
 msgid "Bookmarked {name}"
-msgstr ""
+msgstr "{name} وەک بوکمارک تۆمارکرا."
 
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "بە شێوەی هەمیشەیی {count} تایبەتمەندی سڕە؟"
+msgstr[1] "بە شێوەی هەمیشەیی {count} تایبەتمەندی سڕە؟"
 
 msgid "These items cannot be recovered from Trash."
-msgstr ""
+msgstr "ئەم توخمانە ناتوانرێن لە سەبەتەی فڕێدراوەکانەوە بگەڕێنرێنەوە."
 
 msgid "Delete Permanently"
-msgstr ""
+msgstr "بە شێوەی هەمیشەیی سڕە."
 
 msgid "The rar command is required to create RAR archives."
-msgstr ""
+msgstr "فەرمانی rar پێویستە بۆ دروستکردنی ئەرشیفەکانی RAR."
 
 msgid "This folder is unavailable."
-msgstr ""
+msgstr "ئەم فۆلدەرە بەردەست نییە."
 
 msgid "Could not open Terminal."
-msgstr ""
+msgstr "نەتوانرا تێرمیناڵ بکرێتەوە."
 
 msgid "Send via Bluetooth…"
-msgstr ""
+msgstr "بنێرە لە ڕێگەی Bluetooth…"
 
 msgid "Parent folders"
-msgstr ""
+msgstr "فۆلدەرە باوەکان"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "ڕەتکردنەوە"
 
 msgid "New Tab (Ctrl+T)"
-msgstr ""
+msgstr "تابی نوێ (Ctrl+T)"
 
 msgid "File Manager"
-msgstr ""
+msgstr "بەڕێوەبەری فایل"
 
 msgid "Browse files, archives and network shares"
-msgstr ""
+msgstr "گەڕان لە فایلەکان، ئەرشیفەکان و هاوبەشکردنەکانی تۆڕدا"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "فۆلدەر؛بەڕێوەبەر؛گەڕان؛دیسک؛بەڵگەنامە؛ئەرشیف؛;"
 
 msgid "New Window"
 msgstr "پەنجەریەکی نوێ"
 
 msgid "My Computer"
-msgstr ""
+msgstr "کۆمپیوتەری من"
 
 msgid "Connect to a network share"
-msgstr ""
+msgstr "پەیوەندی بە هاوبەشکردنێکی تۆڕەوە بکە"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
+"وشەی نهێنی هەژماری ناوخۆیی خۆت بنووسە بۆ پەیوەستبوون بە هاوبەشکردنی تۆڕ."
 
 msgid "Disconnect a managed network share"
-msgstr ""
+msgstr "جیابکەرەوە لە هاوبەشکردنی تۆڕی بەڕێوەبردراو"
 
 msgid "Disconnect a managed network share."
-msgstr ""
+msgstr "جیابکەرەوە لە هاوبەشکردنی تۆڕی بەڕێوەبردراو."
 
 msgid "Mount a local volume"
 msgstr ""
@@ -701,11 +739,141 @@ msgid "Mount a local volume."
 msgstr ""
 
 msgid "Safely unmount a local volume"
-msgstr ""
+msgstr "بە سەلامەتی ڤۆلیومێکی ناوخۆیی ئەنماونت بکە"
 
 msgid "Safely unmount a local volume."
-msgstr ""
+msgstr "بە سەلامەتی ڤۆلیومێکی ناوخۆیی"
 
 
 msgid "Rename"
 msgstr "ناولێنان"
+
+
+msgid "Save"
+msgstr "پاشەکەوتکردن"
+
+msgid "Enter Administrator Mode"
+msgstr "بچە ناو دۆخی بەڕێوەبەر"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} قەبارە"
+
+msgid "Administrator Mode"
+msgstr "دۆخی بەڕێوەبەر"
+
+msgid "Exit"
+msgstr "دەرچوون"
+
+msgid "Exit Administrator Mode"
+msgstr "دەرچوون لە دۆخی بەڕێوەبەر"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "پشتڕاستکردنەوەی بەڕێوەبەر هەڵوەشێنرایەوە یان شکستی هێنا."
+
+msgid "Absolute path"
+msgstr "ڕێڕەوی مطلق"
+
+msgid "Parent Folder"
+msgstr "فۆلدەری باوەڕ"
+
+msgid "Reload"
+msgstr "دووبارە بارکردنەوە"
+
+msgid "New File"
+msgstr "فایلی نوێ"
+
+msgid "Copy To…"
+msgstr "کۆپیکردن بۆ…"
+
+msgid "Move To…"
+msgstr "گواستنەوە بۆ…"
+
+msgid "Save or cancel the current edit first."
+msgstr "سەرەتا دەستکاریی ئێستا پاشەکەوت بکە یان هەڵوەشێنەوە."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "دۆخی بەڕێوەبەر تەنها فۆلدەرە ناوخۆییەکان پشتگیری دەکات."
+
+msgid "Working…"
+msgstr "کاردەکات…"
+
+msgid "Could not complete the operation"
+msgstr "نەتوانرا کردارەکە تەواو بکرێت."
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "پشتڕاستکردنەوە بکە بۆ بەڕێوەبردنی فایلە پارێزراوەکان لەم تابەدا."
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "پەیوەندی بەڕێوەبەر داخرا. دەربچە و دووبارە هەوڵبدە."
+
+msgid "Select a file or folder first."
+msgstr "سەرەتا فایل یان فۆلدەرێک هەڵبژێرە."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} و هەموو ناوەڕۆکەکەی بە شێوەی هەمیشەیی سڕینەوە؟"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "ڕێڕەوی تەواوی شوێنی مەبەست بنووسە، لەگەڵ ناوی نوێ."
+
+msgid "Invalid name or path"
+msgstr "ناو یان ڕێڕەوی نادروست"
+
+msgid "Paired tab"
+msgstr "تابی جووتکراو"
+
+
+msgid "Link Target"
+msgstr "ئامانجی بەستەر"
+
+msgid "New Shortcut"
+msgstr "شۆرتکاتی نوێ"
+
+msgid "New Shortcut…"
+msgstr "شۆرتکاتی نوێ…"
+
+msgid "Open Target Location"
+msgstr "شوێنی ئامانجی کراوە"
+
+msgid "Create Symbolic Link"
+msgstr "بەستەری هێمایی دروست بکە"
+
+msgid "Paste as Link"
+msgstr "وەک بەستەر لکێنەرەوە"
+
+msgid "Destination folder"
+msgstr "فۆلدەری شوێنی مەبەست"
+
+msgid "Could not create link."
+msgstr "نەتوانرا بەستەر دروست بکرێت."
+
+msgid "File, folder or web address"
+msgstr "فایل، فۆڵدەر یان ناونیشانی وێب"
+
+msgid "The Desktop folder is unavailable."
+msgstr "فۆڵدەری دێسکتۆپ بەردەست نییە."
+
+msgid "The link target is unavailable or invalid."
+msgstr "ئامانجی بەستەر بەردەست نییە یان نادروستە."
+
+msgid "Create Desktop Shortcut"
+msgstr "کورتهڕێگای مێزی کار دروست بکە"
+
+msgid "Show file extensions"
+msgstr "پاشگرەکانی پەڕگە پیشان بدە"
+
+msgid "File previews"
+msgstr "پێشبینینی پەڕگەکان"
+
+msgid "Icon size"
+msgstr "قەبارەی ئایکۆن"
+
+msgid "Zoom out"
+msgstr "بچووککردنەوە"
+
+msgid "Zoom in"
+msgstr "گەورەکردن"
+
+msgid "Reset zoom"
+msgstr "گەڕاندنەوەی قەبارە"

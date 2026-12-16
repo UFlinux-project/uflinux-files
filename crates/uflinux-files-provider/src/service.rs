@@ -322,24 +322,20 @@ impl State {
 
 /// Everything about a model that a renderer would notice.
 ///
-/// Labels, icons and tooltips are left out on purpose: they come from the directory,
-/// and a rescan that found a changed label is not a reason to repaint a whole
-/// desktop. The generation is left out for the same reason — it is the thing being
-/// announced, not a thing to compare. A struct rather than a tuple because the three
-/// fields are not obvious from their types.
+/// Include icon and label changes even when layout stays fixed (e.g. empty Trash).
 #[derive(Debug, PartialEq, Eq)]
-struct Drawn {
-    monitors: Vec<Geometry>,
+struct Drawn<'a> {
+    monitors: &'a [Geometry],
     writable: bool,
-    cells: Vec<(String, Option<Cell>)>,
+    cells: &'a [ufm_desktop_ipc::Item],
 }
 
-impl Drawn {
-    fn of(model: &Model) -> Self {
+impl<'a> Drawn<'a> {
+    fn of(model: &'a Model) -> Self {
         Self {
-            monitors: model.monitors.clone(),
+            monitors: &model.monitors,
             writable: model.writable,
-            cells: model.items.iter().map(|i| (i.id.clone(), i.at)).collect(),
+            cells: &model.items,
         }
     }
 }
@@ -588,6 +584,11 @@ fn launch(path: &Path, kind: ufm_desktop_ipc::Kind) -> Result<(), String> {
             .launch(&[], gio::AppLaunchContext::NONE)
             .map_err(|e| format!("cannot start {}: {}", path.display(), e.message()));
     }
+    if path.is_symlink() || path.extension().is_some_and(|ext| ext == "desktop") {
+        return ufm_links::resolve(path)
+            .map_err(|e| e.to_string())?
+            .launch();
+    }
     open(path)
 }
 
@@ -808,6 +809,15 @@ impl Service {
     /// Read the desktop again, because the watcher said something changed.
     pub fn refresh(&self) {
         self.core.refresh();
+    }
+
+    pub fn shows_trash(&self) -> bool {
+        self.core
+            .state()
+            .model
+            .items
+            .iter()
+            .any(|item| item.link && item.tooltip.as_deref() == Some("trash://"))
     }
 
     /// The directory being served, for a log line.
@@ -1444,7 +1454,7 @@ mod tests {
     }
 
     #[test]
-    fn what_a_renderer_notices_excludes_what_a_rescan_cannot_see() {
+    fn renderer_notices_shortcut_label_and_icon_changes() {
         let mut left = Model::new(Path::new("/home/u/Desktop"));
         let mut right = Model::new(Path::new("/home/u/Desktop"));
         for (index, model) in [&mut left, &mut right].iter_mut().enumerate() {
@@ -1454,11 +1464,12 @@ mod tests {
         }
         left.generation = 4;
         right.generation = 9;
-        assert_eq!(
-            Drawn::of(&left),
-            Drawn::of(&right),
-            "a renamed label is not a reason to repaint a desktop"
-        );
+        assert_ne!(Drawn::of(&left), Drawn::of(&right));
+        right.items[0].name.clone_from(&left.items[0].name);
+        assert_eq!(Drawn::of(&left), Drawn::of(&right));
+        right.items[0].icon = "user-trash-full".into();
+        assert_ne!(Drawn::of(&left), Drawn::of(&right));
+        right.items[0].icon.clear();
         right.items[0].at = None;
         assert_ne!(Drawn::of(&left), Drawn::of(&right), "a moved icon is");
     }

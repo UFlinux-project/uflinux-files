@@ -38,6 +38,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — mag-browse ng mga file, archive, at network share\n"
+"\n"
+"Paggamit:\n"
+"  uflinux-files [PATH|URL ...]          buksan ang isang window, isang tab bawat lokasyon\n"
+"  uflinux-files --sweep-mounts          linisin ang mga patay na mount at mga natirang file\n"
+"  uflinux-files --connect-at-login      i-mount ang mga share na may markang connect sa pag-log in\n"
+"  uflinux-files --desktop-icons         iguhit ang desktop, kung walang shell na nagguhit nito\n"
+"  uflinux-files --version\n"
+"\n"
+"Mga opsyon para sa --sweep-mounts:\n"
+"  --idle-after SECONDS   ihiwalay din ang mga share na hindi ginagamit nang hindi bababa sa ganito katagal\n"
+"  --json                 iulat kung ano ang nagawa bilang isang JSON object\n"
+"\n"
+"Mga opsyon para sa --connect-at-login:\n"
+"  --json                 iulat ang sinubukan bilang isang JSON object\n"
+"\n"
+"Iba pang mga opsyon:\n"
+"  --new-window           magbukas ng bagong window sa halip na ituon ang isang bukas nang window\n"
+"  -h, --help             ipakita ang tekstong ito\n"
+"  --version              i-print ang bersyon\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Hindi available ang desktop session bus. Mag-log in muli."
@@ -136,7 +156,7 @@ msgid "Read-only"
 msgstr "Pagbasa lamang"
 
 msgid "Format…"
-msgstr ""
+msgstr "Format…"
 
 msgid "Mount"
 msgstr "I-mount"
@@ -200,7 +220,7 @@ msgid "The connection worker stopped. Try again."
 msgstr "Huminto ang connection worker. Subukan muli."
 
 msgid "Format"
-msgstr ""
+msgstr "Formato"
 
 msgid "Unmount"
 msgstr "I-unmount"
@@ -311,7 +331,7 @@ msgid "No visible items"
 msgstr "Walang nakikitang item"
 
 msgid "Preview"
-msgstr ""
+msgstr "Paunang Tingin"
 
 msgid "Contents"
 msgstr "Nilalaman"
@@ -550,7 +570,7 @@ msgid "Undo"
 msgstr "I-undo"
 
 msgid "Sidebar"
-msgstr ""
+msgstr "Sidebar"
 
 msgid "Automatic Preview"
 msgstr "Awtomatikong Preview"
@@ -669,7 +689,7 @@ msgid "Browse files, archives and network shares"
 msgstr "Mag-browse ng mga file, archive, at network share"
 
 msgid "folder;manager;explore;disk;document;archive;"
-msgstr ""
+msgstr "folder;manager;galugarin;disk;dokumento;archive;"
 
 msgid "New Window"
 msgstr "Bagong Bintana"
@@ -775,3 +795,66 @@ msgstr "Hindi wastong pangalan o landas"
 
 msgid "Paired tab"
 msgstr "Magkapares na tab"
+
+
+msgid "Absolute path"
+msgstr "Ganap na landas"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Bolyum"
+
+
+msgid "New Shortcut"
+msgstr "Bagong Shortcut"
+
+msgid "New Shortcut…"
+msgstr "Bagong Shortcut…"
+
+msgid "Destination folder"
+msgstr "Folder ng destinasyon"
+
+msgid "File, folder or web address"
+msgstr "File, folder o web address"
+
+msgid "Link Target"
+msgstr "Layunin ng Link"
+
+msgid "Could not create link."
+msgstr "Hindi nagawa ang link."
+
+msgid "The Desktop folder is unavailable."
+msgstr "Hindi available ang folder ng Desktop."
+
+msgid "Paste as Link"
+msgstr "I-paste bilang Link"
+
+msgid "Create Symbolic Link"
+msgstr "Gumawa ng Symbolic Link"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Hindi available o hindi wasto ang target ng link."
+
+msgid "Create Desktop Shortcut"
+msgstr "Gumawa ng Shortcut sa Desktop"
+
+msgid "Open Target Location"
+msgstr "Buksan ang Lokasyon ng Target"
+
+msgid "Show file extensions"
+msgstr "Ipakita ang mga extension ng file"
+
+msgid "File previews"
+msgstr "Mga preview ng file"
+
+msgid "Icon size"
+msgstr "Laki ng icon"
+
+msgid "Zoom out"
+msgstr "Paliitin"
+
+msgid "Zoom in"
+msgstr "Palakihin"
+
+msgid "Reset zoom"
+msgstr "Ibalik ang orihinal na laki"

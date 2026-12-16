@@ -38,6 +38,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — parcurge fișierele, arhivele și partajările de rețea\n"
+"\n"
+"Utilizare:\n"
+"  uflinux-files [PATH|URL ...]          deschide o fereastră, o tablă pe locație\n"
+"  uflinux-files --sweep-mounts          curăță montările inutile și fișierele rămase\n"
+"  uflinux-files --connect-at-login      montează partajările marcate „conectează la autentificare”\n"
+"  uflinux-files --desktop-icons         desenează desktop-ul, dacă niciun shell nu îl desenează\n"
+"  uflinux-files --version\n"
+"\n"
+"Opțiuni pentru --sweep-mounts:\n"
+"  --idle-after SECONDS   deconectează de asemenea share-urile neutilizate timp de cel puțin atât\n"
+"  --json                 raportează ce s-a făcut ca un singur obiect JSON\n"
+"\n"
+"Opțiuni pentru --connect-at-login:\n"
+"  --json                 raportează ceea ce a fost încercat ca un singur obiect JSON\n"
+"\n"
+"Alte opțiuni:\n"
+"  --new-window           deschide o fereastră nouă în loc să focalizeze una deschisă\n"
+"  -h, --help             afișează acest text\n"
+"  --version              afișează versiunea\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Busul sesiunii de birou nu este disponibil. Conectează-te din nou."
@@ -807,3 +827,58 @@ msgstr "Fereastră cuplată"
 msgid "Authenticate to manage protected files in this tab."
 msgstr ""
 "Autentifică-te pentru a gestiona fișiere protejate în această fereastră."
+
+
+msgid "Destination folder"
+msgstr "Folder destinație"
+
+msgid "Link Target"
+msgstr "Țintă link"
+
+msgid "Paste as Link"
+msgstr "Lipește ca link"
+
+msgid "New Shortcut"
+msgstr "Scurtătură nouă"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Folderul Desktop nu este disponibil."
+
+msgid "New Shortcut…"
+msgstr "Nouă scorțoară…"
+
+msgid "File, folder or web address"
+msgstr "Fișier, folder sau adresă web"
+
+msgid "Create Symbolic Link"
+msgstr "Creează legătură simbolică"
+
+msgid "Could not create link."
+msgstr "Nu s-a putut crea legătura."
+
+msgid "Open Target Location"
+msgstr "Deschide Locația Țintei"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Ținta link-ului nu este disponibilă sau este invalidă."
+
+msgid "Create Desktop Shortcut"
+msgstr "Creează un scurtătură pe desktop"
+
+msgid "Show file extensions"
+msgstr "Arată extensiile fișierelor"
+
+msgid "File previews"
+msgstr "Previzualizări de fișiere"
+
+msgid "Icon size"
+msgstr "Dimensiunea pictogramelor"
+
+msgid "Zoom out"
+msgstr "Micșorează"
+
+msgid "Zoom in"
+msgstr "Mărește"
+
+msgid "Reset zoom"
+msgstr "Resetează zoomul"

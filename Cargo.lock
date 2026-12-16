@@ -1976,6 +1976,7 @@ dependencies = [
  "ufm-core",
  "ufm-desktop-ipc",
  "ufm-index",
+ "ufm-links",
  "ufm-mount",
  "ufm-search",
  "ufm-thumb",
@@ -2005,6 +2006,7 @@ dependencies = [
  "tempfile",
  "ufm-core",
  "ufm-desktop-ipc",
+ "ufm-links",
  "ufm-thumb",
  "ufm-vfs",
 ]
@@ -2068,6 +2070,16 @@ dependencies = [
  "ufm-core",
  "ufm-vfs",
  "walkdir",
+]
+
+[[package]]
+name = "ufm-links"
+version = "0.1.0"
+dependencies = [
+ "gio",
+ "glib",
+ "libc",
+ "tempfile",
 ]
 
 [[package]]

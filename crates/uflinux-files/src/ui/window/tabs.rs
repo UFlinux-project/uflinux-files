@@ -305,10 +305,20 @@ impl Deck {
         for c in &all {
             sync_watches(c);
             if let Some(view) = c.view.upgrade() {
-                if view.set_presented(self.visible(c))
+                let visible = self.visible(c);
+                if visible {
+                    view.restore_listing(|| {
+                        let state = c.shared.state.borrow();
+                        filter(state.base(), &state.query)
+                    });
+                }
+                if view.set_presented(visible)
                     && let Some(path) = current(c).as_path()
                 {
                     changed(&c.shared, c, &[path.to_owned()], false);
+                }
+                if !visible && !c.find.is_open() && c.shared.state.borrow().read.is_none() {
+                    view.compact_hidden();
                 }
                 view.overview_thumbnail(self.overview.is_open());
             }

@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — tatal fail, arkib dan perkongsian rangkaian\n"
+"\n"
+"Penggunaan:\n"
+"  uflinux-files [PATH|URL ...]          buka tetingkap, satu tab bagi setiap lokasi\n"
+"  uflinux-files --sweep-mounts          bersihkan pemasangan mati dan fail sisa\n"
+"  uflinux-files --connect-at-login      pasang perkongsian yang ditandakan sambung semasa log masuk\n"
+"  uflinux-files --desktop-icons         lukis desktop, jika tiada shell yang melukisnya\n"
+"  uflinux-files --version\n"
+"\n"
+"Pilihan untuk --sweep-mounts:\n"
+"  --idle-after SECONDS   juga pisahkan perkongsian yang tidak digunakan sekurang-kurangnya untuk tempoh ini\n"
+"  --json                 laporkan apa yang telah dilakukan sebagai satu objek JSON\n"
+"\n"
+"Pilihan untuk --connect-at-login:\n"
+"  --json                 laporkan apa yang telah dicuba sebagai satu objek JSON\n"
+"\n"
+"Pilihan lain:\n"
+"  --new-window           buka tetingkap baharu dan bukannya fokuskan tetingkap yang sudah terbuka\n"
+"  -h, --help             paparkan teks ini\n"
+"  --version              cetak versi\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Bas sesi desktop tidak tersedia. Log masuk semula."
@@ -135,7 +155,7 @@ msgid "Read-only"
 msgstr "Baca-sahaja"
 
 msgid "Format…"
-msgstr ""
+msgstr "Format…"
 
 msgid "Mount"
 msgstr "Pasang"
@@ -204,7 +224,7 @@ msgid "The connection worker stopped. Try again."
 msgstr "Pekerja sambungan telah berhenti. Cuba lagi."
 
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 msgid "Unmount"
 msgstr "Tanggal"
@@ -802,3 +822,58 @@ msgstr "Tidak dapat melengkapkan operasi"
 
 msgid "Administrator connection closed. Exit and try again."
 msgstr "Sambungan Pentadbir ditutup. Keluar dan cuba lagi."
+
+
+msgid "Destination folder"
+msgstr "L folder destinasi"
+
+msgid "New Shortcut"
+msgstr "Pintasan Baharu"
+
+msgid "Link Target"
+msgstr "Pautan Sasaran"
+
+msgid "New Shortcut…"
+msgstr "Pintasan Baharu…"
+
+msgid "File, folder or web address"
+msgstr "Fail, folder atau alamat web"
+
+msgid "The Desktop folder is unavailable."
+msgstr "L folder Desktop tidak tersedia."
+
+msgid "Paste as Link"
+msgstr "Tampal sebagai Pautan"
+
+msgid "Open Target Location"
+msgstr "Buka Lokasi Sasaran"
+
+msgid "Could not create link."
+msgstr "Tidak dapat mencipta pautan."
+
+msgid "Create Desktop Shortcut"
+msgstr "Cipta Pintasan Desktop"
+
+msgid "Create Symbolic Link"
+msgstr "Cipta Pautan Simbolik"
+
+msgid "The link target is unavailable or invalid."
+msgstr "Sasaran pautan tidak tersedia atau tidak sah."
+
+msgid "Show file extensions"
+msgstr "Tunjukkan sambungan fail"
+
+msgid "File previews"
+msgstr "Pratonton fail"
+
+msgid "Icon size"
+msgstr "Saiz ikon"
+
+msgid "Zoom out"
+msgstr "Zum keluar"
+
+msgid "Zoom in"
+msgstr "Zum masuk"
+
+msgid "Reset zoom"
+msgstr "Tetapkan semula zum"

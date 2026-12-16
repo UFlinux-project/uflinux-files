@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — फाइलहरू, आर्काइभहरू र नेटवर्क शेयरहरू ब्राउज गर्नुहोस्\n"
+"\n"
+"प्रयोग:\n"
+"  uflinux-files [PATH|URL ...]          एउटा विन्डो खोल्नुहोस्, प्रत्येक स्थानका लागि एउटा ट्याब\n"
+"  uflinux-files --sweep-mounts          मृत माउन्टहरू र बाँकी फाइलहरू सफा गर्नुहोस्\n"
+"  uflinux-files --connect-at-login      लगिन गर्दा connect चिन्हित शेयरहरू माउन्ट गर्नुहोस्\n"
+"  uflinux-files --desktop-icons         डेस्कटप बनाऊ, यदि कुनै शेलले यसलाई बनाइरहेको छैन भने\n"
+"  uflinux-files --version\n"
+"\n"
+"--sweep-mounts का विकल्पहरू:\n"
+"  --idle-after SECONDS   कम्तीमा यति लामो समयसम्म प्रयोग नगरिएका शेयरहरू पनि अलग गर\n"
+"  --json                 गरिएको कुरा एउटै JSON ऑब्जेक्टका रूपमा रिपोर्ट गर\n"
+"\n"
+"--connect-at-login का विकल्पहरू:\n"
+"  --json                 एउटा JSON ऑब्जेक्टको रूपमा के प्रयास गरिएको थियो भनी रिपोर्ट गर्नुहोस्\n"
+"\n"
+"अन्य विकल्पहरू:\n"
+"  --new-window           खुलेको विन्डोमा फोकस गर्नुको सट्टा नयाँ विन्डो खोल्नुहोस्\n"
+"  -h, --help             यो पाठ देखाउनुहोस्\n"
+"  --version              संस्करण प्रिन्ट गर्नुहोस्\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "डेस्कटप सेसन बस उपलब्ध छैन। पुनः साइन इन गर्नुहोस्।"
@@ -797,3 +817,58 @@ msgstr "जोडी भएको ट्याब"
 
 msgid "Authenticate to manage protected files in this tab."
 msgstr "यस ट्याबमा संरक्षित फाइलहरू व्यवस्थापन गर्न प्रमाणीकरण गर्नुहोस्।"
+
+
+msgid "Link Target"
+msgstr "लिङ्क लक्ष्य"
+
+msgid "New Shortcut"
+msgstr "नयाँ शर्टकट"
+
+msgid "New Shortcut…"
+msgstr "नयाँ शर्टकट…"
+
+msgid "Destination folder"
+msgstr "गन्तव्य फोल्डर"
+
+msgid "Open Target Location"
+msgstr "ओपन टार्गेट स्थान"
+
+msgid "Could not create link."
+msgstr "लिङ्क बनाउन सकिएन।"
+
+msgid "File, folder or web address"
+msgstr "फाइल, फोल्डर वा वेब ठेगाना"
+
+msgid "Paste as Link"
+msgstr "लिङ्कका रूपमा पेस्ट गर्नुहोस्"
+
+msgid "The Desktop folder is unavailable."
+msgstr "डेस्कटप फोल्डर उपलब्ध छैन।"
+
+msgid "Create Symbolic Link"
+msgstr "प्रतीकात्मक लिङ्क सिर्जना गर्नुहोस्"
+
+msgid "The link target is unavailable or invalid."
+msgstr "लिङ्क लक्ष्य उपलब्ध छैन वा अमान्य छ।"
+
+msgid "Create Desktop Shortcut"
+msgstr "डेस्कटप शर्टकट बनाउनुहोस्"
+
+msgid "Show file extensions"
+msgstr "फाइल विस्तार देखाउनुहोस्"
+
+msgid "File previews"
+msgstr "फाइल पूर्वावलोकन"
+
+msgid "Icon size"
+msgstr "प्रतिमाको आकार"
+
+msgid "Zoom out"
+msgstr "सानो पार्नुहोस्"
+
+msgid "Zoom in"
+msgstr "ठूलो पार्नुहोस्"
+
+msgid "Reset zoom"
+msgstr "जुम रिसेट गर्नुहोस्"

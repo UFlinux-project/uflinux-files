@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — naviga per files, archivos e compartimentos de rete\n"
+"\n"
+"Uso:\n"
+"  uflinux-files [PATH|URL ...]          apera una fenestra, un tabulato per loco\n"
+"  uflinux-files --sweep-mounts          purga montos mortos e files restantes\n"
+"  uflinux-files --connect-at-login      monta i compartimenti marcados connect al login\n"
+"  uflinux-files --desktop-icons         desegna la scrivania, si nullo scarto la desegna\n"
+"  uflinux-files --version\n"
+"\n"
+"Optiones pro --sweep-mounts:\n"
+"  --idle-after SECONDS   anke separa le condivisioni non usate per almenu tantu tempu\n"
+"  --json                 reporta quel che fu fatto como un unicu objecto JSON\n"
+"\n"
+"Optiones pro --connect-at-login:\n"
+"  --json                 reporta quod fuit tentatum ut unum objectum JSON\n"
+"\n"
+"Altre optiones:\n"
+"  --new-window           aperi una nova fenestra pro loco de focari una aperta\n"
+"  -h, --help             monstra iste textus\n"
+"  --version              stampa la versione\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "La bus de sessione de scrivania non est dispunibile. Signa-te denovo."
@@ -454,11 +474,11 @@ msgstr "Preparante…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
-msgstr ""
+msgstr "Pausato · {percent}% completato"
 
 #, rust-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% completato"
 
 #, rust-format
 msgid "Paused · {written} written"
@@ -793,3 +813,62 @@ msgstr "Nome o percorsu invalidu"
 
 msgid "Paired tab"
 msgstr "Scheda accoppiata"
+
+
+msgid "New Shortcut…"
+msgstr "Novo Shortcut…"
+
+msgid "Link Target"
+msgstr "Target de ligamento"
+
+msgid "Destination folder"
+msgstr "Cartella de destinazione"
+
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volume"
+
+msgid "Paste as Link"
+msgstr "Incolla como ligame"
+
+msgid "New Shortcut"
+msgstr "Novo scorciatoia"
+
+msgid "Could not create link."
+msgstr "Non potuit creari ligamento."
+
+msgid "Open Target Location"
+msgstr "Locus de Destinatio Aperto"
+
+msgid "File, folder or web address"
+msgstr "Archivo, carpeta o indirizzo web"
+
+msgid "The Desktop folder is unavailable."
+msgstr "La carpeta Desktop non est dispunibila."
+
+msgid "Create Symbolic Link"
+msgstr "Creà ligame simbolic"
+
+msgid "Create Desktop Shortcut"
+msgstr "Creà scorciatoia da scrivania"
+
+msgid "The link target is unavailable or invalid."
+msgstr "La destinazione del ligame non est dispunibila o non est valida."
+
+msgid "Show file extensions"
+msgstr "Monstrar li extensiones de files"
+
+msgid "File previews"
+msgstr "Previsualisationes de files"
+
+msgid "Icon size"
+msgstr "Grandore de icones"
+
+msgid "Zoom out"
+msgstr "Diminuer"
+
+msgid "Zoom in"
+msgstr "Agrandar"
+
+msgid "Reset zoom"
+msgstr "Restituer li grandore"

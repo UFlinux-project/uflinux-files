@@ -37,6 +37,26 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
+"uflinux-files — браузинги файлҳо, архивҳо ва шарҳои шабакавӣ\n"
+"\n"
+"Истифода:\n"
+"  uflinux-files [PATH|URL ...]          кушодани тиреза, барои ҳар макон як таб\n"
+"  uflinux-files --sweep-mounts          тозакунии маунтҳои мурда ва файлҳои боқимонда\n"
+"  uflinux-files --connect-at-login      маунт кардани шарҳое, ки ҳангоми воридшавӣ ҳамчун «connect» қайд шудаанд\n"
+"  uflinux-files --desktop-icons         тасвир кардани мизи корӣ, агар shell онро тасвир накунад\n"
+"  uflinux-files --version\n"
+"\n"
+"Имконот барои --sweep-mounts:\n"
+"  --idle-after SECONDS   инчунин ҷудо кардани шарҳое, ки ҳадди ақал ин муддат истифода нашудаанд\n"
+"  --json                 ҳисобот додани он чизе ки анҷом дода шуд, дар шакли як объекти JSON\n"
+"\n"
+"Имконот барои --connect-at-login:\n"
+"  --json                 ҳисобот додани он чизе ки кӯшиш шуд, дар шакли як объекти JSON\n"
+"\n"
+"Имконоти дигар:\n"
+"  --new-window           кушодани тирезаи нав ба ҷои фокус кардан ба тирезаи кушода\n"
+"  -h, --help             нишон додани ин матн\n"
+"  --version              чоп кардани версия\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "Автобуси сессияи десктоп дастрас нест. Боз ворид шавед."
@@ -640,7 +660,7 @@ msgstr "Файлҳои партофташударо хондан мумкин н
 
 #, rust-format
 msgid "Bookmark removed for {name}"
-msgstr ""
+msgstr "Букмарк барои {name} хориҷ карда шуд"
 
 #, rust-format
 msgid "Bookmarked {name}"
@@ -799,3 +819,58 @@ msgstr "Ном ё роҳи нодуруст"
 
 msgid "Paired tab"
 msgstr "Таби ҷуфтшуда"
+
+
+msgid "Destination folder"
+msgstr "Папкаи таъинот"
+
+msgid "Link Target"
+msgstr "Ҳадафи пайванд"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Папкаи Desktop дастрас нест."
+
+msgid "New Shortcut…"
+msgstr "Корти кӯтоҳи нав…"
+
+msgid "New Shortcut"
+msgstr "Кӯтоҳроҳи нав"
+
+msgid "Paste as Link"
+msgstr "Ҳамчун пайванд часпонед"
+
+msgid "Create Symbolic Link"
+msgstr "Пайванди рамзиро эҷод кунед"
+
+msgid "File, folder or web address"
+msgstr "Файл, папка ё суроғаи веб"
+
+msgid "Open Target Location"
+msgstr "Ҷойгиршавии ҳадафи кушод"
+
+msgid "Could not create link."
+msgstr "Имкони сохтани пайванд фароҳам наомад."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Ҳадафи пайванд дастрас нест ё нодуруст аст."
+
+msgid "Create Desktop Shortcut"
+msgstr "Клипборди рӯи миз сохтан"
+
+msgid "Show file extensions"
+msgstr "Нишон додани пасвандҳои файлҳо"
+
+msgid "File previews"
+msgstr "Пешнамоиши файлҳо"
+
+msgid "Icon size"
+msgstr "Андозаи нишонаҳо"
+
+msgid "Zoom out"
+msgstr "Хурд кардан"
+
+msgid "Zoom in"
+msgstr "Калон кардан"
+
+msgid "Reset zoom"
+msgstr "Барқарор кардани миқёс"

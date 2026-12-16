@@ -70,6 +70,7 @@ const TOKEN_KEY: &str = "ufm-thumb-token";
 struct Request {
     token: u64,
     job: Job,
+    alive: std::sync::Weak<()>,
 }
 
 /// The worker's mailbox. Shared so the owner can feed it, wake it, and on drop
@@ -77,6 +78,7 @@ struct Request {
 struct Mailbox {
     queue: Mutex<VecDeque<Request>>,
     wake: Condvar,
+    enabled: AtomicBool,
     quit: AtomicBool,
 }
 
@@ -122,6 +124,7 @@ impl Pipeline {
                 mail: Arc::new(Mailbox {
                     queue: Mutex::new(VecDeque::new()),
                     wake: Condvar::new(),
+                    enabled: AtomicBool::new(true),
                     quit: AtomicBool::new(false),
                 }),
             }),
@@ -148,8 +151,12 @@ impl Pipeline {
     /// the rows, and a bind is what makes a request.
     pub fn set_enabled(&self, enabled: bool) {
         self.inner.enabled.set(enabled);
+        self.inner.mail.enabled.store(enabled, Ordering::Relaxed);
         if !enabled {
             self.inner.pending.borrow_mut().clear();
+            if let Ok(mut queue) = self.inner.mail.queue.lock() {
+                queue.clear();
+            }
         }
     }
 
@@ -160,6 +167,12 @@ impl Pipeline {
     /// Cheap enough to call from a bind handler: no I/O happens here, only a
     /// token and a push.
     pub fn request(&self, image: &gtk::Image, row: &Row, size: i32) -> bool {
+        // Invalidate even when this widget is recycled for a non-previewable row.
+        // SAFETY: both private keys use the same types at every access.
+        unsafe {
+            image.steal_data::<Arc<()>>("ufm-thumb-lifetime");
+            image.steal_data::<u64>(TOKEN_KEY);
+        }
         let inner = &*self.inner;
         if !inner.loader || !inner.enabled.get() || inner.handle.borrow().is_none() {
             return false;
@@ -184,7 +197,11 @@ impl Pipeline {
         // SAFETY: `TOKEN_KEY` is a private key written and read only here, always
         // with a `u64`.
         unsafe { image.set_data(TOKEN_KEY, token) };
-        self.push(Request { token, job });
+        let owner = Arc::new(());
+        let alive = Arc::downgrade(&owner);
+        // SAFETY: the matching steal above is always typed Arc<()>.
+        unsafe { image.set_data("ufm-thumb-lifetime", owner) };
+        self.push(Request { token, job, alive });
         true
     }
 
@@ -300,23 +317,24 @@ fn job_for(row: &Row, size: i32) -> Option<Job> {
 ///
 /// [`Location::is_real`]: ufm_core::Location::is_real
 fn job_for_entry(entry: &Entry, size: i32) -> Option<Job> {
-    if entry.kind != EntryKind::File
-        || entry.flags.contains(EntryFlags::BROKEN)
-        || entry.size > ufm_thumb::MAX_SOURCE_BYTES
+    if !entry.location.is_real()
+        || !matches!(entry.kind, EntryKind::File | EntryKind::Archive)
+        || entry
+            .flags
+            .intersects(EntryFlags::BROKEN | EntryFlags::SHORTCUT | EntryFlags::SYMLINK)
     {
-        return None;
-    }
-    if !entry
-        .mime
-        .as_deref()
-        .is_some_and(|m| m.starts_with("image/"))
-    {
-        return None;
-    }
-    if !entry.location.is_real() {
         return None;
     }
     let path = entry.location.as_path()?;
+    let image = entry.kind == EntryKind::File
+        && entry.size <= ufm_thumb::MAX_SOURCE_BYTES
+        && entry
+            .mime
+            .as_deref()
+            .is_some_and(|m| m.starts_with("image/"));
+    if !image && !ufm_thumb::media::supported(path, entry.size) {
+        return None;
+    }
     let edge = u32::try_from(size).ok()?;
     Some(Job::new(path, edge))
 }
@@ -329,6 +347,7 @@ fn spawn_worker(mail: Arc<Mailbox>, handle: Handle) {
     let spawned = std::thread::Builder::new()
         .name("ufm-thumb".to_string())
         .spawn(move || {
+            let mut mount = None;
             loop {
                 let request = {
                     let Ok(held) = mail.queue.lock() else { return };
@@ -346,7 +365,34 @@ fn spawn_worker(mail: Arc<Mailbox>, handle: Handle) {
                 let Some(request) = request else { continue };
                 // `bytes` is the whole cost of this thread: a cache read, or a decode
                 // bounded by the source-size cap and the requested edge.
-                let png = ufm_thumb::bytes(&request.job);
+                let cancel = || {
+                    mail.quit.load(Ordering::Relaxed)
+                        || !mail.enabled.load(Ordering::Relaxed)
+                        || request.alive.strong_count() == 0
+                };
+                let path = &request.job.path;
+                let png = if cancel() {
+                    None
+                } else {
+                    // Reuse a mount lookup for sibling files during a scroll.
+                    let parent = path.parent().unwrap_or(path);
+                    if !mount.as_ref().is_some_and(
+                        |(p, _, time): &(std::path::PathBuf, bool, std::time::Instant)| {
+                            p == parent && time.elapsed().as_secs() < 2
+                        },
+                    ) {
+                        mount = Some((
+                            parent.to_owned(),
+                            ufm_vfs::fsinfo::is_remote_mount(path),
+                            std::time::Instant::now(),
+                        ));
+                    }
+                    if mount.as_ref().is_some_and(|(_, remote, _)| *remote) {
+                        None
+                    } else {
+                        ufm_thumb::preview(&request.job, cancel)
+                    }
+                };
                 handle.send(Event::Thumb {
                     token: request.token,
                     png,
