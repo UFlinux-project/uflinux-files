@@ -870,3 +870,44 @@ msgstr "बड़ा करें"
 
 msgid "Reset zoom"
 msgstr "ज़ूम रीसेट करें"
+
+msgid "Open"
+msgstr "खोलें (_O)"
+
+msgid "Open With…"
+msgstr "ओपन विथ…"
+
+msgid "(empty file)"
+msgstr "(खाली फ़ाइल)"
+
+msgid "(cannot be shown)"
+msgstr "(दिखाया नहीं जा सकता)"
+
+msgid "Next File"
+msgstr "अगली फ़ाइल"
+
+msgid "Previous File"
+msgstr "पिछली फ़ाइल"
+
+msgid "Expand Preview"
+msgstr "पूर्वावलोकन विस्तारित करें"
+
+msgid "Close Preview"
+msgstr "पूर्वावलोकन बंद करें"
+
+msgid "Select a file to preview"
+msgstr "पूर्वावलोकन के लिए एक फ़ाइल चुनें"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} आइटम चयनित · फाइल्स में {size}"
+msgstr[1] "{count} आइटम चयनित · फाइल्स में {size}"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"मूल स्थान: {path}\n"
+"हटाया गया: {date}"

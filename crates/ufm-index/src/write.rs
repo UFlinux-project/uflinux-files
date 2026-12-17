@@ -297,6 +297,64 @@ impl<'a> Writer<'a> {
         self.handle
     }
 
+    pub fn clear(&mut self) -> Result<()> {
+        self.inner
+            .delete_all_documents()
+            .map_err(|e| Error::Search(e.to_string()))?;
+        self.buffered += 1;
+        Ok(())
+    }
+
+    pub fn application(&mut self, entry: &crate::AppEntry) -> Result<bool> {
+        use tantivy::tokenizer::{PreTokenizedString, Token};
+        let Some(record) = entry.record() else {
+            return Ok(false);
+        };
+        let fields = self.handle.fields();
+        let mut doc = record.to_doc(fields);
+        for value in std::iter::once(&entry.name).chain(&entry.original) {
+            let folded = crate::apps::fold(value);
+            if folded != record.name.to_lowercase() {
+                doc.add_text(fields.name, &folded);
+                doc.add_text(fields.name_prefix, &folded);
+            }
+            // The tokenized name still supports word matches. These bounded
+            // marker terms separate exact and leading matches from body text.
+            let prefix: String = folded.chars().take(24).collect();
+            for text in std::iter::once(format!("={folded}")).chain(
+                prefix
+                    .char_indices()
+                    .skip(1)
+                    .map(|(i, _)| format!("^{}", &prefix[..i])),
+            ) {
+                doc.add_pre_tokenized_text(
+                    fields.name_prefix,
+                    PreTokenizedString {
+                        tokens: vec![Token {
+                            offset_from: 0,
+                            offset_to: text.len(),
+                            position: 0,
+                            text: text.clone(),
+                            position_length: 1,
+                        }],
+                        text,
+                    },
+                );
+            }
+        }
+        if let (Some(field), Some(body)) = (fields.content, &record.content) {
+            let folded = crate::apps::fold(body);
+            if folded != body.to_lowercase() {
+                doc.add_text(field, folded);
+            }
+        }
+        self.inner
+            .add_document(doc)
+            .map_err(|e| Error::Search(e.to_string()))?;
+        self.buffered += 1;
+        Ok(true)
+    }
+
     /// Index one record, replacing any record already stored for its path.
     ///
     /// Delete-then-add rather than add-then-deduplicate: the path is the key a hit

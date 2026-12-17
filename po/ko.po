@@ -853,3 +853,43 @@ msgstr "확대"
 
 msgid "Reset zoom"
 msgstr "확대 비율 초기화"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "Open With…"
+msgstr "다른 프로그램으로 열기…"
+
+msgid "Close Preview"
+msgstr "미리 보기 닫기"
+
+msgid "(empty file)"
+msgstr "(빈 파일)"
+
+msgid "(cannot be shown)"
+msgstr "(표시할 수 없음)"
+
+msgid "Next File"
+msgstr "다음 파일"
+
+msgid "Previous File"
+msgstr "이전 파일"
+
+msgid "Expand Preview"
+msgstr "미리보기 확대"
+
+msgid "Select a file to preview"
+msgstr "미리볼 파일을 선택하세요"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"원본 위치: {path}\n"
+"삭제됨: {date}"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count}개 항목 선택됨 · 파일 크기 {size}"

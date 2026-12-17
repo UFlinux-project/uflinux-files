@@ -821,3 +821,43 @@ msgstr "放大"
 
 msgid "Reset zoom"
 msgstr "重設縮放"
+
+msgid "Open"
+msgstr "開啟"
+
+msgid "Open With…"
+msgstr "開啟方式…"
+
+msgid "Close Preview"
+msgstr "關閉預覽"
+
+msgid "(empty file)"
+msgstr "（空檔案）"
+
+msgid "(cannot be shown)"
+msgstr "（無法顯示）"
+
+msgid "Next File"
+msgstr "下一份檔案"
+
+msgid "Previous File"
+msgstr "上一份檔案"
+
+msgid "Expand Preview"
+msgstr "展開預覽"
+
+msgid "Select a file to preview"
+msgstr "選取要預覽的檔案"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"原始位置：{path}\n"
+"刪除日期：{date}"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "已選取 {count} 個項目 · 檔案共 {size}"

@@ -871,3 +871,44 @@ msgstr "بزرگ‌نمایی"
 
 msgid "Reset zoom"
 msgstr "بازنشانی بزرگ‌نمایی"
+
+msgid "Open"
+msgstr "گشودن"
+
+msgid "Open With…"
+msgstr "گشودن با…"
+
+msgid "Close Preview"
+msgstr "بستن پیش‌نمایش"
+
+msgid "(empty file)"
+msgstr "(پرونده خالی)"
+
+msgid "(cannot be shown)"
+msgstr "(قابل نمایش نیست)"
+
+msgid "Next File"
+msgstr "پرونده بعدی"
+
+msgid "Previous File"
+msgstr "پرونده قبلی"
+
+msgid "Expand Preview"
+msgstr "بسط پیش‌نمایش"
+
+msgid "Select a file to preview"
+msgstr "برای پیش‌نمایش یک پرونده انتخاب کنید"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} پرونده انتخاب شده · {size} در پرونده‌ها"
+msgstr[1] "{count} پرونده انتخاب شده · {size} در پرونده‌ها"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"مکان اصلی: {path}\n"
+"حذف شده: {date}"

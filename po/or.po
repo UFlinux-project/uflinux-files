@@ -864,3 +864,44 @@ msgstr "ବଡ଼ କରନ୍ତୁ"
 
 msgid "Reset zoom"
 msgstr "ଜୁମ ପୁନଃସ୍ଥାପନ କରନ୍ତୁ"
+
+msgid "Open"
+msgstr "ଖୋଲନ୍ତୁ"
+
+msgid "Open With…"
+msgstr "ଏହା ଦ୍ବାରା ଖୋଲନ୍ତୁ…"
+
+msgid "(empty file)"
+msgstr "(ଖାଲି ଫାଇଲ)"
+
+msgid "(cannot be shown)"
+msgstr "(ପ୍ରଦର୍ଶିତ ହୋଇପାରିବ ନାହିଁ)"
+
+msgid "Next File"
+msgstr "ପରବର୍ତ୍ତୀ ଫାଇଲ"
+
+msgid "Previous File"
+msgstr "ପୂର୍ବବର୍ତ୍ତୀ ଫାଇଲ"
+
+msgid "Expand Preview"
+msgstr "ପ୍ରିଭ୍ୟୁ ପ୍ରସାରିତ କରନ୍ତୁ"
+
+msgid "Close Preview"
+msgstr "ପ୍ରିଭ୍ୟୁ ବନ୍ଦ କରନ୍ତୁ"
+
+msgid "Select a file to preview"
+msgstr "ପ୍ରିଭ୍ୟୁ ପାଇଁ ଏକ ଫାଇଲ ଚୟନ କରନ୍ତୁ"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count}ଟି ଆଇଟମ୍ ଚୟନ କରାଯାଇଛି · ଫାଇଲଗୁଡିକରେ {size}"
+msgstr[1] "{count}ଟି ଆଇଟମ୍ ଚୟନ କରାଯାଇଛି · ଫାଇଲଗୁଡିକରେ {size}"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"ମୂଳ ଅବସ୍ଥାନ: {path}\n"
+"ମିଟାଯାଇଛି: {date}"

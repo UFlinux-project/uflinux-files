@@ -873,3 +873,44 @@ msgstr "Stækka"
 
 msgid "Reset zoom"
 msgstr "Endurstilla aðdrátt"
+
+msgid "Open"
+msgstr "Opna"
+
+msgid "Open With…"
+msgstr "Opna með…"
+
+msgid "(empty file)"
+msgstr "[tóm skrá]"
+
+msgid "(cannot be shown)"
+msgstr "(ekki hægt að sýna)"
+
+msgid "Next File"
+msgstr "Næsta skrá"
+
+msgid "Previous File"
+msgstr "Fyrri skrá"
+
+msgid "Expand Preview"
+msgstr "Stækka forskoðun"
+
+msgid "Close Preview"
+msgstr "Loka forskoðun"
+
+msgid "Select a file to preview"
+msgstr "Veldu skrá til að forskoða"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} skrá valin · {size} í skránum"
+msgstr[1] "{count} skrár valdar · {size} í skránum"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Upprunalegur staðsetning: {path}\n"
+"Eytt: {date}"

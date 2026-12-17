@@ -863,3 +863,44 @@ msgstr "ডাঙৰ কৰক"
 
 msgid "Reset zoom"
 msgstr "জুম পুনৰ নিৰ্ধাৰণ কৰক"
+
+msgid "Open"
+msgstr "খোলক"
+
+msgid "Open With…"
+msgstr "চিহ্নিত বস্তুৰ সৈতে খোলক…"
+
+msgid "(empty file)"
+msgstr "(খালী ফাইল)"
+
+msgid "(cannot be shown)"
+msgstr "(দেখুৱাব নোৱাৰি)"
+
+msgid "Next File"
+msgstr "পৰৱৰ্তী ফাইল"
+
+msgid "Previous File"
+msgstr "পূৰ্বৱৰ্তী ফাইল"
+
+msgid "Expand Preview"
+msgstr "পূৰ্বদৰ্শন সম্প্ৰসাৰিত কৰক"
+
+msgid "Close Preview"
+msgstr "পূৰ্বদৰ্শন বন্ধ কৰক"
+
+msgid "Select a file to preview"
+msgstr "পূৰ্বদৰ্শনৰ বাবে এটা ফাইল বাছনি কৰক"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} টা আইটেম নিৰ্বাচিত · ফাইলসমূহত {size}"
+msgstr[1] "{count} টা আইটেম নিৰ্বাচিত · ফাইলসমূহত {size}"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"মূল অৱস্থান: {path}\n"
+"মচা হৈছে: {date}"

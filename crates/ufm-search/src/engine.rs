@@ -50,6 +50,10 @@ pub struct Engine {
     /// or a configuration file that had to be replaced with the defaults.
     note: Mutex<Option<String>>,
     busy: AtomicBool,
+    files_ready: AtomicBool,
+    apps_ready: AtomicBool,
+    stamp: PathBuf,
+    persist: bool,
     files_requested: AtomicBool,
     apps_requested: AtomicBool,
     generation: AtomicU64,
@@ -139,12 +143,14 @@ impl Task {
 impl Engine {
     /// Open both indexes where the distro puts them.
     pub fn open(config: IndexConfig) -> Result<Self> {
-        Self::at(
+        let mut engine = Self::at(
             config,
             &ufm_core::paths::index_dir(),
             ufm_index::data_dirs(),
             ufm_index::default_session(),
-        )
+        )?;
+        engine.persist = true;
+        Ok(engine)
     }
 
     /// Open both indexes under `index_root`, reading applications from `apps_dirs`.
@@ -161,7 +167,17 @@ impl Engine {
         config.normalize();
         let files = IndexHandle::open(IndexKind::Files, &IndexKind::Files.path(index_root))?;
         let apps = IndexHandle::open(IndexKind::Apps, &IndexKind::Apps.path(index_root))?;
+        let stamp = index_root.join("files-v2.json");
+        let valid = stamp.is_file()
+            && (files.num_records() > 0 || config.roots.is_empty())
+            && ufm_core::atomic::read_json::<IndexConfig>(&stamp)
+                .as_ref()
+                .is_ok_and(|c| c == &config);
         Ok(Self {
+            files_ready: AtomicBool::new(valid),
+            apps_ready: AtomicBool::new(false),
+            stamp,
+            persist: false,
             files,
             apps,
             config: Mutex::new(config),
@@ -235,11 +251,36 @@ impl Engine {
         if self.requested(kind).swap(true, Ordering::AcqRel) {
             return None;
         }
-        match kind {
-            IndexKind::Files if self.files.num_records() == 0 => Some(Task::all(&self.config())),
-            IndexKind::Apps if self.apps.num_records() == 0 => Some(Task::Apps),
-            _ => None,
+        if self.ready(kind) {
+            // Changes made while the service was idle have no inotify event.
+            // Keep a valid warm reader available during a background refresh.
+            if kind != IndexKind::Files
+                || !self.persist
+                || self
+                    .stamp
+                    .metadata()
+                    .and_then(|m| m.modified())
+                    .ok()
+                    .and_then(|t| t.elapsed().ok())
+                    .is_some_and(|age| age.as_secs() < self.config().idle_exit_secs)
+            {
+                return None;
+            }
         }
+        Some(match kind {
+            IndexKind::Files => Task::all(&self.config()),
+            IndexKind::Apps => Task::Apps,
+        })
+    }
+    pub fn ready(&self, kind: IndexKind) -> bool {
+        match kind {
+            IndexKind::Files => &self.files_ready,
+            IndexKind::Apps => &self.apps_ready,
+        }
+        .load(Ordering::Acquire)
+    }
+    pub fn retry(&self, kind: IndexKind) {
+        self.requested(kind).store(false, Ordering::Release);
     }
 
     fn requested(&self, kind: IndexKind) -> &AtomicBool {
@@ -267,6 +308,9 @@ impl Engine {
         match request {
             Request::SearchFiles { query } => {
                 query.validate()?;
+                if self.persist && !self.ready(IndexKind::Files) {
+                    return Ok(Dispatch::Reply(Reply::Search(SearchReply::default())));
+                }
                 let reply = Self::page(&self.files, query.clone().into())?;
                 Ok(Dispatch::Reply(Reply::Search(reply)))
             }
@@ -294,6 +338,9 @@ impl Engine {
                     ..Default::default()
                 };
                 query.validate()?;
+                if self.persist && !self.ready(IndexKind::Apps) {
+                    return Ok(Dispatch::Reply(Reply::Search(SearchReply::default())));
+                }
                 let reply = Self::page(&self.apps, query.into())?;
                 Ok(Dispatch::Reply(Reply::Search(reply)))
             }
@@ -305,7 +352,7 @@ impl Engine {
             }
             Request::SetRoots { roots } => {
                 let task = self.set_roots(roots)?;
-                self.idle(task)
+                Ok(Dispatch::Index { task })
             }
         }
     }
@@ -329,10 +376,17 @@ impl Engine {
         let mut config = self.config();
         config.roots = roots
             .iter()
-            .map(|root| Root {
-                path: PathBuf::from(root),
-                content: ContentMode::Off,
-                label: None,
+            .map(|root| {
+                config
+                    .roots
+                    .iter()
+                    .find(|r| r.path == Path::new(root))
+                    .cloned()
+                    .unwrap_or_else(|| Root {
+                        path: PathBuf::from(root),
+                        content: ContentMode::Off,
+                        label: None,
+                    })
             })
             .collect();
         config.normalize();
@@ -341,7 +395,7 @@ impl Engine {
             // kinder than saving a list the settings page no longer shows.
             return Err(WireError::Invalid);
         }
-        self.replace_config(config);
+        self.replace_config(config)?;
         Ok(Task::all(&self.config()))
     }
 
@@ -358,14 +412,22 @@ impl Engine {
             .find(|root| root.path == path)
             .ok_or(WireError::Invalid)?;
         root.content = mode;
-        self.replace_config(config);
+        self.replace_config(config)?;
         Ok(())
     }
 
-    fn replace_config(&self, config: IndexConfig) {
-        if let Ok(mut slot) = self.config.lock() {
-            *slot = config;
+    fn replace_config(&self, config: IndexConfig) -> std::result::Result<(), WireError> {
+        let mut slot = self.config.lock().map_err(|_| WireError::Unavailable)?;
+        if self.persist {
+            config
+                .save(&crate::config::path())
+                .map_err(|_| WireError::Unavailable)?;
         }
+        let _ = std::fs::remove_file(&self.stamp);
+        self.files_ready.store(false, Ordering::Release);
+        self.retry(IndexKind::Files);
+        *slot = config;
+        Ok(())
     }
 
     /// The answer to `Status`, without going through [`dispatch`](Self::dispatch).
@@ -397,12 +459,29 @@ impl Engine {
         progress: &mut dyn FnMut(&Progress),
         cleanup: impl FnOnce(),
     ) -> Result<Changed> {
+        self.run_interruptible(task, progress, cleanup, &|| {})
+    }
+    pub fn run_interruptible(
+        &self,
+        task: &Task,
+        progress: &mut dyn FnMut(&Progress),
+        cleanup: impl FnOnce(),
+        priority: &dyn Fn(),
+    ) -> Result<Changed> {
         let guard = self
             .acquire()
             .ok_or_else(|| Error::Search("a crawl is already running".to_string()))?;
+        let config = self.config();
+        let checkpoint = || {
+            priority();
+            if self.config.lock().is_ok_and(|current| *current != config) {
+                return Err(Error::Search("index roots changed".into()));
+            }
+            Ok(())
+        };
         let outcome = match task {
-            Task::Crawl { roots } => self.crawl(roots, progress),
-            Task::Resync { path, content } => self.resync(path, *content, progress),
+            Task::Crawl { roots } => self.crawl(roots, progress, &checkpoint),
+            Task::Resync { path, content } => self.resync(path, *content, progress, &checkpoint),
             Task::Apps => self.crawl_apps(progress),
         };
         cleanup();
@@ -410,14 +489,26 @@ impl Engine {
         outcome
     }
 
-    fn crawl(&self, roots: &[Root], progress: &mut dyn FnMut(&Progress)) -> Result<Changed> {
+    fn crawl(
+        &self,
+        roots: &[Root],
+        progress: &mut dyn FnMut(&Progress),
+        checkpoint: &dyn Fn() -> Result<()>,
+    ) -> Result<Changed> {
         let config = self.config();
         let mut writer = self.files.writer(WritePolicy::default())?;
+        let full = roots == config.roots;
+        if self.persist && !roots.iter().all(|r| config.roots.contains(r)) {
+            return Err(Error::Search("obsolete roots".into()));
+        }
+        if full && !self.ready(IndexKind::Files) {
+            writer.clear()?;
+        }
         let mut total = CrawlStats::default();
         for root in roots {
             let policy = config.scan_policy(root.content);
             let chain = chain_for(root.content);
-            let scanner = scanner_for(&policy, &chain);
+            let scanner = scanner_for(&policy, &chain).checkpoint(checkpoint);
             // Clear first, then read: see `Scanner::resync_dir`. A root that cannot
             // be read ends up with no records, which is the truth about it.
             let stats = scanner.resync_dir(&root.path, &mut writer)?;
@@ -430,6 +521,13 @@ impl Engine {
             progress(&progress_after(&self.files, &root.display(), &total));
         }
         writer.finish()?;
+        if full
+            && let Ok(current) = self.config.lock()
+            && *current == config
+        {
+            ufm_core::atomic::write_json(&self.stamp, &config)?;
+            self.files_ready.store(true, Ordering::Release);
+        }
         Ok(self.changed_after(total, IndexKind::Files))
     }
 
@@ -438,12 +536,21 @@ impl Engine {
         path: &Path,
         content: ContentMode,
         progress: &mut dyn FnMut(&Progress),
+        checkpoint: &dyn Fn() -> Result<()>,
     ) -> Result<Changed> {
         let config = self.config();
+        let base = config
+            .roots
+            .iter()
+            .find(|r| path.starts_with(&r.path) && r.content == content);
+        if self.persist && base.is_none() {
+            return Err(Error::Search("obsolete root".into()));
+        }
         let policy = config.scan_policy(content);
         let chain = chain_for(content);
-        let scanner = scanner_for(&policy, &chain);
+        let scanner = scanner_for(&policy, &chain).checkpoint(checkpoint);
         let mut writer = self.files.writer(WritePolicy::default())?;
+        let scanner = scanner.within(base.map_or(path, |r| r.path.as_path()));
         let stats = scanner.resync_dir(path, &mut writer)?;
         writer.finish()?;
         progress(&progress_after(
@@ -454,16 +561,16 @@ impl Engine {
         Ok(self.changed_after(stats, IndexKind::Files))
     }
 
-    fn crawl_apps(&self, progress: &mut dyn FnMut(&Progress)) -> Result<Changed> {
+    // Called only by the single writer thread, also between file batches.
+    pub fn crawl_apps(&self, progress: &mut dyn FnMut(&Progress)) -> Result<Changed> {
         let mut writer = self.apps.writer(WritePolicy::default())?;
         let mut crawler = AppCrawler::with_session(self.apps_dirs.clone(), self.session.clone());
-        // The set is small and the whole list is returned, so the clear is by path
-        // rather than by query: whatever is no longer installed loses its record.
+        // Publish replacements and removals in a single commit.
         let entries = crawler.crawl();
+        writer.clear()?;
         let mut indexed = 0u64;
         for entry in &entries {
-            if let Some(record) = entry.record() {
-                writer.upsert(&record)?;
+            if writer.application(entry)? {
                 indexed += 1;
             }
         }
@@ -473,6 +580,7 @@ impl Engine {
             unreadable: u64::try_from(crawler.stats().unreadable).unwrap_or(u64::MAX),
             ..CrawlStats::default()
         };
+        self.apps_ready.store(true, Ordering::Release);
         progress(&progress_after(&self.apps, "applications", &stats));
         Ok(self.changed_after(stats, IndexKind::Apps))
     }
@@ -515,6 +623,11 @@ impl Engine {
             hits: hits.hits.iter().map(wire_hit).collect(),
             truncated: None,
         };
+        if handle.kind() == IndexKind::Apps {
+            for hit in &mut reply.hits {
+                hit.kind = "app".to_owned();
+            }
+        }
         fit(&mut reply)?;
         Ok(reply)
     }
@@ -963,5 +1076,99 @@ mod tests {
         assert_eq!(folder.size, 0, "a folder's size is not its contents");
         assert!(!folder.hidden);
         assert_eq!(folder.path, root.join("Documents").display().to_string());
+    }
+
+    #[test]
+    fn launcher_links_rank_names_and_forget_removed_targets() {
+        let f = fixture(vec![]);
+        let dir = f.dir.path().join("apps");
+        fs::create_dir_all(dir.join("sub")).unwrap();
+        let target = f.dir.path().join("export");
+        fs::write(&target, "[Desktop Entry]\nName=Straße\nKeywords=avenue;\n").unwrap();
+        std::os::unix::fs::symlink(&target, dir.join("sub/test.desktop")).unwrap();
+        fs::write(
+            dir.join("prefix.desktop"),
+            "[Desktop Entry]\nName=Strasse editor\n",
+        )
+        .unwrap();
+        fs::write(
+            dir.join("other.desktop"),
+            "[Desktop Entry]\nName=Notes\nComment=Strasse\n",
+        )
+        .unwrap();
+        let lookup = |q: &str| {
+            let Reply::Search(page) = reply(
+                &f.engine,
+                &Request::SearchApps {
+                    text: q.into(),
+                    labels: vec![],
+                    order: Default::default(),
+                    page: 0,
+                    page_size: 20,
+                },
+            ) else {
+                panic!("missing search reply")
+            };
+            page.hits.into_iter().map(|h| h.name).collect::<Vec<_>>()
+        };
+        f.engine.run(&Task::Apps, &mut |_| {}).unwrap();
+        assert_eq!(lookup("STRASSE"), ["Straße", "Strasse editor", "Notes"]);
+        assert_eq!(lookup("avenue"), ["Straße"]);
+        assert_eq!(lookup("strasse aven"), ["Straße"]);
+        assert!(lookup("strasse missing").is_empty());
+        fs::remove_file(target).unwrap();
+        f.engine.run(&Task::Apps, &mut |_| {}).unwrap();
+        assert_eq!(lookup("strasse"), ["Strasse editor", "Notes"]);
+    }
+
+    #[test]
+    fn full_replacement_drops_old_roots_and_marks_hidden_parents_on_resync() {
+        let f = fixture(vec![]);
+        let dir = f.dir.path().join("new");
+        let sub = dir.join(".hidden/sub");
+        fs::create_dir_all(&sub).unwrap();
+        fs::write(sub.join("report.txt"), "abc").unwrap();
+        fs::write(dir.join("report.txt"), "abc").unwrap();
+        let task = f.engine.set_roots(&[dir.display().to_string()]).unwrap();
+        f.engine.run(&task, &mut |_| {}).unwrap();
+        f.engine
+            .run(
+                &Task::Resync {
+                    path: sub,
+                    content: ContentMode::Off,
+                },
+                &mut |_| {},
+            )
+            .unwrap();
+        let count = |hidden| {
+            search_files(
+                &f.engine,
+                wire::Query {
+                    text: "report".into(),
+                    include_hidden: hidden,
+                    ..Default::default()
+                },
+            )
+            .total
+        };
+        assert_eq!((count(false), count(true)), (1, 2));
+        let task = f.engine.set_roots(&[]).unwrap();
+        f.engine.run(&task, &mut |_| {}).unwrap();
+        assert_eq!(count(true), 0);
+    }
+    #[test]
+    fn retained_root_keeps_content_and_normalization_is_order_independent() {
+        let mut root = Root::names("/data");
+        root.content = ContentMode::Text;
+        root.label = Some("work".into());
+        let f = fixture(vec![root.clone()]);
+        f.engine
+            .set_roots(&["/data".into(), "/more".into()])
+            .unwrap();
+        assert_eq!(f.engine.config().roots[0], root);
+        let mut c = f.engine.config();
+        c.roots.insert(0, Root::names("/data/sub"));
+        c.normalize();
+        assert_eq!(c, f.engine.config());
     }
 }

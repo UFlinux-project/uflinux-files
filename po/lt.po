@@ -891,3 +891,45 @@ msgstr "Didinti"
 
 msgid "Reset zoom"
 msgstr "Atstatyti mastelį"
+
+msgid "Open"
+msgstr "Atverti"
+
+msgid "Open With…"
+msgstr "Atverti naudojant…"
+
+msgid "Close Preview"
+msgstr "Užverti peržiūra"
+
+msgid "(empty file)"
+msgstr "(tuščias failas)"
+
+msgid "(cannot be shown)"
+msgstr "(negalima rodyti)"
+
+msgid "Next File"
+msgstr "Kitas failas"
+
+msgid "Previous File"
+msgstr "Ankstesnis failas"
+
+msgid "Expand Preview"
+msgstr "Išskleisti peržiūrą"
+
+msgid "Select a file to preview"
+msgstr "Pasirinkite failą peržiūrėti"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Originali vieta: {path}\n"
+"Ištrinta: {date}"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "Pasirinktas {count} elementas · {size} failuose"
+msgstr[1] "Pasirinkti {count} elementai · {size} failuose"
+msgstr[2] "Pasirinkti {count} elementų · {size} failuose"

@@ -802,7 +802,7 @@ fn kind_of(hit: &Hit) -> EntryKind {
 
 /// The apps index is the only one whose records are desktop entries.
 fn is_application(hit: &Hit) -> bool {
-    hit.path.ends_with(".desktop")
+    hit.kind == "app"
 }
 
 /// The apps index stores no mimetype, so the row supplies the one that makes an
@@ -1020,7 +1020,10 @@ mod tests {
 
     #[test]
     fn a_desktop_entry_becomes_an_application_row() {
-        let entry = entry_for(&hit("/usr/share/applications/xterm.desktop"));
+        let mut app = hit("/usr/share/applications/xterm.desktop");
+        assert_eq!(kind_of(&app), EntryKind::File);
+        app.kind = "app".into();
+        let entry = entry_for(&app);
         assert_eq!(entry.kind, EntryKind::Socket);
         assert!(!entry.navigable(), "an application is started, not entered");
         assert_eq!(entry.icon_key, "application-x-executable");

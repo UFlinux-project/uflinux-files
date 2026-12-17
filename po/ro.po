@@ -882,3 +882,45 @@ msgstr "Mărește"
 
 msgid "Reset zoom"
 msgstr "Resetează zoomul"
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Open With…"
+msgstr "Deschide cu…"
+
+msgid "Close Preview"
+msgstr "Închide previzualizarea"
+
+msgid "(empty file)"
+msgstr "(fișier gol)"
+
+msgid "(cannot be shown)"
+msgstr "(nu poate fi afișat)"
+
+msgid "Next File"
+msgstr "Fișierul următor"
+
+msgid "Previous File"
+msgstr "Fișierul anterior"
+
+msgid "Expand Preview"
+msgstr "Extinde previzualizarea"
+
+msgid "Select a file to preview"
+msgstr "Selectați un fișier pentru previzualizare"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} fișier selectat · {size} în fișiere"
+msgstr[1] "{count} fișiere selectate · {size} în fișiere"
+msgstr[2] "{count} fișiere selectate · {size} în fișiere"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Locația originală: {path}\n"
+"Șters: {date}"

@@ -872,3 +872,45 @@ msgstr "Priblížiť"
 
 msgid "Reset zoom"
 msgstr "Obnoviť pôvodnú veľkosť"
+
+msgid "Open"
+msgstr "Otvoriť"
+
+msgid "Open With…"
+msgstr "Otvoriť pomocou…"
+
+msgid "Close Preview"
+msgstr "Zatvoriť ukážku"
+
+msgid "(empty file)"
+msgstr "(prázdny súbor)"
+
+msgid "(cannot be shown)"
+msgstr "(nie je možné zobraziť)"
+
+msgid "Next File"
+msgstr "Ďalší súbor"
+
+msgid "Previous File"
+msgstr "Predchádzajúci súbor"
+
+msgid "Expand Preview"
+msgstr "Rozbaliť náhľad"
+
+msgid "Select a file to preview"
+msgstr "Vyberte súbor na náhľad"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Pôvodná umiestnenie: {path}\n"
+"Vymazané: {date}"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "Vybraná {count} položka · veľkosť súborov {size}"
+msgstr[1] "Vybrané {count} položky · veľkosť súborov {size}"
+msgstr[2] "Vybraných {count} položiek · veľkosť súborov {size}"

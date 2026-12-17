@@ -872,3 +872,48 @@ msgstr "تكبير"
 
 msgid "Reset zoom"
 msgstr "إعادة ضبط التكبير"
+
+msgid "Open"
+msgstr "افتح"
+
+msgid "Open With…"
+msgstr "افتح بـ…"
+
+msgid "(empty file)"
+msgstr "(ملف فارغ)"
+
+msgid "(cannot be shown)"
+msgstr "(لا يمكن عرضه)"
+
+msgid "Next File"
+msgstr "الملف التالي"
+
+msgid "Previous File"
+msgstr "الملف السابق"
+
+msgid "Expand Preview"
+msgstr "توسيع المعاينة"
+
+msgid "Close Preview"
+msgstr "إغلاق المعاينة"
+
+msgid "Select a file to preview"
+msgstr "حدد ملفًا للمعاينة"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "لم يُحدَّد أي عنصر ({count}) · {size} في الملفات"
+msgstr[1] "حُدِّد عنصر واحد ({count}) · {size} في الملفات"
+msgstr[2] "حُدِّد عنصران ({count}) · {size} في الملفات"
+msgstr[3] "حُدِّد {count} عناصر · {size} في الملفات"
+msgstr[4] "حُدِّد {count} عنصرًا · {size} في الملفات"
+msgstr[5] "حُدِّد {count} عنصر · {size} في الملفات"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"الموقع الأصلي: {path}\n"
+"تم الحذف: {date}"

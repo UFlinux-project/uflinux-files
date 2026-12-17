@@ -866,3 +866,44 @@ msgstr "Averar"
 
 msgid "Reset zoom"
 msgstr "Restablecer el zoom"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open With…"
+msgstr "Abrir Con…"
+
+msgid "(empty file)"
+msgstr "(ficheru vacíu)"
+
+msgid "(cannot be shown)"
+msgstr "(nun se pue amosar)"
+
+msgid "Next File"
+msgstr "Ficheru siguiente"
+
+msgid "Previous File"
+msgstr "Ficheru anterior"
+
+msgid "Expand Preview"
+msgstr "Espandir vista previa"
+
+msgid "Close Preview"
+msgstr "Zarrar vista previa"
+
+msgid "Select a file to preview"
+msgstr "Seleiciona un ficheru pa ver la vista previa"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} elementu seleicionáu · {size} en ficheros"
+msgstr[1] "{count} elementos seleicionaos · {size} en ficheros"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Allugamientu orixinal: {path}\n"
+"Desaniciáu: {date}"

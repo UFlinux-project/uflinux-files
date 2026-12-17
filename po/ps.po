@@ -846,3 +846,44 @@ msgstr "لوی کول"
 
 msgid "Reset zoom"
 msgstr "اصلي کچې ته ستنېدل"
+
+msgid "Open"
+msgstr "پرانیستل"
+
+msgid "Open With…"
+msgstr "پرانيستل پر…"
+
+msgid "(empty file)"
+msgstr "(خالي فایل)"
+
+msgid "(cannot be shown)"
+msgstr "(نشي ښودلی)"
+
+msgid "Next File"
+msgstr "بل فایل"
+
+msgid "Previous File"
+msgstr "مخکینی فایل"
+
+msgid "Expand Preview"
+msgstr "پیش لید پراخ کړئ"
+
+msgid "Close Preview"
+msgstr "پیش لید بند کړئ"
+
+msgid "Select a file to preview"
+msgstr "د پیش لید لپاره یو فایل وټاکئ"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} دوتنه غوره شوې · {size} په دوتنو کې"
+msgstr[1] "{count} دوتنې غوره شوې · {size} په دوتنو کې"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"اصلي ځای: {path}\n"
+"ړنګی شوی: {date}"

@@ -873,3 +873,44 @@ msgstr "Pligrandigi"
 
 msgid "Reset zoom"
 msgstr "Restarigi zomon"
+
+msgid "Open"
+msgstr "Malfermi"
+
+msgid "Open With…"
+msgstr "Malfermi per…"
+
+msgid "Close Preview"
+msgstr "Fermi antaŭrigardon"
+
+msgid "(empty file)"
+msgstr "(malplena dosiero)"
+
+msgid "(cannot be shown)"
+msgstr "(ne eblas montri)"
+
+msgid "Next File"
+msgstr "Sekva dosiero"
+
+msgid "Previous File"
+msgstr "Antaŭa dosiero"
+
+msgid "Expand Preview"
+msgstr "Pligrandigi antaŭrigardon"
+
+msgid "Select a file to preview"
+msgstr "Elektu dosieron por antaŭrigardo"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} dosiero elektita · {size} en dosieroj"
+msgstr[1] "{count} dosieroj elektitaj · {size} en dosieroj"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Originala loko: {path}\n"
+"Forigita: {date}"

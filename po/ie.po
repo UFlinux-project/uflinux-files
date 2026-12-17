@@ -872,3 +872,44 @@ msgstr "Agrandar"
 
 msgid "Reset zoom"
 msgstr "Restituer li grandore"
+
+msgid "Open"
+msgstr "Aperter"
+
+msgid "Open With…"
+msgstr "Aperi cun…"
+
+msgid "(empty file)"
+msgstr "(file vacue)"
+
+msgid "(cannot be shown)"
+msgstr "(non monstreble)"
+
+msgid "Next File"
+msgstr "Sequente file"
+
+msgid "Previous File"
+msgstr "Precedente file"
+
+msgid "Expand Preview"
+msgstr "Expandir le previe"
+
+msgid "Close Preview"
+msgstr "Clauder le previe"
+
+msgid "Select a file to preview"
+msgstr "Seliger un file por previer"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} element selectet · {size} in files"
+msgstr[1] "{count} elementes selectet · {size} in files"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Situation original: {path}\n"
+"Deletet: {date}"

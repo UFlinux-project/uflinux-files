@@ -850,3 +850,43 @@ msgstr "Powiynksz"
 
 msgid "Reset zoom"
 msgstr "Prziwrōć powiynkszynie"
+
+msgid "Open"
+msgstr "Ôtwōrz"
+
+msgid "Open With…"
+msgstr "Otwórz za pomocą…"
+
+msgid "(empty file)"
+msgstr "(pusty plik)"
+
+msgid "(cannot be shown)"
+msgstr "(niy mo byś pokōzany)"
+
+msgid "Next File"
+msgstr "Nōmny plik"
+
+msgid "Previous File"
+msgstr "Poprzedni plik"
+
+msgid "Expand Preview"
+msgstr "Rozwiń podglōnd"
+
+msgid "Close Preview"
+msgstr "Zamknij podglōnd"
+
+msgid "Select a file to preview"
+msgstr "Wiybierz plik do podglōndu"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Ōryginalne miejsce: {path}\n"
+"Usuniynty: {date}"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "Wybrane: {count} · srogość plikōw: {size}"

@@ -259,7 +259,13 @@ pub fn search(handle: &IndexHandle, request: &Request) -> Result<Hits> {
 /// count or a delete, and so ranking can be tested without paging.
 pub fn build_query(handle: &IndexHandle, request: &Request) -> Result<Box<dyn Query>> {
     let fields = handle.fields();
-    let words = tokens(handle, &request.text);
+    let apps = handle.kind() == crate::IndexKind::Apps;
+    let text = if apps {
+        crate::apps::fold(request.text.trim())
+    } else {
+        request.text.clone()
+    };
+    let words = tokens(handle, &text);
     let mut clauses: Vec<(Occur, Box<dyn Query>)> = Vec::new();
 
     if let Some(scope) = &request.scope {
@@ -315,7 +321,32 @@ pub fn build_query(handle: &IndexHandle, request: &Request) -> Result<Box<dyn Qu
     }
 
     let content = fields.content.filter(|_| request.content);
-    for word in &words {
+    if apps && !words.is_empty() {
+        if text.chars().count() < 24 {
+            clauses.push((
+                Occur::Should,
+                Box::new(tantivy::query::ConstScoreQuery::new(
+                    term_query(Term::from_field_text(
+                        fields.name_prefix,
+                        &format!("^{text}"),
+                    )),
+                    100.,
+                )),
+            ));
+        }
+        clauses.push((
+            Occur::Should,
+            Box::new(tantivy::query::ConstScoreQuery::new(
+                term_query(Term::from_field_text(
+                    fields.name_prefix,
+                    &format!("={text}"),
+                )),
+                1000.0,
+            )),
+        ));
+    }
+    for (index, word) in words.iter().enumerate() {
+        let term_start = clauses.len();
         clauses.push((
             Occur::Should,
             ranked(
@@ -325,7 +356,7 @@ pub fn build_query(handle: &IndexHandle, request: &Request) -> Result<Box<dyn Qu
         ));
         // The n-gram field only holds prefixes of length 2..=5, so within that
         // window a term query there is exact and costs one dictionary lookup.
-        if word.len() >= PREFIX_MIN && word.len() <= PREFIX_MAX {
+        if word.chars().count() >= PREFIX_MIN && word.chars().count() <= PREFIX_MAX {
             clauses.push((
                 Occur::Should,
                 ranked(
@@ -343,12 +374,36 @@ pub fn build_query(handle: &IndexHandle, request: &Request) -> Result<Box<dyn Qu
                 ),
             ));
         }
+        if apps {
+            // A launcher query can mix name, description and keyword tokens.
+            // Every word must match, even when a label filter is also set.
+            if index + 1 == words.len() {
+                for field in std::iter::once(fields.name).chain(content) {
+                    let mut prefix =
+                        PhrasePrefixQuery::new(vec![Term::from_field_text(field, word)]);
+                    prefix.set_max_expansions(MAX_EXPANSIONS);
+                    clauses.push((
+                        Occur::Should,
+                        ranked(
+                            Box::new(prefix),
+                            if field == fields.name {
+                                PREFIX_BOOST
+                            } else {
+                                CONTENT_BOOST
+                            },
+                        ),
+                    ));
+                }
+            }
+            let alternatives = clauses.split_off(term_start);
+            clauses.push((Occur::Must, Box::new(BooleanQuery::new(alternatives))));
+        }
     }
 
     // The last word is also matched as a prefix, so `repo` finds `report.pdf`
     // while the user is still typing - and keeps finding it after Enter, rather
     // than having a result disappear between the last keystroke and the search.
-    if let Some(last) = words.last() {
+    if !apps && let Some(last) = words.last() {
         let mut prefix = PhrasePrefixQuery::new(vec![Term::from_field_text(fields.name, last)]);
         prefix.set_max_expansions(MAX_EXPANSIONS);
         clauses.push((Occur::Should, ranked(Box::new(prefix), PREFIX_BOOST)));
@@ -358,7 +413,7 @@ pub fn build_query(handle: &IndexHandle, request: &Request) -> Result<Box<dyn Qu
         return Ok(Box::new(AllQuery));
     }
     let mut query = BooleanQuery::new(clauses);
-    if !words.is_empty() {
+    if !apps && !words.is_empty() {
         // Without this, the presence of any `Must` - the scope, a label - drops
         // the requirement to zero and the text becomes decoration: every document
         // in scope would match, ranked by nothing.

@@ -867,3 +867,43 @@ msgstr "Phóng to"
 
 msgid "Reset zoom"
 msgstr "Đặt lại mức thu phóng"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Open With…"
+msgstr "Mở bằng…"
+
+msgid "Close Preview"
+msgstr "Đóng bản xem trước"
+
+msgid "(empty file)"
+msgstr "(tệp rỗng)"
+
+msgid "(cannot be shown)"
+msgstr "(không thể hiển thị)"
+
+msgid "Next File"
+msgstr "Tệp tiếp theo"
+
+msgid "Previous File"
+msgstr "Tệp trước"
+
+msgid "Expand Preview"
+msgstr "Mở rộng bản xem trước"
+
+msgid "Select a file to preview"
+msgstr "Chọn một tệp để xem trước"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Vị trí ban đầu: {path}\n"
+"Ngày xóa: {date}"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "Đã chọn {count} mục · tổng dung lượng tệp {size}"

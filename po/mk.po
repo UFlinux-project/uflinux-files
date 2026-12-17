@@ -874,3 +874,44 @@ msgstr "Зголеми"
 
 msgid "Reset zoom"
 msgstr "Врати ја големината"
+
+msgid "Open"
+msgstr "Отвори"
+
+msgid "Open With…"
+msgstr "Отвори со…"
+
+msgid "(empty file)"
+msgstr "(празна датотека)"
+
+msgid "(cannot be shown)"
+msgstr "(не може да се прикаже)"
+
+msgid "Next File"
+msgstr "Следна датотека"
+
+msgid "Previous File"
+msgstr "Претходна датотека"
+
+msgid "Expand Preview"
+msgstr "Прошири преглед"
+
+msgid "Close Preview"
+msgstr "Затвори преглед"
+
+msgid "Select a file to preview"
+msgstr "Изберете датотека за преглед"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Оригинална локација: {path}\n"
+"Избришано: {date}"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} избрана датотека · {size} во датотеки"
+msgstr[1] "{count} избрани датотеки · {size} во датотеки"

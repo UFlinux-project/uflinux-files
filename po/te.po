@@ -872,3 +872,44 @@ msgstr "పెద్దదిచేయి"
 
 msgid "Reset zoom"
 msgstr "జూమ్ తిరిగి అమర్చు"
+
+msgid "Open"
+msgstr "తెరువు"
+
+msgid "Open With…"
+msgstr "దీనితో తెరువు…"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} దస్త్రం ఎంపిక చేయబడింది · దస్త్రాల్లో {size}"
+msgstr[1] "{count} దస్త్రాలు ఎంపిక చేయబడ్డాయి · దస్త్రాల్లో {size}"
+
+msgid "(empty file)"
+msgstr "(ఖాళీ ఫైలు)"
+
+msgid "(cannot be shown)"
+msgstr "(చూపడం సాధ్యం కాదు)"
+
+msgid "Next File"
+msgstr "తదుపరి ఫైలు"
+
+msgid "Previous File"
+msgstr "మునుపటి ఫైలు"
+
+msgid "Expand Preview"
+msgstr "మునుజూపును విస్తరించు"
+
+msgid "Close Preview"
+msgstr "మునుజూపును మూసివేయి"
+
+msgid "Select a file to preview"
+msgstr "మునుజూపు చూడటానికి ఒక ఫైలును ఎంచుకోండి"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"అసలు స్థానం: {path}\n"
+"తొలగించిన తేదీ: {date}"

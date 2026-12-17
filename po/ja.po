@@ -860,3 +860,43 @@ msgstr "拡大"
 
 msgid "Reset zoom"
 msgstr "ズームをリセット"
+
+msgid "Open"
+msgstr "開く(_O)"
+
+msgid "Open With…"
+msgstr "開くアプリを選択…"
+
+msgid "Close Preview"
+msgstr "プレビューを閉じる"
+
+msgid "(empty file)"
+msgstr "(空のファイル)"
+
+msgid "(cannot be shown)"
+msgstr "(表示できません)"
+
+msgid "Next File"
+msgstr "次のファイル"
+
+msgid "Previous File"
+msgstr "前のファイル"
+
+msgid "Expand Preview"
+msgstr "プレビューを拡大"
+
+msgid "Select a file to preview"
+msgstr "プレビューするファイルを選択"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"元の場所: {path}\n"
+"削除日: {date}"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} 項目を選択中 · ファイルの合計 {size}"

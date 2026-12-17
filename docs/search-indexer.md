@@ -1,13 +1,10 @@
 # The search indexer
 
 `uflinux-searchd` is a headless GLib/GIO service that owns two Tantivy indexes
-and answers questions about them over D-Bus. It is activated by the bus on the
-first indexed query and exits after `idle_exit_secs` (120 by default) with no clients.
-The Start menu can search its local app catalog without activating it. The
-Files filter sends a file query on demand. A cold index starts work only for
-the requested scope.
-
-Two indexes, not one:
+and answers queries over D-Bus. Start checks the service on opening, taskbar
+Search also prepares the app index, and Files requests the selected scope.
+Browsing launchers does not require the service. File indexing starts on
+demand. After `idle_exit_secs` (120 by default) without activity the daemon exits.
 
 | Index | Contents | Why separate |
 | --- | --- | --- |
@@ -97,6 +94,9 @@ watches. Past the cap, the overflowing directories are reported as needing a
 rescan rather than watched, and a bounded periodic partial rescan covers them.
 The descriptor count stays bounded on a home directory with hundreds of thousands
 of directories, which is the case that breaks an unbounded watcher.
+When an XDG data directory exists but has no applications folder, a temporary
+watch on the parent catches the first installation. The daemon switches to the
+new folder once it appears.
 
 A change inside a watched directory is a `resync` of that directory: re-read it,
 delete the records under it, add what is there now. That is cheaper than tracking
@@ -162,24 +162,27 @@ a signature, and validation happens in one place.
 
 | Method | Body | Answer |
 | --- | --- | --- |
+| `PrepareSearch` | booleans `apps` and `files` | readiness booleans for both indexes |
 | `SearchFiles` | a query | `Search` |
 | `SearchApps` | text, labels, order, page | `Search` |
 | `Status` | `{}` | `Status` |
 | `Reindex` | optional root | `Ack`, then `Progress`/`Changed` |
 | `SetRoots` | absolute paths | `Ack` |
 
-Signals: `Changed` (something was indexed, with a monotonic generation, so a client
-that saw a larger one already has this one) and `Progress` (a crawl says what phase
-it is in and how far it has got; `total` is 0 while unknown, which is most of the
-time).
+PrepareSearch starts only the requested indexes. Two false flags perform a
+health check. A false result means indexing is pending. Subscribe before the
+call and retry the affected group on Changed. IndexFailed carries the failed
+index name as a JSON string. Progress reports the phase and completed count.
+The existing query and status methods retain their original reply shapes.
 
-`dispatch` never touches the writer, so a query cannot block behind a crawl — it
-reports `Unavailable` instead, which is retryable. `Reindex` and `SetRoots` are
-refused while a crawl holds the writer, because a second crawl would fail on the
-directory lock and report that instead of the truth. `SetRoots` replaces the whole
-set rather than adding to it.
+One writer thread gives the small launcher crawl priority between file batches.
+A full application rebuild commits removals and additions together. A failed
+queue submission clears the request flag for retry. SetRoots persists the new
+list, retaining content modes and labels for surviving paths. A mismatched cache
+is hidden until its replacement commits. A valid warm file index can serve
+queries during a background refresh after an idle exit.
 
-Three rules, all of them because the caller is another process:
+The original request methods have three wire rules.
 
 1. **Unknown fields are rejected.** A client that sends `mimetype` where `mimes`
    is expected would otherwise get an unfiltered answer and no explanation, which
@@ -197,42 +200,17 @@ page, so a scope selector and a type filter can show a real number.
 
 ## Application search, and the start menu handoff
 
-The application index is built by `ufm_index::apps`, a hand-parsed INI subset —
-not `Gio::DesktopAppInfo`, which would put a GLib type system inside the crate
-whose whole argument is a 24 MiB idle footprint. It parses only what decides
-whether an entry is offered and how it is found: `Type`, `Name`, `GenericName`,
-`Comment`, `Keywords`, `Categories`, `NoDisplay`, `Hidden`, `OnlyShowIn`,
-`NotShowIn`, `TryExec`, `Exec`, `Icon`. Only the first group counts, so a
-`[Desktop Action x]`'s `Name` cannot masquerade as the application name.
-`Name[locale]` is ignored on purpose: the component that knows the UI locale is
-the one that displays the name.
+The application crawler reads the desktop entry group in XDG precedence order.
+The first desktop ID wins, including Hidden overrides. Nested IDs use hyphens.
+Flatpak exports keep the symlink path when the target is a regular file. Both
+the session name and the original name are searchable. Each word must match a
+name, keyword or description. An exact folded name scores above a prefix, which
+scores above a description. App results carry the kind "app".
 
-Roots are `$XDG_DATA_HOME/applications` then each `$XDG_DATA_DIRS/applications`,
-deduplicated by desktop id so a user's copy replaces the system one. An entry
-that is `NoDisplay`, `Hidden`, excluded by `NotShowIn`, or whose `TryExec` is not
-installed never reaches the index rather than being indexed and filtered — so
-**every result is launchable**, and the caller does not have to check. The reasons
-for skipping are tracked separately from read failures: a directory of desktop
-files routinely holds a `mimeinfo.cache` or a `.directory`, and none of those is a
-problem with the index.
-
-An application record carries `kind: file`, `size: 0` and **no** `mime`. The type
-of a `.desktop` file is not the type of what it opens, and an empty field makes a
-type filter match nothing here rather than everything. `GenericName` and `Comment`
-go in as body text, not as labels — "disk usage" has to find the entry whose
-comment merely mentions it, and a label is a filter, not free text. `Categories`
-and `Keywords` become the labels.
-
-The resident Start menu sends `SearchApps` and `SearchFiles` for the current
-query. It uses the returned desktop-entry paths to look up localized labels,
-icons and launch metadata in its GIO catalog. Local application matches
-supplement the ranked indexed matches. File and folder results are shown below
-applications and use the default URI handler. Start searches file names and
-refreshes the affected result group when the daemon emits `Changed`.
-
-`SearchApps` answers with body matching forced on and hidden-exclusion forced off:
-body text is the point of an application search, and entries under
-`/usr/share/applications` are never dotfiles, so the filter clause is free.
+Start and taskbar Search use this service for every match. GIO supplies visible
+launcher metadata and handles activation. The shell asks for apps first, shows
+files below them, and opts in to hidden files and content only when configured.
+If the service cannot be reached, browsing and launching apps remain available.
 
 ## The UI side
 
@@ -271,7 +249,5 @@ column panes are dropped for the duration — matches from all over the disk are
 a chain of folders — and the folder's own rows are kept aside rather than
 discarded, so putting the bar away restores the window without re-reading it.
 
-Application results arrive as `kind: file` on a `.desktop` path, and the row turns
-that into an application: the mimetype is supplied as `application/x-desktop`
-whatever the record says, so a desktop entry opens through the desktop's own rules
-rather than in a text editor. Application activation uses desktop-entry handling for the selected path.
+Only results with kind "app" use desktop-entry activation. A file search
+can return an ordinary .desktop file, which keeps its file handling.

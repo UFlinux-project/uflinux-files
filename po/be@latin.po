@@ -882,3 +882,45 @@ msgstr "Pavialičyć"
 
 msgid "Reset zoom"
 msgstr "Skinuć maštab"
+
+msgid "Open"
+msgstr "Adkryć"
+
+msgid "Open With…"
+msgstr "Adčyni pry dapamozie…"
+
+msgid "Close Preview"
+msgstr "Zakryć pieradprahlad"
+
+msgid "(empty file)"
+msgstr "(prazny fajł)"
+
+msgid "(cannot be shown)"
+msgstr "(ni možna pakazać)"
+
+msgid "Next File"
+msgstr "Nastupny fajł"
+
+msgid "Previous File"
+msgstr "Piałyjšy fajł"
+
+msgid "Expand Preview"
+msgstr "Razšyryć pahlad"
+
+msgid "Select a file to preview"
+msgstr "Abiaryć fajł dla pahladu"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} element vybrany · {size} u fajłach"
+msgstr[1] "{count} elementy vybranyja · {size} u fajłach"
+msgstr[2] "{count} elementa vybranyja · {size} u fajłach"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Pachatkovaе miesca: {path}\n"
+"Vydalena: {date}"

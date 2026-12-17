@@ -884,3 +884,44 @@ msgstr "چوڭايت"
 
 msgid "Reset zoom"
 msgstr "ئەسلى چوڭلۇققا قايتۇر"
+
+msgid "Open"
+msgstr "ئاچ"
+
+msgid "Open With…"
+msgstr "ئاچقۇز…"
+
+msgid "Close Preview"
+msgstr "ئالدىن كۆرۈشنى تاقاش"
+
+msgid "(empty file)"
+msgstr "(قۇرۇق ھۆججەت)"
+
+msgid "(cannot be shown)"
+msgstr "(كۆرسەتكىلى بولمايدۇ)"
+
+msgid "Next File"
+msgstr "كېيىنكى ھۆججەت"
+
+msgid "Previous File"
+msgstr "ئالدىنقى ھۆججەت"
+
+msgid "Expand Preview"
+msgstr "ئالدىن كۆرۈشنى كېڭەيتىش"
+
+msgid "Select a file to preview"
+msgstr "ئالدىن كۆرۈش ئۈچۈن ھۆججەت تاللاڭ"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} ھۆججەت تاللاندى · ھۆججەتلەردە {size}"
+msgstr[1] "{count} ھۆججەت تاللاندى · ھۆججەتلەردە {size}"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"ئەسلى ئورنى: {path}\n"
+"ئۆچۈرۈلگەن ۋاقتى: {date}"

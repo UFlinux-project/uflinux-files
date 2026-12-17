@@ -882,3 +882,46 @@ msgstr "Približaj"
 
 msgid "Reset zoom"
 msgstr "Ponastavi povečavo"
+
+msgid "Open"
+msgstr "Odpri"
+
+msgid "Open With…"
+msgstr "Odpri z …"
+
+msgid "Close Preview"
+msgstr "Zapri predogled"
+
+msgid "(empty file)"
+msgstr "(prazna datoteka)"
+
+msgid "(cannot be shown)"
+msgstr "(ni mogoče prikazati)"
+
+msgid "Next File"
+msgstr "Naslednja datoteka"
+
+msgid "Previous File"
+msgstr "Prejšnja datoteka"
+
+msgid "Expand Preview"
+msgstr "Razširi predogled"
+
+msgid "Select a file to preview"
+msgstr "Izberite datoteko za predogled"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} izbrana datoteka · {size} v datotekah"
+msgstr[1] "{count} izbrani datoteki · {size} v datotekah"
+msgstr[2] "{count} izbrane datoteke · {size} v datotekah"
+msgstr[3] "{count} izbranih datotek · {size} v datotekah"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Izvirna lokacija: {path}\n"
+"Izbrisano: {date}"

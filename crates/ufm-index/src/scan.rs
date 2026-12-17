@@ -157,12 +157,27 @@ impl Extractor for PlainText {
 pub struct Scanner<'p, E: Extractor> {
     policy: &'p ScanPolicy,
     extractor: Option<&'p E>,
+    base: Option<&'p Path>,
+    checkpoint: Option<&'p dyn Fn() -> Result<()>>,
 }
 
 impl<'p, E: Extractor> Scanner<'p, E> {
     #[must_use]
     pub const fn new(policy: &'p ScanPolicy, extractor: Option<&'p E>) -> Self {
-        Self { policy, extractor }
+        Self {
+            policy,
+            extractor,
+            base: None,
+            checkpoint: None,
+        }
+    }
+    pub fn within(mut self, base: &'p Path) -> Self {
+        self.base = Some(base);
+        self
+    }
+    pub fn checkpoint(mut self, f: &'p dyn Fn() -> Result<()>) -> Self {
+        self.checkpoint = Some(f);
+        self
     }
 
     /// Index everything under `root`, adding to whatever is already indexed.
@@ -183,7 +198,14 @@ impl<'p, E: Extractor> Scanner<'p, E> {
             // Each open directory is a file descriptor held for the duration.
             .max_open(16);
         let mut iter = walk.into_iter();
+        let mut count = 0usize;
         while let Some(entry) = iter.next() {
+            if count % 64 == 0
+                && let Some(f) = self.checkpoint
+            {
+                f()?;
+            }
+            count += 1;
             let entry = match entry {
                 Ok(entry) => entry,
                 Err(err) => {
@@ -205,7 +227,7 @@ impl<'p, E: Extractor> Scanner<'p, E> {
             if pruned && !entry.file_type().is_dir() {
                 continue;
             }
-            self.record_for(&entry, writer, &mut stats)?;
+            self.record_for(&entry, self.base.unwrap_or(root), writer, &mut stats)?;
             if pruned {
                 stats.pruned += 1;
                 iter.skip_current_dir();
@@ -267,6 +289,7 @@ impl<'p, E: Extractor> Scanner<'p, E> {
     fn record_for(
         &self,
         entry: &walkdir::DirEntry,
+        base: &Path,
         writer: &mut Writer<'_>,
         stats: &mut CrawlStats,
     ) -> Result<()> {
@@ -286,6 +309,12 @@ impl<'p, E: Extractor> Scanner<'p, E> {
             stats.skipped_encoding += 1;
             return Ok(());
         };
+        record.hidden |= path
+            .ancestors()
+            .skip(1)
+            .take_while(|dir| *dir != base && dir.starts_with(base))
+            .filter_map(Path::file_name)
+            .any(|s| s.as_encoded_bytes().starts_with(b"."));
         if !self.policy.include_hidden && record.hidden {
             return Ok(());
         }

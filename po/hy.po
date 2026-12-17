@@ -860,3 +860,44 @@ msgstr "Մեծացնել"
 
 msgid "Reset zoom"
 msgstr "Վերականգնել մասշտաբը"
+
+msgid "Open"
+msgstr "Բացել"
+
+msgid "Open With…"
+msgstr "Բացել ծրագրով…"
+
+msgid "(empty file)"
+msgstr "(դատարկ ֆայլ)"
+
+msgid "(cannot be shown)"
+msgstr "(չի կարող ցուցադրվել)"
+
+msgid "Next File"
+msgstr "Հաջորդ ֆայլ"
+
+msgid "Previous File"
+msgstr "Նախորդ ֆայլ"
+
+msgid "Expand Preview"
+msgstr "Ընդլայնել նախադիտումը"
+
+msgid "Close Preview"
+msgstr "Փակել նախադիտումը"
+
+msgid "Select a file to preview"
+msgstr "Ընտրեք ֆայլը նախադիտելու համար"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} տարր ընտրված է · {size} Ֆայլերում"
+msgstr[1] "{count} տարրեր ընտրված են · {size} Ֆայլերում"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Արտաքին տեղը՝ {path}\n"
+"Ջնջված է՝ {date}"

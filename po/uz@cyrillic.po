@@ -869,3 +869,44 @@ msgstr "Катталаштириш"
 
 msgid "Reset zoom"
 msgstr "Масштабни тиклаш"
+
+msgid "Open"
+msgstr "Очиш"
+
+msgid "Open With…"
+msgstr "Бошқа дастур билан очиш…"
+
+msgid "(empty file)"
+msgstr "(бўш файл)"
+
+msgid "(cannot be shown)"
+msgstr "(кўрсатиб бўлмайди)"
+
+msgid "Next File"
+msgstr "Кейинги файл"
+
+msgid "Previous File"
+msgstr "Олдинги файл"
+
+msgid "Expand Preview"
+msgstr "Олдиндан кўришни кенгайтириш"
+
+msgid "Close Preview"
+msgstr "Олдиндан кўришни ёпиш"
+
+msgid "Select a file to preview"
+msgstr "Олдиндан кўриш учун файл танланг"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Асл жойлашуви: {path}\n"
+"Ўчирилган сана: {date}"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} та элемент танланди · файллар ҳажми: {size}"
+msgstr[1] "{count} та элемент танланди · файллар ҳажми: {size}"

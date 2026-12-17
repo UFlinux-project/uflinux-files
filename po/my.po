@@ -876,3 +876,43 @@ msgstr "ချဲ့ရန်"
 
 msgid "Reset zoom"
 msgstr "မူလအရွယ် ပြန်ထားရန်"
+
+msgid "Open"
+msgstr "ဖွင့်"
+
+msgid "Open With…"
+msgstr "ဖွင့်ရန်…"
+
+msgid "(empty file)"
+msgstr "(လွတ်နေသော ဖိုင်)"
+
+msgid "(cannot be shown)"
+msgstr "(ပြ၍မရပါ)"
+
+msgid "Next File"
+msgstr "နောက်ထပ် ဖိုင်"
+
+msgid "Previous File"
+msgstr "ရှေ့ ဖိုင်"
+
+msgid "Expand Preview"
+msgstr "ပုံရိပ်ကြည့်ရှုမှု ဖြန့်ပါ"
+
+msgid "Close Preview"
+msgstr "ပုံရိပ်ကြည့်ရှုမှု ပိတ်ပါ"
+
+msgid "Select a file to preview"
+msgstr "ပုံရိပ်ကြည့်ရှုရန် ဖိုင်တစ်ခု ရွေးပါ"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "ဖိုင် {count} ခု ရွေးထားသည် · ဖိုင်များတွင် {size}"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"မူလ တည်နေရာ: {path}\n"
+"ဖျက်ပြီး: {date}"

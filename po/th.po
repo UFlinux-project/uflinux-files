@@ -861,3 +861,43 @@ msgstr "ซูมเข้า"
 
 msgid "Reset zoom"
 msgstr "รีเซ็ตการซูม"
+
+msgid "Open"
+msgstr "เปิด"
+
+msgid "Open With…"
+msgstr "เปิดด้วย…"
+
+msgid "Close Preview"
+msgstr "ปิดตัวอย่าง"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "เลือก {count} ไฟล์ · {size} ในไฟล์"
+
+msgid "(empty file)"
+msgstr "(ไฟล์ว่าง)"
+
+msgid "(cannot be shown)"
+msgstr "(ไม่สามารถแสดงได้)"
+
+msgid "Next File"
+msgstr "ไฟล์ถัดไป"
+
+msgid "Previous File"
+msgstr "ไฟล์ก่อนหน้า"
+
+msgid "Expand Preview"
+msgstr "ขยายตัวอย่าง"
+
+msgid "Select a file to preview"
+msgstr "เลือกไฟล์เพื่อดูตัวอย่าง"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"ตำแหน่งเดิม: {path}\n"
+"ลบเมื่อ: {date}"

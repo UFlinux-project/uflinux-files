@@ -866,3 +866,44 @@ msgstr "Zoom ind"
 
 msgid "Reset zoom"
 msgstr "Nulstil zoom"
+
+msgid "Open"
+msgstr "Åbn"
+
+msgid "Open With…"
+msgstr "Åbn med…"
+
+msgid "Close Preview"
+msgstr "Luk forhåndsvisning"
+
+msgid "(empty file)"
+msgstr "(tom fil)"
+
+msgid "(cannot be shown)"
+msgstr "(kan ikke vises)"
+
+msgid "Next File"
+msgstr "Næste fil"
+
+msgid "Previous File"
+msgstr "Forrige fil"
+
+msgid "Expand Preview"
+msgstr "Udvid forhåndsvisning"
+
+msgid "Select a file to preview"
+msgstr "Vælg en fil til forhåndsvisning"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} fil valgt · {size} i filer"
+msgstr[1] "{count} filer valgt · {size} i filer"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Oprindelig placering: {path}\n"
+"Slettet: {date}"

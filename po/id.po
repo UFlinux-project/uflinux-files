@@ -871,3 +871,43 @@ msgstr "Perbesar"
 
 msgid "Reset zoom"
 msgstr "Atur ulang zum"
+
+msgid "Open"
+msgstr "B_uka"
+
+msgid "Open With…"
+msgstr "Buka dengan…"
+
+msgid "Close Preview"
+msgstr "Tutup Pratinjau"
+
+msgid "(empty file)"
+msgstr "(berkas kosong)"
+
+msgid "(cannot be shown)"
+msgstr "(tidak dapat ditampilkan)"
+
+msgid "Next File"
+msgstr "Berkas Berikutnya"
+
+msgid "Previous File"
+msgstr "Berkas Sebelumnya"
+
+msgid "Expand Preview"
+msgstr "Perbesar Pratinjau"
+
+msgid "Select a file to preview"
+msgstr "Pilih berkas untuk pratinjau"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} berkas dipilih · {size} di berkas"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Lokasi asli: {path}\n"
+"Dihapus: {date}"

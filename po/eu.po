@@ -884,3 +884,44 @@ msgstr "Handiagotu"
 
 msgid "Reset zoom"
 msgstr "Berrezarri zooma"
+
+msgid "Open"
+msgstr "Ireki"
+
+msgid "Open With…"
+msgstr "Ireki honekin…"
+
+msgid "Close Preview"
+msgstr "Itxi aurrebista"
+
+msgid "(empty file)"
+msgstr "(fitxategi hutsa)"
+
+msgid "(cannot be shown)"
+msgstr "(ezin da erakutsi)"
+
+msgid "Next File"
+msgstr "Hurrengo fitxategia"
+
+msgid "Previous File"
+msgstr "Aurreko fitxategia"
+
+msgid "Expand Preview"
+msgstr "Zabaldu aurrebista"
+
+msgid "Select a file to preview"
+msgstr "Aukeratu fitxategi bat aurrebistatzeko"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} elementu hautatuta · {size} fitxategietan"
+msgstr[1] "{count} elementu hautatuta · {size} fitxategietan"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Jatorrizko kokapena: {path}\n"
+"Ezabatua: {date}"

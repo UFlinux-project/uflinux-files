@@ -867,3 +867,45 @@ msgstr "הגדלה"
 
 msgid "Reset zoom"
 msgstr "איפוס התקריב"
+
+msgid "Open"
+msgstr "פתיחה"
+
+msgid "Open With…"
+msgstr "פתיחה באמצעות…"
+
+msgid "Close Preview"
+msgstr "סגירת תצוגה מקדימה"
+
+msgid "(empty file)"
+msgstr "(קובץ ריק)"
+
+msgid "(cannot be shown)"
+msgstr "(לא ניתן להצגה)"
+
+msgid "Next File"
+msgstr "הקובץ הבא"
+
+msgid "Previous File"
+msgstr "הקובץ הקודם"
+
+msgid "Expand Preview"
+msgstr "הרחבת תצוגה מקדימה"
+
+msgid "Select a file to preview"
+msgstr "בחר קובץ לתצוגה מקדימה"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "נבחר פריט אחד ({count}) · {size} בקבצים"
+msgstr[1] "נבחרו {count} פריטים · {size} בקבצים"
+msgstr[2] "נבחרו {count} פריטים · {size} בקבצים"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"מיקום מקורי: {path}\n"
+"נמחק: {date}"

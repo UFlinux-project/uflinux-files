@@ -868,3 +868,44 @@ msgstr "ಹಿಗ್ಗಿಸು"
 
 msgid "Reset zoom"
 msgstr "ಜೂಮ್ ಮರುಹೊಂದಿಸು"
+
+msgid "Open"
+msgstr "ತೆರೆ"
+
+msgid "Open With…"
+msgstr "ಇದರಿಂದ ತೆರೆ…"
+
+msgid "(empty file)"
+msgstr "(ಖಾಲಿ ಕಡತ)"
+
+msgid "(cannot be shown)"
+msgstr "(ತೋರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ)"
+
+msgid "Next File"
+msgstr "ಮುಂದಿನ ಕಡತ"
+
+msgid "Previous File"
+msgstr "ಹಿಂದಿನ ಕಡತ"
+
+msgid "Expand Preview"
+msgstr "ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ವಿಸ್ತರಿಸು"
+
+msgid "Close Preview"
+msgstr "ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಮುಚ್ಚು"
+
+msgid "Select a file to preview"
+msgstr "ಪೂರ್ವವೀಕ್ಷಿಸಲು ಒಂದು ಕಡತವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} ಕಡತ ಆಯ್ಕೆಯಾಗಿದೆ · ಕಡತಗಳಲ್ಲಿ {size}"
+msgstr[1] "{count} ಕಡತಗಳು ಆಯ್ಕೆಯಾಗಿವೆ · ಕಡತಗಳಲ್ಲಿ {size}"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"ಮೂಲ ಸ್ಥಾನ: {path}\n"
+"ಅಳಿಸಲಾಗಿದೆ: {date}"

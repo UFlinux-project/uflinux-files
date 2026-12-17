@@ -22,10 +22,7 @@
 //! division of labour: [`AppEntry`] carries `Exec` and `Icon` verbatim so a caller
 //! can hand them to a launcher without reading the file twice.
 //!
-//! Localized variants (`Name[cs]`) are ignored on purpose: the index stores the
-//! default `Name`, and the component that knows the UI locale is the one that
-//! displays it. `GKeyFile`-style line continuations are not part of the spec and are
-//! not supported here either.
+//! Index both the session translation and the original launcher name.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -87,6 +84,39 @@ pub fn default_session() -> Option<String> {
         .filter(|value| !value.is_empty())
 }
 
+fn languages() -> Vec<String> {
+    let mut locales = Vec::new();
+    for var in ["LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"] {
+        let Ok(value) = std::env::var(var) else {
+            continue;
+        };
+        if value.is_empty() {
+            continue;
+        }
+        for locale in value.split(':') {
+            let (base, modifier) = locale.split_once('@').unwrap_or((locale, ""));
+            let full = base.split('.').next().unwrap_or_default();
+            let short = full.split('_').next().unwrap_or_default();
+            for key in [full, short] {
+                if !modifier.is_empty() {
+                    locales.push(format!("{key}@{modifier}"))
+                }
+                locales.push(key.into());
+            }
+        }
+        if var != "LANGUAGE" {
+            break;
+        }
+    }
+    locales
+}
+
+pub(crate) fn fold(value: &str) -> String {
+    use caseless::Caseless;
+    use unicode_normalization::UnicodeNormalization;
+    value.nfkc().default_case_fold().nfc().collect()
+}
+
 /// One parsed entry, holding what the index needs and what a launcher needs.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AppEntry {
@@ -98,6 +128,7 @@ pub struct AppEntry {
     pub id: String,
     /// `Name`, unescaped. What a result row shows and what a name match ranks.
     pub name: String,
+    pub original: Option<String>,
     pub generic_name: Option<String>,
     pub comment: Option<String>,
     /// `Categories`, split on `;` with the deprecated ones dropped. These become the
@@ -138,6 +169,9 @@ impl AppEntry {
     /// that is not an indexable application is `Ok(None)`. Pass [`default_session`] for
     /// the current desktop, or `None` to ignore the show-in rules.
     pub fn load(path: &Path, session: Option<&str>) -> Result<Option<Self>> {
+        if std::fs::metadata(path).is_ok_and(|m| !m.is_file() || m.len() > 1024 * 1024) {
+            return Ok(None);
+        }
         let text = std::fs::read_to_string(path)
             .map_err(|e| Error::Config(format!("cannot read {}: {e}", path.display())))?;
         Ok(Self::parse(path, &text, session).ok())
@@ -161,6 +195,20 @@ impl AppEntry {
         let Some(name) = name else {
             return Err(Skip::Unnamed);
         };
+        let languages = languages();
+        let local = |key: &str| {
+            languages.iter().find_map(|lang| {
+                fields
+                    .get(&format!("{key}[{lang}]"))
+                    .filter(|v| !v.is_empty())
+            })
+        };
+        let original = local("Name").filter(|v| **v != name).map(|_| name.clone());
+        let name = local("Name").cloned().unwrap_or(name);
+        let both = |key: &str| match (fields.get(key), local(key)) {
+            (Some(a), Some(b)) if a != b => Some(format!("{b} {a}")),
+            (a, b) => b.or(a).cloned(),
+        };
         // `Hidden` is a user or a distro taking an entry out of the menus,
         // `NoDisplay` the packager's version of the same. Both are absolute.
         if flag(&fields, "Hidden") || flag(&fields, "NoDisplay") {
@@ -183,8 +231,9 @@ impl AppEntry {
             path: path.to_path_buf(),
             id,
             name,
-            generic_name: fields.get("GenericName").cloned(),
-            comment: fields.get("Comment").cloned(),
+            original,
+            generic_name: both("GenericName"),
+            comment: both("Comment"),
             categories: meaningful_categories(
                 fields
                     .get("Categories")
@@ -192,7 +241,10 @@ impl AppEntry {
             ),
             keywords: fields
                 .get("Keywords")
-                .map_or_else(Vec::new, |value| keyword_terms(value.as_str())),
+                .into_iter()
+                .chain(local("Keywords"))
+                .flat_map(|v| keyword_terms(v))
+                .collect(),
             icon: fields.get("Icon").cloned().filter(|v| !v.is_empty()),
             exec: fields.get("Exec").cloned().filter(|v| !v.is_empty()),
         })
@@ -217,6 +269,7 @@ impl AppEntry {
         let content = [self.generic_name.as_deref(), self.comment.as_deref()]
             .into_iter()
             .flatten()
+            .chain(self.keywords.iter().map(String::as_str))
             .filter(|text| !text.is_empty())
             .collect::<Vec<_>>()
             .join(" ");
@@ -278,8 +331,13 @@ fn entry_fields(text: &str) -> Option<BTreeMap<String, String>> {
             continue;
         };
         let key = key.trim();
-        // A localized variant is a different key; see the module notes.
-        if key.is_empty() || key.contains('[') {
+        // Avoid keeping every translation of a large launcher in memory.
+        if key.is_empty()
+            || (key.contains('[')
+                && !["Name[", "GenericName[", "Comment[", "Keywords["]
+                    .iter()
+                    .any(|prefix| key.starts_with(prefix)))
+        {
             continue;
         }
         fields.insert(key.to_string(), unescape(value.trim()));
@@ -463,17 +521,21 @@ impl AppCrawler {
     /// failure fixes itself.
     #[must_use]
     pub fn crawl(&mut self) -> Vec<AppEntry> {
+        self.seen.clear();
+        self.stats = AppScanStats::default();
         let mut entries = Vec::new();
         for dir in &self.dirs {
             for path in desktop_files(dir) {
-                let Some(stem) = path.file_stem().and_then(|name| name.to_str()) else {
+                let Some(relative) = path.strip_prefix(dir).ok().and_then(Path::to_str) else {
                     continue;
                 };
-                if !self.seen.insert(stem.to_string()) {
+                let id = relative.trim_end_matches(".desktop").replace('/', "-");
+                if !self.seen.insert(id.clone()) {
                     continue;
                 }
                 match AppEntry::load(&path, self.session.as_deref()) {
-                    Ok(Some(entry)) => {
+                    Ok(Some(mut entry)) => {
+                        entry.id = id;
                         self.stats.indexed += 1;
                         entries.push(entry);
                     }
@@ -497,20 +559,19 @@ impl Default for AppCrawler {
     }
 }
 
-/// The `.desktop` files in `dir` and one level below it, sorted, so a crawl is
-/// reproducible and a rebuild produces the same segments.
-///
-/// One level down is what the menu spec's sub-directory structure looks like in
-/// practice. `max_depth` is also what keeps a symlinked directory from turning the
-/// crawl into a long detour.
+/// Bounded, deterministic traversal. Follow links to launcher files only,
+/// keeping the exported path as the launch identity.
 fn desktop_files(dir: &Path) -> Vec<PathBuf> {
     walkdir::WalkDir::new(dir)
-        .max_depth(2)
+        .max_depth(32)
         .follow_links(false)
         .sort_by_file_name()
         .into_iter()
         .filter_map(std::result::Result::ok)
-        .filter(|entry| entry.file_type().is_file())
+        .filter(|entry| {
+            entry.file_type().is_file()
+                || (entry.file_type().is_symlink() && entry.path().is_file())
+        })
         .filter(|entry| entry.path().extension().is_some_and(|ext| ext == "desktop"))
         .map(walkdir::DirEntry::into_path)
         .collect()
@@ -553,7 +614,10 @@ Terminal=false
     #[test]
     fn a_plain_entry_becomes_a_record_with_labels_and_body_text() {
         let entry = parse_ok(BAOB);
-        assert_eq!(entry.name, "Disk Usage Analyzer");
+        assert_eq!(
+            entry.original.as_ref().unwrap_or(&entry.name),
+            "Disk Usage Analyzer"
+        );
         assert_eq!(entry.id, "org.gnome.baob");
         assert_eq!(entry.exec.as_deref(), Some("baob %U"));
         assert_eq!(entry.icon.as_deref(), Some("org.gnome.baob"));
@@ -571,7 +635,7 @@ Terminal=false
         );
         assert_eq!(
             record.content.as_deref(),
-            Some("Storage tool Scan folders and draw pie charts"),
+            Some("Storage tool Scan folders and draw pie charts disk usage space"),
             "the description is body text, so a description word can match"
         );
         assert_eq!(
@@ -669,14 +733,20 @@ Terminal=false
             "{BAOB}\n[Desktop Action new-window]\nName=Open a New Window\nExec=baob --new-window\n"
         );
         let entry = parse_ok(&text);
-        assert_eq!(entry.name, "Disk Usage Analyzer");
+        assert_eq!(
+            entry.original.as_ref().unwrap_or(&entry.name),
+            "Disk Usage Analyzer"
+        );
     }
 
     #[test]
-    fn a_localized_name_is_left_for_the_component_that_knows_the_locale() {
+    fn the_original_name_is_always_available() {
         let text = format!("{BAOB}Name[cs]=Analyzor vyuziti disku\n");
         let entry = parse_ok(&text);
-        assert_eq!(entry.name, "Disk Usage Analyzer");
+        assert_eq!(
+            entry.original.as_ref().unwrap_or(&entry.name),
+            "Disk Usage Analyzer"
+        );
     }
 
     #[test]

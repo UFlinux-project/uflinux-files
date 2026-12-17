@@ -878,3 +878,44 @@ msgstr "Ampitomboy"
 
 msgid "Reset zoom"
 msgstr "Avereno ny habe"
+
+msgid "Open"
+msgstr "Sokafy"
+
+msgid "Open With…"
+msgstr "Sokafy amin'ny alalan'ny…"
+
+msgid "(empty file)"
+msgstr "(rakitra tsy misy)"
+
+msgid "(cannot be shown)"
+msgstr "(tsy azo aseho)"
+
+msgid "Next File"
+msgstr "Rakitra manaraka"
+
+msgid "Previous File"
+msgstr "Rakitra taloha"
+
+msgid "Expand Preview"
+msgstr "Hampitahiry ny fanehoana"
+
+msgid "Close Preview"
+msgstr "Akatona ny fanehoana"
+
+msgid "Select a file to preview"
+msgstr "Misafidy rakitra hampiseho"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Toerana tany am-boalohany: {path}\n"
+"Nesorina: {date}"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} rakitra voafidy · {size} ao amin'ny rakitra"
+msgstr[1] "{count} rakitra voafidy · {size} ao amin'ny rakitra"

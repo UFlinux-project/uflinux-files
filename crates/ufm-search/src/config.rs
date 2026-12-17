@@ -204,11 +204,15 @@ impl IndexConfig {
     ///
     /// Nesting matters because a crawl writes one record per path: indexing
     /// `/home/u` and `/home/u/Documents` would produce two records for every
-    /// document, and every search would show it twice. The outer root wins, since
-    /// it was asked for first.
+    /// document, and every search would show it twice. The outer root wins in either order.
     pub fn normalize(&mut self) {
         self.roots.retain(|root| {
-            root.path.is_absolute() && root.path.file_name().is_some_and(|name| !name.is_empty())
+            root.path.is_absolute()
+                && !root
+                    .path
+                    .components()
+                    .any(|c| matches!(c, std::path::Component::ParentDir))
+                && root.path.file_name().is_some_and(|name| !name.is_empty())
         });
         let mut kept: Vec<Root> = Vec::with_capacity(self.roots.len());
         for root in std::mem::take(&mut self.roots) {
@@ -218,6 +222,7 @@ impl IndexConfig {
             // content mode the user chose deliberately.
             let nested = kept.iter().any(|outer| root.path.starts_with(&outer.path));
             if !nested {
+                kept.retain(|other| !other.path.starts_with(&root.path));
                 kept.push(root);
             }
         }

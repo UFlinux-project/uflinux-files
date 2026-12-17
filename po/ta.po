@@ -880,3 +880,44 @@ msgstr "பெரிதாக்கு"
 
 msgid "Reset zoom"
 msgstr "அளவை மீட்டமை"
+
+msgid "Open"
+msgstr "திற"
+
+msgid "Open With…"
+msgstr "இதனால் திற…"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} கோப்பு தேர்ந்தெடுக்கப்பட்டது · கோப்புகளில் {size}"
+msgstr[1] "{count} கோப்புகள் தேர்ந்தெடுக்கப்பட்டன · கோப்புகளில் {size}"
+
+msgid "(empty file)"
+msgstr "(வெற்றுக் கோப்பு)"
+
+msgid "(cannot be shown)"
+msgstr "(காட்ட முடியவில்லை)"
+
+msgid "Next File"
+msgstr "அடுத்த கோப்பு"
+
+msgid "Previous File"
+msgstr "முந்தைய கோப்பு"
+
+msgid "Expand Preview"
+msgstr "முன்னோட்டத்தை விரிவாக்கு"
+
+msgid "Close Preview"
+msgstr "முன்னோட்டத்தை மூடு"
+
+msgid "Select a file to preview"
+msgstr "முன்னோட்டம் பார்க்க ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"அசல் இடம்: {path}\n"
+"நீக்கப்பட்டது: {date}"

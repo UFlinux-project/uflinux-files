@@ -868,3 +868,48 @@ msgstr "Chwyddo i mewn"
 
 msgid "Reset zoom"
 msgstr "Ailosod y chwyddo"
+
+msgid "Open"
+msgstr "Agor"
+
+msgid "Open With…"
+msgstr "Agor Gyda…"
+
+msgid "(empty file)"
+msgstr "(ffeil gwag)"
+
+msgid "(cannot be shown)"
+msgstr "(ni ellir ei ddangos)"
+
+msgid "Next File"
+msgstr "Y Ffeil Nesaf"
+
+msgid "Previous File"
+msgstr "Y Ffeil Flaenorol"
+
+msgid "Expand Preview"
+msgstr "Ehangu Rhagolwg"
+
+msgid "Close Preview"
+msgstr "Cau Rhagolwg"
+
+msgid "Select a file to preview"
+msgstr "Dewiswch ffeil i'w rhagolwg"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
+msgstr[1] "{count} eitem wedi'i dewis · {size} mewn ffeiliau"
+msgstr[2] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
+msgstr[3] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
+msgstr[4] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
+msgstr[5] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Lleoliad gwreiddiol: {path}\n"
+"Dilewyd: {date}"

@@ -863,3 +863,44 @@ msgstr "Чоңойтуу"
 
 msgid "Reset zoom"
 msgstr "Масштабды калыбына келтирүү"
+
+msgid "Open"
+msgstr "Ачуу"
+
+msgid "Open With…"
+msgstr "Башка менен ачуу…"
+
+msgid "(empty file)"
+msgstr "(бош файл)"
+
+msgid "(cannot be shown)"
+msgstr "(көрсөтүүгө болбойт)"
+
+msgid "Next File"
+msgstr "Кийинки файл"
+
+msgid "Previous File"
+msgstr "Мурунку файл"
+
+msgid "Expand Preview"
+msgstr "Алдын ала көрүүнү кеңейтүү"
+
+msgid "Close Preview"
+msgstr "Алдын ала көрүүнү жабуу"
+
+msgid "Select a file to preview"
+msgstr "Алдын ала көрүү үчүн файлды тандаңыз"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} файл тандалды · {size} файлдарда"
+msgstr[1] "{count} файл тандалды · {size} файлдарда"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Баштапкы жайгашуу: {path}\n"
+"Өчүрүлгөн: {date}"

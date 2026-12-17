@@ -880,3 +880,44 @@ msgstr "Lähennä"
 
 msgid "Reset zoom"
 msgstr "Palauta oletuskoko"
+
+msgid "Open"
+msgstr "Avaa"
+
+msgid "Open With…"
+msgstr "Avaa sovelluksella…"
+
+msgid "Close Preview"
+msgstr "Sulje esikatselu"
+
+msgid "(empty file)"
+msgstr "(tyhjä tiedosto)"
+
+msgid "(cannot be shown)"
+msgstr "(ei voida näyttää)"
+
+msgid "Next File"
+msgstr "Seuraava tiedosto"
+
+msgid "Previous File"
+msgstr "Edellinen tiedosto"
+
+msgid "Expand Preview"
+msgstr "Laajenna esikatselu"
+
+msgid "Select a file to preview"
+msgstr "Valitse esikatseltava tiedosto"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} kohde valittu · {size} tiedostoissa"
+msgstr[1] "{count} kohdetta valittu · {size} tiedostoissa"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Alkuperäinen sijainti: {path}\n"
+"Poistettu: {date}"

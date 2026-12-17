@@ -852,3 +852,43 @@ msgstr "ຂະຫຍາຍ"
 
 msgid "Reset zoom"
 msgstr "ຕັ້ງການຊູມຄືນ"
+
+msgid "Open"
+msgstr "ເປີດ"
+
+msgid "Open With…"
+msgstr "ເປີດດ້ວຍ…"
+
+msgid "Close Preview"
+msgstr "ປິດຕົວຢ່າງ"
+
+msgid "(empty file)"
+msgstr "(ໄຟລ໌ວ່າງ)"
+
+msgid "(cannot be shown)"
+msgstr "(ບໍ່ສາມາດສະແດງໄດ້)"
+
+msgid "Next File"
+msgstr "ໄຟລ໌ຖັດໄປ"
+
+msgid "Previous File"
+msgstr "ໄຟລ໌ກ່ອນໜ້າ"
+
+msgid "Expand Preview"
+msgstr "ຂະຫຍາຍການສະແດງຕົວຢ່າງ"
+
+msgid "Select a file to preview"
+msgstr "ເລືອກໄຟລ໌ເພື່ອສະແດງຕົວຢ່າງ"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"ຕຳແໜ່ງເດີມ: {path}\n"
+"ລຶບ: {date}"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "ເລືອກໄຟລ໌ {count} ຢູ່ · {size} ໃນໄຟລ໌"

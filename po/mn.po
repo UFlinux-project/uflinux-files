@@ -862,3 +862,44 @@ msgstr "Томруулах"
 
 msgid "Reset zoom"
 msgstr "Хэмжээг сэргээх"
+
+msgid "Open"
+msgstr "Нээх"
+
+msgid "Open With…"
+msgstr "Дараах програмаар нээ…"
+
+msgid "(empty file)"
+msgstr "(хоосон файл)"
+
+msgid "(cannot be shown)"
+msgstr "(харуулах боломжгүй)"
+
+msgid "Next File"
+msgstr "Дараагийн файл"
+
+msgid "Previous File"
+msgstr "Өмнөх файл"
+
+msgid "Expand Preview"
+msgstr "Урьдчилсан харацыг өргөтгөх"
+
+msgid "Close Preview"
+msgstr "Урьдчилсан харацыг хаах"
+
+msgid "Select a file to preview"
+msgstr "Урьдчилан харах файлуудыг сонгоно уу"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} файл сонгогдсон · {size} хэмжээтэй"
+msgstr[1] "{count} файл сонгогдсон · {size} хэмжээтэй"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Эхний байршил: {path}\n"
+"Устгасан: {date}"

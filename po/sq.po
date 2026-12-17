@@ -856,3 +856,44 @@ msgstr "Zmadho"
 
 msgid "Reset zoom"
 msgstr "Rikthe zmadhimin"
+
+msgid "Open"
+msgstr "Hap"
+
+msgid "Open With…"
+msgstr "Hap me…"
+
+msgid "(empty file)"
+msgstr "(skedar bosh)"
+
+msgid "(cannot be shown)"
+msgstr "(nuk mund të shfaqet)"
+
+msgid "Next File"
+msgstr "Skedari tjetër"
+
+msgid "Previous File"
+msgstr "Skedari i mëparshëm"
+
+msgid "Expand Preview"
+msgstr "Zgjero paraparjen"
+
+msgid "Close Preview"
+msgstr "Mbyll paraparjen"
+
+msgid "Select a file to preview"
+msgstr "Zgjidhni një skedar për ta paraparë"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} artikull i zgjedhur · {size} në skedarë"
+msgstr[1] "{count} artikuj të zgjedhur · {size} në skedarë"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Vendndodhja origjinale: {path}\n"
+"Fshirë: {date}"

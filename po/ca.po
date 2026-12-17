@@ -892,3 +892,45 @@ msgstr "Amplia"
 
 msgid "Reset zoom"
 msgstr "Restableix el zoom"
+
+msgid "Open"
+msgstr "Obre"
+
+msgid "Open With…"
+msgstr "Obre amb…"
+
+msgid "Close Preview"
+msgstr "Tanca la visualització prèvia"
+
+msgid "(empty file)"
+msgstr "(fitxer buit)"
+
+msgid "(cannot be shown)"
+msgstr "(no es pot mostrar)"
+
+msgid "Next File"
+msgstr "Fitxer següent"
+
+msgid "Previous File"
+msgstr "Fitxer anterior"
+
+msgid "Expand Preview"
+msgstr "Amplia la previsualització"
+
+msgid "Select a file to preview"
+msgstr "Seleccioneu un fitxer per previsualitzar-lo"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} element seleccionat · {size} en fitxers"
+msgstr[1] "{count} elements seleccionats · {size} en fitxers"
+msgstr[2] "{count} elements seleccionats · {size} en fitxers"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Ubicació original: {path}\n"
+"Eliminat: {date}"

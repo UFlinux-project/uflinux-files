@@ -879,3 +879,45 @@ msgstr "Ingrandisci"
 
 msgid "Reset zoom"
 msgstr "Ripristina zoom"
+
+msgid "Open"
+msgstr "A_pri"
+
+msgid "Open With…"
+msgstr "Apri con…"
+
+msgid "Close Preview"
+msgstr "Chiudi anteprima"
+
+msgid "(empty file)"
+msgstr "(file vuoto)"
+
+msgid "(cannot be shown)"
+msgstr "(impossibile visualizzare)"
+
+msgid "Next File"
+msgstr "File successivo"
+
+msgid "Previous File"
+msgstr "File precedente"
+
+msgid "Expand Preview"
+msgstr "Espandi anteprima"
+
+msgid "Select a file to preview"
+msgstr "Seleziona un file da visualizzare in anteprima"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Posizione originale: {path}\n"
+"Eliminato: {date}"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} elemento selezionato · {size} nei file"
+msgstr[1] "{count} elementi selezionati · {size} nei file"
+msgstr[2] "{count} elementi selezionati · {size} nei file"

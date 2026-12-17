@@ -884,3 +884,45 @@ msgstr "Павялічыць"
 
 msgid "Reset zoom"
 msgstr "Скінуць маштаб"
+
+msgid "Open"
+msgstr "Адкрыць"
+
+msgid "Open With…"
+msgstr "Адкрыць праз…"
+
+msgid "Close Preview"
+msgstr "Закрыць перадпрагляд"
+
+msgid "(empty file)"
+msgstr "(пусты файл)"
+
+msgid "(cannot be shown)"
+msgstr "(нельга адлюстраваць)"
+
+msgid "Next File"
+msgstr "Наступны файл"
+
+msgid "Previous File"
+msgstr "Папярэдні файл"
+
+msgid "Expand Preview"
+msgstr "Разгарнуць папярэдні прагляд"
+
+msgid "Select a file to preview"
+msgstr "Абярыце файл для папярэдняга прагляду"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "Выбрана {count} запіс · {size} у Файлах"
+msgstr[1] "Выбрана {count} запісы · {size} у Файлах"
+msgstr[2] "Выбрана {count} запісаў · {size} у Файлах"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Арыгінальнае месцазнаходжанне: {path}\n"
+"Выдалена: {date}"

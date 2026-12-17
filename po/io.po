@@ -847,3 +847,44 @@ msgstr "Grandigar"
 
 msgid "Reset zoom"
 msgstr "Restaurar la grandeso"
+
+msgid "Open"
+msgstr "Ferar"
+
+msgid "Open With…"
+msgstr "Apertez Per…"
+
+msgid "(empty file)"
+msgstr "(fileo nula)"
+
+msgid "(cannot be shown)"
+msgstr "(ne monstrebla)"
+
+msgid "Next File"
+msgstr "Sekvanta fileo"
+
+msgid "Previous File"
+msgstr "Antea fileo"
+
+msgid "Expand Preview"
+msgstr "Expandar la previzion"
+
+msgid "Close Preview"
+msgstr "Klozar la previzion"
+
+msgid "Select a file to preview"
+msgstr "Selektar fileo por previzion"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} dokumento selektita · {size} en dokumenti"
+msgstr[1] "{count} dokumenti selektita · {size} en dokumenti"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Originala loko: {path}\n"
+"Deletita: {date}"

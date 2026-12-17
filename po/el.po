@@ -893,3 +893,44 @@ msgstr "Μεγέθυνση"
 
 msgid "Reset zoom"
 msgstr "Επαναφορά μεγέθυνσης"
+
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgid "Open With…"
+msgstr "Άνοιγμα με…"
+
+msgid "Close Preview"
+msgstr "Κλείσιμο προεπισκόπησης"
+
+msgid "(empty file)"
+msgstr "(κενό αρχείο)"
+
+msgid "(cannot be shown)"
+msgstr "(δεν μπορεί να εμφανιστεί)"
+
+msgid "Next File"
+msgstr "Επόμενο αρχείο"
+
+msgid "Previous File"
+msgstr "Προηγούμενο αρχείο"
+
+msgid "Expand Preview"
+msgstr "Ανάπτυξη προεπισκόπησης"
+
+msgid "Select a file to preview"
+msgstr "Επιλέξτε ένα αρχείο για προεπισκόπηση"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} στοιχείο επιλεγμένο · {size} σε αρχεία"
+msgstr[1] "{count} στοιχεία επιλεγμένα · {size} σε αρχεία"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Αρχική θέση: {path}\n"
+"Διαγράφηκε: {date}"

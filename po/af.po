@@ -872,3 +872,44 @@ msgstr "Zoem in"
 
 msgid "Reset zoom"
 msgstr "Herstel zoem"
+
+msgid "Open"
+msgstr "Maak oop"
+
+msgid "Open With…"
+msgstr "Open met…"
+
+msgid "(empty file)"
+msgstr "(leë lêer)"
+
+msgid "(cannot be shown)"
+msgstr "(kan nie gewys word nie)"
+
+msgid "Next File"
+msgstr "Volgende lêer"
+
+msgid "Previous File"
+msgstr "Vorige lêer"
+
+msgid "Expand Preview"
+msgstr "Voorbeeld uitbrei"
+
+msgid "Close Preview"
+msgstr "Voorbeeld sluit"
+
+msgid "Select a file to preview"
+msgstr "Kies 'n lêer om voor te sien"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} item geselekteer · {size} in lêers"
+msgstr[1] "{count} items geselekteer · {size} in lêers"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Oorspronklike ligging: {path}\n"
+"Verwyder: {date}"

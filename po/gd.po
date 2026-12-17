@@ -899,3 +899,46 @@ msgstr "Sùm a-steach"
 
 msgid "Reset zoom"
 msgstr "Ath-shuidhich an sùm"
+
+msgid "Open"
+msgstr "Fosgail"
+
+msgid "Open With…"
+msgstr "Fosgail le…"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} nì air a thaghadh · {size} ann am faidhlichean"
+msgstr[1] "{count} nì air an taghadh · {size} ann am faidhlichean"
+msgstr[2] "{count} nì air an taghadh · {size} ann am faidhlichean"
+msgstr[3] "{count} nì air an taghadh · {size} ann am faidhlichean"
+
+msgid "(empty file)"
+msgstr "(faidhle falamh)"
+
+msgid "(cannot be shown)"
+msgstr "(chan urrainn a shealltainn)"
+
+msgid "Next File"
+msgstr "An ath-fhidhle"
+
+msgid "Previous File"
+msgstr "An fhaidhle roimhe"
+
+msgid "Expand Preview"
+msgstr "Leudaich am ro-shealladh"
+
+msgid "Close Preview"
+msgstr "Dùin am ro-shealladh"
+
+msgid "Select a file to preview"
+msgstr "Tagh faidhle airson ro-shealladh"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Àite tùsail: {path}\n"
+"Air a dhiùltadh: {date}"

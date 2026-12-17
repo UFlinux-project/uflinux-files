@@ -50,6 +50,11 @@ pub const XML: &str = r#"<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object
  "http://www.freedesktop.org/Standards/dbus/introspect.dtd">
 <node>
   <interface name="org.uflinux.Search1">
+    <method name="PrepareSearch">
+      <arg name="body" type="s" direction="in"/>
+      <arg name="reply" type="s" direction="out"/>
+    </method>
+    <signal name="IndexFailed"><arg name="body" type="s"/></signal>
     <method name="SearchFiles">
       <arg name="body" type="s" direction="in"/>
       <arg name="reply" type="s" direction="out"/>
@@ -180,8 +185,7 @@ impl Core {
             }
             Event::Failed { kind, message } => {
                 self.touch();
-                // No signal: a client watching for `Changed` will simply see no new
-                // generation, and `Status` now carries the reason.
+                self.emit("IndexFailed", &kind);
                 self.engine.report(Some(format!(
                     "the {kind} index could not be rebuilt: {message}"
                 )));
@@ -438,6 +442,31 @@ fn handle(core: &Core, method: &str, parameters: glib::Variant) -> Outcome {
     let Some((body,)) = parameters.get::<(String,)>() else {
         return refuse(WireError::Invalid);
     };
+    if method == "PrepareSearch" {
+        if body.len() > 256 {
+            return refuse(WireError::Invalid);
+        }
+        use ufm_index::IndexKind;
+        #[derive(serde::Deserialize)]
+        #[serde(deny_unknown_fields)]
+        struct Prepare {
+            apps: bool,
+            files: bool,
+        }
+        let Ok(opts) = serde_json::from_str::<Prepare>(&body) else {
+            return refuse(WireError::Invalid);
+        };
+        for (want, kind) in [(opts.apps, IndexKind::Apps), (opts.files, IndexKind::Files)] {
+            if want
+                && let Some(task) = core.engine.request_search(kind)
+                && !core.queue.push(task)
+            {
+                core.engine.retry(kind);
+                return refuse(WireError::Unavailable);
+            }
+        }
+        return Outcome::Reply(serde_json::json!({"apps":core.engine.ready(IndexKind::Apps),"files":core.engine.ready(IndexKind::Files)}).to_string());
+    }
     let request = match Request::decode(body.as_bytes()) {
         Ok(request) => request,
         Err(error) => return refuse(error),
@@ -457,7 +486,11 @@ fn handle(core: &Core, method: &str, parameters: glib::Variant) -> Outcome {
                 .kind()
                 .and_then(|kind| core.engine.request_search(kind))
             {
-                let _ = core.queue.push(task);
+                let kind = task.kind();
+                if !core.queue.push(task) {
+                    core.engine.retry(kind);
+                    return refuse(WireError::Unavailable);
+                }
             }
             match reply.encode() {
                 Ok(text) => Outcome::Reply(text),
@@ -584,6 +617,26 @@ mod tests {
         }
     }
 
+    #[test]
+    fn prepare_is_idempotent_and_prioritizes_apps() {
+        let f = core_over(60);
+        let body = r#"{"apps":true,"files":true}"#;
+        for _ in 0..2 {
+            let Outcome::Reply(text) = f.ask("PrepareSearch", body) else {
+                panic!("missing state")
+            };
+            assert_eq!(
+                serde_json::from_str::<serde_json::Value>(&text).unwrap(),
+                serde_json::json!({"apps":false,"files":false})
+            );
+        }
+        let task = f.core.queue.take().unwrap();
+        assert_eq!(task, Task::Apps);
+        f.core.engine.run(&task, &mut |_| {}).unwrap();
+        assert!(f.core.engine.ready(ufm_index::IndexKind::Apps));
+        assert!(matches!(f.core.queue.take(), Some(Task::Crawl { .. })));
+        assert!(f.core.queue.take().is_none());
+    }
     #[test]
     fn only_a_file_query_bootstraps_the_file_index() {
         let fixture = core_over(60);

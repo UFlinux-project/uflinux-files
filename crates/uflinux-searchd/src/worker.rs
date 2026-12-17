@@ -92,7 +92,11 @@ impl Queue {
                 None => return false,
             }
         }
-        state.pending.push_back(task);
+        if matches!(task, Task::Apps) {
+            state.pending.push_front(task)
+        } else {
+            state.pending.push_back(task)
+        }
         self.wake.notify_one();
         true
     }
@@ -219,15 +223,44 @@ fn run(engine: Arc<Engine>, queue: Arc<Queue>, sink: Sink) {
             let sink = Arc::clone(&sink);
             move |progress: &Progress| sink(Event::Progress(progress.clone()))
         };
-        let result = engine.run_with_cleanup(&task, &mut report, || {
-            // Index merges leave large free arenas behind on glibc. Release unused
-            // pages after a bulk crawl, outside the per-directory watch path.
-            #[cfg(all(target_os = "linux", target_env = "gnu"))]
-            if !is_resync(&task) && queue.is_empty() {
-                // SAFETY: malloc_trim is thread-safe and takes only a padding amount.
-                unsafe { libc::malloc_trim(0) };
-            }
-        });
+        let result = engine.run_interruptible(
+            &task,
+            &mut report,
+            || {
+                // Index merges leave large free arenas behind on glibc. Release unused
+                // pages after a bulk crawl, outside the per-directory watch path.
+                #[cfg(all(target_os = "linux", target_env = "gnu"))]
+                if !is_resync(&task) && queue.is_empty() {
+                    // SAFETY: malloc_trim is thread-safe and takes only a padding amount.
+                    unsafe { libc::malloc_trim(0) };
+                }
+            },
+            &|| {
+                if !matches!(task, Task::Apps) && {
+                    let mut state = queue.lock();
+                    if matches!(state.pending.front(), Some(Task::Apps)) {
+                        state.pending.pop_front();
+                        true
+                    } else {
+                        false
+                    }
+                } {
+                    match engine.crawl_apps(&mut |_| {}) {
+                        Ok(changed) => sink(Event::Changed(changed)),
+                        Err(e) => {
+                            engine.retry(ufm_index::IndexKind::Apps);
+                            sink(Event::Failed {
+                                kind: "apps",
+                                message: e.to_string(),
+                            });
+                        }
+                    }
+                }
+            },
+        );
+        if result.is_err() {
+            engine.retry(task.kind());
+        }
         match result {
             Ok(changed) => sink(Event::Changed(changed)),
             Err(e) => sink(Event::Failed {

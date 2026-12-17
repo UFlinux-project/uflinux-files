@@ -856,3 +856,44 @@ msgstr "Kuza ndani"
 
 msgid "Reset zoom"
 msgstr "Rejesha ukubwa"
+
+msgid "Open"
+msgstr "Fungua"
+
+msgid "Open With…"
+msgstr "Fungua Kwa…"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "Faili {count} imechaguliwa · {size} katika faili"
+msgstr[1] "Faili {count} zimechaguliwa · {size} katika faili"
+
+msgid "(empty file)"
+msgstr "(faili tupu)"
+
+msgid "(cannot be shown)"
+msgstr "(haiwezi kuonyeshwa)"
+
+msgid "Next File"
+msgstr "Faili inayofuata"
+
+msgid "Previous File"
+msgstr "Faili iliyotangulia"
+
+msgid "Expand Preview"
+msgstr "Panua onyesho la awali"
+
+msgid "Close Preview"
+msgstr "Funga onyesho la awali"
+
+msgid "Select a file to preview"
+msgstr "Chagua faili ili kulihakiki"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Mahali pa awali: {path}\n"
+"Ilifutwa: {date}"

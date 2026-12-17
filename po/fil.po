@@ -858,3 +858,44 @@ msgstr "Palakihin"
 
 msgid "Reset zoom"
 msgstr "Ibalik ang orihinal na laki"
+
+msgid "Open"
+msgstr "Buksan"
+
+msgid "Open With…"
+msgstr "Buksan Gamit ang…"
+
+msgid "(empty file)"
+msgstr "(walang laman ang file)"
+
+msgid "(cannot be shown)"
+msgstr "(hindi maipakita)"
+
+msgid "Next File"
+msgstr "Susunod na File"
+
+msgid "Previous File"
+msgstr "Nakaraang File"
+
+msgid "Expand Preview"
+msgstr "Palawakin ang Preview"
+
+msgid "Close Preview"
+msgstr "Isara ang Preview"
+
+msgid "Select a file to preview"
+msgstr "Pumili ng file para i-preview"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} na item ang napili · {size} sa mga file"
+msgstr[1] "{count} na item ang napili · {size} sa mga file"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Orihinal na lokasyon: {path}\n"
+"Tinanggal: {date}"

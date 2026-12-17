@@ -877,3 +877,44 @@ msgstr "گەورەکردن"
 
 msgid "Reset zoom"
 msgstr "گەڕاندنەوەی قەبارە"
+
+msgid "Open"
+msgstr "کردنەوە"
+
+msgid "Open With…"
+msgstr "بیکەرەوە لەڕێگەی…"
+
+msgid "(empty file)"
+msgstr "(فایلی بەتاڵ)"
+
+msgid "(cannot be shown)"
+msgstr "(ناتوانرێت پیشان بدرێت)"
+
+msgid "Next File"
+msgstr "فایلی داهاتوو"
+
+msgid "Previous File"
+msgstr "فایلی پێشوو"
+
+msgid "Expand Preview"
+msgstr "پێشبینین فراوان بکە"
+
+msgid "Close Preview"
+msgstr "پێشبینین داخستن"
+
+msgid "Select a file to preview"
+msgstr "فایلێک هەڵبژێرە بۆ پێشبینین"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} پەڕگە دیاریکراوە · {size} لە پەڕگەکان"
+msgstr[1] "{count} پەڕگە دیاریکراون · {size} لە پەڕگەکان"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"شوێنی ئەسڵی: {path}\n"
+"سڕدرایەوە: {date}"

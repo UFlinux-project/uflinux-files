@@ -872,3 +872,44 @@ msgstr "Yakınlaştır"
 
 msgid "Reset zoom"
 msgstr "Yakınlaştırmayı sıfırla"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Open With…"
+msgstr "Birlikte Aç…"
+
+msgid "Close Preview"
+msgstr "Önizlemeyi Kapat"
+
+msgid "(empty file)"
+msgstr "(boş dosya)"
+
+msgid "(cannot be shown)"
+msgstr "(gösterilemiyor)"
+
+msgid "Next File"
+msgstr "Sonraki Dosya"
+
+msgid "Previous File"
+msgstr "Önceki Dosya"
+
+msgid "Expand Preview"
+msgstr "Önizlemeyi Genişlet"
+
+msgid "Select a file to preview"
+msgstr "Önizlemek için bir dosya seçin"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} öğe seçildi · dosyalarda {size}"
+msgstr[1] "{count} öğe seçildi · dosyalarda {size}"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Asıl konum: {path}\n"
+"Silinme tarihi: {date}"

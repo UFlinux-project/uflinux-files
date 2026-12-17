@@ -122,6 +122,7 @@ impl Live {
             }
             pass.due = now + RESCAN;
         }
+        let previous = self.pass().covered.clone();
         self.refresh();
         let config = self.engine.config();
         let covered = self.pass();
@@ -130,15 +131,12 @@ impl Live {
         if self.engine.searching(ufm_index::IndexKind::Files) && !roots.is_empty() {
             queued |= self.queue.push(Task::Crawl { roots });
         }
-        // The application directories are watched rather than polled — they are a
-        // handful of paths, and they change when a package is installed, which is exactly
-        // when a start menu wants to know. So if one of them is *not* covered, the
-        // application index is the thing that has gone stale.
-        let stale_apps = self
-            .engine
-            .apps_dirs()
-            .iter()
-            .any(|path| !covered.covered.contains(path));
+        // Reconcile transitions to and from coverage, including a directory
+        // installed while the watcher was asleep. Ignore absent XDG roots.
+        let stale_apps = self.engine.apps_dirs().iter().any(|path| {
+            covered.covered.contains(path) != previous.contains(path)
+                || (!covered.covered.contains(path) && path.is_dir())
+        });
         if self.engine.searching(ufm_index::IndexKind::Apps) && stale_apps {
             queued |= self.queue.push(Task::Apps);
         }
@@ -189,11 +187,26 @@ impl Live {
                 }
             }
         }
+        // The first user-installed launcher may also create applications/.
+        // Swap the temporary parent watch for the new directory immediately.
+        let appeared = self.engine.apps_dirs().iter().any(|dir| {
+            dir.parent()
+                .is_some_and(|p| paths.iter().any(|path| path == p))
+                && !self.pass().covered.contains(dir)
+                && dir.is_dir()
+        });
+        if appeared || overflow {
+            self.refresh();
+        }
         if self.engine.searching(ufm_index::IndexKind::Apps)
             && (overflow
-                || paths
-                    .iter()
-                    .any(|path| self.engine.apps_dirs().contains(path)))
+                || appeared
+                || paths.iter().any(|path| {
+                    self.engine
+                        .apps_dirs()
+                        .iter()
+                        .any(|dir| path.starts_with(dir))
+                }))
         {
             let _ = self.queue.push(Task::Apps);
         }
@@ -238,10 +251,20 @@ fn candidates(config: &IndexConfig, apps_dirs: &[PathBuf]) -> Vec<PathBuf> {
 /// directory that does not exist every five minutes forever. A directory that appears
 /// later is picked up by the next pass.
 fn wanted(config: &IndexConfig, apps_dirs: &[PathBuf]) -> Vec<PathBuf> {
-    candidates(config, apps_dirs)
+    let mut paths: Vec<_> = candidates(config, apps_dirs)
         .into_iter()
         .filter(|path| path.is_dir())
-        .collect()
+        .collect();
+    for dir in apps_dirs {
+        if !paths.contains(dir)
+            && let Some(parent) = dir.parent()
+            && !paths.iter().any(|path| path == parent)
+            && parent.is_dir()
+        {
+            paths.push(parent.to_path_buf());
+        }
+    }
+    paths
 }
 
 /// The roots the watcher is not covering, which are the ones the timer has to re-read.
@@ -381,17 +404,12 @@ mod tests {
     }
 
     #[test]
-    fn a_directory_that_does_not_exist_is_not_asked_for() {
+    fn a_missing_app_directory_is_watched_via_its_existing_parent() {
         let dir = tempfile::tempdir().expect("a temporary root");
-        let real = dir.path().join("applications");
-        std::fs::create_dir(&real).expect("create the application directory");
-        let missing = dir.path().join("autostart");
+        let apps = [dir.path().join("applications")];
         let config = config_with(vec![root("/definitely/not/here", ContentMode::Off)]);
-        assert_eq!(
-            wanted(&config, &[real.clone(), missing]),
-            vec![real],
-            "a directory that is not there is left to the timer rather than watched, \
-             failed, and retried forever"
-        );
+        assert_eq!(wanted(&config, &apps), vec![dir.path().to_path_buf()]);
+        std::fs::create_dir(&apps[0]).expect("create the application directory");
+        assert_eq!(wanted(&config, &apps), apps);
     }
 }

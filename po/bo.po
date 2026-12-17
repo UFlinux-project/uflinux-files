@@ -854,3 +854,43 @@ msgstr "ཆེ་རུ་གཏོང་།"
 
 msgid "Reset zoom"
 msgstr "ཆེ་ཆུང་སོར་ཆུད།"
+
+msgid "Open"
+msgstr "ཁ་ཕྱེ།"
+
+msgid "Open With…"
+msgstr "ཁ་ཕྱེ་བྱེད…"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "ངོ་མ་ {count} འདེམས་ཟིན་འདུག · ངོ་མའི་ནང་ {size}"
+
+msgid "(empty file)"
+msgstr "(ངོ་མ་ནང་མེད།)"
+
+msgid "(cannot be shown)"
+msgstr "(མངོན་ཐུབ་མི་འདུག)"
+
+msgid "Next File"
+msgstr "ངོ་མ་རྗེས་མ།"
+
+msgid "Previous File"
+msgstr "ངོ་མ་སྔོན་མ།"
+
+msgid "Expand Preview"
+msgstr "མཐོང་སྟོན་ཆེ་རུ་གཏོང་བ།"
+
+msgid "Close Preview"
+msgstr "མཐོང་སྟོན་བརྒྱབ་པ།"
+
+msgid "Select a file to preview"
+msgstr "མཐོང་སྟོན་བྱེད་པར་ངོ་མ་ཞིག་འདེམས་རོགས།"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"ཡོང་ཁུངས་ཁ་བྱང་། {path}\n"
+"སུབ་དུས། {date}"

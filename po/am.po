@@ -837,3 +837,44 @@ msgstr "አሳድግ"
 
 msgid "Reset zoom"
 msgstr "ነባሪውን መጠን መልስ"
+
+msgid "Open"
+msgstr "ክፈት"
+
+msgid "Open With…"
+msgstr "በዚህ ክፍት…"
+
+msgid "(empty file)"
+msgstr "(ባዶ ፋይል)"
+
+msgid "(cannot be shown)"
+msgstr "(አይታይም)"
+
+msgid "Next File"
+msgstr "ቀጣይ ፋይል"
+
+msgid "Previous File"
+msgstr "ቀዳሚ ፋይል"
+
+msgid "Expand Preview"
+msgstr "ማስታወቂያን አስፋፋ"
+
+msgid "Close Preview"
+msgstr "ማስታወቂያን ዝጋ"
+
+msgid "Select a file to preview"
+msgstr "ለማስታወቂያ ፋይል ይምረጡ"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} ፋይል ተመርጧል · በፋይሎች ውስጥ {size}"
+msgstr[1] "{count} ፋይሎች ተመርጠዋል · በፋይሎች ውስጥ {size}"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"መጀመሪያ ቦታ: {path}\n"
+"ተሰርዟል: {date}"
