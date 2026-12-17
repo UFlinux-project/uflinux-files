@@ -28,9 +28,7 @@
 //! again. Thumbnails are the provider's decision rather than ours: the model says
 //! `thumbnails: false` on a machine too small for them, and we never ask for one.
 //!
-//! # What is deliberately missing
-//!
-//! The fallback omits marquee selection, cross-monitor drags and drag images.
+//! The shell and fallback use the same grid gestures and Files menu protocol.
 
 // The prose in this module names the bus, the protocol's method names, and the
 // bindings' type names — `GetModel`, `CamelCase`, `GdkEvent` — which
@@ -121,6 +119,7 @@ type Sender = Rc<dyn Fn(ipc::Request)>;
 /// What one monitor contributes: the window, the fixed container the cells live
 /// in, and the size to fall back to before the compositor has allocated one.
 struct Screen {
+    input: Rc<super::desktop_grid::Grid>,
     window: gtk::Window,
     grid: gtk::Fixed,
     /// The number this monitor was reported under: its position in the list GDK
@@ -521,14 +520,24 @@ fn build(inner: &Rc<Inner>) -> bool {
             .title(NAMESPACE)
             .decorated(false)
             .build();
-        window.set_can_focus(false);
+        window.set_can_focus(true);
         window.set_default_size(geometry.width(), geometry.height());
         // On the window and not on the container: the rule that matters is the one
         // that takes the theme's opaque background away, and that background is on
         // the window node. See the comment on `.ufm-desktop` in [`super::css`].
         window.add_css_class("ufm-desktop");
         let grid = gtk::Fixed::new();
-        window.set_child(Some(&grid));
+        let overlay = gtk::Overlay::new();
+        overlay.set_child(Some(&grid));
+        window.set_child(Some(&overlay));
+        let weak = Rc::downgrade(inner);
+        let input = super::desktop_grid::Grid::install(&overlay, move |_, body| {
+            if let Some(inner) = weak.upgrade()
+                && let Ok(request) = serde_json::from_value(body)
+            {
+                act(&inner, request)
+            }
+        });
         // The layer-shell setters are methods of one trait rather than free
         // functions, so they read like the widget's own properties — which is what
         // they are, as far as GTK is concerned.
@@ -547,6 +556,7 @@ fn build(inner: &Rc<Inner>) -> bool {
         window.set_keyboard_mode(layer_shell::KeyboardMode::OnDemand);
         window.set_namespace(Some(NAMESPACE));
         view.screens.push(Screen {
+            input,
             window,
             grid,
             monitor: index as u8,
@@ -682,7 +692,9 @@ fn apply(inner: &Rc<Inner>, reply: &glib::Variant) -> bool {
     view.edge = edge;
     view.thumbnails = model.thumbnails;
     view.drawn = model.generation;
-    view.asked.clear();
+    if reshaped || !view.thumbnails {
+        view.asked.clear();
+    }
     view.model = Some(model);
     reshaped
 }
@@ -706,8 +718,12 @@ fn redraw(inner: &Rc<Inner>) {
         return;
     };
     let send: Sender = {
-        let inner = Rc::clone(inner);
-        Rc::new(move |request| act(&inner, request))
+        let weak = Rc::downgrade(inner);
+        Rc::new(move |request| {
+            if let Some(inner) = weak.upgrade() {
+                act(&inner, request)
+            }
+        })
     };
     let mut pictures: Vec<(gtk::Image, String)> = Vec::new();
     let edge;
@@ -735,14 +751,16 @@ fn redraw(inner: &Rc<Inner>) {
                 {
                     painted.clone()
                 }
-                _ => cell_widget(
-                    model.writable,
-                    item,
-                    i32::try_from(edge).unwrap_or(i32::MAX),
-                    reserve,
-                    Rc::clone(&view.grids),
-                    Rc::clone(&send),
-                ),
+                _ => {
+                    view.asked.remove(&item.id);
+                    cell_widget(
+                        model.writable,
+                        item,
+                        i32::try_from(edge).unwrap_or(i32::MAX),
+                        reserve,
+                        Rc::clone(&send),
+                    )
+                }
             };
             painted.label.set_text(item.label());
             painted.button.set_tooltip_text(item.tooltip.as_deref());
@@ -757,6 +775,7 @@ fn redraw(inner: &Rc<Inner>) {
             }
             next.insert(item.id.clone(), painted);
         }
+        view.asked.retain(|id| next.contains_key(id));
         for (id, painted) in &old {
             if next
                 .get(id)
@@ -764,6 +783,41 @@ fn redraw(inner: &Rc<Inner>) {
             {
                 view.unplace(painted);
             }
+        }
+        for screen in &view.screens {
+            use super::desktop_grid as input;
+            let Some(geo) = grids.iter().find(|g| g.monitor == screen.monitor) else {
+                continue;
+            };
+            let shape = input::Shape {
+                monitor: geo.monitor,
+                columns: geo.columns,
+                rows: geo.rows,
+                width: geo.cell_w as i32,
+                height: geo.cell_h as i32,
+                inset: 0,
+            };
+            screen.input.update(
+                model.generation,
+                &model.desktop,
+                model.writable,
+                shape,
+                model.items.iter().filter_map(|item| {
+                    let p = item.at?;
+                    let widget = next.get(&item.id)?.button.clone().upcast();
+                    (p.monitor == screen.monitor).then(|| input::Tile {
+                        id: item.id.clone(),
+                        app: item.app_id.clone(),
+                        folder: item.kind == ipc::Kind::Directory,
+                        pos: input::Pos {
+                            monitor: p.monitor,
+                            col: p.col,
+                            row: p.row,
+                        },
+                        widget,
+                    })
+                }),
+            );
         }
         view.cells = next;
         view.model = Some(model);
@@ -773,20 +827,24 @@ fn redraw(inner: &Rc<Inner>) {
     }
 }
 
-/// The widget for one icon: a picture, a name, and the gestures that act on it.
+/// One accessible tile. The grid handles pointer and keyboard gestures.
 ///
 /// Split out from [`redraw`] so a test can build one with nothing on the bus. The
 /// `send` closure is the only way out, which is what keeps a widget from needing
 /// to know that a bus exists.
-fn cell_widget(
-    writable: bool,
-    item: &ipc::Item,
-    edge: i32,
-    reserve: u32,
-    grids: Rc<RefCell<Vec<ipc::Geometry>>>,
-    send: Sender,
-) -> Painted {
-    let image = gtk::Image::from_icon_name(item.icon_name());
+fn cell_widget(writable: bool, item: &ipc::Item, edge: i32, reserve: u32, send: Sender) -> Painted {
+    let image = gtk::Image::new();
+    if item.icon_name().starts_with('/') {
+        image.set_from_gicon(&gio::FileIcon::new(&gio::File::for_path(item.icon_name())));
+    } else {
+        let theme = gtk::IconTheme::for_display(&image.display());
+        let name = if theme.has_icon(item.icon_name()) {
+            item.icon_name()
+        } else {
+            item.kind.fallback_icon()
+        };
+        image.set_icon_name(Some(name));
+    }
     // The pixel size rather than a size request: an icon name has to be rendered at
     // the cell's size and not at the theme default, and `set_pixel_size` is what
     // asks for that without a scale factor in the way.
@@ -801,18 +859,7 @@ fn cell_widget(
     label.add_css_class("ufm-name");
     let tile = gtk::Box::new(gtk::Orientation::Vertical, LABEL_GAP);
     tile.set_halign(gtk::Align::Center);
-    if item.link {
-        let overlay = gtk::Overlay::new();
-        overlay.set_child(Some(&image));
-        let emblem = gtk::Image::from_icon_name("emblem-symbolic-link");
-        emblem.set_halign(gtk::Align::Start);
-        emblem.set_valign(gtk::Align::End);
-        emblem.set_pixel_size(16);
-        overlay.add_overlay(&emblem);
-        tile.append(&overlay);
-    } else {
-        tile.append(&image);
-    }
+    tile.append(&image);
     tile.append(&label);
     let button = gtk::Button::new();
     button.set_child(Some(&tile));
@@ -826,89 +873,9 @@ fn cell_widget(
     button.set_size_request(i32::try_from(reserve).unwrap_or(i32::MAX), 0);
     let screen: Rc<StdCell<usize>> = Rc::new(StdCell::new(usize::MAX));
 
-    // Double-click, not single: a desktop icon that opens on a click cannot be
-    // selected, and there is no `GestureMultiPress` at this version of the
-    // bindings to get it any other way.
-    let click = gtk::GestureClick::new();
-    click.set_button(1);
-    {
-        let send = Rc::clone(&send);
-        let id = item.id.clone();
-        click.connect_pressed(move |_, n_press, _, _| {
-            if n_press == 2 {
-                send(ipc::Request::Launch { id: id.clone() });
-            }
-        });
-    }
+    button.add_css_class("desktop-icon");
     let id = item.id.clone();
-    let launch = send.clone();
-    let item_id = id.clone();
-    button.connect_activate(move |_| {
-        launch(ipc::Request::Launch {
-            id: item_id.clone(),
-        })
-    });
-    let action = send.clone();
-    icon_menu(button.upcast_ref(), writable, move |index| {
-        let id = id.clone();
-        action(match index {
-            0 => ipc::Request::Launch { id },
-            1 => ipc::Request::Reveal { id },
-            _ => ipc::Request::Trash { id },
-        });
-    });
-    button.add_controller(click);
-    if writable {
-        let drag = gtk::GestureDrag::new();
-        let origin: Rc<StdCell<(f64, f64)>> = Rc::new(StdCell::new((0.0, 0.0)));
-        {
-            let origin = Rc::clone(&origin);
-            drag.connect_drag_begin(move |_, x, y| origin.set((x, y)));
-        }
-        {
-            let send = Rc::clone(&send);
-            let id = item.id.clone();
-            let screen = Rc::clone(&screen);
-            drag.connect_drag_end(move |gesture, dx, dy| {
-                if dx.abs().max(dy.abs()) < 8.0 {
-                    return;
-                }
-                let Some(button) = gesture
-                    .widget()
-                    .and_then(|widget| widget.downcast::<gtk::Button>().ok())
-                else {
-                    return;
-                };
-                let Some(grid) = button
-                    .parent()
-                    .and_then(|parent| parent.downcast::<gtk::Fixed>().ok())
-                else {
-                    return;
-                };
-                // The gesture's coordinates are the button's own, and `GdkEvent` has no
-                // root coordinates at this version, so the drop point is built from
-                // where the button sits in the grid. That is also why a drag cannot
-                // cross a monitor: there is nothing here to say which one the pointer
-                // is over once it has left.
-                let (x, y) = grid.child_position(&button);
-                let (start_x, start_y) = origin.get();
-                let Some(geometry) = grids.borrow().get(screen.get()).copied() else {
-                    return;
-                };
-                let Some(slot) = slot_of(&geometry, x + start_x + dx, y + start_y + dy) else {
-                    return;
-                };
-                send(ipc::Request::Place {
-                    id: id.clone(),
-                    monitor: geometry.monitor,
-                    col: slot.col,
-                    row: slot.row,
-                });
-            });
-        }
-
-        button.add_controller(drag);
-    }
+    button.connect_activate(move |_| send(ipc::Request::Launch { id: id.clone() }));
     Painted {
         writable,
         link: item.link,
@@ -1109,10 +1076,13 @@ fn bus_method(request: &ipc::Request) -> &'static str {
         ipc::Request::GetModel => "GetModel",
         ipc::Request::SetGeometry { .. } => "SetGeometry",
         ipc::Request::Place { .. } => "Place",
+        ipc::Request::PlaceMany { .. } => "PlaceMany",
         ipc::Request::Launch { .. } => "Launch",
         ipc::Request::Reveal { .. } => "Reveal",
         ipc::Request::ContextMenu { .. } => "ContextMenu",
         ipc::Request::Trash { .. } => "Trash",
+        ipc::Request::CreateAppShortcut { .. } => "CreateAppShortcut",
+        ipc::Request::TrashAppShortcut { .. } => "TrashAppShortcut",
         ipc::Request::RequestThumbnail { .. } => "RequestThumbnail",
     }
 }
@@ -1199,83 +1169,6 @@ fn slot_of(geometry: &ipc::Geometry, x: f64, y: f64) -> Option<DesktopSlot> {
         row: u16::try_from(row as i64).ok()?,
     };
     geometry.fits(slot).then_some(slot)
-}
-
-// Render on demand. Only the open menu owns a popup, regardless of icon count.
-fn icon_menu(anchor: &gtk::Widget, writable: bool, activate: impl Fn(usize) + 'static) {
-    thread_local! {
-        static OPEN: std::cell::RefCell<glib::WeakRef<gtk::Popover>> = Default::default();
-    }
-    let activate = Rc::new(activate);
-    let weak = anchor.downgrade();
-    let show = move || {
-        let Some(anchor) = weak.upgrade() else { return };
-        if let Some(old) = OPEN.with(|slot| slot.borrow().upgrade()) {
-            old.popdown();
-        }
-        anchor.grab_focus();
-        let menu = gtk::Popover::new();
-        OPEN.with(|slot| slot.replace(menu.downgrade()));
-        let rows = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        for (index, label) in ["Open", "Show in Files", "Move to Trash"]
-            .iter()
-            .enumerate()
-        {
-            let button = gtk::Button::with_label(label);
-            button.add_css_class("flat");
-            button.set_sensitive(index != 2 || writable);
-            let popup = menu.downgrade();
-            let action = activate.clone();
-            button.connect_clicked(move |_| {
-                if let Some(menu) = popup.upgrade() {
-                    menu.popdown();
-                    action(index);
-                }
-            });
-            rows.append(&button);
-        }
-        menu.set_child(Some(&rows));
-        menu.set_parent(&anchor);
-        menu.connect_closed(|menu| {
-            let popup = menu.clone();
-            glib::idle_add_local_once(move || {
-                if popup.parent().is_some() {
-                    popup.unparent();
-                }
-            });
-        });
-        menu.popup();
-    };
-    let click = gtk::GestureClick::new();
-    click.set_button(3);
-    let pointer = show.clone();
-    click.connect_pressed(move |_, n, _, _| {
-        if n == 1 {
-            pointer();
-        }
-    });
-    anchor.add_controller(click);
-    let keys = gtk::EventControllerKey::new();
-    keys.connect_key_pressed(move |_, key, _, mods| {
-        if key == gtk::gdk::Key::Menu
-            || (key == gtk::gdk::Key::F10 && mods.contains(gtk::gdk::ModifierType::SHIFT_MASK))
-        {
-            show();
-            return glib::Propagation::Stop;
-        }
-        glib::Propagation::Proceed
-    });
-    anchor.add_controller(keys);
-    anchor.connect_unmap(|widget| {
-        if let Some(menu) = OPEN.with(|slot| slot.borrow().upgrade())
-            && menu.parent().as_ref() == Some(widget)
-        {
-            menu.popdown();
-            if menu.parent().is_some() {
-                menu.unparent();
-            }
-        }
-    });
 }
 
 #[cfg(test)]
@@ -1478,8 +1371,6 @@ mod tests {
                 tooltip: Some("a note".into()),
                 ..ipc::Item::new("notes.txt", "Notes", ipc::Kind::File)
             };
-            let grids: Rc<RefCell<Vec<ipc::Geometry>>> =
-                Rc::new(RefCell::new(vec![grid(0, 1000, 1000, THUMB_MIN)]));
             let sent = Rc::new(RefCell::new(Vec::new()));
             let send: Sender = {
                 let sent = Rc::clone(&sent);
@@ -1490,7 +1381,6 @@ mod tests {
                 &item,
                 i32::try_from(THUMB_MIN).unwrap(),
                 grid_reserve(THUMB_MIN).0,
-                grids,
                 send,
             );
             assert_eq!(painted.label.text(), "Notes");

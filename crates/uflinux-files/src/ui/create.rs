@@ -183,8 +183,7 @@ pub(super) enum Template {
     Folder(String, Vec<Template>),
 }
 
-#[cfg(test)]
-fn templates(dir: &Path, show_hidden: bool, depth: u8) -> Vec<Template> {
+pub(super) fn templates(dir: &Path, show_hidden: bool, depth: u8) -> Vec<Template> {
     scan_templates(dir, show_hidden, depth, &mut Vec::new())
 }
 

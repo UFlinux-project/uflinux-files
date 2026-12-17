@@ -109,11 +109,28 @@ fn serve() -> Result<(), String> {
         Ok::<_, String>(loop_)
     })?;
 
+    // A symlink's target can change without touching the desktop directory.
+    let monitor = gio::AppInfoMonitor::get();
+    let service = held.as_ref().map(|h| Arc::downgrade(&h.service));
+    let pending = std::rc::Rc::new(std::cell::Cell::new(false));
+    monitor.connect_changed(move |_| {
+        if pending.replace(true) {
+            return;
+        }
+        let pending = pending.clone();
+        let service = service.clone();
+        glib::timeout_add_local_once(std::time::Duration::from_millis(120), move || {
+            pending.set(false);
+            if let Some(service) = service.as_ref().and_then(Weak::upgrade) {
+                service.refresh()
+            }
+        });
+    });
+    mainloop.run();
     // Dropping this gives the bus name back, so a renderer that arrives during shutdown
     // finds no provider and falls back rather than waiting on a process that has stopped
     // answering. The watcher is dropped with it, which removes the fd source before
     // closing the descriptors underneath it.
-    mainloop.run();
     drop(held.take());
     Ok(())
 }

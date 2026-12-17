@@ -68,6 +68,10 @@ pub const XML: &str = r#"<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object
       <arg name="body" type="s" direction="in"/>
       <arg name="reply" type="s" direction="out"/>
     </method>
+    <method name="PlaceMany">
+      <arg name="body" type="s" direction="in"/>
+      <arg name="reply" type="s" direction="out"/>
+    </method>
     <method name="Place">
       <arg name="body" type="s" direction="in"/>
       <arg name="reply" type="s" direction="out"/>
@@ -81,6 +85,14 @@ pub const XML: &str = r#"<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object
       <arg name="reply" type="s" direction="out"/>
     </method>
     <method name="ContextMenu">
+      <arg name="body" type="s" direction="in"/>
+      <arg name="reply" type="s" direction="out"/>
+    </method>
+    <method name="CreateAppShortcut">
+      <arg name="body" type="s" direction="in"/>
+      <arg name="reply" type="s" direction="out"/>
+    </method>
+    <method name="TrashAppShortcut">
       <arg name="body" type="s" direction="in"/>
       <arg name="reply" type="s" direction="out"/>
     </method>
@@ -117,9 +129,12 @@ fn bus_method(request: &Request) -> &'static str {
         Request::GetModel => "GetModel",
         Request::SetGeometry { .. } => "SetGeometry",
         Request::Place { .. } => "Place",
+        Request::PlaceMany { .. } => "PlaceMany",
         Request::Launch { .. } => "Launch",
         Request::Reveal { .. } => "Reveal",
         Request::ContextMenu { .. } => "ContextMenu",
+        Request::CreateAppShortcut { .. } => "CreateAppShortcut",
+        Request::TrashAppShortcut { .. } => "TrashAppShortcut",
         Request::Trash { .. } => "Trash",
         Request::RequestThumbnail { .. } => "RequestThumbnail",
     }
@@ -418,6 +433,30 @@ fn dispatch(core: &Core, state: &mut State, request: Request) -> Outcome {
             model: state.model.clone(),
         }),
         Request::SetGeometry { monitors } => set_geometry(core, state, monitors),
+        Request::PlaceMany {
+            generation,
+            sources,
+            target,
+        } => {
+            if !state.model.writable || state.model.generation != generation {
+                return Outcome::Refuse(WireError::Invalid);
+            }
+            let Some(mut next) = translated(&state.model, &sources, target) else {
+                return Outcome::Refuse(WireError::Invalid);
+            };
+            if next.items == state.model.items {
+                return reply(Reply::Ok);
+            }
+            next.bump();
+            let layout = Layout::capture(&next);
+            if let Err(e) = layout.save(&core.file) {
+                return refused(state, e.to_string());
+            }
+            state.layout = layout;
+            state.model = next;
+            core.announce(&Changed::of(&state.model, None).encode());
+            reply(Reply::Ok)
+        }
         Request::Place {
             id,
             monitor,
@@ -434,6 +473,27 @@ fn dispatch(core: &Core, state: &mut State, request: Request) -> Outcome {
         // on screen and the renderer takes it from there. What differs is what the
         // renderer does next, which is not this process's business.
         Request::Reveal { id } | Request::ContextMenu { id } => act(state, &id, reveal),
+        Request::CreateAppShortcut {
+            app_id,
+            monitor,
+            col,
+            row,
+        } => create_shortcut(core, state, &app_id, Cell { monitor, col, row }),
+        Request::TrashAppShortcut { id, app_id } => {
+            if !state.model.writable
+                || state.model.item(&id).and_then(|i| i.app_id.as_ref()) != Some(&app_id)
+                || state
+                    .model
+                    .path_in(&id)
+                    .and_then(|p| ufm_links::application_link(&p))
+                    .and_then(|a| a.id())
+                    .as_deref()
+                    != Some(app_id.as_str())
+            {
+                return Outcome::Refuse(WireError::Invalid);
+            }
+            trash(core, state, &id)
+        }
         Request::Trash { id } => trash(core, state, &id),
         Request::RequestThumbnail { path, size } => thumbnail(state, &path, size),
     }
@@ -495,6 +555,50 @@ fn unique_and_usable(monitors: &[Geometry]) -> bool {
         .all(|grid| grid.usable() && seen.insert(grid.monitor))
 }
 
+// Validate against a snapshot. A concurrent layout change, missing source
+// or occupied destination must never produce a partial group move.
+fn translated(model: &Model, sources: &[Cell], target: Cell) -> Option<Model> {
+    use std::collections::BTreeSet;
+    if !(2..=model.items.len()).contains(&sources.len()) {
+        return None;
+    }
+    let anchor = sources[0];
+    let mut pending: BTreeSet<_> = sources.iter().copied().collect();
+    if pending.len() != sources.len() {
+        return None;
+    }
+    let grid = model.geometry(target.monitor)?;
+    let mut next = model.clone();
+    let mut occupied = BTreeSet::new();
+    for item in &mut next.items {
+        let Some(mut cell) = item.at else { continue };
+        if pending.remove(&cell) {
+            if cell.monitor != anchor.monitor {
+                return None;
+            }
+            cell = Cell {
+                monitor: target.monitor,
+                col: u16::try_from(
+                    i32::from(target.col) + i32::from(cell.col) - i32::from(anchor.col),
+                )
+                .ok()?,
+                row: u16::try_from(
+                    i32::from(target.row) + i32::from(cell.row) - i32::from(anchor.row),
+                )
+                .ok()?,
+            };
+            if !grid.fits(cell.slot()) {
+                return None;
+            }
+            item.at = Some(cell);
+        }
+        if !occupied.insert(cell) {
+            return None;
+        }
+    }
+    pending.is_empty().then_some(next)
+}
+
 /// Move one icon to one cell and remember it.
 fn place(core: &Core, state: &mut State, id: &str, cell: Cell) -> Outcome {
     match state.model.place(id, cell) {
@@ -506,6 +610,38 @@ fn place(core: &Core, state: &mut State, id: &str, cell: Cell) -> Outcome {
         }
         Err(ufm_desktop_ipc::ModelError::UnknownItem { .. }) => Outcome::Refuse(WireError::NoItem),
         Err(_) => Outcome::Refuse(WireError::Invalid),
+    }
+}
+
+fn create_shortcut(core: &Core, state: &mut State, app_id: &str, mut cell: Cell) -> Outcome {
+    let model = &state.model;
+    if !model.writable
+        || model.items.len() >= ufm_desktop_ipc::MAX_ITEMS
+        || !model
+            .geometry(cell.monitor)
+            .is_some_and(|grid| grid.fits(cell.slot()))
+    {
+        return Outcome::Refuse(WireError::Invalid);
+    }
+    if model.items.iter().any(|i| i.at == Some(cell)) {
+        let Some(free) = model.first_free_anywhere(cell.monitor) else {
+            return Outcome::Refuse(WireError::Invalid);
+        };
+        cell = free;
+    }
+    let path = match ufm_links::create_application_link(Path::new(&model.desktop), app_id) {
+        Ok(path) => path,
+        Err(e) => return refused(state, e.to_string()),
+    };
+    let id = path.file_name().unwrap_or_default().to_string_lossy();
+    let changed = state.rescan(&core.file);
+    if state.model.item(&id).is_some_and(|i| i.at == Some(cell)) {
+        if let Some(body) = changed {
+            core.announce(&body);
+        }
+        reply(Reply::Ok)
+    } else {
+        place(core, state, &id, cell)
     }
 }
 
@@ -577,7 +713,9 @@ fn act(
 /// gives and the reason a renderer needs no knowledge of either.
 fn launch(path: &Path, kind: ufm_desktop_ipc::Kind) -> Result<(), String> {
     if kind == ufm_desktop_ipc::Kind::Launcher {
-        let Some(app) = gio::DesktopAppInfo::from_filename(path) else {
+        let Some(app) =
+            ufm_links::application_link(path).or_else(|| gio::DesktopAppInfo::from_filename(path))
+        else {
             return Err(format!("{} is not a usable application", path.display()));
         };
         return app
@@ -971,6 +1109,15 @@ mod tests {
             Request::SetGeometry {
                 monitors: vec![Geometry::new(0, 4, 4, 96, 96)],
             },
+            Request::PlaceMany {
+                generation: 0,
+                sources: Vec::new(),
+                target: Cell {
+                    monitor: 0,
+                    col: 1,
+                    row: 0,
+                },
+            },
             Request::Place {
                 id: "a".to_string(),
                 monitor: 0,
@@ -988,6 +1135,16 @@ mod tests {
             },
             Request::Trash {
                 id: "a".to_string(),
+            },
+            Request::CreateAppShortcut {
+                app_id: "a.desktop".into(),
+                monitor: 0,
+                col: 0,
+                row: 0,
+            },
+            Request::TrashAppShortcut {
+                id: "a".into(),
+                app_id: "a.desktop".into(),
             },
             Request::RequestThumbnail {
                 path: "/home/u/Desktop/a.png".to_string(),
@@ -1102,6 +1259,45 @@ mod tests {
             panic!("Status does not answer with a status");
         };
         assert!(!second.renderer);
+    }
+
+    #[test]
+    fn group_move_keeps_offsets_and_commits_once_or_not_at_all() {
+        let started = ctx(&["a", "b", "c"]);
+        let core = &started.core;
+        let p = |col, row| Cell {
+            monitor: 0,
+            col,
+            row,
+        };
+        let before = model(core);
+        let generation = before.generation;
+        let disk = fs::read(&started.file).unwrap();
+        let sources = vec![p(1, 0), p(0, 0)];
+        let request = |generation, sources, target| Request::PlaceMany {
+            generation,
+            sources,
+            target,
+        };
+        for bad in [
+            request(generation + 1, sources.clone(), p(2, 1)),
+            request(generation, sources.clone(), p(3, 0)), // second destination occupied
+            request(generation, sources.clone(), p(0, 1)), // negative offset
+            request(generation, vec![p(1, 0), p(1, 0)], p(2, 1)),
+            request(generation, vec![p(1, 0), p(0, 2)], p(2, 1)),
+        ] {
+            assert_eq!(refusal(ask(core, bad)), WireError::Invalid);
+            assert_eq!(model(core), before);
+            assert_eq!(fs::read(&started.file).unwrap(), disk);
+        }
+        let moved = request(generation, sources, p(2, 1));
+        assert!(matches!(ok(ask(core, moved)), Reply::Ok));
+        let after = model(core);
+        assert_eq!(after.cell_of("b"), Some(p(2, 1)));
+        assert_eq!(after.cell_of("a"), Some(p(1, 1)));
+        assert_eq!(after.cell_of("c"), Some(p(2, 0)));
+        assert_eq!(after.generation, generation + 1);
+        assert_ne!(fs::read(&started.file).unwrap(), disk);
     }
 
     #[test]

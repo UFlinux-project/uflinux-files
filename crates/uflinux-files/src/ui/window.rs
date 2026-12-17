@@ -65,6 +65,8 @@ use super::watch::Live;
 use super::{trash, undo};
 use crate::runner::{Layout, Report, Runner};
 mod admin;
+pub(super) mod desktop_menu;
+pub(super) mod drops;
 mod links;
 mod tabs;
 mod zoom;
@@ -367,8 +369,59 @@ fn shared_state(prefs: Preferences, readers: Arc<Readers>, start: &Location) -> 
         readers,
         missed: Cell::new(false),
         reading: Cell::new(false),
+        restore_drop: RefCell::default(),
         spoken: RefCell::new(None),
     })
+}
+
+// Measure the contents before presentation so the compositor can place the
+// complete window. The sidebar itself is scrollable and reports a smaller size.
+fn sidebar_scroll(widget: &gtk::Widget) -> Option<gtk::ScrolledWindow> {
+    if let Some(scroll) = widget.downcast_ref::<gtk::ScrolledWindow>() {
+        return Some(scroll.clone());
+    }
+    let mut child = widget.first_child();
+    while let Some(w) = child {
+        if let Some(scroll) = sidebar_scroll(&w) {
+            return Some(scroll);
+        }
+        child = w.next_sibling();
+    }
+    None
+}
+
+fn initial_height(content: i32, header: i32, bound: i32) -> i32 {
+    (content + header).max(680).min(bound.max(1))
+}
+
+fn fit_initial_sidebar(window: &gtk::ApplicationWindow, sidebar: &adw::Sidebar) {
+    let Some(scroll) = sidebar_scroll(sidebar.upcast_ref()) else {
+        return;
+    };
+    let Some(child) = scroll.child() else { return };
+    let display = gtk::prelude::WidgetExt::display(window);
+    let Some(monitor) = window
+        .surface()
+        .and_then(|s| display.monitor_at_surface(&s))
+        .or_else(|| {
+            display
+                .monitors()
+                .item(0)
+                .and_downcast::<gtk::gdk::Monitor>()
+        })
+    else {
+        return;
+    };
+    let height = child.measure(gtk::Orientation::Vertical, 220).1;
+    let header = sidebar
+        .ancestor(adw::ToolbarView::static_type())
+        .and_downcast::<adw::ToolbarView>()
+        .map_or(0, |nav| {
+            nav.measure(gtk::Orientation::Vertical, 220).1
+                - sidebar.measure(gtk::Orientation::Vertical, 220).1
+        });
+    let bound = monitor.geometry().height() - 40;
+    window.set_default_size(1080, initial_height(height, header, bound));
 }
 
 /// Open a window showing the requested location or the configured start page.
@@ -377,14 +430,16 @@ fn shared_state(prefs: Preferences, readers: Arc<Readers>, start: &Location) -> 
 pub fn open(app: &gtk::Application, urls: &[String]) {
     let prefs = Preferences::read();
     let start = initial(urls, &prefs);
-    let mode = prefs.view_mode;
+    let _ = open_at(app, start, prefs.view_mode);
+}
+
+fn open_at(app: &gtk::Application, start: Location, mode: ViewMode) -> Option<Ctx> {
     let adw_window = adw::ApplicationWindow::new(app);
     let window: gtk::ApplicationWindow = adw_window.clone().upcast();
     window.set_default_size(1080, 680);
     let deck = Deck::new(&window);
-    let Some(ctx) = add_tab(&deck, start, mode) else {
-        return;
-    };
+    let ctx = add_tab(&deck, start, mode)?;
+    show_cards(&ctx);
     build_content(&ctx, &deck.panel, &deck);
     adw_window.set_content(Some(&deck.overview));
     wire_jobs(&ctx);
@@ -392,10 +447,18 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
     deck.install();
     deck.layout();
     app.add_window(&window);
-    window.present();
-    if let Some(view) = ctx.view.upgrade() {
-        view.focus_listing();
-    }
+    // Give the initial drive scan a chance to populate the sidebar. A slow
+    // device must not hold up the window or resize it after it has opened.
+    let weak = Rc::downgrade(&deck);
+    deck.initial.set(Some(glib::timeout_add_local_once(
+        Duration::from_millis(80),
+        move || {
+            if let Some(deck) = weak.upgrade() {
+                deck.initial.take();
+                present_initial(&deck);
+            }
+        },
+    )));
     sweep_on_idle(Rc::downgrade(&ctx.shared));
     glib::timeout_add_local(Duration::from_secs(2), {
         let deck = Rc::downgrade(&deck);
@@ -409,11 +472,11 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
                     .is_some_and(|first| first.window == ctx.window)
             {
                 check_mounts(&ctx);
-                show_cards(&ctx);
             }
             glib::ControlFlow::Continue
         }
     });
+    Some(ctx)
 }
 
 fn add_tab(deck: &Rc<Deck>, start: Location, mode: ViewMode) -> Option<Ctx> {
@@ -471,7 +534,7 @@ fn build_tab(deck: &Rc<Deck>, start: Location, mode: ViewMode, slot: gtk::Box) -
         columns: Rc::clone(&columns),
         computer: Rc::clone(&computer),
         network: Rc::clone(&network),
-        devices_loading: deck.devices_loading.clone(),
+        applications: Default::default(),
         modes,
         address,
         mode: Rc::new(Cell::new(mode)),
@@ -536,35 +599,7 @@ fn build_tab(deck: &Rc<Deck>, start: Location, mode: ViewMode, slot: gtk::Box) -
     ctx.slot.append(&ctx.body);
     panel.set_places(places(&shared));
     wire_handlers(&panel, &view, &columns, &ctx);
-    for widget in [
-        view.widget().upcast_ref::<gtk::Widget>(),
-        columns.widget().upcast_ref::<gtk::Widget>(),
-    ] {
-        super::dnd::source(widget, {
-            let slot = ctx.slot.downgrade();
-            move || {
-                let Some(ctx) = by_slot(&slot) else {
-                    return Vec::new();
-                };
-                if ctx
-                    .shared
-                    .state
-                    .borrow()
-                    .current
-                    .as_ref()
-                    .is_some_and(|here| here.virtual_dir() == Some(VirtualDir::Trash))
-                {
-                    Vec::new()
-                } else {
-                    targets(&ctx)
-                }
-            }
-        });
-        super::dnd::target(widget, {
-            let slot = ctx.slot.downgrade();
-            move || target_folder(&by_slot(&slot)?).map(|loc| loc.to_string())
-        });
-    }
+    drops::install_page(&ctx, &view);
 
     OPEN.with(|open| {
         open.borrow_mut().push(Window {
@@ -1016,7 +1051,7 @@ struct Ctx {
     /// Repainted by the handlers that hear about mounts, unmounts and free space.
     computer: Rc<ComputerView>,
     network: Rc<ComputerView>,
-    devices_loading: Rc<Cell<bool>>,
+    applications: Rc<std::cell::OnceCell<Rc<super::applications::Page>>>,
     /// Grid/list against columns against the cards. The view keeps its own stack
     /// inside this one.
     modes: adw::ViewStack,
@@ -1120,6 +1155,7 @@ struct Shared {
     /// While one is, a change reported by the watcher is only recorded rather than
     /// acted on, for the reason above. Cleared by the event that answers the read.
     reading: Cell<bool>,
+    restore_drop: RefCell<Option<Box<drops::Origin>>>,
     /// A message an operation asked the strip to say, waiting out the re-read
     /// that the operation itself caused.
     ///
@@ -1315,6 +1351,7 @@ fn initial(urls: &[String], prefs: &Preferences) -> Location {
 /// `record` says whether this is somewhere the user went to, as opposed to a
 /// refresh of where they already are; a refresh must not push the history.
 fn navigate(ctx: &Ctx, location: Location, record: bool) {
+    ctx.shared.restore_drop.take();
     let Some(view) = ctx.view.upgrade() else {
         return;
     };
@@ -1426,6 +1463,15 @@ fn show_location(ctx: &Ctx, location: &Location, view: &View) {
     let mode = ctx.mode.get();
     let key = ctx.shared.prefs.borrow().sort_for(location);
     let child = presentation(location, mode);
+    if child == "applications" {
+        ctx.applications.get_or_init(|| {
+            let page = super::applications::Page::new(ctx.view.clone());
+            ctx.modes
+                .add_named(&page.widget, Some("applications"))
+                .set_visible(false);
+            page
+        });
+    }
     view.set_mode_at(
         flat_mode(mode, child),
         zoom::pixels(&ctx.shared.prefs.borrow(), flat_mode(mode, child)),
@@ -1541,15 +1587,26 @@ fn show_cards(ctx: &Ctx) {
     ) {
         paint_cards(ctx, &card_data(&ctx.shared));
     }
-    if !ctx.devices_loading.replace(true) {
-        if let Some(handle) = ctx.deck.upgrade().map(|d| d.queue.handle()) {
-            thread::spawn(move || {
-                handle.send(Event::Devices {
-                    cards: devices::discover(),
-                })
-            });
-        } else {
-            ctx.devices_loading.set(false);
+    if let Some(deck) = ctx.deck.upgrade()
+        && deck.devices.borrow().is_none()
+    {
+        let handle = deck.queue.handle();
+        deck.devices.replace(Some(devices::subscribe(move |cards| {
+            handle.send(Event::Devices { cards })
+        })));
+    }
+}
+
+fn present_initial(deck: &Rc<Deck>) {
+    if let Some(window) = deck.window.upgrade()
+        && window.application().is_some()
+        && !window.is_visible()
+    {
+        gtk::prelude::WidgetExt::realize(&window);
+        fit_initial_sidebar(&window, deck.panel.widget());
+        window.present();
+        if let Some(view) = deck.active().and_then(|ctx| ctx.view.upgrade()) {
+            view.focus_listing();
         }
     }
 }
@@ -1599,6 +1656,12 @@ fn update_card_count(ctx: &Ctx) {
 /// files is a list of files.
 fn show_virtual(ctx: &Ctx, dir: VirtualDir, _view: &View) {
     match dir {
+        VirtualDir::Applications => {
+            ctx.modes.set_visible_child_name("applications");
+            if let Some(page) = ctx.applications.get().filter(|p| p.widget.is_mapped()) {
+                page.refresh();
+            }
+        }
         VirtualDir::Computer => {
             ctx.modes.set_visible_child_name("computer");
             show_cards(ctx);
@@ -2028,7 +2091,12 @@ fn apply(ctx: &Ctx, mut event: Event) {
         // why the answer is looked up rather than assumed wanted.
         Event::Preview { token, ref text } => preview::arrived(token, text.as_deref()),
         Event::Devices { cards } => {
-            ctx.devices_loading.set(false);
+            if let Some(deck) = ctx.deck.upgrade()
+                && let Some(timer) = deck.initial.take()
+            {
+                timer.remove();
+                glib::idle_add_local_once(move || present_initial(&deck));
+            }
             let present: std::collections::HashSet<_> = cards
                 .iter()
                 .filter_map(|card| card.volume.as_ref().map(|volume| volume.token.as_str()))
@@ -2098,6 +2166,7 @@ fn apply(ctx: &Ctx, mut event: Event) {
                 show_banner(ctx, &message);
             }
             if success {
+                devices::invalidate();
                 if mounted && open_after {
                     navigate(ctx, Location::file(target.clone()), true);
                 }
@@ -2128,6 +2197,7 @@ fn apply(ctx: &Ctx, mut event: Event) {
 /// not showing.
 fn settled(ctx: &Ctx) {
     ctx.shared.reading.set(false);
+    drops::restore_view(ctx);
     ctx.shared.state.borrow_mut().read = None;
     if !ctx.shared.missed.replace(false) {
         return;
@@ -2318,6 +2388,9 @@ fn sink_for(ctx: &Ctx) -> Option<(gtk::ApplicationWindow, Handle)> {
 /// user cannot see is worse than acting on none, which is why the columns report
 /// one row rather than every pane's selection.
 fn targets(ctx: &Ctx) -> Vec<Entry> {
+    if ctx.modes.visible_child_name().as_deref() == Some("applications") {
+        return Vec::new();
+    }
     if columns_on(ctx) {
         return ctx.columns.selected();
     }
@@ -2410,6 +2483,9 @@ fn restored(ctx: &Ctx) {
 /// cards would leave the window showing a folder that is not the one in the title
 /// bar. Columns are asked for only where there is a chain of folders to build.
 fn presentation(location: &Location, mode: ViewMode) -> &'static str {
+    if location.virtual_dir() == Some(VirtualDir::Applications) {
+        return "applications";
+    }
     if location.virtual_dir() == Some(VirtualDir::Network) {
         return "network";
     }
@@ -3703,6 +3779,12 @@ fn nav_actions(ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>> {
             // point of the button is that the user distrusts what the window
             // remembers, and a re-read that answers from the cache would prove
             // them right in the worst way.
+            devices::invalidate();
+            if ctx.modes.visible_child_name().as_deref() == Some("applications")
+                && let Some(page) = ctx.applications.get()
+            {
+                page.invalidate();
+            }
             ctx.shared.readers.clear_listings();
             ctx.columns.reload();
             let current = ctx.shared.state.borrow().current.clone();
@@ -3748,54 +3830,66 @@ fn view_actions(app: &gtk::Application, ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>>
             else {
                 return;
             };
-            let folder = if destination.is_empty() {
-                target_folder(&ctx)
-            } else {
-                Location::parse(&destination).ok().filter(Location::is_real)
-            };
-            let (Some(folder), Some(window), Some(handle)) = (
-                folder,
-                ctx.window.upgrade(),
-                ctx.deck.upgrade().map(|d| d.queue.handle()),
-            ) else {
-                return;
-            };
-            let readers = ctx.shared.readers.clone();
-            let ctx = ctx.clone();
-            glib::spawn_future_local(async move {
-                let entries = gio::spawn_blocking(move || {
-                    uris.iter()
-                        .map(|uri| {
-                            let file = gio::File::for_uri(uri);
-                            let path = file.path().ok_or_else(|| {
-                                crate::tr("Only local files and mounted shares can be dropped.")
-                            })?;
-                            readers
-                                .metadata(&Location::file(path))
-                                .map_err(|error| error.to_string())
-                        })
-                        .collect::<Result<Vec<_>, String>>()
-                })
-                .await;
-                match entries {
-                    Ok(Ok(entries)) => {
-                        let transfer = if moving {
-                            ops::Transfer::Move
-                        } else {
-                            ops::Transfer::Copy
-                        };
-                        let plan = ops::plan(&entries, &folder, transfer);
-                        glib::idle_add_local_once(move || {
-                            conflict::paste(&window, &handle, &ctx.jobs, plan, transfer)
-                        });
-                    }
-                    Ok(Err(message)) => show_banner(&ctx, &message),
-                    Err(_) => show_banner(&ctx, &crate::tr("Could not read the dropped files.")),
-                }
-            });
+            drops::submit(
+                &ctx,
+                &destination,
+                uris,
+                if moving { "move" } else { "copy" },
+            );
         }
     });
     actions.push(Rc::new(drop_files));
+    let transfer = gio::SimpleAction::new(
+        "transfer-files",
+        Some(glib::VariantTy::new("(sass)").unwrap()),
+    );
+    let slot = ctx.slot.downgrade();
+    transfer.connect_activate(move |_, value| {
+        if let Some((destination, uris, mode)) =
+            value.and_then(|v| v.get::<(String, Vec<String>, String)>())
+            && let Some(ctx) = by_slot(&slot)
+        {
+            drops::submit(&ctx, &destination, uris, &mode);
+        }
+    });
+    actions.push(Rc::new(transfer));
+    let drop_app = gio::SimpleAction::new("drop-app", Some(glib::VariantTy::new("(ss)").unwrap()));
+    let slot = ctx.slot.downgrade();
+    drop_app.connect_activate(move |_, value| {
+        let Some((destination, id)) = value.and_then(|v| v.get::<(String, String)>()) else {
+            return;
+        };
+        let Some(ctx) = by_slot(&slot) else { return };
+        if ctx.admin.borrow().is_some() {
+            return;
+        }
+        let Some(folder) = Location::parse(&destination).ok().filter(Location::is_real) else {
+            return;
+        };
+        let Some(dir) = folder.as_path().map(Path::to_owned) else {
+            return;
+        };
+        let Some((_, handle)) = sink_for(&ctx) else {
+            return;
+        };
+        let failure = crate::tr("Could not create link.");
+        ops::spawn(&handle, move || {
+            match ufm_links::create_application_link(&dir, &id) {
+                Ok(path) => {
+                    let mut done = ops::Outcome::done("");
+                    done.note(&folder);
+                    done.undo = Some(undo::Record {
+                        effect: undo::Effect::Created(vec![Location::file(path)]),
+                        replaced: Vec::new(),
+                        stash: None,
+                    });
+                    done
+                }
+                Err(e) => ops::Outcome::failed(format!("{failure} {e}")),
+            }
+        });
+    });
+    actions.push(Rc::new(drop_app));
 
     let restore = gio::SimpleAction::new("restore-trash", None);
     restore.connect_activate({
@@ -4477,7 +4571,14 @@ fn sync_ops(ctx: &Ctx) {
             "new-folder",
             !in_trash && ctx.writable.get() && target_folder(ctx).is_some(),
         );
-        enable(&window, "drop-files", !in_trash);
+        let apps = ctx.modes.visible_child_name().as_deref() == Some("applications");
+        enable(
+            &window,
+            "drop-files",
+            !in_trash && !apps && ctx.admin.borrow().is_none(),
+        );
+        enable(&window, "transfer-files", ctx.admin.borrow().is_none());
+        enable(&window, "drop-app", ctx.admin.borrow().is_none());
     }
     sync_extract(ctx);
     sync_open_with(ctx);
@@ -4746,7 +4847,7 @@ fn sync_preview(ctx: &Ctx) {
             .is_some_and(|location| {
                 matches!(
                     location.virtual_dir(),
-                    Some(VirtualDir::Computer | VirtualDir::Network)
+                    Some(VirtualDir::Computer | VirtualDir::Network | VirtualDir::Applications)
                 )
             }),
     );
@@ -5197,6 +5298,32 @@ fn prepare_folder_menu(ctx: &Ctx, location: &Location) {
     );
 }
 
+fn bluetooth_menu(model: &gio::Menu, picked: &[Entry]) {
+    if bluetooth_paths(picked).is_some()
+        && Path::new("/etc/uflinux/bluetooth-enabled").exists()
+        && std::env::var("UFLINUX_RDS_SESSION").as_deref() != Ok("1")
+        && std::fs::read_dir("/sys/class/bluetooth")
+            .into_iter()
+            .flatten()
+            .flatten()
+            .any(|entry| {
+                entry
+                    .file_name()
+                    .to_string_lossy()
+                    .strip_prefix("hci")
+                    .is_some_and(|id| id.parse::<u32>().is_ok())
+            })
+    {
+        let section = gio::Menu::new();
+        section.append_item(&popup::menu_item(
+            mark("Send via Bluetooth…"),
+            "win.send-bluetooth",
+            "bluetooth-symbolic",
+        ));
+        model.append_section(None, &section);
+    }
+}
+
 fn open_context(
     ctx: &Ctx,
     window: &gtk::ApplicationWindow,
@@ -5226,29 +5353,8 @@ fn open_context(
             in_current && can_paste(ctx),
         );
     }
-    if !in_trash(ctx)
-        && bluetooth_paths(picked).is_some()
-        && Path::new("/etc/uflinux/bluetooth-enabled").exists()
-        && std::env::var("UFLINUX_RDS_SESSION").as_deref() != Ok("1")
-        && std::fs::read_dir("/sys/class/bluetooth")
-            .into_iter()
-            .flatten()
-            .flatten()
-            .any(|entry| {
-                entry
-                    .file_name()
-                    .to_string_lossy()
-                    .strip_prefix("hci")
-                    .is_some_and(|id| id.parse::<u32>().is_ok())
-            })
-    {
-        let section = gio::Menu::new();
-        section.append_item(&popup::menu_item(
-            mark("Send via Bluetooth…"),
-            "win.send-bluetooth",
-            "bluetooth-symbolic",
-        ));
-        model.append_section(None, &section);
+    if !in_trash(ctx) {
+        bluetooth_menu(&model, picked);
     }
     if picked.is_empty() && !in_trash(ctx) {
         let folder = if columns_on(ctx) {
@@ -5478,6 +5584,7 @@ pub(super) fn breadcrumbs(crumbs: &gtk::Box, location: &Location, go: impl Fn(Lo
         btn.set_child(Some(&label));
         btn.set_tooltip_text(Some(&full));
         btn.add_css_class("flat");
+        super::dnd::place(&btn, loc.clone());
         if i == 0 {
             label.add_css_class("heading");
             btn.set_action_name(Some("win.location"));
@@ -5600,6 +5707,67 @@ mod tests {
     }
 
     #[test]
+    fn launcher_artwork_is_separate_from_permission_to_run() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("Sample.desktop");
+        std::fs::write(
+            &path,
+            "[Desktop Entry]\nType=Application\nName=Sample\nExec=/bin/true\nIcon=sample-art\n",
+        )
+        .unwrap();
+        let mut file = entry("Sample.desktop");
+        file.location = Location::file(&path);
+        links::describe(&mut file);
+        assert!(file.flags.contains(EntryFlags::APPLICATION));
+        assert_eq!(file.icon_key, "sample-art");
+        assert!(
+            !file
+                .flags
+                .intersects(EntryFlags::SHORTCUT | EntryFlags::SYMLINK)
+        );
+        let link = dir.path().join("alias.desktop");
+        std::os::unix::fs::symlink(&path, &link).unwrap();
+        assert!(ufm_links::application_link(&link).is_none());
+    }
+
+    #[test]
+    fn sidebar_default_fits_content_and_obeys_display_bounds() {
+        assert_eq!(initial_height(550, 46, 1040), 680);
+        assert_eq!(initial_height(784, 46, 1040), 830);
+        assert_eq!(initial_height(784, 46, 680), 680);
+        assert_eq!(initial_height(784, 46, 560), 560);
+    }
+
+    #[test]
+    fn applications_is_a_read_only_page_with_its_own_selection() {
+        super::super::tk::ui(|| {
+            with_navigation_window(|ctx, _| {
+                let loc = Location::parse("applications://").unwrap();
+                assert_eq!(loc.to_string(), "applications://");
+                assert_eq!(Place::Applications.location(), loc);
+                navigate(ctx, loc, true);
+                assert_eq!(
+                    ctx.modes.visible_child_name().as_deref(),
+                    Some("applications")
+                );
+                assert!(targets(ctx).is_empty() && target_folder(ctx).is_none());
+                let window = ctx.window.upgrade().unwrap();
+                for name in [
+                    "cut",
+                    "copy",
+                    "delete",
+                    "trash",
+                    "rename",
+                    "new-folder",
+                    "drop-files",
+                ] {
+                    assert!(!window.lookup_action(name).unwrap().is_enabled(), "{name}");
+                }
+            })
+        });
+    }
+
+    #[test]
     fn hidden_filter_does_not_replace_collection_status() {
         super::super::tk::ui(|| {
             with_navigation_window(|ctx, view| {
@@ -5634,6 +5802,9 @@ mod tests {
             .expect("register test application");
         open(&app, &["computer://".into()]);
         let ctx = OPEN.with(|windows| windows.borrow().last().expect("test window").ctx.clone());
+        // These synchronous navigation tests do not run the main loop
+        // that normally presents the window after device discovery.
+        ctx.window.upgrade().expect("test window").present();
         let view = ctx.view.upgrade().expect("test view");
         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| body(&ctx, &view)));
         if let Some(cancel) = ctx.shared.state.borrow_mut().cancel.take() {
@@ -6197,6 +6368,8 @@ mod tests {
 
     #[test]
     fn standing_in_a_share_lights_the_row_for_that_share() {
+        // Keep the mount root stable across both location lookups.
+        let _guard = env();
         // The row the panel was handed, built by the same helper that built the
         // list — a mount point compared against a row assembled differently would
         // not match, and the sidebar would go blank mid-share.

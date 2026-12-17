@@ -66,6 +66,133 @@ pub fn sidebar_place(card: &Card, controls: bool) -> Option<super::panel::Place>
     })
 }
 
+// One inventory per Files process, including portal pickers. A picker
+// receives raw cards only and never starts the window's automount actions.
+use gio::prelude::*;
+use std::{
+    cell::{Cell, RefCell},
+    rc::{Rc, Weak},
+    time::Duration,
+};
+pub type Subscription = Rc<dyn Fn(Vec<Card>)>;
+type Listener = Weak<dyn Fn(Vec<Card>)>;
+#[derive(Default)]
+struct Inventory {
+    mounts: std::cell::OnceCell<gio::UnixMountMonitor>,
+    clients: RefCell<Vec<Listener>>,
+    cards: RefCell<Option<Vec<Card>>>,
+    busy: Cell<bool>,
+    dirty: Cell<bool>,
+    pending: RefCell<Option<glib::SourceId>>,
+    watch: RefCell<Option<gio::FileMonitor>>,
+}
+thread_local! {static INVENTORY:Rc<Inventory>=Inventory::start();}
+impl Inventory {
+    fn start() -> Rc<Self> {
+        let inv = Rc::new(Self::default());
+        // Watch the mount table directly. The filesystem cards do not need
+        // a separate inventory of GIO drives or a volume service.
+        let monitor = inv.mounts.get_or_init(gio::UnixMountMonitor::get);
+        let weak = Rc::downgrade(&inv);
+        let changed = move |_: &gio::UnixMountMonitor| {
+            if let Some(inv) = weak.upgrade() {
+                inv.schedule();
+            }
+        };
+        monitor.connect_mounts_changed(changed.clone());
+        monitor.connect_mountpoints_changed(changed);
+        // Unmounted disks can appear without changing the mount table.
+        if let Ok(dev) = gio::File::for_path("/dev")
+            .monitor_directory(gio::FileMonitorFlags::NONE, gio::Cancellable::NONE)
+        {
+            let weak = Rc::downgrade(&inv);
+            dev.connect_changed(move |_, _, _, event| {
+                if matches!(
+                    event,
+                    gio::FileMonitorEvent::Created | gio::FileMonitorEvent::Deleted
+                ) && let Some(inv) = weak.upgrade()
+                {
+                    inv.schedule()
+                }
+            });
+            inv.watch.replace(Some(dev));
+        }
+        let weak = Rc::downgrade(&inv);
+        glib::timeout_add_local(Duration::from_secs(30), move || {
+            let Some(inv) = weak.upgrade() else {
+                return glib::ControlFlow::Break;
+            };
+            inv.schedule();
+            glib::ControlFlow::Continue
+        });
+        inv
+    }
+    fn schedule(self: &Rc<Self>) {
+        self.cards.take();
+        if self.pending.borrow().is_some() {
+            return;
+        }
+        let weak = Rc::downgrade(self);
+        self.pending.replace(Some(glib::timeout_add_local_once(
+            Duration::from_millis(120),
+            move || {
+                if let Some(inv) = weak.upgrade() {
+                    inv.pending.take();
+                    inv.load();
+                }
+            },
+        )));
+    }
+    fn listeners(&self) -> Vec<Subscription> {
+        self.clients.borrow_mut().retain(|w| w.strong_count() > 0);
+        self.clients
+            .borrow()
+            .iter()
+            .filter_map(Weak::upgrade)
+            .collect()
+    }
+    fn load(self: &Rc<Self>) {
+        if self.listeners().is_empty() {
+            return;
+        }
+        if self.busy.replace(true) {
+            self.dirty.set(true);
+            return;
+        }
+        let inv = self.clone();
+        glib::spawn_future_local(async move {
+            let result = gio::spawn_blocking(discover).await;
+            inv.busy.set(false);
+            if inv.dirty.replace(false) {
+                inv.load();
+                return;
+            }
+            let cards = result.unwrap_or_default();
+            inv.cards.replace(Some(cards.clone()));
+            for cb in inv.listeners() {
+                cb(cards.clone())
+            }
+        });
+    }
+}
+pub fn subscribe(callback: impl Fn(Vec<Card>) + 'static) -> Subscription {
+    let cb: Subscription = Rc::new(callback);
+    INVENTORY.with(|inv| {
+        inv.listeners();
+        inv.clients.borrow_mut().push(Rc::downgrade(&cb));
+        let cached = inv.cards.borrow().clone();
+        if let Some(cards) = cached {
+            cb(cards)
+        } else if !inv.busy.get() && inv.pending.borrow().is_none() {
+            inv.load()
+        }
+    });
+    cb
+}
+pub fn invalidate() {
+    INVENTORY.with(|inv| inv.schedule())
+}
+
 pub fn discover() -> Vec<Card> {
     let mut cards = local();
     external_shares(&mut cards);

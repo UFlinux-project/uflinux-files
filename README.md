@@ -69,8 +69,12 @@ authentication.
   source intact.
 - **Desktop clipboard and drops**: file copy/cut uses the desktop clipboard, so it
   works across windows and compatible file applications. Cut items are marked and
-  completed moves clear their pending clipboard entries. Drag files onto a folder,
-  the listing background, or a sidebar folder to copy; hold Shift to move.
+  completed moves clear their pending clipboard entries. Drop onto folders, panes,
+  breadcrumbs, sidebar locations, tabs or the desktop. Files move on the same
+  filesystem and copy across filesystems. Hold Ctrl to copy, Shift to move or
+  Ctrl+Shift to create symbolic links. Drop onto Trash to move items to Trash.
+  Pause over a folder or tab to open it. Cancel to return to the original view.
+  On the desktop, dropping onto empty space rearranges the selected icons.
 - **Sidebar bookmarks**: `<Ctrl>D` puts the folder the window is standing in in the
   sidebar, and takes it out again if it is already there. Bookmarks are spliced into
   the Folders group rather than listed below the system rows, so the sidebar says

@@ -66,6 +66,9 @@ HOME=$ROOT/home
 unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME
 mkdir -p "$HOME/.local/share/Trash/files"
 export XDG_RUNTIME_DIR HOME
+mkdir -p "$HOME/.local/share/applications"
+app="$HOME/.local/share/applications/fixture.desktop"
+printf '[Desktop Entry]\nType=Application\nName=Fixture\nExec=/bin/true\nIcon=fixture-art\n' >"$app"
 
 # One request, one reply. The body is a single JSON string and the interface declares one
 # `s` argument, so the body goes on the command line as it is: `gdbus` parses each
@@ -338,6 +341,25 @@ expect "the collection opens in Files" "trash://" "$(cat "$HOME/launched")"
 wait_icon '"icon":"user-trash-full"'
 rm -f "$HOME/.local/share/Trash/files/"*
 wait_icon '"icon":"user-trash"'
+
+# A drag can name only a visible installed application. A stale desktop
+# drag must never remove a replacement file or the installed launcher.
+drop='{"method":"create-app-shortcut","app_id":"fixture.desktop","monitor":0,"col":3,"row":3}'
+expect "create an application shortcut" '"reply":"ok"' "$(call CreateAppShortcut "$drop")"
+test "$(readlink "$DESKTOP/fixture.desktop")" = "$app"
+model=$(call GetModel '{"method":"get-model"}')
+expect "shortcut carries its app id" '"app_id":"fixture.desktop"' "$model"
+expect "shortcut uses app artwork" '"icon":"fixture-art"' "$model"
+expect "shortcut lands under pointer" '"monitor":0,"col":3,"row":3' "$model"
+expect "duplicate drop" '"reply":"ok"' "$(call CreateAppShortcut "$drop")"
+test -L "$DESKTOP/fixture (2).desktop"
+expect "reject a path" "$IFACE.Error.Invalid" "$(call CreateAppShortcut '{"method":"create-app-shortcut","app_id":"../fixture.desktop","monitor":0,"col":1,"row":1}')"
+expect "remove only a pinned shortcut" '"reply":"ok"' "$(call TrashAppShortcut '{"method":"trash-app-shortcut","id":"fixture.desktop","app_id":"fixture.desktop"}')"
+test -f "$app" && test ! -L "$DESKTOP/fixture.desktop"
+rm "$DESKTOP/fixture (2).desktop"
+cp "$app" "$DESKTOP/fixture (2).desktop"
+expect "standalone launcher protected" "$IFACE.Error.Invalid" "$(call TrashAppShortcut '{"method":"trash-app-shortcut","id":"fixture (2).desktop","app_id":"fixture.desktop"}')"
+test -f "$DESKTOP/fixture (2).desktop"
 
 # `SIGTERM` is how a session stops the provider. The name has to go back, or a provider
 # restarted during an upgrade would find the bus still claiming it.

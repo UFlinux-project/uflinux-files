@@ -124,6 +124,21 @@ msgstr ""
 msgid "{share} is connected."
 msgstr ""
 
+msgid "Applications could not be loaded"
+msgstr ""
+
+msgid "Application unavailable"
+msgstr ""
+
+msgid "UFlinux Store is unavailable"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Show in UFlinux Store"
+msgstr ""
+
 msgid "Could not read clipboard files."
 msgstr ""
 
@@ -197,6 +212,12 @@ msgstr ""
 msgid "Format"
 msgstr ""
 
+msgid "Show in Files"
+msgstr ""
+
+msgid "Move to Trash"
+msgstr ""
+
 msgid "Unmount"
 msgstr ""
 
@@ -243,6 +264,9 @@ msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Applications"
+msgstr ""
 
 msgid "Reconnect…"
 msgstr ""
@@ -326,9 +350,6 @@ msgid "Next File"
 msgstr ""
 
 msgid "Previous File"
-msgstr ""
-
-msgid "Open"
 msgstr ""
 
 msgid "Open With…"
@@ -639,10 +660,7 @@ msgstr ""
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-
-msgid "Could not read the dropped files."
+msgid "Could not create link."
 msgstr ""
 
 #, rust-format
@@ -744,10 +762,28 @@ msgstr ""
 msgid "Invalid name or path"
 msgstr ""
 
-msgid "The link target is unavailable or invalid."
+msgid "This folder is read-only."
 msgstr ""
 
-msgid "Could not create link."
+msgid "Open Desktop in Files"
+msgstr ""
+
+msgid "Change Wallpaper"
+msgstr ""
+
+msgid "Display Settings"
+msgstr ""
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+
+msgid "Could not read the dropped files."
+msgstr ""
+
+msgid "A folder cannot be dropped into itself."
+msgstr ""
+
+msgid "The link target is unavailable or invalid."
 msgstr ""
 
 msgid "New Shortcut"

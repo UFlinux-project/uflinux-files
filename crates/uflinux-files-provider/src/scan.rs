@@ -234,9 +234,19 @@ fn describe(child: &gio::File, info: &gio::FileInfo, name: &str) -> Item {
             Ok(None) => (),
         }
     }
-    let parsed = launcher
-        .then(|| gio::DesktopAppInfo::from_filename(child.path().unwrap_or_default()))
-        .flatten();
+    let installed = child
+        .path()
+        .filter(|_| info.is_symlink())
+        .and_then(|p| ufm_links::application_target(&p, &info.symlink_target()?));
+    let app_id = installed
+        .as_ref()
+        .and_then(|app| app.id())
+        .map(|id| id.to_string());
+    let parsed = installed.or_else(|| {
+        launcher
+            .then(|| gio::DesktopAppInfo::from_filename(child.path().unwrap_or_default()))
+            .flatten()
+    });
     let kind = match parsed.as_ref() {
         Some(_) => Kind::Launcher,
         None if info.file_type() == gio::FileType::Directory => Kind::Directory,
@@ -254,6 +264,7 @@ fn describe(child: &gio::File, info: &gio::FileInfo, name: &str) -> Item {
             .and_then(icon_names)
             .unwrap_or_default(),
     };
+    item.app_id = app_id;
     item.link = info.is_symlink();
     if item.link && info.file_type() == gio::FileType::SymbolicLink {
         item.icon = "image-missing".into();
@@ -271,7 +282,7 @@ fn describe(child: &gio::File, info: &gio::FileInfo, name: &str) -> Item {
 /// metadata reports, and the file name is what is left when it reports nothing.
 fn label(info: &gio::FileInfo, name: &str, launcher: Option<&gio::DesktopAppInfo>) -> String {
     if let Some(app) = launcher
-        && let Some(text) = app.string("Name")
+        && let Some(text) = app.locale_string("Name")
         && !text.is_empty()
     {
         return text.to_string();

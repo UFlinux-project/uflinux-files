@@ -1,5 +1,5 @@
-//! Non-executable desktop links. Only the provider's existing application
-//! launcher handles Type=Application.
+//! Desktop links and installed application shortcuts. Only an installed
+//! desktop ID can be used to create or move an application shortcut.
 use gio::prelude::*;
 use std::io::{self, Read};
 use std::os::unix::fs::OpenOptionsExt;
@@ -106,6 +106,81 @@ impl Target {
 pub struct Shortcut {
     pub name: String,
     pub target: Target,
+}
+
+/// Application drops carry desktop IDs, never source paths or commands.
+pub fn installed(id: &str) -> Option<gio::DesktopAppInfo> {
+    if !id.ends_with(".desktop")
+        || id.starts_with('.')
+        || id.len() > 255
+        || id.contains('/')
+        || id.chars().any(char::is_control)
+    {
+        return None;
+    }
+    gio::DesktopAppInfo::new(id).filter(|app| app.should_show() && app.id().as_deref() == Some(id))
+}
+
+/// Only genuine symlinks to installed entries are movable to the panel.
+/// Preserve the exported path for Flatpak, whose final target is versioned.
+pub fn application_link(path: &Path) -> Option<gio::DesktopAppInfo> {
+    application_target(path, &path.read_link().ok()?)
+}
+
+/// Reuse the symlink metadata from directory enumeration, when available.
+pub fn application_target(path: &Path, link: &Path) -> Option<gio::DesktopAppInfo> {
+    let target = path.parent()?.join(link);
+    if target.extension()? != "desktop" || !target.is_file() {
+        return None;
+    }
+    // Most links name the exported desktop file exactly. Only resolve
+    // symlink chains for external aliases and shadowed installations.
+    let real = std::cell::OnceCell::new();
+    let canonical = || real.get_or_init(|| target.canonicalize().ok()).as_ref();
+    let lookup = |candidate: &Path| {
+        for root in std::iter::once(glib::user_data_dir()).chain(glib::system_data_dirs()) {
+            let Ok(relative) = candidate.strip_prefix(root.join("applications")) else {
+                continue;
+            };
+            let id = relative.to_str()?.replace('/', "-");
+            let Some(app) = installed(&id) else { continue };
+            let file = app.filename()?;
+            // UFlinux generates localized entries for system applications.
+            let localized = target == Path::new("/usr/share/applications").join(&id)
+                && file == Path::new("/usr/share/uflinux/desktop-session/applications").join(&id);
+            if file == target
+                || localized
+                || canonical().is_some_and(|p| file.canonicalize().as_ref().ok() == Some(p))
+            {
+                return Some(app);
+            }
+        }
+        None
+    };
+    lookup(&target).or_else(|| lookup(canonical().filter(|p| **p != target)?))
+}
+
+pub fn create_application_link(dir: &Path, id: &str) -> io::Result<PathBuf> {
+    let source = installed(id)
+        .and_then(|app| app.filename())
+        .filter(|p| p.is_absolute() && p.is_file())
+        .ok_or(io::ErrorKind::NotFound)?;
+    let stem = id
+        .strip_suffix(".desktop")
+        .ok_or(io::ErrorKind::InvalidInput)?;
+    for index in 1..=1000 {
+        let dest = dir.join(if index == 1 {
+            id.to_owned()
+        } else {
+            format!("{stem} ({index}).desktop")
+        });
+        match std::os::unix::fs::symlink(&source, &dest) {
+            Ok(()) => return Ok(dest),
+            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => (),
+            Err(e) => return Err(e),
+        }
+    }
+    Err(io::ErrorKind::AlreadyExists.into())
 }
 
 /// Only examine bounded regular files. A .desktop FIFO must never stall a scan.

@@ -512,7 +512,7 @@ thread_local! {
     static AUTO_ACTIONS: RefCell<Vec<glib::WeakRef<gio::SimpleAction>>> = const { RefCell::new(Vec::new()) };
 }
 
-fn automatic_action() -> gio::SimpleAction {
+pub(super) fn automatic_action() -> gio::SimpleAction {
     use ufm_core::config::Preferences;
     let read = || Preferences::load(&Preferences::path()).unwrap_or_default();
     let action = gio::SimpleAction::new_stateful(
@@ -637,6 +637,10 @@ impl Inspector {
     }
 
     pub fn new() -> Self {
+        Self::with_action(automatic_action())
+    }
+
+    pub(super) fn with_action(automatic: gio::SimpleAction) -> Self {
         let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
         root.add_css_class("ufm-inspector");
         root.set_widget_name("ufm-inspector");
@@ -692,7 +696,7 @@ impl Inspector {
             pending: Default::default(),
             scroll,
             expanded: Cell::new(false),
-            automatic: automatic_action(),
+            automatic,
             manual: Cell::new(None),
         };
         inspector.placeholder(&crate::tr("Select a file to preview"));
@@ -965,9 +969,7 @@ mod tests {
 
     #[test]
     fn a_file_with_mode_bits_says_so_and_a_folder_still_gets_a_preview() {
-        assert!(
-            keys(&on_disk("note.txt", Some("text/plain"))).contains(&crate::tr("Permissions"))
-        );
+        assert!(keys(&on_disk("note.txt", Some("text/plain"))).contains(&crate::tr("Permissions")));
         // A folder is the common case for the key, and the popover answers it
         // with its child count — the same number the list view's column says.
         let mut dir = folder("one");

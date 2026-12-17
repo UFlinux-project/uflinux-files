@@ -40,6 +40,7 @@ pub enum Place {
         used_per_mille: Option<u16>,
     },
     Home,
+    Applications,
     Desktop,
     Documents,
     Downloads,
@@ -85,6 +86,7 @@ impl Place {
         match self {
             Self::Device { label, .. } => label.clone(),
             Self::Home => "Home".to_string(),
+            Self::Applications => crate::tr("Applications"),
             Self::Desktop => "Desktop".to_string(),
             Self::Documents => "Documents".to_string(),
             Self::Downloads => "Downloads".to_string(),
@@ -110,6 +112,7 @@ impl Place {
         match self {
             Self::Device { icon, .. } => icon,
             Self::Home => "user-home",
+            Self::Applications => "view-app-grid",
             Self::Desktop => "user-desktop",
             Self::Documents => "folder-documents",
             Self::Downloads => "folder-download",
@@ -144,9 +147,12 @@ impl Place {
             | Self::Videos
             | Self::Folder(_)
             | Self::Bookmark(_) => PanelGroup::Folders,
-            Self::Home | Self::Starred | Self::Recent | Self::Trash | Self::Computer => {
-                PanelGroup::System
-            }
+            Self::Home
+            | Self::Applications
+            | Self::Starred
+            | Self::Recent
+            | Self::Trash
+            | Self::Computer => PanelGroup::System,
             Self::Network => PanelGroup::Network,
             Self::Device { icon, .. } if icon.starts_with("network") => PanelGroup::Network,
             Self::Device { .. } => PanelGroup::Local,
@@ -165,6 +171,7 @@ impl Place {
         let mut places = vec![
             Self::Computer,
             Self::Home,
+            Self::Applications,
             Self::Recent,
             Self::Starred,
             Self::Trash,
@@ -208,6 +215,7 @@ impl Place {
                 Location::file(mountpoint.clone().unwrap_or_default())
             }
             Self::Home => Location::file(paths::home()),
+            Self::Applications => Location::Virtual(ufm_core::location::VirtualDir::Applications),
             Self::Desktop => Location::file(paths::desktop_dir()),
             Self::Documents => Location::file(paths::user_dir("XDG_DOCUMENTS_DIR", "Documents")),
             Self::Downloads => Location::file(paths::user_dir("XDG_DOWNLOAD_DIR", "Downloads")),
@@ -550,36 +558,23 @@ impl Panel {
                 }
             });
         });
-        use gtk::gdk::{DragAction, FileList};
-        self.list.setup_drop_target(
-            DragAction::COPY | DragAction::MOVE,
-            &[FileList::static_type()],
-        );
+        use super::{dnd, file_drag};
+        self.list
+            .setup_drop_target(file_drag::actions(), &dnd::types());
         let shared = self.shared.clone();
-        self.list.connect_drop(move |list, i, value, action| {
-            let Some(place) = shared.places.borrow().get(i as usize).cloned() else {
-                return false;
-            };
-            if !browsable(&place) || !place.location().is_real() {
-                return false;
-            }
-            let Ok(files) = value.get::<FileList>() else {
-                return false;
-            };
-            let uris: Vec<_> = files.files().iter().map(|f| f.uri().to_string()).collect();
-            gtk::prelude::WidgetExt::activate_action(
-                list,
-                "win.drop-files",
-                Some(
-                    &(
-                        place.location().to_string(),
-                        uris,
-                        action == DragAction::MOVE,
-                    )
-                        .to_variant(),
-                ),
-            )
-            .is_ok()
+        let destination = move |i: u32| {
+            let places = shared.places.borrow();
+            let place = places.get(i as usize)?;
+            browsable(place)
+                .then(|| place.location())
+                .filter(dnd::allowed)
+        };
+        let enter = destination.clone();
+        self.list.connect_drop_enter(move |list, i| {
+            enter(i).map_or_else(gtk::gdk::DragAction::empty, |loc| dnd::feedback(list, &loc))
+        });
+        self.list.connect_drop(move |list, i, value, _| {
+            destination(i).is_some_and(|loc| dnd::receive(list, &loc, value))
         });
     }
 }

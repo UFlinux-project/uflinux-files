@@ -23,6 +23,8 @@
 // `cargo clippy -p uflinux-files --all-targets` to see the list.
 #![allow(dead_code)]
 
+mod app_drag;
+mod applications;
 mod chart;
 mod clipboard;
 mod columns;
@@ -32,6 +34,7 @@ mod connect;
 mod create;
 mod devices;
 mod dnd;
+mod file_drag;
 // The desktop we paint ourselves when no shell claims the renderer interface. Not
 // compiled by default: the feature pulls in gtk4-layer-shell, and a build without
 // it still parses `--desktop-icons` and refuses it by name. Reachable from `main`
@@ -40,6 +43,10 @@ mod dnd;
 mod css;
 #[cfg(feature = "desktop-icons")]
 pub(crate) mod desktop;
+#[cfg(feature = "desktop-icons")]
+mod desktop_grid;
+#[cfg(feature = "desktop-icons")]
+mod desktop_menu;
 mod extract;
 mod filetypes;
 mod folders;

@@ -37,6 +37,7 @@ pub enum VirtualDir {
     /// The "My Computer" overview: drives, mounts, devices, network.
     Computer,
     Network,
+    Applications,
     /// Recently used files.
     Recent,
     /// User-starred locations.
@@ -50,6 +51,7 @@ impl VirtualDir {
         match self {
             Self::Computer => "computer",
             Self::Network => "network",
+            Self::Applications => "applications",
             Self::Recent => "recent",
             Self::Starred => "starred",
             Self::Trash => "trash",
@@ -61,6 +63,7 @@ impl VirtualDir {
         match self {
             Self::Computer => "Computer",
             Self::Network => "Network",
+            Self::Applications => "Applications",
             Self::Recent => "Recent",
             Self::Starred => "Starred",
             Self::Trash => "Trash",
@@ -121,6 +124,7 @@ impl Location {
             "archive" => Self::parse_archive(rest, input),
             "computer" => Ok(Self::Virtual(VirtualDir::Computer)),
             "network" => Ok(Self::Virtual(VirtualDir::Network)),
+            "applications" => Ok(Self::Virtual(VirtualDir::Applications)),
             "recent" => Ok(Self::Virtual(VirtualDir::Recent)),
             "starred" => Ok(Self::Virtual(VirtualDir::Starred)),
             "trash" => Ok(Self::Virtual(VirtualDir::Trash)),

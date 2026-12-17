@@ -24,7 +24,7 @@
 use serde::{Deserialize, Serialize};
 use ufm_core::Error;
 
-use crate::model::{Geometry, Model};
+use crate::model::{Cell, Geometry, Model};
 
 /// The version this build speaks, and the value [`StatusReply::version`] reports.
 pub const PROTOCOL_VERSION: u32 = 1;
@@ -232,7 +232,9 @@ pub enum Request {
     GetModel,
     /// Report the grids. Replaces the set wholesale, because a monitor that
     /// stopped being mentioned is a monitor that was unplugged.
-    SetGeometry { monitors: Vec<Geometry> },
+    SetGeometry {
+        monitors: Vec<Geometry>,
+    },
     /// Move an icon to a cell. Flat rather than a nested cell so a drag can be
     /// written as three integers without a struct.
     Place {
@@ -241,19 +243,47 @@ pub enum Request {
         col: u16,
         row: u16,
     },
+    /// Source cells identify the dragged items within this generation.
+    /// The first source is the anchor for the translation.
+    PlaceMany {
+        generation: u64,
+        sources: Vec<Cell>,
+        target: Cell,
+    },
     /// Double-click or Enter. The provider launches, so the renderer needs no
     /// knowledge of desktop entries or `MIME`.
-    Launch { id: String },
+    Launch {
+        id: String,
+    },
     /// Open the parent folder with this item selected.
-    Reveal { id: String },
+    Reveal {
+        id: String,
+    },
     /// Ask the file manager to show a context menu for one item.
-    ContextMenu { id: String },
+    ContextMenu {
+        id: String,
+    },
     /// Move an item to the trash. The provider does it, so the trash directory
     /// and the confirmation rule live in one place.
-    Trash { id: String },
+    Trash {
+        id: String,
+    },
+    CreateAppShortcut {
+        app_id: String,
+        monitor: u8,
+        col: u16,
+        row: u16,
+    },
+    TrashAppShortcut {
+        id: String,
+        app_id: String,
+    },
     /// A thumbnail for one file. `path` is absolute and inside the desktop
     /// directory; the provider re-validates rather than trusting the renderer.
-    RequestThumbnail { path: String, size: u32 },
+    RequestThumbnail {
+        path: String,
+        size: u32,
+    },
 }
 
 impl Request {
@@ -278,10 +308,13 @@ impl Request {
             Self::GetModel => "get-model",
             Self::SetGeometry { .. } => "set-geometry",
             Self::Place { .. } => "place",
+            Self::PlaceMany { .. } => "place-many",
             Self::Launch { .. } => "launch",
             Self::Reveal { .. } => "reveal",
             Self::ContextMenu { .. } => "context-menu",
             Self::Trash { .. } => "trash",
+            Self::CreateAppShortcut { .. } => "create-app-shortcut",
+            Self::TrashAppShortcut { .. } => "trash-app-shortcut",
             Self::RequestThumbnail { .. } => "request-thumbnail",
         }
     }
@@ -294,9 +327,12 @@ impl Request {
             Self::Launch { id }
             | Self::Reveal { id }
             | Self::ContextMenu { id }
+            | Self::TrashAppShortcut { id, .. }
             | Self::Trash { id }
             | Self::Place { id, .. } => Some(id),
             Self::Status
+            | Self::PlaceMany { .. }
+            | Self::CreateAppShortcut { .. }
             | Self::GetModel
             | Self::SetGeometry { .. }
             | Self::RequestThumbnail { .. } => None,

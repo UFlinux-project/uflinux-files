@@ -26,6 +26,7 @@ bitflags! {
         const NO_TRASH = 1 << 6;
         /// A non-executable desktop entry pointing to another location.
         const SHORTCUT = 1 << 7;
+        const APPLICATION = 1 << 8;
     }
 }
 

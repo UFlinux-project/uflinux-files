@@ -85,7 +85,9 @@ impl Picker {
                 p.visit(loc, true)
             } else {
                 entry.add_css_class("error");
-                entry.set_tooltip_text(Some(&crate::tr("Enter an absolute path or a local file URI")));
+                entry.set_tooltip_text(Some(&crate::tr(
+                    "Enter an absolute path or a local file URI",
+                )));
             }
         });
         let weak = Rc::downgrade(self);
@@ -135,7 +137,7 @@ impl Picker {
             let action = match key {
                 Key::Escape => {
                     if p.preview.is_collapsed() && p.preview.shows_sidebar() {
-                        p.inspector.manual.set(None);
+                        p.manual.set(None);
                         p.preview.set_show_sidebar(false)
                     } else if p.split.is_collapsed() && p.split.shows_sidebar() {
                         p.split.set_show_sidebar(false)
@@ -203,6 +205,7 @@ impl Picker {
                 }
             }
             "refresh" => {
+                super::super::devices::invalidate();
                 if let Some(readers) = self.readers.borrow().as_ref() {
                     readers.clear_listings();
                 }
@@ -232,7 +235,7 @@ impl Picker {
             "list" => self.view.set_mode(ViewMode::List),
             "preview" => {
                 let show = !self.preview.shows_sidebar();
-                self.inspector.manual.set(Some(show));
+                self.manual.set(Some(show));
                 if show && self.split.is_collapsed() {
                     self.split.set_show_sidebar(false);
                 }
@@ -365,13 +368,28 @@ impl Picker {
         self.popup.show_model(self.window.upcast_ref(), &menu, spot);
     }
 
+    pub(super) fn inspector(&self) -> &Inspector {
+        self.inspector.get_or_init(|| {
+            let inspector = Inspector::with_action(self.automatic.clone());
+            self.preview.set_sidebar(Some(inspector.widget()));
+            inspector
+        })
+    }
+
+    fn expanded(&self) -> bool {
+        self.inspector.get().is_some_and(|p| p.expanded.get())
+    }
+
     pub(super) fn sync_preview(&self) {
-        let show =
-            self.view.selected_count() > 0
-                && self.inspector.manual.get().unwrap_or_else(|| {
-                    self.inspector.auto_enabled() && !self.preview.is_collapsed()
-                });
-        if self.inspector.expanded.get() || self.preview.shows_sidebar() == show {
+        let show = self.view.selected_count() > 0
+            && self.manual.get().unwrap_or_else(|| {
+                self.automatic
+                    .state()
+                    .and_then(|v| v.get::<bool>())
+                    .unwrap_or(false)
+                    && !self.preview.is_collapsed()
+            });
+        if self.expanded() || self.preview.shows_sidebar() == show {
             self.refresh_preview();
         } else {
             self.preview.set_show_sidebar(show);
@@ -380,20 +398,22 @@ impl Picker {
 
     pub(super) fn refresh_preview(&self) {
         let w = self.window.upcast_ref();
-        if self.preview.shows_sidebar() || self.inspector.expanded.get() {
-            self.inspector.show_entries(
+        if self.preview.shows_sidebar() || self.expanded() {
+            self.inspector().show_entries(
                 w,
                 &self.queue.handle(),
                 &self.thumbs,
                 &self.view.selected(),
             )
         } else {
-            self.inspector.clear(w)
+            if let Some(inspector) = self.inspector.get() {
+                inspector.clear(w)
+            }
         }
     }
 
     fn expand(self: &Rc<Self>) {
-        if self.view.selected_count() != 1 || self.inspector.expanded.replace(true) {
+        if self.view.selected_count() != 1 || self.inspector().expanded.replace(true) {
             return;
         }
         let weak = Rc::downgrade(self);
@@ -401,7 +421,7 @@ impl Picker {
         if !self.preview.shows_sidebar() {
             self.refresh_preview()
         }
-        self.inspector.expand(
+        self.inspector().expand(
             self.window.upcast_ref(),
             false,
             move |next| {
@@ -411,7 +431,7 @@ impl Picker {
             },
             move || {
                 if let Some(p) = close.upgrade() {
-                    p.inspector.expanded.set(false);
+                    p.inspector().expanded.set(false);
                     if !p.preview.shows_sidebar() {
                         p.refresh_preview();
                     }

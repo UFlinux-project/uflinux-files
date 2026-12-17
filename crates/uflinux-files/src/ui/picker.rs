@@ -104,6 +104,7 @@ glib::wrapper! {
 struct Service {
     connection: gio::DBusConnection,
     registration: Option<gio::RegistrationId>,
+    desktop_menu: Option<gio::RegistrationId>,
     _subscription: gio::SignalSubscription,
     requests: Rc<RefCell<HashMap<String, Rc<Picker>>>>,
 }
@@ -143,6 +144,7 @@ impl Service {
                 }
             },
         );
+        let desktop_menu = super::window::desktop_menu::register(app, &connection)?;
         let info = gio::DBusNodeInfo::for_xml(XML)?;
         let app = app.downgrade();
         let weak = Rc::downgrade(&requests);
@@ -246,6 +248,7 @@ impl Service {
         Ok(Self {
             connection,
             registration: Some(registration),
+            desktop_menu: Some(desktop_menu),
             _subscription: subscription,
             requests,
         })
@@ -257,6 +260,9 @@ impl Drop for Service {
         let pickers: Vec<_> = self.requests.borrow().values().cloned().collect();
         for picker in pickers {
             picker.finish(2, Options::new());
+        }
+        if let Some(menu) = self.desktop_menu.take() {
+            let _ = self.connection.unregister_object(menu);
         }
         if let Some(registration) = self.registration.take() {
             let _ = self.connection.unregister_object(registration);
@@ -299,7 +305,10 @@ struct Picker {
     sidebar: Panel,
     places: RefCell<Vec<Place>>,
     preview: adw::OverlaySplitView,
-    inspector: Inspector,
+    devices: RefCell<Option<super::devices::Subscription>>,
+    inspector: std::cell::OnceCell<Inspector>,
+    automatic: gio::SimpleAction,
+    manual: Cell<Option<bool>>,
     stage: gtk::Stack,
     computer: ComputerView,
     popup: Rc<Popup>,
@@ -382,8 +391,9 @@ impl Picker {
         if let Some(token) = option::<String>(&options, "activation_token") {
             window.set_startup_id(&token);
         }
-        let toolbar = adw::ToolbarView::new();
+        let sidebar_bar = adw::ToolbarView::new();
         let header = adw::HeaderBar::builder()
+            .show_start_title_buttons(false)
             .show_end_title_buttons(false)
             .build();
         let subtitle = if app_id.is_empty() {
@@ -391,7 +401,10 @@ impl Picker {
         } else {
             app_id
         };
-        header.set_title_widget(Some(&adw::WindowTitle::new(title, subtitle)));
+        let identity = adw::WindowTitle::new(title, subtitle);
+        identity.set_tooltip_text(Some(&format!("{title}\n{subtitle}")));
+        header.set_title_widget(Some(&identity));
+        window.update_property(&[gtk::accessible::Property::Description(subtitle)]);
         let cancel = gtk::Button::with_mnemonic(&crate::tr("_Cancel"));
         let label = option::<String>(&options, "accept_label").unwrap_or_else(|| {
             match mode {
@@ -403,9 +416,7 @@ impl Picker {
         });
         let accept = gtk::Button::with_mnemonic(&label);
         accept.add_css_class("suggested-action");
-        header.pack_start(&cancel);
-        header.pack_end(&accept);
-        toolbar.add_top_bar(&header);
+        sidebar_bar.add_top_bar(&header);
 
         let prefs = Preferences::load(&Preferences::path()).unwrap_or_default();
         let multiple = matches!(mode, Mode::Open | Mode::Folder)
@@ -446,13 +457,14 @@ impl Picker {
         })
         .collect::<Vec<_>>();
         sidebar.set_places(places.clone());
+        sidebar_bar.set_content(Some(sidebar.widget()));
         let split = adw::OverlaySplitView::builder()
-            .sidebar(sidebar.widget())
+            .sidebar(&sidebar_bar)
             .min_sidebar_width(180.)
             .max_sidebar_width(280.)
             .sidebar_width_fraction(0.23)
             .build();
-        let inspector = Inspector::new();
+        let automatic = super::preview::automatic_action();
         let stage = gtk::Stack::builder()
             .hexpand(true)
             .vexpand(true)
@@ -462,7 +474,6 @@ impl Picker {
         stage.add_named(view.widget(), Some("files"));
         stage.add_named(computer.widget(), Some("computer"));
         let preview = adw::OverlaySplitView::builder()
-            .sidebar(inspector.widget())
             .content(&stage)
             .sidebar_position(gtk::PackType::End)
             .min_sidebar_width(260.)
@@ -474,9 +485,17 @@ impl Picker {
         let browser = adw::ToolbarView::new();
         browser.set_content(Some(&preview));
         split.set_content(Some(&browser));
-        toolbar.set_content(Some(&split));
-        let navigation = gtk::Box::new(gtk::Orientation::Horizontal, 4);
-        navigation.add_css_class("toolbar");
+        let bar = adw::HeaderBar::builder()
+            .show_start_title_buttons(false)
+            .show_end_title_buttons(false)
+            .build();
+        let navigation = gtk::Box::new(gtk::Orientation::Horizontal, 3);
+        let controls = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        controls.set_hexpand(true);
+        controls.append(&navigation);
+        controls.append(&cancel);
+        controls.append(&accept);
+        bar.set_title_widget(Some(&controls));
         let nav = |icon: &str, label: &str, action: &str| {
             let button = gtk::Button::from_icon_name(icon);
             button.set_tooltip_text(Some(label));
@@ -484,8 +503,8 @@ impl Picker {
             navigation.append(&button);
             button
         };
-        nav("go-previous-symbolic", "Back (Alt+Left)", "win.back");
-        nav("go-next-symbolic", "Forward (Alt+Right)", "win.forward");
+        let back = nav("go-previous-symbolic", "Back (Alt+Left)", "win.back");
+        let forward = nav("go-next-symbolic", "Forward (Alt+Right)", "win.forward");
         nav(
             "sidebar-show-symbolic",
             "Toggle Sidebar (F9)",
@@ -512,8 +531,8 @@ impl Picker {
         location_bar.add_named(&search, Some("search"));
         navigation.append(&location_bar);
         let up = nav("go-up-symbolic", "Parent Folder (Alt+Up)", "win.up");
-        nav("system-search-symbolic", "Search (Ctrl+F)", "win.search");
-        window.add_action(&inspector.automatic);
+        let find = nav("system-search-symbolic", "Search (Ctrl+F)", "win.search");
+        window.add_action(&automatic);
         let menu = gio::Menu::new();
         for (text, action, icon) in [
             ("Grid View", "win.grid", "view-grid-symbolic"),
@@ -554,14 +573,16 @@ impl Picker {
             .tooltip_text(crate::tr("View and Sort"))
             .build();
         navigation.append(&menu_button);
-        if mode != Mode::Open {
+        let new_folder = (mode != Mode::Open).then(|| {
             nav(
                 "folder-new-symbolic",
                 "New Folder (Ctrl+Shift+N)",
                 "win.new-folder",
-            );
-        }
-        browser.add_top_bar(&navigation);
+            )
+        });
+        let overflow = gio::Menu::new();
+        menu.prepend_section(None, &overflow);
+        browser.add_top_bar(&bar);
         window.connect_realize({
             let split = split.downgrade();
             let preview = preview.downgrade();
@@ -572,13 +593,58 @@ impl Picker {
                     return;
                 };
                 let (split, preview, up) = (split.downgrade(), preview.downgrade(), up.downgrade());
+                let (back, forward, find, new_folder, overflow) = (
+                    back.clone(),
+                    forward.clone(),
+                    find.clone(),
+                    new_folder.clone(),
+                    overflow.clone(),
+                );
                 surface.connect_layout(move |_, width, _| {
                     if let (Some(s), Some(p), Some(u)) =
                         (split.upgrade(), preview.upgrade(), up.upgrade())
                     {
-                        s.set_collapsed(width < 730);
+                        s.set_collapsed(width < 810);
                         p.set_collapsed(width < 990);
-                        u.set_visible(width >= 560);
+                        // Move secondary controls into the menu only on
+                        // breakpoint changes, without reparenting the address.
+                        let compact = width < 900;
+                        let narrow = width < 640;
+                        if gtk::prelude::WidgetExt::get_visible(&u) == compact
+                            || gtk::prelude::WidgetExt::get_visible(&back) == narrow
+                        {
+                            u.set_visible(!compact);
+                            if let Some(b) = new_folder.as_ref() {
+                                b.set_visible(!compact)
+                            }
+                            back.set_visible(!narrow);
+                            forward.set_visible(!narrow);
+                            find.set_visible(!narrow);
+                            overflow.remove_all();
+                            if narrow {
+                                for (label, action, icon) in [
+                                    ("Back", "win.back", "go-previous-symbolic"),
+                                    ("Forward", "win.forward", "go-next-symbolic"),
+                                    ("Search", "win.search", "system-search-symbolic"),
+                                ] {
+                                    overflow.append_item(&popup::menu_item(label, action, icon));
+                                }
+                            }
+                            if compact {
+                                overflow.append_item(&popup::menu_item(
+                                    "Parent Folder",
+                                    "win.up",
+                                    "go-up-symbolic",
+                                ));
+                                if new_folder.is_some() {
+                                    overflow.append_item(&popup::menu_item(
+                                        "New Folder",
+                                        "win.new-folder",
+                                        "folder-new-symbolic",
+                                    ));
+                                }
+                            }
+                        }
                     }
                 });
             }
@@ -704,9 +770,9 @@ impl Picker {
                 || !patterns.is_empty()
                 || !choices.is_empty(),
         );
-        toolbar.add_bottom_bar(&bottom);
+        browser.add_bottom_bar(&bottom);
         browser.add_top_bar(&error);
-        window.set_content(Some(&toolbar));
+        window.set_content(Some(&split));
         window.set_default_widget(Some(&accept));
         let picker = Rc::new(Self {
             owner,
@@ -728,7 +794,10 @@ impl Picker {
             places: RefCell::new(places),
             thumbs,
             preview,
-            inspector,
+            devices: Default::default(),
+            inspector: Default::default(),
+            automatic,
+            manual: Cell::new(None),
             stage,
             computer,
             popup,
@@ -810,16 +879,16 @@ impl Picker {
             }
         });
         let weak = Rc::downgrade(self);
-        self.inspector.automatic.connect_state_notify(move |_| {
+        self.automatic.connect_state_notify(move |_| {
             if let Some(p) = weak.upgrade() {
-                p.inspector.manual.set(None);
+                p.manual.set(None);
                 p.sync_preview();
             }
         });
         let weak = Rc::downgrade(self);
         self.preview.connect_collapsed_notify(move |_| {
             if let Some(p) = weak.upgrade() {
-                p.inspector.manual.set(None);
+                p.manual.set(None);
                 p.sync_preview();
             }
         });
@@ -827,8 +896,8 @@ impl Picker {
         self.view.on_selection(move || {
             if let Some(p) = weak.upgrade() {
                 p.update_accept();
-                if p.inspector.manual.get() == Some(false) || p.view.selected_count() == 0 {
-                    p.inspector.manual.set(None);
+                if p.manual.get() == Some(false) || p.view.selected_count() == 0 {
+                    p.manual.set(None);
                 }
                 p.sync_preview();
             }
@@ -1007,7 +1076,9 @@ impl Picker {
                     if matches!(result, Ok(Ok(()))) {
                         picker.navigate(folder);
                     } else {
-                        picker.error.set_label(&crate::tr("Could not create the folder"));
+                        picker
+                            .error
+                            .set_label(&crate::tr("Could not create the folder"));
                         picker.error.set_visible(true);
                     }
                 }
@@ -1081,7 +1152,9 @@ impl Picker {
         if let Some(finish) = self.finish.take() {
             self.cancel_read.borrow().cancel();
             self.stop_filter();
-            self.inspector.clear(self.window.upcast_ref());
+            if let Some(inspector) = self.inspector.get() {
+                inspector.clear(self.window.upcast_ref());
+            }
             self.popup.detach();
             self.readers.take();
             self.window.destroy();
@@ -1205,6 +1278,21 @@ mod tests {
             settle(&p);
             assert_eq!(p.view.len(), 2);
             assert!(!p.accept.is_sensitive());
+            assert!(
+                p.inspector.get().is_none(),
+                "a fresh picker needs no preview widgets"
+            );
+            assert!(p.accept.ancestor(adw::HeaderBar::static_type()).is_some());
+            let cancel = p
+                .accept
+                .prev_sibling()
+                .and_downcast::<gtk::Button>()
+                .unwrap();
+            assert_eq!(
+                cancel.label().as_deref(),
+                Some(crate::tr("_Cancel").as_str())
+            );
+            assert!(p.sidebar.widget().is_ancestor(&p.split));
             p.view.select_position(0);
             activate("list");
             assert_eq!(p.view.selected_count(), 1);
@@ -1212,8 +1300,9 @@ mod tests {
                 activate("preview");
             }
             assert!(p.preview.shows_sidebar());
+            assert!(p.inspector.get().is_some());
             activate("expand");
-            assert!(p.inspector.expanded.get());
+            assert!(p.inspector().expanded.get());
             p.window.visible_dialog().unwrap().force_close();
             activate("search");
             p.search.set_text("banana");

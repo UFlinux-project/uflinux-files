@@ -486,7 +486,7 @@ impl View {
         for position in 0..self.store.n_items() {
             if self
                 .row_at(position)
-                .is_some_and(|row| selected.contains(&row.entry().location))
+                .is_some_and(|row| row.with(|entry| selected.contains(&entry.location)))
             {
                 self.selection.select_item(position, false);
             }
@@ -537,15 +537,19 @@ impl View {
         }
     }
 
+    pub(super) fn scroll_adjustment(&self) -> Option<gtk::Adjustment> {
+        if self.mode.get() == ViewMode::Grid {
+            self.grid.vadjustment()
+        } else {
+            self.list.vadjustment()
+        }
+    }
+
     pub fn set_presented(&self, visible: bool) -> bool {
         if visible == self.suspended.get().is_none() {
             return false;
         }
-        let adjustment = if self.mode.get() == ViewMode::Grid {
-            self.grid.vadjustment()
-        } else {
-            self.list.vadjustment()
-        };
+        let adjustment = self.scroll_adjustment();
         if !visible {
             self.suspended
                 .set(Some(adjustment.map_or(0., |a| a.value())));
@@ -888,8 +892,16 @@ impl IconCells {
             cell.set_width_request(106.max(size + 16));
         }
         if let Some(image) = found.icon {
-            regular_icon(&image, &row.icon_name(), size);
-            thumbs.request(&image, row, size);
+            if let Some(icon) = row.with(|e| {
+                e.flags
+                    .contains(EntryFlags::APPLICATION)
+                    .then(|| e.icon_key.clone())
+            }) {
+                super::applications::icon(&image, &icon, size);
+            } else {
+                regular_icon(&image, &row.icon_name(), size);
+                thumbs.request(&image, row, size);
+            }
         }
         if let Some(label) = found.label {
             label.set_text(&row.display_name());
@@ -1025,9 +1037,10 @@ fn paint_badge(badge: Option<&gtk::Image>, row: &Row, icon_size: i32) {
     let starred = row.with(|entry| entry.flags.contains(EntryFlags::STARRED));
     if let Some(overlay) = badge.parent().and_downcast::<gtk::Overlay>() {
         let linked = row.with(|entry| {
-            entry
-                .flags
-                .intersects(EntryFlags::SYMLINK | EntryFlags::SHORTCUT)
+            !entry.flags.contains(EntryFlags::APPLICATION)
+                && entry
+                    .flags
+                    .intersects(EntryFlags::SYMLINK | EntryFlags::SHORTCUT)
         });
         let emblem = badge.next_sibling().and_downcast::<gtk::Image>();
         if linked || emblem.is_some() {
@@ -1143,8 +1156,8 @@ pub(super) fn name_label() -> gtk::Label {
 /// Three of them rather than two because a cell now holds two images, and
 /// picking the wrong one would draw a star over a folder icon or a folder icon
 /// over a star.
-struct Parts {
-    icon: Option<gtk::Image>,
+pub(super) struct Parts {
+    pub(super) icon: Option<gtk::Image>,
     label: Option<gtk::Label>,
     star: Option<gtk::Image>,
 }
@@ -1157,7 +1170,7 @@ struct Parts {
 /// an overlay's children are the icon and then the badge, but a handler that
 /// relies on that breaks the moment either of the two is wrapped in something
 /// else.
-fn parts(child: Option<&gtk::Widget>) -> Parts {
+pub(super) fn parts(child: Option<&gtk::Widget>) -> Parts {
     let mut found = Parts {
         icon: None,
         label: None,

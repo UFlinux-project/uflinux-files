@@ -25,6 +25,19 @@ pub const CSS: &str = r"
     margin: 4px;
     border-radius: 8px;
 }
+.ufm-drop {
+    background-color: alpha(@accent_bg_color, 0.19);
+    outline: 2px solid @accent_color;
+    outline-offset: -2px;
+    border-radius: 8px;
+}
+.ufm-drag {
+    background: @window_bg_color;
+    color: @window_fg_color;
+    border-radius: 12px;
+    padding: 8px 12px;
+    box-shadow: 0 2px 6px alpha(black, 0.28);
+}
 .ufm-cut { opacity: 0.5; }
 .ufm-cell {
     padding: 6px;
@@ -162,23 +175,48 @@ box.ufm-preview {
    cells. The class is on the window and the container is matched as its child, so
    one rule covers both nodes without a second class to keep in step. */
 window.ufm-desktop,
-window.ufm-desktop > fixed {
+window.ufm-desktop > overlay {
     background-color: transparent;
 }
-/* Over a wallpaper the theme's hover colour may be invisible or may be a solid
-   block; either way it was chosen for a window, not for a desktop. The name needs
-   to stay legible whatever is behind it, and a shadow is cheaper than a plate
-   behind every label — cheaper in memory, which is the point of this feature, and
-   cheaper to draw, which is the point of the machine it runs on. */
-window.ufm-desktop button.ufm-cell {
-    background-color: transparent;
+window.ufm-desktop button.ufm-cell.desktop-icon {
+    padding: 4px;
+    border-radius: 9px;
+    color: white;
+    text-shadow: 0 1px 2px black, 0 0 3px black;
 }
-window.ufm-desktop button.ufm-cell:hover {
-    background-color: alpha(currentColor, 0.12);
+window.ufm-desktop button.ufm-cell.desktop-icon:hover {
+    background: alpha(black, 0.32);
+    box-shadow: inset 0 0 0 1px alpha(white, 0.7), 0 1px 3px alpha(black, 0.55);
 }
-window.ufm-desktop label.ufm-name {
-    text-shadow: 0 1px 2px alpha(black, 0.8);
+window.ufm-desktop button.ufm-cell.desktop-icon.selected, window.ufm-desktop button.ufm-cell.desktop-icon.selected:hover {
+    background: alpha(mix(@theme_selected_bg_color, black, 0.22), 0.78);
+    box-shadow: inset 0 0 0 2px alpha(white, 0.94), inset 0 0 0 4px @theme_selected_bg_color,
+                0 0 0 1px alpha(black, 0.72), 0 2px 4px alpha(black, 0.32);
 }
+window.ufm-desktop button.ufm-cell.desktop-icon:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -5px;
+}
+.desktop-stack {
+    margin: 8px;
+    border-radius: 9px;
+    box-shadow: 3px 3px alpha(white,0.7), 5px 5px alpha(black,0.6);
+}
+.desktop-count {
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: 16px;
+    font-weight: bold;
+    color: white;
+    background: @theme_selected_bg_color;
+    box-shadow: 0 0 0 1px white, 0 1px 4px black;
+}
+.desktop-icon.desktop-drop, .desktop-icon.desktop-drop:hover {
+    background-color: alpha(@theme_selected_bg_color, 0.88);
+    color: white;
+    box-shadow: inset 0 0 0 2px white, 0 0 0 2px alpha(black, 0.76);
+}
+.desktop-selection-layer { color: @theme_selected_bg_color; }
 ";
 
 /// Install the stylesheet for the current display.

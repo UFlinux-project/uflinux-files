@@ -26,7 +26,10 @@ speaks one of the three speaks all of them.
 | `GetModel` | the whole model; the desktop is tens of items, so there is no paging |
 | `SetGeometry` | replaces the set of grids wholesale — a monitor that stopped being mentioned is a monitor that was unplugged |
 | `Place` | id + three integers, flat, so a drag ends in a small message rather than a nested struct |
+| `PlaceMany` | check the generation and translate all selected cells in one layout write |
 | `Launch`, `Reveal`, `ContextMenu`, `Trash` | the renderer forwards an intent and needs no knowledge of desktop entries, `MIME`, or the trash directory |
+| `CreateAppShortcut` | resolve a visible installed desktop ID and create a symlink at the requested grid cell or a free cell |
+| `TrashAppShortcut` | recheck the desktop item and its target against the saved pin before moving the link to Trash |
 | `RequestThumbnail` | reply carries a file descriptor, so image bytes never sit in a D-Bus message |
 
 Signals: `Changed` (a new generation — deliberately *not* the model itself, so two
@@ -116,6 +119,18 @@ and given back in `Drop`. `uflinux-searchd` does the same for the same reason, a
 both are pinned by a test that reads their own source, because the failure only
 appears when a session ends.
 
+## Applications in Files
+
+The Applications sidebar entry opens `applications://`. It lists the same
+visible GIO applications as Start. Double-click to launch, or right-click
+and select **Show in UFlinux Store**. File operations cannot change the
+installed entries.
+
+Start and Files offer `application/x-uflinux-application-id` with a UTF-8
+desktop ID. Dropping on a folder, a folder in the sidebar or the desktop
+creates a symlink with a unique filename. The taskbar saves the ID instead.
+Only drags inside the shell can move pins or remove desktop shortcuts.
+
 ## The renderer in `uflinux-desktop`
 
 `uflinux-desktop` claims `org.uflinux.FileManager.Desktop.Renderer` and uses
@@ -123,12 +138,34 @@ the wallpaper surfaces already mapped on each output:
 
 1. Send `SetGeometry` for the allocated space above the panel, updating it as screens change.
 2. Fetch `GetModel` and render the icons above the wallpaper.
-3. Send `Place` after a drag on a writable desktop and `Launch` on double-click or
-   Enter. Right-click, Menu and Shift+F10 open a local popup. Open, Show in Files
-   and Move to Trash send `Launch`, `Reveal` and `Trash` respectively. Escape
-   closes the popup without a request. Read-only desktops disable Move to Trash.
-   The provider retains `ContextMenu` for older clients.
+3. Send `Place` for one icon or `PlaceMany` for a group. Double-click and Enter
+   send `Launch`. Right-click, Menu and Shift+F10 open the context menu.
 4. Fetch the model again on `Changed`. Re-register geometry when the provider restarts.
+
+Ctrl-click toggles individual icons. Dragging on the background selects a rectangle.
+Dragging selected icons dims them, displays the grabbed icon and label with a
+count, and outlines the destination cells. The renderer intersects free-cell
+masks for each offset in the group once per drag target. It chooses the closest
+valid anchor when the pointer enters another cell. If no translation fits,
+the drop is cancelled. The provider verifies the generation, bounds, spacing
+and collisions before saving the whole layout and publishing one change.
+
+Dropping on a highlighted directory transfers files into it. Other desktop
+icon drops keep the layout behavior above. The renderer offers the selected
+files as a GDK file list and URI list, alongside the local placement data.
+The Files process validates incoming drops against the current Desktop path
+and an optional single folder name. It uses the active browser for progress
+and undo when possible and opens a regular window if needed.
+
+The desktop menu uses `org.uflinux.Files.DesktopMenu1` on
+`/org/uflinux/Files/DesktopMenu` in the regular Files process. Files only
+answers the current renderer. It builds the menu from the normal Files
+selection rules and validates the action and target again on activation.
+The desktop owns the clipboard and sends individual Open, Show in Files
+and Trash requests directly to the provider. Files gives dialogs, progress
+and undo a separate Desktop window so existing tabs keep their selections.
+The background menu includes the configured document templates and shortcuts
+to the Desktop folder, wallpaper and display settings.
 
 Thumbnails are **off by default on targets with 512 MiB or less**, where the model
 answers `thumbnails: false` and every icon uses its fallback name. A thumbnail cache
@@ -160,8 +197,10 @@ cap for both would report a grid the provider is entitled to refuse.
 
 The fallback uses the same item menu and shortcuts as the shell. It listens for
 `Changed` and ignores generations it already drew. All icons on the grid are
-visible because the grid does not scroll. Dragging stays on the current monitor.
-Read-only grids skip the drag controller entirely.
+visible because the grid does not scroll. Read-only grids refuse moves.
+The shell and fallback use different GTK binding versions. Keep the two
+copies of `desktop_grid.rs` and `desktop_menu.rs` identical when changing
+selection, drag feedback or the menu protocol.
 
 The 2 s figure is a timeout and not a poll: the provider starts on the bus's demand, and
 a shell that is still starting should win without the file manager having committed to

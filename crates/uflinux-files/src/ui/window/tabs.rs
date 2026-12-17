@@ -11,6 +11,7 @@ pub(super) struct Deck {
     pub window: glib::WeakRef<gtk::ApplicationWindow>,
     pub tabs: adw::TabView,
     pub bar: adw::TabBar,
+    pub drag: drops::Session,
     pub toolbar: adw::ToolbarView,
     pub overview: adw::TabOverview,
     pub headers: gtk::Stack,
@@ -26,7 +27,8 @@ pub(super) struct Deck {
     pub queue: Queue,
     pub readers: Arc<Readers>,
     pub thumbs: Pipeline,
-    pub devices_loading: Rc<Cell<bool>>,
+    pub devices: RefCell<Option<devices::Subscription>>,
+    pub initial: Cell<Option<glib::SourceId>>,
     split: gtk::Paned,
     pair: RefCell<Option<(gtk::Box, gtk::Box)>>,
     recent: RefCell<Vec<gtk::Box>>,
@@ -119,6 +121,7 @@ impl Deck {
             window: window.downgrade(),
             tabs,
             bar,
+            drag: Default::default(),
             toolbar,
             overview,
             stage,
@@ -137,7 +140,8 @@ impl Deck {
             readers: Arc::new(Readers::with_archive(Box::new(
                 ufm_archive::ArchiveReader::new(),
             ))),
-            devices_loading: Default::default(),
+            devices: Default::default(),
+            initial: Default::default(),
             pair: Default::default(),
             recent: Default::default(),
             closed: Default::default(),
@@ -580,6 +584,7 @@ impl Deck {
         let Some(window) = self.window.upgrade() else {
             return;
         };
+        drops::install_window(self, &window);
         let menu = gio::Menu::new();
         for (label, action) in [
             ("New Tab", "new-tab"),

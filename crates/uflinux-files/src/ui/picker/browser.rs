@@ -13,65 +13,71 @@ pub(super) fn allowed(location: &Location) -> bool {
 impl Picker {
     pub(super) fn discover(self: &Rc<Self>) {
         let weak = Rc::downgrade(self);
-        glib::spawn_future_local(async move {
-            let result = gio::spawn_blocking(|| {
-                let mut cards = devices::discover();
-                cards.retain(|c| {
-                    matches!(&c.id,CardId::Device{mountpoint:Some(path),..} if path.is_absolute())
-                        && c.can_open
-                });
-                let runner = Runner::open(Layout::system());
-                for record in runner
-                    .table()
-                    .iter()
-                    .filter(|r| runner.state(&r.id).alive())
-                {
-                    let path = record.mountpoint.clone();
-                    if !path.is_absolute() {
-                        continue;
-                    }
-                    cards.push(computer::Card {
-                        id: CardId::Device {
-                            path: path.clone(),
-                            mountpoint: Some(path.clone()),
-                        },
-                        label: record.share.label(),
-                        detail: path.display().to_string(),
-                        icon: "network-server".into(),
-                        fraction: None,
-                        usage: "Connected".into(),
-                        state: None,
-                        can_open: true,
-                        volume: None,
-                        can_disconnect: false,
+        let subscription = devices::subscribe(move |mut cards| {
+            let weak = weak.clone();
+            glib::spawn_future_local(async move {
+                let result = gio::spawn_blocking(move || {
+                    cards.retain(|card| {
+                        card.can_open
+                            && matches!(
+                                &card.id,
+                                CardId::Device { mountpoint: Some(path), .. } if path.is_absolute()
+                            )
                     });
-                }
-                let fs = ufm_vfs::fsinfo::FsInfo::new();
-                let base = computer::cards(
-                    Vec::<&ufm_mount::MountRecord>::new(),
-                    |_| unreachable!(),
-                    |path| fs.hints(path),
+                    let runner = Runner::open(Layout::system());
+                    for record in runner
+                        .table()
+                        .iter()
+                        .filter(|r| runner.state(&r.id).alive())
+                    {
+                        let path = record.mountpoint.clone();
+                        if !path.is_absolute() {
+                            continue;
+                        }
+                        cards.push(computer::Card {
+                            id: CardId::Device {
+                                path: path.clone(),
+                                mountpoint: Some(path.clone()),
+                            },
+                            label: record.share.label(),
+                            detail: path.display().to_string(),
+                            icon: "network-server".into(),
+                            fraction: None,
+                            usage: "Connected".into(),
+                            state: None,
+                            can_open: true,
+                            volume: None,
+                            can_disconnect: false,
+                        });
+                    }
+                    let fs = ufm_vfs::fsinfo::FsInfo::new();
+                    let base = computer::cards(
+                        Vec::<&ufm_mount::MountRecord>::new(),
+                        |_| unreachable!(),
+                        |path| fs.hints(path),
+                    );
+                    (base, cards)
+                })
+                .await;
+                let (Some(p), Ok((base, mut cards))) = (weak.upgrade(), result) else {
+                    return;
+                };
+                cards.sort_by_key(|c| c.icon.starts_with("network"));
+                let mut places = p.places.borrow_mut();
+                places.retain(|p| !matches!(p, Place::Device { .. }));
+                places.extend(
+                    cards
+                        .iter()
+                        .filter_map(|card| devices::sidebar_place(card, false)),
                 );
-                (base, cards)
-            })
-            .await;
-            let (Some(p), Ok((base, mut cards))) = (weak.upgrade(), result) else {
-                return;
-            };
-            cards.sort_by_key(|c| c.icon.starts_with("network"));
-            let mut places = p.places.borrow_mut();
-            places.retain(|p| !matches!(p, Place::Device { .. }));
-            places.extend(
-                cards
-                    .iter()
-                    .filter_map(|card| devices::sidebar_place(card, false)),
-            );
-            p.sidebar.set_places(places.clone());
-            drop(places);
-            p.highlight();
-            p.computer.set_cards(&base);
-            p.computer.set_devices(cards);
+                p.sidebar.set_places(places.clone());
+                drop(places);
+                p.highlight();
+                p.computer.set_cards(&base);
+                p.computer.set_devices(cards);
+            });
         });
+        self.devices.replace(Some(subscription));
     }
 
     fn highlight(&self) {
@@ -102,7 +108,7 @@ impl Picker {
             self.initial_file.take();
         }
         self.location.replace(location.clone());
-        self.inspector.manual.set(None);
+        self.manual.set(None);
         self.preview.set_show_sidebar(false);
         if let Some(nav) = self.location_bar.parent() {
             nav.remove_css_class("ufm-remote-navigation");

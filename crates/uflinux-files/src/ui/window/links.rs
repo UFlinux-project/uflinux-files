@@ -9,12 +9,37 @@ use std::{path::Path, rc::Rc};
 use ufm_links::Target;
 
 pub(super) fn describe(entry: &mut Entry) {
-    if !entry.name.ends_with(".desktop") || entry.flags.contains(EntryFlags::SYMLINK) {
+    if !entry.name.ends_with(".desktop") && !entry.flags.contains(EntryFlags::SYMLINK) {
         return;
     }
     let Some(path) = entry.location.as_path() else {
         return;
     };
+    if !entry.location.is_real() {
+        return;
+    }
+    let linked = entry.flags.contains(EntryFlags::SYMLINK);
+    let app = if linked {
+        ufm_links::application_link(path)
+    } else if entry.kind == ufm_core::EntryKind::File
+        && entry.size <= 65536
+        && path.symlink_metadata().is_ok_and(|m| m.is_file())
+    {
+        gio::DesktopAppInfo::from_filename(path)
+    } else {
+        None
+    };
+    if let Some(app) = app {
+        entry.flags.insert(EntryFlags::APPLICATION);
+        entry.icon_key = app
+            .icon()
+            .and_then(|icon| icon.to_string())
+            .map_or_else(|| "application-x-executable".into(), |s| s.to_string());
+        return;
+    }
+    if linked {
+        return;
+    }
     if let Ok(Some(shortcut)) = ufm_links::read(path) {
         entry.flags.insert(EntryFlags::SHORTCUT);
         entry.icon_key = shortcut.target.icon().into();
@@ -29,22 +54,45 @@ pub(super) fn open(ctx: &Ctx, path: &Path, reveal: bool) {
     let slot = ctx.slot.downgrade();
     glib::spawn_future_local(async move {
         let result = gio::spawn_blocking(move || {
+            let app_id = if reveal {
+                None
+            } else {
+                ufm_links::application_link(&path)
+                    .and_then(|app| app.id())
+                    .map(|id| id.to_string())
+            };
+            if app_id.is_some() {
+                return Ok((Target::Local(path), false, app_id));
+            }
             let target = ufm_links::resolve(&path)?;
             let dir = matches!(&target, Target::Local(path) if path.is_dir());
-            Ok::<_, io::Error>((target, dir))
+            Ok::<_, io::Error>((target, dir, app_id))
         })
         .await;
         let Some(ctx) = by_slot(&slot) else { return };
         if ctx.admin.borrow().is_some() {
             return;
         }
-        let Ok(Ok((target, dir))) = result else {
+        let Ok(Ok((target, dir, app_id))) = result else {
             show_banner(
                 &ctx,
                 &crate::tr("The link target is unavailable or invalid."),
             );
             return;
         };
+        if let Some(app_id) = app_id {
+            if let Some(app) = ufm_links::installed(&app_id) {
+                if let Err(e) = app
+                    .launch_uris_future(&[], gio::AppLaunchContext::NONE)
+                    .await
+                {
+                    show_banner(&ctx, &e.to_string());
+                }
+            } else {
+                show_banner(&ctx, &crate::tr("Application unavailable"));
+            }
+            return;
+        }
         let location = match &target {
             Target::Computer => Some(Location::computer()),
             Target::Trash => Some(Location::Virtual(VirtualDir::Trash)),
@@ -133,7 +181,7 @@ fn submit(handle: &Handle, folder: Location, requests: Vec<(String, Target)>, sy
     });
 }
 
-fn selected(handle: &Handle, folder: Location, entries: &[Entry], symbolic: bool) {
+pub(super) fn selected(handle: &Handle, folder: Location, entries: &[Entry], symbolic: bool) {
     let requests = entries
         .iter()
         .filter_map(|entry| {

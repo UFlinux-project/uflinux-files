@@ -159,7 +159,10 @@ pub struct Item {
     /// An icon name or an absolute path. Empty means use [`Kind::fallback_icon`].
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub icon: String,
-    /// Render a small link emblem on top of the normal icon.
+    /// Installed application behind a movable shortcut.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub app_id: Option<String>,
+    /// Link metadata is independent of the renderer's decoration policy.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub link: bool,
     /// Secondary text for a tooltip: a launcher's `Comment`, or where a symlink
@@ -182,6 +185,7 @@ impl Item {
             name: name.into(),
             kind,
             icon: String::new(),
+            app_id: None,
             link: false,
             tooltip: None,
             at: None,

@@ -670,6 +670,7 @@ fn build(inner: &Rc<Inner>, location: &Location, read: bool) -> Rc<Pane> {
     scroll.set_size_request(PANE_WIDTH, -1);
     scroll.set_vexpand(true);
     scroll.add_css_class("ufm-pane");
+    super::dnd::pane(&scroll, location);
     scroll.set_tooltip_text(Some(&location.display()));
 
     let pane = Rc::new(Pane {
