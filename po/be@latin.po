@@ -10,16 +10,31 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
+">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after patrabuje kolkasć siekund"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} nie zjaŭlajecca likam"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "nieviadomy paramietr {option}"
 
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
 "Usage:\n"
 "  uflinux-files [PATH|URL ...]          open a window, one tab per location\n"
-"  uflinux-files --sweep-mounts          clean up dead mounts and leftover files\n"
-"  uflinux-files --connect-at-login      mount the shares marked connect at login\n"
-"  uflinux-files --desktop-icons         draw the desktop, if no shell is drawing it\n"
+"  uflinux-files --sweep-mounts          clean up dead mounts and leftover "
+"files\n"
+"  uflinux-files --connect-at-login      mount the shares marked connect at "
+"login\n"
+"  uflinux-files --desktop-icons         draw the desktop, if no shell is "
+"drawing it\n"
 "  uflinux-files --version\n"
 "\n"
 "Options for --sweep-mounts:\n"
@@ -37,18 +52,25 @@ msgstr ""
 "uflinux-files — праглядзець файлы, архівы і сетавыя размяшчэнні\n"
 "\n"
 "Выкарыстанне:\n"
-"  uflinux-files [PATH|URL ...]          адкрываць акно, адзін таб для кожнага месца\n"
-"  uflinux-files --sweep-mounts          ачысціць мёртвыя мапы і паслясяленыя файлы\n"
-"  uflinux-files --connect-at-login      мапіць размяшчэнні, пазначаныя connect пры ўваходзе\n"
-"  uflinux-files --desktop-icons         адлюстраваць працоўны стол, калі шэль не адлюстроўвае яго\n"
+"  uflinux-files [PATH|URL ...]          адкрываць акно, адзін таб для "
+"кожнага месца\n"
+"  uflinux-files --sweep-mounts          ачысціць мёртвыя мапы і паслясяленыя "
+"файлы\n"
+"  uflinux-files --connect-at-login      мапіць размяшчэнні, пазначаныя "
+"connect пры ўваходзе\n"
+"  uflinux-files --desktop-icons         адлюстраваць працоўны стол, калі "
+"шэль не адлюстроўвае яго\n"
 "  uflinux-files --version\n"
 "\n"
 "Параметры для --sweep-mounts:\n"
-"  --idle-after SECONDS   таксама аддзяліць размяшчэнні, якія не выкарыстоўваюцца прынамсі да гэтага часу\n"
-"  --json                 паведаміць пра тое, што было зроблена, у выглядзе аднаго JSON-аб'екта\n"
+"  --idle-after SECONDS   таксама аддзяліць размяшчэнні, якія не "
+"выкарыстоўваюцца прынамсі да гэтага часу\n"
+"  --json                 паведаміць пра тое, што было зроблена, у выглядзе "
+"аднаго JSON-аб'екта\n"
 "\n"
 "Параметры для --connect-at-login:\n"
-"  --json                 паведаміць пра тое, што было спробана, у выглядзе аднаго JSON-аб'екта\n"
+"  --json                 паведаміць пра тое, што было спробана, у выглядзе "
+"аднаго JSON-аб'екта\n"
 "\n"
 "Астатнія параметры:\n"
 "  --new-window           адкрыць новое акно замест фокусавання на адкрытае\n"
@@ -121,8 +143,8 @@ msgstr "{share} bolš nie ŭ spisie."
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
-"Niemahčyma pračytać papku sierviera. Praviercie adras, ulikovy zapis i pravy"
-" dostupu."
+"Niemahčyma pračytać papku sierviera. Praviercie adras, ulikovy zapis i pravy "
+"dostupu."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
@@ -145,6 +167,33 @@ msgstr "Niepadtrymany mietad aŭtentyfikacyi."
 msgid "{share} is connected."
 msgstr "{share} złučany."
 
+msgid "Applications could not be loaded"
+msgstr "Nie ŭdałosia zahruzić prahramy"
+
+msgid "Application unavailable"
+msgstr "Prahrama niedastupnaja"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store niedastupny"
+
+msgid "Open"
+msgstr "Adkryć"
+
+msgid "Show in UFlinux Store"
+msgstr "Pakazvać u UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Bufier abmienu fajłaŭ nie zjaŭlajecca karektnym tekstam."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "U bufiery abmienu zmiaščajecca nieviadomaja apieracyja z fajłam."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Možna ŭstavić tolki łakalnyja fajły i padklučanyja resursy"
+
+msgid "The file clipboard is too large"
+msgstr "Bufier abmienu fajłaŭ zanadta vialiki"
+
 msgid "Could not read clipboard files."
 msgstr "Nie ŭdałosia pračytać fajły bufieru abmienu."
 
@@ -153,6 +202,10 @@ msgstr "Niemahčyma zapuscić čytač."
 
 msgid "Read-only"
 msgstr "Tolki čytany"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} svabodna z {total}"
 
 msgid "Format…"
 msgstr "Farmatavać…"
@@ -184,9 +237,58 @@ msgstr "Pierazłučycca"
 msgid "Forget"
 msgstr "Zabyć"
 
+msgid "Already up to date"
+msgstr "Užo abnoŭlena"
+
+msgid "Replace this folder?"
+msgstr "Zamianić hetuju papku?"
+
+msgid "Replace this file?"
+msgstr "Zamianić hety fajł?"
+
+msgid "Replace it with:"
+msgstr "Zamianić na:"
+
+msgid "The one already there:"
+msgstr "Toj, što ŭžo josć:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Užyć da {count} pakinutych kanfliktaŭ"
+
+msgid "Cancel"
+msgstr "Skasavać"
+
+msgid "Skip"
+msgstr "Prapuscić"
+
+msgid "_Rename"
+msgstr "_Pierajmienavać"
+
+msgid "_Replace"
+msgstr "_Zamianić"
+
+msgid "Overwrite if _newer"
+msgstr "Pierazapisać, kali _naviejšy"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Zamianić fajł u papcy tolki kali fajł, jaki vy kapijujecie, novyšy."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Papka z {items}"
+
+msgid "A folder"
+msgstr "Papka"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, zmieniena {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{kind} z nazvaj «{name}» užo josć u {place}."
 
 msgid "Server type"
 msgstr "Typ sierviera"
@@ -200,9 +302,6 @@ msgstr "Vykarystoŭvać biaspiečnaje złučennie"
 
 msgid "Remember this password"
 msgstr "Pamiatajcie hety parol"
-
-msgid "Cancel"
-msgstr "Skasavać"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -222,8 +321,52 @@ msgstr "Złučennie…"
 msgid "The connection worker stopped. Try again."
 msgstr "Rabočy pryłady złučennia spynilisia. Pasprabujcie jašče raz."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: nie ŭdałosia pačać manciroŭku"
+
+msgid "Templates is disabled"
+msgstr "Stvarennie z šabłona vyklučana"
+
+msgid "The template is no longer available"
+msgstr "Šabłon bolš niedastupny"
+
+msgid "No free name for this template"
+msgstr "Niama svabodnaj nazvy dla hetaha šabłonu"
+
 msgid "Format"
 msgstr "Farmatavannie"
+
+msgid "Archive name"
+msgstr "Nazva archiva"
+
+msgid "Enter a filename."
+msgstr "Uviadzicie nazvu fajła."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Каманда rar неабходная для стварэння RAR-архіўных файлаў."
+
+msgid "An item with this name already exists."
+msgstr "Elemient z takoj nazvaj užo isnuje."
+
+msgid "Compress"
+msgstr "Scisnuć"
+
+msgid "Creation cancelled."
+msgstr "Stvarennie skasovana."
+
+msgid "The selected items must share a folder"
+msgstr "Vybranyja elemienty pavinny znachodzicca ŭ adnoj papcy"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Dla stvarennia hetaha archivu patrabujecca {tool}."
+
+msgid "Show in Files"
+msgstr "Pakazać praz «Fajły»"
+
+msgid "Move to Trash"
+msgstr "Pieranieści u smietnik"
 
 msgid "Unmount"
 msgstr "Admantavać"
@@ -235,11 +378,24 @@ msgstr "Vyniać"
 msgid "Properties"
 msgstr "Ułaścivaści"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Abjom"
+
+msgid "DVD Drive"
+msgstr "Prystaŭka DVD"
+
+msgid "No readable disc"
+msgstr "Niama dyska, prydatnaha dla čytannia"
+
 msgid "Could not open GNOME Disks."
 msgstr "Не ўдалося адкрыць GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Dysk zmianiŭsia abo bolš nie dastupny."
+
+msgid "Could not unmount the volume."
+msgstr "Nie ŭdałosia adzalać tom."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -249,8 +405,28 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Hety dysk nielha vyniać. Adzalaj jaho tomy asobna."
 
-msgid "Could not unmount the volume."
-msgstr "Nie ŭdałosia adzalać tom."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: dla raspakavannia patrebny archiŭny fajł."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: niama papki dla raspakavannia."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Raspakavannie {label} spyniena."
+
+msgid "Moving to trash"
+msgstr "Pieramiaščennie ŭ smietnicu"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: niama čaho zapisvać."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: nie ŭdałosia zapuscić praces zapisu."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -259,8 +435,127 @@ msgstr "Adčyni pry dapamozie"
 msgid "No application is registered for this file."
 msgstr "Dla hetaha fajła nie rehistravana nivodnaja prahrama."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Adkryć u {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Nie ŭdałosia adkryć u {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Nienazvanaja papka"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: dla ŭstaŭki patrebna papka na dysku."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: nie fajł na dysku."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: nielha kapiravać papku ŭ jaje samu."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: užo ŭ hetaj papcy."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: nielha pieraniesci papku ŭ jaje samu."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: nielha vykarystoŭvać jak nazvu."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: užo abnoŭlena."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: nie ŭstaŭlena."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Ustaŭku {items} u {place} admieniena."
+
+msgid "Operation cancelled"
+msgstr "Apieracyja skasavana"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Nie ŭdałosia pieraniesci ŭ Trash; elemient zastaŭsia na miescy: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Nie ŭdałosia zapuscić praces dla hetaj apieracyi."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} spyniena"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} pieraniesiena ŭ smietnicu"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} vydalena"
+
 msgid "Nothing to paste."
 msgstr "Niama čaho ŭstavić."
+
+msgid "Multiple folders"
+msgstr "Niekalki papak"
+
+msgid "Missing destination directory"
+msgstr "Niama papki pryznačennia"
+
+msgid "Missing temporary file"
+msgstr "Niama časovaha fajła"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Pieraniesieny fajł zachavany ŭ {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: krynica i pryznačennie supadajuć"
+
+msgid "Could not safely back up the existing file"
+msgstr "Nie ŭdałosia biaspiečna stvaryć reziervovuju kopiju fajła"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "fajł z nazvaj {name} užo isnuje."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: nie fajł na dysku."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: nie papka na dysku."
+
+msgid "Folder name:"
+msgstr "Nazva papki:"
+
+msgid "New Folder"
+msgstr "Novaja papka"
+
+msgid "New name:"
+msgstr "Novaja nazva:"
+
+msgid "Rename"
+msgstr "Źmiani nazvu"
+
+msgid "Name for the shortcut:"
+msgstr "Nazva spasyłki:"
+
+msgid "Rename Bookmark"
+msgstr "Pierajmienavać zakładku"
 
 msgid "A name is needed."
 msgstr "Patrebny nazva."
@@ -272,15 +567,66 @@ msgstr[0] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
 msgstr[1] "(kolkasć 2, 3, 4, 22, 23, 24, 32, 33) {count} elemienty"
 msgstr[2] "(kolkasć 0, 5, 6, 7, 8, 9, 10, 11) {count} elemienty"
 
+msgid "Applications"
+msgstr "Prahramy"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} bajt svabodna"
+
+msgid "Move Up"
+msgstr "Pierasunuć uvierch"
+
+msgid "Move Down"
+msgstr "Pierasunuć uniz"
+
 msgid "Reconnect…"
 msgstr "Pierazapuscić złučennie…"
+
+msgid "Do Not Connect at Login"
+msgstr "Nie padklučać pry ŭvachodzie"
+
+msgid "Connect at Login"
+msgstr "Padklučać pry ŭvachodzie"
 
 msgid "File name"
 msgstr "Nazva fajła"
 
 # Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Adkryccio fajłaŭ"
+
+msgid "Select Folder"
+msgstr "Vybar papki"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Zachavannie fajłaŭ"
+
+msgid "UFlinux Files"
+msgstr "UFlinux Files"
+
+# Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Skasavać"
+
+msgid "_Open"
+msgstr "_Adkryć"
+
+msgid "_Select"
+msgstr "_Vybrać"
+
+msgid "_Save"
+msgstr "_Zachavać"
+
+msgid "Back (Alt+Left)"
+msgstr "Nazad (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Upierad (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Пераключыць бакавую панэль (F9)"
 
 msgid "Folder location"
 msgstr "Miescaznachodžannie papki"
@@ -288,8 +634,54 @@ msgstr "Miescaznachodžannie papki"
 msgid "Search this folder"
 msgstr "Pošukać hetuju papku"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "U baćkavuju papku (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Pošuk (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Vid sietki"
+
+msgid "List View"
+msgstr "Vid spiska"
+
+msgid "Sort by Name"
+msgstr "Sartavannie pa nazvie"
+
+msgid "Sort by Size"
+msgstr "Sartavannie pa pamiery"
+
+msgid "Sort by Type"
+msgstr "Sartavannie pa typie"
+
+msgid "Sort by Date"
+msgstr "Sartavannie pa dacie"
+
+msgid "Automatic Preview"
+msgstr "Aŭtamatyčnaja prahladka"
+
+msgid "Show Hidden Files"
+msgstr "Pakazać schavanyja fajły"
+
+msgid "Refresh"
+msgstr "Abnavić"
+
 msgid "View and Sort"
 msgstr "Prahlad i sartavannie"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Stvaryć papku (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Baćkoŭskaja papka"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Zachavać {count} fajł u biahučaj papcy"
+msgstr[1] "Zachavać {count} fajł u biahučaj papcy"
+msgstr[2] "Zachavać {count} fajł u biahučaj papcy"
 
 msgid "File _name"
 msgstr "Назва файла (_N)"
@@ -312,11 +704,20 @@ msgstr "Stvaryć"
 msgid "Could not create the folder"
 msgstr "Nie ŭdałosia stvaryć papku"
 
+msgid "Replace existing file?"
+msgstr "Zamianić najaŭny fajł?"
+
+msgid "A file with this name already exists."
+msgstr "Fajł z takoj nazvaj užo isnuje."
+
 msgid "Replace"
 msgstr "Zamianić"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Увядзіце абсалютны шлях або лакальны URI файла"
+
+msgid "Open Folder"
+msgstr "Adkryć papku"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Vybierycie łakalnuju papku abo złučany dysk"
@@ -328,8 +729,64 @@ msgstr "Zahruzka…"
 msgid "Folder unavailable"
 msgstr "Papka niedastupnaja"
 
+msgid "No matching files"
+msgstr "Niama adpaviednych fajłaŭ"
+
+msgid "No available items"
+msgstr "Niama dastupnych elemientaŭ"
+
+msgid "No files here"
+msgstr "Tut niama fajłaŭ"
+
+msgid "Bookmark This Folder"
+msgstr "Dadać papku ŭ zakładki"
+
+msgid "Remove Bookmark"
+msgstr "Vydalić zakładku"
+
+msgid "Extract to Folder"
+msgstr "Raspakoŭvać u papku"
+
 msgid "Open in Terminal"
 msgstr "Adkryć u Tierminale"
+
+msgid "Empty Trash…"
+msgstr "Pustyja smiecci…"
+
+msgid "Restore"
+msgstr "Adnavić"
+
+msgid "Open in New Tab"
+msgstr "Adkryć u novaj układcy"
+
+msgid "Open in Other Pane"
+msgstr "Adkryć u inšaj paneli"
+
+msgid "Copy to Other Pane"
+msgstr "Skapiravać u inšuju panel"
+
+msgid "Move to Other Pane"
+msgstr "Pieramiascić u inšuju panel"
+
+msgid "More Actions"
+msgstr "Dadatkovyja dziejanni"
+
+msgid "(empty file)"
+msgstr "(prazny fajł)"
+
+msgid "(cannot be shown)"
+msgstr "(ni možna pakazać)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Pamier"
+
+msgid "Date modified"
+msgstr "Data zmianiennia"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Dazvoły"
 
 msgid "No visible items"
 msgstr "Niama bačnych elemientaŭ"
@@ -337,11 +794,44 @@ msgstr "Niama bačnych elemientaŭ"
 msgid "Preview"
 msgstr "Pieradprahlad"
 
+msgid "Next File"
+msgstr "Nastupny fajł"
+
+msgid "Previous File"
+msgstr "Piałyjšy fajł"
+
+msgid "Open With…"
+msgstr "Adčyni pry dapamozie…"
+
+msgid "Expand Preview"
+msgstr "Razšyryć pahlad"
+
+msgid "Close Preview"
+msgstr "Zakryć pieradprahlad"
+
+msgid "Select a file to preview"
+msgstr "Abiaryć fajł dla pahladu"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} element vybrany · {size} u fajłach"
+msgstr[1] "{count} elementy vybranyja · {size} u fajłach"
+msgstr[2] "{count} elementa vybranyja · {size} u fajłach"
+
 msgid "Contents"
 msgstr "Zmiesciva"
 
 msgid "Reading…"
 msgstr "Čytannie…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Pachatkovaе miesca: {path}\n"
+"Vydalena: {date}"
 
 msgid "Play preview"
 msgstr "Prajhrać prahlad"
@@ -349,21 +839,35 @@ msgstr "Prajhrać prahlad"
 msgid "This media cannot be played here."
 msgstr "Hety miedyjafajł nie možna prajhrać tut."
 
+msgid "Size unknown"
+msgstr "Pamier nieviadomy"
+
+msgid "Link Target"
+msgstr "Meta spasyłki"
+
 msgid "Copy Location"
 msgstr "Kapiravannie miescaznachodžannia"
 
 msgid "Open Parent Folder"
 msgstr "Adkryć baćkoŭskuju papku"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Dazvoły"
-
 msgid "Nothing could be read"
 msgstr "Ničoha nie možna było pračytać"
 
+msgid "The search answer is not one this program can read."
+msgstr "Adkaz pošuku nie padychodzić dla čytannia hetaj prahramaj."
+
 msgid "Search files and apps"
 msgstr "Pašukaj fajły i prahramy"
+
+msgid "Folder and Subfolders"
+msgstr "Papka i padpapki"
+
+msgid "Home"
+msgstr "Dom"
+
+msgid "Everywhere"
+msgstr "Paŭsiudy"
 
 msgid "Where to look"
 msgstr "Dzie šukać"
@@ -381,8 +885,31 @@ msgstr "Pošuk…"
 msgid "That search is too long to send."
 msgstr "Heta pošuk zanadta doŭhi, kab adpravić."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Indeksavannie {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Indeksavannie {what} — vykanana {done} z {total}"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Pakazana {shown} z {total} supadzienniaŭ"
+
 msgid "No matches"
 msgstr "Niama adpaviednych padačy"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
+msgstr[1] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
+msgstr[2] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Pošuk niedastupny: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -450,6 +977,10 @@ msgstr "Chutkasć pieradačy"
 msgid "Measuring speed…"
 msgstr "Vymiarennie chutkasci…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} z {from} u {to}"
+
 msgid "100% complete"
 msgstr "100% cpoŭny"
 
@@ -488,6 +1019,31 @@ msgstr "Paŭzapyniena · {written} napisana"
 msgid "{written} so far"
 msgstr "{written} pakul što"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "kala {count} siekund"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
+msgstr[1] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
+msgstr[2] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "kala {count} hadziny"
+msgstr[1] "kala {count} hadziny"
+msgstr[2] "kala {count} hadziny"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "kala {count} dnia"
+msgstr[1] "kala {count} dnia"
+msgstr[2] "kala {count} dnia"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Aperacyi z fajłami"
@@ -498,14 +1054,73 @@ msgstr "Paŭzapyniennie ŭsio"
 msgid "Cancel All"
 msgstr "Skasavać usio"
 
+msgid "In progress"
+msgstr "Vykonvajecca"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Fajłavyja apieracyi ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Praciahnuć usie"
+
 msgid "Show transfer details"
 msgstr "Pakazać detali pieradačy"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Z smietnicy viernuta {rows}"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Viernuta {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Vydalena {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Praviercie {folder} na najaŭnasć nieadnoŭlenych fajłaŭ."
 
 msgid "Undoing stopped"
 msgstr "Admianić spynienaje"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "zamienieny {name}, jaho stary zmiest znik."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "zamienieny {name}, i nie ŭdałosia jaho zachavać."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Nie ŭdałosia adnavić {name} ({error}). Aryhinał zachavany ŭ {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} z {shown} elemientaŭ vybrany"
+msgstr[1] "{count} z {shown} elemientaŭ vybrany"
+msgstr[2] "{count} z {shown} elemientaŭ vybrany"
+
 msgid "Empty folder"
 msgstr "Pustaja papka"
+
+msgid "No matches. Clear the search to show all items."
+msgstr ""
+"Niama adpaviednych elemientaŭ. Ačyscić pošuk, kab pakazać usie elemienty."
+
+msgid "Clear Search"
+msgstr "Ačyscić pošuk"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Не ўдалося загрузіць гэтае месца. Націсніце F5, каб паспрабаваць зноў."
+
+msgid "Retry"
+msgstr "Paŭtaryć"
 
 msgid "Columns"
 msgstr "Stołbcy"
@@ -513,15 +1128,20 @@ msgstr "Stołbcy"
 msgid "Restore Selected"
 msgstr "Viarnuć vybranaje"
 
-msgid "Empty Trash…"
-msgstr "Pustyja smiecci…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Hałoŭnaje mieniu"
 
 msgid "Could not start loading this collection."
 msgstr "Nie ŭdałosia pačać zahruzku hetaha zboru."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: nie ŭdałosia zapuscić čytalnik."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: zmieny nie buduć bačnyja, pakul hetaja papka nie budzie pierazahružana."
 
 msgid "Trash is empty"
 msgstr "Smiecci pustyja"
@@ -536,16 +1156,19 @@ msgstr "Pakul ničoha nie vydzielena zorkaj"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} niedastupnyja"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr ""
-"Не ўдалося загрузіць гэтае месца. Націсніце F5, каб паспрабаваць зноў."
+msgid "Enter Administrator Mode"
+msgstr "Uvajsci ŭ režym administratara"
 
 msgid "Restore this item from Trash before opening it."
 msgstr ""
 "Viarnicie hetuju pradmietnuju častku z smieccia pierad adkrycciom jaje."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Пераключыць бакавую панэль (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Nie ŭdałosia adkryć {name}: {error}"
+
+msgid "Dismiss"
+msgstr "Zaviaršyć"
 
 msgid "Show All Tabs"
 msgstr "Pakazać usie ŭkładki"
@@ -574,9 +1197,11 @@ msgstr "Adras"
 msgid "Filter names in this folder"
 msgstr "Filtravać imiony ŭ hetym papcy"
 
-msgid "No matches. Clear the search to show all items."
-msgstr ""
-"Niama adpaviednych elemientaŭ. Ačyscić pošuk, kab pakazać usie elemienty."
+msgid "New Tab"
+msgstr "Novaja ŭkładka"
+
+msgid "Split View"
+msgstr "Padzieleny vyhlad"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -589,31 +1214,21 @@ msgstr "Adrabić"
 msgid "Sidebar"
 msgstr "Bakavaja panel"
 
-msgid "Automatic Preview"
-msgstr "Aŭtamatyčnaja prahladka"
-
-msgid "New Folder"
-msgstr "Novaja papka"
-
 msgid "Show hidden files"
 msgstr "Pakazvać schavanyja fajły"
 
-msgid "Picture previews"
-msgstr "Prahlady vyjaŭ"
+msgid "Show file extensions"
+msgstr "Pakazvać pašyrenni fajłaŭ"
+
+msgid "File previews"
+msgstr "Papiaredni prahlad fajłaŭ"
 
 msgid "New window"
 msgstr "Novaja akno"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Pamier"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Typ"
-
-msgid "Date modified"
-msgstr "Data zmianiennia"
 
 msgid "Reverse order"
 msgstr "Zvarotny paradak"
@@ -624,8 +1239,9 @@ msgstr "Vyhlad"
 msgid "Sort By"
 msgstr "Sartavać pa"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Nie ŭdałosia adkryć sietkavaje złučennie: {error}"
 
 msgid "Drive ejected."
 msgstr "Nazva dyska vyniata."
@@ -633,32 +1249,24 @@ msgstr "Nazva dyska vyniata."
 msgid "Drive operation failed."
 msgstr "Prablema z apieracyjaj dyska."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Dyskavaja papka mantujecca"
 
 msgid "Volume safe to remove"
 msgstr "Dyskavaja papka biaspiečnaja dla vydalennia"
 
-msgid "Could not change the volume mount"
-msgstr ""
-
 msgid "Disconnect the stale share before reconnecting."
-msgstr ""
-"Adłučycie staruju spadarožnuju resursu pierad paŭtornym padklučenniem."
+msgstr "Adłučycie staruju spadarožnuju resursu pierad paŭtornym padklučenniem."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
 "Nie ŭdałosia zachavać praporcyju ŭvachodu. Pasprabujcie znoŭ nieadkładna."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"Možna vydalić tolki łakalnyja fajły i mantujemyja spadarožnyja resursy."
+msgid "Could not create link."
+msgstr "Nie ŭdałosia stvaryć spasyłku."
 
-msgid "Could not read the dropped files."
-msgstr "Nie ŭdałosia pračytać vydalenyja fajły."
+msgid "Restoring from Trash"
+msgstr "Adnaŭlennie sa smietnicy"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -668,12 +1276,17 @@ msgstr "Zakładka vydalena dla {name}"
 msgid "Bookmarked {name}"
 msgstr "{name} zakładziena"
 
+msgid "Bookmark renamed"
+msgstr "Nazva zakładki zmieniena"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Hetaj zakładki bolš niama na bakavoj paneli"
+
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] ""
-"(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) Pastajanna vydalić {count} "
-"elemienty?"
+"(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) Pastajanna vydalić {count} elemienty?"
 msgstr[1] ""
 "(kolkasć 2, 3, 4, 22, 23, 24, 32, 33) Pastajanna vydalić {count} elemienty?"
 msgstr[2] ""
@@ -685,8 +1298,9 @@ msgstr "Hetyja elemienty nie možna adnavić z Kule."
 msgid "Delete Permanently"
 msgstr "Pastajanna vydalić"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Каманда rar неабходная для стварэння RAR-архіўных файлаў."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Nie ŭdałosia kapiravać fajły: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Hetaja papka niedastupnaja."
@@ -697,65 +1311,11 @@ msgstr "Nie ŭdałosia adkryć Tierminał."
 msgid "Send via Bluetooth…"
 msgstr "Pierasłać praz Bluetooth…"
 
+msgid "New Document"
+msgstr "Stvaryć dakumient"
+
 msgid "Parent folders"
 msgstr "Paralelnyja papki"
-
-msgid "Dismiss"
-msgstr "Zaviaršyć"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "Новая старонка (Ctrl+T)"
-
-# Matched against installed GNOME translation catalogs.
-msgid "File Manager"
-msgstr "Kiraŭnik fajłaŭ"
-
-msgid "Browse files, archives and network shares"
-msgstr "Pierahlad fajłaŭ, archiŭnaŭ i sietkavych padzialalnikaŭ"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "papka;mieniedžar;prahlad;dysk;dakumient;archiŭ;"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Window"
-msgstr "Novaje akno"
-
-msgid "My Computer"
-msgstr "Moj kampjutar"
-
-msgid "Connect to a network share"
-msgstr "Złučennie z sietkavym padzialalnikam"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr ""
-"Uviadzicie svaju łakalnuju parolnuju sistemu dla złučennia z sietkavym "
-"spamaŭnienniem."
-
-msgid "Disconnect a managed network share"
-msgstr "Adłučyć kiravany sietkavy spamaŭniennie"
-
-msgid "Disconnect a managed network share."
-msgstr "Adłučyć kiravany sietkavy spamaŭniennie."
-
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
-
-msgid "Safely unmount a local volume"
-msgstr "Biaspiečna razmontuje łakalny tom"
-
-msgid "Safely unmount a local volume."
-msgstr "Biaspiečna razmontuje łakalny tom."
-
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Abjom"
-
-msgid "Enter Administrator Mode"
-msgstr "Uvajsci ŭ režym administratara"
 
 msgid "Administrator Mode"
 msgstr "Režym administratara"
@@ -772,9 +1332,6 @@ msgstr "Aŭtentyfikacyja administratara była skasavana abo pravalena."
 msgid "Absolute path"
 msgstr "Absalutny šlach"
 
-msgid "Parent Folder"
-msgstr "Baćkoŭskaja papka"
-
 msgid "Reload"
 msgstr "Pierazahruzić"
 
@@ -786,9 +1343,6 @@ msgstr "Skapiravać u…"
 
 msgid "Move To…"
 msgstr "Pierajsci da…"
-
-msgid "Rename"
-msgstr "Źmiani nazvu"
 
 msgid "Save"
 msgstr "_Zachavać"
@@ -821,22 +1375,36 @@ msgstr "Uviadzicie poŭny šlach pryznačennia, uklučajučy novuju nazvu."
 msgid "Invalid name or path"
 msgstr "Niapravilnaja nazva abo šlach"
 
-msgid "Paired tab"
-msgstr "Paparnaje ŭkładka"
+msgid "This folder is read-only."
+msgstr "Hetaj papki tolki dla čytańnia."
 
-msgid "Authenticate to manage protected files in this tab."
+msgid "Open Desktop in Files"
+msgstr "Adkryć stoł u Fajły"
+
+msgid "Change Wallpaper"
+msgstr "Zmieńci ścianu"
+
+msgid "Display Settings"
+msgstr "Nałady dyspłeja"
+
+msgid "Delete"
+msgstr "Vydalić"
+
+msgid "Copy"
+msgstr "Kapiravać"
+
+msgid "Only local files and mounted shares can be dropped."
 msgstr ""
-"Aŭtentyfikujciesia, kab kiravać abaronienymi fajłami na hetaj układcy."
+"Možna vydalić tolki łakalnyja fajły i mantujemyja spadarožnyja resursy."
 
+msgid "Could not read the dropped files."
+msgstr "Nie ŭdałosia pračytać vydalenyja fajły."
 
-msgid "Link Target"
-msgstr "Meta spasyłki"
+msgid "A folder cannot be dropped into itself."
+msgstr "Papka nie moža być upuščana u samuju sebie."
 
 msgid "The link target is unavailable or invalid."
 msgstr "Meta spasyłki niedastupnaja abo niapravilnaja."
-
-msgid "Could not create link."
-msgstr "Nie ŭdałosia stvaryć spasyłku."
 
 msgid "New Shortcut"
 msgstr "Novaja spałučennie kłaviš"
@@ -865,11 +1433,39 @@ msgstr "Stvaryć simvaličnuju spasyłku"
 msgid "Create Desktop Shortcut"
 msgstr "Stvaryć spałučennie kłaviš na pracoŭnym stale"
 
-msgid "Show file extensions"
-msgstr "Pakazvać pašyrenni fajłaŭ"
+msgid "New Tab (Ctrl+T)"
+msgstr "Новая старонка (Ctrl+T)"
 
-msgid "File previews"
-msgstr "Papiaredni prahlad fajłaŭ"
+msgid "Paired tab"
+msgstr "Paparnaje ŭkładka"
+
+msgid "Tabs and panes"
+msgstr "Układki i paneli"
+
+msgid "Next tab"
+msgstr "Nastupnaja ŭkładka"
+
+msgid "Previous tab"
+msgstr "Papiaredniaja ŭkładka"
+
+msgid "Grid"
+msgstr "Sietka"
+
+msgid "List"
+msgstr "Spis"
+
+msgid "Restore Closed Tab"
+msgstr "Adnavić zakrytuju ŭkładku"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Pieramiascić układku ŭ novaje akno"
+
+msgid "Close Other Tabs"
+msgstr "Zakryć inšyja ŭkładki"
+
+msgid "Close Tab"
+msgstr "Zakryć ŭkładku"
 
 msgid "Icon size"
 msgstr "Pamier značkoŭ"
@@ -883,80 +1479,45 @@ msgstr "Pavialičyć"
 msgid "Reset zoom"
 msgstr "Skinuć maštab"
 
-msgid "Open"
-msgstr "Adkryć"
+# Matched against installed GNOME translation catalogs.
+msgid "File Manager"
+msgstr "Kiraŭnik fajłaŭ"
 
-msgid "Open With…"
-msgstr "Adčyni pry dapamozie…"
+msgid "Browse files, archives and network shares"
+msgstr "Pierahlad fajłaŭ, archiŭnaŭ i sietkavych padzialalnikaŭ"
 
-msgid "Close Preview"
-msgstr "Zakryć pieradprahlad"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "papka;mieniedžar;prahlad;dysk;dakumient;archiŭ;"
 
-msgid "(empty file)"
-msgstr "(prazny fajł)"
+# Matched against installed GNOME translation catalogs.
+msgid "New Window"
+msgstr "Novaje akno"
 
-msgid "(cannot be shown)"
-msgstr "(ni možna pakazać)"
+msgid "My Computer"
+msgstr "Moj kampjutar"
 
-msgid "Next File"
-msgstr "Nastupny fajł"
+msgid "Connect to a network share"
+msgstr "Złučennie z sietkavym padzialalnikam"
 
-msgid "Previous File"
-msgstr "Piałyjšy fajł"
-
-msgid "Expand Preview"
-msgstr "Razšyryć pahlad"
-
-msgid "Select a file to preview"
-msgstr "Abiaryć fajł dla pahladu"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} element vybrany · {size} u fajłach"
-msgstr[1] "{count} elementy vybranyja · {size} u fajłach"
-msgstr[2] "{count} elementa vybranyja · {size} u fajłach"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
+msgid "Enter your local account password to connect to the network share."
 msgstr ""
-"Pachatkovaе miesca: {path}\n"
-"Vydalena: {date}"
+"Uviadzicie svaju łakalnuju parolnuju sistemu dla złučennia z sietkavym "
+"spamaŭnienniem."
 
-msgid "Applications could not be loaded"
-msgstr "Nie ŭdałosia zahruzić prahramy"
+msgid "Disconnect a managed network share"
+msgstr "Adłučyć kiravany sietkavy spamaŭniennie"
 
-msgid "Show in Files"
-msgstr "Pakazać praz «Fajły»"
+msgid "Disconnect a managed network share."
+msgstr "Adłučyć kiravany sietkavy spamaŭniennie."
 
-msgid "Applications"
-msgstr "Prahramy"
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Aŭtentyfikujciesia, kab kiravać abaronienymi fajłami na hetaj układcy."
 
-msgid "Display Settings"
-msgstr "Nałady dyspłeja"
+msgid "Safely unmount a local volume"
+msgstr "Biaspiečna razmontuje łakalny tom"
 
-msgid "Application unavailable"
-msgstr "Prahrama niedastupnaja"
+msgid "Safely unmount a local volume."
+msgstr "Biaspiečna razmontuje łakalny tom."
 
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store niedastupny"
-
-msgid "Show in UFlinux Store"
-msgstr "Pakazvać u UFlinux Store"
-
-msgid "Move to Trash"
-msgstr "Pieranieści u smietnik"
-
-msgid "This folder is read-only."
-msgstr "Hetaj papki tolki dla čytańnia."
-
-msgid "Open Desktop in Files"
-msgstr "Adkryć stoł u Fajły"
-
-msgid "Change Wallpaper"
-msgstr "Zmieńci ścianu"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Papka nie moža być upuščana u samuju sebie."
+#~ msgid "Picture previews"
+#~ msgstr "Prahlady vyjaŭ"

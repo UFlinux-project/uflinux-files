@@ -39,16 +39,16 @@ pub enum Kind {
 impl Kind {
     /// The present-tense word for a running operation.
     #[must_use]
-    pub fn gerund(self) -> &'static str {
-        match self {
+    pub fn gerund(self) -> String {
+        crate::tr(match self {
             Self::Copy => "Copying",
             Self::Move => "Moving",
-            Self::Trash => "Moving to trash",
+            Self::Trash => super::window::mark("Moving to trash"),
             Self::Delete => "Deleting",
             Self::Extract => "Extracting",
             Self::Compress => "Compressing",
             Self::Undo => "Undoing",
-        }
+        })
     }
 
     /// The past participle for a dialog that has finished: `3 500 items copied`.

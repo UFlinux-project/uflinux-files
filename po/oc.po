@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after vòl un nombre de segondas"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} es pas un nombre"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "opción desconeguda {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,28 @@ msgstr ""
 "uflinux-files — explorar fichiers, arxius e particions de rete\n"
 "\n"
 "Utilizacion:\n"
-"  uflinux-files [PATH|URL ...]          obrir una finestra, una pestaña per ubicació\n"
-"  uflinux-files --sweep-mounts          netejar muntatges morts e fichiers restants\n"
-"  uflinux-files --connect-at-login      muntar las particions marcatas connectar al login\n"
-"  uflinux-files --desktop-icons         dibuïs l'escriptori, si cap shell non lo dibuixa\n"
+"  uflinux-files [PATH|URL ...]          obrir una finestra, una pestaña per "
+"ubicació\n"
+"  uflinux-files --sweep-mounts          netejar muntatges morts e fichiers "
+"restants\n"
+"  uflinux-files --connect-at-login      muntar las particions marcatas "
+"connectar al login\n"
+"  uflinux-files --desktop-icons         dibuïs l'escriptori, si cap shell "
+"non lo dibuixa\n"
 "  uflinux-files --version\n"
 "\n"
 "Opcions per --sweep-mounts:\n"
-"  --idle-after SECONDS   deconnecta tanben las comparticions que no son utilizadas durant almenys aquest temps\n"
+"  --idle-after SECONDS   deconnecta tanben las comparticions que no son "
+"utilizadas durant almenys aquest temps\n"
 "  --json                 reporta què s'ha fet com un sol objecte JSON\n"
 "\n"
 "Opcions per --connect-at-login:\n"
-"  --json                 reportar lo que s'ha intentat com un sol objecte JSON\n"
+"  --json                 reportar lo que s'ha intentat com un sol objecte "
+"JSON\n"
 "\n"
 "Altres opcions:\n"
-"  --new-window           obrir una nova finestra en lloc de centrar-ne una oberta\n"
+"  --new-window           obrir una nova finestra en lloc de centrar-ne una "
+"oberta\n"
 "  -h, --help             mostrar aquest text\n"
 "  --version              imprimir la versió\n"
 
@@ -144,6 +162,33 @@ msgstr "Metòde d'autenticació non suportat."
 msgid "{share} is connected."
 msgstr "{share} est connectat."
 
+msgid "Applications could not be loaded"
+msgstr "Las aplicacions an pas podut èsser cargadas"
+
+msgid "Application unavailable"
+msgstr "Aplicacion indisponibla"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store es indisponible"
+
+msgid "Open"
+msgstr "Dobrir"
+
+msgid "Show in UFlinux Store"
+msgstr "Afichar dins UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Lo contengut del quichapapièrs de fichièrs es pas un tèxte valid."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Lo quichapapièrs indica una operacion de fichièr desconeguda."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Solament los fichièrs locals e los partatges montats se pòdon collat"
+
+msgid "The file clipboard is too large"
+msgstr "Lo contengut del quichapapièrs de fichièrs es tròp grand"
+
 msgid "Could not read clipboard files."
 msgstr "Non s'a pogut lirel fichiers de la clipboard."
 
@@ -152,6 +197,10 @@ msgstr "Non se pòt iniciar un lector."
 
 msgid "Read-only"
 msgstr "Lectura sola"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} liures sus {total}"
 
 msgid "Format…"
 msgstr "Formatar…"
@@ -182,11 +231,61 @@ msgstr "Reconectar"
 msgid "Forget"
 msgstr "Oblidar"
 
+msgid "Already up to date"
+msgstr "Es ja a jorn"
+
+msgid "Replace this folder?"
+msgstr "Remplaçar aqueste dorsièr?"
+
+msgid "Replace this file?"
+msgstr "Remplaçar aqueste fichièr?"
+
+msgid "Replace it with:"
+msgstr "Remplaçar per :"
+
+msgid "The one already there:"
+msgstr "Aquela ja presenta :"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Aplicar als {count} conflictes restants"
+
+msgid "Cancel"
+msgstr "Anullar"
+
+msgid "Skip"
+msgstr "Passar"
+
+msgid "_Rename"
+msgstr "_Renommar"
+
+msgid "_Replace"
+msgstr "_Sostituir"
+
+msgid "Overwrite if _newer"
+msgstr "Sostituir se es _mai recent"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Sostituïch lo fichier dins lo carpeta solament si aqueu que copieges es més "
 "recent."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Un dorsièr de {items}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "Un dorsièr"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, modificat {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "I a ja un {kind} apelat «{name}» dins {place}."
 
 msgid "Server type"
 msgstr "Tipus de servidor"
@@ -200,9 +299,6 @@ msgstr "Utilizar una connexió segura"
 
 msgid "Remember this password"
 msgstr "Recordar aquesta contrasenya"
-
-msgid "Cancel"
-msgstr "Anullar"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -223,9 +319,54 @@ msgstr "Connexion en cors…"
 msgid "The connection worker stopped. Try again."
 msgstr "Lo treballador de connexió s'a aturat. Probad de nou."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: impossible d’aviar un montatge"
+
+msgid "Templates is disabled"
+msgstr "Los modèls son desactivats"
+
+msgid "The template is no longer available"
+msgstr "Lo modèl es pas mai disponible"
+
+msgid "No free name for this template"
+msgstr "Cap de nom liure per aqueste modèl"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Formatar"
+
+msgid "Archive name"
+msgstr "Nom de l’archiu"
+
+msgid "Enter a filename."
+msgstr "Picatz un nom de fichièr."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "El comandament rar és necessari per crear arxius RAR."
+
+msgid "An item with this name already exists."
+msgstr "I a ja una entrada amb aqueste nom."
+
+msgid "Compress"
+msgstr "Compressar"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "Creacion anullada."
+
+msgid "The selected items must share a folder"
+msgstr "Los elements seleccionats devon èsser dins lo meteis dorsièr"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "{tool} es necessari per crear aquest archiu."
+
+msgid "Show in Files"
+msgstr "Mostrar dins Fichièrs"
+
+msgid "Move to Trash"
+msgstr "Metre a l'escobilhièr"
 
 msgid "Unmount"
 msgstr "Desmontar"
@@ -237,11 +378,24 @@ msgstr "Ejectar"
 msgid "Properties"
 msgstr "Proprietats"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volum"
+
+msgid "DVD Drive"
+msgstr "Lector DVD"
+
+msgid "No readable disc"
+msgstr "Cap de disc legible"
+
 msgid "Could not open GNOME Disks."
 msgstr "Non he pogut obrir GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "El dispositiu s'ha cambiat o ja no está disponible."
+
+msgid "Could not unmount the volume."
+msgstr "Non he pogut desmuntar el volum."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -253,8 +407,28 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "Aquest dispositiu no es pot eixir. Desmunta els seus volums per separat."
 
-msgid "Could not unmount the volume."
-msgstr "Non he pogut desmuntar el volum."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: l’extraccion a besonh d’un fichièr archiu."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: i a pas de dorsièr per l’extraccion."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "L’extraccion de {label} s’es arrestada."
+
+msgid "Moving to trash"
+msgstr "Mesa a l'escobilhièr"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: res d’escriturar."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: impossible d’aviar un processus per l’escriturar."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -263,8 +437,130 @@ msgstr "Dobrir amb"
 msgid "No application is registered for this file."
 msgstr "No hi ha cap aplicació registrada per aquest fitxer."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Dobrir amb {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Impossible de dobrir amb {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Dorsièr sens títol"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: lo collament demanda un dorsièr sul disc."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: es pas un fichièr sul disc."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: se pòt pas copiar un dorsièr dins el meteis."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: ja dins aquest dorsièr."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: se pòt pas desplaçar un dorsièr dins el meteis."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: se pòt pas usar coma nom."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: es ja a jorn."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: pas collat."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Collament de {items} dins {place} anullat."
+
+msgid "Operation cancelled"
+msgstr "Operacion anullada"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr ""
+"Impossible de desplaçar cap a Trash; l’element es demorat a sa plaça: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Impossible d'aviar un processus per aquesta operacion."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} arrestat"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} desplaçats cap a Trash"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} suprimits"
+
 msgid "Nothing to paste."
 msgstr "No hi ha res per enganxar."
+
+msgid "Multiple folders"
+msgstr "Mai d’un dorsièr"
+
+msgid "Missing destination directory"
+msgstr "Lo dorsièr de destinacion es pas disponible"
+
+msgid "Missing temporary file"
+msgstr "Lo fichièr temporari es pas disponible"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Fichièr desplaçat salvat dins {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: la font e la destinacion son identicas"
+
+msgid "Could not safely back up the existing file"
+msgstr "Foguèt impossible de salvaguardar de segur lo fichièr existent"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "un fichièr nomenat {name} existís ja."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: es pas un fichièr sul disc."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: es pas un dorsièr sul disc."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "Nom del dorsièr :"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Novèl dorsièr"
+
+msgid "New name:"
+msgstr "Nom nòu :"
+
+msgid "Rename"
+msgstr "Renommar"
+
+msgid "Name for the shortcut:"
+msgstr "Nom per l’acorchis :"
+
+msgid "Rename Bookmark"
+msgstr "Cambiar lo nom del marcador"
 
 msgid "A name is needed."
 msgstr "Cal un nom."
@@ -274,14 +570,66 @@ msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} elements"
 
+msgid "Applications"
+msgstr "Aplicacions"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} octets liures"
+
+msgid "Move Up"
+msgstr "Desplaçar amont"
+
+msgid "Move Down"
+msgstr "Desplaçar aval"
+
 msgid "Reconnect…"
 msgstr "Reconectar…"
+
+msgid "Do Not Connect at Login"
+msgstr "Connectar pas a la connexion"
+
+msgid "Connect at Login"
+msgstr "Connectar a la connexion"
 
 msgid "File name"
 msgstr "Nom del fitxer"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Dobrir de fichièrs"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "Seleccionar un dorsièr"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Enregistrar los fichièrs"
+
+msgid "UFlinux Files"
+msgstr "UFlinux Fichièrs"
+
 msgid "_Cancel"
 msgstr "A_nullar"
+
+msgid "_Open"
+msgstr "_Dobrir"
+
+msgid "_Select"
+msgstr "_Seleccionar"
+
+msgid "_Save"
+msgstr "_Enregistrar"
+
+msgid "Back (Alt+Left)"
+msgstr "Tornar (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Avançar (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Alternar la barra lateral (F9)"
 
 msgid "Folder location"
 msgstr "Ubicació de la carpeta"
@@ -289,8 +637,55 @@ msgstr "Ubicació de la carpeta"
 msgid "Search this folder"
 msgstr "Buscar en aquesta carpeta"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Dorsièr paire (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Recercar (Ctrl+F)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid View"
+msgstr "Vista en grasilha"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List View"
+msgstr "Vista en lista"
+
+msgid "Sort by Name"
+msgstr "Triar per nom"
+
+msgid "Sort by Size"
+msgstr "Triar per talha"
+
+msgid "Sort by Type"
+msgstr "Triar per tipe"
+
+msgid "Sort by Date"
+msgstr "Triar per data"
+
+msgid "Automatic Preview"
+msgstr "Avanpremi automàtic"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "Mostrar los fichièrs amagats"
+
+msgid "Refresh"
+msgstr "Actualizar"
+
 msgid "View and Sort"
 msgstr "Visualizar e ordenar"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Dorsièr nòu (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Carpeta pare"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Enregistrar {count} fichièr dins lo dorsièr actual"
 
 msgid "File _name"
 msgstr "_Nom de fichier ⟦1⟧"
@@ -314,11 +709,21 @@ msgstr "Crear"
 msgid "Could not create the folder"
 msgstr "Non s'è pogut crear la carpeta"
 
+msgid "Replace existing file?"
+msgstr "Remplaçar lo fichièr existent ?"
+
+msgid "A file with this name already exists."
+msgstr "I a ja un fichièr amb aqueste nom."
+
 msgid "Replace"
 msgstr "Sostituir"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Introduïscau un camí absolut o una URI de fichier local ⟦1⟧"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "Dobrir lo dorsièr"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Seleccione una carpeta local o un disc connectat ⟦1⟧"
@@ -330,8 +735,65 @@ msgstr "Cargament…"
 msgid "Folder unavailable"
 msgstr "Carpeta indisponibla"
 
+msgid "No matching files"
+msgstr "Cap de fichièr correspondent"
+
+msgid "No available items"
+msgstr "Cap d'entrada disponible"
+
+msgid "No files here"
+msgstr "I a pas de fichièrs aicí"
+
+msgid "Bookmark This Folder"
+msgstr "Ajustar aqueste dorsièr als marcadors"
+
+msgid "Remove Bookmark"
+msgstr "Suprimir lo marca-pagina"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "Traire dins un dorsièr"
+
 msgid "Open in Terminal"
 msgstr "Obrire en Terminal"
+
+msgid "Empty Trash…"
+msgstr "Vider la paperera…"
+
+msgid "Restore"
+msgstr "Restablir"
+
+msgid "Open in New Tab"
+msgstr "Dobrir dins un onglet novèl"
+
+msgid "Open in Other Pane"
+msgstr "Dobrir dins l'autre panèl"
+
+msgid "Copy to Other Pane"
+msgstr "Copiar dins l'autre panèl"
+
+msgid "Move to Other Pane"
+msgstr "Desplaçar dins l'autre panèl"
+
+msgid "More Actions"
+msgstr "Mai d'accions"
+
+msgid "(empty file)"
+msgstr "(fichièr void)"
+
+msgid "(cannot be shown)"
+msgstr "(pòt pas èsser afichat)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Talha"
+
+msgid "Date modified"
+msgstr "Data de modificació"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Autorizacions"
 
 msgid "No visible items"
 msgstr "Pas d'elements visibles"
@@ -340,6 +802,29 @@ msgstr "Pas d'elements visibles"
 msgid "Preview"
 msgstr "Apercebut"
 
+msgid "Next File"
+msgstr "Fichièr seguent"
+
+msgid "Previous File"
+msgstr "Fichièr precedent"
+
+msgid "Open With…"
+msgstr "Dobrir amb…"
+
+msgid "Expand Preview"
+msgstr "Desplegar la previsualizacion"
+
+msgid "Close Preview"
+msgstr "Tampar l’apercebut"
+
+msgid "Select a file to preview"
+msgstr "Seleccionar un fichièr per lo previsualizar"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} element seleccionat · {size} dins los fichièrs"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Contengut"
@@ -347,11 +832,25 @@ msgstr "Contengut"
 msgid "Reading…"
 msgstr "Lectura…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Emplaçament original : {path}\n"
+"Suprimit : {date}"
+
 msgid "Play preview"
 msgstr "Avant-premièra de reproduccion"
 
 msgid "This media cannot be played here."
 msgstr "Aquest medi non pòt pas èsser reproduit aqui."
+
+msgid "Size unknown"
+msgstr "Talha desconeguda"
+
+msgid "Link Target"
+msgstr "Destinació del lencet"
 
 msgid "Copy Location"
 msgstr "Copiar ubicacion"
@@ -360,15 +859,23 @@ msgstr "Copiar ubicacion"
 msgid "Open Parent Folder"
 msgstr "Dorsièr lo dorsièr parent"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Autorizacions"
-
 msgid "Nothing could be read"
 msgstr "Non s'auria pogut legir res"
 
+msgid "The search answer is not one this program can read."
+msgstr "Lo programa pòt pas legir la responsa de la recèrca."
+
 msgid "Search files and apps"
 msgstr "Buscar fichiers e apps"
+
+msgid "Folder and Subfolders"
+msgstr "Dorsièr e sosdorsièrs"
+
+msgid "Home"
+msgstr "Dorsièr personal"
+
+msgid "Everywhere"
+msgstr "Pertot"
 
 msgid "Where to look"
 msgstr "On cercar"
@@ -386,8 +893,29 @@ msgstr "Recèrca en cors…"
 msgid "That search is too long to send."
 msgstr "Aquela cerca es demasiat longa per l'enviar."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Indexacion de {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Indexacion de {what} — {done} sus {total} fach"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Afichats {shown} resultats sus {total}"
+
 msgid "No matches"
 msgstr "Cap de correspondéncia"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} elements"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "La recèrca es pas disponibla: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -453,6 +981,10 @@ msgstr "Velocitat del trasllat"
 msgid "Measuring speed…"
 msgstr "Mesurant la velocitat…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} de {from} cap a {to}"
+
 msgid "100% complete"
 msgstr "100% ccomplet"
 
@@ -492,6 +1024,25 @@ msgstr "En pause · {written} escrit"
 msgid "{written} so far"
 msgstr "{written} fins ara"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "environ {count} segondas"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} elements"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "environ {count} oras"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "environ {count} jorns"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Operacions suls fichièrs"
@@ -502,15 +1053,72 @@ msgstr "Pausa tot"
 msgid "Cancel All"
 msgstr "Anula tot"
 
+msgid "In progress"
+msgstr "En cors"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Operacions sus fichièrs ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Reprendre tot"
+
 msgid "Show transfer details"
 msgstr "Mostra detalls del transferiment"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "{rows} restablits dempuèi Trash"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} restablits"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} levats"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Verificatz {folder} per los fichièrs pas restablits."
 
 msgid "Undoing stopped"
 msgstr "L'annulament s'ha aturat"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "rescambiat {name}, dont lo contengut ancian es perdut."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "rescambiat {name}, e poguèt pas èsser gardat."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Impossible de restablir {name} ({error}). Original salvat dins {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} dels {shown} elements seleccionats"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Dorsièr void"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Cap correspondència. Esborra la cerca per mostrar tots els elements."
+
+msgid "Clear Search"
+msgstr "Escafar la recèrca"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr ""
+"No s'ha pogut carregar aquesta ubicació. Prem F5 per tornar-ho a provar."
+
+msgid "Retry"
+msgstr "Tornar ensajar"
 
 msgid "Columns"
 msgstr "Columnas"
@@ -518,15 +1126,22 @@ msgstr "Columnas"
 msgid "Restore Selected"
 msgstr "Restaurar seleccionat"
 
-msgid "Empty Trash…"
-msgstr "Vider la paperera…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Menú principal"
 
 msgid "Could not start loading this collection."
 msgstr "Non s'ha pogut començar a carregar aquesta col·lecció."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: impossible d’aviar un lector."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: los cambiaments aquí seràn pas visibles tant que aqueste dorsièr "
+"serà pas recargat."
 
 msgid "Trash is empty"
 msgstr "La paperera està buida"
@@ -541,15 +1156,19 @@ msgstr "Encara no hi ha res marcat amb estrella"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} indisponibles"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr ""
-"No s'ha pogut carregar aquesta ubicació. Prem F5 per tornar-ho a provar."
+msgid "Enter Administrator Mode"
+msgstr "Entrar en mode administrador"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Restaurar aquest element de la paperera abans d'obrir-lo."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Alternar la barra lateral (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Impossible de dobrir {name}: {error}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Dismiss"
+msgstr "Ignorar"
 
 msgid "Show All Tabs"
 msgstr "Mostrar totes les pestanyes"
@@ -576,8 +1195,12 @@ msgstr "Adreça"
 msgid "Filter names in this folder"
 msgstr "Filtrar noms dans aquesta carpeta"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Cap correspondència. Esborra la cerca per mostrar tots els elements."
+msgid "New Tab"
+msgstr "Novèl onglet"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Split View"
+msgstr "Vista devesida"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -590,33 +1213,22 @@ msgstr "Desfar"
 msgid "Sidebar"
 msgstr "Panèl lateral"
 
-msgid "Automatic Preview"
-msgstr "Avanpremi automàtic"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "Novèl dorsièr"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "Afichar los fichièrs amagats"
 
-msgid "Picture previews"
-msgstr "Avanpremis d'imatges"
+msgid "Show file extensions"
+msgstr "Mostrar las extensions de fichièrs"
+
+msgid "File previews"
+msgstr "Apercebuts dels fichièrs"
 
 msgid "New window"
 msgstr "Nou finestre"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Talha"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Tipe"
-
-msgid "Date modified"
-msgstr "Data de modificació"
 
 msgid "Reverse order"
 msgstr "Ordre invers"
@@ -628,8 +1240,9 @@ msgstr "Vista"
 msgid "Sort By"
 msgstr "Ordenar per"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Impossible de dobrir la connexion ret: {error}"
 
 msgid "Drive ejected."
 msgstr "Unitat eixida."
@@ -637,17 +1250,11 @@ msgstr "Unitat eixida."
 msgid "Drive operation failed."
 msgstr "L'operació de conducció a fallat."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Volume montat"
 
 msgid "Volume safe to remove"
 msgstr "Volume segur per eliminar-lo"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Desconnecta la partilha obsoleta abans de reconnectar."
@@ -657,11 +1264,11 @@ msgstr ""
 "No s'ha pogut guardar la preferència de connexió. Prova de nou d'aquí un "
 "moment."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Només es poden eliminar fitxers locals i partides montades."
+msgid "Could not create link."
+msgstr "Non s'è pogut crear el lenc."
 
-msgid "Could not read the dropped files."
-msgstr "No s'han pogut llegir els fitxers eliminats."
+msgid "Restoring from Trash"
+msgstr "Restabliment dempuèi Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -670,6 +1277,12 @@ msgstr "Marcador de pàgina eliminat per {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Marcat com a marcador de pàgina {name}"
+
+msgid "Bookmark renamed"
+msgstr "Marca-pagina renomada"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Aquel marcador es pas mai dins la barra lateral"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -682,8 +1295,9 @@ msgstr "Aquests elements no es poden recuperar de la paperera."
 msgid "Delete Permanently"
 msgstr "Eliminar permanentment"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "El comandament rar és necessari per crear arxius RAR."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Impossible de copiar los fichièrs: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Aquesta carpeta no está disponible."
@@ -694,15 +1308,173 @@ msgstr "No s'ha pogut obrir el Terminal."
 msgid "Send via Bluetooth…"
 msgstr "Envia per Bluetooth…"
 
+msgid "New Document"
+msgstr "Document nòu"
+
 msgid "Parent folders"
 msgstr "Carpetes pares"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Dismiss"
-msgstr "Ignorar"
+msgid "Administrator Mode"
+msgstr "Mode administrador"
+
+msgid "Exit"
+msgstr "Sortir"
+
+msgid "Exit Administrator Mode"
+msgstr "Sortir del mode administrador"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "L'autenticació d'administrador s'ha cancelat o ha fallat."
+
+msgid "Absolute path"
+msgstr "Ruta absoluta"
+
+msgid "Reload"
+msgstr "Recarregar"
+
+msgid "New File"
+msgstr "Nou fitxer"
+
+msgid "Copy To…"
+msgstr "Copiar a…"
+
+msgid "Move To…"
+msgstr "Mover a…"
+
+msgid "Save"
+msgstr "_Enregistrar"
+
+msgid "Save or cancel the current edit first."
+msgstr "Guarda o cancela primerament l'edició actual."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "El mode administrador només admet carpetes locals."
+
+msgid "Working…"
+msgstr "En procés…"
+
+msgid "Could not complete the operation"
+msgstr "No s'ha pogut completar l'operació"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "La connexió d'administrador s'ha tancat. Sorteix e intenta de nou."
+
+msgid "Select a file or folder first."
+msgstr "Selecciona primer un fitxer o una carpeta."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Suprimir permanentment {path} i tot el seu contingut?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Introdueix la ruta completa de destinació, incloent-hi el nom nou."
+
+msgid "Invalid name or path"
+msgstr "Nom o ruta invàlid"
+
+msgid "This folder is read-only."
+msgstr "Aqueste dossièr es en lectura sola."
+
+msgid "Open Desktop in Files"
+msgstr "Dobrir lo Burèu dins Fichièrs"
+
+msgid "Change Wallpaper"
+msgstr "Cambiar lo fons d'ecran"
+
+msgid "Display Settings"
+msgstr "Afichar los paramètres"
+
+msgid "Delete"
+msgstr "Suprimir"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Només es poden eliminar fitxers locals i partides montades."
+
+msgid "Could not read the dropped files."
+msgstr "No s'han pogut llegir els fitxers eliminats."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Un dossièr pòt pas èsser depausat dins el meteis."
+
+msgid "The link target is unavailable or invalid."
+msgstr "L'objectiu de l'enllaç non està disponible o non és valid."
+
+msgid "New Shortcut"
+msgstr "Nouvel atajo"
+
+msgid "File, folder or web address"
+msgstr "Fichier, carpeta o adreça web"
+
+msgid "Destination folder"
+msgstr "Dossier de destinació"
+
+msgid "The Desktop folder is unavailable."
+msgstr "La carpeta Desktop non está disponible."
+
+msgid "New Shortcut…"
+msgstr "Nouva raccourci…"
+
+msgid "Paste as Link"
+msgstr "Enganhar com copiar-enganhar"
+
+msgid "Open Target Location"
+msgstr "Ubicació de l'objectiu obert"
+
+msgid "Create Symbolic Link"
+msgstr "Crear liga simbòlica"
+
+msgid "Create Desktop Shortcut"
+msgstr "Crear atajo de escritori"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Nova pestaña (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Onglet en parella"
+
+msgid "Tabs and panes"
+msgstr "Onglets e panèls"
+
+msgid "Next tab"
+msgstr "Onglet seguent"
+
+msgid "Previous tab"
+msgstr "Onglet precedent"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid"
+msgstr "Grasilha"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List"
+msgstr "Lista"
+
+msgid "Restore Closed Tab"
+msgstr "Restablir l'onglet tampat"
+
+msgid "Move Tab to New Window"
+msgstr "Desplaçar l'onglet dins una nòva fenèstra"
+
+msgid "Close Other Tabs"
+msgstr "Tampar los autres onglets"
+
+msgid "Close Tab"
+msgstr "Tampar l’onglet"
+
+msgid "Icon size"
+msgstr "Talha de las icònas"
+
+msgid "Zoom out"
+msgstr "Alunhar"
+
+msgid "Zoom in"
+msgstr "Aprochar"
+
+msgid "Reset zoom"
+msgstr "Reïnicializar lo zoom"
 
 msgid "File Manager"
 msgstr "Gestor de fichiers"
@@ -733,11 +1505,8 @@ msgstr "Desconnectar una compartició de xarxa gestionada"
 msgid "Disconnect a managed network share."
 msgstr "Desconnectar una compartició de xarxa gestionada."
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Autenticar-se per gestionar fichiers protegits en aquest onglet."
 
 msgid "Safely unmount a local volume"
 msgstr "Desmuntar de manera segura un volum local"
@@ -745,211 +1514,5 @@ msgstr "Desmuntar de manera segura un volum local"
 msgid "Safely unmount a local volume."
 msgstr "Desmuntar de manera segura un volum local."
 
-
-msgid "Rename"
-msgstr "Renommar"
-
-msgid "Save"
-msgstr "_Enregistrar"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Volum"
-
-msgid "Enter Administrator Mode"
-msgstr "Entrar en mode administrador"
-
-msgid "Administrator Mode"
-msgstr "Mode administrador"
-
-msgid "Exit"
-msgstr "Sortir"
-
-msgid "Exit Administrator Mode"
-msgstr "Sortir del mode administrador"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "L'autenticació d'administrador s'ha cancelat o ha fallat."
-
-msgid "Absolute path"
-msgstr "Ruta absoluta"
-
-msgid "Parent Folder"
-msgstr "Carpeta pare"
-
-msgid "Reload"
-msgstr "Recarregar"
-
-msgid "New File"
-msgstr "Nou fitxer"
-
-msgid "Copy To…"
-msgstr "Copiar a…"
-
-msgid "Move To…"
-msgstr "Mover a…"
-
-msgid "Save or cancel the current edit first."
-msgstr "Guarda o cancela primerament l'edició actual."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "El mode administrador només admet carpetes locals."
-
-msgid "Working…"
-msgstr "En procés…"
-
-msgid "Could not complete the operation"
-msgstr "No s'ha pogut completar l'operació"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "La connexió d'administrador s'ha tancat. Sorteix e intenta de nou."
-
-msgid "Select a file or folder first."
-msgstr "Selecciona primer un fitxer o una carpeta."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "Suprimir permanentment {path} i tot el seu contingut?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Introdueix la ruta completa de destinació, incloent-hi el nom nou."
-
-msgid "Invalid name or path"
-msgstr "Nom o ruta invàlid"
-
-msgid "Paired tab"
-msgstr "Onglet en parella"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Autenticar-se per gestionar fichiers protegits en aquest onglet."
-
-
-msgid "New Shortcut"
-msgstr "Nouvel atajo"
-
-msgid "Destination folder"
-msgstr "Dossier de destinació"
-
-msgid "Create Symbolic Link"
-msgstr "Crear liga simbòlica"
-
-msgid "New Shortcut…"
-msgstr "Nouva raccourci…"
-
-msgid "Link Target"
-msgstr "Destinació del lencet"
-
-msgid "The Desktop folder is unavailable."
-msgstr "La carpeta Desktop non está disponible."
-
-msgid "Paste as Link"
-msgstr "Enganhar com copiar-enganhar"
-
-msgid "Open Target Location"
-msgstr "Ubicació de l'objectiu obert"
-
-msgid "File, folder or web address"
-msgstr "Fichier, carpeta o adreça web"
-
-msgid "Could not create link."
-msgstr "Non s'è pogut crear el lenc."
-
-msgid "Create Desktop Shortcut"
-msgstr "Crear atajo de escritori"
-
-msgid "The link target is unavailable or invalid."
-msgstr "L'objectiu de l'enllaç non està disponible o non és valid."
-
-msgid "Show file extensions"
-msgstr "Mostrar las extensions de fichièrs"
-
-msgid "File previews"
-msgstr "Apercebuts dels fichièrs"
-
-msgid "Icon size"
-msgstr "Talha de las icònas"
-
-msgid "Zoom out"
-msgstr "Alunhar"
-
-msgid "Zoom in"
-msgstr "Aprochar"
-
-msgid "Reset zoom"
-msgstr "Reïnicializar lo zoom"
-
-msgid "Open"
-msgstr "Dobrir"
-
-msgid "Open With…"
-msgstr "Dobrir amb…"
-
-msgid "Close Preview"
-msgstr "Tampar l’apercebut"
-
-msgid "(empty file)"
-msgstr "(fichièr void)"
-
-msgid "(cannot be shown)"
-msgstr "(pòt pas èsser afichat)"
-
-msgid "Next File"
-msgstr "Fichièr seguent"
-
-msgid "Previous File"
-msgstr "Fichièr precedent"
-
-msgid "Expand Preview"
-msgstr "Desplegar la previsualizacion"
-
-msgid "Select a file to preview"
-msgstr "Seleccionar un fichièr per lo previsualizar"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} element seleccionat · {size} dins los fichièrs"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Emplaçament original : {path}\n"
-"Suprimit : {date}"
-
-msgid "Applications could not be loaded"
-msgstr "Las aplicacions an pas podut èsser cargadas"
-
-msgid "Show in Files"
-msgstr "Mostrar dins Fichièrs"
-
-msgid "Applications"
-msgstr "Aplicacions"
-
-msgid "Display Settings"
-msgstr "Afichar los paramètres"
-
-msgid "Move to Trash"
-msgstr "Metre a l'escobilhièr"
-
-msgid "Application unavailable"
-msgstr "Aplicacion indisponibla"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store es indisponible"
-
-msgid "Show in UFlinux Store"
-msgstr "Afichar dins UFlinux Store"
-
-msgid "This folder is read-only."
-msgstr "Aqueste dossièr es en lectura sola."
-
-msgid "Open Desktop in Files"
-msgstr "Dobrir lo Burèu dins Fichièrs"
-
-msgid "Change Wallpaper"
-msgstr "Cambiar lo fons d'ecran"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Un dossièr pòt pas èsser depausat dins el meteis."
+#~ msgid "Picture previews"
+#~ msgstr "Avanpremis d'imatges"

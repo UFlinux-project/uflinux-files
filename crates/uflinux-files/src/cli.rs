@@ -108,25 +108,29 @@ pub fn parse(args: &[String]) -> Result<Command, Usage> {
             "--new-window" => new_window = true,
             "--gapplication-service" => {}
             "--idle-after" => {
-                let value = iter
-                    .next()
-                    .ok_or_else(|| Usage("--idle-after wants a number of seconds".into()))?;
-                sweep.idle_after = Some(
-                    value
-                        .parse()
-                        .map_err(|_| Usage(format!("--idle-after: {value} is not a number")))?,
-                );
+                let value = iter.next().ok_or_else(|| {
+                    Usage(crate::tr("--idle-after wants a number of seconds").into())
+                })?;
+                sweep.idle_after = Some(value.parse().map_err(|_| {
+                    Usage(
+                        crate::tr("--idle-after: {value} is not a number")
+                            .replace("{value}", value),
+                    )
+                })?);
             }
             other if other.starts_with("--idle-after=") => {
                 let value = &other["--idle-after=".len()..];
-                sweep.idle_after = Some(
-                    value
-                        .parse()
-                        .map_err(|_| Usage(format!("--idle-after: {value} is not a number")))?,
-                );
+                sweep.idle_after = Some(value.parse().map_err(|_| {
+                    Usage(
+                        crate::tr("--idle-after: {value} is not a number")
+                            .replace("{value}", value),
+                    )
+                })?);
             }
             other if other.starts_with('-') && other.len() > 1 => {
-                return Err(Usage(format!("unknown option {other}")));
+                return Err(Usage(
+                    crate::tr("unknown option {option}").replace("{option}", other),
+                ));
             }
             other => urls.push(other.to_string()),
         }
@@ -168,7 +172,8 @@ pub fn parse(args: &[String]) -> Result<Command, Usage> {
 /// disagree about what the program accepts.
 #[must_use]
 pub const fn usage() -> &'static str {
-    mark("\
+    mark(
+        "\
 uflinux-files — browse files, archives and network shares
 
 Usage:
@@ -189,7 +194,8 @@ Other options:
   --new-window           open a new window instead of focusing an open one
   -h, --help             show this text
   --version              print the version
-")
+",
+    )
 }
 
 #[cfg(test)]
@@ -378,4 +384,6 @@ mod tests {
     }
 }
 
-const fn mark(s: &str) -> &str { s }
+const fn mark(s: &str) -> &str {
+    s
+}

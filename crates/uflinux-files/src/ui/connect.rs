@@ -140,7 +140,9 @@ fn compose() -> Form {
     let host = field("ufm-connect-host", "Address", "server.example");
     let share = field("ufm-connect-share", "Share", "documents");
     let user = field("ufm-connect-user", "User name", "");
-    let password = adw::PasswordEntryRow::builder().title(crate::tr("Password")).build();
+    let password = adw::PasswordEntryRow::builder()
+        .title(crate::tr("Password"))
+        .build();
     password.set_widget_name("ufm-connect-password");
     // The peek icon is part of the row, as is the rule that Enter accepts the
     // dialog rather than filing the password away half-typed.
@@ -445,7 +447,7 @@ fn mount(
         // than naming a backend that never ran.
         handle.send(Event::Mounted {
             report: Report {
-                message: format!("{label}: cannot start a mount"),
+                message: crate::tr("{label}: cannot start a mount").replace("{label}", &label),
                 id: None,
                 ok: false,
             },

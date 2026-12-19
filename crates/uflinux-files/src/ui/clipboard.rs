@@ -123,13 +123,18 @@ pub fn publish(
 }
 
 fn decode(bytes: &[u8], copied: bool) -> Result<(Vec<Location>, Transfer), String> {
-    let text = std::str::from_utf8(bytes).map_err(|_| "The file clipboard is not valid text.")?;
+    let text = std::str::from_utf8(bytes)
+        .map_err(|_| super::window::mark("The file clipboard is not valid text."))?;
     let mut lines = text.lines();
     let transfer = if copied {
         match lines.next().map(str::trim) {
             Some("cut") => Transfer::Move,
             Some("copy") => Transfer::Copy,
-            _ => return Err("The clipboard has an unknown file operation.".into()),
+            _ => {
+                return Err(
+                    super::window::mark("The clipboard has an unknown file operation.").into(),
+                );
+            }
         }
     } else {
         Transfer::Copy
@@ -142,7 +147,9 @@ fn decode(bytes: &[u8], copied: bool) -> Result<(Vec<Location>, Transfer), Strin
         // GIO validates file URI authority and escaping, including non-UTF8 names.
         let file = gio::File::for_uri(line);
         let Some(path) = file.path() else {
-            return Err("Only local files and mounted shares can be pasted.".into());
+            return Err(
+                super::window::mark("Only local files and mounted shares can be pasted").into(),
+            );
         };
         let location = Location::file(path);
         if !locations.contains(&location) {
@@ -173,7 +180,7 @@ pub async fn read(
                     break;
                 }
                 if bytes.len() + chunk.len() > LIMIT {
-                    return Err("The file clipboard is too large.".into());
+                    return Err(super::window::mark("The file clipboard is too large").into());
                 }
                 bytes.extend_from_slice(&chunk);
             }

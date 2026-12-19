@@ -408,7 +408,7 @@ fn visit_volume(
     let label = if root {
         "System"
     } else if optical {
-        field(node, "label").unwrap_or("DVD Drive")
+        field(node, "label").unwrap_or(super::window::mark("DVD Drive"))
     } else {
         field(node, "label").unwrap_or(&fallback)
     };
@@ -431,7 +431,7 @@ fn visit_volume(
     } else {
         Some(match fstype {
             "" if optical && size == 0 => "No disc",
-            "" if optical => "No readable disc",
+            "" if optical => super::window::mark("No readable disc"),
             "" => "Unformatted",
             "crypto_LUKS" => "Locked",
             "ext2" | "ext3" | "ext4" | "btrfs" | "xfs" | "f2fs" | "vfat" | "exfat" | "ntfs"
@@ -440,11 +440,9 @@ fn visit_volume(
         })
     };
     let usage = match (hints.free, hints.total) {
-        (Some(free), Some(total)) if total > 0 => format!(
-            "{} free of {}",
-            ufm_core::entry::human_size(free.min(total)),
-            ufm_core::entry::human_size(total)
-        ),
+        (Some(free), Some(total)) if total > 0 => crate::tr("{free} free of {total}")
+            .replace("{free}", &ufm_core::entry::human_size(free.min(total)))
+            .replace("{total}", &ufm_core::entry::human_size(total)),
         _ if size > 0 && !(optical && fstype.is_empty()) => ufm_core::entry::human_size(size),
         _ => state.unwrap_or("Mounted").into(),
     };

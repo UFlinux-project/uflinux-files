@@ -74,7 +74,7 @@ impl Live {
         }))
     }
 
-    /// Make the watched set the folders on screen: the one in the title bar plus
+    /// The watched set becomes the folders on screen: the one in the title bar plus
     /// the column panes, outermost first.
     ///
     /// Cheap when nothing moved, which is the common case: navigating between two
@@ -85,8 +85,14 @@ impl Live {
     /// a watch the kernel dropped on its own comes back: deleting a folder makes
     /// the kernel retire its watch, and re-declaring the set is the only way to
     /// notice a folder that was deleted and then created again.
-    pub fn sync(&self, current: Option<&Location>, panes: &[Location]) {
-        self.watcher.sync(&folders(current, panes));
+    ///
+    /// Returns the folders that are on screen and did not get a watch, which the
+    /// caller is expected to say out loud: an unwatched listing is indistinguishable
+    /// from a live one until it fails to update.
+    pub fn sync(&self, current: Option<&Location>, panes: &[Location]) -> Vec<PathBuf> {
+        let wanted = folders(current, panes);
+        self.watcher.sync(&wanted);
+        self.watcher.dropped()
     }
 }
 

@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after mande yon kantite segonn"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} pa yon nonb"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "opsyon enkoni {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,27 @@ msgstr ""
 "uflinux-files — navige nan fichye, achiv ak pataj rezo\n"
 "\n"
 "Itilizasyon:\n"
-"  uflinux-files [PATH|URL ...]          ouvri yon fenèt, yon tab pou chak kote\n"
-"  uflinux-files --sweep-mounts          netwaye montaj ki mouri yo ak fichye ki rete yo\n"
-"  uflinux-files --connect-at-login      monte pataj ki make \"connect at login\" yo\n"
-"  uflinux-files --desktop-icons         desine desktop la, si pa gen okenn shell k ap desine l\n"
+"  uflinux-files [PATH|URL ...]          ouvri yon fenèt, yon tab pou chak "
+"kote\n"
+"  uflinux-files --sweep-mounts          netwaye montaj ki mouri yo ak fichye "
+"ki rete yo\n"
+"  uflinux-files --connect-at-login      monte pataj ki make \"connect at "
+"login\" yo\n"
+"  uflinux-files --desktop-icons         desine desktop la, si pa gen okenn "
+"shell k ap desine l\n"
 "  uflinux-files --version\n"
 "\n"
 "Opsyon pou --sweep-mounts:\n"
-"  --idle-after SECONDS   tou detache pataj ki pa itilize pandan omwen tan sa a\n"
+"  --idle-after SECONDS   tou detache pataj ki pa itilize pandan omwen tan sa "
+"a\n"
 "  --json                 rapòte sa ki te fèt kòm yon sèl objè JSON\n"
 "\n"
 "Opsyon pou --connect-at-login:\n"
 "  --json                 rapòte sa yo te eseye kòm yon sèl objè JSON\n"
 "\n"
 "Lòt opsyon:\n"
-"  --new-window           ouvri yon nouvo fenèt olye pou w konsantre sou yon fenèt ki deja ouvè\n"
+"  --new-window           ouvri yon nouvo fenèt olye pou w konsantre sou yon "
+"fenèt ki deja ouvè\n"
 "  -h, --help             montre tèks sa a\n"
 "  --version              enprime vèsyon an\n"
 
@@ -141,6 +158,33 @@ msgstr "Metòd otantifikasyon ki pa sipòte."
 msgid "{share} is connected."
 msgstr "{share} konekte."
 
+msgid "Applications could not be loaded"
+msgstr "Pa t kapab chaje aplikasyon yo"
+
+msgid "Application unavailable"
+msgstr "Aplikasyon an pa disponib"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store pa disponib"
+
+msgid "Open"
+msgstr "Ouvri"
+
+msgid "Show in UFlinux Store"
+msgstr "Montre nan UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Fichye nan clipboard la pa yon tèks valab."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Clipboard la gen yon operasyon fichye li pa konnen."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Se sèlman fichye lokal ak pataj ki monte yo ka kole"
+
+msgid "The file clipboard is too large"
+msgstr "Fichye nan clipboard la twò gwo"
+
 msgid "Could not read clipboard files."
 msgstr "Pa t kapab li fichye clipboard yo."
 
@@ -149,6 +193,10 @@ msgstr "Pa ka kòmanse yon lektè."
 
 msgid "Read-only"
 msgstr "Sèlman lekti"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} lib sou {total}"
 
 msgid "Format…"
 msgstr "Fòma…"
@@ -177,9 +225,58 @@ msgstr "Rekonekte"
 msgid "Forget"
 msgstr "Oubliye"
 
+msgid "Already up to date"
+msgstr "Deja ajou"
+
+msgid "Replace this folder?"
+msgstr "Ranplase dosye sa a?"
+
+msgid "Replace this file?"
+msgstr "Ranplase fichye sa a?"
+
+msgid "Replace it with:"
+msgstr "Ranplase ak:"
+
+msgid "The one already there:"
+msgstr "Sa ki deja la a:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Aplike sou {count} kolizyon ki rete yo"
+
+msgid "Cancel"
+msgstr "Anile"
+
+msgid "Skip"
+msgstr "Pase"
+
+msgid "_Rename"
+msgstr "Chanje _non"
+
+msgid "_Replace"
+msgstr "_Ranplase"
+
+msgid "Overwrite if _newer"
+msgstr "Ekrase si li _pi resan"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Ranplase fichye a nan dosye a sèlman si sa w ap kopye a pi nouvo."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Yon dosye ki gen {items}"
+
+msgid "A folder"
+msgstr "Yon dosye"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, te modifye {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "Yon {kind} ki rele “{name}” deja nan {place}."
 
 msgid "Server type"
 msgstr "Kalite sèvè"
@@ -192,9 +289,6 @@ msgstr "Itilize yon koneksyon sekirize"
 
 msgid "Remember this password"
 msgstr "Sonje modpas sa a"
-
-msgid "Cancel"
-msgstr "Anile"
 
 msgid "Connect"
 msgstr "Konekte"
@@ -211,8 +305,52 @@ msgstr "Ap konekte…"
 msgid "The connection worker stopped. Try again."
 msgstr "Travayè koneksyon an te sispann. Eseye ankò."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: pa ka demare yon montaj"
+
+msgid "Templates is disabled"
+msgstr "Modèl yo dezaktive"
+
+msgid "The template is no longer available"
+msgstr "Modèl la pa disponib ankò"
+
+msgid "No free name for this template"
+msgstr "Pa gen yon non ki lib pou modèl sa a"
+
 msgid "Format"
 msgstr "Fòma"
+
+msgid "Archive name"
+msgstr "Non achiv la"
+
+msgid "Enter a filename."
+msgstr "Antre yon non fichye."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Kòmand rar la nesesè pou kreye achiv RAR."
+
+msgid "An item with this name already exists."
+msgstr "Yon atik ki gen menm non sa a deja egziste."
+
+msgid "Compress"
+msgstr "Konprese"
+
+msgid "Creation cancelled."
+msgstr "Kreyasyon anile."
+
+msgid "The selected items must share a folder"
+msgstr "Eleman chwazi yo dwe nan menm dosye a"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "{tool} obligatwa pou kreye achiv sa a."
+
+msgid "Show in Files"
+msgstr "Montre nan Fichye"
+
+msgid "Move to Trash"
+msgstr "Deplase nan Pòtpèrètch la"
 
 msgid "Unmount"
 msgstr "Demonte"
@@ -223,11 +361,24 @@ msgstr "Ejekte"
 msgid "Properties"
 msgstr "Pwopriyete"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volim"
+
+msgid "DVD Drive"
+msgstr "Lektè DVD"
+
+msgid "No readable disc"
+msgstr "Pa gen okenn disk lisib"
+
 msgid "Could not open GNOME Disks."
 msgstr "Pa t kapab ouvri GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Driv la chanje oswa li pa disponib ankò."
+
+msgid "Could not unmount the volume."
+msgstr "Pa t kapab demonte volim nan."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -236,8 +387,28 @@ msgstr "Driv sa a pataje pouvwa ak lòt driv. Demonte volim li yo separeman."
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Ou pa ka retire kondwi sa a. Dekonekte volim li yo separeman."
 
-msgid "Could not unmount the volume."
-msgstr "Pa t kapab demonte volim nan."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: ekstraksyon bezwen yon fichye achiv."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: pa gen yon dosye pou ekstrè ladan l."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Ekstraksyon {label} kanpe."
+
+msgid "Moving to trash"
+msgstr "Ap deplase nan poubèl la"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: pa gen anyen pou ekri."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: pa ka demare yon pwosesis pou ekri l."
 
 msgid "Open With"
 msgstr "Ouvri ak"
@@ -245,8 +416,127 @@ msgstr "Ouvri ak"
 msgid "No application is registered for this file."
 msgstr "Pa gen okenn aplikasyon ki anrejistre pou fichye sa a."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Louvri ak {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Pa ka louvri ak {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Dosye san non"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: kòlaj la bezwen yon dosye sou disk la."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: se pa yon fichye sou disk la."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: pa ka kopye yon dosye nan tèt li."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: deja nan dosye sa a."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: pa ka deplase yon dosye nan tèt li."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: pa ka sèvi kòm yon non."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: deja ajou."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: pa t kòle."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Kòlaj {items} nan {place} anile."
+
+msgid "Operation cancelled"
+msgstr "Operasyon anile"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Pa ka deplase nan Trash; atik la rete kote l: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Pa ka demare yon travayè pou operasyon sa a."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} kanpe"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} deplase nan poubèl la"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} efase"
+
 msgid "Nothing to paste."
 msgstr "Pa gen anyen pou kole."
+
+msgid "Multiple folders"
+msgstr "Plizyè dosye"
+
+msgid "Missing destination directory"
+msgstr "Dosye destinasyon an manke"
+
+msgid "Missing temporary file"
+msgstr "Fichye tanporè a manke"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Fichye deplase a sere nan {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: orijin ak destinasyon se menm bagay"
+
+msgid "Could not safely back up the existing file"
+msgstr "Pa t ka fè yon kopi sekirite sou fichye ki la a"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "yon fichye ki rele {name} deja egziste."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: se pa yon fichye sou disk la."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: se pa yon dosye sou disk la."
+
+msgid "Folder name:"
+msgstr "Non dosye:"
+
+msgid "New Folder"
+msgstr "Nouvo dosye"
+
+msgid "New name:"
+msgstr "Nouvo non:"
+
+msgid "Rename"
+msgstr "Chanje non"
+
+msgid "Name for the shortcut:"
+msgstr "Non pou rakoursi a:"
+
+msgid "Rename Bookmark"
+msgstr "Chanje non makè a"
 
 msgid "A name is needed."
 msgstr "Yon non nesesè."
@@ -256,14 +546,63 @@ msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} atik"
 
+msgid "Applications"
+msgstr "Aplikasyon"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} okte lib"
+
+msgid "Move Up"
+msgstr "Deplase Anlè"
+
+msgid "Move Down"
+msgstr "Deplase Anba"
+
 msgid "Reconnect…"
 msgstr "Rekonekte…"
+
+msgid "Do Not Connect at Login"
+msgstr "Pa konekte nan ouvèti sesyon an"
+
+msgid "Connect at Login"
+msgstr "Konekte nan ouvèti sesyon an"
 
 msgid "File name"
 msgstr "Non fichye"
 
+msgid "Open Files"
+msgstr "Louvri fichye"
+
+msgid "Select Folder"
+msgstr "Chwazi dossye"
+
+msgid "Save Files"
+msgstr "Sove fichye"
+
+msgid "UFlinux Files"
+msgstr "UFlinux Files"
+
 msgid "_Cancel"
 msgstr "_Anile"
+
+msgid "_Open"
+msgstr "_Louvri"
+
+msgid "_Select"
+msgstr "_Chwazi"
+
+msgid "_Save"
+msgstr "_Sove"
+
+msgid "Back (Alt+Left)"
+msgstr "Retounen (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Avan (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Chanje Bò Kote (F9)"
 
 msgid "Folder location"
 msgstr "Kote dosye a"
@@ -271,8 +610,52 @@ msgstr "Kote dosye a"
 msgid "Search this folder"
 msgstr "Chèche nan dosye sa a"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Dossye paran (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Chèche (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Vi gril"
+
+msgid "List View"
+msgstr "Vi lis"
+
+msgid "Sort by Name"
+msgstr "Triye pa non"
+
+msgid "Sort by Size"
+msgstr "Triye pa gwosè"
+
+msgid "Sort by Type"
+msgstr "Triye pa tip"
+
+msgid "Sort by Date"
+msgstr "Triye pa dat"
+
+msgid "Automatic Preview"
+msgstr "Avant-premi otomatik"
+
+msgid "Show Hidden Files"
+msgstr "Montre fichye kache yo"
+
+msgid "Refresh"
+msgstr "Mete ajou"
+
 msgid "View and Sort"
 msgstr "Vizyalize epi triye"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Nouvo dossye (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Dosye Pè"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Sere {count} fichye nan dosye aktyèl la"
 
 msgid "File _name"
 msgstr "_Non fichye _"
@@ -295,11 +678,20 @@ msgstr "Kreye"
 msgid "Could not create the folder"
 msgstr "Pa t kapab kreye dosye a"
 
+msgid "Replace existing file?"
+msgstr "Ranplase fichye ki egziste a?"
+
+msgid "A file with this name already exists."
+msgstr "Yon fichye ki gen non sa a deja egziste."
+
 msgid "Replace"
 msgstr "Ranplase"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Antre yon chemen absoli oswa yon URI fichye lokal"
+
+msgid "Open Folder"
+msgstr "Louvri Dosye"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Chwazi yon dosye lokal oswa yon kondwi konekte"
@@ -310,8 +702,62 @@ msgstr "Chajman…"
 msgid "Folder unavailable"
 msgstr "Dosye a pa disponib"
 
+msgid "No matching files"
+msgstr "Pa gen fichye ki koresponn"
+
+msgid "No available items"
+msgstr "Pa gen atik ki disponib"
+
+msgid "No files here"
+msgstr "Pa gen fichye isit la"
+
+msgid "Bookmark This Folder"
+msgstr "Mete dosye sa a nan makè yo"
+
+msgid "Remove Bookmark"
+msgstr "Retire mak paj"
+
+msgid "Extract to Folder"
+msgstr "Ekstrè nan yon dosye"
+
 msgid "Open in Terminal"
 msgstr "Ouvri nan Terminal"
+
+msgid "Empty Trash…"
+msgstr "Vide Kachèt…"
+
+msgid "Restore"
+msgstr "Retabli"
+
+msgid "Open in New Tab"
+msgstr "Ouvri nan yon nouvo anje"
+
+msgid "Open in Other Pane"
+msgstr "Ouvri nan lòt panèl la"
+
+msgid "Copy to Other Pane"
+msgstr "Kopi nan lòt panèl la"
+
+msgid "Move to Other Pane"
+msgstr "Deplase nan lòt panèl la"
+
+msgid "More Actions"
+msgstr "Plis aksyon"
+
+msgid "(empty file)"
+msgstr "(fichye vid)"
+
+msgid "(cannot be shown)"
+msgstr "(pa ka montre)"
+
+msgid "Size"
+msgstr "Gwosè"
+
+msgid "Date modified"
+msgstr "Dat modifikasyon"
+
+msgid "Permissions"
+msgstr "Pèmisyon"
 
 msgid "No visible items"
 msgstr "Pa gen atik vizib"
@@ -319,11 +765,42 @@ msgstr "Pa gen atik vizib"
 msgid "Preview"
 msgstr "Avan-premye gade"
 
+msgid "Next File"
+msgstr "Pwochen fichye"
+
+msgid "Previous File"
+msgstr "Fichye anvan"
+
+msgid "Open With…"
+msgstr "Ouvri ak…"
+
+msgid "Expand Preview"
+msgstr "Elaji apèsi an"
+
+msgid "Close Preview"
+msgstr "Fèmen apèsi an"
+
+msgid "Select a file to preview"
+msgstr "Chwazi yon fichye pou wè apèsi l"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} fichye seleksyone · {size} nan fichye"
+
 msgid "Contents"
 msgstr "Kontni"
 
 msgid "Reading…"
 msgstr "Lekti…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Kote orijinal la: {path}\n"
+"Efase: {date}"
 
 msgid "Play preview"
 msgstr "Avan-premye jwèt"
@@ -331,20 +808,35 @@ msgstr "Avan-premye jwèt"
 msgid "This media cannot be played here."
 msgstr "Yo pa ka jwe medya sa a isit la."
 
+msgid "Size unknown"
+msgstr "Gwosè enkoni"
+
+msgid "Link Target"
+msgstr "Sib lyen an"
+
 msgid "Copy Location"
 msgstr "Kopye Kote"
 
 msgid "Open Parent Folder"
 msgstr "Ouvri Dosye Pè"
 
-msgid "Permissions"
-msgstr "Pèmisyon"
-
 msgid "Nothing could be read"
 msgstr "Yo pa t kapab li anyen"
 
+msgid "The search answer is not one this program can read."
+msgstr "Repons rechèch la pa yon bagay pwogram nan ka li."
+
 msgid "Search files and apps"
 msgstr "Chèche fichye ak aplikasyon"
+
+msgid "Folder and Subfolders"
+msgstr "Dosye ak soudosye"
+
+msgid "Home"
+msgstr "Akèy"
+
+msgid "Everywhere"
+msgstr "Nenpòt kote"
 
 msgid "Where to look"
 msgstr "Kote pou chèche"
@@ -361,8 +853,29 @@ msgstr "Ap chèche…"
 msgid "That search is too long to send."
 msgstr "Rechèch sa a twò long pou l voye."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Endeksasyon {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Endeksasyon {what} — {done} sou {total} fini"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "N ap montre {shown} sou {total} rezilta"
+
 msgid "No matches"
 msgstr "Pa gen match"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} atik"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Rechèch pa disponib: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -423,6 +936,10 @@ msgstr "Vitès transfè"
 msgid "Measuring speed…"
 msgstr "Vitès mezi…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} soti nan {from} pou {to}"
+
 msgid "100% complete"
 msgstr "100% ckonplè"
 
@@ -460,6 +977,25 @@ msgstr "Pozé · {written} ekri"
 msgid "{written} so far"
 msgstr "{written} jiska kounye a"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "anviwon {count} segonn"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} atik"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "anviwon {count} èdtan"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "anviwon {count} jou"
+
 msgid "File Operations"
 msgstr "Operasyon Fichye"
 
@@ -469,14 +1005,69 @@ msgstr "Poz Tout"
 msgid "Cancel All"
 msgstr "Anile Tout"
 
+msgid "In progress"
+msgstr "An kou"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Operasyon fichye ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "Repran tout"
+
 msgid "Show transfer details"
 msgstr "Montre detay transfè"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Retabli {rows} soti nan poubèl la"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Retabli {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Retire {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Gade nan {folder} pou fichye ki pa retabli."
 
 msgid "Undoing stopped"
 msgstr "Retwouve te sispann"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "ranplase {name}, ansyen kontni li a disparèt."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "ranplase {name}, e pa t ka kenbe l."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Pa ka retabli {name} ({error}). Orijinal la sere nan {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} nan {shown} atik yo chwazi"
+
 msgid "Empty folder"
 msgstr "Dosye vid"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Pa gen rezilta ki koresponn. Efase rechèch la pou montre tout atik yo."
+
+msgid "Clear Search"
+msgstr "Efase rechèch la"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Pa t kapab chaje kote sa a. Peze F5 pou eseye ankò."
+
+msgid "Retry"
+msgstr "Eseye ankò"
 
 msgid "Columns"
 msgstr "Kolòn"
@@ -484,14 +1075,19 @@ msgstr "Kolòn"
 msgid "Restore Selected"
 msgstr "Restawre Seleksyone"
 
-msgid "Empty Trash…"
-msgstr "Vide Kachèt…"
-
 msgid "Main Menu"
 msgstr "Meni Prensipal"
 
 msgid "Could not start loading this collection."
 msgstr "Pa t kapab kòmanse chaje koleksyon sa a."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: pa ka demare yon lektè."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: chanjman isit yo p ap parèt jiskaske yo rechaje dosye sa a."
 
 msgid "Trash is empty"
 msgstr "Kachèt la vid"
@@ -506,14 +1102,18 @@ msgstr "Poko gen anyen ki make ak zetwal"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} pa disponib"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Pa t kapab chaje kote sa a. Peze F5 pou eseye ankò."
+msgid "Enter Administrator Mode"
+msgstr "Antre nan Mòd Administratè"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Restawre atik sa a soti nan Kachèt la anvan ou ouvri l."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Chanje Bò Kote (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Pa ka louvri {name}: {error}"
+
+msgid "Dismiss"
+msgstr "Fèmen"
 
 msgid "Show All Tabs"
 msgstr "Montre Tout Tab yo"
@@ -539,9 +1139,11 @@ msgstr "Adrès"
 msgid "Filter names in this folder"
 msgstr "Filtre non nan dosye sa a"
 
-msgid "No matches. Clear the search to show all items."
-msgstr ""
-"Pa gen rezilta ki koresponn. Efase rechèch la pou montre tout atik yo."
+msgid "New Tab"
+msgstr "Nouvo Onglè"
+
+msgid "Split View"
+msgstr "Vi an de"
 
 msgid "Keyboard Shortcuts"
 msgstr "Kout chemen klavye"
@@ -552,29 +1154,20 @@ msgstr "Anile"
 msgid "Sidebar"
 msgstr "Bò kote"
 
-msgid "Automatic Preview"
-msgstr "Avant-premi otomatik"
-
-msgid "New Folder"
-msgstr "Nouvo dosye"
-
 msgid "Show hidden files"
 msgstr "Montre fichye kache"
 
-msgid "Picture previews"
-msgstr "Avant-premi imaj"
+msgid "Show file extensions"
+msgstr "Montre ekstansyon fichye yo"
+
+msgid "File previews"
+msgstr "Apèsi fichye yo"
 
 msgid "New window"
 msgstr "Nouvo fenèt"
 
-msgid "Size"
-msgstr "Gwosè"
-
 msgid "Type"
 msgstr "Kalite"
-
-msgid "Date modified"
-msgstr "Dat modifikasyon"
 
 msgid "Reverse order"
 msgstr "Lòd envès"
@@ -585,8 +1178,9 @@ msgstr "Vizyalizasyon"
 msgid "Sort By"
 msgstr "Triye pa"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Pa ka louvri yon koneksyon rezo: {error}"
 
 msgid "Drive ejected."
 msgstr "Driv la retire."
@@ -594,17 +1188,11 @@ msgstr "Driv la retire."
 msgid "Drive operation failed."
 msgstr "Operasyon driv la echwe."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Volim monte"
 
 msgid "Volume safe to remove"
 msgstr "Volim an sekirite pou retire"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Dekonekte pataje ki ekspire a anvan ou re-konekte."
@@ -612,11 +1200,11 @@ msgstr "Dekonekte pataje ki ekspire a anvan ou re-konekte."
 msgid "Could not save the login preference. Try again shortly."
 msgstr "Pa t kapab sove preferans koneksyon an. Eseye ankò byento."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Sèlman fichye lokal ak pataj monte yo ka lage."
+msgid "Could not create link."
+msgstr "Pa t kapab kreye lyen an."
 
-msgid "Could not read the dropped files."
-msgstr "Pa t kapab li fichye yo ki te lage yo."
+msgid "Restoring from Trash"
+msgstr "Retabli soti nan Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -625,6 +1213,12 @@ msgstr "Bookmark la retire pou {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Ajoute nan bookmark pou {name}"
+
+msgid "Bookmark renamed"
+msgstr "Mak paj chanje non"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Makè sa a pa nan bò kote a ankò"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -637,8 +1231,9 @@ msgstr "Atik sa yo pa ka retabli nan Kòd Fatra a."
 msgid "Delete Permanently"
 msgstr "Efase Pèmananman"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Kòmand rar la nesesè pou kreye achiv RAR."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Pa ka kopye fichye yo: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Dosye sa a pa disponib."
@@ -649,14 +1244,171 @@ msgstr "Pa t kapab ouvri Terminal la."
 msgid "Send via Bluetooth…"
 msgstr "Voye atravè Bluetooth…"
 
+msgid "New Document"
+msgstr "Nouvo dokimant"
+
 msgid "Parent folders"
 msgstr "Dosye paran"
 
-msgid "Dismiss"
-msgstr "Fèmen"
+msgid "Administrator Mode"
+msgstr "Mòd Administratè"
+
+msgid "Exit"
+msgstr "Soti"
+
+msgid "Exit Administrator Mode"
+msgstr "Soti nan Mòd Administratè"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Otantifikasyon administratè a te anile oswa li echwe."
+
+msgid "Absolute path"
+msgstr "Chemen absoli"
+
+msgid "Reload"
+msgstr "Rechaje"
+
+msgid "New File"
+msgstr "Nouvo Fichye"
+
+msgid "Copy To…"
+msgstr "Kopi nan…"
+
+msgid "Move To…"
+msgstr "Deplase nan…"
+
+msgid "Save"
+msgstr "Sove"
+
+msgid "Save or cancel the current edit first."
+msgstr "Sove oswa anile edisyon aktyèl la an premye."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Mòd Administratè sipòte sèlman dosye lokal yo."
+
+msgid "Working…"
+msgstr "Ap travay…"
+
+msgid "Could not complete the operation"
+msgstr "Pa t kapab konplete operasyon an"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Koneksyon administratè a fèmen. Soti epi eseye ankò."
+
+msgid "Select a file or folder first."
+msgstr "Chwazi yon fichye oswa yon dosye an premye."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Efase {path} ak tout kontni li yo pou tout tan?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Antre chemen destinasyon konplè a, ansanm ak nouvo non an."
+
+msgid "Invalid name or path"
+msgstr "Non oswa chemen ki pa valab"
+
+msgid "This folder is read-only."
+msgstr "Dòsyè sa a sèlman pou li."
+
+msgid "Open Desktop in Files"
+msgstr "Ouvri Biwo a nan Fichye"
+
+msgid "Change Wallpaper"
+msgstr "Chanje Papye Miro"
+
+msgid "Display Settings"
+msgstr "Paramèt Ekran"
+
+msgid "Delete"
+msgstr "Efase"
+
+msgid "Copy"
+msgstr "Kopiye"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Sèlman fichye lokal ak pataj monte yo ka lage."
+
+msgid "Could not read the dropped files."
+msgstr "Pa t kapab li fichye yo ki te lage yo."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Yon dòsyè pa ka lage nan tèt li."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Sib lyen an pa disponib oswa li pa valab."
+
+msgid "New Shortcut"
+msgstr "Nouvo kout chemen"
+
+msgid "File, folder or web address"
+msgstr "Fichye, dosye oswa adrès wèb"
+
+msgid "Destination folder"
+msgstr "Dossier destinasyon"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Dossier Desktop la pa disponib."
+
+msgid "New Shortcut…"
+msgstr "Nouvo kout chemen…"
+
+msgid "Paste as Link"
+msgstr "Kolè kòm lyen"
+
+msgid "Open Target Location"
+msgstr "Ouvri Kote Sib la"
+
+msgid "Create Symbolic Link"
+msgstr "Kreye Lyen Simbolik"
+
+msgid "Create Desktop Shortcut"
+msgstr "Kreye Kouti Desktop"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Nouvo tab (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Tab ki make kòm pè"
+
+msgid "Tabs and panes"
+msgstr "Tab ak Panèl"
+
+msgid "Next tab"
+msgstr "Onglè swivan"
+
+msgid "Previous tab"
+msgstr "Onglè anvan"
+
+msgid "Grid"
+msgstr "Griy"
+
+msgid "List"
+msgstr "Lis"
+
+msgid "Restore Closed Tab"
+msgstr "Retabli anje ki te fèmen"
+
+msgid "Move Tab to New Window"
+msgstr "Deplase anje nan nouvo fenèt"
+
+msgid "Close Other Tabs"
+msgstr "Fèmen Lòt Tab yo"
+
+msgid "Close Tab"
+msgstr "Fèmen Onglè"
+
+msgid "Icon size"
+msgstr "Gwosè ikon yo"
+
+msgid "Zoom out"
+msgstr "Redui"
+
+msgid "Zoom in"
+msgstr "Agrandi"
+
+msgid "Reset zoom"
+msgstr "Reyajiste gwosè a"
 
 msgid "File Manager"
 msgstr "Manadjè fichye"
@@ -685,11 +1437,8 @@ msgstr "Dekonekte yon pataje rezo ki jere"
 msgid "Disconnect a managed network share."
 msgstr "Dekonekte yon pataje rezo ki jere."
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Otantifye pou jere fichye pwoteje nan tab sa a."
 
 msgid "Safely unmount a local volume"
 msgstr "Demonte yon volim lokal an sekirite"
@@ -697,211 +1446,5 @@ msgstr "Demonte yon volim lokal an sekirite"
 msgid "Safely unmount a local volume."
 msgstr "Demonte yon volim lokal an sekirite."
 
-
-msgid "Rename"
-msgstr "Chanje non"
-
-msgid "Save"
-msgstr "Sove"
-
-msgid "Enter Administrator Mode"
-msgstr "Antre nan Mòd Administratè"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Volim"
-
-msgid "Administrator Mode"
-msgstr "Mòd Administratè"
-
-msgid "Exit"
-msgstr "Soti"
-
-msgid "Exit Administrator Mode"
-msgstr "Soti nan Mòd Administratè"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "Otantifikasyon administratè a te anile oswa li echwe."
-
-msgid "Absolute path"
-msgstr "Chemen absoli"
-
-msgid "Parent Folder"
-msgstr "Dosye Pè"
-
-msgid "Reload"
-msgstr "Rechaje"
-
-msgid "New File"
-msgstr "Nouvo Fichye"
-
-msgid "Copy To…"
-msgstr "Kopi nan…"
-
-msgid "Move To…"
-msgstr "Deplase nan…"
-
-msgid "Save or cancel the current edit first."
-msgstr "Sove oswa anile edisyon aktyèl la an premye."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Mòd Administratè sipòte sèlman dosye lokal yo."
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Otantifye pou jere fichye pwoteje nan tab sa a."
-
-msgid "Working…"
-msgstr "Ap travay…"
-
-msgid "Could not complete the operation"
-msgstr "Pa t kapab konplete operasyon an"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "Koneksyon administratè a fèmen. Soti epi eseye ankò."
-
-msgid "Select a file or folder first."
-msgstr "Chwazi yon fichye oswa yon dosye an premye."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "Efase {path} ak tout kontni li yo pou tout tan?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Antre chemen destinasyon konplè a, ansanm ak nouvo non an."
-
-msgid "Invalid name or path"
-msgstr "Non oswa chemen ki pa valab"
-
-msgid "Paired tab"
-msgstr "Tab ki make kòm pè"
-
-
-msgid "Link Target"
-msgstr "Sib lyen an"
-
-msgid "Destination folder"
-msgstr "Dossier destinasyon"
-
-msgid "New Shortcut"
-msgstr "Nouvo kout chemen"
-
-msgid "Open Target Location"
-msgstr "Ouvri Kote Sib la"
-
-msgid "Paste as Link"
-msgstr "Kolè kòm lyen"
-
-msgid "New Shortcut…"
-msgstr "Nouvo kout chemen…"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Dossier Desktop la pa disponib."
-
-msgid "Create Symbolic Link"
-msgstr "Kreye Lyen Simbolik"
-
-msgid "Could not create link."
-msgstr "Pa t kapab kreye lyen an."
-
-msgid "File, folder or web address"
-msgstr "Fichye, dosye oswa adrès wèb"
-
-msgid "Create Desktop Shortcut"
-msgstr "Kreye Kouti Desktop"
-
-msgid "The link target is unavailable or invalid."
-msgstr "Sib lyen an pa disponib oswa li pa valab."
-
-msgid "Show file extensions"
-msgstr "Montre ekstansyon fichye yo"
-
-msgid "File previews"
-msgstr "Apèsi fichye yo"
-
-msgid "Icon size"
-msgstr "Gwosè ikon yo"
-
-msgid "Zoom out"
-msgstr "Redui"
-
-msgid "Zoom in"
-msgstr "Agrandi"
-
-msgid "Reset zoom"
-msgstr "Reyajiste gwosè a"
-
-msgid "Open"
-msgstr "Ouvri"
-
-msgid "Open With…"
-msgstr "Ouvri ak…"
-
-msgid "(empty file)"
-msgstr "(fichye vid)"
-
-msgid "(cannot be shown)"
-msgstr "(pa ka montre)"
-
-msgid "Next File"
-msgstr "Pwochen fichye"
-
-msgid "Previous File"
-msgstr "Fichye anvan"
-
-msgid "Expand Preview"
-msgstr "Elaji apèsi an"
-
-msgid "Close Preview"
-msgstr "Fèmen apèsi an"
-
-msgid "Select a file to preview"
-msgstr "Chwazi yon fichye pou wè apèsi l"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} fichye seleksyone · {size} nan fichye"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Kote orijinal la: {path}\n"
-"Efase: {date}"
-
-msgid "Applications could not be loaded"
-msgstr "Pa t kapab chaje aplikasyon yo"
-
-msgid "Applications"
-msgstr "Aplikasyon"
-
-msgid "Application unavailable"
-msgstr "Aplikasyon an pa disponib"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store pa disponib"
-
-msgid "Show in UFlinux Store"
-msgstr "Montre nan UFlinux Store"
-
-msgid "Show in Files"
-msgstr "Montre nan Fichye"
-
-msgid "Move to Trash"
-msgstr "Deplase nan Pòtpèrètch la"
-
-msgid "This folder is read-only."
-msgstr "Dòsyè sa a sèlman pou li."
-
-msgid "Open Desktop in Files"
-msgstr "Ouvri Biwo a nan Fichye"
-
-msgid "Change Wallpaper"
-msgstr "Chanje Papye Miro"
-
-msgid "Display Settings"
-msgstr "Paramèt Ekran"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Yon dòsyè pa ka lage nan tèt li."
+#~ msgid "Picture previews"
+#~ msgstr "Avant-premi imaj"

@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after ପାଇଁ ସେକେଣ୍ଡ ସଂଖ୍ୟା ଦରକାର"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} ଏକ ସଂଖ୍ୟା ନୁହେଁ"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "ଅଜଣା ବିକଳ୍ପ {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,18 +51,23 @@ msgstr ""
 "uflinux-files — ଫାଇଲ୍, ଆର୍କାଇଭ୍ ଏବଂ ନେଟୱାର୍କ ଶେୟାର୍ ବ୍ରାଉଜ୍ କରନ୍ତୁ\n"
 "\n"
 "ବ୍ୟବହାର:\n"
-"  uflinux-files [PATH|URL ...]          ଏକ ୱିଣ୍ଡୋ ଖୋଲନ୍ତୁ, ପ୍ରତ୍ୟେକ ସ୍ଥାନ ପାଇଁ ଏକ ଟ୍ୟାବ୍\n"
+"  uflinux-files [PATH|URL ...]          ଏକ ୱିଣ୍ଡୋ ଖୋଲନ୍ତୁ, ପ୍ରତ୍ୟେକ ସ୍ଥାନ ପାଇଁ ଏକ "
+"ଟ୍ୟାବ୍\n"
 "  uflinux-files --sweep-mounts          ମୃତ ମାଉଣ୍ଟ ଏବଂ ଅବଶିଷ୍ଟ ଫାଇଲ୍ ସଫା କରନ୍ତୁ\n"
-"  uflinux-files --connect-at-login      ଲଗଇନ୍ ସମୟରେ connect ଚିହ୍ନିତ ଶେୟାର୍ଗୁଡ଼ିକୁ ମାଉଣ୍ଟ କରନ୍ତୁ\n"
+"  uflinux-files --connect-at-login      ଲଗଇନ୍ ସମୟରେ connect ଚିହ୍ନିତ ଶେୟାର୍ଗୁଡ଼ିକୁ "
+"ମାଉଣ୍ଟ କରନ୍ତୁ\n"
 "  uflinux-files --desktop-icons         ଡେସ୍କଟପ୍ ଆଙ୍କ, ଯଦି କୌଣସି ଶେଲ୍ ଏହା ଆଙ୍କୁନାହିଁ\n"
 "  uflinux-files --version\n"
 "\n"
 "--sweep-mounts ପାଇଁ ବିକଳ୍ପଗୁଡ଼ିକ:\n"
-"  --idle-after SECONDS   ଅତି କମରେ ଏତେ ସମୟ ଧରି ବ୍ୟବହୃତ ନ ହୋଇଥିବା ଶେୟାରଗୁଡ଼ିକୁ ମଧ୍ୟ ଡିଟାଚ୍ କର\n"
-"  --json                 ଯାହା କରାଯାଇଥିଲା ତାହାକୁ ଗୋଟିଏ JSON ଅବଜେକ୍ଟ ଭାବରେ ରିପୋର୍ଟ କର\n"
+"  --idle-after SECONDS   ଅତି କମରେ ଏତେ ସମୟ ଧରି ବ୍ୟବହୃତ ନ ହୋଇଥିବା ଶେୟାରଗୁଡ଼ିକୁ ମଧ୍ୟ ଡିଟାଚ୍ "
+"କର\n"
+"  --json                 ଯାହା କରାଯାଇଥିଲା ତାହାକୁ ଗୋଟିଏ JSON ଅବଜେକ୍ଟ ଭାବରେ ରିପୋର୍ଟ "
+"କର\n"
 "\n"
 "--connect-at-login ପାଇଁ ବିକଳ୍ପଗୁଡ଼ିକ:\n"
-"  --json                 ଯାହା ପ୍ରୟାସ କରାଯାଇଥିଲା ତାହାକୁ ଗୋଟିଏ JSON ଅବଜେକ୍ଟ ଭାବରେ ରିପୋର୍ଟ କରନ୍ତୁ\n"
+"  --json                 ଯାହା ପ୍ରୟାସ କରାଯାଇଥିଲା ତାହାକୁ ଗୋଟିଏ JSON ଅବଜେକ୍ଟ ଭାବରେ "
+"ରିପୋର୍ଟ କରନ୍ତୁ\n"
 "\n"
 "ଅନ୍ୟାନ୍ୟ ବିକଳ୍ପ:\n"
 "  --new-window           ଖୋଲା ଥିବା ୱିଣ୍ଡୋକୁ ଫୋକସ୍ କରିବା ପରିବର୍ତ୍ତେ ନୂଆ ୱିଣ୍ଡୋ ଖୋଲନ୍ତୁ\n"
@@ -65,8 +81,8 @@ msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
-"ଡେସ୍କଟପ୍ ପ୍ରମାଣୀକରଣ ଏଜେଣ୍ଟ ଉପଲବ୍ଧ ନାହିଁ। UFlinux ଡେସ୍କଟପ୍ ଚାଲୁଥିବା ନିଶ୍ଚିତ "
-"କରନ୍ତୁ ଏବଂ ପୁନର୍ବାର ପ୍ରୟାସ କରନ୍ତୁ।"
+"ଡେସ୍କଟପ୍ ପ୍ରମାଣୀକରଣ ଏଜେଣ୍ଟ ଉପଲବ୍ଧ ନାହିଁ। UFlinux ଡେସ୍କଟପ୍ ଚାଲୁଥିବା ନିଶ୍ଚିତ କରନ୍ତୁ ଏବଂ ପୁନର୍ବାର "
+"ପ୍ରୟାସ କରନ୍ତୁ।"
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "ଅନ୍ୟ ଏକ ନେଟୱାର୍କ କାର୍ଯ୍ୟ ଚାଲିଛି। ଅଳ୍ପ ସମୟ ପରେ ପୁନର୍ବାର ପ୍ରୟାସ କରନ୍ତୁ।"
@@ -95,9 +111,7 @@ msgstr "{share} ପୂର୍ବରୁ ସଂଯୁକ୍ତ ହୋଇଥିଲ�
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
-"{share} ମାଉଣ୍ଟ ହୋଇଛି କିନ୍ତୁ ସେଠାରେ କିଛି ଉତ୍ତର ଦେଉନାହିଁ, ତେଣୁ ପ୍ରଥମେ ଏହାକୁ "
-"ସଫା କରନ୍ତୁ।"
+msgstr "{share} ମାଉଣ୍ଟ ହୋଇଛି କିନ୍ତୁ ସେଠାରେ କିଛି ଉତ୍ତର ଦେଉନାହିଁ, ତେଣୁ ପ୍ରଥମେ ଏହାକୁ ସଫା କରନ୍ତୁ।"
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
@@ -120,8 +134,7 @@ msgstr "{share} ଆଉ ତାଲିକାଭୁକ୍ତ ନାହିଁ।"
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
-"ସର୍ଭର ଫୋଲ୍ଡର ପଢ଼ିପାରୁନାହିଁ। ଠିକଣା, ଲଗଇନ୍ ଏବଂ ଅନୁମତିଗୁଡ଼ିକ ଯାଞ୍ଚ କରନ୍ତୁ।"
+msgstr "ସର୍ଭର ଫୋଲ୍ଡର ପଢ଼ିପାରୁନାହିଁ। ଠିକଣା, ଲଗଇନ୍ ଏବଂ ଅନୁମତିଗୁଡ଼ିକ ଯାଞ୍ଚ କରନ୍ତୁ।"
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
@@ -144,6 +157,33 @@ msgstr "ସମର୍ଥିତ ନୁହେଁ ଥିବା ପ୍ରମାଣୀ
 msgid "{share} is connected."
 msgstr "{share} ସଂଯୁକ୍ତ ଅଛ"
 
+msgid "Applications could not be loaded"
+msgstr "ଆପ୍ଲିକେସନ୍"
+
+msgid "Application unavailable"
+msgstr "ଆପ୍ଲିକେସନ୍ ଉପଲବ୍ଧ ନାହିଁ"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store ଉପଲବ୍ଧ ନୁହେଁ"
+
+msgid "Open"
+msgstr "ଖୋଲନ୍ତୁ"
+
+msgid "Show in UFlinux Store"
+msgstr "UFlinux Store ରେ ଦର୍ଶାନ୍ତୁ"
+
+msgid "The file clipboard is not valid text."
+msgstr "ଫାଇଲ୍ କ୍ଲିପବୋର୍ଡର ବିଷୟବସ୍ତୁ ବୈଧ ଟେକ୍ସଟ୍ ନୁହେଁ।"
+
+msgid "The clipboard has an unknown file operation."
+msgstr "କ୍ଲିପବୋର୍ଡରେ ଅଜଣା ଫାଇଲ୍ କାର୍ଯ୍ୟ ରହିଛି।"
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "କେବଳ ସ୍ଥାନୀୟ ଫାଇଲ ଏବଂ ମାଉଣ୍ଟ ହୋଇଥିବା ସେୟାରକୁ ଲଗାଯାଇପାରିବ"
+
+msgid "The file clipboard is too large"
+msgstr "ଫାଇଲ୍ କ୍ଲିପବୋର୍ଡର ବିଷୟବସ୍ତୁ ବହୁତ ବଡ଼"
+
 msgid "Could not read clipboard files."
 msgstr "କ୍ଲିପବୋର୍ଡ ଫାଇଲଗୁଡ଼ିକ ପଢ଼ିବା ସମ୍ଭବ ହୋଇନାହିଁ।"
 
@@ -152,6 +192,10 @@ msgstr "ରିଡର ଆରମ୍ଭ କରିପାରିବେ ନାହିଁ
 
 msgid "Read-only"
 msgstr "କେବଳ ପଠନୀୟ"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{total} ମଧ୍ୟରୁ {free} ଖାଲି"
 
 msgid "Format…"
 msgstr "ସଜ୍ଜିକରଣ ଶୈଳୀ…"
@@ -181,11 +225,60 @@ msgstr "ପୁନଃସଂଯୋଗ କ"
 msgid "Forget"
 msgstr "ଭୁଲିଯା"
 
+msgid "Already up to date"
+msgstr "ପୂର୍ବରୁ ଅଦ୍ୟତନ"
+
+msgid "Replace this folder?"
+msgstr "ଏହି ଫୋଲ୍ଡରକୁ ପ୍ରତିସ୍ଥାପନ କରିବେ?"
+
+msgid "Replace this file?"
+msgstr "ଏହି ଫାଇଲକୁ ପ୍ରତିସ୍ଥାପନ କରିବେ?"
+
+msgid "Replace it with:"
+msgstr "ଏହାଦ୍ୱାରା ପ୍ରତିସ୍ଥାପନ କରନ୍ତୁ:"
+
+msgid "The one already there:"
+msgstr "ବର୍ତ୍ତମାନ ଥିବାଟି:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "ବଳକା {count} ଟକର ଉପରେ ପ୍ରୟୋଗ କରନ୍ତୁ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "ବାତିଲ କରନ୍ତୁ"
+
+msgid "Skip"
+msgstr "ଛାଡନ୍ତୁ"
+
+msgid "_Rename"
+msgstr "_ନାମ ପରିବର୍ତ୍ତନ କରନ୍ତୁ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "_Replace"
+msgstr "_ପ୍ରତିସ୍ଥାପନ କରନ୍ତୁ"
+
+msgid "Overwrite if _newer"
+msgstr "_ଅଧିକ ନୂଆ ହେଲେ ଲେଖନ୍ତୁ"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
-"ଆପଣ ଯେଉଁ ଫାଇଲଟି କପି କରୁଛନ୍ତି ସେଟି ନୂଆ ହେଲେ ହିଁ ଫୋଲ୍ଡରରେ ଥିବା ଫାଇଲକୁ "
-"ପ୍ରତିସ୍ଥାପନ କରନ୍ତୁ।"
+msgstr "ଆପଣ ଯେଉଁ ଫାଇଲଟି କପି କରୁଛନ୍ତି ସେଟି ନୂଆ ହେଲେ ହିଁ ଫୋଲ୍ଡରରେ ଥିବା ଫାଇଲକୁ ପ୍ରତିସ୍ଥାପନ କରନ୍ତୁ।"
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "{items} ଥିବା ଫୋଲଡର"
+
+msgid "A folder"
+msgstr "ଗୋଟିଏ ଫୋଲ୍ଡର"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, {when} ପରିବର୍ତ୍ତିତ"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{place} ରେ “{name}” ନାମକ {kind} ପୂର୍ବରୁ ଅଛି।"
 
 msgid "Server type"
 msgstr "ସର୍ଭର ପ୍ରକାର"
@@ -199,10 +292,6 @@ msgstr "ସୁରକ୍ଷିତ ସଂଯୋଗ"
 
 msgid "Remember this password"
 msgstr "ଏହି ପାସୱାର୍ଡ ମନେ ରଖନ୍ତୁ"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "ବାତିଲ କରନ୍ତୁ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -221,8 +310,52 @@ msgstr "ସଂଯୋଗ ହେଉଛି…"
 msgid "The connection worker stopped. Try again."
 msgstr "ସଂ"
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: ମାଉଣ୍ଟ ଆରମ୍ଭ ହୋଇପାରିଲା ନାହିଁ"
+
+msgid "Templates is disabled"
+msgstr "ଟେମ୍ପଲେଟ୍‌ଗୁଡ଼ିକ ନିଷ୍କ୍ରିୟ ଅଛି"
+
+msgid "The template is no longer available"
+msgstr "ଟେମ୍ପଲେଟ୍ ଆଉ ଉପଲବ୍ଧ ନାହିଁ"
+
+msgid "No free name for this template"
+msgstr "ଏହି ଟେମ୍ପଲେଟ୍ ପାଇଁ ଖାଲି ନାମ ନାହିଁ"
+
 msgid "Format"
 msgstr "ଫର୍ମାଟ"
+
+msgid "Archive name"
+msgstr "ଅଭିଲେଖ ନାମ"
+
+msgid "Enter a filename."
+msgstr "ଫାଇଲ୍ ନାମ ଲେଖନ୍ତୁ।"
+
+msgid "The rar command is required to create RAR archives."
+msgstr "RAR ଆର୍କାଇଭ୍ ସୃଷ୍ଟି କରିବା ପାଇଁ rar କମାଣ୍ଡ ଆବଶ୍ୟକ।"
+
+msgid "An item with this name already exists."
+msgstr "ଏହି ନାମର ଏକ ବସ୍ତୁ ପୂର୍ବରୁ ଅଛି।"
+
+msgid "Compress"
+msgstr "ସଙ୍କୁଚିତ କରନ୍ତୁ"
+
+msgid "Creation cancelled."
+msgstr "ସୃଷ୍ଟି ବାତିଲ ହେଲା।"
+
+msgid "The selected items must share a folder"
+msgstr "ବଛାଯାଇଥିବା ଆଇଟମଗୁଡ଼ିକ ଗୋଟିଏ ଫୋଲ୍ଡରରେ ରହିବା ଆବଶ୍ୟକ"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "ଏହି ସଂଗ୍ରହ ତିଆରି ପାଇଁ {tool} ଆବଶ୍ୟକ।"
+
+msgid "Show in Files"
+msgstr "ଫାଇଲଗୁଡ଼ିକରେ ଦର୍ଶାନ୍ତୁ"
+
+msgid "Move to Trash"
+msgstr "ଟ୍ରାଶକୁ ନେଇଯାନ୍ତୁ"
 
 msgid "Unmount"
 msgstr "ଆନମାଉଣ୍ଟ"
@@ -234,24 +367,54 @@ msgstr "ନିଷ୍କାସିତ କରନ୍ତୁ"
 msgid "Properties"
 msgstr "ଗୁଣଧର୍ମ"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} ଆୟତନ"
+
+msgid "DVD Drive"
+msgstr "DVD ଡ୍ରାଇଭ୍"
+
+msgid "No readable disc"
+msgstr "ପଢ଼ିହେବା ଭଳି ଡିସ୍କ ନାହିଁ"
+
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks ଖୋଲିପାରିଲି ନାହିଁ।"
 
 msgid "The drive changed or is no longer available."
 msgstr "ଡ୍ରାଇଭ୍ ପରିବର୍ତ୍ତିତ ହୋଇଛି କିମ୍ବା ଆଉ ଉପଲବ୍ଧ ନାହିଁ।"
 
-msgid ""
-"This drive shares power with other drives. Unmount its volumes separately."
-msgstr ""
-"ଏହି ଡ୍ରାଇଭ୍ ଅନ୍ୟ ଡ୍ରାଇଭଗୁଡ଼ିକ ସହିତ ପାୱାର ସେୟାର କରେ। ଏହାର ଭଲ୍ୟୁମଗୁଡ଼ିକୁ ଅଲଗ"
-
-msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
-"ଏହି ଡ୍ରାଇଭ୍ ବାହାର କରାଯାଇପାରିବ ନାହିଁ। ଏହାର ଭଲ୍ୟୁମଗୁଡ଼ିକୁ ଅଲଗା ଅଲଗା ଆନମାଉଣ୍ଟ "
-"କରନ୍ତୁ।"
-
 msgid "Could not unmount the volume."
 msgstr "ଭଲ୍ୟୁମ୍ ଆନମାଉଣ୍ଟ କରିପାରିଲି ନାହିଁ।"
+
+msgid ""
+"This drive shares power with other drives. Unmount its volumes separately."
+msgstr "ଏହି ଡ୍ରାଇଭ୍ ଅନ୍ୟ ଡ୍ରାଇଭଗୁଡ଼ିକ ସହିତ ପାୱାର ସେୟାର କରେ। ଏହାର ଭଲ୍ୟୁମଗୁଡ଼ିକୁ ଅଲଗ"
+
+msgid "This drive cannot be ejected. Unmount its volumes separately."
+msgstr "ଏହି ଡ୍ରାଇଭ୍ ବାହାର କରାଯାଇପାରିବ ନାହିଁ। ଏହାର ଭଲ୍ୟୁମଗୁଡ଼ିକୁ ଅଲଗା ଅଲଗା ଆନମାଉଣ୍ଟ କରନ୍ତୁ।"
+
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: ବାହାର କରିବା ପାଇଁ ସଂଗ୍ରହ ଫାଇଲ ଦରକାର।"
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: ବାହାର କରିବାର ଫୋଲଡର ନାହିଁ।"
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "{label} ବାହାର କରିବା ବନ୍ଦ ହେଲା।"
+
+msgid "Moving to trash"
+msgstr "ଟ୍ରାଶକୁ ନିଆଯାଉଛି"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: ଲେଖିବାକୁ କିଛି ନାହିଁ।"
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: ଲେଖିବା ପାଇଁ worker ଆରମ୍ଭ ହୋଇପାରିଲା ନାହିଁ।"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -260,8 +423,127 @@ msgstr "ଏହା ଦ୍ବାରା ଖୋଲନ୍ତୁ"
 msgid "No application is registered for this file."
 msgstr "ଏହି ଫାଇଲ ପାଇଁ କୌଣସି ଆବେଦନ ପଞ୍ଜୀକୃତ ନାହିଁ।"
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "{name} ଦ୍ୱାରା ଖୋଲନ୍ତୁ"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "{name} ଦ୍ୱାରା ଖୋଲାଯାଇପାରିଲା ନାହିଁ: {error}"
+
+msgid "Untitled folder"
+msgstr "ଶିରୋନାମବିହୀନ ଫୋଲ୍ଡର"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: ପେଷ୍ଟ ପାଇଁ ଡିସ୍କରେ ଫୋଲଡର ଦରକାର।"
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: ଡିସ୍କରେ ଥିବା ଫାଇଲ ନୁହେଁ।"
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: ଫୋଲଡରର ନକଲ ନିଜ ଭିତରେ ହୋଇପାରିବ ନାହିଁ।"
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: ପୂର୍ବରୁ ଏହି ଫୋଲଡରରେ ଅଛି।"
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: ଫୋଲଡର ନିଜ ଭିତରେ ସ୍ଥାନାନ୍ତର ହୋଇପାରିବ ନାହିଁ।"
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: ନାମ ଭାବେ ବ୍ୟବହାର ହୋଇପାରିବ ନାହିଁ।"
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: ପୂର୍ବରୁ ଅଦ୍ୟତନ।"
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: ପେଷ୍ଟ ହୋଇନାହିଁ।"
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "{items} ର {place} କୁ ପେଷ୍ଟ ବାତିଲ ହେଲା।"
+
+msgid "Operation cancelled"
+msgstr "କାର୍ଯ୍ୟ ବାତିଲ ହେଲା"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Trash କୁ ସ୍ଥାନାନ୍ତର ହୋଇପାରିଲା ନାହିଁ; ବସ୍ତୁ ସ୍ଥାନରେ ରହିଲା: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "ଏହି କାର୍ଯ୍ୟପାଇଁ ୱାର୍କାର ଆରମ୍ଭ ହୋଇପାରିଲା ନାହିଁ।"
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} ବନ୍ଦ ହେଲା"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} Trash କୁ ସ୍ଥାନାନ୍ତର"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} ମୁଛିଗଲା"
+
 msgid "Nothing to paste."
 msgstr "ପେଷ୍ଟ କରିବା ପାଇଁ କିଛ"
+
+msgid "Multiple folders"
+msgstr "ଅନେକ ଫୋଲ୍ଡର"
+
+msgid "Missing destination directory"
+msgstr "ଗନ୍ତବ୍ୟ ଫୋଲ୍ଡର ନାହିଁ"
+
+msgid "Missing temporary file"
+msgstr "ଅସ୍ଥାୟୀ ଫାଇଲ୍ ନାହିଁ"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. ସ୍ଥାନାନ୍ତରିତ ଫାଇଲ {place} ରେ ସଞ୍ଚିତ"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: ଉତ୍ସ ଓ ଗନ୍ତବ୍ୟ ସମାନ"
+
+msgid "Could not safely back up the existing file"
+msgstr "ବର୍ତ୍ତମାନ ଥିବା ଫାଇଲର ସୁରକ୍ଷିତ ବ୍ୟାକଅପ୍ ନିଆଯାଇପାରିଲା ନାହିଁ"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "{name} ନାମକ ଫାଇଲ ପୂର୍ବରୁ ଅଛି।"
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: ଡିସ୍କରେ ଥିବା ଫାଇଲ ନୁହେଁ।"
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: ଡିସ୍କରେ ଥିବା ଫୋଲଡର ନୁହେଁ।"
+
+msgid "Folder name:"
+msgstr "ଫୋଲ୍ଡର ନାମ:"
+
+msgid "New Folder"
+msgstr "ନୂତନ ଫୋଲ୍ଡର"
+
+msgid "New name:"
+msgstr "ନୂଆ ନାମ:"
+
+msgid "Rename"
+msgstr "ପୁନଃନାମିତ କରନ୍ତୁ"
+
+msgid "Name for the shortcut:"
+msgstr "ସର୍ଟକଟ୍ ପାଇଁ ନାମ:"
+
+msgid "Rename Bookmark"
+msgstr "ବୁକମାର୍କର ନାମ ପରିବର୍ତ୍ତନ କରନ୍ତୁ"
 
 msgid "A name is needed."
 msgstr "ଏକ ନାମ ଆବଶ୍ୟକ।"
@@ -272,14 +554,63 @@ msgid_plural "{count} items"
 msgstr[0] "{count} ଆଇଟମ୍"
 msgstr[1] "{count} ଆଇଟମ୍‌ଗୁଡ଼ିକ"
 
+msgid "Applications"
+msgstr "ପ୍ରୟୋଗ"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} ବାଇଟ୍ ଖାଲି"
+
+msgid "Move Up"
+msgstr "ଉପରକୁ ନିଅନ୍ତୁ"
+
+msgid "Move Down"
+msgstr "ତଳକୁ ନିଅନ୍ତୁ"
+
 msgid "Reconnect…"
 msgstr "ପୁନଃ ସଂଯୋଗ କର…"
+
+msgid "Do Not Connect at Login"
+msgstr "ଲଗଇନ ସମୟରେ ନ ଯୋଡ଼ନ୍ତୁ"
+
+msgid "Connect at Login"
+msgstr "ଲଗଇନ ସମୟରେ ଯୋଡ଼ନ୍ତୁ"
 
 msgid "File name"
 msgstr "ଫାଇଲ ନାମ"
 
+msgid "Open Files"
+msgstr "ଫାଇଲ ଖୋଲନ୍ତୁ"
+
+msgid "Select Folder"
+msgstr "ଫୋଲଡର ବାଛନ୍ତୁ"
+
+msgid "Save Files"
+msgstr "ଫାଇଲ ସଞ୍ଚୟ କରନ୍ତୁ"
+
+msgid "UFlinux Files"
+msgstr "UFlinux ଫାଇଲ"
+
 msgid "_Cancel"
 msgstr "ବାତିଲ (_C)"
+
+msgid "_Open"
+msgstr "_ଖୋଲନ୍ତୁ"
+
+msgid "_Select"
+msgstr "_ବାଛନ୍ତୁ"
+
+msgid "_Save"
+msgstr "_ସଞ୍ଚୟ କରନ୍ତୁ"
+
+msgid "Back (Alt+Left)"
+msgstr "ପଛକୁ (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "ଆଗକୁ (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "ସାଇଡବାର ଟଗଲ କରନ୍ତୁ (F9)"
 
 msgid "Folder location"
 msgstr "ଫୋଲ୍ଡର ସ୍ଥାନ"
@@ -287,8 +618,53 @@ msgstr "ଫୋଲ୍ଡର ସ୍ଥାନ"
 msgid "Search this folder"
 msgstr "ଏହି ଫୋଲ୍ଡରରେ ଅନୁସନ୍ଧାନ କରନ୍ତୁ"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "ମୂଳ ଫୋଲଡର (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "ଖୋଜ (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "ଗ୍ରିଡ ଦୃଶ୍ୟ"
+
+msgid "List View"
+msgstr "ତାଲିକା ଦୃଶ୍ୟ"
+
+msgid "Sort by Name"
+msgstr "ନାମ ଅନୁସାରେ ସଜାନ୍ତୁ"
+
+msgid "Sort by Size"
+msgstr "ଆକାର ଅନୁସାରେ ସଜାନ୍ତୁ"
+
+msgid "Sort by Type"
+msgstr "ପ୍ରକାର ଅନୁସାରେ ସଜାନ୍ତୁ"
+
+msgid "Sort by Date"
+msgstr "ତାରିଖ ଅନୁସାରେ ସଜାନ୍ତୁ"
+
+msgid "Automatic Preview"
+msgstr "ସ୍ୱୟଂଚାଳିତ ପ୍ରିଭ୍ୟୁ"
+
+msgid "Show Hidden Files"
+msgstr "ଲୁଚିଥିବା ଫାଇଲ ଦେଖାନ୍ତୁ"
+
+msgid "Refresh"
+msgstr "ତାଜା କରନ୍ତୁ"
+
 msgid "View and Sort"
 msgstr "ଦେଖନ୍ତୁ ଏବଂ ସଜାଡ଼ନ୍ତୁ"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "ନୂଆ ଫୋଲଡର (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "ମୂଳ ଫୋଲ୍ଡର"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "{count} ଫାଇଲ ବର୍ତ୍ତମାନ ଫୋଲଡରରେ ସଞ୍ଚୟ କରନ୍ତୁ"
+msgstr[1] "{count} ଫାଇଲଗୁଡ଼ିକୁ ବର୍ତ୍ତମାନ ଫୋଲଡରରେ ସଞ୍ଚୟ କରନ୍ତୁ"
 
 msgid "File _name"
 msgstr "ଫାଇଲ _name"
@@ -312,12 +688,21 @@ msgstr "ସୃଷ୍ଟି କରନ୍ତୁ"
 msgid "Could not create the folder"
 msgstr "ଫୋଲ୍ଡର ସୃଷ୍ଟି କରିବା ସମ୍ଭବ ହୋଇନାହିଁ"
 
+msgid "Replace existing file?"
+msgstr "ଥିବା ଫାଇଲ୍ ବଦଳାଇବେ କି?"
+
+msgid "A file with this name already exists."
+msgstr "ଏହି ନାମର ଏକ ଫାଇଲ ପୂର୍ବରୁ ଅଛି।"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "ବଦଳାନ୍ତୁ"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "ଏକ ଆବସୋଲ୍ୟୁଟ୍ ପାଥ କିମ୍"
+
+msgid "Open Folder"
+msgstr "ଫୋଲ୍ଡର ଖୋଲନ୍ତୁ"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "ଏକ ସ୍ଥାନୀୟ ଫୋଲ୍ଡର କି"
@@ -329,14 +714,94 @@ msgstr "ଧାରଣ କରୁଅଛି..."
 msgid "Folder unavailable"
 msgstr "ଫୋଲ୍ଡର ଉପଲବ୍ଧ ନାହିଁ"
 
+msgid "No matching files"
+msgstr "ମେଳ ଖାଉଥିବା ଫାଇଲ ନାହିଁ"
+
+msgid "No available items"
+msgstr "ଉପଲବ୍ଧ ବସ୍ତୁ ନାହିଁ"
+
+msgid "No files here"
+msgstr "ଏଠାରେ କୌଣସି ଫାଇଲ୍ ନାହିଁ"
+
+msgid "Bookmark This Folder"
+msgstr "ଏହି ଫୋଲ୍ଡରକୁ ବୁକମାର୍କରେ ଯୋଡ଼ନ୍ତୁ"
+
+msgid "Remove Bookmark"
+msgstr "ବୁକମାର୍କ କାଢ଼ିଦିଅନ୍ତୁ"
+
+msgid "Extract to Folder"
+msgstr "ଫୋଲ୍ଡରକୁ ବାହାର କରନ୍ତୁ"
+
 msgid "Open in Terminal"
 msgstr "ଟର୍ମିନାଲରେ ଖୋଲନ୍ତୁ"
+
+msgid "Empty Trash…"
+msgstr "କଚ"
+
+msgid "Restore"
+msgstr "ପୁନଃଉଦ୍ଧାର କରନ୍ତୁ"
+
+msgid "Open in New Tab"
+msgstr "ନୂଆ ଟ୍ୟାବରେ ଖୋଲନ୍ତୁ"
+
+msgid "Open in Other Pane"
+msgstr "ଅନ୍ୟ ପ୍ୟାନେଲରେ ଖୋଲନ୍ତୁ"
+
+msgid "Copy to Other Pane"
+msgstr "ଅନ୍ୟ ପ୍ୟାନେଲକୁ ନକଲ କରନ୍ତୁ"
+
+msgid "Move to Other Pane"
+msgstr "ଅନ୍ୟ ପ୍ୟାନେଲକୁ ନେଇଯାନ୍ତୁ"
+
+msgid "More Actions"
+msgstr "ଅଧିକ କାର୍ଯ୍ୟ"
+
+msgid "(empty file)"
+msgstr "(ଖାଲି ଫାଇଲ)"
+
+msgid "(cannot be shown)"
+msgstr "(ପ୍ରଦର୍ଶିତ ହୋଇପାରିବ ନାହିଁ)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "ଆକାର"
+
+msgid "Date modified"
+msgstr "ସଂଶୋଧିତ ତାରିଖ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "ଅନୁମତି"
 
 msgid "No visible items"
 msgstr "କୌଣସି ଦୃଶ୍ୟମାନ ଆଇଟମ୍ ନାହିଁ"
 
 msgid "Preview"
 msgstr "ପୂର୍ବାବଲୋକନ"
+
+msgid "Next File"
+msgstr "ପରବର୍ତ୍ତୀ ଫାଇଲ"
+
+msgid "Previous File"
+msgstr "ପୂର୍ବବର୍ତ୍ତୀ ଫାଇଲ"
+
+msgid "Open With…"
+msgstr "ଏହା ଦ୍ବାରା ଖୋଲନ୍ତୁ…"
+
+msgid "Expand Preview"
+msgstr "ପ୍ରିଭ୍ୟୁ ପ୍ରସାରିତ କରନ୍ତୁ"
+
+msgid "Close Preview"
+msgstr "ପ୍ରିଭ୍ୟୁ ବନ୍ଦ କରନ୍ତୁ"
+
+msgid "Select a file to preview"
+msgstr "ପ୍ରିଭ୍ୟୁ ପାଇଁ ଏକ ଫାଇଲ ଚୟନ କରନ୍ତୁ"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count}ଟି ଆଇଟମ୍ ଚୟନ କରାଯାଇଛି · ଫାଇଲଗୁଡିକରେ {size}"
+msgstr[1] "{count}ଟି ଆଇଟମ୍ ଚୟନ କରାଯାଇଛି · ଫାଇଲଗୁଡିକରେ {size}"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
@@ -345,11 +810,25 @@ msgstr "ସୂଚୀପତ୍ର"
 msgid "Reading…"
 msgstr "ପଢ଼ୁଛି…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"ମୂଳ ଅବସ୍ଥାନ: {path}\n"
+"ମିଟାଯାଇଛି: {date}"
+
 msgid "Play preview"
 msgstr "ପ୍ଲେ ପ୍ରିଭ୍ୟୁ"
 
 msgid "This media cannot be played here."
 msgstr "ଏହି ମିଡିଆ ଏଠାରେ ଚଲାଯାଇପାରିବ ନାହିଁ।"
+
+msgid "Size unknown"
+msgstr "ଆକାର ଜଣାନାହିଁ"
+
+msgid "Link Target"
+msgstr "ଲିଙ୍କ ଲକ୍ଷ୍ୟ"
 
 msgid "Copy Location"
 msgstr "ସ୍ଥାନ କପି କରନ୍ତୁ"
@@ -357,15 +836,23 @@ msgstr "ସ୍ଥାନ କପି କରନ୍ତୁ"
 msgid "Open Parent Folder"
 msgstr "ମୂଳ ଫୋଲ୍ଡର ଖୋଲନ୍ତୁ"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "ଅନୁମତି"
-
 msgid "Nothing could be read"
 msgstr "କିଛି ମଧ୍ୟ ପଢ଼ାଯାଇପାରିଲା ନାହିଁ"
 
+msgid "The search answer is not one this program can read."
+msgstr "ଏହି ପ୍ରୋଗ୍ରାମ୍ ସନ୍ଧାନ ଉତ୍ତର ପଢ଼ିପାରିବ ନାହିଁ।"
+
 msgid "Search files and apps"
 msgstr "ଫାଇଲ ଓ ଆପ୍ ଖୋଜନ୍ତୁ"
+
+msgid "Folder and Subfolders"
+msgstr "ଫୋଲ୍ଡର ଓ ଉପଫୋଲ୍ଡରଗୁଡ଼ିକ"
+
+msgid "Home"
+msgstr "ମୂଳ ଫୋଲ୍ଡର"
+
+msgid "Everywhere"
+msgstr "ସବୁଠାରେ"
 
 msgid "Where to look"
 msgstr "କେଉଁଠି ଖୋଜିବେ"
@@ -382,13 +869,34 @@ msgstr "ସନ୍ଧାନ କରୁଅଛି..."
 msgid "That search is too long to send."
 msgstr "ସେହି ଅନୁସନ୍ଧାନ ପଠାଇବା ପାଇଁ ବହୁତ ଲମ୍ବା।"
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "{what} ଅନୁକ୍ରମଣ — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "{what} ଅନୁକ୍ରମଣ — {total} ମଧ୍ୟରୁ {done} ସରିଛି"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "{total} ମେଳ ମଧ୍ୟରୁ {shown} ଦେଖାଯାଉଛି"
+
 msgid "No matches"
 msgstr "କୌଣସି ମେଳ ନାହିଁ"
 
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} ଆଇଟମ୍"
+msgstr[1] "{count} ଆଇଟମ୍‌ଗୁଡ଼ିକ"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "ଖୋଜ ଉପଲବ୍ଧ ନୁହେଁ: {reason}"
+
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
-"ଅନୁସନ୍ଧାନ ଚାଲୁ ନାହିଁ। uflinux-searchd ଆରମ୍ଭ କରନ୍ତୁ, କିମ୍ବା ଲଗଆଉଟ୍ କରି ପୁନଃ "
-"ଲଗଇନ୍ କରନ୍ତୁ।"
+"ଅନୁସନ୍ଧାନ ଚାଲୁ ନାହିଁ। uflinux-searchd ଆରମ୍ଭ କରନ୍ତୁ, କିମ୍ବା ଲଗଆଉଟ୍ କରି ପୁନଃ ଲଗଇନ୍ କରନ୍ତୁ।"
 
 msgid "Search took too long to answer. Try again."
 msgstr "ଅନୁସନ୍ଧାନ ଉତ୍ତର ଦେବାକୁ ବହୁତ ସମୟ ନେଲା। ପୁନଃ ପ୍ରୟାସ କରନ୍ତୁ।"
@@ -446,6 +954,10 @@ msgstr "ସ୍ଥାନାନ୍ତରଣ ବେଗ"
 msgid "Measuring speed…"
 msgstr "ମାପ ବେଗ…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} {from} ରୁ {to} କୁ"
+
 msgid "100% complete"
 msgstr "100% cସମ୍ପୂର୍ଣ୍ଣ"
 
@@ -484,6 +996,28 @@ msgstr "ବିରାମ · {written} ଲେଖା ହୋଇଛି"
 msgid "{written} so far"
 msgstr "{written} ଏପର୍ଯ୍ୟନ୍ତ"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "ପ୍ରାୟ {count} ସେକେଣ୍ଡ"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} ଆଇଟମ୍"
+msgstr[1] "{count} ଆଇଟମ୍‌ଗୁଡ଼ିକ"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "ପ୍ରାୟ {count} ଘଣ୍ଟା"
+msgstr[1] "ପ୍ରାୟ {count} ଘଣ୍ଟା"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "ପ୍ରାୟ {count} ଦିନ"
+msgstr[1] "ପ୍ରାୟ {count} ଦିନ"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "ଫାଇଲ ପ୍ରୟୋଗଗୁଡ଼ିକ"
@@ -494,14 +1028,71 @@ msgstr "ସମସ୍ତ ବନ୍ଦ କରନ୍ତୁ"
 msgid "Cancel All"
 msgstr "ସମସ୍ତ ବାତିଲ କରନ୍ତୁ"
 
+msgid "In progress"
+msgstr "ଚାଲିଛି"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "ଫାଇଲ କାର୍ଯ୍ୟ ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "ସମସ୍ତ ଜାରି ରଖନ୍ତୁ"
+
 msgid "Show transfer details"
 msgstr "ସ୍ଥାନାନ୍ତରଣ ବିବରଣୀ ଦେଖନ୍ତୁ"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Trash ରୁ {rows} ଫେରାଇଆଣାଗଲା"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} ଫେରାଇଆଣାଗଲା"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} ହଟାଗଲା"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " ଯେଉଁ ଫାଇଲ ଫେରିନାହିଁ ସେଗୁଡ଼ିକ ପାଇଁ {folder} ଯାଞ୍ଚ କରନ୍ତୁ।"
 
 msgid "Undoing stopped"
 msgstr "ଅନଡୁ ବନ୍ଦ ହୋଇଛି"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "{name} ବଦଳାଗଲା, ପୁରୁଣା ବିଷୟବସ୍ତୁ ଯାଇଛି।"
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "{name} ବଦଳାଗଲା, ଏବଂ ରଖିହେଲା ନାହିଁ।"
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "{name} ଫେରାଇଆଣି ହେଲା ନାହିଁ ({error})। ମୂଳ {place} ରେ ସଞ୍ଚିତ"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} / {shown} ବସ୍ତୁ ମନୋନୀତ"
+msgstr[1] "{count} / {shown} ବସ୍ତୁଗୁଡ଼ିକ ମନୋନୀତ"
+
 msgid "Empty folder"
 msgstr "ଖାଲି ଫୋଲ୍ଡର"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "କୌଣସି ମେଳ ନାହିଁ। ସମସ୍ତ ଆଇଟମ୍ ଦେଖାଇବା ପାଇଁ ଅନୁସନ୍ଧାନ କ୍ଲିଅର୍ କରନ୍ତୁ।"
+
+msgid "Clear Search"
+msgstr "ଖୋଜିବା ସଫା କରନ୍ତୁ"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "ଏହି ସ୍ଥାନ ଲୋଡ୍ କରିପାରିଲି ନାହିଁ। ପୁନଃପ୍ରୟାସ କରିବାକୁ F5 ଦବାନ୍ତୁ।"
+
+msgid "Retry"
+msgstr "ପୁନଃଚେଷ୍ଟା କରନ୍ତୁ"
 
 msgid "Columns"
 msgstr "ସ୍ତମ୍ଭ"
@@ -509,14 +1100,19 @@ msgstr "ସ୍ତମ୍ଭ"
 msgid "Restore Selected"
 msgstr "ଚୟନିତ ପୁନଃସ୍ଥାପନ କରନ୍ତୁ"
 
-msgid "Empty Trash…"
-msgstr "କଚ"
-
 msgid "Main Menu"
 msgstr "ମୁଖ୍ୟ ମେନୁ"
 
 msgid "Could not start loading this collection."
 msgstr "ଏହି ସଂଗ୍ରହକୁ ଲୋଡ୍ କରିବା ଆରମ୍ଭ କରିପ"
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: ପାଠକ ଆରମ୍ଭ ହୋଇପାରିଲା ନାହିଁ।"
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: ଏହି ଫୋଲ୍ଡର ପୁନଃଲୋଡ୍ ନହେବା ପର୍ଯ୍ୟନ୍ତ ଏଠାକାର ପରିବର୍ତ୍ତନ ଦେଖାଯିବ ନାହିଁ।"
 
 msgid "Trash is empty"
 msgstr "ଟ୍ରାଶ୍ ଖାଲି"
@@ -531,14 +1127,18 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ କିଛି ମଧ୍ୟ ଷ୍ଟାର
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} ଉପଲବ୍ଧ ନୁହେଁ"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "ଏହି ସ୍ଥାନ ଲୋଡ୍ କରିପାରିଲି ନାହିଁ। ପୁନଃପ୍ରୟାସ କରିବାକୁ F5 ଦବାନ୍ତୁ।"
+msgid "Enter Administrator Mode"
+msgstr "ଆଡମିନିଷ୍ଟ୍ରେଟର ମୋଡ୍‌କୁ ପ୍ରବେଶ କରନ୍ତୁ"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "ଏହାକ"
 
-msgid "Toggle Sidebar (F9)"
-msgstr "ସାଇଡବାର ଟଗଲ କରନ୍ତୁ (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "{name} ଖୋଲାଯାଇପାରିଲା ନାହିଁ: {error}"
+
+msgid "Dismiss"
+msgstr "ବାତିଲ୍ କର"
 
 msgid "Show All Tabs"
 msgstr "ସମସ୍ତ ଟ୍ୟାବ୍ ଦେଖାନ୍ତୁ"
@@ -567,8 +1167,11 @@ msgstr "ଠିକଣା"
 msgid "Filter names in this folder"
 msgstr "ଏହି ଫୋଲ୍ଡରରେ ଥିବା ନାମଗୁଡ଼ିକୁ ଫିଲ୍ଟର କରନ୍ତୁ"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "କୌଣସି ମେଳ ନାହିଁ। ସମସ୍ତ ଆଇଟମ୍ ଦେଖାଇବା ପାଇଁ ଅନୁସନ୍ଧାନ କ୍ଲିଅର୍ କରନ୍ତୁ।"
+msgid "New Tab"
+msgstr "ନୂଆ ଟ୍ୟାବ୍"
+
+msgid "Split View"
+msgstr "ବିଭକ୍ତ ଦୃଶ୍ୟ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -581,31 +1184,21 @@ msgstr "ପଦକ୍ଷେପ ବାତିଲ କରନ୍ତୁ"
 msgid "Sidebar"
 msgstr "ସାଇଡବାର"
 
-msgid "Automatic Preview"
-msgstr "ସ୍ୱୟଂଚାଳିତ ପ୍ରିଭ୍ୟୁ"
-
-msgid "New Folder"
-msgstr "ନୂତନ ଫୋଲ୍ଡର"
-
 msgid "Show hidden files"
 msgstr "ଲୁଚାଯାଇଥିବା ଫାଇଲଗ"
 
-msgid "Picture previews"
-msgstr "ଚିତ୍ର ପୂର୍"
+msgid "Show file extensions"
+msgstr "ଫାଇଲ ଏକ୍ସଟେନସନ ଦେଖାନ୍ତୁ"
+
+msgid "File previews"
+msgstr "ଫାଇଲ ପୂର୍ବାବଲୋକନ"
 
 msgid "New window"
 msgstr "ନୂତନ ୱିଣ୍ଡୋ"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "ଆକାର"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "ପ୍ରକାର"
-
-msgid "Date modified"
-msgstr "ସଂଶୋଧିତ ତାରିଖ"
 
 msgid "Reverse order"
 msgstr "ବିପରୀତ କ୍ରମ"
@@ -616,8 +1209,9 @@ msgstr "ଦୃଶ୍ୟ"
 msgid "Sort By"
 msgstr "ଅନୁସାରେ କ୍ରମବଦ୍ଧ କରନ୍ତୁ"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "ନେଟୱାର୍କ ସଂଯୋଗ ଖୋଲାଯାଇପାରିଲା ନାହିଁ: {error}"
 
 msgid "Drive ejected."
 msgstr "ଡ୍ରାଇଭ୍ ବାହାର କରାଯାଇଛି।"
@@ -625,17 +1219,11 @@ msgstr "ଡ୍ରାଇଭ୍ ବାହାର କରାଯାଇଛି।"
 msgid "Drive operation failed."
 msgstr "ଡ୍ରାଇଭ୍ କାର୍ଯ୍ୟ ବିଫଳ ହୋଇଛି।"
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "ଭଲ୍ୟୁମ୍ ମାଉଣ୍ଟ ହୋଇଛି"
 
 msgid "Volume safe to remove"
 msgstr "ଭଲ୍ୟୁମ୍ ଅପସାରଣ କରିବା ପାଇଁ ସୁରକ୍ଷିତ"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "ପୁନଃ ସଂଯୋଗ କରିବା ପୂର୍ବରୁ ପୁରୁଣା ସେୟାର୍ ଡିସକନେକ୍ଟ କରନ୍ତୁ।"
@@ -643,11 +1231,11 @@ msgstr "ପୁନଃ ସଂଯୋଗ କରିବା ପୂର୍ବରୁ ପ�
 msgid "Could not save the login preference. Try again shortly."
 msgstr "ଲଗଇନ୍ ପ୍ରାଧାନ୍ୟତା ସଂରକ୍ଷଣ କରିବା ସମ୍ଭବ ହୋଇନାହିଁ। ଅଳ୍ପ ସମୟ"
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "କେବଳ ସ୍"
+msgid "Could not create link."
+msgstr "ଲିଙ୍କ ସୃଷ୍ଟି କରିପାରିଲି ନାହିଁ।"
 
-msgid "Could not read the dropped files."
-msgstr "ଡ୍ରପ୍ କରାଯାଇଥିବା ଫାଇଲଗୁଡ଼ିକୁ ପଢ଼ିହେଲା ନାହିଁ।"
+msgid "Restoring from Trash"
+msgstr "Trash ରୁ ପୁନଃସ୍ଥାପନ ହେଉଛି"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -656,6 +1244,12 @@ msgstr "{name} ପାଇଁ ବୁକମାର୍କ ହଟାଯାଇଛି"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} କୁ ବୁକମାର୍କ କରାଯାଇଛି"
+
+msgid "Bookmark renamed"
+msgstr "ବୁକମାର୍କ ନାମ ବଦଳିଲା"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "ସେହି ବୁକମାର୍କ ଆଉ ସାଇଡବାରରେ ନାହିଁ"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -669,8 +1263,9 @@ msgstr "ଏହି ଆଇଟମଗୁଡ଼ିକୁ ଟ୍ରାଶରୁ ପୁ
 msgid "Delete Permanently"
 msgstr "ସ୍ଥାୟୀ ଭାବରେ ଡିଲିଟ୍ କରନ୍ତୁ"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "RAR ଆର୍କାଇଭ୍ ସୃଷ୍ଟି କରିବା ପାଇଁ rar କମାଣ୍ଡ ଆବଶ୍ୟକ।"
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "ଫାଇଲ କପି ହୋଇପାରିଲା ନାହିଁ: {error}"
 
 msgid "This folder is unavailable."
 msgstr "ଏହି ଫୋଲ୍ଡର ଉପଲବ୍ଧ ନୁହେଁ।"
@@ -681,14 +1276,172 @@ msgstr "ଟର୍ମିନାଲ୍ ଖୋଲିବା ସମ୍ଭବ ହୋଇ
 msgid "Send via Bluetooth…"
 msgstr "Bluetooth ମାଧ୍ୟମରେ ପଠାନ୍ତୁ…"
 
+msgid "New Document"
+msgstr "ନୂଆ ଦଲିଲ"
+
 msgid "Parent folders"
 msgstr "ପେରେଣ୍ଟ ଫୋଲ୍ଡରଗୁଡ଼ିକ"
 
-msgid "Dismiss"
-msgstr "ବାତିଲ୍ କର"
+msgid "Administrator Mode"
+msgstr "ଆଡମିନିଷ୍ଟ୍ରେଟର ମୋଡ୍"
+
+msgid "Exit"
+msgstr "ବାହାରିବ"
+
+msgid "Exit Administrator Mode"
+msgstr "ଆଡମିନିଷ୍"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "ପ୍ରଶାସକ ପ୍ରମାଣୀକରଣ ରଦ୍ଦ ହୋଇଛି କିମ୍ବା ବିଫଳ ହୋଇଛି।"
+
+msgid "Absolute path"
+msgstr "ଆପ୍ଲିକେଟ"
+
+msgid "Reload"
+msgstr "ପୁନଃଲୋଡ୍"
+
+msgid "New File"
+msgstr "ନୂତନ ଫାଇଲ"
+
+msgid "Copy To…"
+msgstr "କପି କରନ୍ତୁ…"
+
+msgid "Move To…"
+msgstr "ସ୍ଥାନାନ୍ତର କରନ୍ତୁ…"
+
+msgid "Save"
+msgstr "ସଂରକ୍ଷଣ କରନ୍ତୁ"
+
+msgid "Save or cancel the current edit first."
+msgstr "ପ୍ରଥମେ ବର୍ତ୍ତମାନର ସମ୍ପାଦନା ସଂରକ୍ଷଣ କରନ୍ତୁ କିମ୍ବା ବାତିଲ କରନ୍ତୁ।"
+
+msgid "Administrator Mode only supports local folders."
+msgstr "ଆଡମିନିଷ୍ଟ୍ରେଟର ମୋଡ୍ କେବଳ ସ୍ଥାନୀୟ ଫୋଲ୍ଡରଗୁଡ଼ିକୁ ସମର୍ଥନ କରେ।"
+
+msgid "Working…"
+msgstr "କାର୍ଯ୍ୟରତ"
+
+msgid "Could not complete the operation"
+msgstr "କାର୍ଯ୍ୟ ସମ୍ପୂର୍ଣ୍ଣ କରିବା ସମ୍ଭବ ହୋଇନାହିଁ"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "ପ୍ରଶାସକ ସଂଯୋଗ ବନ୍ଦ ହୋଇଗଲା। ବାହାରି ପୁନଃ ପ୍ରୟାସ କରନ୍ତୁ।"
+
+msgid "Select a file or folder first."
+msgstr "ପ୍ର"
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} ଏବଂ ଏହାର ସମସ୍ତ ବିଷୟବସ୍ତୁକୁ ସ୍ଥାୟୀ ଭାବରେ ମଗାଇଦେବା?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "ନୂତନ ନାମ ସହିତ ସମ୍ପୂର୍ଣ୍ଣ ଗନ୍ତବ୍ୟ ପଥ ଦାଖଲ କରନ୍ତୁ।"
+
+msgid "Invalid name or path"
+msgstr "ଅମାନ୍ୟ ନାମ କିମ୍ବା ପଥ"
+
+msgid "This folder is read-only."
+msgstr "ଏହି ଫୋଲଡର୍ ରିଡ୍-ଅନଲି ଅଟେ।"
+
+msgid "Open Desktop in Files"
+msgstr "ଫାଇଲଗୁଡ଼ିକରେ ଡେସ୍କଟପ୍ ଖୋଲନ୍ତୁ"
+
+msgid "Change Wallpaper"
+msgstr "ୱାଲପେପର୍ ପରିବର୍ତ୍ତନ କରନ୍ତୁ"
+
+msgid "Display Settings"
+msgstr "ଡିସପ୍ଲେ ସେଟିଙ୍ଗଗୁଡିକ"
+
+msgid "Delete"
+msgstr "ଅପସାରଣ କରନ୍ତୁ"
+
+msgid "Copy"
+msgstr "ନକଲ କରନ୍ତୁ"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "କେବଳ ସ୍"
+
+msgid "Could not read the dropped files."
+msgstr "ଡ୍ରପ୍ କରାଯାଇଥିବା ଫାଇଲଗୁଡ଼ିକୁ ପଢ଼ିହେଲା ନାହିଁ।"
+
+msgid "A folder cannot be dropped into itself."
+msgstr "ଏକ ଫୋଲଡର୍ ନିଜ ଭିତରେ ଡ୍ରପ୍ କରାଯାଇପାରିବ ନାହିଁ।"
+
+msgid "The link target is unavailable or invalid."
+msgstr "ଲିଙ୍କ ଟାର୍ଗେଟ୍ ଉପଲବ୍ଧ ନୁହେଁ କିମ୍ବା ଅମାନ୍ୟ।"
+
+msgid "New Shortcut"
+msgstr "ନୂତନ ଶର୍ଟକଟ"
+
+msgid "File, folder or web address"
+msgstr "ଫାଇଲ, ଫୋଲ୍ଡର କିମ୍ବା ୱେବ୍ ଠିକଣା"
+
+msgid "Destination folder"
+msgstr "ଗନ୍ତବ୍ୟ ଫୋଲ୍ଡର"
+
+msgid "The Desktop folder is unavailable."
+msgstr "ଡେସ୍କଟପ୍ ଫୋଲ୍ଡର୍ ଉପଲବ୍ଧ ନାହିଁ।"
+
+msgid "New Shortcut…"
+msgstr "ନୂଆ ଶର୍ଟକଟ…"
+
+msgid "Paste as Link"
+msgstr "ଲିଙ୍କ ଭାବରେ ପେଷ୍ଟ କରନ୍ତୁ"
+
+msgid "Open Target Location"
+msgstr "ଓପେନ ଟାର୍ଗେଟ ସ୍ଥାନ"
+
+msgid "Create Symbolic Link"
+msgstr "ସିମ୍ବୋଲିକ୍ ଲିଙ୍କ୍ ସୃଷ୍ଟି କରନ୍ତୁ"
+
+msgid "Create Desktop Shortcut"
+msgstr "ଡେସ୍କଟପ୍ ଶାର୍ଟକଟ୍ ସୃଷ୍ଟି କରନ୍ତୁ"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "ନୂତନ ଟ୍ୟାବ (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "ଯୁଗ୍ମିତ ଟ୍ୟାବ"
+
+msgid "Tabs and panes"
+msgstr "ଟ୍ୟାବ୍ ଓ ପ୍ୟାନେଲ୍"
+
+msgid "Next tab"
+msgstr "ପରବର୍ତ୍ତୀ ଟ୍ୟାବ୍"
+
+msgid "Previous tab"
+msgstr "ପୂର୍ବବର୍ତ୍ତୀ ଟ୍ୟାବ୍"
+
+msgid "Grid"
+msgstr "ଗ୍ରିଡ୍"
+
+msgid "List"
+msgstr "ତାଲିକା"
+
+msgid "Restore Closed Tab"
+msgstr "ବନ୍ଦ ଟ୍ୟାବକୁ ପୁନଃଉଦ୍ଧାର କରନ୍ତୁ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "ଟ୍ୟାବକୁ ନୂଆ ୱିଣ୍ଡୋକୁ ନେଇଯାନ୍ତୁ"
+
+msgid "Close Other Tabs"
+msgstr "ଅନ୍ୟ ଟ୍ୟାବ୍‌ଗୁଡ଼ିକ ବନ୍ଦ କରନ୍ତୁ"
+
+msgid "Close Tab"
+msgstr "ଟ୍ୟାବ୍ ବନ୍ଦ କରନ୍ତୁ"
+
+msgid "Icon size"
+msgstr "ଚିହ୍ନ ଆକାର"
+
+msgid "Zoom out"
+msgstr "ଛୋଟ କରନ୍ତୁ"
+
+msgid "Zoom in"
+msgstr "ବଡ଼ କରନ୍ତୁ"
+
+msgid "Reset zoom"
+msgstr "ଜୁମ ପୁନଃସ୍ଥାପନ କରନ୍ତୁ"
 
 msgid "File Manager"
 msgstr "ଫାଇଲ ମ୍ୟାନେଜର"
@@ -718,11 +1471,8 @@ msgstr "ଏକ ପରିଚାଳିତ ନେଟୱାର୍କ ସେୟାର
 msgid "Disconnect a managed network share."
 msgstr "ଏକ ପରିଚାଳିତ ନେ"
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+msgid "Authenticate to manage protected files in this tab."
+msgstr "ଏହି ଟ୍ୟାବରେ ସୁରକ୍ଷିତ ଫାଇଲଗୁଡ଼ିକ ପରିଚାଳନା କରିବା ପାଇଁ ପ୍ରମାଣୀକରଣ କରନ୍ତୁ।"
 
 msgid "Safely unmount a local volume"
 msgstr "ସ୍ଥାନୀୟ ଭଲ୍ୟୁମ୍‌କୁ ସୁରକ୍ଷିତ ଭାବ"
@@ -730,214 +1480,5 @@ msgstr "ସ୍ଥାନୀୟ ଭଲ୍ୟୁମ୍‌କୁ ସୁରକ୍ଷ�
 msgid "Safely unmount a local volume."
 msgstr "ସ୍ଥାନୀୟ ଭଲ୍ୟୁମ୍‌କୁ ସୁରକ୍ଷିତ ଭାବ"
 
-
-msgid "Save"
-msgstr "ସଂରକ୍ଷଣ କରନ୍ତୁ"
-
-msgid "Enter Administrator Mode"
-msgstr "ଆଡମିନିଷ୍ଟ୍ରେଟର ମୋଡ୍‌କୁ ପ୍ରବେଶ କରନ୍ତୁ"
-
-msgid "Administrator Mode"
-msgstr "ଆଡମିନିଷ୍ଟ୍ରେଟର ମୋଡ୍"
-
-msgid "Exit"
-msgstr "ବାହାରିବ"
-
-msgid "Exit Administrator Mode"
-msgstr "ଆଡମିନିଷ୍"
-
-msgid "Copy To…"
-msgstr "କପି କରନ୍ତୁ…"
-
-msgid "Move To…"
-msgstr "ସ୍ଥାନାନ୍ତର କରନ୍ତୁ…"
-
-msgid "Rename"
-msgstr "ପୁନଃନାମିତ କରନ୍ତୁ"
-
-msgid "Save or cancel the current edit first."
-msgstr "ପ୍ରଥମେ ବର୍ତ୍ତମାନର ସମ୍ପାଦନା ସଂରକ୍ଷଣ କରନ୍ତୁ କିମ୍ବା ବାତିଲ କରନ୍ତୁ।"
-
-msgid "Administrator Mode only supports local folders."
-msgstr "ଆଡମିନିଷ୍ଟ୍ରେଟର ମୋଡ୍ କେବଳ ସ୍ଥାନୀୟ ଫୋଲ୍ଡରଗୁଡ଼ିକୁ ସମର୍ଥନ କରେ।"
-
-msgid "Working…"
-msgstr "କାର୍ଯ୍ୟରତ"
-
-msgid "Paired tab"
-msgstr "ଯୁଗ୍ମିତ ଟ୍ୟାବ"
-
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "ପ୍ରଶାସକ ପ୍ରମାଣୀକରଣ ରଦ୍ଦ ହୋଇଛି କିମ୍ବା ବିଫଳ ହୋଇଛି।"
-
-msgid "Absolute path"
-msgstr "ଆପ୍ଲିକେଟ"
-
-msgid "Invalid name or path"
-msgstr "ଅମାନ୍ୟ ନାମ କିମ୍ବା ପଥ"
-
-msgid "Could not complete the operation"
-msgstr "କାର୍ଯ୍ୟ ସମ୍ପୂର୍ଣ୍ଣ କରିବା ସମ୍ଭବ ହୋଇନାହିଁ"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "ପ୍ରଶାସକ ସଂଯୋଗ ବନ୍ଦ ହୋଇଗଲା। ବାହାରି ପୁନଃ ପ୍ରୟାସ କରନ୍ତୁ।"
-
-msgid "Select a file or folder first."
-msgstr "ପ୍ର"
-
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} ଆୟତନ"
-
-msgid "Link Target"
-msgstr "ଲିଙ୍କ ଲକ୍ଷ୍ୟ"
-
-msgid "Reload"
-msgstr "ପୁନଃଲୋଡ୍"
-
-msgid "Parent Folder"
-msgstr "ମୂଳ ଫୋଲ୍ଡର"
-
-msgid "New File"
-msgstr "ନୂତନ ଫାଇଲ"
-
-msgid "New Shortcut"
-msgstr "ନୂତନ ଶର୍ଟକଟ"
-
-msgid "Destination folder"
-msgstr "ଗନ୍ତବ୍ୟ ଫୋଲ୍ଡର"
-
-msgid "Could not create link."
-msgstr "ଲିଙ୍କ ସୃଷ୍ଟି କରିପାରିଲି ନାହିଁ।"
-
-msgid "New Shortcut…"
-msgstr "ନୂଆ ଶର୍ଟକଟ…"
-
-msgid "The link target is unavailable or invalid."
-msgstr "ଲିଙ୍କ ଟାର୍ଗେଟ୍ ଉପଲବ୍ଧ ନୁହେଁ କିମ୍ବା ଅମାନ୍ୟ।"
-
-msgid "File, folder or web address"
-msgstr "ଫାଇଲ, ଫୋଲ୍ଡର କିମ୍ବା ୱେବ୍ ଠିକଣା"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "ନୂତନ ନାମ ସହିତ ସମ୍ପୂର୍ଣ୍ଣ ଗନ୍ତବ୍ୟ ପଥ ଦାଖଲ କରନ୍ତୁ।"
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "{path} ଏବଂ ଏହାର ସମସ୍ତ ବିଷୟବସ୍ତୁକୁ ସ୍ଥାୟୀ ଭାବରେ ମଗାଇଦେବା?"
-
-msgid "The Desktop folder is unavailable."
-msgstr "ଡେସ୍କଟପ୍ ଫୋଲ୍ଡର୍ ଉପଲବ୍ଧ ନାହିଁ।"
-
-msgid "Open Target Location"
-msgstr "ଓପେନ ଟାର୍ଗେଟ ସ୍ଥାନ"
-
-msgid "Paste as Link"
-msgstr "ଲିଙ୍କ ଭାବରେ ପେଷ୍ଟ କରନ୍ତୁ"
-
-msgid "Create Symbolic Link"
-msgstr "ସିମ୍ବୋଲିକ୍ ଲିଙ୍କ୍ ସୃଷ୍ଟି କରନ୍ତୁ"
-
-msgid "Create Desktop Shortcut"
-msgstr "ଡେସ୍କଟପ୍ ଶାର୍ଟକଟ୍ ସୃଷ୍ଟି କରନ୍ତୁ"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr ""
-"ଏହି ଟ୍ୟାବରେ ସୁରକ୍ଷିତ ଫାଇଲଗୁଡ଼ିକ ପରିଚାଳନା କରିବା ପାଇଁ ପ୍ରମାଣୀକରଣ କରନ୍ତୁ।"
-
-msgid "Show file extensions"
-msgstr "ଫାଇଲ ଏକ୍ସଟେନସନ ଦେଖାନ୍ତୁ"
-
-msgid "File previews"
-msgstr "ଫାଇଲ ପୂର୍ବାବଲୋକନ"
-
-msgid "Icon size"
-msgstr "ଚିହ୍ନ ଆକାର"
-
-msgid "Zoom out"
-msgstr "ଛୋଟ କରନ୍ତୁ"
-
-msgid "Zoom in"
-msgstr "ବଡ଼ କରନ୍ତୁ"
-
-msgid "Reset zoom"
-msgstr "ଜୁମ ପୁନଃସ୍ଥାପନ କରନ୍ତୁ"
-
-msgid "Open"
-msgstr "ଖୋଲନ୍ତୁ"
-
-msgid "Open With…"
-msgstr "ଏହା ଦ୍ବାରା ଖୋଲନ୍ତୁ…"
-
-msgid "(empty file)"
-msgstr "(ଖାଲି ଫାଇଲ)"
-
-msgid "(cannot be shown)"
-msgstr "(ପ୍ରଦର୍ଶିତ ହୋଇପାରିବ ନାହିଁ)"
-
-msgid "Next File"
-msgstr "ପରବର୍ତ୍ତୀ ଫାଇଲ"
-
-msgid "Previous File"
-msgstr "ପୂର୍ବବର୍ତ୍ତୀ ଫାଇଲ"
-
-msgid "Expand Preview"
-msgstr "ପ୍ରିଭ୍ୟୁ ପ୍ରସାରିତ କରନ୍ତୁ"
-
-msgid "Close Preview"
-msgstr "ପ୍ରିଭ୍ୟୁ ବନ୍ଦ କରନ୍ତୁ"
-
-msgid "Select a file to preview"
-msgstr "ପ୍ରିଭ୍ୟୁ ପାଇଁ ଏକ ଫାଇଲ ଚୟନ କରନ୍ତୁ"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count}ଟି ଆଇଟମ୍ ଚୟନ କରାଯାଇଛି · ଫାଇଲଗୁଡିକରେ {size}"
-msgstr[1] "{count}ଟି ଆଇଟମ୍ ଚୟନ କରାଯାଇଛି · ଫାଇଲଗୁଡିକରେ {size}"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"ମୂଳ ଅବସ୍ଥାନ: {path}\n"
-"ମିଟାଯାଇଛି: {date}"
-
-msgid "Applications could not be loaded"
-msgstr "ଆପ୍ଲିକେସନ୍"
-
-msgid "Applications"
-msgstr "ପ୍ରୟୋଗ"
-
-msgid "Application unavailable"
-msgstr "ଆପ୍ଲିକେସନ୍ ଉପଲବ୍ଧ ନାହିଁ"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store ଉପଲବ୍ଧ ନୁହେଁ"
-
-msgid "Show in UFlinux Store"
-msgstr "UFlinux Store ରେ ଦର୍ଶାନ୍ତୁ"
-
-msgid "Show in Files"
-msgstr "ଫାଇଲଗୁଡ଼ିକରେ ଦର୍ଶାନ୍ତୁ"
-
-msgid "Move to Trash"
-msgstr "ଟ୍ରାଶକୁ ନେଇଯାନ୍ତୁ"
-
-msgid "This folder is read-only."
-msgstr "ଏହି ଫୋଲଡର୍ ରିଡ୍-ଅନଲି ଅଟେ।"
-
-msgid "Open Desktop in Files"
-msgstr "ଫାଇଲଗୁଡ଼ିକରେ ଡେସ୍କଟପ୍ ଖୋଲନ୍ତୁ"
-
-msgid "Change Wallpaper"
-msgstr "ୱାଲପେପର୍ ପରିବର୍ତ୍ତନ କରନ୍ତୁ"
-
-msgid "Display Settings"
-msgstr "ଡିସପ୍ଲେ ସେଟିଙ୍ଗଗୁଡିକ"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "ଏକ ଫୋଲଡର୍ ନିଜ ଭିତରେ ଡ୍ରପ୍ କରାଯାଇପାରିବ ନାହିଁ।"
+#~ msgid "Picture previews"
+#~ msgstr "ଚିତ୍ର ପୂର୍"

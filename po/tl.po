@@ -15,6 +15,17 @@ msgstr ""
 "10) == 9))))) || ((!((0 == 0))) && (!(((0 % 10) == 4) || ((0 % 10) == 6) || "
 "((0 % 10) == 9))))) ? 0 : 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "ang --idle-after ay nangangailangan ng bilang ng segundo"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: hindi numero ang {value}"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "di nakikilalang pagpipilian {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -43,21 +54,27 @@ msgstr ""
 "uflinux-files — mag-browse ng mga file, archive, at network share\n"
 "\n"
 "Paggamit:\n"
-"  uflinux-files [PATH|URL ...]          buksan ang isang window, isang tab bawat lokasyon\n"
-"  uflinux-files --sweep-mounts          linisin ang mga patay na mount at mga natirang file\n"
-"  uflinux-files --connect-at-login      i-mount ang mga share na may markang connect sa pag-log in\n"
-"  uflinux-files --desktop-icons         iguhit ang desktop, kung walang shell na nagguhit nito\n"
+"  uflinux-files [PATH|URL ...]          buksan ang isang window, isang tab "
+"bawat lokasyon\n"
+"  uflinux-files --sweep-mounts          linisin ang mga patay na mount at "
+"mga natirang file\n"
+"  uflinux-files --connect-at-login      i-mount ang mga share na may markang "
+"connect sa pag-log in\n"
+"  uflinux-files --desktop-icons         iguhit ang desktop, kung walang "
+"shell na nagguhit nito\n"
 "  uflinux-files --version\n"
 "\n"
 "Mga opsyon para sa --sweep-mounts:\n"
-"  --idle-after SECONDS   ihiwalay din ang mga share na hindi ginagamit nang hindi bababa sa ganito katagal\n"
+"  --idle-after SECONDS   ihiwalay din ang mga share na hindi ginagamit nang "
+"hindi bababa sa ganito katagal\n"
 "  --json                 iulat kung ano ang nagawa bilang isang JSON object\n"
 "\n"
 "Mga opsyon para sa --connect-at-login:\n"
 "  --json                 iulat ang sinubukan bilang isang JSON object\n"
 "\n"
 "Iba pang mga opsyon:\n"
-"  --new-window           magbukas ng bagong bintana sa halip na ituon ang isang bukas nang bintana\n"
+"  --new-window           magbukas ng bagong bintana sa halip na ituon ang "
+"isang bukas nang bintana\n"
 "  -h, --help             ipakita ang tekstong ito\n"
 "  --version              i-print ang bersyon\n"
 
@@ -125,8 +142,7 @@ msgstr "{share} hindi na nakalista."
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
-"Hindi mabasa ang folder ng server. Suriin ang address, login, at mga "
-"permiso."
+"Hindi mabasa ang folder ng server. Suriin ang address, login, at mga permiso."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
@@ -149,6 +165,33 @@ msgstr "Hindi sinusuportahang paraan ng authentication."
 msgid "{share} is connected."
 msgstr "{share} konektado."
 
+msgid "Applications could not be loaded"
+msgstr "Hindi ma-load ang mga application"
+
+msgid "Application unavailable"
+msgstr "Hindi available ang application"
+
+msgid "UFlinux Store is unavailable"
+msgstr "Hindi available ang UFlinux Store"
+
+msgid "Open"
+msgstr "Buksan"
+
+msgid "Show in UFlinux Store"
+msgstr "Ipakita sa UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Hindi wastong teksto ang clipboard ng mga file."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "May hindi kilalang operasyon sa file ang clipboard."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Mga lokal na file at nakamonteng share lamang ang maaaring i-paste"
+
+msgid "The file clipboard is too large"
+msgstr "Masyadong malaki ang clipboard ng mga file"
+
 msgid "Could not read clipboard files."
 msgstr "Hindi mabasa ang mga file sa clipboard."
 
@@ -157,6 +200,10 @@ msgstr "Hindi makapag-start ng reader."
 
 msgid "Read-only"
 msgstr "Pagbasa lamang"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} na bakante sa kabuuang {total}"
 
 msgid "Format…"
 msgstr "Format…"
@@ -185,9 +232,58 @@ msgstr "I-reconnect"
 msgid "Forget"
 msgstr "Kalimutan"
 
+msgid "Already up to date"
+msgstr "Updated na"
+
+msgid "Replace this folder?"
+msgstr "Palitan ang folder na ito?"
+
+msgid "Replace this file?"
+msgstr "Palitan ang file na ito?"
+
+msgid "Replace it with:"
+msgstr "Palitan ng:"
+
+msgid "The one already there:"
+msgstr "Ang nandoon na:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Ilapat sa natitirang {count} na salungatan"
+
+msgid "Cancel"
+msgstr "Kanselahin"
+
+msgid "Skip"
+msgstr "Laktawan"
+
+msgid "_Rename"
+msgstr "_Baguhin ang Pangalan"
+
+msgid "_Replace"
+msgstr "_Palitan"
+
+msgid "Overwrite if _newer"
+msgstr "Isulat muli kung mas _bago"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Palitan ang file sa folder kung lamang mas bago ang kinokopya mo."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Isang folder na may {items}"
+
+msgid "A folder"
+msgstr "Isang folder"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, binago {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "Mayroon nang {kind} na “{name}” sa {place}."
 
 msgid "Server type"
 msgstr "Uri ng Server"
@@ -201,9 +297,6 @@ msgstr "Gumamit ng ligtas na koneksyon"
 msgid "Remember this password"
 msgstr "Tandaan ang password na ito"
 
-msgid "Cancel"
-msgstr "Kanselahin"
-
 msgid "Connect"
 msgstr "Kumonekta"
 
@@ -212,8 +305,7 @@ msgstr "Kumonekta sa Server"
 
 msgid "Connecting… Enter your local account password when prompted."
 msgstr ""
-"Nagkokonekta… Ilagay ang password ng iyong lokal na account kapag "
-"hinilingan."
+"Nagkokonekta… Ilagay ang password ng iyong lokal na account kapag hinilingan."
 
 msgid "Connecting…"
 msgstr "Nagkonekta…"
@@ -221,8 +313,52 @@ msgstr "Nagkonekta…"
 msgid "The connection worker stopped. Try again."
 msgstr "Huminto ang connection worker. Subukan muli."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: hindi masisimulan ang pag-mount"
+
+msgid "Templates is disabled"
+msgstr "Hindi pinagana ang mga template"
+
+msgid "The template is no longer available"
+msgstr "Wala na ang template"
+
+msgid "No free name for this template"
+msgstr "Walang bakanteng pangalan para sa template na ito"
+
 msgid "Format"
 msgstr "Formato"
+
+msgid "Archive name"
+msgstr "Pangalan ng archive"
+
+msgid "Enter a filename."
+msgstr "Maglagay ng pangalan ng file."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Kailangan ang rar command para makagawa ng mga RAR archive."
+
+msgid "An item with this name already exists."
+msgstr "Mayroon nang item na may ganitong pangalan."
+
+msgid "Compress"
+msgstr "I-compress"
+
+msgid "Creation cancelled."
+msgstr "Kinansela ang paglikha."
+
+msgid "The selected items must share a folder"
+msgstr "Kailangang nasa iisang folder ang mga napiling item"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Kailangan ng {tool} upang likhain ang archive na ito."
+
+msgid "Show in Files"
+msgstr "Ipakita sa Mga file"
+
+msgid "Move to Trash"
+msgstr "Ilipat sa Trash"
 
 msgid "Unmount"
 msgstr "I-unmount"
@@ -233,11 +369,24 @@ msgstr "I-eject"
 msgid "Properties"
 msgstr "Mga Katangian"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Bolyum"
+
+msgid "DVD Drive"
+msgstr "Drive ng DVD"
+
+msgid "No readable disc"
+msgstr "Walang mabasang disc"
+
 msgid "Could not open GNOME Disks."
 msgstr "Hindi mabuksan ang GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Nagbago ang drive o hindi na ito available."
+
+msgid "Could not unmount the volume."
+msgstr "Hindi ma-unmount ang volume."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -250,8 +399,28 @@ msgstr ""
 "Hindi maaaring i-eject ang drive na ito. I-unmount nang hiwalay ang mga "
 "volume nito."
 
-msgid "Could not unmount the volume."
-msgstr "Hindi ma-unmount ang volume."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: kailangan ng archive file ang pag-extract."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: walang folder kung saan i-extract."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Itinigil ang pag-extract ng {label}."
+
+msgid "Moving to trash"
+msgstr "Iilipat sa Trash"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: walang isusulat."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: hindi masisimulan ang worker na isulat ito."
 
 msgid "Open With"
 msgstr "Buksan Gamit"
@@ -259,8 +428,127 @@ msgstr "Buksan Gamit"
 msgid "No application is registered for this file."
 msgstr "Walang aplikasyong nairehistro para sa file na ito."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Buksan gamit ang {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Hindi mabuksan gamit ang {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Folder na walang pamagat"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: kailangan ng folder sa disk ang pag-paste."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: hindi file sa disk."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: hindi makopya ang folder sa sarili nito."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: nasa folder na ito na."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: hindi mailipat ang folder sa sarili nito."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: hindi magamitin bilang pangalan."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: updated na."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: hindi na-paste."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Kinansela ang pag-paste ng {items} sa {place}."
+
+msgid "Operation cancelled"
+msgstr "Kinansela ang operasyon"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Hindi mailipat sa Trash; naiwan ang aytem sa dating lugar: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Hindi makapagsimula ng worker para sa operasyong ito."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} itinigil"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} inilipat sa Trash"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} binura"
+
 msgid "Nothing to paste."
 msgstr "Walang ipapaste."
+
+msgid "Multiple folders"
+msgstr "Maramhong folder"
+
+msgid "Missing destination directory"
+msgstr "Walang folder ng destinasyon"
+
+msgid "Missing temporary file"
+msgstr "Walang pansamantalang file"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Nai-save ang inilipat na file sa {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: pareho ang pinagmulan at patutunguhan"
+
+msgid "Could not safely back up the existing file"
+msgstr "Hindi ligtas na ma-back up ang umiiral na file"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "mayroon nang file na pangalan {name}."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: hindi file sa disk."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: hindi folder sa disk."
+
+msgid "Folder name:"
+msgstr "Pangalan ng folder:"
+
+msgid "New Folder"
+msgstr "Bagong Folder"
+
+msgid "New name:"
+msgstr "Bagong pangalan:"
+
+msgid "Rename"
+msgstr "Palitan ang Pangalan"
+
+msgid "Name for the shortcut:"
+msgstr "Pangalan ng shortcut:"
+
+msgid "Rename Bookmark"
+msgstr "Baguhin ang Pangalan ng Pananda"
 
 msgid "A name is needed."
 msgstr "Kailangan ng pangalan."
@@ -271,14 +559,63 @@ msgid_plural "{count} items"
 msgstr[0] "{count} mga item"
 msgstr[1] "{count} mga item"
 
+msgid "Applications"
+msgstr "Mga application"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} byte na bakante"
+
+msgid "Move Up"
+msgstr "Ilipat Pataas"
+
+msgid "Move Down"
+msgstr "Ilipat Pababa"
+
 msgid "Reconnect…"
 msgstr "I-reconnect…"
+
+msgid "Do Not Connect at Login"
+msgstr "Huwag Ikonekta sa Pagpasok"
+
+msgid "Connect at Login"
+msgstr "Ikonekta sa Pagpasok"
 
 msgid "File name"
 msgstr "Pangalan ng file"
 
+msgid "Open Files"
+msgstr "Buksan ang mga file"
+
+msgid "Select Folder"
+msgstr "Piliin ang folder"
+
+msgid "Save Files"
+msgstr "I-save ang mga file"
+
+msgid "UFlinux Files"
+msgstr "Mga file ng UFlinux"
+
 msgid "_Cancel"
 msgstr "_Kanselahin"
+
+msgid "_Open"
+msgstr "_Buksan"
+
+msgid "_Select"
+msgstr "_Piliin"
+
+msgid "_Save"
+msgstr "_I-save"
+
+msgid "Back (Alt+Left)"
+msgstr "Bumalik (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Pasulong (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "I-toggle ang Sidebar (F9)"
 
 msgid "Folder location"
 msgstr "Lokasyon ng folder"
@@ -286,8 +623,53 @@ msgstr "Lokasyon ng folder"
 msgid "Search this folder"
 msgstr "Maghanap sa folder na ito"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Nagulang folder (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Maghanap (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Pananaw na grid"
+
+msgid "List View"
+msgstr "Pananaw na listahan"
+
+msgid "Sort by Name"
+msgstr "Ayusin ayon sa pangalan"
+
+msgid "Sort by Size"
+msgstr "Ayusin ayon sa laki"
+
+msgid "Sort by Type"
+msgstr "Ayusin ayon sa uri"
+
+msgid "Sort by Date"
+msgstr "Ayusin ayon sa petsa"
+
+msgid "Automatic Preview"
+msgstr "Awtomatikong Preview"
+
+msgid "Show Hidden Files"
+msgstr "Ipakita ang mga tagong file"
+
+msgid "Refresh"
+msgstr "Sariwain"
+
 msgid "View and Sort"
 msgstr "Tingnan at Ayusin"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Bagong folder (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Pangunahing Folder"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "I-save ang {count} file sa kasalukuyang folder"
+msgstr[1] "I-save ang {count} na file sa kasalukuyang folder"
 
 msgid "File _name"
 msgstr "Pangalan _ng file"
@@ -310,11 +692,20 @@ msgstr "Gumawa"
 msgid "Could not create the folder"
 msgstr "Hindi makalikha ng folder"
 
+msgid "Replace existing file?"
+msgstr "Ipalit ang umiiral na file?"
+
+msgid "A file with this name already exists."
+msgstr "Mayroon nang file na may ganitong pangalan."
+
 msgid "Replace"
 msgstr "Palitan"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Ilagay ang ganap na landas o lokal na file URI"
+
+msgid "Open Folder"
+msgstr "Buksan ang Folder"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Pumili ng lokal na folder o nakakonektang drive"
@@ -325,8 +716,62 @@ msgstr "Naglo-load…"
 msgid "Folder unavailable"
 msgstr "Hindi available ang folder"
 
+msgid "No matching files"
+msgstr "Walang tugmang file"
+
+msgid "No available items"
+msgstr "Walang available na item"
+
+msgid "No files here"
+msgstr "Walang file rito"
+
+msgid "Bookmark This Folder"
+msgstr "I-bookmark ang Folder na Ito"
+
+msgid "Remove Bookmark"
+msgstr "Alisin ang Bookmark"
+
+msgid "Extract to Folder"
+msgstr "I-extract sa Folder"
+
 msgid "Open in Terminal"
 msgstr "Buksan sa Terminal"
+
+msgid "Empty Trash…"
+msgstr "I-clear ang Trash…"
+
+msgid "Restore"
+msgstr "Ibalik sa dati"
+
+msgid "Open in New Tab"
+msgstr "Buksan sa bagong tab"
+
+msgid "Open in Other Pane"
+msgstr "Buksan sa kabilang panel"
+
+msgid "Copy to Other Pane"
+msgstr "Kopyahin sa Kabilang Panel"
+
+msgid "Move to Other Pane"
+msgstr "Ilipat sa Kabilang Panel"
+
+msgid "More Actions"
+msgstr "Marami pang aksyon"
+
+msgid "(empty file)"
+msgstr "(walang laman ang file)"
+
+msgid "(cannot be shown)"
+msgstr "(hindi maipapakita)"
+
+msgid "Size"
+msgstr "Laki"
+
+msgid "Date modified"
+msgstr "Petsa ng pagbabago"
+
+msgid "Permissions"
+msgstr "Mga Pahintulot"
 
 msgid "No visible items"
 msgstr "Walang nakikitang item"
@@ -334,11 +779,43 @@ msgstr "Walang nakikitang item"
 msgid "Preview"
 msgstr "Paunang Tingin"
 
+msgid "Next File"
+msgstr "Susunod na file"
+
+msgid "Previous File"
+msgstr "Nakaraang file"
+
+msgid "Open With…"
+msgstr "Buksan Gamit…"
+
+msgid "Expand Preview"
+msgstr "Palakihin ang paunang tingin"
+
+msgid "Close Preview"
+msgstr "Isara ang paunang tingin"
+
+msgid "Select a file to preview"
+msgstr "Pumili ng file para sa paunang tingin"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} na item ang napili · {size} sa mga file"
+msgstr[1] "{count} na item ang napili · {size} sa mga file"
+
 msgid "Contents"
 msgstr "Nilalaman"
 
 msgid "Reading…"
 msgstr "Nagbabasa…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Orihinal na lokasyon: {path}\n"
+"Tinanggal noong: {date}"
 
 msgid "Play preview"
 msgstr "Patugtugin ang preview"
@@ -346,20 +823,35 @@ msgstr "Patugtugin ang preview"
 msgid "This media cannot be played here."
 msgstr "Hindi maaaring patugtugin dito ang media na ito."
 
+msgid "Size unknown"
+msgstr "Hindi alam ang laki"
+
+msgid "Link Target"
+msgstr "Target ng Link"
+
 msgid "Copy Location"
 msgstr "Lokasyon ng Kopya"
 
 msgid "Open Parent Folder"
 msgstr "Buksan ang Parent Folder"
 
-msgid "Permissions"
-msgstr "Mga Pahintulot"
-
 msgid "Nothing could be read"
 msgstr "Walang mabasa"
 
+msgid "The search answer is not one this program can read."
+msgstr "Hindi mabasa ng programang ito ang sagot ng paghahanap."
+
 msgid "Search files and apps"
 msgstr "Maghanap ng mga file at app"
+
+msgid "Folder and Subfolders"
+msgstr "Folder at mga Subfolder"
+
+msgid "Home"
+msgstr "Tahanan"
+
+msgid "Everywhere"
+msgstr "Saanman"
 
 msgid "Where to look"
 msgstr "Saan maghahanap"
@@ -376,8 +868,30 @@ msgstr "Nagha-hanap…"
 msgid "That search is too long to send."
 msgstr "Masyadong mahaba ang paghahanap na iyon para ipadala."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Ini-index ang {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Ini-index ang {what} — {done} sa {total} ang tapos"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Ipinapakita ang {shown} sa {total} na tugma"
+
 msgid "No matches"
 msgstr "Walang tugma"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} mga item"
+msgstr[1] "{count} mga item"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Hindi magagamit ang paghanap: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -440,6 +954,10 @@ msgstr "Bilis ng transfer"
 msgid "Measuring speed…"
 msgstr "Pagsukat ng bilis…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} mula {from} hanggang {to}"
+
 msgid "100% complete"
 msgstr "100% ckumpleto"
 
@@ -477,6 +995,28 @@ msgstr "Napahinto · {written} isinulat"
 msgid "{written} so far"
 msgstr "{written} sa ngayon"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "bandang {count} segundo"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} mga item"
+msgstr[1] "{count} mga item"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "bandang {count} oras"
+msgstr[1] "bandang {count} oras"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "bandang {count} araw"
+msgstr[1] "bandang {count} araw"
+
 msgid "File Operations"
 msgstr "Mga Operasyon sa File"
 
@@ -486,14 +1026,71 @@ msgstr "Itigil ang Lahat"
 msgid "Cancel All"
 msgstr "Kanselahin ang Lahat"
 
+msgid "In progress"
+msgstr "Isinasagawa"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Mga operasyon sa file ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "Ituloy Lahat"
+
 msgid "Show transfer details"
 msgstr "Ipakita ang mga detalye ng transfer"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Ibalik ang {rows} mula sa Trash"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Ibalik ang {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Inalis ang {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Tingnan ang {folder} para sa mga hindi naibalik na file."
 
 msgid "Undoing stopped"
 msgstr "Pinipigilan ang pagbawi"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "pinalitan ang {name}, at wala na ang dating laman."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "pinalitan ang {name}, ngunit hindi ito napanatili."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Hindi maibalik ang {name} ({error}). Nai-save ang orihinal sa {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "Napili ang {count} sa {shown} aytem"
+msgstr[1] "Napili ang {count} sa {shown} mga aytem"
+
 msgid "Empty folder"
 msgstr "Walang laman na folder"
+
+msgid "No matches. Clear the search to show all items."
+msgstr ""
+"Walang tumutugma. Linisin ang paghahanap upang maipakita ang lahat ng item."
+
+msgid "Clear Search"
+msgstr "I-clear ang paghahanap"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Hindi ma-load ang lokasyong ito. Pindutin ang F5 para subukang muli."
+
+msgid "Retry"
+msgstr "Subukan muli"
 
 msgid "Columns"
 msgstr "Mga Kolum"
@@ -501,14 +1098,21 @@ msgstr "Mga Kolum"
 msgid "Restore Selected"
 msgstr "Ibawi ang Napili"
 
-msgid "Empty Trash…"
-msgstr "I-clear ang Trash…"
-
 msgid "Main Menu"
 msgstr "Pangunahing Menu"
 
 msgid "Could not start loading this collection."
 msgstr "Hindi makapagsimula sa pag-load ng koleksyong ito."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: hindi masisimulan ang reader."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: hindi lalabas ang mga pagbabago rito hangga't hindi ni-reload ang "
+"folder na ito."
 
 msgid "Trash is empty"
 msgstr "Walang laman ang Trash"
@@ -523,14 +1127,18 @@ msgstr "Wala pang naka-star"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} hindi available"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Hindi ma-load ang lokasyong ito. Pindutin ang F5 para subukang muli."
+msgid "Enter Administrator Mode"
+msgstr "Pumasok sa Mode ng Administrator"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Ibawi ang item na ito mula sa Trash bago buksan ito."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "I-toggle ang Sidebar (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Hindi mabuksan ang {name}: {error}"
+
+msgid "Dismiss"
+msgstr "Alisin"
 
 msgid "Show All Tabs"
 msgstr "Ipakita ang Lahat ng Tab"
@@ -556,9 +1164,11 @@ msgstr "Tirahan"
 msgid "Filter names in this folder"
 msgstr "I-filter ang mga pangalan sa folder na ito"
 
-msgid "No matches. Clear the search to show all items."
-msgstr ""
-"Walang tumutugma. Linisin ang paghahanap upang maipakita ang lahat ng item."
+msgid "New Tab"
+msgstr "Bagong Tab"
+
+msgid "Split View"
+msgstr "Hatiling Tanawin"
 
 msgid "Keyboard Shortcuts"
 msgstr "Mga Shortcut Pang-Keyboard"
@@ -569,29 +1179,20 @@ msgstr "I-undo"
 msgid "Sidebar"
 msgstr "Sidbar"
 
-msgid "Automatic Preview"
-msgstr "Awtomatikong Preview"
-
-msgid "New Folder"
-msgstr "Bagong Folder"
-
 msgid "Show hidden files"
 msgstr "Ipakita ang mga nakatagong file"
 
-msgid "Picture previews"
-msgstr "Mga preview ng larawan"
+msgid "Show file extensions"
+msgstr "Ipakita ang mga ekstensiyon ng talaksan"
+
+msgid "File previews"
+msgstr "Silip ng mga talaksan"
 
 msgid "New window"
 msgstr "Bagong bintana"
 
-msgid "Size"
-msgstr "Laki"
-
 msgid "Type"
 msgstr "Uri"
-
-msgid "Date modified"
-msgstr "Petsa ng pagbabago"
 
 msgid "Reverse order"
 msgstr "Baligtarin ang pagkakasunod-sunod"
@@ -602,8 +1203,9 @@ msgstr "Tingin"
 msgid "Sort By"
 msgstr "Ayusin Ayon Sa"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Hindi mabuksan ang koneksyon sa network: {error}"
 
 msgid "Drive ejected."
 msgstr "Na-eject ang drive."
@@ -611,17 +1213,11 @@ msgstr "Na-eject ang drive."
 msgid "Drive operation failed."
 msgstr "Nabigo ang operasyon ng drive."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Nakamount ang volume"
 
 msgid "Volume safe to remove"
 msgstr "Ligtas nang alisin ang volume"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "I-disconnect ang stale share bago i-reconnect."
@@ -629,12 +1225,11 @@ msgstr "I-disconnect ang stale share bago i-reconnect."
 msgid "Could not save the login preference. Try again shortly."
 msgstr "Hindi maisave ang login preference. Subukan muli mamaya."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"Tanging mga lokal na file at nakamount na share lamang ang maaaring i-drop."
+msgid "Could not create link."
+msgstr "Hindi nagawa ang link."
 
-msgid "Could not read the dropped files."
-msgstr "Hindi nabasa ang mga na-drop na file."
+msgid "Restoring from Trash"
+msgstr "Ibinabalik mula sa Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -643,6 +1238,12 @@ msgstr "Tinanggal ang bookmark para sa {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Naka-bookmark ang {name}"
+
+msgid "Bookmark renamed"
+msgstr "Pinalitan ang pangalan ng bookmark"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Wala na sa sidbar ang bookmark na iyon"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -656,8 +1257,9 @@ msgstr "Hindi maibabalik ang mga item na ito mula sa Trash."
 msgid "Delete Permanently"
 msgstr "Burahin Nang Permanenteng"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Kailangan ang rar command para makagawa ng mga RAR archive."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Hindi makopya ang mga file: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Hindi available ang folder na ito."
@@ -668,69 +1270,11 @@ msgstr "Hindi mabuksan ang Terminal."
 msgid "Send via Bluetooth…"
 msgstr "Ipadala sa pamamagitan ng Bluetooth…"
 
+msgid "New Document"
+msgstr "Bagong dokumento"
+
 msgid "Parent folders"
 msgstr "Mga parent folder"
-
-msgid "Dismiss"
-msgstr "Alisin"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "Bagong Tab (Ctrl+T)"
-
-msgid "File Manager"
-msgstr "Tagapamahala ng mga File"
-
-msgid "Browse files, archives and network shares"
-msgstr "Mag-browse ng mga file, archive, at network share"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "folder;manager;galugarin;disk;dokumento;archive;"
-
-msgid "New Window"
-msgstr "Bagong Bintana"
-
-msgid "My Computer"
-msgstr "Aking Kompyuter"
-
-msgid "Connect to a network share"
-msgstr "Kumonekta sa isang network share"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr ""
-"Ilagay ang iyong lokal na password ng account upang kumonekta sa network "
-"share."
-
-msgid "Disconnect a managed network share"
-msgstr "I-disconnect ang isang pinamamahalaang network share"
-
-msgid "Disconnect a managed network share."
-msgstr "I-disconnect ang isang pinamamahalaang network share."
-
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
-
-msgid "Safely unmount a local volume"
-msgstr "Ligtas na i-unmount ang isang lokal na volume"
-
-msgid "Safely unmount a local volume."
-msgstr "Ligtas na i-unmount ang isang lokal na volume."
-
-
-msgid "Rename"
-msgstr "Palitan ang Pangalan"
-
-msgid "Save"
-msgstr "I-save"
-
-msgid "Enter Administrator Mode"
-msgstr "Pumasok sa Mode ng Administrator"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr ""
-"Mag-authenticate upang pamahalaan ang mga protektadong file sa tab na ito."
 
 msgid "Administrator Mode"
 msgstr "Mode ng Administrator"
@@ -744,6 +1288,9 @@ msgstr "Lumabas sa Mode ng Administrator"
 msgid "Administrator authentication was cancelled or failed."
 msgstr "Kinansela o nabigo ang authentication ng Administrator."
 
+msgid "Absolute path"
+msgstr "Ganap na landas"
+
 msgid "Reload"
 msgstr "I-reload"
 
@@ -755,6 +1302,9 @@ msgstr "Kopyahin Sa…"
 
 msgid "Move To…"
 msgstr "Ilipat Sa…"
+
+msgid "Save"
+msgstr "I-save"
 
 msgid "Save or cancel the current edit first."
 msgstr "I-save muna o kanselahin ang kasalukuyang edit."
@@ -785,35 +1335,48 @@ msgstr "Ilagay ang buong landas ng destinasyon, kasama ang bagong pangalan."
 msgid "Invalid name or path"
 msgstr "Hindi wastong pangalan o landas"
 
-msgid "Paired tab"
-msgstr "Magkapares na tab"
+msgid "This folder is read-only."
+msgstr "Read-only ang folder na ito."
 
+msgid "Open Desktop in Files"
+msgstr "Buksan ang Desktop sa Mga file"
 
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Bolyum"
+msgid "Change Wallpaper"
+msgstr "Baguhin ang Wallpaper"
 
-msgid "Absolute path"
-msgstr "Ganap na landas"
+msgid "Display Settings"
+msgstr "Mga Setting ng Display"
 
+msgid "Delete"
+msgstr "Burahin"
+
+msgid "Copy"
+msgstr "Kopyahin"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+"Tanging mga lokal na file at nakamount na share lamang ang maaaring i-drop."
+
+msgid "Could not read the dropped files."
+msgstr "Hindi nabasa ang mga na-drop na file."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Hindi ma-drop ang folder sa loob nito mismo."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Hindi available o hindi balido ang target ng link."
 
 msgid "New Shortcut"
 msgstr "Bagong Shortcut"
 
-msgid "Link Target"
-msgstr "Target ng Link"
+msgid "File, folder or web address"
+msgstr "File, folder o web address"
 
 msgid "Destination folder"
 msgstr "Folder ng destinasyon"
 
-msgid "File, folder or web address"
-msgstr "File, folder o web address"
-
-msgid "Parent Folder"
-msgstr "Pangunahing Folder"
-
-msgid "Could not create link."
-msgstr "Hindi nagawa ang link."
+msgid "The Desktop folder is unavailable."
+msgstr "Hindi magagamit ang folder ng Desktop."
 
 msgid "New Shortcut…"
 msgstr "Bagong Shortcut…"
@@ -821,11 +1384,8 @@ msgstr "Bagong Shortcut…"
 msgid "Paste as Link"
 msgstr "I-paste bilang Link"
 
-msgid "The Desktop folder is unavailable."
-msgstr "Hindi magagamit ang folder ng Desktop."
-
-msgid "The link target is unavailable or invalid."
-msgstr "Hindi available o hindi balido ang target ng link."
+msgid "Open Target Location"
+msgstr "Buksan ang Lokasyon ng Target"
 
 msgid "Create Symbolic Link"
 msgstr "Gumawa ng Symbolic Link"
@@ -833,14 +1393,38 @@ msgstr "Gumawa ng Symbolic Link"
 msgid "Create Desktop Shortcut"
 msgstr "Gumawa ng Shortcut sa Desktop"
 
-msgid "Open Target Location"
-msgstr "Buksan ang Lokasyon ng Target"
+msgid "New Tab (Ctrl+T)"
+msgstr "Bagong Tab (Ctrl+T)"
 
-msgid "Show file extensions"
-msgstr "Ipakita ang mga ekstensiyon ng talaksan"
+msgid "Paired tab"
+msgstr "Magkapares na tab"
 
-msgid "File previews"
-msgstr "Silip ng mga talaksan"
+msgid "Tabs and panes"
+msgstr "Mga Tab at Panel"
+
+msgid "Next tab"
+msgstr "Susunod na Tab"
+
+msgid "Previous tab"
+msgstr "Nakaraang Tab"
+
+msgid "Grid"
+msgstr "Grid"
+
+msgid "List"
+msgstr "Listahan"
+
+msgid "Restore Closed Tab"
+msgstr "Ibalik ang Isarang Tab"
+
+msgid "Move Tab to New Window"
+msgstr "Ilipat ang Tab sa Bagong Bintana"
+
+msgid "Close Other Tabs"
+msgstr "Isara ang Ibang Tab"
+
+msgid "Close Tab"
+msgstr "Isara ang Tab"
 
 msgid "Icon size"
 msgstr "Laki ng icon"
@@ -854,79 +1438,44 @@ msgstr "Palakihin"
 msgid "Reset zoom"
 msgstr "Ibalik ang laki"
 
-msgid "Open"
-msgstr "Buksan"
+msgid "File Manager"
+msgstr "Tagapamahala ng mga File"
 
-msgid "Open With…"
-msgstr "Buksan Gamit…"
+msgid "Browse files, archives and network shares"
+msgstr "Mag-browse ng mga file, archive, at network share"
 
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} na item ang napili · {size} sa mga file"
-msgstr[1] "{count} na item ang napili · {size} sa mga file"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "folder;manager;galugarin;disk;dokumento;archive;"
 
-msgid "(empty file)"
-msgstr "(walang laman ang file)"
+msgid "New Window"
+msgstr "Bagong Bintana"
 
-msgid "(cannot be shown)"
-msgstr "(hindi maipapakita)"
+msgid "My Computer"
+msgstr "Aking Kompyuter"
 
-msgid "Next File"
-msgstr "Susunod na file"
+msgid "Connect to a network share"
+msgstr "Kumonekta sa isang network share"
 
-msgid "Previous File"
-msgstr "Nakaraang file"
-
-msgid "Expand Preview"
-msgstr "Palakihin ang paunang tingin"
-
-msgid "Close Preview"
-msgstr "Isara ang paunang tingin"
-
-msgid "Select a file to preview"
-msgstr "Pumili ng file para sa paunang tingin"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
+msgid "Enter your local account password to connect to the network share."
 msgstr ""
-"Orihinal na lokasyon: {path}\n"
-"Tinanggal noong: {date}"
+"Ilagay ang iyong lokal na password ng account upang kumonekta sa network "
+"share."
 
-msgid "Applications could not be loaded"
-msgstr "Hindi ma-load ang mga application"
+msgid "Disconnect a managed network share"
+msgstr "I-disconnect ang isang pinamamahalaang network share"
 
-msgid "Applications"
-msgstr "Mga application"
+msgid "Disconnect a managed network share."
+msgstr "I-disconnect ang isang pinamamahalaang network share."
 
-msgid "Application unavailable"
-msgstr "Hindi available ang application"
+msgid "Authenticate to manage protected files in this tab."
+msgstr ""
+"Mag-authenticate upang pamahalaan ang mga protektadong file sa tab na ito."
 
-msgid "UFlinux Store is unavailable"
-msgstr "Hindi available ang UFlinux Store"
+msgid "Safely unmount a local volume"
+msgstr "Ligtas na i-unmount ang isang lokal na volume"
 
-msgid "Show in UFlinux Store"
-msgstr "Ipakita sa UFlinux Store"
+msgid "Safely unmount a local volume."
+msgstr "Ligtas na i-unmount ang isang lokal na volume."
 
-msgid "Show in Files"
-msgstr "Ipakita sa Mga file"
-
-msgid "Move to Trash"
-msgstr "Ilipat sa Trash"
-
-msgid "This folder is read-only."
-msgstr "Read-only ang folder na ito."
-
-msgid "Open Desktop in Files"
-msgstr "Buksan ang Desktop sa Mga file"
-
-msgid "Change Wallpaper"
-msgstr "Baguhin ang Wallpaper"
-
-msgid "Display Settings"
-msgstr "Mga Setting ng Display"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Hindi ma-drop ang folder sa loob nito mismo."
+#~ msgid "Picture previews"
+#~ msgstr "Mga preview ng larawan"

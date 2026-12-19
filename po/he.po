@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 2 ? 1 : 2);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after דורש מספר שניות"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} אינו מספר"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "אפשרות בלתי מוכרת {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -41,13 +52,17 @@ msgstr ""
 "\n"
 "שימוש:\n"
 "  uflinux-files [PATH|URL ...]          פתח חלון, טבלה אחת לכל מקום\n"
-"  uflinux-files --sweep-mounts          נקה את המתאמים המתים והקבצים הנותרים\n"
-"  uflinux-files --connect-at-login      מתאם את השיתופים שמסומנים connect בפתיחת התוכנה\n"
-"  uflinux-files --desktop-icons         יצר את הדסקטופ, אם אין shell שיוצר אותו\n"
+"  uflinux-files --sweep-mounts          נקה את המתאמים המתים והקבצים "
+"הנותרים\n"
+"  uflinux-files --connect-at-login      מתאם את השיתופים שמסומנים connect "
+"בפתיחת התוכנה\n"
+"  uflinux-files --desktop-icons         יצר את הדסקטופ, אם אין shell שיוצר "
+"אותו\n"
 "  uflinux-files --version\n"
 "\n"
 "אפשרויות עבור --sweep-mounts:\n"
-"  --idle-after SECONDS   גם הסיר את השיתופים שאינם בשימוש לפחות במשך זמן כזה\n"
+"  --idle-after SECONDS   גם הסיר את השיתופים שאינם בשימוש לפחות במשך זמן "
+"כזה\n"
 "  --json                 דיווח מה נעשה כאובייקט JSON אחד\n"
 "\n"
 "אפשרויות עבור --connect-at-login:\n"
@@ -140,6 +155,33 @@ msgstr "שיטת אימות שאינה תומכת."
 msgid "{share} is connected."
 msgstr "{share} מחובר."
 
+msgid "Applications could not be loaded"
+msgstr "לא ניתן לטעון את היישומים"
+
+msgid "Application unavailable"
+msgstr "היישום אינו זמין"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store אינו זמין"
+
+msgid "Open"
+msgstr "פתיחה"
+
+msgid "Show in UFlinux Store"
+msgstr "הצגה ב-UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "לוח הגזירים לא מכיל טקסט תקין."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "לוח הגזירים מכיל פעולת קבצים לא מוכרת."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "ניתן להדביק קבצים מקומיים ושיתופים מונטים בלבד"
+
+msgid "The file clipboard is too large"
+msgstr "לוח הגזירים גדול מדי"
+
 msgid "Could not read clipboard files."
 msgstr "לא ניתן היה לקרוא קבצי השמאלון."
 
@@ -148,6 +190,10 @@ msgstr "אי אפשר להתחיל קורא."
 
 msgid "Read-only"
 msgstr "קריאה בלבד"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} פנויים מתוך {total}"
 
 msgid "Format…"
 msgstr "אתחול…"
@@ -178,9 +224,59 @@ msgstr "חיבור מחדש"
 msgid "Forget"
 msgstr "שכחה"
 
+msgid "Already up to date"
+msgstr "כבר מעודכן"
+
+msgid "Replace this folder?"
+msgstr "להחליף את התיקייה הזו?"
+
+msgid "Replace this file?"
+msgstr "להחליף את הקובץ הזה?"
+
+msgid "Replace it with:"
+msgstr "להחליף ב־:"
+
+msgid "The one already there:"
+msgstr "זה שכבר שם:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "החל על {count} ההתנגשויות שנותרו"
+
+msgid "Cancel"
+msgstr "ביטול"
+
+msgid "Skip"
+msgstr "דילוג"
+
+msgid "_Rename"
+msgstr "_שינוי שם"
+
+msgid "_Replace"
+msgstr "_החלפה"
+
+msgid "Overwrite if _newer"
+msgstr "_דריסה אם העתק עדכן יותר"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "החלף את הקובץ בתיקיה רק אם זה שאתה מעתיק הוא חדש יותר."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "תיקייה עם {items}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "תיקייה"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, שונה {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{kind} בשם “{name}” כבר נמצא ב־{place}."
 
 msgid "Server type"
 msgstr "סוג שרת"
@@ -193,9 +289,6 @@ msgstr "השתמש בחיבור בטוח"
 
 msgid "Remember this password"
 msgstr "זכור את הסיסמה הזו"
-
-msgid "Cancel"
-msgstr "ביטול"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -214,9 +307,54 @@ msgstr "מתחבר…"
 msgid "The connection worker stopped. Try again."
 msgstr "עובד החיבור נעצר. נסה שוב."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: לא ניתן להתחיל עיגון"
+
+msgid "Templates is disabled"
+msgstr "התבניות מושבתות"
+
+msgid "The template is no longer available"
+msgstr "התבנית אינה זמינה עוד"
+
+msgid "No free name for this template"
+msgstr "אין שם פנוי לתבנית הזו"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "תבנית"
+
+msgid "Archive name"
+msgstr "שם הארכיון"
+
+msgid "Enter a filename."
+msgstr "נא להזין שם קובץ."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "הפקודה rar נדרשת ליצירת ארכיונים RAR."
+
+msgid "An item with this name already exists."
+msgstr "כבר קיים פריט בעל השם הזה."
+
+msgid "Compress"
+msgstr "דחיסה"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "היצירה בוטלה."
+
+msgid "The selected items must share a folder"
+msgstr "על הפריטים הנבחרים להיות באותה התיקייה"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "נדרש {tool} ליצירת הארכיון הזה."
+
+msgid "Show in Files"
+msgstr "הצגה בקבצים"
+
+msgid "Move to Trash"
+msgstr "העברה לאשפה"
 
 msgid "Unmount"
 msgstr "ביטול עיגון"
@@ -228,11 +366,24 @@ msgstr "שליפה"
 msgid "Properties"
 msgstr "מאפיינים"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} עוצמת שמע"
+
+msgid "DVD Drive"
+msgstr "כונן DVD"
+
+msgid "No readable disc"
+msgstr "אין דיסק קריא"
+
 msgid "Could not open GNOME Disks."
 msgstr "לא ניתן היה לפתוח את GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "הדיסק השתנה או אינו זמין יותר."
+
+msgid "Could not unmount the volume."
+msgstr "לא ניתן היה להסיר את ההעתקה."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -241,8 +392,28 @@ msgstr "כונן זה משתף אנרגיה עם כוננים אחרים. הסי
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "לא ניתן להוציא את הכונן הזה. הסירו את ההעתקות של נפחיו בנפרד."
 
-msgid "Could not unmount the volume."
-msgstr "לא ניתן היה להסיר את ההעתקה."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: חילוץ דורש קובץ ארכיון."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: אין תיקייה לחלץ אליה."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "החילוץ של {label} נעצר."
+
+msgid "Moving to trash"
+msgstr "העברה לאשפה"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: אין מה לכתוב."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: לא ניתן להפעיל תהליך כתיבה."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -251,8 +422,129 @@ msgstr "פתיחה באמצעות"
 msgid "No application is registered for this file."
 msgstr "אין יישום רשום עבור קובץ זה."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "פתיחה בעזרת {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "לא ניתן לפתוח בעזרת {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "תיקייה ללא שם"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: הדבקה דורשת תיקייה בדיסק."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: אינו קובץ בדיסק."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: לא ניתן להעתיק תיקייה לתוך עצמה."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: כבר בתיקייה הזו."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: לא ניתן להעביר תיקייה לתוך עצמה."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: לא יכול לשמש כשם."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: כבר מעודכן."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: לא הודבק."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "הדבקת {items} אל {place} בוטלה."
+
+msgid "Operation cancelled"
+msgstr "הפעולה בוטלה"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "לא ניתן להעביר ל־Trash; הפריט נשאר במקומו: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "לא ניתן להפעיל תהליך עבור הפעולה הזו."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} נעצר"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} הועברו לסל המחזור"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} נמחקו"
+
 msgid "Nothing to paste."
 msgstr "אין מה לתלות."
+
+msgid "Multiple folders"
+msgstr "מספר תיקיות"
+
+msgid "Missing destination directory"
+msgstr "חסרה תיקיית יעד"
+
+msgid "Missing temporary file"
+msgstr "חסר קובץ זמני"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. הקובץ שהועבר נשמר ב־{place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: מקור ויעד זהים"
+
+msgid "Could not safely back up the existing file"
+msgstr "לא ניתן לגבות את הקובץ הקיים באופן מאובטח"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "קובץ בשם {name} כבר קיים."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: אינו קובץ בדיסק."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: אינה תיקייה בדיסק."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "שם התיקייה:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "תיקייה חדשה"
+
+msgid "New name:"
+msgstr "שם חדש:"
+
+msgid "Rename"
+msgstr "שינוי שם"
+
+msgid "Name for the shortcut:"
+msgstr "שם הקיצור:"
+
+msgid "Rename Bookmark"
+msgstr "שינוי שם הסימנייה"
 
 msgid "A name is needed."
 msgstr "נדרש שם."
@@ -264,15 +556,67 @@ msgstr[0] "(מספרים 1) {count} פריט"
 msgstr[1] "(מספרים 2) {count} פריטים"
 msgstr[2] "(מספרים 0, 3, 4, 5, 6, 7, 8, 9) {count} פריטים"
 
+msgid "Applications"
+msgstr "יישומים"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} בייטים פנויים"
+
+msgid "Move Up"
+msgstr "הזזה למעלה"
+
+msgid "Move Down"
+msgstr "הזזה למטה"
+
 msgid "Reconnect…"
 msgstr "חיבור מחדש…"
+
+msgid "Do Not Connect at Login"
+msgstr "לא להתחבר בכניסה"
+
+msgid "Connect at Login"
+msgstr "התחברות בכניסה"
 
 msgid "File name"
 msgstr "שם הקובץ"
 
 # Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "פתיחת קבצים"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "בחירת תיקייה"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "שמירת קבצים"
+
+msgid "UFlinux Files"
+msgstr "קבצי UFlinux"
+
+# Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_ביטול"
+
+msgid "_Open"
+msgstr "_פתח"
+
+msgid "_Select"
+msgstr "_בחר"
+
+msgid "_Save"
+msgstr "_שמור"
+
+msgid "Back (Alt+Left)"
+msgstr "חזרה (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "קדימה (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "הפעל/כיבוי סורג (F9)"
 
 msgid "Folder location"
 msgstr "מיקום התיקייה"
@@ -280,8 +624,57 @@ msgstr "מיקום התיקייה"
 msgid "Search this folder"
 msgstr "חפש בתיקייה הזו"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "תיקיית אב (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "חיפוש (Ctrl+F)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid View"
+msgstr "תצוגת רשת"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List View"
+msgstr "תצוגת רשימה"
+
+msgid "Sort by Name"
+msgstr "מיון לפי שם"
+
+msgid "Sort by Size"
+msgstr "מיון לפי גודל"
+
+msgid "Sort by Type"
+msgstr "מיון לפי סוג"
+
+msgid "Sort by Date"
+msgstr "מיון לפי תאריך"
+
+msgid "Automatic Preview"
+msgstr "הצגה מוקדמת אוטומטית"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "הצגת קבצים נסתרים"
+
+msgid "Refresh"
+msgstr "רענון"
+
 msgid "View and Sort"
 msgstr "הצג וסדר"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "תיקייה חדשה (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "תיקייה הורה"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "שמירת {count} קובץ בתיקייה הנוכחית"
+msgstr[1] "שמירת {count} קבצים בתיקייה הנוכחית"
+msgstr[2] "שמירת {count} קבצים בתיקייה הנוכחית"
 
 msgid "File _name"
 msgstr "שם הקובץ (_N)"
@@ -305,11 +698,21 @@ msgstr "י_צירה"
 msgid "Could not create the folder"
 msgstr "לא ניתן ליצור את התיקייה"
 
+msgid "Replace existing file?"
+msgstr "להחליף את הקובץ הקיים?"
+
+msgid "A file with this name already exists."
+msgstr "כבר קיים קובץ בעל השם הזה."
+
 msgid "Replace"
 msgstr "החלף"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "הזן דרך מוחלטת או URI של קובץ מקומי"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "פתיחת תיקייה"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "בחר תיקייה מקומית או כונן מחובר"
@@ -321,8 +724,65 @@ msgstr "בטעינה…"
 msgid "Folder unavailable"
 msgstr "התיקייה לא זמינה"
 
+msgid "No matching files"
+msgstr "אין קבצים תואמים"
+
+msgid "No available items"
+msgstr "אין פריטים זמינים"
+
+msgid "No files here"
+msgstr "אין כאן קבצים"
+
+msgid "Bookmark This Folder"
+msgstr "הוספת התיקייה לסימניות"
+
+msgid "Remove Bookmark"
+msgstr "הסרת סימנייה"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "חילוץ לתיקייה"
+
 msgid "Open in Terminal"
 msgstr "פתח בטרמינל"
+
+msgid "Empty Trash…"
+msgstr "אשפה ריקה…"
+
+msgid "Restore"
+msgstr "שחזור"
+
+msgid "Open in New Tab"
+msgstr "פתיחה בלשונית חדשה"
+
+msgid "Open in Other Pane"
+msgstr "פתיחה בחלונית השנייה"
+
+msgid "Copy to Other Pane"
+msgstr "העתקה לחלונית האחרת"
+
+msgid "Move to Other Pane"
+msgstr "העברה לחלונית האחרת"
+
+msgid "More Actions"
+msgstr "פעולות נוספות"
+
+msgid "(empty file)"
+msgstr "(קובץ ריק)"
+
+msgid "(cannot be shown)"
+msgstr "(לא ניתן להצגה)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "גודל"
+
+msgid "Date modified"
+msgstr "תאריך עריכה"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "הרשאות"
 
 msgid "No visible items"
 msgstr "אין פריטים נראים"
@@ -331,6 +791,31 @@ msgstr "אין פריטים נראים"
 msgid "Preview"
 msgstr "תצוגה מקדימה"
 
+msgid "Next File"
+msgstr "הקובץ הבא"
+
+msgid "Previous File"
+msgstr "הקובץ הקודם"
+
+msgid "Open With…"
+msgstr "פתיחה באמצעות…"
+
+msgid "Expand Preview"
+msgstr "הרחבת תצוגה מקדימה"
+
+msgid "Close Preview"
+msgstr "סגירת תצוגה מקדימה"
+
+msgid "Select a file to preview"
+msgstr "בחר קובץ לתצוגה מקדימה"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "נבחר פריט אחד ({count}) · {size} בקבצים"
+msgstr[1] "נבחרו {count} פריטים · {size} בקבצים"
+msgstr[2] "נבחרו {count} פריטים · {size} בקבצים"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "תכנים"
@@ -338,11 +823,25 @@ msgstr "תכנים"
 msgid "Reading…"
 msgstr "קריאה…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"מיקום מקורי: {path}\n"
+"נמחק: {date}"
+
 msgid "Play preview"
 msgstr "שמע הצגה"
 
 msgid "This media cannot be played here."
 msgstr "אין אפשרות להנגן את המדיה הזו כאן."
+
+msgid "Size unknown"
+msgstr "גודל לא ידוע"
+
+msgid "Link Target"
+msgstr "יעד קישור"
 
 msgid "Copy Location"
 msgstr "העתק מיקום"
@@ -351,15 +850,23 @@ msgstr "העתק מיקום"
 msgid "Open Parent Folder"
 msgstr "פתיחת תיקייה מכילה"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "הרשאות"
-
 msgid "Nothing could be read"
 msgstr "לא ניתן היה לקרוא דבר"
 
+msgid "The search answer is not one this program can read."
+msgstr "התוכנית הזו לא יכולה לקרוא את תשובת החיפוש."
+
 msgid "Search files and apps"
 msgstr "חפש קבצים ויישומים"
+
+msgid "Folder and Subfolders"
+msgstr "תיקייה ותיקיות משנה"
+
+msgid "Home"
+msgstr "בית"
+
+msgid "Everywhere"
+msgstr "בכל מקום"
 
 msgid "Where to look"
 msgstr "היכן לחפש"
@@ -377,8 +884,31 @@ msgstr "מתבצע חיפוש…"
 msgid "That search is too long to send."
 msgstr "החיפוש הזה ארוך מדי כדי לשלוח."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "אינדוקס של {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "אינדוקס של {what} — {done} מתוך {total} הושלמו"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "מוצגות {shown} מתוך {total} התאמות"
+
 msgid "No matches"
 msgstr "אין תוצאות"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "(מספרים 1) {count} פריט"
+msgstr[1] "(מספרים 2) {count} פריטים"
+msgstr[2] "(מספרים 0, 3, 4, 5, 6, 7, 8, 9) {count} פריטים"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "החיפוש אינו זמין: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr "החיפוש אינו פועל. התחיל uflinux-searchd, או יצא מהתוכנה וחזור שוב."
@@ -442,6 +972,10 @@ msgstr "מהירות העברה"
 msgid "Measuring speed…"
 msgstr "מדידת מהירות…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} מ־{from} אל {to}"
+
 msgid "100% complete"
 msgstr "100% cמושלם"
 
@@ -481,6 +1015,31 @@ msgstr "עצר · {written} כתוב"
 msgid "{written} so far"
 msgstr "{written} עד כה"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "כ־{count} שניות"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "(מספרים 1) {count} פריט"
+msgstr[1] "(מספרים 2) {count} פריטים"
+msgstr[2] "(מספרים 0, 3, 4, 5, 6, 7, 8, 9) {count} פריטים"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "כ־{count} שעה"
+msgstr[1] "כ־{count} שעתיים"
+msgstr[2] "כ־{count} שעות"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "כ־{count} יום"
+msgstr[1] "כ־{count} יומיים"
+msgstr[2] "כ־{count} ימים"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "פעולות קבצים"
@@ -491,15 +1050,73 @@ msgstr "עצירה כולה"
 msgid "Cancel All"
 msgstr "ביטול כולה"
 
+msgid "In progress"
+msgstr "בתהליך"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "פעולות קבצים ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "המשך הכול"
+
 msgid "Show transfer details"
 msgstr "הצג פרטי העברה"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "{rows} הוחזרו מסל המחזור"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} הוחזרו"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} הוסרו"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " נא לבדוק ב־{folder} אם נשארו קבצים שלא שוחזרו."
 
 msgid "Undoing stopped"
 msgstr "ביטול שנעצר"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "החליף את {name}, והתוכן הישן שלו אבד."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "החליף את {name}, ולא ניתן היה לשמור אותו."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "לא ניתן לשחזר את {name} ({error}). המקור נשמר ב־{place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} מתוך {shown} פריט נבחר"
+msgstr[1] "{count} מתוך {shown} פריטים נבחרו"
+msgstr[2] "{count} מתוך {shown} פריטים נבחרו"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "תיקייה ריקה"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "אין התאמות. מחק את החיפוש כדי להציג את כל האיברים."
+
+msgid "Clear Search"
+msgstr "נקה חיפוש"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "לא ניתן לטעון את המקום הזה. לחץ F5 כדי לנסות שוב."
+
+msgid "Retry"
+msgstr "נסה שוב"
 
 msgid "Columns"
 msgstr "עמודות"
@@ -507,15 +1124,20 @@ msgstr "עמודות"
 msgid "Restore Selected"
 msgstr "שחזור בחירה"
 
-msgid "Empty Trash…"
-msgstr "אשפה ריקה…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "תפריט ראשי"
 
 msgid "Could not start loading this collection."
 msgstr "לא ניתן להתחיל לטעון את האוסף הזה."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: לא ניתן להפעיל קורא."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: השינויים כאן יופיעו רק לאחר טעינה מחדש של התיקייה הזו."
 
 msgid "Trash is empty"
 msgstr "השוליים ריקים"
@@ -530,14 +1152,19 @@ msgstr "עדיין שום דבר בקוּמות"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} לא זמינים"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "לא ניתן לטעון את המקום הזה. לחץ F5 כדי לנסות שוב."
+msgid "Enter Administrator Mode"
+msgstr "היכנס למצב מנהל"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "החזר את הפריט הזה מהשוליים לפני פתיחתו."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "הפעל/כיבוי סורג (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "לא ניתן לפתוח את {name}: {error}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Dismiss"
+msgstr "התעלמות"
 
 msgid "Show All Tabs"
 msgstr "הראה כל תאים"
@@ -565,8 +1192,12 @@ msgstr "כתובת"
 msgid "Filter names in this folder"
 msgstr "סינון שמות בפנים הקובץ הזה"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "אין התאמות. מחק את החיפוש כדי להציג את כל האיברים."
+msgid "New Tab"
+msgstr "לשונית חדשה"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Split View"
+msgstr "תצוגה מפוצלת"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -580,33 +1211,22 @@ msgstr "ביטול"
 msgid "Sidebar"
 msgstr "סרגל צד"
 
-msgid "Automatic Preview"
-msgstr "הצגה מוקדמת אוטומטית"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "תיקייה חדשה"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "הצגת קבצים נסתרים"
 
-msgid "Picture previews"
-msgstr "הצגות תמונות"
+msgid "Show file extensions"
+msgstr "הצגת סיומות קבצים"
+
+msgid "File previews"
+msgstr "תצוגות מקדימות של קבצים"
 
 msgid "New window"
 msgstr "חלון חדש"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "גודל"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "סוג"
-
-msgid "Date modified"
-msgstr "תאריך עריכה"
 
 msgid "Reverse order"
 msgstr "סדר הפוך"
@@ -618,8 +1238,9 @@ msgstr "תצוגה"
 msgid "Sort By"
 msgstr "סידור לפי"
 
-msgid "This volume cannot be opened."
-msgstr "לא ניתן לפתוח את הכרך הזה."
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "לא ניתן לפתוח חיבור רשת: {error}"
 
 msgid "Drive ejected."
 msgstr "הדיסק הוצא."
@@ -627,17 +1248,11 @@ msgstr "הדיסק הוצא."
 msgid "Drive operation failed."
 msgstr "כישלון בפעולת הדיסק."
 
-msgid "The mount point is in use."
-msgstr "נקודת התקנה בשימוש."
-
 msgid "Volume mounted"
 msgstr "הווליום מונט"
 
 msgid "Volume safe to remove"
 msgstr "הווליום בטוח לפירוק"
-
-msgid "Could not change the volume mount"
-msgstr "לא ניתן לשנות את הרכישת הווליום"
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "הפרד את השיתוף המקולקל לפני החיבור מחדש."
@@ -645,11 +1260,11 @@ msgstr "הפרד את השיתוף המקולקל לפני החיבור מחדש
 msgid "Could not save the login preference. Try again shortly."
 msgstr "לא ניתן לשמור את העדפת הכניסה. נסה שוב בקרוב."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "רק קבצים מקומיים ושיתופים מונטים יכולים להיפלט."
+msgid "Could not create link."
+msgstr "לא ניתן היה ליצור קישור."
 
-msgid "Could not read the dropped files."
-msgstr "לא ניתן לקרוא את הקבצים שהופלטו."
+msgid "Restoring from Trash"
+msgstr "שחזור מ־Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -658,6 +1273,12 @@ msgstr "סימן העוגן הוסר עבור {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} נסמן כעוגן"
+
+msgid "Bookmark renamed"
+msgstr "שם הסימנייה שונה"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "הסימנייה הזו כבר אינה בסרגל הצד"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -672,8 +1293,9 @@ msgstr "פריטים אלה אינם ניתנים לשחזור מהפח."
 msgid "Delete Permanently"
 msgstr "מחק באופן קבוע"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "הפקודה rar נדרשת ליצירת ארכיונים RAR."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "לא ניתן להעתיק קבצים: {error}"
 
 msgid "This folder is unavailable."
 msgstr "תיקייה זו אינה זמינה."
@@ -684,73 +1306,11 @@ msgstr "לא ניתן היה לפתוח את טרמינל."
 msgid "Send via Bluetooth…"
 msgstr "שלח באמצעות Bluetooth…"
 
+msgid "New Document"
+msgstr "מסמך חדש"
+
 msgid "Parent folders"
 msgstr "תיקיות הורה"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Dismiss"
-msgstr "התעלמות"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "תא חדש (Ctrl+T)"
-
-msgid "File Manager"
-msgstr "מנהל קבצים"
-
-msgid "Browse files, archives and network shares"
-msgstr "סרוק קבצים, ארכיונים ושיתופי רשת"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "תיקייה;מנהל;חקור;דיסק;מסמך;ארכיון;"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Window"
-msgstr "חלון חדש"
-
-msgid "My Computer"
-msgstr "המחשב שלי"
-
-msgid "Connect to a network share"
-msgstr "חבר לשיתוף רשת"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr "הזן את סיסמת החשבון המקומי שלך כדי לחבר לשיתוף הרשת."
-
-msgid "Disconnect a managed network share"
-msgstr "הפרד שיתוף רשת ניהלי"
-
-msgid "Disconnect a managed network share."
-msgstr "הפרד חלק רשת מנוהל."
-
-msgid "Mount a local volume"
-msgstr "הרכיבו גודל מקומי."
-
-msgid "Mount a local volume."
-msgstr "הרכיבו גודל מקומי."
-
-msgid "Safely unmount a local volume"
-msgstr "הסירו בבטחה את הרכבה של גודל מקומי."
-
-msgid "Safely unmount a local volume."
-msgstr "הסירו בבטחה את הרכבה של גודל מקומי."
-
-
-msgid "Rename"
-msgstr "שינוי שם"
-
-msgid "Save"
-msgstr "_שמירה"
-
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "התחבר כדי לנהל קבצים מוגנים בלשונית זו."
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} עוצמת שמע"
-
-msgid "Enter Administrator Mode"
-msgstr "היכנס למצב מנהל"
 
 msgid "Administrator Mode"
 msgstr "מצב מנהל"
@@ -767,9 +1327,6 @@ msgstr "אימות המנהל בוטל או נכשל."
 msgid "Absolute path"
 msgstr "מסלול מוחלט"
 
-msgid "Parent Folder"
-msgstr "תיקייה הורה"
-
 msgid "Reload"
 msgstr "טען מחדש"
 
@@ -781,6 +1338,9 @@ msgstr "העתק אל…"
 
 msgid "Move To…"
 msgstr "עבור אל…"
+
+msgid "Save"
+msgstr "_שמירה"
 
 msgid "Save or cancel the current edit first."
 msgstr "שמור תחילה או בטל את העריכה הנוכחית."
@@ -810,27 +1370,56 @@ msgstr "הזן את מסלול היעד המלא, כולל השם החדש."
 msgid "Invalid name or path"
 msgstr "שם או מסלול לא תקף"
 
-msgid "Paired tab"
-msgstr "לשונית משולבת"
+msgid "This folder is read-only."
+msgstr "תיקייה זו היא לקריאה בלבד."
 
+msgid "Open Desktop in Files"
+msgstr "פתיחת שולחן העבודה בקבצים"
 
-msgid "Link Target"
-msgstr "יעד קישור"
+msgid "Change Wallpaper"
+msgstr "שינוי רקע"
 
-msgid "Destination folder"
-msgstr "תיקיית יעד"
+msgid "Display Settings"
+msgstr "הגדרות תצוגה"
 
-msgid "Paste as Link"
-msgstr "הדבק כקישור"
+msgid "Delete"
+msgstr "מחק"
+
+msgid "Copy"
+msgstr "העתק"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "רק קבצים מקומיים ושיתופים מונטים יכולים להיפלט."
+
+msgid "Could not read the dropped files."
+msgstr "לא ניתן לקרוא את הקבצים שהופלטו."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "לא ניתן להניח תיקייה בתוך עצמה."
+
+msgid "The link target is unavailable or invalid."
+msgstr "יעד הקישור אינו זמין או בלתי תקף."
 
 msgid "New Shortcut"
 msgstr "דרך קיצור חדשה"
 
-msgid "Open Target Location"
-msgstr "מיקום מטרה פתוח"
+msgid "File, folder or web address"
+msgstr "קובץ, תיקייה או כתובת אינטרנט"
+
+msgid "Destination folder"
+msgstr "תיקיית יעד"
+
+msgid "The Desktop folder is unavailable."
+msgstr "תיקיית שולחן העבודה אינה זמינה."
 
 msgid "New Shortcut…"
 msgstr "דרך מהירה חדשה…"
+
+msgid "Paste as Link"
+msgstr "הדבק כקישור"
+
+msgid "Open Target Location"
+msgstr "מיקום מטרה פתוח"
 
 msgid "Create Symbolic Link"
 msgstr "יצירת קישור סימבולי"
@@ -838,23 +1427,41 @@ msgstr "יצירת קישור סימבולי"
 msgid "Create Desktop Shortcut"
 msgstr "צור קיצור שולחן עבודה"
 
-msgid "Could not create link."
-msgstr "לא ניתן היה ליצור קישור."
+msgid "New Tab (Ctrl+T)"
+msgstr "תא חדש (Ctrl+T)"
 
-msgid "The Desktop folder is unavailable."
-msgstr "תיקיית שולחן העבודה אינה זמינה."
+msgid "Paired tab"
+msgstr "לשונית משולבת"
 
-msgid "File, folder or web address"
-msgstr "קובץ, תיקייה או כתובת אינטרנט"
+msgid "Tabs and panes"
+msgstr "לשוניות וחלוניות"
 
-msgid "The link target is unavailable or invalid."
-msgstr "יעד הקישור אינו זמין או בלתי תקף."
+msgid "Next tab"
+msgstr "הלשונית הבאה"
 
-msgid "Show file extensions"
-msgstr "הצגת סיומות קבצים"
+msgid "Previous tab"
+msgstr "הלשונית הקודמת"
 
-msgid "File previews"
-msgstr "תצוגות מקדימות של קבצים"
+# Matched against installed GNOME translation catalogs.
+msgid "Grid"
+msgstr "רשת"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List"
+msgstr "רשימה"
+
+msgid "Restore Closed Tab"
+msgstr "שחזור לשונית סגורה"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "העברת לשונית לחלון חדש"
+
+msgid "Close Other Tabs"
+msgstr "סגירת שאר הלשוניות"
+
+msgid "Close Tab"
+msgstr "סגירת הלשונית"
 
 msgid "Icon size"
 msgstr "גודל הסמלים"
@@ -868,80 +1475,57 @@ msgstr "הגדלה"
 msgid "Reset zoom"
 msgstr "איפוס התקריב"
 
-msgid "Open"
-msgstr "פתיחה"
+msgid "File Manager"
+msgstr "מנהל קבצים"
 
-msgid "Open With…"
-msgstr "פתיחה באמצעות…"
+msgid "Browse files, archives and network shares"
+msgstr "סרוק קבצים, ארכיונים ושיתופי רשת"
 
-msgid "Close Preview"
-msgstr "סגירת תצוגה מקדימה"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "תיקייה;מנהל;חקור;דיסק;מסמך;ארכיון;"
 
-msgid "(empty file)"
-msgstr "(קובץ ריק)"
+# Matched against installed GNOME translation catalogs.
+msgid "New Window"
+msgstr "חלון חדש"
 
-msgid "(cannot be shown)"
-msgstr "(לא ניתן להצגה)"
+msgid "My Computer"
+msgstr "המחשב שלי"
 
-msgid "Next File"
-msgstr "הקובץ הבא"
+msgid "Connect to a network share"
+msgstr "חבר לשיתוף רשת"
 
-msgid "Previous File"
-msgstr "הקובץ הקודם"
+msgid "Enter your local account password to connect to the network share."
+msgstr "הזן את סיסמת החשבון המקומי שלך כדי לחבר לשיתוף הרשת."
 
-msgid "Expand Preview"
-msgstr "הרחבת תצוגה מקדימה"
+msgid "Disconnect a managed network share"
+msgstr "הפרד שיתוף רשת ניהלי"
 
-msgid "Select a file to preview"
-msgstr "בחר קובץ לתצוגה מקדימה"
+msgid "Disconnect a managed network share."
+msgstr "הפרד חלק רשת מנוהל."
 
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "נבחר פריט אחד ({count}) · {size} בקבצים"
-msgstr[1] "נבחרו {count} פריטים · {size} בקבצים"
-msgstr[2] "נבחרו {count} פריטים · {size} בקבצים"
+msgid "Authenticate to manage protected files in this tab."
+msgstr "התחבר כדי לנהל קבצים מוגנים בלשונית זו."
 
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"מיקום מקורי: {path}\n"
-"נמחק: {date}"
+msgid "Safely unmount a local volume"
+msgstr "הסירו בבטחה את הרכבה של גודל מקומי."
 
-msgid "Applications could not be loaded"
-msgstr "לא ניתן לטעון את היישומים"
+msgid "Safely unmount a local volume."
+msgstr "הסירו בבטחה את הרכבה של גודל מקומי."
 
-msgid "Show in Files"
-msgstr "הצגה בקבצים"
+#~ msgid "Picture previews"
+#~ msgstr "הצגות תמונות"
 
-msgid "Applications"
-msgstr "יישומים"
+#~ msgid "This volume cannot be opened."
+#~ msgstr "לא ניתן לפתוח את הכרך הזה."
 
-msgid "Display Settings"
-msgstr "הגדרות תצוגה"
+#~ msgid "The mount point is in use."
+#~ msgstr "נקודת התקנה בשימוש."
 
-msgid "Move to Trash"
-msgstr "העברה לאשפה"
+#~ msgid "Could not change the volume mount"
+#~ msgstr "לא ניתן לשנות את הרכישת הווליום"
 
-msgid "Application unavailable"
-msgstr "היישום אינו זמין"
+#~ msgid "Mount a local volume"
+#~ msgstr "הרכיבו גודל מקומי."
 
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store אינו זמין"
-
-msgid "Show in UFlinux Store"
-msgstr "הצגה ב-UFlinux Store"
-
-msgid "This folder is read-only."
-msgstr "תיקייה זו היא לקריאה בלבד."
-
-msgid "Open Desktop in Files"
-msgstr "פתיחת שולחן העבודה בקבצים"
-
-msgid "Change Wallpaper"
-msgstr "שינוי רקע"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "לא ניתן להניח תיקייה בתוך עצמה."
+#~ msgid "Mount a local volume."
+#~ msgstr "הרכיבו גודל מקומי."

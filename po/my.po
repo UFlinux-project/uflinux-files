@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after အတွက် စက္ကန့်အရေအတွက် လိုအပ်သည်"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} သည် ကိန်းဂဏန်းမဟုတ်ပါ"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "မသိရှိရသော ရွေးချယ်မှု {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -41,9 +52,12 @@ msgstr ""
 "\n"
 "အသုံးပြုပုံ:\n"
 "  uflinux-files [PATH|URL ...]          ဝင်းဒိုးတစ်ခုဖွင့်ပါ၊ နေရာတစ်ခုလျှင် တဘ်တစ်ခု\n"
-"  uflinux-files --sweep-mounts          အသုံးမပြုနိုင်တော့သော မောင့်များနှင့် ကျန်ရှိနေသော ဖိုင်များကို ရှင်းလင်းပါ\n"
-"  uflinux-files --connect-at-login      လော့ဂ်အင်ဝင်သည့်အခါ connect ဟု အမှတ်အသားပြုထားသော မျှဝေမှုများကို မောင့်လုပ်ပါ\n"
-"  uflinux-files --desktop-icons         shell က ဒက်စ်တော့ကို မဆွဲနေဘူးဆိုရင် ဒက်စ်တော့ကို ဆွဲပါ\n"
+"  uflinux-files --sweep-mounts          အသုံးမပြုနိုင်တော့သော မောင့်များနှင့် ကျန်ရှိနေသော "
+"ဖိုင်များကို ရှင်းလင်းပါ\n"
+"  uflinux-files --connect-at-login      လော့ဂ်အင်ဝင်သည့်အခါ connect ဟု "
+"အမှတ်အသားပြုထားသော မျှဝေမှုများကို မောင့်လုပ်ပါ\n"
+"  uflinux-files --desktop-icons         shell က ဒက်စ်တော့ကို မဆွဲနေဘူးဆိုရင် ဒက်စ်တော့ကို "
+"ဆွဲပါ\n"
 "  uflinux-files --version\n"
 "\n"
 "--sweep-mounts အတွက် ရွေးချယ်စရာများ:\n"
@@ -65,12 +79,11 @@ msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
-"ဒက်စ်တော့ အတည်ပြုခြင်း အေးဂျင့်သည် အသုံးမပြုနိုင်ပါ။ UFlinux ဒက်စ်တော့ "
-"လည်ပတ်နေကြောင်း စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။"
+"ဒက်စ်တော့ အတည်ပြုခြင်း အေးဂျင့်သည် အသုံးမပြုနိုင်ပါ။ UFlinux ဒက်စ်တော့ လည်ပတ်နေကြောင်း စစ်ဆေးပြီး "
+"ထပ်မံကြိုးစားပါ။"
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
-"အခြားကွန်ရက်လုပ်ဆောင်ချက်တစ်ခု လုပ်ဆောင်နေပါသည်။ မကြာမီ ထပ်မံကြိုးစားပါ။"
+msgstr "အခြားကွန်ရက်လုပ်ဆောင်ချက်တစ်ခု လုပ်ဆောင်နေပါသည်။ မကြာမီ ထပ်မံကြိုးစားပါ။"
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
@@ -97,8 +110,7 @@ msgstr "{share} သည် ယခင်ကတည်းက ချိတ်ဆက�
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
-"{share} ကို တပ်ဆင်ထားပေမယ့် အဲဒီမှာ ဘာမှ တုံ့ပြန်မှုမရှိဘူး၊ ဒါကြောင့် "
-"အရင်ဆုံး သန့်ရှင်းရေးလုပ်လိုက်ပါ။"
+"{share} ကို တပ်ဆင်ထားပေမယ့် အဲဒီမှာ ဘာမှ တုံ့ပြန်မှုမရှိဘူး၊ ဒါကြောင့် အရင်ဆုံး သန့်ရှင်းရေးလုပ်လိုက်ပါ။"
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
@@ -106,8 +118,7 @@ msgstr "{share} သည် တစ်ခါမျှ မမှတ်မိဖူ�
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
-"{share} သည် ဒက်စ်တော့ အတည်ပြုခြင်း လိုအပ်သည်။ Network မှ ပြန်လည်ချိတ်ဆက်ပါ။"
+msgstr "{share} သည် ဒက်စ်တော့ အတည်ပြုခြင်း လိုအပ်သည်။ Network မှ ပြန်လည်ချိတ်ဆက်ပါ။"
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
@@ -122,9 +133,7 @@ msgstr "{share} ကို စာရင်းတွင် မပြထားတ�
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
-"server folder ကို ဖတ်၍မရပါ။ address၊ login နှင့် permissions တို့ကို "
-"စစ်ဆေးပါ။"
+msgstr "server folder ကို ဖတ်၍မရပါ။ address၊ login နှင့် permissions တို့ကို စစ်ဆေးပါ။"
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
@@ -147,6 +156,33 @@ msgstr "ပံ့ပ"
 msgid "{share} is connected."
 msgstr "{share} သည် ချိတ်ဆက်ထားသည်။"
 
+msgid "Applications could not be loaded"
+msgstr "အပလီကေးရှင်းများကို ဖွင့်တင်၍မရပါ"
+
+msgid "Application unavailable"
+msgstr "အက်ပ်ကို အသုံးပြု၍မရပါ"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store ကို အသုံးပြု၍ မရပါ"
+
+msgid "Open"
+msgstr "ဖွင့်"
+
+msgid "Show in UFlinux Store"
+msgstr "UFlinux Store တွင် ပြပါ"
+
+msgid "The file clipboard is not valid text."
+msgstr "ဖိုင်ကလစ်ဘုတ်၏ အကြောင်းအရာသည် မှန်ကန်သော စာသားမဟုတ်ပါ။"
+
+msgid "The clipboard has an unknown file operation."
+msgstr "ကလစ်ဘုတ်တွင် မသိသော ဖိုင်လုပ်ဆောင်ချက် ပါရှိသည်။"
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "ဒေသတွင်း ဖိုင်များနှင့် တင်ထားသော မျှဝေမှုများကိုသာ ကူးထည့်နိုင်သည်"
+
+msgid "The file clipboard is too large"
+msgstr "ဖိုင်ကလစ်ဘုတ်၏ အကြောင်းအရာသည် အလွန်ကြီးနေသည်"
+
 msgid "Could not read clipboard files."
 msgstr "ကလစ်ပဘော့ ဖိုင်များကို ဖတ်၍မရပါ။"
 
@@ -155,6 +191,10 @@ msgstr "ဖတ်ရှုသူကို စတင်၍မရပါ။"
 
 msgid "Read-only"
 msgstr "ဖတ်၍သာရ"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{total} ၌ {free} နေရာလွတ်ရှိသည်"
 
 msgid "Format…"
 msgstr "ပုံစံချ…"
@@ -186,11 +226,60 @@ msgstr "ပြန်လည်ချိတ်ဆက်ပါ"
 msgid "Forget"
 msgstr "မေ့သွားပြီ။"
 
+msgid "Already up to date"
+msgstr "အသစ်ဖြစ်ပြီးသား"
+
+msgid "Replace this folder?"
+msgstr "ဤဖိုင်တွဲကို အစားထိုးမလား?"
+
+msgid "Replace this file?"
+msgstr "ဤဖိုင်ကို အစားထိုးမလား?"
+
+msgid "Replace it with:"
+msgstr "ယခုဖြင့် အစားထိုးမည်:"
+
+msgid "The one already there:"
+msgstr "အရင်က ရှိပြီးသား:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "នៅសល់ការត្រួតគ្នា {count} ခုပေါ်တွင် အသုံးပြုမည်"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "ပယ်ဖျက်"
+
+msgid "Skip"
+msgstr "လျစ်လျူရှု"
+
+msgid "_Rename"
+msgstr "_အမည်ပြောင်း"
+
+msgid "_Replace"
+msgstr "_အစားထိုး"
+
+msgid "Overwrite if _newer"
+msgstr "အသစ်ပိုလျှင်_ပေါ်လွှဲ"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
-"သင်ကူးယူနေသည့် ဖိုင်က ပိုမိုနောက်ကျနေမှသာ ဖိုလ်ဒါအတွင်းရှိ ဖိုင်ကို "
-"အစားထိုးပါ။"
+msgstr "သင်ကူးယူနေသည့် ဖိုင်က ပိုမိုနောက်ကျနေမှသာ ဖိုလ်ဒါအတွင်းရှိ ဖိုင်ကို အစားထိုးပါ။"
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "{items} ပါသော ဖိုင်တွဲ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "ဖိုင်တွဲတစ်ခု"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, {when} တွင် ပြင်ဆင်ထားသည်"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{place} တွင် “{name}” ဟုအမည်ရသော {kind} ရှိပြီးဖြစ်သည်။"
 
 msgid "Server type"
 msgstr "Server အမျိုးအစား"
@@ -204,10 +293,6 @@ msgstr "လုံခြုံသော ချိတ်ဆက်မှုကိ�
 
 msgid "Remember this password"
 msgstr "ဤစကားဝှက်ကို မှတ်ထားပါ"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "ပယ်ဖျက်"
 
 msgid "Connect"
 msgstr "ချိတ်ဆက်မည်"
@@ -224,9 +309,54 @@ msgstr "ချိတ်ဆက်နေပ"
 msgid "The connection worker stopped. Try again."
 msgstr "ချိတ်ဆက်မှု အလုပ်သမား ရပ်တန့်သွားပါသည်။ ထပ်မံကြိုးစားပါ။"
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: mount စတင်၍မရပါ"
+
+msgid "Templates is disabled"
+msgstr "နမူနာပုံစံများကို ပိတ်ထားသည်"
+
+msgid "The template is no longer available"
+msgstr "နမူနာပုံစံကို ထပ်မံအသုံးမပြုနိုင်တော့ပါ"
+
+msgid "No free name for this template"
+msgstr "ဤနမူနာပုံစံအတွက် အသုံးပြုနိုင်သော အမည်မရှိပါ"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "ပုံစံအချိုး"
+
+msgid "Archive name"
+msgstr "သိမ်းဆည်းမှု အမည်"
+
+msgid "Enter a filename."
+msgstr "ဖိုင်အမည်ကို ထည့်ပါ။"
+
+msgid "The rar command is required to create RAR archives."
+msgstr "RAR ဖိုင်တွဲများ ဖန်တီးရန် rar command လိုအပ်ပါသည်။"
+
+msgid "An item with this name already exists."
+msgstr "ဤအမည်ရှိ အရာကို အရင်ကတည်းက ရှိပြီးဖြစ်သည်။"
+
+msgid "Compress"
+msgstr "ဖိသိပ်ရန်"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "ဖန်တီးမှုကို ပယ်ဖျက်ပြီး။"
+
+msgid "The selected items must share a folder"
+msgstr "ရွေးထားသော အရာများသည် ဖိုင်တွဲတစ်ခုတည်းတွင် ရှိရပါမည်"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "ဤ archive ကို ဖန်တီးရန် {tool} လိုအပ်သည်။"
+
+msgid "Show in Files"
+msgstr "ဖိုင်များတွင် ပြပါ"
+
+msgid "Move to Trash"
+msgstr "အမှိုက်ပုံးသို့ ရွှေ့ပါ"
 
 msgid "Unmount"
 msgstr "ဖြုတ်"
@@ -238,24 +368,56 @@ msgstr "စွန့်ထုတ်"
 msgid "Properties"
 msgstr "အချက်အလက်များ"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} ထုထည်"
+
+msgid "DVD Drive"
+msgstr "DVD ဒရိုက်"
+
+msgid "No readable disc"
+msgstr "ဖတ်၍ရသော ဒစ်မရှိပါ"
+
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks ကို မဖွင့်နိုင်ခဲ့ပါ။"
 
 msgid "The drive changed or is no longer available."
-msgstr ""
-"ဒရိုက်သည် ပြောင်းလဲသွားခဲ့သည် သို့မဟုတ် ယခုအခါ ရရှိနိုင်တော့ခြင်း မရှိပါ။"
+msgstr "ဒရိုက်သည် ပြောင်းလဲသွားခဲ့သည် သို့မဟုတ် ယခုအခါ ရရှိနိုင်တော့ခြင်း မရှိပါ။"
+
+msgid "Could not unmount the volume."
+msgstr "ဗော်လျူးကို အန်မောင့် မလုပ်နိုင်ခဲ့ပါ။"
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
-"ဤဒရိုက်သည် အခြားဒရိုက်များနှင့် ပါဝါကို မျှဝေသုံးစွဲနေပါသည်။ ၎င်း၏ "
-"ဗော်လျူးများကို သီးခြားစီ အန်မောင့် လုပ်ပါ။"
+"ဤဒရိုက်သည် အခြားဒရိုက်များနှင့် ပါဝါကို မျှဝေသုံးစွဲနေပါသည်။ ၎င်း၏ ဗော်လျူးများကို သီးခြားစီ အန်မောင့် "
+"လုပ်ပါ။"
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "ဤဒရိုက်ကို ထုတ"
 
-msgid "Could not unmount the volume."
-msgstr "ဗော်လျူးကို အန်မောင့် မလုပ်နိုင်ခဲ့ပါ။"
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: ထုတ်ယူရန် archive ဖိုင် လိုအပ်သည်။"
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: ထုတ်ယူရန် ဖိုင်တွဲမရှိပါ။"
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "{label} ထုတ်ယူခြင်းကို ရပ်တန့်ပြီး။"
+
+msgid "Moving to trash"
+msgstr "အမှိုက်ပုံးသို့ ရွှေ့နေသည်"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: ရေးသားရန် မရှိပါ။"
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: ရေးသားရန် worker စတင်၍မရပါ။"
 
 msgid "Open With"
 msgstr "ဖွင့်ရန်"
@@ -263,8 +425,128 @@ msgstr "ဖွင့်ရန်"
 msgid "No application is registered for this file."
 msgstr "ဤဖိုင်အတွက် မှတ်ပုံတင်ထားသော အပလီကေးရှင်း မရှိပါ။"
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "{name} ဖြင့် ဖွင့်ရန်"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "{name} ဖြင့် ဖွင့်၍မရပါ: {error}"
+
+msgid "Untitled folder"
+msgstr "အခေါင်းမဲ့ ဖိုင်တွဲ"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: ကူးထည့်ရန် ဒစ်ပေါ်ရှိ ဖိုင်တွဲ လိုအပ်သည်။"
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: ဒစ်ပေါ်ရှိ ဖိုင်မဟုတ်ပါ။"
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: ဖိုင်တွဲကို ၎င်း၏အတွင်းသို့ ကူး၍မရပါ။"
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: ဤဖိုင်တွဲထဲမှာပင် ရှိပြီးဖြစ်သည်။"
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: ဖိုင်တွဲကို ၎င်း၏အတွင်းသို့ ရွှေ့၍မရပါ။"
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: အမည်အဖြစ် အသုံးပြု၍မရပါ။"
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: အသစ်အဖြစ် ရှိပြီးဖြစ်သည်။"
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: ကူးထည့်ခြင်းမပြုပါ။"
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "{items} ကို {place} သို့ ကူးထည့်ခြင်းကို ပယ်ဖျက်ပြီး။"
+
+msgid "Operation cancelled"
+msgstr "လုပ်ဆောင်ချက် ပယ်ဖျက်ပြီး"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Trash သို့ ရွှေ့၍မရပါ; ပစ္စည်းကို နေရာတွင်ပင် ထားရှိသည်: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "ဤလုပ်ဆောင်ချက်အတွက် ဝန်ဆောင်လုပ်ငန်းကို မစတင်နိုင်ပါ။"
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} ရပ်တန့်သွားသည်"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} ကို Trash သို့ ရွှေ့ပြီး"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} ကို ဖျက်ပြီး"
+
 msgid "Nothing to paste."
 msgstr "ကူးထည့်စရာ ဘာမှမရှ"
+
+msgid "Multiple folders"
+msgstr "ဖိုင်တွဲများစွာ"
+
+msgid "Missing destination directory"
+msgstr "ဦးတည်ရာ ဖိုင်တွဲ မရှိပါ"
+
+msgid "Missing temporary file"
+msgstr "ယာယီဖိုင် မရှိပါ"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}။ ရွှေ့ထားသော ဖိုင်ကို {place} တွင် သိမ်းဆည်းပြီး"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: မူလနေရာနှင့် ပစ်မှတ်တူညီနေသည်"
+
+msgid "Could not safely back up the existing file"
+msgstr "ရှိပြီးသား ဖိုင်ကို လုံခြုံစွာ အရန်သိမ်း၍ မရပါ"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "{name} ဟုအမည်ရသော ဖိုင် ရှိပြီးဖြစ်သည်။"
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: ဒစ်ပေါ်ရှိ ဖိုင်မဟုတ်ပါ။"
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: ဒစ်ပေါ်ရှိ ဖိုင်တွဲမဟုတ်ပါ။"
+
+msgid "Folder name:"
+msgstr "ဖိုင်တွဲ အမည်:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "ဖိုင်တွဲအသစ်"
+
+msgid "New name:"
+msgstr "အမည်အသစ်:"
+
+msgid "Rename"
+msgstr "အမည်ပြောင်းရန်"
+
+msgid "Name for the shortcut:"
+msgstr "အတိုကောက်အတွက် အမည်:"
+
+msgid "Rename Bookmark"
+msgstr "စာမှတ်ကို အမည်ပြောင်းရန်"
 
 msgid "A name is needed."
 msgstr "အမည်တစ်ခု လိုအပ်သည်။"
@@ -274,15 +556,65 @@ msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} ပစ္စည်းများ"
 
+msgid "Applications"
+msgstr "အက်ပ်များ"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} ဘိုက် နေရာလွတ်ရှိသည်"
+
+msgid "Move Up"
+msgstr "အပေါ်သို့ ရွှေ့မည်"
+
+msgid "Move Down"
+msgstr "အောက်သို့ ရွှေ့မည်"
+
 msgid "Reconnect…"
 msgstr "ပြန်ချိတ်ဆက်…"
+
+msgid "Do Not Connect at Login"
+msgstr "လောဂင်ဝင်စဉ် မချိတ်ဆက်ပါ"
+
+msgid "Connect at Login"
+msgstr "လောဂင်ဝင်စဉ် ချိတ်ဆက်မည်"
 
 msgid "File name"
 msgstr "ဖိုင်အမည်"
 
+msgid "Open Files"
+msgstr "ဖိုင်များ ဖွင့်ရန်"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "ဖိုင်တွဲ ရွေးရန်"
+
+msgid "Save Files"
+msgstr "ဖိုင်များ သိမ်းရန်"
+
+msgid "UFlinux Files"
+msgstr "UFlinux ဖိုင်များ"
+
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_ပယ်ဖျက်"
+
+msgid "_Open"
+msgstr "_ဖွင့်"
+
+msgid "_Select"
+msgstr "_ရွေး"
+
+msgid "_Save"
+msgstr "_သိမ်း"
+
+msgid "Back (Alt+Left)"
+msgstr "နောက်သို့ (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "ရှေ့သို့ (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "ဘေးဘားကို ဖွင့်/ပိတ်ရန် (F9)"
 
 msgid "Folder location"
 msgstr "ဖိုလ်ဒါတည်နေရာ"
@@ -290,8 +622,52 @@ msgstr "ဖိုလ်ဒါတည်နေရာ"
 msgid "Search this folder"
 msgstr "ဤဖိုလ်ဒါကို ရှာပါ"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "မိခင်ဖိုင်တွဲ (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "ရှာဖွေရန် (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "ကွက်မြင်ကွင်း"
+
+msgid "List View"
+msgstr "စာရင်းမြင်ကွင်း"
+
+msgid "Sort by Name"
+msgstr "အမည်အလိုက် စီရန်"
+
+msgid "Sort by Size"
+msgstr "အရွယ်အစားအလိုက် စီရန်"
+
+msgid "Sort by Type"
+msgstr "အမျိုးအစားအလိုက် စီရန်"
+
+msgid "Sort by Date"
+msgstr "ရက်စွဲအလိုက် စီရန်"
+
+msgid "Automatic Preview"
+msgstr "အလိုအလျောက် ကြိုတင်ကြည့်ရှုခြင်"
+
+msgid "Show Hidden Files"
+msgstr "ဖျောက်ထားသော ဖိုင်များ ပြရန်"
+
+msgid "Refresh"
+msgstr "ပြန်လည်တင်ရန်"
+
 msgid "View and Sort"
 msgstr "ကြည့်ရှုရန်နှင့် စီစဉ်ရန်"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "ဖိုင်တွဲအသစ် (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "မိဘဖိုလ်ဒါ"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "ဖိုင် {count} ခုကို လက်ရှိဖိုင်တွဲထဲတွင် သိမ်းရန်"
 
 msgid "File _name"
 msgstr "ဖိုင် _name"
@@ -315,11 +691,21 @@ msgstr "ဖန်တီး"
 msgid "Could not create the folder"
 msgstr "ဖိုလ်ဒါကို ဖန်တီး၍မရပါ"
 
+msgid "Replace existing file?"
+msgstr "ရှိပြီးသားဖိုင်ကို အစားထိုးမလား။"
+
+msgid "A file with this name already exists."
+msgstr "ဤအမည်ရှိ ဖိုင်ကို အရင်ကတည်းက ရှိပြီးဖြစ်သည်။"
+
 msgid "Replace"
 msgstr "အစားထိုးရန်"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "အကြွင်းမဲ့လမ်းကြောင်း သို့မဟုတ် ဒေသတွင်းဖိုင် URI ကို"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "ဖိုင်တွဲ ဖွင့်မည်"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "ဒေသတွင်းဖိုလ်ဒါ သို့မဟုတ် ချိတ်ဆက်"
@@ -331,8 +717,65 @@ msgstr "တွန်းတင်နေသည်…"
 msgid "Folder unavailable"
 msgstr "ဖိုလ်ဒါ မရနိုင်ပါ"
 
+msgid "No matching files"
+msgstr "ကိုက်ညီသော ဖိုင်များမရှိ"
+
+msgid "No available items"
+msgstr "အသုံးပြုနိုင်သော အရာများမရှိ"
+
+msgid "No files here"
+msgstr "ဤနေရာတွင် ဖိုင်မရှိပါ"
+
+msgid "Bookmark This Folder"
+msgstr "ဤဖိုင်တွဲကို စာမှတ်ထဲ ထည့်ရန်"
+
+msgid "Remove Bookmark"
+msgstr "ဘုတ်မတ်ကို ဖယ်ရှားမည်"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "ဖိုင်တွဲအတွက် ဖြိုထုတ်ရန်"
+
 msgid "Open in Terminal"
 msgstr "Terminal တွင် ဖွင့်ပါ"
+
+msgid "Empty Trash…"
+msgstr "အမှိုက်ပုံးကို ဖယ်ရှားရန်…"
+
+msgid "Restore"
+msgstr "ပြန်လည်ရယူရန်"
+
+msgid "Open in New Tab"
+msgstr "တဘ်အသစ်တွင် ဖွင့်ရန်"
+
+msgid "Open in Other Pane"
+msgstr "အခြားအကွက်တွင် ဖွင့်ရန်"
+
+msgid "Copy to Other Pane"
+msgstr "အခြားအကွက်သို့ ကူးယူရန်"
+
+msgid "Move to Other Pane"
+msgstr "အခြားအကွက်သို့ ရွှေ့ရန်"
+
+msgid "More Actions"
+msgstr "ပိုများသော လုပ်ဆောင်ချက်များ"
+
+msgid "(empty file)"
+msgstr "(လွတ်နေသော ဖိုင်)"
+
+msgid "(cannot be shown)"
+msgstr "(ပြ၍မရပါ)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "အရွယ်အစား"
+
+msgid "Date modified"
+msgstr "ပြင်ဆင်သည့်ရက်စွဲ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "ခွင့်ပြုချက်များ"
 
 msgid "No visible items"
 msgstr "မြင်နိုင်သော အရာများ မရှိပါ"
@@ -341,17 +784,54 @@ msgstr "မြင်နိုင်သော အရာများ မရှိ�
 msgid "Preview"
 msgstr "ကြိုတင်ကြည့်ရှုရန်"
 
+msgid "Next File"
+msgstr "နောက်ထပ် ဖိုင်"
+
+msgid "Previous File"
+msgstr "ရှေ့ ဖိုင်"
+
+msgid "Open With…"
+msgstr "ဖွင့်ရန်…"
+
+msgid "Expand Preview"
+msgstr "ပုံရိပ်ကြည့်ရှုမှု ဖြန့်ပါ"
+
+msgid "Close Preview"
+msgstr "ပုံရိပ်ကြည့်ရှုမှု ပိတ်ပါ"
+
+msgid "Select a file to preview"
+msgstr "ပုံရိပ်ကြည့်ရှုရန် ဖိုင်တစ်ခု ရွေးပါ"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "ဖိုင် {count} ခု ရွေးထားသည် · ဖိုင်များတွင် {size}"
+
 msgid "Contents"
 msgstr "မာတိကာ"
 
 msgid "Reading…"
 msgstr "ဖတ်နေသည်…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"မူလ တည်နေရာ: {path}\n"
+"ဖျက်ပြီး: {date}"
+
 msgid "Play preview"
 msgstr "ကစားမှု ကြိုတင်ကြည့်ရှုခြင်း"
 
 msgid "This media cannot be played here."
 msgstr "ဤမီဒီယာကို ဤနေရာတွင် ကစား၍မရပါ။"
+
+msgid "Size unknown"
+msgstr "အရွယ်အစား မသိရ"
+
+msgid "Link Target"
+msgstr "လင့်ခ် ပစ်မှတ်"
 
 msgid "Copy Location"
 msgstr "တည်နေရာကို ကူးယူရန်"
@@ -360,15 +840,23 @@ msgstr "တည်နေရာကို ကူးယူရန်"
 msgid "Open Parent Folder"
 msgstr "မိခင်ဖိုင်တွဲဖွင့်မည်"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "ခွင့်ပြုချက်များ"
-
 msgid "Nothing could be read"
 msgstr "ဘာကိုမှ ဖတ်၍မရပါ။"
 
+msgid "The search answer is not one this program can read."
+msgstr "ဤပရိုဂရမ်သည် ရှာဖွေမှုအဖြေကို ဖတ်၍မရပါ။"
+
 msgid "Search files and apps"
 msgstr "ဖိုင်များနှင့် အက်ပ်များကို ရှာဖွေရန်"
+
+msgid "Folder and Subfolders"
+msgstr "ဖိုင်တွဲနှင့် ဖိုင်တွဲခွဲများ"
+
+msgid "Home"
+msgstr "ပင်မဖိုင်တွဲ"
+
+msgid "Everywhere"
+msgstr "နေရာတိုင်း"
 
 msgid "Where to look"
 msgstr "ဘယ်နေရာတွင် ရှာရမည်နည်း"
@@ -386,13 +874,32 @@ msgstr "ရှာနေသည်…"
 msgid "That search is too long to send."
 msgstr "ထိုရှာဖွေမှုသည် ပို့ရန် အလွန်ရှည်လွန်းပါသည်။"
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "{what} ကို index တင်နေသည် — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "{what} ကို index တင်နေသည် — {total} ခုအနက် {done} ခု ပြီးစီး"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "{total} ခုအနက် {shown} ခုကို ပြသနေသည်"
+
 msgid "No matches"
 msgstr "ကိုက်ညီမှု မတွေ့ပါ"
 
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} ပစ္စည်းများ"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "ရှာဖွေမှု မရရှိနိုင်ပါ: {reason}"
+
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
-"ရှာဖွေမှု မလည်ပတ်နေပါ။ စတင် uflinux-searchd သို့မဟုတ် လော့ဂ်အောက်ချပြီး "
-"ပြန်ဝင်ပါ။"
+msgstr "ရှာဖွေမှု မလည်ပတ်နေပါ။ စတင် uflinux-searchd သို့မဟုတ် လော့ဂ်အောက်ချပြီး ပြန်ဝင်ပါ။"
 
 msgid "Search took too long to answer. Try again."
 msgstr "ရှာဖွေမှုသည် အဖြေပြန်ရရန် အချိန်အလွန်ကြာမြင့်ခဲ့သည်။ ထပ်မံကြိုးစားပါ။"
@@ -401,9 +908,7 @@ msgid "The index is being rebuilt. Try again in a moment."
 msgstr "အညွှန်းကို ပြန်လည်တည်ဆောက်နေပါသည်။ ခဏအကြာတွင် ထပ်မံကြိုးစားကြည့်ပါ။"
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
-"တစ်ချိန်တည်းတွင် ပြသရန် ကိုက်ညီမှုများ အလွန်များနေပါသည်။ ရှာဖွေမှုကို "
-"ကျဉ်းမြောင်းပါ။"
+msgstr "တစ်ချိန်တည်းတွင် ပြသရန် ကိုက်ညီမှုများ အလွန်များနေပါသည်။ ရှာဖွေမှုကို ကျဉ်းမြောင်းပါ။"
 
 msgid "The search index rejected this query."
 msgstr "ရှာဖွေမှုအညွှန်းက ဤမေးမြန်းချက်ကို ပယ်ချခဲ့ပါသည်။"
@@ -455,6 +960,10 @@ msgstr "လွှဲပြောင်းနှုန်း"
 msgid "Measuring speed…"
 msgstr "တိုင်းတာနှုန်း…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} ကို {from} မှ {to} သို့"
+
 msgid "100% complete"
 msgstr "၁၀၀% cပြည့်စုံ"
 
@@ -494,6 +1003,25 @@ msgstr "ရပ်ဆိုင်းထားသည် · {written} ရေးသ�
 msgid "{written} so far"
 msgstr "{written} ယခုအချိန်အထ"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "ခန့်မှန်း {count} စက္ကန့်"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} ပစ္စည်းများ"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "ခန့်မှန်း {count} နာရီ"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "ခန့်မှန်း {count} ရက်"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "ဖိုင်လုပ်ဆောင်ချက်များ"
@@ -504,15 +1032,71 @@ msgstr "အားလုံးကို ရပ"
 msgid "Cancel All"
 msgstr "အားလုံးကို ပယ်ဖျက်ရန်"
 
+msgid "In progress"
+msgstr "လုပ်ဆောင်နေသည်"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "ဖိုင်လုပ်ဆောင်ချက်များ ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "အားလုံး ပြန်လည်စတင်"
+
 msgid "Show transfer details"
 msgstr "လွှဲပြောင်းမှုအသေးစိတ်ကို ပြပါ"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Trash မှ {rows} ကို ပြန်ရွှေ့ပြီး"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} ကို ပြန်ရွှေ့ပြီး"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} ကို ဖယ်ရှားပြီး"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " ပြန်မရရှိသော ဖိုင်များအတွက် {folder} ကို စစ်ဆေးပါ။"
 
 msgid "Undoing stopped"
 msgstr "ပြန်ရုပ်သိမ်းခြင်းကို ရပ်တန့်ထားပါသည်"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "{name} ကို အစားထိုးပြီး၊ ယခင်ပါဝင်မှုများ ပျောက်သွားပြီ။"
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "{name} ကို အစားထိုးပြီး၊ ၎င်းကို မထိန်းသိမ်းနိုင်ပါ။"
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "{name} ကို ပြန်လည်ရယူ၍မရပါ ({error})။ မူရင်းကို {place} တွင် သိမ်းဆည်းထားသည်"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} / {shown} ခု ရွေးထားပြီး"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "ဖိုင်တွဲအလွတ်"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "ကိုက်ညီမှုမရှိပါ။ အရာအားလုံးကို ပြရန်"
+
+msgid "Clear Search"
+msgstr "ရှာဖွေမှုကို ရှင်းလင်းပါ"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "ဤတည်နေရာကို ဖွင"
+
+msgid "Retry"
+msgstr "ထပ်မံကြိုးစားရန်"
 
 msgid "Columns"
 msgstr "ကော်လံများ"
@@ -520,14 +1104,19 @@ msgstr "ကော်လံများ"
 msgid "Restore Selected"
 msgstr "ရွေးချယ်ထားသည်များကို ပြန်လည်ရယူရန်"
 
-msgid "Empty Trash…"
-msgstr "အမှိုက်ပုံးကို ဖယ်ရှားရန်…"
-
 msgid "Main Menu"
 msgstr "ပင်မမီနူး"
 
 msgid "Could not start loading this collection."
 msgstr "ဤစုစည်းမှုကို ဖွင့်တင်ရန် မစတင်နိုင်ခဲ့ပါ။"
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: reader စတင်၍မရပါ။"
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: ဤဖိုင်တွဲကို ပြန်လည်တင်သည်အထိ ဤနေရာရှိ ပြောင်းလဲမှုများ မပြသပါ။"
 
 msgid "Trash is empty"
 msgstr "အမှိုက်ပုံးသည် ဗလာဖြစ်နေသည်"
@@ -542,14 +1131,18 @@ msgstr "မည်သည့်အရာကိုမျှ ကြယ်အမှ�
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} မရနိုင်ပါ"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "ဤတည်နေရာကို ဖွင"
+msgid "Enter Administrator Mode"
+msgstr "အက်ဒမင်နီတရေတာ မုဒ်သို့ ဝင်ရောက်ပါ"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "၎င်းကို မဖွင့်မီ ဤအရာကို အမှိုက်ပုံးမှ ပြန်လည်ရယူပါ။"
 
-msgid "Toggle Sidebar (F9)"
-msgstr "ဘေးဘားကို ဖွင့်/ပိတ်ရန် (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "{name} ကို ဖွင့်၍မရပါ: {error}"
+
+msgid "Dismiss"
+msgstr "ပယ်ဖျက်ရန်"
 
 msgid "Show All Tabs"
 msgstr "တက်ဘ်အားလုံးကို ပြရန်"
@@ -576,8 +1169,11 @@ msgstr "နေရပ်လိပ်စာ"
 msgid "Filter names in this folder"
 msgstr "ဤဖိုလ်ဒါရှိ အမည်များကို စစ်ထုတ်ရန်"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "ကိုက်ညီမှုမရှိပါ။ အရာအားလုံးကို ပြရန်"
+msgid "New Tab"
+msgstr "တက်အသစ်"
+
+msgid "Split View"
+msgstr "ခွဲထုတ်မြင်ကွင်း"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -591,32 +1187,21 @@ msgstr "ချေ"
 msgid "Sidebar"
 msgstr "ဘေးတန်း"
 
-msgid "Automatic Preview"
-msgstr "အလိုအလျောက် ကြိုတင်ကြည့်ရှုခြင်"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "ဖိုင်တွဲအသစ်"
-
 msgid "Show hidden files"
 msgstr "ဖုံးကွယ်ထားသော ဖိုင်များကို ပြပါ"
 
-msgid "Picture previews"
-msgstr "ပုံကြိုကြည့်ရှုမှုများ"
+msgid "Show file extensions"
+msgstr "ဖိုင်အဆက်များ ပြပါ"
+
+msgid "File previews"
+msgstr "ဖိုင်အကြိုကြည့်ရှုမှု"
 
 msgid "New window"
 msgstr "ဝင်းဒိုးအသစ်"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "အရွယ်အစား"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "အမျိုးအစား"
-
-msgid "Date modified"
-msgstr "ပြင်ဆင်သည့်ရက်စွဲ"
 
 msgid "Reverse order"
 msgstr "ပြောင်းပြန်အစီအစဉ်"
@@ -627,8 +1212,9 @@ msgstr "ကြည့်ရှုရန်"
 msgid "Sort By"
 msgstr "အလိုက်စီရန်"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "ကွန်ရက်ချိတ်ဆက်မှု ဖွင့်၍မရပါ: {error}"
 
 msgid "Drive ejected."
 msgstr "Drive ထုတ်ပယ်ခံရသည်။"
@@ -636,17 +1222,11 @@ msgstr "Drive ထုတ်ပယ်ခံရသည်။"
 msgid "Drive operation failed."
 msgstr "Drive လုပ်ဆောင်ချက် မအောင်မြင်ပါ။"
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Volume တပ်ဆင်ထားသည်"
 
 msgid "Volume safe to remove"
 msgstr "Volume ကို ဖယ်ရှားရန် ဘေးကင်းသည်"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "ပြန်လည်ချိတ်ဆက်မီ stale share ကို ဖြုတ်ပါ။"
@@ -654,11 +1234,11 @@ msgstr "ပြန်လည်ချိတ်ဆက်မီ stale share ကိ�
 msgid "Could not save the login preference. Try again shortly."
 msgstr "login preference ကို သိမ်းဆည်း၍ မရပါ။ မကြာမီ ထပ်စမ်းကြည့်ပါ။"
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "local files နှင့် တပ်"
+msgid "Could not create link."
+msgstr "လင့်ခ် မဖန်တီးနိုင်ခဲ့ပါ။"
 
-msgid "Could not read the dropped files."
-msgstr "ဖယ်ရှားလိုက်သော ဖိုင်များကို ဖတ်၍မရပါ။"
+msgid "Restoring from Trash"
+msgstr "Trash မှ ပြန်လည်ရယူနေသည်"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -667,6 +1247,12 @@ msgstr "{name} အတွက် ဘွတ်မာ့ခ်ကို"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "စာအုပ်မှတ်သားထားသည် {name}"
+
+msgid "Bookmark renamed"
+msgstr "ဘုတ်မတ် အမည်ပြောင်းပြီး"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "ထိုစာမှတ်သည် ဘေးဘားထဲတွင် တော့မရှိပါ"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -679,8 +1265,9 @@ msgstr "ဤအရာများကို အမှိုက်ပုံးမ�
 msgid "Delete Permanently"
 msgstr "အပြီးတိုင်ဖျက်ရန်"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "RAR ဖိုင်တွဲများ ဖန်တီးရန် rar command လိုအပ်ပါသည်။"
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "ဖိုင်များ ကူး၍မရပါ: {error}"
 
 msgid "This folder is unavailable."
 msgstr "ဤဖိုလ်ဒါကို အသုံးမပြုနိုင်ပါ။"
@@ -691,14 +1278,172 @@ msgstr "Terminal ကို ဖွင့်၍မရပါ။"
 msgid "Send via Bluetooth…"
 msgstr "Bluetooth မှတစ်ဆင့် ပေးပို့ရန်…"
 
+msgid "New Document"
+msgstr "စာရွက်စာတမ်းအသစ်"
+
 msgid "Parent folders"
 msgstr "မိဘဖိုလ်ဒါများ"
 
-msgid "Dismiss"
-msgstr "ပယ်ဖျက်ရန်"
+msgid "Administrator Mode"
+msgstr "အက်ဒမင်"
+
+msgid "Exit"
+msgstr "ထွက်ရန်"
+
+msgid "Exit Administrator Mode"
+msgstr "အက်ဒမင်နီတရေတာ မုဒ်မှ ထွက်ရန်"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "အက်ဒမင်နီတရေတာ အထောက်အထားစစ်ဆေးမှုကို ပယ်ဖျက်လိုက်သည် သို့မဟုတ် မအောင်မြင်ခဲ့ပါ။"
+
+msgid "Absolute path"
+msgstr "အကြွင်းမဲ့လမ်းကြောင်း"
+
+msgid "Reload"
+msgstr "ပြန်လည်တင်သွင်းရန်"
+
+msgid "New File"
+msgstr "ဖိုင်အသစ်"
+
+msgid "Copy To…"
+msgstr "…သို့ ကူးယူရန်"
+
+msgid "Move To…"
+msgstr "…သို့ ရွှေ့ရန်"
+
+msgid "Save"
+msgstr "သိမ်းဆည်းမည်"
+
+msgid "Save or cancel the current edit first."
+msgstr "လက်ရှိတည်းဖြတ်မှုကို ဦးစွာ သိမ်းဆည်းပါ သို့မဟုတ် ပယ်ဖျက်ပါ။"
+
+msgid "Administrator Mode only supports local folders."
+msgstr "အက်ဒမင်နီစထရေတာမုဒ်သည် ဒေ"
+
+msgid "Working…"
+msgstr "လုပ်ဆောင်နေပါသည်…"
+
+msgid "Could not complete the operation"
+msgstr "လုပ်ဆောင်ချက်ကိ"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "အက်ဒမင်နီထရေတာ ချိတ်ဆက်မှု ပိတ်သွားပါပြီ။ ထွက်ပြီး ထပ်စမ်းကြည့်ပါ။"
+
+msgid "Select a file or folder first."
+msgstr "ပထမဦးစွာ ဖိုင် သို့မဟုတ် ဖိုလ်ဒါတစ်ခုကို ရွေးချယ်ပါ။"
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} နှင့် ၎င်း၏ အကြောင်းအရာအားလုံးကို အပြီးအပိုင် ဖျက်ပါမည်လား။"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "အမည်အသစ်အပါအဝင် ဦးတည်ရာလမ်းကြောင်းအပြည့်အစုံကို ထည့်ပါ။"
+
+msgid "Invalid name or path"
+msgstr "မှန်ကန်သောအမည် သို့မဟုတ် လမ်းကြောင်း မဟုတ်ပါ။"
+
+msgid "This folder is read-only."
+msgstr "ဤ folder သည် ဖတ်ရန်သာဖြစ်ပါသည်။"
+
+msgid "Open Desktop in Files"
+msgstr "ဖိုင်များတွင် ဒက်စ်တော့ကို ဖွင့်ပါ"
+
+msgid "Change Wallpaper"
+msgstr "နောက်ခံပုံပြောင်းပါ"
+
+msgid "Display Settings"
+msgstr "မျက်နှာပြင် ဆက်တင်များ"
+
+msgid "Delete"
+msgstr "ပယ်ဖျက်"
+
+msgid "Copy"
+msgstr "ကူးယူ"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "local files နှင့် တပ်"
+
+msgid "Could not read the dropped files."
+msgstr "ဖယ်ရှားလိုက်သော ဖိုင်များကို ဖတ်၍မရပါ။"
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Folder ကို မိမိကိုယ်တိုင်ထဲသို့ drop လုပ်၍မရပါ။"
+
+msgid "The link target is unavailable or invalid."
+msgstr "လင့်ခ်ပစ်မှတ်သည် အသုံးပြု၍မရနိုင် သို့မဟုတ် မှားယွင်းနေပါသည်။"
+
+msgid "New Shortcut"
+msgstr "ဖြတ်လမ်းအသစ်"
+
+msgid "File, folder or web address"
+msgstr "ဖိုင်၊ ဖိုလ်ဒါ သို့မဟုတ် ဝက်ဘ်လိပ်စာ"
+
+msgid "Destination folder"
+msgstr "ဦးတည်ရာ ဖိုလ်ဒါ"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Desktop ဖိုလ်ဒါကို အသုံးမပြုနိုင်ပါ။"
+
+msgid "New Shortcut…"
+msgstr "ခလုတ်တိုအသစ်…"
+
+msgid "Paste as Link"
+msgstr "လင့်ခ်အဖြစ် ကပ်ရန်"
+
+msgid "Open Target Location"
+msgstr "ပစ်မှတ်တည်နေရာ ဖွင့်ရန်"
+
+msgid "Create Symbolic Link"
+msgstr "သင်္ကေတဆိုင်ရာ လင့်ခ် ဖန်တီးရန်"
+
+msgid "Create Desktop Shortcut"
+msgstr "ဒက်စ်တော့ ဖြတ်လမ်း ဖန်တီးရန်"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "တဘ်အသစ် (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "တွဲဖက်ထားသော တဘ်"
+
+msgid "Tabs and panes"
+msgstr "တဘ်များနှင့် အကွက်များ"
+
+msgid "Next tab"
+msgstr "နောက်တက်"
+
+msgid "Previous tab"
+msgstr "ယခင်တက်"
+
+msgid "Grid"
+msgstr "ဂရစ်"
+
+msgid "List"
+msgstr "စာရင်း"
+
+msgid "Restore Closed Tab"
+msgstr "ပိတ်ထားသော တဘ်ကို ပြန်ရယူရန်"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "တဘ်ကို ပြတင်းပေါက်အသစ်သို့ ရွှေ့ရန်"
+
+msgid "Close Other Tabs"
+msgstr "အခြားတဘ်များကို ပိတ်ရန်"
+
+msgid "Close Tab"
+msgstr "တက်ကို ပိတ်မည်"
+
+msgid "Icon size"
+msgstr "အိုင်ကွန်အရွယ်အစား"
+
+msgid "Zoom out"
+msgstr "ချုံ့ရန်"
+
+msgid "Zoom in"
+msgstr "ချဲ့ရန်"
+
+msgid "Reset zoom"
+msgstr "မူလအရွယ် ပြန်ထားရန်"
 
 msgid "File Manager"
 msgstr "ဖ"
@@ -728,11 +1473,8 @@ msgstr "စီမံခန့်ခွဲထားသော ကွန်ရက�
 msgid "Disconnect a managed network share."
 msgstr "စီမံခန့်ခွဲထားသော ကွန်ရက်မျှဝေမှုကို ချိတ်ဖြုတ်ပါ။"
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+msgid "Authenticate to manage protected files in this tab."
+msgstr "ဤတဘ်ရှိ ကာ"
 
 msgid "Safely unmount a local volume"
 msgstr "ဒေသတွင်း ဗော်လျူမ်ကို ဘေးကင်းစွာ မွန်းတ်ဖြုတ်ပါ"
@@ -740,215 +1482,5 @@ msgstr "ဒေသတွင်း ဗော်လျူမ်ကို ဘေး�
 msgid "Safely unmount a local volume."
 msgstr "ဒေသတွင်း ဗိုလျူမ်ကို ဘေးကင်းစွာ မွန့်တင်ဖြ"
 
-
-msgid "Save"
-msgstr "သိမ်းဆည်းမည်"
-
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "ဤတဘ်ရှိ ကာ"
-
-msgid "Absolute path"
-msgstr "အကြွင်းမဲ့လမ်းကြောင်း"
-
-msgid "Parent Folder"
-msgstr "မိဘဖိုလ်ဒါ"
-
-msgid "Reload"
-msgstr "ပြန်လည်တင်သွင်းရန်"
-
-msgid "New File"
-msgstr "ဖိုင်အသစ်"
-
-msgid "Copy To…"
-msgstr "…သို့ ကူးယူရန်"
-
-msgid "Move To…"
-msgstr "…သို့ ရွှေ့ရန်"
-
-msgid "Rename"
-msgstr "အမည်ပြောင်းရန်"
-
-msgid "Save or cancel the current edit first."
-msgstr "လက်ရှိတည်းဖြတ်မှုကို ဦးစွာ သိမ်းဆည်းပါ သို့မဟုတ် ပယ်ဖျက်ပါ။"
-
-msgid "Administrator Mode only supports local folders."
-msgstr "အက်ဒမင်နီစထရေတာမုဒ်သည် ဒေ"
-
-msgid "Administrator Mode"
-msgstr "အက်ဒမင်"
-
-msgid "Select a file or folder first."
-msgstr "ပထမဦးစွာ ဖိုင် သို့မဟုတ် ဖိုလ်ဒါတစ်ခုကို ရွေးချယ်ပါ။"
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "{path} နှင့် ၎င်း၏ အကြောင်းအရာအားလုံးကို အပြီးအပိုင် ဖျက်ပါမည်လား။"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "အမည်အသစ်အပါအဝင် ဦးတည်ရာလမ်းကြောင်းအပြည့်အစုံကို ထည့်ပါ။"
-
-msgid "Invalid name or path"
-msgstr "မှန်ကန်သောအမည် သို့မဟုတ် လမ်းကြောင်း မဟုတ်ပါ။"
-
-msgid "Paired tab"
-msgstr "တွဲဖက်ထားသော တဘ်"
-
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr ""
-"အက်ဒမင်နီတရေတာ အထောက်အထားစစ်ဆေးမှုကို ပယ်ဖျက်လိုက်သည် သို့မဟုတ် "
-"မအောင်မြင်ခဲ့ပါ။"
-
-msgid "Working…"
-msgstr "လုပ်ဆောင်နေပါသည်…"
-
-msgid "Could not complete the operation"
-msgstr "လုပ်ဆောင်ချက်ကိ"
-
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} ထုထည်"
-
-msgid "Link Target"
-msgstr "လင့်ခ် ပစ်မှတ်"
-
-msgid "Exit"
-msgstr "ထွက်ရန်"
-
-msgid "Enter Administrator Mode"
-msgstr "အက်ဒမင်နီတရေတာ မုဒ်သို့ ဝင်ရောက်ပါ"
-
-msgid "New Shortcut"
-msgstr "ဖြတ်လမ်းအသစ်"
-
-msgid "Exit Administrator Mode"
-msgstr "အက်ဒမင်နီတရေတာ မုဒ်မှ ထွက်ရန်"
-
-msgid "Could not create link."
-msgstr "လင့်ခ် မဖန်တီးနိုင်ခဲ့ပါ။"
-
-msgid "Destination folder"
-msgstr "ဦးတည်ရာ ဖိုလ်ဒါ"
-
-msgid "New Shortcut…"
-msgstr "ခလုတ်တိုအသစ်…"
-
-msgid "Paste as Link"
-msgstr "လင့်ခ်အဖြစ် ကပ်ရန်"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Desktop ဖိုလ်ဒါကို အသုံးမပြုနိုင်ပါ။"
-
-msgid "File, folder or web address"
-msgstr "ဖိုင်၊ ဖိုလ်ဒါ သို့မဟုတ် ဝက်ဘ်လိပ်စာ"
-
-msgid "Open Target Location"
-msgstr "ပစ်မှတ်တည်နေရာ ဖွင့်ရန်"
-
-msgid "Create Desktop Shortcut"
-msgstr "ဒက်စ်တော့ ဖြတ်လမ်း ဖန်တီးရန်"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "အက်ဒမင်နီထရေတာ ချိတ်ဆက်မှု ပိတ်သွားပါပြီ။ ထွက်ပြီး ထပ်စမ်းကြည့်ပါ။"
-
-msgid "Create Symbolic Link"
-msgstr "သင်္ကေတဆိုင်ရာ လင့်ခ် ဖန်တီးရန်"
-
-msgid "The link target is unavailable or invalid."
-msgstr "လင့်ခ်ပစ်မှတ်သည် အသုံးပြု၍မရနိုင် သို့မဟုတ် မှားယွင်းနေပါသည်။"
-
-msgid "Show file extensions"
-msgstr "ဖိုင်အဆက်များ ပြပါ"
-
-msgid "File previews"
-msgstr "ဖိုင်အကြိုကြည့်ရှုမှု"
-
-msgid "Icon size"
-msgstr "အိုင်ကွန်အရွယ်အစား"
-
-msgid "Zoom out"
-msgstr "ချုံ့ရန်"
-
-msgid "Zoom in"
-msgstr "ချဲ့ရန်"
-
-msgid "Reset zoom"
-msgstr "မူလအရွယ် ပြန်ထားရန်"
-
-msgid "Open"
-msgstr "ဖွင့်"
-
-msgid "Open With…"
-msgstr "ဖွင့်ရန်…"
-
-msgid "(empty file)"
-msgstr "(လွတ်နေသော ဖိုင်)"
-
-msgid "(cannot be shown)"
-msgstr "(ပြ၍မရပါ)"
-
-msgid "Next File"
-msgstr "နောက်ထပ် ဖိုင်"
-
-msgid "Previous File"
-msgstr "ရှေ့ ဖိုင်"
-
-msgid "Expand Preview"
-msgstr "ပုံရိပ်ကြည့်ရှုမှု ဖြန့်ပါ"
-
-msgid "Close Preview"
-msgstr "ပုံရိပ်ကြည့်ရှုမှု ပိတ်ပါ"
-
-msgid "Select a file to preview"
-msgstr "ပုံရိပ်ကြည့်ရှုရန် ဖိုင်တစ်ခု ရွေးပါ"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "ဖိုင် {count} ခု ရွေးထားသည် · ဖိုင်များတွင် {size}"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"မူလ တည်နေရာ: {path}\n"
-"ဖျက်ပြီး: {date}"
-
-msgid "Applications could not be loaded"
-msgstr "အပလီကေးရှင်းများကို ဖွင့်တင်၍မရပါ"
-
-msgid "Applications"
-msgstr "အက်ပ်များ"
-
-msgid "Change Wallpaper"
-msgstr "နောက်ခံပုံပြောင်းပါ"
-
-msgid "Application unavailable"
-msgstr "အက်ပ်ကို အသုံးပြု၍မရပါ"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store ကို အသုံးပြု၍ မရပါ"
-
-msgid "Show in UFlinux Store"
-msgstr "UFlinux Store တွင် ပြပါ"
-
-msgid "Show in Files"
-msgstr "ဖိုင်များတွင် ပြပါ"
-
-msgid "Move to Trash"
-msgstr "အမှိုက်ပုံးသို့ ရွှေ့ပါ"
-
-msgid "This folder is read-only."
-msgstr "ဤ folder သည် ဖတ်ရန်သာဖြစ်ပါသည်။"
-
-msgid "Open Desktop in Files"
-msgstr "ဖိုင်များတွင် ဒက်စ်တော့ကို ဖွင့်ပါ"
-
-msgid "Display Settings"
-msgstr "မျက်နှာပြင် ဆက်တင်များ"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Folder ကို မိမိကိုယ်တိုင်ထဲသို့ drop လုပ်၍မရပါ။"
+#~ msgid "Picture previews"
+#~ msgstr "ပုံကြိုကြည့်ရှုမှုများ"

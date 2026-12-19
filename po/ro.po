@@ -13,6 +13,17 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 0 || n != 1 && n % 100 "
 ">= 1 && n % 100 <= 19 ? 1 : 2);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after necesită un număr de secunde"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} nu este un număr"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "opțiune necunoscută {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -41,21 +52,28 @@ msgstr ""
 "uflinux-files — parcurge fișierele, arhivele și partajările de rețea\n"
 "\n"
 "Utilizare:\n"
-"  uflinux-files [PATH|URL ...]          deschide o fereastră, o tablă pe locație\n"
-"  uflinux-files --sweep-mounts          curăță montările inutile și fișierele rămase\n"
-"  uflinux-files --connect-at-login      montează partajările marcate „conectează la autentificare”\n"
-"  uflinux-files --desktop-icons         desenează desktop-ul, dacă niciun shell nu îl desenează\n"
+"  uflinux-files [PATH|URL ...]          deschide o fereastră, o tablă pe "
+"locație\n"
+"  uflinux-files --sweep-mounts          curăță montările inutile și "
+"fișierele rămase\n"
+"  uflinux-files --connect-at-login      montează partajările marcate "
+"„conectează la autentificare”\n"
+"  uflinux-files --desktop-icons         desenează desktop-ul, dacă niciun "
+"shell nu îl desenează\n"
 "  uflinux-files --version\n"
 "\n"
 "Opțiuni pentru --sweep-mounts:\n"
-"  --idle-after SECONDS   deconectează de asemenea share-urile neutilizate timp de cel puțin atât\n"
+"  --idle-after SECONDS   deconectează de asemenea share-urile neutilizate "
+"timp de cel puțin atât\n"
 "  --json                 raportează ce s-a făcut ca un singur obiect JSON\n"
 "\n"
 "Opțiuni pentru --connect-at-login:\n"
-"  --json                 raportează ceea ce a fost încercat ca un singur obiect JSON\n"
+"  --json                 raportează ceea ce a fost încercat ca un singur "
+"obiect JSON\n"
 "\n"
 "Alte opțiuni:\n"
-"  --new-window           deschide o fereastră nouă în loc să focalizeze una deschisă\n"
+"  --new-window           deschide o fereastră nouă în loc să focalizeze una "
+"deschisă\n"
 "  -h, --help             afișează acest text\n"
 "  --version              afișează versiunea\n"
 
@@ -146,6 +164,33 @@ msgstr "Metoda de autentificare nu este suportată."
 msgid "{share} is connected."
 msgstr "{share} este conectat."
 
+msgid "Applications could not be loaded"
+msgstr "Aplicațiile nu au putut fi încărcate"
+
+msgid "Application unavailable"
+msgstr "Aplicație indisponibilă"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store este indisponibil"
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Show in UFlinux Store"
+msgstr "Afișează în UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Clipboardul de fișiere nu conține un text valid."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Clipboardul conține o operațiune de fișiere necunoscută."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Pot fi lipite doar fișierele locale și partajele montate"
+
+msgid "The file clipboard is too large"
+msgstr "Clipboardul de fișiere este prea mare"
+
 msgid "Could not read clipboard files."
 msgstr "Nu s-au putut citi fișierele din clipboard."
 
@@ -154,6 +199,10 @@ msgstr "Nu se poate porni un cititor."
 
 msgid "Read-only"
 msgstr "Doar citire"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} liberi din {total}"
 
 msgid "Format…"
 msgstr "Formatare…"
@@ -185,11 +234,61 @@ msgstr "Reconectare"
 msgid "Forget"
 msgstr "Uitare"
 
+msgid "Already up to date"
+msgstr "Este deja actualizat"
+
+msgid "Replace this folder?"
+msgstr "Înlocuiește acest dosar?"
+
+msgid "Replace this file?"
+msgstr "Înlocuiește acest fișier?"
+
+msgid "Replace it with:"
+msgstr "Înlocuiește cu:"
+
+msgid "The one already there:"
+msgstr "Cel deja prezent:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Aplică pentru cele {count} coliziuni rămase"
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Skip"
+msgstr "Omite"
+
+msgid "_Rename"
+msgstr "_Redenumește"
+
+msgid "_Replace"
+msgstr "_Înlocuiește"
+
+msgid "Overwrite if _newer"
+msgstr "Suprascrie dacă e _mai nou"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Înlocuiește fișierul din folder doar dacă cel pe care îl copiezi este mai "
 "recent."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Un folder cu {items}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "Un dosar"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, modificat {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "Un {kind} numit „{name}” se află deja în {place}."
 
 msgid "Server type"
 msgstr "Tip server"
@@ -203,9 +302,6 @@ msgstr "Folosește o conexiune securizată"
 
 msgid "Remember this password"
 msgstr "Amintește-mi această parolă"
-
-msgid "Cancel"
-msgstr "Anulează"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -224,8 +320,53 @@ msgstr "Se conectează…"
 msgid "The connection worker stopped. Try again."
 msgstr "Procesul de conectare s-a oprit. Încearcă din nou."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: montarea nu poate fi pornită"
+
+msgid "Templates is disabled"
+msgstr "Șabloanele sunt dezactivate"
+
+msgid "The template is no longer available"
+msgstr "Șablonul nu mai este disponibil"
+
+msgid "No free name for this template"
+msgstr "Nu există un nume liber pentru acest șablon"
+
 msgid "Format"
 msgstr "Formatare"
+
+msgid "Archive name"
+msgstr "Numele arhivei"
+
+msgid "Enter a filename."
+msgstr "Introdu un nume de fișier."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Comanda rar este necesară pentru a crea arhive RAR."
+
+msgid "An item with this name already exists."
+msgstr "Există deja un element cu acest nume."
+
+msgid "Compress"
+msgstr "Comprimă"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "Creare anulată."
+
+msgid "The selected items must share a folder"
+msgstr "Elementele selectate trebuie să fie în același folder"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Este necesar {tool} pentru a crea această arhivă."
+
+msgid "Show in Files"
+msgstr "Arată în Fișiere"
+
+msgid "Move to Trash"
+msgstr "Mută în coșul de gunoi"
 
 msgid "Unmount"
 msgstr "Demontează"
@@ -237,11 +378,24 @@ msgstr "Scoate"
 msgid "Properties"
 msgstr "Proprietăți"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volum"
+
+msgid "DVD Drive"
+msgstr "Unitate DVD"
+
+msgid "No readable disc"
+msgstr "Niciun disc care poate fi citit"
+
 msgid "Could not open GNOME Disks."
 msgstr "Nu s-a putut deschide GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Unitatea s-a schimbat sau nu mai este disponibilă."
+
+msgid "Could not unmount the volume."
+msgstr "Nu s-a putut dezmonta volumul."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -253,8 +407,28 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "Această unitate nu poate fi ejectată. Dezmontați volumele sale separat."
 
-msgid "Could not unmount the volume."
-msgstr "Nu s-a putut dezmonta volumul."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: pentru extragere este necesar un fișier arhivă."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: nu există un folder în care să se extragă."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Extragerea {label} s-a oprit."
+
+msgid "Moving to trash"
+msgstr "Se mută în coșul de gunoi"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: nu este nimic de scris."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: nu se poate porni un proces pentru scriere."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -263,8 +437,130 @@ msgstr "Deschide cu"
 msgid "No application is registered for this file."
 msgstr "Nu este înregistrată nicio aplicație pentru acest fișier."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Deschide cu {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Nu se poate deschide cu {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Dosar fără titlu"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: lipirea necesită un folder pe disc."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: nu este un fișier de pe disc."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: folderul nu poate fi copiat în el însuși."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: se află deja în acest folder."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: folderul nu poate fi mutat în el însuși."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: nu poate fi folosit ca nume."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: este deja actualizat."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: nu a fost lipit."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Lipirea {items} în {place} a fost anulată."
+
+msgid "Operation cancelled"
+msgstr "Operație anulată"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Elementul nu a putut fi mutat în Trash și a rămas pe loc: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Nu se poate porni un proces pentru această operație."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} oprită"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} mutate în coșul de gunoi"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} șterse"
+
 msgid "Nothing to paste."
 msgstr "Nu este nimic de lipit."
+
+msgid "Multiple folders"
+msgstr "Mai multe dosare"
+
+msgid "Missing destination directory"
+msgstr "Lipsește folderul de destinație"
+
+msgid "Missing temporary file"
+msgstr "Lipsește fișierul temporar"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Fișierul mutat a fost salvat în {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: sursa și destinația sunt identice"
+
+msgid "Could not safely back up the existing file"
+msgstr ""
+"Nu s-a putut crea în siguranță o copie de rezervă a fișierului existent"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "există deja un fișier numit {name}."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: nu este un fișier de pe disc."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: nu este un folder de pe disc."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "Nume dosar:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Dosar nou"
+
+msgid "New name:"
+msgstr "Nume nou:"
+
+msgid "Rename"
+msgstr "Redenumește"
+
+msgid "Name for the shortcut:"
+msgstr "Nume pentru comanda rapidă:"
+
+msgid "Rename Bookmark"
+msgstr "Redenumește marcajul"
 
 msgid "A name is needed."
 msgstr "Este necesar un nume."
@@ -276,14 +572,66 @@ msgstr[0] "{count} element"
 msgstr[1] "{count} elemente"
 msgstr[2] "{count} elemente"
 
+msgid "Applications"
+msgstr "Aplicații"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} octeți liberi"
+
+msgid "Move Up"
+msgstr "Mută în sus"
+
+msgid "Move Down"
+msgstr "Mută în jos"
+
 msgid "Reconnect…"
 msgstr "Reconectează…"
+
+msgid "Do Not Connect at Login"
+msgstr "Nu conecta la autentificare"
+
+msgid "Connect at Login"
+msgstr "Conectează la autentificare"
 
 msgid "File name"
 msgstr "Nume fișier"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Deschide fișiere"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "Selectează dosarul"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Salvează fișierele"
+
+msgid "UFlinux Files"
+msgstr "Fișiere UFlinux"
+
 msgid "_Cancel"
 msgstr "_Anulează"
+
+msgid "_Open"
+msgstr "_Deschide"
+
+msgid "_Select"
+msgstr "_Selectează"
+
+msgid "_Save"
+msgstr "_Salvează"
+
+msgid "Back (Alt+Left)"
+msgstr "Înapoi (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Înainte (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Comută bara laterală (F9)"
 
 msgid "Folder location"
 msgstr "Locație folder"
@@ -291,8 +639,57 @@ msgstr "Locație folder"
 msgid "Search this folder"
 msgstr "Caută în acest folder"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Dosar părinte (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Caută (Ctrl+F)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid View"
+msgstr "Vizualizare grilă"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List View"
+msgstr "Vizualizare listă"
+
+msgid "Sort by Name"
+msgstr "Sortează după nume"
+
+msgid "Sort by Size"
+msgstr "Sortează după dimensiune"
+
+msgid "Sort by Type"
+msgstr "Sortează după tip"
+
+msgid "Sort by Date"
+msgstr "Sortează după dată"
+
+msgid "Automatic Preview"
+msgstr "Antevisualizare automată"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "Arată fișierele ascunse"
+
+msgid "Refresh"
+msgstr "Reîmprospătează"
+
 msgid "View and Sort"
 msgstr "Vizualizare și sortare"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Dosar nou (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Folder părinte"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Salvează {count} fișier în folderul curent"
+msgstr[1] "Salvează {count} fișiere în folderul curent"
+msgstr[2] "Salvează {count} de fișiere în folderul curent"
 
 msgid "File _name"
 msgstr "Fișier _name"
@@ -316,11 +713,21 @@ msgstr "C_reează"
 msgid "Could not create the folder"
 msgstr "Nu s-a putut crea folderul"
 
+msgid "Replace existing file?"
+msgstr "Înlocuiește fișierul existent?"
+
+msgid "A file with this name already exists."
+msgstr "Există deja un fișier cu acest nume."
+
 msgid "Replace"
 msgstr "Înlocuiește"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Introdu o cale absolută sau o URI locală a unui fișier"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "Deschide dosarul"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Alege un folder local sau o unitate conectată"
@@ -332,8 +739,64 @@ msgstr "Se încarcă…"
 msgid "Folder unavailable"
 msgstr "Folderul nu este disponibil"
 
+msgid "No matching files"
+msgstr "Niciun fișier care să se potrivească"
+
+msgid "No available items"
+msgstr "Niciun element disponibil"
+
+msgid "No files here"
+msgstr "Niciun fișier aici"
+
+msgid "Bookmark This Folder"
+msgstr "Adaugă acest dosar la marcatoare"
+
+msgid "Remove Bookmark"
+msgstr "Elimină marcajul"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "Extrage în dosar"
+
 msgid "Open in Terminal"
 msgstr "Deschide în Terminal"
+
+msgid "Empty Trash…"
+msgstr "Golește coșul…"
+
+msgid "Restore"
+msgstr "Restabilește"
+
+msgid "Open in New Tab"
+msgstr "Deschide într-o filă nouă"
+
+msgid "Open in Other Pane"
+msgstr "Deschide în celălalt panou"
+
+msgid "Copy to Other Pane"
+msgstr "Copiază în celălalt panou"
+
+msgid "Move to Other Pane"
+msgstr "Mută în celălalt panou"
+
+msgid "More Actions"
+msgstr "Mai multe acțiuni"
+
+msgid "(empty file)"
+msgstr "(fișier gol)"
+
+msgid "(cannot be shown)"
+msgstr "(nu poate fi afișat)"
+
+msgid "Size"
+msgstr "Mărime"
+
+msgid "Date modified"
+msgstr "Data modificării"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Permisiuni"
 
 msgid "No visible items"
 msgstr "Nu există elemente vizibile"
@@ -342,6 +805,31 @@ msgstr "Nu există elemente vizibile"
 msgid "Preview"
 msgstr "Previzualizare"
 
+msgid "Next File"
+msgstr "Fișierul următor"
+
+msgid "Previous File"
+msgstr "Fișierul anterior"
+
+msgid "Open With…"
+msgstr "Deschide cu…"
+
+msgid "Expand Preview"
+msgstr "Extinde previzualizarea"
+
+msgid "Close Preview"
+msgstr "Închide previzualizarea"
+
+msgid "Select a file to preview"
+msgstr "Selectați un fișier pentru previzualizare"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} fișier selectat · {size} în fișiere"
+msgstr[1] "{count} fișiere selectate · {size} în fișiere"
+msgstr[2] "{count} fișiere selectate · {size} în fișiere"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Conținut"
@@ -349,11 +837,25 @@ msgstr "Conținut"
 msgid "Reading…"
 msgstr "Se citește…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Locația originală: {path}\n"
+"Șters: {date}"
+
 msgid "Play preview"
 msgstr "Antevisualizare redare"
 
 msgid "This media cannot be played here."
 msgstr "Acest conținut media nu poate fi redat aici."
+
+msgid "Size unknown"
+msgstr "Dimensiune necunoscută"
+
+msgid "Link Target"
+msgstr "Țintă link"
 
 msgid "Copy Location"
 msgstr "Copiază locația"
@@ -362,15 +864,25 @@ msgstr "Copiază locația"
 msgid "Open Parent Folder"
 msgstr "Deschide dosarul părinte"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Permisiuni"
-
 msgid "Nothing could be read"
 msgstr "Nu s-a putut citi nimic"
 
+msgid "The search answer is not one this program can read."
+msgstr ""
+"Răspunsul de la căutare nu are un format pe care acest program să îl poată "
+"citi."
+
 msgid "Search files and apps"
 msgstr "Caută fișiere și aplicații"
+
+msgid "Folder and Subfolders"
+msgstr "Folder și subfoldere"
+
+msgid "Home"
+msgstr "Acasă"
+
+msgid "Everywhere"
+msgstr "Peste tot"
 
 msgid "Where to look"
 msgstr "Unde să cauți"
@@ -388,8 +900,31 @@ msgstr "Se caută…"
 msgid "That search is too long to send."
 msgstr "Această căutare este prea lungă pentru a fi trimisă."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Se indexează {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Se indexează {what} — {done} din {total} finalizate"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Se afișează {shown} din {total} rezultate"
+
 msgid "No matches"
 msgstr "Niciun rezultat"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} element"
+msgstr[1] "{count} elemente"
+msgstr[2] "{count} elemente"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Căutarea nu este disponibilă: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -456,6 +991,10 @@ msgstr "Viteza transferului"
 msgid "Measuring speed…"
 msgstr "Măsoară viteza…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} din {from} în {to}"
+
 msgid "100% complete"
 msgstr "100% ccomplet"
 
@@ -494,6 +1033,31 @@ msgstr "Oprit · {written} scris"
 msgid "{written} so far"
 msgstr "{written} până acum"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "aproximativ {count} secunde"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} element"
+msgstr[1] "{count} elemente"
+msgstr[2] "{count} elemente"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "aproximativ {count} oră"
+msgstr[1] "aproximativ {count} ore"
+msgstr[2] "aproximativ {count} de ore"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "aproximativ {count} zi"
+msgstr[1] "aproximativ {count} zile"
+msgstr[2] "aproximativ {count} de zile"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Operațiuni cu fișiere"
@@ -504,15 +1068,75 @@ msgstr "Oprire tot"
 msgid "Cancel All"
 msgstr "Anulare tot"
 
+msgid "In progress"
+msgstr "În desfășurare"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Operațiuni cu fișiere ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Reia tot"
+
 msgid "Show transfer details"
 msgstr "Afișează detaliile transferului"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Restaurate din coșul de gunoi: {rows}"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Mutate înapoi: {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Eliminate: {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Verificați {folder} pentru fișiere care nu au fost restaurate."
 
 msgid "Undoing stopped"
 msgstr "Anularea a fost oprită"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "a înlocuit {name}, al cărui conținut vechi s-a pierdut."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "a înlocuit {name} și nu l-a putut păstra."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"Nu s-a putut restaura {name} ({error}). Originalul a fost salvat în {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} element selectat din {shown}"
+msgstr[1] "{count} elemente selectate din {shown}"
+msgstr[2] "{count} elemente selectate din {shown}"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Dosar gol"
+
+msgid "No matches. Clear the search to show all items."
+msgstr ""
+"Nu s-au găsit rezultate. Șterge căutarea pentru a afișa toate elementele."
+
+msgid "Clear Search"
+msgstr "Golește căutarea"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Nu s-a putut încărca această locație. Apasă F5 pentru a repeta."
+
+msgid "Retry"
+msgstr "Reîncearcă"
 
 msgid "Columns"
 msgstr "Coloane"
@@ -520,14 +1144,21 @@ msgstr "Coloane"
 msgid "Restore Selected"
 msgstr "Restaurare selectat"
 
-msgid "Empty Trash…"
-msgstr "Golește coșul…"
-
 msgid "Main Menu"
 msgstr "Meniu principal"
 
 msgid "Could not start loading this collection."
 msgstr "Nu s-a putut începe încărcarea acestei colecții."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: nu se poate porni un cititor."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: modificările de aici nu vor apărea până când acest dosar nu este "
+"reîncărcat."
 
 msgid "Trash is empty"
 msgstr "Coșul este gol"
@@ -542,14 +1173,19 @@ msgstr "Nimic marcat încă"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} indisponibil"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Nu s-a putut încărca această locație. Apasă F5 pentru a repeta."
+msgid "Enter Administrator Mode"
+msgstr "Intră în modul Administrator"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Restaură acest element din coș înainte de a-l deschide."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Comută bara laterală (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Nu se poate deschide {name}: {error}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Dismiss"
+msgstr "Ignoră"
 
 msgid "Show All Tabs"
 msgstr "Afișează toate panourile"
@@ -577,9 +1213,12 @@ msgstr "Adresa"
 msgid "Filter names in this folder"
 msgstr "Filtrare nume în această folder"
 
-msgid "No matches. Clear the search to show all items."
-msgstr ""
-"Nu s-au găsit rezultate. Șterge căutarea pentru a afișa toate elementele."
+msgid "New Tab"
+msgstr "Filă nouă"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Split View"
+msgstr "Vizualizare divizată"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -593,32 +1232,22 @@ msgstr "Anulează"
 msgid "Sidebar"
 msgstr "Panoul lateral"
 
-msgid "Automatic Preview"
-msgstr "Antevisualizare automată"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "Dosar nou"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "Arată fișierele ascunse"
 
-msgid "Picture previews"
-msgstr "Antevisualizări imagini"
+msgid "Show file extensions"
+msgstr "Arată extensiile fișierelor"
+
+msgid "File previews"
+msgstr "Previzualizări de fișiere"
 
 msgid "New window"
 msgstr "Fereastră nouă"
 
-msgid "Size"
-msgstr "Mărime"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Tip"
-
-msgid "Date modified"
-msgstr "Data modificării"
 
 msgid "Reverse order"
 msgstr "Ordine inversă"
@@ -630,8 +1259,9 @@ msgstr "Vizualizare"
 msgid "Sort By"
 msgstr "Sortare după"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Nu se poate deschide conexiunea la rețea: {error}"
 
 msgid "Drive ejected."
 msgstr "Unitatea a fost ejectată."
@@ -639,17 +1269,11 @@ msgstr "Unitatea a fost ejectată."
 msgid "Drive operation failed."
 msgstr "Operațiunea de pornire a eșuat."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Volume montat"
 
 msgid "Volume safe to remove"
 msgstr "Volume sigur pentru eliminare"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Deconectează partajul expirat înainte de reconectare."
@@ -658,11 +1282,11 @@ msgid "Could not save the login preference. Try again shortly."
 msgstr ""
 "Nu s-a putut salva preferința de autentificare. Încearcă din nou în curând."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Pot fi eliminate doar fișierele locale și partajele montate."
+msgid "Could not create link."
+msgstr "Nu s-a putut crea legătura."
 
-msgid "Could not read the dropped files."
-msgstr "Nu s-au putut citi fișierele eliminate."
+msgid "Restoring from Trash"
+msgstr "Restaurare din Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -671,6 +1295,12 @@ msgstr "Marcatorul de pagină a fost eliminat pentru {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Marcat ca marcator de pagină {name}"
+
+msgid "Bookmark renamed"
+msgstr "Marcaj redenumit"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Marcatorul de pagină nu mai este în panoul lateral"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -685,8 +1315,9 @@ msgstr "Aceste elemente nu pot fi recuperate din Coș."
 msgid "Delete Permanently"
 msgstr "Șterge permanent"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Comanda rar este necesară pentru a crea arhive RAR."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Fișierele nu au putut fi copiate: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Această folder nu este disponibilă."
@@ -697,15 +1328,174 @@ msgstr "Nu s-a putut deschide Terminalul."
 msgid "Send via Bluetooth…"
 msgstr "Trimite prin Bluetooth…"
 
+msgid "New Document"
+msgstr "Document nou"
+
 msgid "Parent folders"
 msgstr "Foldere părinte"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Dismiss"
-msgstr "Ignoră"
+msgid "Administrator Mode"
+msgstr "Mod administrator"
+
+msgid "Exit"
+msgstr "Ieșire"
+
+msgid "Exit Administrator Mode"
+msgstr "Ieșire din Modul administrator"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Autentificarea administratorului a fost anulată sau a eșuat."
+
+msgid "Absolute path"
+msgstr "Cale absolută"
+
+msgid "Reload"
+msgstr "Reîncarcare"
+
+msgid "New File"
+msgstr "Fișier nou"
+
+msgid "Copy To…"
+msgstr "Copiază în…"
+
+msgid "Move To…"
+msgstr "Mută în…"
+
+msgid "Save"
+msgstr "_Salvează"
+
+msgid "Save or cancel the current edit first."
+msgstr "Salvează mai întâi editarea curentă sau anuleaz-o."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Modul Administrator suportă doar foldere locale."
+
+msgid "Working…"
+msgstr "Lucru în desfășurare…"
+
+msgid "Could not complete the operation"
+msgstr "Nu s-a putut finaliza operația"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Conexiunea administratorului a fost închisă. Ieși și încearcă din nou."
+
+msgid "Select a file or folder first."
+msgstr "Selectează mai întâi un fișier sau un folder."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Șterge permanent {path} și toate conținuturile sale?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Introdu calea completă de destinație, inclusiv noul nume."
+
+msgid "Invalid name or path"
+msgstr "Nume sau cale nevalidă"
+
+msgid "This folder is read-only."
+msgstr "Acest dosar este doar pentru citire."
+
+msgid "Open Desktop in Files"
+msgstr "Deschide Desktop în Fișiere"
+
+msgid "Change Wallpaper"
+msgstr "Schimbă imaginea de fundal"
+
+msgid "Display Settings"
+msgstr "Opțiuni ecran"
+
+msgid "Delete"
+msgstr "Șterge"
+
+msgid "Copy"
+msgstr "Copiază"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Pot fi eliminate doar fișierele locale și partajele montate."
+
+msgid "Could not read the dropped files."
+msgstr "Nu s-au putut citi fișierele eliminate."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Un dosar nu poate fi aruncat în el însuși."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Ținta link-ului nu este disponibilă sau este invalidă."
+
+msgid "New Shortcut"
+msgstr "Scurtătură nouă"
+
+msgid "File, folder or web address"
+msgstr "Fișier, folder sau adresă web"
+
+msgid "Destination folder"
+msgstr "Folder destinație"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Folderul Desktop nu este disponibil."
+
+msgid "New Shortcut…"
+msgstr "Nouă scorțoară…"
+
+msgid "Paste as Link"
+msgstr "Lipește ca link"
+
+msgid "Open Target Location"
+msgstr "Deschide Locația Țintei"
+
+msgid "Create Symbolic Link"
+msgstr "Creează legătură simbolică"
+
+msgid "Create Desktop Shortcut"
+msgstr "Creează un scurtătură pe desktop"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Nouă tab (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Fereastră cuplată"
+
+msgid "Tabs and panes"
+msgstr "File și panouri"
+
+msgid "Next tab"
+msgstr "Filă următoare"
+
+msgid "Previous tab"
+msgstr "Filă anterioară"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid"
+msgstr "Grilă"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List"
+msgstr "Listă"
+
+msgid "Restore Closed Tab"
+msgstr "Restabilește fila închisă"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Mută fila într-o fereastră nouă"
+
+msgid "Close Other Tabs"
+msgstr "Închide celelalte file"
+
+msgid "Close Tab"
+msgstr "Închide fila"
+
+msgid "Icon size"
+msgstr "Dimensiunea pictogramelor"
+
+msgid "Zoom out"
+msgstr "Micșorează"
+
+msgid "Zoom in"
+msgstr "Mărește"
+
+msgid "Reset zoom"
+msgstr "Resetează zoomul"
 
 msgid "File Manager"
 msgstr "Manager de fișiere"
@@ -736,11 +1526,9 @@ msgstr "Deconectează o partajare de rețea gestionată"
 msgid "Disconnect a managed network share."
 msgstr "Deconectează o partajare de rețea gestionată."
 
-msgid "Mount a local volume"
+msgid "Authenticate to manage protected files in this tab."
 msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+"Autentifică-te pentru a gestiona fișiere protejate în această fereastră."
 
 msgid "Safely unmount a local volume"
 msgstr "Demontează în siguranță un volum local"
@@ -748,215 +1536,5 @@ msgstr "Demontează în siguranță un volum local"
 msgid "Safely unmount a local volume."
 msgstr "Demontează în siguranță un volum local."
 
-
-msgid "Rename"
-msgstr "Redenumește"
-
-msgid "Save"
-msgstr "_Salvează"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Volum"
-
-msgid "Enter Administrator Mode"
-msgstr "Intră în modul Administrator"
-
-msgid "Administrator Mode"
-msgstr "Mod administrator"
-
-msgid "Exit"
-msgstr "Ieșire"
-
-msgid "Exit Administrator Mode"
-msgstr "Ieșire din Modul administrator"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "Autentificarea administratorului a fost anulată sau a eșuat."
-
-msgid "Absolute path"
-msgstr "Cale absolută"
-
-msgid "Parent Folder"
-msgstr "Folder părinte"
-
-msgid "Reload"
-msgstr "Reîncarcare"
-
-msgid "New File"
-msgstr "Fișier nou"
-
-msgid "Copy To…"
-msgstr "Copiază în…"
-
-msgid "Move To…"
-msgstr "Mută în…"
-
-msgid "Save or cancel the current edit first."
-msgstr "Salvează mai întâi editarea curentă sau anuleaz-o."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Modul Administrator suportă doar foldere locale."
-
-msgid "Working…"
-msgstr "Lucru în desfășurare…"
-
-msgid "Could not complete the operation"
-msgstr "Nu s-a putut finaliza operația"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr ""
-"Conexiunea administratorului a fost închisă. Ieși și încearcă din nou."
-
-msgid "Select a file or folder first."
-msgstr "Selectează mai întâi un fișier sau un folder."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "Șterge permanent {path} și toate conținuturile sale?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Introdu calea completă de destinație, inclusiv noul nume."
-
-msgid "Invalid name or path"
-msgstr "Nume sau cale nevalidă"
-
-msgid "Paired tab"
-msgstr "Fereastră cuplată"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr ""
-"Autentifică-te pentru a gestiona fișiere protejate în această fereastră."
-
-
-msgid "Destination folder"
-msgstr "Folder destinație"
-
-msgid "Link Target"
-msgstr "Țintă link"
-
-msgid "Paste as Link"
-msgstr "Lipește ca link"
-
-msgid "New Shortcut"
-msgstr "Scurtătură nouă"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Folderul Desktop nu este disponibil."
-
-msgid "New Shortcut…"
-msgstr "Nouă scorțoară…"
-
-msgid "File, folder or web address"
-msgstr "Fișier, folder sau adresă web"
-
-msgid "Create Symbolic Link"
-msgstr "Creează legătură simbolică"
-
-msgid "Could not create link."
-msgstr "Nu s-a putut crea legătura."
-
-msgid "Open Target Location"
-msgstr "Deschide Locația Țintei"
-
-msgid "The link target is unavailable or invalid."
-msgstr "Ținta link-ului nu este disponibilă sau este invalidă."
-
-msgid "Create Desktop Shortcut"
-msgstr "Creează un scurtătură pe desktop"
-
-msgid "Show file extensions"
-msgstr "Arată extensiile fișierelor"
-
-msgid "File previews"
-msgstr "Previzualizări de fișiere"
-
-msgid "Icon size"
-msgstr "Dimensiunea pictogramelor"
-
-msgid "Zoom out"
-msgstr "Micșorează"
-
-msgid "Zoom in"
-msgstr "Mărește"
-
-msgid "Reset zoom"
-msgstr "Resetează zoomul"
-
-msgid "Open"
-msgstr "Deschide"
-
-msgid "Open With…"
-msgstr "Deschide cu…"
-
-msgid "Close Preview"
-msgstr "Închide previzualizarea"
-
-msgid "(empty file)"
-msgstr "(fișier gol)"
-
-msgid "(cannot be shown)"
-msgstr "(nu poate fi afișat)"
-
-msgid "Next File"
-msgstr "Fișierul următor"
-
-msgid "Previous File"
-msgstr "Fișierul anterior"
-
-msgid "Expand Preview"
-msgstr "Extinde previzualizarea"
-
-msgid "Select a file to preview"
-msgstr "Selectați un fișier pentru previzualizare"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} fișier selectat · {size} în fișiere"
-msgstr[1] "{count} fișiere selectate · {size} în fișiere"
-msgstr[2] "{count} fișiere selectate · {size} în fișiere"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Locația originală: {path}\n"
-"Șters: {date}"
-
-msgid "Applications could not be loaded"
-msgstr "Aplicațiile nu au putut fi încărcate"
-
-msgid "Show in Files"
-msgstr "Arată în Fișiere"
-
-msgid "Applications"
-msgstr "Aplicații"
-
-msgid "Display Settings"
-msgstr "Opțiuni ecran"
-
-msgid "Move to Trash"
-msgstr "Mută în coșul de gunoi"
-
-msgid "Application unavailable"
-msgstr "Aplicație indisponibilă"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store este indisponibil"
-
-msgid "Show in UFlinux Store"
-msgstr "Afișează în UFlinux Store"
-
-msgid "This folder is read-only."
-msgstr "Acest dosar este doar pentru citire."
-
-msgid "Open Desktop in Files"
-msgstr "Deschide Desktop în Fișiere"
-
-msgid "Change Wallpaper"
-msgstr "Schimbă imaginea de fundal"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Un dosar nu poate fi aruncat în el însuși."
+#~ msgid "Picture previews"
+#~ msgstr "Antevisualizări imagini"

@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after verwacht een aantal seconden"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} is geen getal"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "onbekende optie {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,28 @@ msgstr ""
 "uflinux-files — bestanden, archieven en netwerkshares browsen\n"
 "\n"
 "Gebruik:\n"
-"  uflinux-files [PAD|URL ...]          open een venster, één tabblad per locatie\n"
-"  uflinux-files --sweep-mounts          opruimen van dode mounts en resterende bestanden\n"
-"  uflinux-files --connect-at-login      de shares markeren als verbonden bij aanmelding mounten\n"
-"  uflinux-files --desktop-icons         het bureaublad tekenen, als er geen shell is die het tekent\n"
+"  uflinux-files [PAD|URL ...]          open een venster, één tabblad per "
+"locatie\n"
+"  uflinux-files --sweep-mounts          opruimen van dode mounts en "
+"resterende bestanden\n"
+"  uflinux-files --connect-at-login      de shares markeren als verbonden bij "
+"aanmelding mounten\n"
+"  uflinux-files --desktop-icons         het bureaublad tekenen, als er geen "
+"shell is die het tekent\n"
 "  uflinux-files --version\n"
 "\n"
 "Opties voor --sweep-mounts:\n"
-"  --idle-after SECONDES   los ook shares los die minstens zo lang niet zijn gebruikt\n"
+"  --idle-after SECONDES   los ook shares los die minstens zo lang niet zijn "
+"gebruikt\n"
 "  --json                 rapporteer wat er is gedaan als één JSON-object\n"
 "\n"
 "Opties voor --connect-at-login:\n"
-"  --json                 rapporteer wat er is geprobeerd als één JSON-object\n"
+"  --json                 rapporteer wat er is geprobeerd als één JSON-"
+"object\n"
 "\n"
 "Andere opties:\n"
-"  --new-window           open een nieuw venster in plaats van een open venster te activeren\n"
+"  --new-window           open een nieuw venster in plaats van een open "
+"venster te activeren\n"
 "  -h, --help             toon deze tekst\n"
 "  --version              toon de versie\n"
 
@@ -70,8 +88,7 @@ msgstr ""
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
-"Er is een andere netwerkoperatie gaande. Probeer het over een moment "
-"opnieuw."
+"Er is een andere netwerkoperatie gaande. Probeer het over een moment opnieuw."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
@@ -148,6 +165,33 @@ msgstr "Ondersteunde authenticatiemethode niet beschikbaar."
 msgid "{share} is connected."
 msgstr "{share} is verbonden."
 
+msgid "Applications could not be loaded"
+msgstr "Toepassingen konden niet worden geladen"
+
+msgid "Application unavailable"
+msgstr "Toepassing niet beschikbaar"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store is niet beschikbaar"
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "Show in UFlinux Store"
+msgstr "Weergeven in UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "De bestandsinhoud op het klembord is geen geldige tekst."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Het klembord bevat een onbekende bestandsbewerking."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Alleen lokale bestanden en gekoppelde shares kunnen worden geplakt"
+
+msgid "The file clipboard is too large"
+msgstr "De bestandsinhoud op het klembord is te groot"
+
 msgid "Could not read clipboard files."
 msgstr "Kon bestanden van het klembord niet lezen."
 
@@ -156,6 +200,10 @@ msgstr "Kan een lezer niet starten."
 
 msgid "Read-only"
 msgstr "Alleen-lezen"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} vrij van {total}"
 
 msgid "Format…"
 msgstr "Formaat…"
@@ -186,11 +234,61 @@ msgstr "Opnieuw verbinden"
 msgid "Forget"
 msgstr "Vergeten"
 
+msgid "Already up to date"
+msgstr "Al bijgewerkt"
+
+msgid "Replace this folder?"
+msgstr "Deze map vervangen?"
+
+msgid "Replace this file?"
+msgstr "Dit bestand vervangen?"
+
+msgid "Replace it with:"
+msgstr "Vervangen door:"
+
+msgid "The one already there:"
+msgstr "De huidige:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Toepassen op de {count} resterende conflicten"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Skip"
+msgstr "Overslaan"
+
+msgid "_Rename"
+msgstr "_Hernoemen"
+
+msgid "_Replace"
+msgstr "_Vervangen"
+
+msgid "Overwrite if _newer"
+msgstr "Overschrijven indien _nieuwer"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Vervang het bestand in de map alleen als het bestand dat u kopieert nieuwer "
 "is."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Een map met {items}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "Een map"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, gewijzigd op {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "Er staat al een {kind} met de naam “{name}” in {place}."
 
 msgid "Server type"
 msgstr "Servertype"
@@ -205,9 +303,6 @@ msgstr "Gebruik een beveiligde verbinding"
 msgid "Remember this password"
 msgstr "Onthoud dit wachtwoord"
 
-msgid "Cancel"
-msgstr "Annuleren"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
 msgstr "Verbinden"
@@ -217,8 +312,7 @@ msgid "Connect to Server"
 msgstr "Met de server verbinden"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
-"Verbinden… Enter uw lokale accountwachtwoord wanneer u wordt gevraagd."
+msgstr "Verbinden… Enter uw lokale accountwachtwoord wanneer u wordt gevraagd."
 
 msgid "Connecting…"
 msgstr "Verbinden…"
@@ -226,9 +320,54 @@ msgstr "Verbinden…"
 msgid "The connection worker stopped. Try again."
 msgstr "De verbindingstakelaar is gestopt. Probeer het opnieuw."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: kan koppeling niet starten"
+
+msgid "Templates is disabled"
+msgstr "Sjablonen zijn uitgeschakeld"
+
+msgid "The template is no longer available"
+msgstr "Het sjabloon is niet meer beschikbaar"
+
+msgid "No free name for this template"
+msgstr "Er is geen vrije naam voor dit sjabloon"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Formaat"
+
+msgid "Archive name"
+msgstr "Archiefnaam"
+
+msgid "Enter a filename."
+msgstr "Voer een bestandsnaam in."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Het rar-commando is vereist om RAR-archieven te maken."
+
+msgid "An item with this name already exists."
+msgstr "Er bestaat al een item met deze naam."
+
+msgid "Compress"
+msgstr "Comprimeren"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "Aanmaken geannuleerd."
+
+msgid "The selected items must share a folder"
+msgstr "De geselecteerde items moeten in dezelfde map staan"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "{tool} is vereist om dit archief te maken."
+
+msgid "Show in Files"
+msgstr "In Bestanden tonen"
+
+msgid "Move to Trash"
+msgstr "Verplaatsen naar prullenbak"
 
 msgid "Unmount"
 msgstr "Uitkoppelen"
@@ -240,11 +379,24 @@ msgstr "Uitschieten"
 msgid "Properties"
 msgstr "Eigenschappen"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volume"
+
+msgid "DVD Drive"
+msgstr "DVD-station"
+
+msgid "No readable disc"
+msgstr "Geen leesbare schijf"
+
 msgid "Could not open GNOME Disks."
 msgstr "Kon GNOME schijven niet openen."
 
 msgid "The drive changed or is no longer available."
 msgstr "De schijf is gewijzigd of is niet meer beschikbaar."
+
+msgid "Could not unmount the volume."
+msgstr "Kon het volume niet uitkoppelen."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -252,11 +404,30 @@ msgstr ""
 "Deze schijf deelt stroom met andere schijven. Koppel de volumes apart uit."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
-"Deze schijf kan niet worden uitgeschoten. Koppel de volumes apart uit."
+msgstr "Deze schijf kan niet worden uitgeschoten. Koppel de volumes apart uit."
 
-msgid "Could not unmount the volume."
-msgstr "Kon het volume niet uitkoppelen."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: uitpakken vereist een archiefbestand."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: geen map om in uit te pakken."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Uitpakken van {label} gestopt."
+
+msgid "Moving to trash"
+msgstr "Verplaatsen naar prullenbak"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: er is niets om weg te schrijven."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: kan geen worker starten om het weg te schrijven."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -265,8 +436,129 @@ msgstr "Openen met"
 msgid "No application is registered for this file."
 msgstr "Er is geen toepassing geregistreerd voor dit bestand."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Openen met {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Kan niet openen met {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Naamloze map"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: plakken vereist een map op schijf."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: geen bestand op schijf."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: kan een map niet naar zichzelf kopiëren."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: staat al in deze map."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: kan een map niet naar zichzelf verplaatsen."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: kan niet als naam worden gebruikt."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: is al bijgewerkt."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: niet geplakt."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Plakken van {items} in {place} geannuleerd."
+
+msgid "Operation cancelled"
+msgstr "Bewerking geannuleerd"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Kan niet naar Trash verplaatsen; het item bleef op zijn plek: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Kan geen worker starten voor deze bewerking."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} gestopt"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} verplaatst naar Trash"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} verwijderd"
+
 msgid "Nothing to paste."
 msgstr "Niets om te plakken."
+
+msgid "Multiple folders"
+msgstr "Meerdere mappen"
+
+msgid "Missing destination directory"
+msgstr "Doelmap ontbreekt"
+
+msgid "Missing temporary file"
+msgstr "Tijdelijk bestand ontbreekt"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Verplaatst bestand opgeslagen in {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: bron en bestemming zijn hetzelfde"
+
+msgid "Could not safely back up the existing file"
+msgstr "Kon het bestaande bestand niet veilig back-uppen"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "er bestaat al een bestand met de naam {name}."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: geen bestand op schijf."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: geen map op schijf."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "Mapnaam:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Nieuwe map"
+
+msgid "New name:"
+msgstr "Nieuwe naam:"
+
+msgid "Rename"
+msgstr "Hernoemen"
+
+msgid "Name for the shortcut:"
+msgstr "Naam voor de snelkoppeling:"
+
+msgid "Rename Bookmark"
+msgstr "Bladwijzer hernoemen"
 
 msgid "A name is needed."
 msgstr "Er is een naam nodig."
@@ -277,15 +569,67 @@ msgid_plural "{count} items"
 msgstr[0] "{count} item"
 msgstr[1] "{count} items"
 
+msgid "Applications"
+msgstr "Toepassingen"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} bytes vrij"
+
+msgid "Move Up"
+msgstr "Omhoog verplaatsen"
+
+msgid "Move Down"
+msgstr "Omlaag verplaatsen"
+
 msgid "Reconnect…"
 msgstr "Opnieuw verbinden…"
+
+msgid "Do Not Connect at Login"
+msgstr "Bij aanmelden niet verbinden"
+
+msgid "Connect at Login"
+msgstr "Bij aanmelden verbinden"
 
 msgid "File name"
 msgstr "Bestandsnaam"
 
 # Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Bestanden openen"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "Map selecteren"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Bestanden opslaan"
+
+msgid "UFlinux Files"
+msgstr "UFlinux-bestanden"
+
+# Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Annuleren"
+
+msgid "_Open"
+msgstr "_Openen"
+
+msgid "_Select"
+msgstr "Se_lecteren"
+
+msgid "_Save"
+msgstr "_Opslaan"
+
+msgid "Back (Alt+Left)"
+msgstr "Terug (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Vooruit (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Zijbalk in-/uitschakelen (F9)"
 
 msgid "Folder location"
 msgstr "Maplocatie"
@@ -293,8 +637,56 @@ msgstr "Maplocatie"
 msgid "Search this folder"
 msgstr "In deze map zoeken"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Bovenliggende map (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Zoeken (Ctrl+F)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid View"
+msgstr "Rasterweergave"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List View"
+msgstr "Lijstweergave"
+
+msgid "Sort by Name"
+msgstr "Sorteren op naam"
+
+msgid "Sort by Size"
+msgstr "Sorteren op grootte"
+
+msgid "Sort by Type"
+msgstr "Sorteren op type"
+
+msgid "Sort by Date"
+msgstr "Sorteren op datum"
+
+msgid "Automatic Preview"
+msgstr "Automatisch voorbeeld"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "Verborgen bestanden weergeven"
+
+msgid "Refresh"
+msgstr "Vernieuwen"
+
 msgid "View and Sort"
 msgstr "Weergave en sortering"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Nieuwe map (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Oudere map"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Sla {count} bestand op in de huidige map"
+msgstr[1] "Sla {count} bestanden op in de huidige map"
 
 msgid "File _name"
 msgstr "Bestands_naam"
@@ -318,11 +710,21 @@ msgstr "Aanmaken"
 msgid "Could not create the folder"
 msgstr "De map kon niet worden aangemaakt"
 
+msgid "Replace existing file?"
+msgstr "Bestaand bestand vervangen?"
+
+msgid "A file with this name already exists."
+msgstr "Er bestaat al een bestand met deze naam."
+
 msgid "Replace"
 msgstr "Vervangen"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Enter een absoluut pad of een lokale bestands-URI"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "Map openen"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Kies een lokale map of een aangesloten schijf"
@@ -334,8 +736,64 @@ msgstr "Laden…"
 msgid "Folder unavailable"
 msgstr "Map niet beschikbaar"
 
+msgid "No matching files"
+msgstr "Geen overeenkomende bestanden"
+
+msgid "No available items"
+msgstr "Geen beschikbare items"
+
+msgid "No files here"
+msgstr "Hier staan geen bestanden"
+
+msgid "Bookmark This Folder"
+msgstr "Deze map als bladwijzer toevoegen"
+
+msgid "Remove Bookmark"
+msgstr "Bladwijzer verwijderen"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "Uitpakken naar map"
+
 msgid "Open in Terminal"
 msgstr "Openen in Terminal"
+
+msgid "Empty Trash…"
+msgstr "Prullenbak legen…"
+
+msgid "Restore"
+msgstr "Herstellen"
+
+msgid "Open in New Tab"
+msgstr "Openen in nieuw tabblad"
+
+msgid "Open in Other Pane"
+msgstr "Openen in ander paneel"
+
+msgid "Copy to Other Pane"
+msgstr "Kopiëren naar ander paneel"
+
+msgid "Move to Other Pane"
+msgstr "Verplaatsen naar ander paneel"
+
+msgid "More Actions"
+msgstr "Meer acties"
+
+msgid "(empty file)"
+msgstr "(leeg bestand)"
+
+msgid "(cannot be shown)"
+msgstr "(kan niet worden weergegeven)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Grootte"
+
+msgid "Date modified"
+msgstr "Datum gewijzigd"
+
+msgid "Permissions"
+msgstr "Machtigingen"
 
 msgid "No visible items"
 msgstr "Geen zichtbare items"
@@ -344,6 +802,30 @@ msgstr "Geen zichtbare items"
 msgid "Preview"
 msgstr "Voorbeeld"
 
+msgid "Next File"
+msgstr "Volgend bestand"
+
+msgid "Previous File"
+msgstr "Vorig bestand"
+
+msgid "Open With…"
+msgstr "Openen met…"
+
+msgid "Expand Preview"
+msgstr "Voorbeeld uitbreiden"
+
+msgid "Close Preview"
+msgstr "Voorbeeld sluiten"
+
+msgid "Select a file to preview"
+msgstr "Selecteer een bestand om te bekijken"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} item geselecteerd · {size} aan bestanden"
+msgstr[1] "{count} items geselecteerd · {size} aan bestanden"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Inhoud"
@@ -351,11 +833,25 @@ msgstr "Inhoud"
 msgid "Reading…"
 msgstr "Lezen…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Oorspronkelijke locatie: {path}\n"
+"Verwijderd: {date}"
+
 msgid "Play preview"
 msgstr "Voorbeeld afspelen"
 
 msgid "This media cannot be played here."
 msgstr "Dit medium kan hier niet worden afgespeeld."
+
+msgid "Size unknown"
+msgstr "Grootte onbekend"
+
+msgid "Link Target"
+msgstr "Doel van koppeling"
 
 msgid "Copy Location"
 msgstr "Locatie kopiëren"
@@ -364,14 +860,23 @@ msgstr "Locatie kopiëren"
 msgid "Open Parent Folder"
 msgstr "Bovenliggende map openen"
 
-msgid "Permissions"
-msgstr "Machtigingen"
-
 msgid "Nothing could be read"
 msgstr "Er kon niets worden gelezen"
 
+msgid "The search answer is not one this program can read."
+msgstr "Dit programma kan het zoekantwoord niet lezen."
+
 msgid "Search files and apps"
 msgstr "Bestanden en apps zoeken"
+
+msgid "Folder and Subfolders"
+msgstr "Map en submappen"
+
+msgid "Home"
+msgstr "Thuismap"
+
+msgid "Everywhere"
+msgstr "Overal"
 
 msgid "Where to look"
 msgstr "Waar zoeken"
@@ -389,8 +894,30 @@ msgstr "Zoeken…"
 msgid "That search is too long to send."
 msgstr "Die zoekopdracht is te lang om te verzenden."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "{what} indexeren — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "{what} indexeren — {done} van {total} voltooid"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "{shown} van {total} resultaten weergegeven"
+
 msgid "No matches"
 msgstr "Geen overeenkomsten"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} item"
+msgstr[1] "{count} items"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Zoeken is niet beschikbaar: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -400,8 +927,7 @@ msgid "Search took too long to answer. Try again."
 msgstr "Zoeken duurde te lang om te antwoorden. Probeer het opnieuw."
 
 msgid "The index is being rebuilt. Try again in a moment."
-msgstr ""
-"De index wordt opnieuw opgebouwd. Probeer het over een moment opnieuw."
+msgstr "De index wordt opnieuw opgebouwd. Probeer het over een moment opnieuw."
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
@@ -458,6 +984,10 @@ msgstr "Overdrachtssnelheid"
 msgid "Measuring speed…"
 msgstr "Snelheid meten…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} van {from} naar {to}"
+
 msgid "100% complete"
 msgstr "100% cvoltooid"
 
@@ -497,6 +1027,28 @@ msgstr "Gepauzeerd · {written} geschreven"
 msgid "{written} so far"
 msgstr "{written} tot nu toe"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "ongeveer {count} seconden"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} item"
+msgstr[1] "{count} items"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "ongeveer {count} uur"
+msgstr[1] "ongeveer {count} uur"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "ongeveer {count} dag"
+msgstr[1] "ongeveer {count} dagen"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Bestandsbewerkingen"
@@ -507,15 +1059,73 @@ msgstr "Alles pauzeren"
 msgid "Cancel All"
 msgstr "Alles annuleren"
 
+msgid "In progress"
+msgstr "Bezig"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Bestandsbewerkingen ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Alles hervatten"
+
 msgid "Show transfer details"
 msgstr "Overdrachtsdetails weergeven"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "{rows} teruggezet uit Trash"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} teruggezet"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} verwijderd"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Controleer {folder} op niet-herstelde bestanden."
 
 msgid "Undoing stopped"
 msgstr "Ongedaan maken gestopt"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "vervangen {name}, waarvan de oude inhoud verloren is gegaan."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "vervangen {name}, en kon niet behouden worden."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Kan {name} niet herstellen ({error}). Origineel opgeslagen in {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} van {shown} item geselecteerd"
+msgstr[1] "{count} van {shown} items geselecteerd"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Lege map"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Geen overeenkomsten. Wis de zoekopdracht om alle items te tonen."
+
+msgid "Clear Search"
+msgstr "Zoekopdracht wissen"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr ""
+"Deze locatie kon niet worden geladen. Druk op F5 om opnieuw te proberen."
+
+msgid "Retry"
+msgstr "Opnieuw proberen"
 
 msgid "Columns"
 msgstr "Kolommen"
@@ -523,15 +1133,22 @@ msgstr "Kolommen"
 msgid "Restore Selected"
 msgstr "Geselecteerd herstellen"
 
-msgid "Empty Trash…"
-msgstr "Prullenbak legen…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Hoofdmenu"
 
 msgid "Could not start loading this collection."
 msgstr "Dit archief kon niet worden geladen."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: kan geen lezer starten."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: wijzigingen hier worden pas zichtbaar nadat deze map opnieuw is "
+"geladen."
 
 msgid "Trash is empty"
 msgstr "Prullenbak is leeg"
@@ -546,15 +1163,18 @@ msgstr "Nog niets gemarkeerd"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} niet beschikbaar"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr ""
-"Deze locatie kon niet worden geladen. Druk op F5 om opnieuw te proberen."
+msgid "Enter Administrator Mode"
+msgstr "Ga naar beheerdersmodus"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Herstel dit item uit de prullenbak voordat u het opent."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Zijbalk in-/uitschakelen (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Kan {name} niet openen: {error}"
+
+msgid "Dismiss"
+msgstr "Sluiten"
 
 msgid "Show All Tabs"
 msgstr "Alle tabbladen tonen"
@@ -583,8 +1203,12 @@ msgstr "Adres"
 msgid "Filter names in this folder"
 msgstr "Namen in deze map filteren"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Geen overeenkomsten. Wis de zoekopdracht om alle items te tonen."
+msgid "New Tab"
+msgstr "Nieuw tabblad"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Split View"
+msgstr "Gesplitste weergave"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -598,32 +1222,21 @@ msgstr "Ongedaan maken"
 msgid "Sidebar"
 msgstr "Zijpaneel"
 
-msgid "Automatic Preview"
-msgstr "Automatisch voorbeeld"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "Nieuwe map"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "Verborgen bestanden tonen"
 
-msgid "Picture previews"
-msgstr "Voorbeelden van afbeeldingen"
+msgid "Show file extensions"
+msgstr "Bestandsextensies tonen"
+
+msgid "File previews"
+msgstr "Bestandsvoorbeelden"
 
 msgid "New window"
 msgstr "Nieuw venster"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Grootte"
-
 msgid "Type"
 msgstr "Type"
-
-msgid "Date modified"
-msgstr "Datum gewijzigd"
 
 msgid "Reverse order"
 msgstr "Omgekeerde volgorde"
@@ -635,8 +1248,9 @@ msgstr "Weergave"
 msgid "Sort By"
 msgstr "Sorteren op"
 
-msgid "This volume cannot be opened."
-msgstr "Dit volume kan niet worden geopend."
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Kan geen netwerkverbinding maken: {error}"
 
 msgid "Drive ejected."
 msgstr "Schijf uitgeschoven."
@@ -644,17 +1258,11 @@ msgstr "Schijf uitgeschoven."
 msgid "Drive operation failed."
 msgstr "Schijfoperatie mislukt."
 
-msgid "The mount point is in use."
-msgstr "Het mountpunt is in gebruik."
-
 msgid "Volume mounted"
 msgstr "Volume gemount"
 
 msgid "Volume safe to remove"
 msgstr "Volume veilig te verwijderen"
-
-msgid "Could not change the volume mount"
-msgstr "Kon de mount van het volume niet wijzigen"
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Verbreid de verouderde share voordat u opnieuw verbinding maakt."
@@ -664,11 +1272,11 @@ msgstr ""
 "Kon de inlogvoorkeur niet opslaan. Probeer het over enkele ogenblikken "
 "opnieuw."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Alleen lokale bestanden en gemounte shares kunnen worden neergezet."
+msgid "Could not create link."
+msgstr "Kan koppeling niet maken."
 
-msgid "Could not read the dropped files."
-msgstr "Kon de neergezette bestanden niet lezen."
+msgid "Restoring from Trash"
+msgstr "Herstellen vanuit Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -677,6 +1285,12 @@ msgstr "Bladwijzer voor {name} verwijderd"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} gemarkeerd als bladwijzer"
+
+msgid "Bookmark renamed"
+msgstr "Bladwijzer hernoemd"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Die bladwijzer staat niet meer in de zijbalk"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -690,8 +1304,9 @@ msgstr "Deze items kunnen niet worden hersteld vanuit de prullenbak."
 msgid "Delete Permanently"
 msgstr "Permanent verwijderen"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Het rar-commando is vereist om RAR-archieven te maken."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Kan bestanden niet kopiëren: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Deze map is niet beschikbaar."
@@ -702,14 +1317,174 @@ msgstr "Kon Terminal niet openen."
 msgid "Send via Bluetooth…"
 msgstr "Verzenden via Bluetooth…"
 
+msgid "New Document"
+msgstr "Nieuw document"
+
 msgid "Parent folders"
 msgstr "Bovenliggende mappen"
 
-msgid "Dismiss"
-msgstr "Sluiten"
+msgid "Administrator Mode"
+msgstr "Beheerdersmodus"
+
+msgid "Exit"
+msgstr "Verlaten"
+
+msgid "Exit Administrator Mode"
+msgstr "Verlaat beheerdersmodus"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "De authenticatie van de beheerder is geannuleerd of is mislukt."
+
+msgid "Absolute path"
+msgstr "Absoluut pad"
+
+msgid "Reload"
+msgstr "Opnieuw laden"
+
+msgid "New File"
+msgstr "Nieuw bestand"
+
+msgid "Copy To…"
+msgstr "Kopiëren naar…"
+
+msgid "Move To…"
+msgstr "Verplaatsen naar…"
+
+msgid "Save"
+msgstr "Op_slaan"
+
+msgid "Save or cancel the current edit first."
+msgstr "Bewaar of annuleer eerst de huidige bewerking."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Beheerdersmodus ondersteunt alleen lokale mappen."
+
+msgid "Working…"
+msgstr "Werkt…"
+
+msgid "Could not complete the operation"
+msgstr "De operatie kon niet worden voltooid"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Verbinding met beheerder is verbroken. Sluit af en probeer opnieuw."
+
+msgid "Select a file or folder first."
+msgstr "Selecteer eerst een bestand of map."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} en al zijn inhoud permanent verwijderen?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Voer het volledige doelpad in, inclusief de nieuwe naam."
+
+msgid "Invalid name or path"
+msgstr "Ongeldige naam of pad"
+
+msgid "This folder is read-only."
+msgstr "Deze map is alleen-lezen."
+
+msgid "Open Desktop in Files"
+msgstr "Bureaublad openen in Bestanden"
+
+msgid "Change Wallpaper"
+msgstr "Achtergrondafbeelding wijzigen"
+
+msgid "Display Settings"
+msgstr "Scherminstellingen"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Copy"
+msgstr "Kopiëren"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Alleen lokale bestanden en gemounte shares kunnen worden neergezet."
+
+msgid "Could not read the dropped files."
+msgstr "Kon de neergezette bestanden niet lezen."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Een map kan niet in zichzelf worden gedropt."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Het doel van de koppeling is ongeldig of niet beschikbaar."
+
+msgid "New Shortcut"
+msgstr "Nieuwe snelkoppeling"
+
+msgid "File, folder or web address"
+msgstr "Bestand, map of webadres"
+
+msgid "Destination folder"
+msgstr "Doelmap"
+
+msgid "The Desktop folder is unavailable."
+msgstr "De bureaubladmap is niet beschikbaar."
+
+msgid "New Shortcut…"
+msgstr "Nieuwe snelkoppeling…"
+
+msgid "Paste as Link"
+msgstr "Plakken als koppeling"
+
+msgid "Open Target Location"
+msgstr "Doellocatie openen"
+
+msgid "Create Symbolic Link"
+msgstr "Symbolische koppeling maken"
+
+msgid "Create Desktop Shortcut"
+msgstr "Snelkoppeling op bureaublad maken"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Nieuw tabblad (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Gekoppelde tab"
+
+msgid "Tabs and panes"
+msgstr "Tabbladen en panelen"
+
+msgid "Next tab"
+msgstr "Volgend tabblad"
+
+msgid "Previous tab"
+msgstr "Vorig tabblad"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid"
+msgstr "Raster"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List"
+msgstr "Lijst"
+
+msgid "Restore Closed Tab"
+msgstr "Gesloten tabblad herstellen"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Tabblad naar nieuw venster verplaatsen"
+
+msgid "Close Other Tabs"
+msgstr "Andere tabbladen sluiten"
+
+msgid "Close Tab"
+msgstr "Tabblad sluiten"
+
+msgid "Icon size"
+msgstr "Pictogramgrootte"
+
+msgid "Zoom out"
+msgstr "Uitzoomen"
+
+msgid "Zoom in"
+msgstr "Inzoomen"
+
+msgid "Reset zoom"
+msgstr "Zoom herstellen"
 
 msgid "File Manager"
 msgstr "Bestandsbeheer"
@@ -741,11 +1516,8 @@ msgstr "Een beheerde netwerkshare verbreken"
 msgid "Disconnect a managed network share."
 msgstr "Een beheerde netwerkshare verbreken."
 
-msgid "Mount a local volume"
-msgstr "Een lokaal volume aankoppelen"
-
-msgid "Mount a local volume."
-msgstr "Een lokaal volume aankoppelen."
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Authenticeren om beveiligde bestanden in deze tab te beheren."
 
 msgid "Safely unmount a local volume"
 msgstr "Een lokaal volume veilig uitkoppelen"
@@ -753,212 +1525,20 @@ msgstr "Een lokaal volume veilig uitkoppelen"
 msgid "Safely unmount a local volume."
 msgstr "Een lokaal volume veilig uitkoppelen."
 
+#~ msgid "Picture previews"
+#~ msgstr "Voorbeelden van afbeeldingen"
 
-msgid "Rename"
-msgstr "Hernoemen"
+#~ msgid "This volume cannot be opened."
+#~ msgstr "Dit volume kan niet worden geopend."
 
-msgid "Save"
-msgstr "Op_slaan"
+#~ msgid "The mount point is in use."
+#~ msgstr "Het mountpunt is in gebruik."
 
-msgid "Enter Administrator Mode"
-msgstr "Ga naar beheerdersmodus"
+#~ msgid "Could not change the volume mount"
+#~ msgstr "Kon de mount van het volume niet wijzigen"
 
-msgid "Administrator Mode"
-msgstr "Beheerdersmodus"
+#~ msgid "Mount a local volume"
+#~ msgstr "Een lokaal volume aankoppelen"
 
-msgid "Exit"
-msgstr "Verlaten"
-
-msgid "Exit Administrator Mode"
-msgstr "Verlaat beheerdersmodus"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "De authenticatie van de beheerder is geannuleerd of is mislukt."
-
-msgid "Absolute path"
-msgstr "Absoluut pad"
-
-msgid "Parent Folder"
-msgstr "Oudere map"
-
-msgid "Reload"
-msgstr "Opnieuw laden"
-
-msgid "New File"
-msgstr "Nieuw bestand"
-
-msgid "Copy To…"
-msgstr "Kopiëren naar…"
-
-msgid "Move To…"
-msgstr "Verplaatsen naar…"
-
-msgid "Save or cancel the current edit first."
-msgstr "Bewaar of annuleer eerst de huidige bewerking."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Beheerdersmodus ondersteunt alleen lokale mappen."
-
-msgid "Working…"
-msgstr "Werkt…"
-
-msgid "Could not complete the operation"
-msgstr "De operatie kon niet worden voltooid"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "Verbinding met beheerder is verbroken. Sluit af en probeer opnieuw."
-
-msgid "Select a file or folder first."
-msgstr "Selecteer eerst een bestand of map."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "{path} en al zijn inhoud permanent verwijderen?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Voer het volledige doelpad in, inclusief de nieuwe naam."
-
-msgid "Invalid name or path"
-msgstr "Ongeldige naam of pad"
-
-msgid "Paired tab"
-msgstr "Gekoppelde tab"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Authenticeren om beveiligde bestanden in deze tab te beheren."
-
-msgid "Link Target"
-msgstr "Doel van koppeling"
-
-msgid "The link target is unavailable or invalid."
-msgstr "Het doel van de koppeling is ongeldig of niet beschikbaar."
-
-msgid "Could not create link."
-msgstr "Kan koppeling niet maken."
-
-msgid "New Shortcut"
-msgstr "Nieuwe snelkoppeling"
-
-msgid "File, folder or web address"
-msgstr "Bestand, map of webadres"
-
-msgid "Destination folder"
-msgstr "Doelmap"
-
-msgid "The Desktop folder is unavailable."
-msgstr "De bureaubladmap is niet beschikbaar."
-
-msgid "Paste as Link"
-msgstr "Plakken als koppeling"
-
-msgid "Open Target Location"
-msgstr "Doellocatie openen"
-
-msgid "Create Symbolic Link"
-msgstr "Symbolische koppeling maken"
-
-msgid "Create Desktop Shortcut"
-msgstr "Snelkoppeling op bureaublad maken"
-
-msgid "New Shortcut…"
-msgstr "Nieuwe snelkoppeling…"
-
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Volume"
-
-msgid "Show file extensions"
-msgstr "Bestandsextensies tonen"
-
-msgid "File previews"
-msgstr "Bestandsvoorbeelden"
-
-msgid "Icon size"
-msgstr "Pictogramgrootte"
-
-msgid "Zoom out"
-msgstr "Uitzoomen"
-
-msgid "Zoom in"
-msgstr "Inzoomen"
-
-msgid "Reset zoom"
-msgstr "Zoom herstellen"
-
-msgid "Open"
-msgstr "Openen"
-
-msgid "Open With…"
-msgstr "Openen met…"
-
-msgid "Close Preview"
-msgstr "Voorbeeld sluiten"
-
-msgid "(empty file)"
-msgstr "(leeg bestand)"
-
-msgid "(cannot be shown)"
-msgstr "(kan niet worden weergegeven)"
-
-msgid "Next File"
-msgstr "Volgend bestand"
-
-msgid "Previous File"
-msgstr "Vorig bestand"
-
-msgid "Expand Preview"
-msgstr "Voorbeeld uitbreiden"
-
-msgid "Select a file to preview"
-msgstr "Selecteer een bestand om te bekijken"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Oorspronkelijke locatie: {path}\n"
-"Verwijderd: {date}"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} item geselecteerd · {size} aan bestanden"
-msgstr[1] "{count} items geselecteerd · {size} aan bestanden"
-
-msgid "Applications could not be loaded"
-msgstr "Toepassingen konden niet worden geladen"
-
-msgid "Show in Files"
-msgstr "In Bestanden tonen"
-
-msgid "Applications"
-msgstr "Toepassingen"
-
-msgid "Display Settings"
-msgstr "Scherminstellingen"
-
-msgid "Application unavailable"
-msgstr "Toepassing niet beschikbaar"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store is niet beschikbaar"
-
-msgid "Show in UFlinux Store"
-msgstr "Weergeven in UFlinux Store"
-
-msgid "Move to Trash"
-msgstr "Verplaatsen naar prullenbak"
-
-msgid "This folder is read-only."
-msgstr "Deze map is alleen-lezen."
-
-msgid "Open Desktop in Files"
-msgstr "Bureaublad openen in Bestanden"
-
-msgid "Change Wallpaper"
-msgstr "Achtergrondafbeelding wijzigen"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Een map kan niet in zichzelf worden gedropt."
+#~ msgid "Mount a local volume."
+#~ msgstr "Een lokaal volume aankoppelen."

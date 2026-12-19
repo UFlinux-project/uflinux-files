@@ -48,10 +48,10 @@ use super::undo::Record;
 pub fn extract(handle: &Handle, jobs: &Jobs, location: Location) {
     let Some(container) = container_of(&location) else {
         handle.send(Event::Operation {
-            outcome: refused(&format!(
-                "{}: extract needs an archive file.",
-                location.display()
-            )),
+            outcome: refused(
+                &crate::tr("{path}: extract needs an archive file.")
+                    .replace("{path}", &location.display().to_string()),
+            ),
         });
         return;
     };
@@ -61,10 +61,10 @@ pub fn extract(handle: &Handle, jobs: &Jobs, location: Location) {
     let container = container.to_path_buf();
     let Some(into) = destination(&container) else {
         handle.send(Event::Operation {
-            outcome: refused(&format!(
-                "{}: no folder to extract into.",
-                container.display()
-            )),
+            outcome: refused(
+                &crate::tr("{path}: no folder to extract into.")
+                    .replace("{path}", &container.display().to_string()),
+            ),
         });
         return;
     };
@@ -115,7 +115,7 @@ pub fn extract(handle: &Handle, jobs: &Jobs, location: Location) {
                 // user did was decline work rather than have it go wrong.
                 Err(error) if error.is_cancelled() => Outcome {
                     ok: true,
-                    message: format!("Extracting {label} stopped."),
+                    message: crate::tr("Extracting {label} stopped.").replace("{label}", &label),
                     changed: changed.into_iter().collect(),
                     removed: Vec::new(),
                     undo: None,

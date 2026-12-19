@@ -345,7 +345,11 @@ impl Picker {
             if selected.len() == 1 || self.accept.is_sensitive() {
                 let folder = selected.len() == 1 && selected[0].kind.is_dir();
                 add(
-                    if folder { "Open Folder" } else { "Select" },
+                    if folder {
+                        super::super::window::mark("Open Folder")
+                    } else {
+                        "Select"
+                    },
                     "win.choose",
                     "document-open-symbolic",
                 );

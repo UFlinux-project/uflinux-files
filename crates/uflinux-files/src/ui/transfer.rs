@@ -731,13 +731,11 @@ fn title(job: &Mirror) -> String {
     if job.from.is_empty() || job.to.is_empty() {
         return format!("{} {}", job.kind.gerund(), job.detail);
     }
-    format!(
-        "{} {} from {} to {}",
-        job.kind.gerund(),
-        job.detail,
-        job.from,
-        job.to
-    )
+    crate::tr("{verb} {detail} from {from} to {to}")
+        .replace("{verb}", &job.kind.gerund())
+        .replace("{detail}", &job.detail)
+        .replace("{from}", &job.from)
+        .replace("{to}", &job.to)
 }
 
 /// The dialog's subtitle, the one line that answers "how far along": a percentage
@@ -810,19 +808,20 @@ fn human_left(left: Duration) -> String {
     if seconds < 5 {
         "any moment".to_string()
     } else if seconds < 60 {
-        format!("about {seconds} seconds")
+        crate::tr("about {count} seconds").replace("{count}", &seconds.to_string())
     } else if seconds < 3_600 {
         let minutes = seconds / 60;
-        format!(
-            "about {minutes} minute{}",
-            if minutes == 1 { "" } else { "s" }
+        crate::trn(
+            "about {count} minute",
+            "about {count} minutes",
+            minutes as usize,
         )
     } else if seconds < 86_400 {
         let hours = seconds / 3_600;
-        format!("about {hours} hour{}", if hours == 1 { "" } else { "s" })
+        crate::trn("about {count} hour", "about {count} hours", hours as usize)
     } else {
         let days = seconds / 86_400;
-        format!("about {days} day{}", if days == 1 { "" } else { "s" })
+        crate::trn("about {count} day", "about {count} days", days as usize)
     }
 }
 

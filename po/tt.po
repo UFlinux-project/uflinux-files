@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after секунд санын таләп итә"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} — сан түгел"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "билгесез параметр {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -41,17 +52,23 @@ msgstr ""
 "\n"
 "Куллану:\n"
 "  uflinux-files [PATH|URL ...]          тәрәзә ачу, һәр урын өчен бер таб\n"
-"  uflinux-files --sweep-mounts          эшләмәүче маунтларны һәм калдык файлларны чистарту\n"
-"  uflinux-files --connect-at-login      керү вакытында тоташтырырга билгеләнгән уртаклашуларны маунтлау\n"
-"  uflinux-files --desktop-icons         әгәр аны шелл сызмаса, эш өстәлен сыз\n"
+"  uflinux-files --sweep-mounts          эшләмәүче маунтларны һәм калдык "
+"файлларны чистарту\n"
+"  uflinux-files --connect-at-login      керү вакытында тоташтырырга "
+"билгеләнгән уртаклашуларны маунтлау\n"
+"  uflinux-files --desktop-icons         әгәр аны шелл сызмаса, эш өстәлен "
+"сыз\n"
 "  uflinux-files --version\n"
 "\n"
 "--sweep-mounts өчен вариантлар:\n"
-"  --idle-after SECONDS   шулай ук ким дигәндә шулкадәр вакыт кулланылмаган уртак ресурсларны аер\n"
-"  --json                 башкарылган эшләрне бер JSON объекты буларак хәбәр ит\n"
+"  --idle-after SECONDS   шулай ук ким дигәндә шулкадәр вакыт кулланылмаган "
+"уртак ресурсларны аер\n"
+"  --json                 башкарылган эшләрне бер JSON объекты буларак хәбәр "
+"ит\n"
 "\n"
 "--connect-at-login өчен вариантлар:\n"
-"  --json                 нәрсә эшләргә тырышылганын бер JSON объекты буларак хәбәр ит\n"
+"  --json                 нәрсә эшләргә тырышылганын бер JSON объекты буларак "
+"хәбәр ит\n"
 "\n"
 "Башка вариантлар:\n"
 "  --new-window           ачык тәрәзәне фокуслау урынына яңа тәрәзә ач\n"
@@ -147,6 +164,34 @@ msgstr "Хупланмаган аутентификация ысулы."
 msgid "{share} is connected."
 msgstr "{share} тоташкан."
 
+msgid "Applications could not be loaded"
+msgstr "Кушымталар йөкләп булмады"
+
+msgid "Application unavailable"
+msgstr "Кушымтадан файдаланып булмый"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store кулланылмый"
+
+msgid "Open"
+msgstr "Ачу"
+
+msgid "Show in UFlinux Store"
+msgstr "UFlinux Storeда күрсәт"
+
+msgid "The file clipboard is not valid text."
+msgstr "Файл клипборды дөрес текст түгел."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Клипбордта билгесез файл гамәле бар."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr ""
+"Фәкать локаль файллар һәм монтировкаланган уртаклашуларны гына ябыштырып була"
+
+msgid "The file clipboard is too large"
+msgstr "Файл клипборды бик зур"
+
 msgid "Could not read clipboard files."
 msgstr "Клипборд файлларын укый алмадык."
 
@@ -155,6 +200,10 @@ msgstr "Укыгычны башлый алмыйбыз."
 
 msgid "Read-only"
 msgstr "Фәкать уку"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{total} эченнән {free} буш"
 
 msgid "Format…"
 msgstr "Форматлау…"
@@ -183,10 +232,59 @@ msgstr "Кабат тоташтыр"
 msgid "Forget"
 msgstr "Оныт"
 
+msgid "Already up to date"
+msgstr "Инде иң яңа хәлдә"
+
+msgid "Replace this folder?"
+msgstr "Бу папканы алыштырырга мисегез?"
+
+msgid "Replace this file?"
+msgstr "Бу файлны алыштырырга мисегез?"
+
+msgid "Replace it with:"
+msgstr "Моның белән алыштырыгыз:"
+
+msgid "The one already there:"
+msgstr "Анда инде бар:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Калган {count} бәрелешкә кулланылсын"
+
+msgid "Cancel"
+msgstr "Баш тарту"
+
+msgid "Skip"
+msgstr "Атлап үт"
+
+msgid "_Rename"
+msgstr "_Исемне үзгәрт"
+
+msgid "_Replace"
+msgstr "_Алыштыр"
+
+msgid "Overwrite if _newer"
+msgstr "Яңарак булса _өстенә яз"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Папкадагы файлны бары тик күчергән файл яңаррак булса гына алыштырыгыз."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "{items} булган папка"
+
+msgid "A folder"
+msgstr "Папка"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, үзгәртелгән: {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{place} эчендә “{name}” исемле {kind} инде бар."
 
 msgid "Server type"
 msgstr "Сервер тибы"
@@ -199,9 +297,6 @@ msgstr "Куркынычсыз тоташуны кулланыгыз"
 
 msgid "Remember this password"
 msgstr "Бу парольне хәтердә калдырыгыз"
-
-msgid "Cancel"
-msgstr "Баш тарту"
 
 msgid "Connect"
 msgstr "Тоташу"
@@ -218,8 +313,52 @@ msgstr "Тоташу…"
 msgid "The connection worker stopped. Try again."
 msgstr "Тоташу эшчесе туктады. Кабатлап карагыз."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: тоташтыру башлап булмый"
+
+msgid "Templates is disabled"
+msgstr "Шаблоннар сүндерелгән"
+
+msgid "The template is no longer available"
+msgstr "Шаблон инде кулланыла алмый"
+
+msgid "No free name for this template"
+msgstr "Бу шаблон өчен буш исем юк"
+
 msgid "Format"
 msgstr "Форматлау"
+
+msgid "Archive name"
+msgstr "Архив исеме"
+
+msgid "Enter a filename."
+msgstr "Файл исемен кертегез."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "RAR архивларын булдыру өчен rar командасы кирәк."
+
+msgid "An item with this name already exists."
+msgstr "Бу исемле элемент инде бар."
+
+msgid "Compress"
+msgstr "Кысу"
+
+msgid "Creation cancelled."
+msgstr "Ясаудан баш тартылды."
+
+msgid "The selected items must share a folder"
+msgstr "Сайланган элементлар бер папкада булырга тиеш"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Бу архивны ясарга {tool} кирәк."
+
+msgid "Show in Files"
+msgstr "«Файллар»да күрсәтү"
+
+msgid "Move to Trash"
+msgstr "Чүплеккә күчерү"
 
 msgid "Unmount"
 msgstr "Асмау"
@@ -230,11 +369,24 @@ msgstr "Чыгару"
 msgid "Properties"
 msgstr "Үзлекләр"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Күләм"
+
+msgid "DVD Drive"
+msgstr "DVD тарткычы"
+
+msgid "No readable disc"
+msgstr "Укып була торган диск юк"
+
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks ачыла алмады."
 
 msgid "The drive changed or is no longer available."
 msgstr "Диск үзгәрде яки инде кулланыла алмый."
+
+msgid "Could not unmount the volume."
+msgstr "Күләмне асмау мөмкин булмады."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -245,8 +397,28 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Бу дискны чыгарып булмый. Аның күләмнәрен аерым асмау кирәк."
 
-msgid "Could not unmount the volume."
-msgstr "Күләмне асмау мөмкин булмады."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: чыгаруга архив файлы кирәк."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: чыгарыр өчен папка юк."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "{label} чыгару туктатылды."
+
+msgid "Moving to trash"
+msgstr "Чүплеккә күчерелә"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: языр өчен берни дә юк."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: язып чыгару өчен эш процессын башлап булмый."
 
 msgid "Open With"
 msgstr "«Белән ачу»"
@@ -254,8 +426,127 @@ msgstr "«Белән ачу»"
 msgid "No application is registered for this file."
 msgstr "Бу файл өчен бернинди кушымта да теркәлмәгән."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "{name} белән ачу"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "{name} белән ачып булмый: {error}"
+
+msgid "Untitled folder"
+msgstr "Исемсез папка"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: утырту өчен дискта папка кирәк."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: дисктагы файл түгел."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: папканы үз эченә күчермәләп булмый."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: инде бу папкада."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: папканы үз эченә күчереп булмый."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: исем итеп кулланып булмый."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: инде иң яңа хәлдә."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: утыртылмады."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "{items} өлешен {place} эченә утырту кире алынды."
+
+msgid "Operation cancelled"
+msgstr "Гамәлдән баш тартылды"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Trash эченә күчереп булмады; элемент урынында калды: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Бу гамәл өчен процесс башлап булмады."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} туктатылды"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} Trash эченә күчерелде"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} бетерелде"
+
 msgid "Nothing to paste."
 msgstr "Күчереп ябыштырырлык бернәрсә дә юк."
+
+msgid "Multiple folders"
+msgstr "Берничә папка"
+
+msgid "Missing destination directory"
+msgstr "Тәгаенләнгән папка табылмады"
+
+msgid "Missing temporary file"
+msgstr "Вакытча файл табылмады"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Күчерелгән файл {place} эчендә сакланды"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: чыганак һәм бару урыны бер үк"
+
+msgid "Could not safely back up the existing file"
+msgstr "Булып торган файлны имин рәвештә саклап булмады"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "{name} исемле файл инде бар."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: дисктагы файл түгел."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: дисктагы папка түгел."
+
+msgid "Folder name:"
+msgstr "Папка исеме:"
+
+msgid "New Folder"
+msgstr "Яңа папка"
+
+msgid "New name:"
+msgstr "Яңа исем:"
+
+msgid "Rename"
+msgstr "Исемне үзгәртү"
+
+msgid "Name for the shortcut:"
+msgstr "Кыска юл исеме:"
+
+msgid "Rename Bookmark"
+msgstr "Кыстыргыч исемен үзгәртү"
 
 msgid "A name is needed."
 msgstr "Исем кирәк."
@@ -265,14 +556,65 @@ msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} элементлар"
 
+msgid "Applications"
+msgstr "Кушымталар"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} байт буш"
+
+msgid "Move Up"
+msgstr "Өскә күчерү"
+
+msgid "Move Down"
+msgstr "Аска күчерү"
+
 msgid "Reconnect…"
 msgstr "Кабат тоташтыру…"
+
+msgid "Do Not Connect at Login"
+msgstr "Кергәндә тоташтырма"
+
+msgid "Connect at Login"
+msgstr "Кергәндә тоташ"
 
 msgid "File name"
 msgstr "Файл исеме"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Файлларны ачу"
+
+msgid "Select Folder"
+msgstr "Папка сайлау"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Файлларны саклау"
+
+msgid "UFlinux Files"
+msgstr "UFlinux Файллары"
+
 msgid "_Cancel"
 msgstr "_Бетерү"
+
+msgid "_Open"
+msgstr "_Ачу"
+
+msgid "_Select"
+msgstr "_Сайлау"
+
+msgid "_Save"
+msgstr "_Саклау"
+
+msgid "Back (Alt+Left)"
+msgstr "Артка (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Алга (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Ян панельне алмаштырырга (F9)"
 
 msgid "Folder location"
 msgstr "Папка урнашуы"
@@ -280,8 +622,52 @@ msgstr "Папка урнашуы"
 msgid "Search this folder"
 msgstr "Бу папкада эзләү"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Өске папка (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Эзләү (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Челтәр күренеше"
+
+msgid "List View"
+msgstr "Исемлек күренеше"
+
+msgid "Sort by Name"
+msgstr "Исем буенча тәртипләү"
+
+msgid "Sort by Size"
+msgstr "Зурлык буенча тәртипләү"
+
+msgid "Sort by Type"
+msgstr "Төр буенча тәртипләү"
+
+msgid "Sort by Date"
+msgstr "Дата буенча тәртипләү"
+
+msgid "Automatic Preview"
+msgstr "Автоматик алдан карау"
+
+msgid "Show Hidden Files"
+msgstr "Яшерен файлларны күрсәтү"
+
+msgid "Refresh"
+msgstr "Яңарту"
+
 msgid "View and Sort"
 msgstr "Карау һәм тәртипкә салу"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Яңа папка (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Әти каталог"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Хәзерге папкада {count} файл саклагыз"
 
 msgid "File _name"
 msgstr "Файл _исеме"
@@ -304,11 +690,20 @@ msgstr "Ясау"
 msgid "Could not create the folder"
 msgstr "Папка булдырып булмады"
 
+msgid "Replace existing file?"
+msgstr "Булып торган файлны алыштырырга мисегез?"
+
+msgid "A file with this name already exists."
+msgstr "Бу исемле файл инде бар."
+
 msgid "Replace"
 msgstr "Алыштыру"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Абсолют юлны яки локаль файл URI-сын кертегез"
+
+msgid "Open Folder"
+msgstr "Папканы ачу"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Җирле папка яки тоташтырылган диск сайла"
@@ -319,8 +714,63 @@ msgstr "Йөкләнә…"
 msgid "Folder unavailable"
 msgstr "Папка кулланыла алмый"
 
+msgid "No matching files"
+msgstr "Туры килгән файллар юк"
+
+msgid "No available items"
+msgstr "Кулланыла торган элементлар юк"
+
+msgid "No files here"
+msgstr "Монда файллар юк"
+
+msgid "Bookmark This Folder"
+msgstr "Бу папканы букмаркка куегыз"
+
+msgid "Remove Bookmark"
+msgstr "Кыстырманы бетерү"
+
+msgid "Extract to Folder"
+msgstr "Папкага чыгару"
+
 msgid "Open in Terminal"
 msgstr "Терминалда ач"
+
+msgid "Empty Trash…"
+msgstr "Куыргычны бушат…"
+
+msgid "Restore"
+msgstr "Торгызу"
+
+msgid "Open in New Tab"
+msgstr "Яңа табта ачу"
+
+msgid "Open in Other Pane"
+msgstr "Икенче панельдә ачу"
+
+msgid "Copy to Other Pane"
+msgstr "Икенче панельгә күчереп алу"
+
+msgid "Move to Other Pane"
+msgstr "Икенче панельгә күчерү"
+
+msgid "More Actions"
+msgstr "Башка гамәлләр"
+
+msgid "(empty file)"
+msgstr "(буш файл)"
+
+msgid "(cannot be shown)"
+msgstr "(күрсәтеп булмый)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Olılıq"
+
+msgid "Date modified"
+msgstr "Үзгәртелгән дата"
+
+msgid "Permissions"
+msgstr "Рөхсәтләр"
 
 msgid "No visible items"
 msgstr "Күренә торган элементлар юк"
@@ -328,11 +778,42 @@ msgstr "Күренә торган элементлар юк"
 msgid "Preview"
 msgstr "Алдан карау"
 
+msgid "Next File"
+msgstr "Киләсе файл"
+
+msgid "Previous File"
+msgstr "Алдагы файл"
+
+msgid "Open With…"
+msgstr "«Белән ачу»…"
+
+msgid "Expand Preview"
+msgstr "Алдан карауны киңәйтү"
+
+msgid "Close Preview"
+msgstr "Алдан карауны ябу"
+
+msgid "Select a file to preview"
+msgstr "Алдан карау өчен файл сайлагыз"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} элемент сайланган · {size} файлда"
+
 msgid "Contents"
 msgstr "Эчтәлек"
 
 msgid "Reading…"
 msgstr "Уку…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Башлангыч урыны: {path}\n"
+"Бетерелде: {date}"
 
 msgid "Play preview"
 msgstr "Алдан карауны уйнат"
@@ -340,20 +821,35 @@ msgstr "Алдан карауны уйнат"
 msgid "This media cannot be played here."
 msgstr "Бу медиа монда уйнатыла алмый."
 
+msgid "Size unknown"
+msgstr "Зурлыгы билгесез"
+
+msgid "Link Target"
+msgstr "Сылтама максаты"
+
 msgid "Copy Location"
 msgstr "Урынны күчер"
 
 msgid "Open Parent Folder"
 msgstr "Әти папканы ач"
 
-msgid "Permissions"
-msgstr "Рөхсәтләр"
-
 msgid "Nothing could be read"
 msgstr "Бернәрсә дә укыла алмады"
 
+msgid "The search answer is not one this program can read."
+msgstr "Бу программа эзләү җавабын укый алмый."
+
 msgid "Search files and apps"
 msgstr "Файлларны һәм кушымталарны эзләү"
+
+msgid "Folder and Subfolders"
+msgstr "Папка һәм ас папкалар"
+
+msgid "Home"
+msgstr "Өй папкасы"
+
+msgid "Everywhere"
+msgstr "Һәр җирдә"
 
 msgid "Where to look"
 msgstr "Кая карарга"
@@ -370,8 +866,29 @@ msgstr "Эзләү…"
 msgid "That search is too long to send."
 msgstr "Бу эзләү җибәрер өчен бик озын."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "{what} индекслана — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "{what} индекслана — {total} эченнән {done} әзер"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "{total} туры килүдән {shown} күрсәтелә"
+
 msgid "No matches"
 msgstr "Туры килгән нәтиҗәләр юк"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} элементлар"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Эзләү мөмкин түгел: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr "Эзләү бармый. uflinux-searchd башла, яки керүдән чыгып, тагын кер."
@@ -433,6 +950,10 @@ msgstr "Тапшыру тизлеге"
 msgid "Measuring speed…"
 msgstr "Тизлекне үлчи…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail}, {from} → {to}"
+
 msgid "100% complete"
 msgstr "100% cтәмам"
 
@@ -470,6 +991,25 @@ msgstr "Туктатылган · {written} язылды"
 msgid "{written} so far"
 msgstr "{written} әлегә кадәр"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "такрибан {count} секунд"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} элементлар"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "такрибан {count} сәгать"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "такрибан {count} көн"
+
 msgid "File Operations"
 msgstr "Файл операцияләре"
 
@@ -479,14 +1019,70 @@ msgstr "Барысын да туктату"
 msgid "Cancel All"
 msgstr "Барысын да бетерү"
 
+msgid "In progress"
+msgstr "Башкарыла"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Файл гамәлләре ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "Барысын да дәвам иттер"
+
 msgid "Show transfer details"
 msgstr "Тапшыру мәгълүматларын күрсәт"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "{rows} Trash эченнән кире кайтарылды"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} кире кайтарылды"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} алынды"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Кайтарылмаган файлларны {folder} эчендә тикшерегез."
 
 msgid "Undoing stopped"
 msgstr "Кире кайтару туктатылды"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "{name} алыштырылды, иске эчтәлеге югалды."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "{name} алыштырылды, һәм аны саклап булмады."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"{name} кире кайтарып булмады ({error}). Төп нөсхә {place} эчендә сакланды"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} / {shown} элемент сайланган"
+
 msgid "Empty folder"
 msgstr "Буш папка"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Туры килүләр юк. Барлык элементларны күрсәтү өчен эзләүне бетерегез."
+
+msgid "Clear Search"
+msgstr "Эзләүне чистарту"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Бу урынны йөкләп булмады. Кабатлар өчен F5 төймәсенә басыгыз."
+
+msgid "Retry"
+msgstr "Кабау"
 
 msgid "Columns"
 msgstr "Баганалар"
@@ -494,14 +1090,19 @@ msgstr "Баганалар"
 msgid "Restore Selected"
 msgstr "Сайланганнарны торгыз"
 
-msgid "Empty Trash…"
-msgstr "Куыргычны бушат…"
-
 msgid "Main Menu"
 msgstr "Төп меню"
 
 msgid "Could not start loading this collection."
 msgstr "Бу җыелманы йөкләүне башлап булмады."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: уку процессын башлап булмый."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: бу папка яңадан йөкләнгәнче, мондагы үзгәрешләр күренмәячәк."
 
 msgid "Trash is empty"
 msgstr "Куыргыч буш"
@@ -516,14 +1117,18 @@ msgstr "Әлегә бернәрсә дә йолдызланмаган"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} кулланып булмый"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Бу урынны йөкләп булмады. Кабатлар өчен F5 төймәсенә басыгыз."
+msgid "Enter Administrator Mode"
+msgstr "Администратор режимына керегез"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Бу элементны ачар алдыннан Күмерсулыктан торгызыгыз."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Ян панельне алмаштырырга (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "{name} ачып булмый: {error}"
+
+msgid "Dismiss"
+msgstr "Яб"
 
 msgid "Show All Tabs"
 msgstr "Барлык күчәрләрне күрсәт"
@@ -549,8 +1154,11 @@ msgstr "Адрес"
 msgid "Filter names in this folder"
 msgstr "Бу папкадагы файл исемнәрен фильтрлау"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Туры килүләр юк. Барлык элементларны күрсәтү өчен эзләүне бетерегез."
+msgid "New Tab"
+msgstr "Яңа таб"
+
+msgid "Split View"
+msgstr "Бүленгән күренеш"
 
 msgid "Keyboard Shortcuts"
 msgstr "Клавиатура кыска юллары"
@@ -561,30 +1169,20 @@ msgstr "Кире кайтару"
 msgid "Sidebar"
 msgstr "Ян панель"
 
-msgid "Automatic Preview"
-msgstr "Автоматик алдан карау"
-
-msgid "New Folder"
-msgstr "Яңа папка"
-
 msgid "Show hidden files"
 msgstr "Яшерен файлларны күрсәт"
 
-msgid "Picture previews"
-msgstr "Рәсемнәрне алдан карау"
+msgid "Show file extensions"
+msgstr "Файл киңәйтелмәләрен күрсәтү"
+
+msgid "File previews"
+msgstr "Файлларны алдан карау"
 
 msgid "New window"
 msgstr "Яңа тәрәзә"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Olılıq"
-
 msgid "Type"
 msgstr "Яз"
-
-msgid "Date modified"
-msgstr "Үзгәртелгән дата"
 
 msgid "Reverse order"
 msgstr "Кире тәртип"
@@ -595,8 +1193,9 @@ msgstr "Күренеш"
 msgid "Sort By"
 msgstr "Тәртипкә салу критерие"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Челтәр тоташуын башлап булмый: {error}"
 
 msgid "Drive ejected."
 msgstr "Драйвер чыгарылды."
@@ -604,17 +1203,11 @@ msgstr "Драйвер чыгарылды."
 msgid "Drive operation failed."
 msgstr "Драйверны эшләтү уңышсыз булды."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Том монтировкаланган"
 
 msgid "Volume safe to remove"
 msgstr "Томны алырга мөмкин"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Кабат тоташтыру алдыннан искергән уртаклашуны аерыгыз."
@@ -622,13 +1215,11 @@ msgstr "Кабат тоташтыру алдыннан искергән урта
 msgid "Could not save the login preference. Try again shortly."
 msgstr "Керү параметрын саклап булмады. Тиздән тагын кушырып карагыз."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"Фәкать локаль файллар һәм монтировкаланган уртаклашуларны гына ташларга "
-"мөмкин."
+msgid "Could not create link."
+msgstr "Сылтама булдырып булмады."
 
-msgid "Could not read the dropped files."
-msgstr "Ташланган файлларны укый алмадык."
+msgid "Restoring from Trash"
+msgstr "Чүплектән торгызу"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -637,6 +1228,12 @@ msgstr "{name} өчен букмарк алынды"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} букмаркка куелды"
+
+msgid "Bookmark renamed"
+msgstr "Кыстырма исеме үзгәртелде"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Ул букмарк инде ян панельдә юк"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -649,8 +1246,9 @@ msgstr "Бу элементларны Калдыклардан торгызып 
 msgid "Delete Permanently"
 msgstr "Беркетеп юкка чыгар"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "RAR архивларын булдыру өчен rar командасы кирәк."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Файлларның күчермәсен ясап булмады: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Бу папка кулланыла алмый."
@@ -661,72 +1259,11 @@ msgstr "Терминалны ача алмадык."
 msgid "Send via Bluetooth…"
 msgstr "Bluetooth аша җибәр…"
 
+msgid "New Document"
+msgstr "Яңа документ"
+
 msgid "Parent folders"
 msgstr "Әти папкалар"
-
-msgid "Dismiss"
-msgstr "Яб"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "Яңа таб (Ctrl+T)"
-
-msgid "File Manager"
-msgstr "Файл менеджеры"
-
-msgid "Browse files, archives and network shares"
-msgstr "Файлларны, архивларны һәм челтәр уртаклашуларын карагыз"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "папка;менеджер;эксплорер;диск;документ;архив;"
-
-msgid "New Window"
-msgstr "Яңа тәрәзә"
-
-msgid "My Computer"
-msgstr "Минем компьютер"
-
-msgid "Connect to a network share"
-msgstr "Челтәр уртаклашуына тоташыгыз"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr ""
-"Челтәр уртаклашуына тоташу өчен үзегезнең локаль аккаунт паролен кертегез."
-
-msgid "Disconnect a managed network share"
-msgstr "Идарә ителә торган челтәр уртаклашуын аерыгыз"
-
-msgid "Disconnect a managed network share."
-msgstr "Идарә ителә торган челтәр уртаклашуын аерып куй."
-
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
-
-msgid "Safely unmount a local volume"
-msgstr "Локаль томны имин рәвештә умонтаҗла."
-
-msgid "Safely unmount a local volume."
-msgstr "Локаль томны имин рәвештә умонтаҗла."
-
-
-msgid "Rename"
-msgstr "Исемне үзгәртү"
-
-msgid "Save"
-msgstr "Саклау"
-
-
-msgid "Enter Administrator Mode"
-msgstr "Администратор режимына керегез"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Күләм"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Бу вкладкадагы сакланган файлларны идарә итү өчен аутентификациялән."
 
 msgid "Administrator Mode"
 msgstr "Администратор режимы"
@@ -743,9 +1280,6 @@ msgstr "Администраторны аутентификацияләү юкк
 msgid "Absolute path"
 msgstr "Абсолют юл"
 
-msgid "Parent Folder"
-msgstr "Әти каталог"
-
 msgid "Reload"
 msgstr "Яңадан йөклә"
 
@@ -757,6 +1291,9 @@ msgstr "…ка күчер"
 
 msgid "Move To…"
 msgstr "…ка күчер"
+
+msgid "Save"
+msgstr "Саклау"
 
 msgid "Save or cancel the current edit first."
 msgstr "Башта хәзерге төзәтмәне сакла яки батыр."
@@ -786,51 +1323,97 @@ msgstr "Яңа исемне дә кертеп, тулы тәгаенләнеш �
 msgid "Invalid name or path"
 msgstr "Дөрес булмаган исем яки юл"
 
-msgid "Paired tab"
-msgstr "Жуфтланган таб"
+msgid "This folder is read-only."
+msgstr "Бу каталог бары тик уку өчен генә."
 
+msgid "Open Desktop in Files"
+msgstr "Эш өстәлен «Файллар»да ачу"
 
-msgid "Link Target"
-msgstr "Сылтама максаты"
+msgid "Change Wallpaper"
+msgstr "Төп рәсемне үзгәрт"
 
-msgid "New Shortcut…"
-msgstr "Яңа ярлык…"
+msgid "Display Settings"
+msgstr "Дисплей көйләүләре"
 
-msgid "Open Target Location"
-msgstr "Максат урынын ачу"
+msgid "Delete"
+msgstr "Бетерү"
 
-msgid "New Shortcut"
-msgstr "Яңа кыска юл"
+msgid "Copy"
+msgstr "Күчереп алу"
 
-msgid "Paste as Link"
-msgstr "Сылтама итеп керт"
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+"Фәкать локаль файллар һәм монтировкаланган уртаклашуларны гына ташларга "
+"мөмкин."
 
-msgid "File, folder or web address"
-msgstr "Файл, папка яки веб-адрес"
+msgid "Could not read the dropped files."
+msgstr "Ташланган файлларны укый алмадык."
 
-msgid "Create Symbolic Link"
-msgstr "Символик сылтама булдыр"
-
-msgid "Destination folder"
-msgstr "Тәгаенләнгән папка"
-
-msgid "Could not create link."
-msgstr "Сылтама булдырып булмады."
-
-msgid "The Desktop folder is unavailable."
-msgstr "Десктоп папкасы кулланыла алмый."
+msgid "A folder cannot be dropped into itself."
+msgstr "Каталогны үзенә салып булмый."
 
 msgid "The link target is unavailable or invalid."
 msgstr "Сылтама максаты кулланыла алмый яки гамәлсез."
 
+msgid "New Shortcut"
+msgstr "Яңа кыска юл"
+
+msgid "File, folder or web address"
+msgstr "Файл, папка яки веб-адрес"
+
+msgid "Destination folder"
+msgstr "Тәгаенләнгән папка"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Десктоп папкасы кулланыла алмый."
+
+msgid "New Shortcut…"
+msgstr "Яңа ярлык…"
+
+msgid "Paste as Link"
+msgstr "Сылтама итеп керт"
+
+msgid "Open Target Location"
+msgstr "Максат урынын ачу"
+
+msgid "Create Symbolic Link"
+msgstr "Символик сылтама булдыр"
+
 msgid "Create Desktop Shortcut"
 msgstr "Өстәл ярдәмче программасын булдыру"
 
-msgid "Show file extensions"
-msgstr "Файл киңәйтелмәләрен күрсәтү"
+msgid "New Tab (Ctrl+T)"
+msgstr "Яңа таб (Ctrl+T)"
 
-msgid "File previews"
-msgstr "Файлларны алдан карау"
+msgid "Paired tab"
+msgstr "Жуфтланган таб"
+
+msgid "Tabs and panes"
+msgstr "Таблар һәм панельләр"
+
+msgid "Next tab"
+msgstr "Киләсе таб"
+
+msgid "Previous tab"
+msgstr "Алдагы таб"
+
+msgid "Grid"
+msgstr "Челтәр"
+
+msgid "List"
+msgstr "Исемлек"
+
+msgid "Restore Closed Tab"
+msgstr "Ябылган табны торгызу"
+
+msgid "Move Tab to New Window"
+msgstr "Табны яңа тәрәзәгә күчерү"
+
+msgid "Close Other Tabs"
+msgstr "Башка табларны ябу"
+
+msgid "Close Tab"
+msgstr "Табны ябу"
 
 msgid "Icon size"
 msgstr "Билгечек үлчәме"
@@ -844,78 +1427,42 @@ msgstr "Зурайту"
 msgid "Reset zoom"
 msgstr "Масштабны кайтару"
 
-msgid "Open"
-msgstr "Ачу"
+msgid "File Manager"
+msgstr "Файл менеджеры"
 
-msgid "Open With…"
-msgstr "«Белән ачу»…"
+msgid "Browse files, archives and network shares"
+msgstr "Файлларны, архивларны һәм челтәр уртаклашуларын карагыз"
 
-msgid "(empty file)"
-msgstr "(буш файл)"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "папка;менеджер;эксплорер;диск;документ;архив;"
 
-msgid "(cannot be shown)"
-msgstr "(күрсәтеп булмый)"
+msgid "New Window"
+msgstr "Яңа тәрәзә"
 
-msgid "Next File"
-msgstr "Киләсе файл"
+msgid "My Computer"
+msgstr "Минем компьютер"
 
-msgid "Previous File"
-msgstr "Алдагы файл"
+msgid "Connect to a network share"
+msgstr "Челтәр уртаклашуына тоташыгыз"
 
-msgid "Expand Preview"
-msgstr "Алдан карауны киңәйтү"
-
-msgid "Close Preview"
-msgstr "Алдан карауны ябу"
-
-msgid "Select a file to preview"
-msgstr "Алдан карау өчен файл сайлагыз"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} элемент сайланган · {size} файлда"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
+msgid "Enter your local account password to connect to the network share."
 msgstr ""
-"Башлангыч урыны: {path}\n"
-"Бетерелде: {date}"
+"Челтәр уртаклашуына тоташу өчен үзегезнең локаль аккаунт паролен кертегез."
 
-msgid "Applications could not be loaded"
-msgstr "Кушымталар йөкләп булмады"
+msgid "Disconnect a managed network share"
+msgstr "Идарә ителә торган челтәр уртаклашуын аерыгыз"
 
-msgid "Applications"
-msgstr "Кушымталар"
+msgid "Disconnect a managed network share."
+msgstr "Идарә ителә торган челтәр уртаклашуын аерып куй."
 
-msgid "Application unavailable"
-msgstr "Кушымтадан файдаланып булмый"
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Бу вкладкадагы сакланган файлларны идарә итү өчен аутентификациялән."
 
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store кулланылмый"
+msgid "Safely unmount a local volume"
+msgstr "Локаль томны имин рәвештә умонтаҗла."
 
-msgid "Show in UFlinux Store"
-msgstr "UFlinux Storeда күрсәт"
+msgid "Safely unmount a local volume."
+msgstr "Локаль томны имин рәвештә умонтаҗла."
 
-msgid "Show in Files"
-msgstr "«Файллар»да күрсәтү"
-
-msgid "Move to Trash"
-msgstr "Чүплеккә күчерү"
-
-msgid "This folder is read-only."
-msgstr "Бу каталог бары тик уку өчен генә."
-
-msgid "Open Desktop in Files"
-msgstr "Эш өстәлен «Файллар»да ачу"
-
-msgid "Change Wallpaper"
-msgstr "Төп рәсемне үзгәрт"
-
-msgid "Display Settings"
-msgstr "Дисплей көйләүләре"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Каталогны үзенә салып булмый."
+#~ msgid "Picture previews"
+#~ msgstr "Рәсемнәрне алдан карау"

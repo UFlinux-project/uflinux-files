@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after ζητάει αριθμό δευτερολέπτων"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: το {value} δεν είναι αριθμός"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "άγνωστη επιλογή {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,28 +51,33 @@ msgstr ""
 "uflinux-files — περιήγηση αρχείων, αρχειών και δικτυακών κοινοτήτων\n"
 "\n"
 "Χρήση:\n"
-"  uflinux-files [PATH|URL ...]          ανοίγει παράθυρο, ένα ταμπλέρι για κάθε τοποθεσία\n"
-"  uflinux-files --sweep-mounts          καθαρίζει νεκρές μονάδες και υπόλοιπα αρχεία\n"
-"  uflinux-files --connect-at-login      μοντάρει τις κοινοτήτες που έχουν σημειωθεί με connect κατά την είσοδο\n"
-"  uflinux-files --desktop-icons         διαγράφει το γραφικό πλέι, αν δεν το διαγράφει κανένα shell\n"
+"  uflinux-files [PATH|URL ...]          ανοίγει παράθυρο, ένα ταμπλέρι για "
+"κάθε τοποθεσία\n"
+"  uflinux-files --sweep-mounts          καθαρίζει νεκρές μονάδες και "
+"υπόλοιπα αρχεία\n"
+"  uflinux-files --connect-at-login      μοντάρει τις κοινοτήτες που έχουν "
+"σημειωθεί με connect κατά την είσοδο\n"
+"  uflinux-files --desktop-icons         διαγράφει το γραφικό πλέι, αν δεν το "
+"διαγράφει κανένα shell\n"
 "  uflinux-files --version\n"
 "\n"
 "Επιλογές για --sweep-mounts:\n"
-"  --idle-after SECONDS   επίσης αποσυνδέει κοινοτήτες που δεν χρησιμοποιούνται για τουλάχιστον αυτό το διάστημα\n"
+"  --idle-after SECONDS   επίσης αποσυνδέει κοινοτήτες που δεν "
+"χρησιμοποιούνται για τουλάχιστον αυτό το διάστημα\n"
 "  --json                 αναφέρει τι έγινε ως ένα αντικείμενο JSON\n"
 "\n"
 "Επιλογές για --connect-at-login:\n"
 "  --json                 αναφέρει τι επιχειρήθηκε ως ένα αντικείμενο JSON\n"
 "\n"
 "Άλλες επιλογές:\n"
-"  --new-window           ανοίγει νέο παράθυρο αντί να εστιάσει σε ένα ήδη ανοιχτό\n"
+"  --new-window           ανοίγει νέο παράθυρο αντί να εστιάσει σε ένα ήδη "
+"ανοιχτό\n"
 "  -h, --help             εμφανίζει αυτό το κείμενο\n"
 "  --version              εκτυπώνει την έκδοση\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr ""
-"Ο δίαυλος συνεδρίας επιφάνειας εργασίας δεν είναι διαθέσιμος. Μηνυθείτε "
-"ξανά."
+"Ο δίαυλος συνεδρίας επιφάνειας εργασίας δεν είναι διαθέσιμος. Μηνυθείτε ξανά."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
@@ -151,6 +167,34 @@ msgstr "Μη υποστηριζόμενος τρόπος αυθεντικοπο�
 msgid "{share} is connected."
 msgstr "Το {share} είναι συνδεδεμένο."
 
+msgid "Applications could not be loaded"
+msgstr "Δεν ήταν δυνατή η φόρτωση των εφαρμογών"
+
+msgid "Application unavailable"
+msgstr "Η εφαρμογή δεν είναι διαθέσιμη"
+
+msgid "UFlinux Store is unavailable"
+msgstr "Το UFlinux Store δεν είναι διαθέσιμο"
+
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgid "Show in UFlinux Store"
+msgstr "Εμφάνιση στο UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Το πλαίσιο αντικειμένων δεν περιέχει έγκυρο κείμενο."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Το πλαίσιο αντικειμένων περιέχει άγνωστη λειτουργία αρχείων."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr ""
+"Μόνο τοπικά αρχεία και φορτωμένοι κοινόχρηστοι δίσκοι μπορούν να επικολληθούν"
+
+msgid "The file clipboard is too large"
+msgstr "Το πλαίσιο αντικειμένων είναι πολύ μεγάλο"
+
 msgid "Could not read clipboard files."
 msgstr "Δεν κατέστη δυνατή η ανάγνωση αρχείων πλαίσιου αντικειμένων."
 
@@ -159,6 +203,10 @@ msgstr "Δεν μπορείτε να ξεκινήσετε έναν αναγνώ�
 
 msgid "Read-only"
 msgstr "Μόνο ανάγνωση"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} ελεύθερα από {total}"
 
 msgid "Format…"
 msgstr "Διαμόρφωση…"
@@ -190,11 +238,62 @@ msgstr "Επανασύνδεση"
 msgid "Forget"
 msgstr "Να ξεχάσω"
 
+msgid "Already up to date"
+msgstr "Είναι ήδη ενημερωμένο"
+
+msgid "Replace this folder?"
+msgstr "Να αντικατασταθεί αυτός ο φάκελος;"
+
+msgid "Replace this file?"
+msgstr "Να αντικατασταθεί αυτό το αρχείο;"
+
+msgid "Replace it with:"
+msgstr "Αντικατάσταση με:"
+
+msgid "The one already there:"
+msgstr "Αυτό που υπάρχει ήδη:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Εφαρμογή στις υπόλοιπες {count} συγκρούσεις"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Skip"
+msgstr "Παράλειψη"
+
+msgid "_Rename"
+msgstr "_Μετονομασία"
+
+msgid "_Replace"
+msgstr "_Αντικατάσταση"
+
+msgid "Overwrite if _newer"
+msgstr "Αντικατάσταση αν είναι _νεότερο"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Αντικαταστήστε το αρχείο στην υποφάλη μόνο αν το αρχείο που κόπαξετε είναι "
 "νεότερο."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Φάκελος με {items}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "Ένας φάκελος"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, τροποποιήθηκε {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "Υπάρχει ήδη {kind} με όνομα “{name}” στην τοποθεσία {place}."
 
 msgid "Server type"
 msgstr "Τύπος Σερβίς"
@@ -207,10 +306,6 @@ msgstr "Χρησιμοποιήστε ασφαλή σύνδεση"
 
 msgid "Remember this password"
 msgstr "Θυμηθείτε αυτό το κωδικό πρόσβασης"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Ακύρωση"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -231,9 +326,54 @@ msgstr "Σύνδεση…"
 msgid "The connection worker stopped. Try again."
 msgstr "Ο εργαζόμενος σύνδεσης σταμάτησε. Δοκιμάστε ξανά."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: δεν είναι δυνατή η εκκίνηση προσάρτησης"
+
+msgid "Templates is disabled"
+msgstr "Τα πρότυπα είναι απενεργοποιημένα"
+
+msgid "The template is no longer available"
+msgstr "Το πρότυπο δεν είναι πλέον διαθέσιμο"
+
+msgid "No free name for this template"
+msgstr "Δεν υπάρχει διαθέσιμο όνομα για αυτό το πρότυπο"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Μορφή"
+
+msgid "Archive name"
+msgstr "Όνομα αρχειοθήκης"
+
+msgid "Enter a filename."
+msgstr "Εισάγετε όνομα αρχείου."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Ο κώδικας rar είναι απαραίτητος για τη δημιουργία αρχείων RAR."
+
+msgid "An item with this name already exists."
+msgstr "Υπάρχει ήδη στοιχείο με αυτό το όνομα."
+
+msgid "Compress"
+msgstr "Συμπίεση"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "Η δημιουργία ακυρώθηκε."
+
+msgid "The selected items must share a folder"
+msgstr "Τα επιλεγμένα στοιχεία πρέπει να βρίσκονται στον ίδιο φάκελο"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Απαιτείται {tool} για τη δημιουργία αυτής της αρχειοθήκης."
+
+msgid "Show in Files"
+msgstr "Εμφάνιση στα Αρχεία"
+
+msgid "Move to Trash"
+msgstr "Μετακίνηση στα απορρίμματα"
 
 msgid "Unmount"
 msgstr "Αποπροσάρτηση"
@@ -245,11 +385,24 @@ msgstr "Εξαγωγή"
 msgid "Properties"
 msgstr "Ιδιότητες"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Όγκος"
+
+msgid "DVD Drive"
+msgstr "Οδηγός DVD"
+
+msgid "No readable disc"
+msgstr "Δεν υπάρχει αναγνώσιμος δίσκος"
+
 msgid "Could not open GNOME Disks."
 msgstr "Δεν κατέστη δυνατή η ανοίγηση των GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Η μονάδα έχει αλλάξει ή δεν είναι πλέον διαθέσιμη."
+
+msgid "Could not unmount the volume."
+msgstr "Δεν καταφέρθηκε να αποσυμπληρωθεί το αποθηκευτικό υλικό."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -262,8 +415,28 @@ msgstr ""
 "Αυτός ο δίσκος δεν μπορεί να εξαγοραστεί. Αποσυμπλήρωσε τα αποθηκευτικά του "
 "ξεχωριστά."
 
-msgid "Could not unmount the volume."
-msgstr "Δεν καταφέρθηκε να αποσυμπληρωθεί το αποθηκευτικό υλικό."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: η εξαγωγή χρειάζεται ένα αρχείο αρχειοθήκης."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: δεν υπάρχει φάκελος προορισμού για την εξαγωγή."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Η εξαγωγή {label} διακόπηκε."
+
+msgid "Moving to trash"
+msgstr "Μετακίνηση στα απορρίμματα"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: δεν υπάρχει τίποτα για εγγραφή."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: δεν μπορεί να ξεκινήσει διεργασία για να το γράψει."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -272,8 +445,131 @@ msgstr "Άνοιγμα με"
 msgid "No application is registered for this file."
 msgstr "Δεν έχει καταγραφεί καμία εφαρμογή για αυτό το αρχείο."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Άνοιγμα με {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Δεν είναι δυνατό το άνοιγμα με {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Φάκελος χωρίς τίτλο"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: η επικόλληση χρειάζεται ένα φάκελο στο δίσκο."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: δεν είναι αρχείο στο δίσκο."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: δεν μπορεί να αντιγραφεί φάκελος στον εαυτό του."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: βρίσκεται ήδη σε αυτόν τον φάκελο."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: δεν μπορεί να μετακινηθεί φάκελος στον εαυτό του."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: δεν μπορεί να χρησιμοποιηθεί ως όνομα."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: είναι ήδη ενημερωμένο."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: δεν έγινε επικόλληση."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Η επικόλληση {items} στην τοποθεσία {place} ακυρώθηκε."
+
+msgid "Operation cancelled"
+msgstr "Η λειτουργία ακυρώθηκε"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr ""
+"Δεν ήταν δυνατή η μετακίνηση στον Trash· το στοιχείο έμεινε στη θέση του: "
+"{error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Δεν είναι δυνατή η εκκίνηση διεργασίας για αυτή τη λειτουργία."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} διακόπηκε"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} μεταφέρθηκαν στα απορρίμματα"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} διαγράφηκαν"
+
 msgid "Nothing to paste."
 msgstr "Δεν υπάρχει τίποτα για να προσθέσετε."
+
+msgid "Multiple folders"
+msgstr "Πολλοί φάκελοι"
+
+msgid "Missing destination directory"
+msgstr "Λείπει ο κατάλογος προορισμού"
+
+msgid "Missing temporary file"
+msgstr "Λείπει το προσωρινό αρχείο"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Το μεταφερόμενο αρχείο αποθηκεύτηκε στην τοποθεσία {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: η προέλευση και ο προορισμός είναι ίδιοι"
+
+msgid "Could not safely back up the existing file"
+msgstr "Δεν ήταν δυνατή η ασφαλής δημιουργία αντιγράφου του υπάρχοντος αρχείου"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "υπάρχει ήδη αρχείο με όνομα {name}."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: δεν είναι αρχείο στο δίσκο."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: δεν είναι φάκελος στο δίσκο."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "Όνομα φακέλου:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Νέος φάκελος"
+
+msgid "New name:"
+msgstr "Νέο όνομα:"
+
+msgid "Rename"
+msgstr "Μετονομασία"
+
+msgid "Name for the shortcut:"
+msgstr "Όνομα για τη συντόμευση:"
+
+msgid "Rename Bookmark"
+msgstr "Μετονομασία σελιδοδείκτη"
 
 msgid "A name is needed."
 msgstr "Απαιτείται όνομα."
@@ -284,14 +580,66 @@ msgid_plural "{count} items"
 msgstr[0] "{count} στοιχείο"
 msgstr[1] "{count} στοιχεία"
 
+msgid "Applications"
+msgstr "Εφαρμογές"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} byte ελεύθερα"
+
+msgid "Move Up"
+msgstr "Μετακίνηση πάνω"
+
+msgid "Move Down"
+msgstr "Μετακίνηση κάτω"
+
 msgid "Reconnect…"
 msgstr "Επανασύνδεση…"
+
+msgid "Do Not Connect at Login"
+msgstr "Να μη συνδέεται κατά τη σύνδεση"
+
+msgid "Connect at Login"
+msgstr "Σύνδεση κατά την είσοδο"
 
 msgid "File name"
 msgstr "Όνομα αρχείου"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Άνοιγμα αρχείων"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "Επιλογή φακέλου"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Αποθήκευση αρχείων"
+
+msgid "UFlinux Files"
+msgstr "Αρχεία UFlinux"
+
 msgid "_Cancel"
 msgstr "_Ακύρωση"
+
+msgid "_Open"
+msgstr "_Άνοιγμα"
+
+msgid "_Select"
+msgstr "_Επιλογή"
+
+msgid "_Save"
+msgstr "_Αποθήκευση"
+
+msgid "Back (Alt+Left)"
+msgstr "Πίσω (Alt+Αριστερό)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Μπροστά (Alt+Δεξί)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Αλλάξτε πλευρική γραμμή (F9)"
 
 msgid "Folder location"
 msgstr "Τόπος φαλάγγας"
@@ -299,8 +647,56 @@ msgstr "Τόπος φαλάγγας"
 msgid "Search this folder"
 msgstr "Αναζήτηση σε αυτή τη φαλάγγα"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Γονικός φάκελος (Alt+Πάνω)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Αναζήτηση (Ctrl+F)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid View"
+msgstr "Προβολή πλέγματος"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List View"
+msgstr "Προβολή λίστας"
+
+msgid "Sort by Name"
+msgstr "Ταξινόμηση κατά όνομα"
+
+msgid "Sort by Size"
+msgstr "Ταξινόμηση κατά μέγεθος"
+
+msgid "Sort by Type"
+msgstr "Ταξινόμηση κατά τύπο"
+
+msgid "Sort by Date"
+msgstr "Ταξινόμηση κατά ημερομηνία"
+
+msgid "Automatic Preview"
+msgstr "Αυτόματη προβολή"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "Εμφάνιση κρυφών αρχείων"
+
+msgid "Refresh"
+msgstr "Ανανέωση"
+
 msgid "View and Sort"
 msgstr "Προβολή και ταξινόμηση"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Νέος φάκελος (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Γονικός φάκελος"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Αποθήκευση {count} αρχείου στον τρέχοντα φάκελο"
+msgstr[1] "Αποθήκευση {count} αρχείων στον τρέχοντα φάκελο"
 
 msgid "File _name"
 msgstr "Όνομα αρχείου (_N)"
@@ -324,11 +720,21 @@ msgstr "Δημιουργία"
 msgid "Could not create the folder"
 msgstr "Δεν καταστάθηκε ο φακέλος"
 
+msgid "Replace existing file?"
+msgstr "Να αντικατασταθεί το υπάρχον αρχείο;"
+
+msgid "A file with this name already exists."
+msgstr "Υπάρχει ήδη αρχείο με αυτό το όνομα."
+
 msgid "Replace"
 msgstr "Αντικατάσταση"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Εισάγετε μία απόλυτη διεύθυνση ή μία τοπική URI αρχείου"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "Άνοιγμα φακέλου"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Επιλέξτε έναν τοπικό φακέλο ή μία συνδεδεμένη υποδοχή"
@@ -339,8 +745,65 @@ msgstr "Φόρτωση…"
 msgid "Folder unavailable"
 msgstr "Φακέλος δεν είναι διαθέσιμος"
 
+msgid "No matching files"
+msgstr "Δεν βρέθηκαν αντίστοιχα αρχεία"
+
+msgid "No available items"
+msgstr "Δεν υπάρχουν διαθέσιμα στοιχεία"
+
+msgid "No files here"
+msgstr "Κανένα αρχείο εδώ"
+
+msgid "Bookmark This Folder"
+msgstr "Προσθήκη φακέλου στους σελιδοδείκτες"
+
+msgid "Remove Bookmark"
+msgstr "Αφαίρεση σελιδοδείκτη"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "Εξαγωγή σε φάκελο"
+
 msgid "Open in Terminal"
 msgstr "Ανοίξτε στο Terminal"
+
+msgid "Empty Trash…"
+msgstr "Ντεπόζιτο άδειο…"
+
+msgid "Restore"
+msgstr "Επαναφορά"
+
+msgid "Open in New Tab"
+msgstr "Άνοιγμα σε νέα καρτέλα"
+
+msgid "Open in Other Pane"
+msgstr "Άνοιγμα σε άλλο πλαίσιο"
+
+msgid "Copy to Other Pane"
+msgstr "Αντιγραφή στο άλλο πλαίσιο"
+
+msgid "Move to Other Pane"
+msgstr "Μετακίνηση στο άλλο πλαίσιο"
+
+msgid "More Actions"
+msgstr "Περισσότερες ενέργειες"
+
+msgid "(empty file)"
+msgstr "(κενό αρχείο)"
+
+msgid "(cannot be shown)"
+msgstr "(δεν μπορεί να εμφανιστεί)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "Date modified"
+msgstr "Ημερομηνία τροποποίησης"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Δικαιώματα"
 
 msgid "No visible items"
 msgstr "Χωρίς ορατά στοιχεία"
@@ -349,6 +812,30 @@ msgstr "Χωρίς ορατά στοιχεία"
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
+msgid "Next File"
+msgstr "Επόμενο αρχείο"
+
+msgid "Previous File"
+msgstr "Προηγούμενο αρχείο"
+
+msgid "Open With…"
+msgstr "Άνοιγμα με…"
+
+msgid "Expand Preview"
+msgstr "Ανάπτυξη προεπισκόπησης"
+
+msgid "Close Preview"
+msgstr "Κλείσιμο προεπισκόπησης"
+
+msgid "Select a file to preview"
+msgstr "Επιλέξτε ένα αρχείο για προεπισκόπηση"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} στοιχείο επιλεγμένο · {size} σε αρχεία"
+msgstr[1] "{count} στοιχεία επιλεγμένα · {size} σε αρχεία"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Περιεχόμενα"
@@ -356,11 +843,25 @@ msgstr "Περιεχόμενα"
 msgid "Reading…"
 msgstr "Διαβάζω…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Αρχική θέση: {path}\n"
+"Διαγράφηκε: {date}"
+
 msgid "Play preview"
 msgstr "Προβολή προεπισκόπησης"
 
 msgid "This media cannot be played here."
 msgstr "Το μέσο αυτό δεν μπορεί να προβληθεί εδώ"
+
+msgid "Size unknown"
+msgstr "Άγνωστο μέγεθος"
+
+msgid "Link Target"
+msgstr "Σύνδεσμος-Στόχος"
 
 msgid "Copy Location"
 msgstr "Αντιγράψτε τοποθεσία"
@@ -369,15 +870,23 @@ msgstr "Αντιγράψτε τοποθεσία"
 msgid "Open Parent Folder"
 msgstr "Άνοιγμα γονικού φακέλου"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Δικαιώματα"
-
 msgid "Nothing could be read"
 msgstr "Δεν μπορούσε να διαβαστεί τίποτα"
 
+msgid "The search answer is not one this program can read."
+msgstr "Η απάντηση της αναζήτησης δεν είναι αναγνώσιμη από αυτό το πρόγραμμα."
+
 msgid "Search files and apps"
 msgstr "Αναζήτηση αρχείων και εφαρμογών"
+
+msgid "Folder and Subfolders"
+msgstr "Φάκελος και υποφακέλοι"
+
+msgid "Home"
+msgstr "Προσωπικός φάκελος"
+
+msgid "Everywhere"
+msgstr "Παντού"
 
 msgid "Where to look"
 msgstr "Πού να ψάξετε"
@@ -395,8 +904,30 @@ msgstr "Αναζήτηση…"
 msgid "That search is too long to send."
 msgstr "Η αναζήτηση είναι πολύ μακριά για να σταλεί."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Δεικτοδότηση {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Δεικτοδότηση {what} — {done} από {total} έτοιμα"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Εμφανίζονται {shown} από {total} ταιριάγματα"
+
 msgid "No matches"
 msgstr "Κανένας αντίστοιχος αποτέλεσμα"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} στοιχείο"
+msgstr[1] "{count} στοιχεία"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Η αναζήτηση δεν είναι διαθέσιμη: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -411,8 +942,8 @@ msgstr "Το ευρετήριο αναδομείται. Δοκιμάστε ξα�
 
 msgid "There are too many matches to show at once. Narrow the search."
 msgstr ""
-"Υπάρχουν πάρα πολλοί αντίστοιχοι αποτελέσματα για να εμφανιστούν ταυτόχρονα."
-" Στενέψτε την αναζήτηση."
+"Υπάρχουν πάρα πολλοί αντίστοιχοι αποτελέσματα για να εμφανιστούν ταυτόχρονα. "
+"Στενέψτε την αναζήτηση."
 
 msgid "The search index rejected this query."
 msgstr "Ο δείκτης αναζήτησης απέρριψε αυτή την ερώτηση."
@@ -466,6 +997,10 @@ msgstr "Ταχύτητα μεταφοράς"
 msgid "Measuring speed…"
 msgstr "Μέτρηση ταχύτητας…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} από {from} σε {to}"
+
 msgid "100% complete"
 msgstr "100% cπλήρες"
 
@@ -505,6 +1040,28 @@ msgstr "Σταμάτημένο · {written} γραμμένο"
 msgid "{written} so far"
 msgstr "{written} μέχρι τώρα"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "περίπου {count} δευτερόλεπτα"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} στοιχείο"
+msgstr[1] "{count} στοιχεία"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "περίπου {count} ώρα"
+msgstr[1] "περίπου {count} ώρες"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "περίπου {count} ημέρα"
+msgstr[1] "περίπου {count} ημέρες"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Λειτουργίες αρχείων"
@@ -515,15 +1072,75 @@ msgstr "Στάσιμο Όλα"
 msgid "Cancel All"
 msgstr "Ακύρωση Όλα"
 
+msgid "In progress"
+msgstr "Σε εξέλιξη"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Εγχειρίσεις αρχείων ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Συνέχιση όλων"
+
 msgid "Show transfer details"
 msgstr "Εμφάνιση λεπτομερειών μεταφοράς"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Επαναφέρθηκαν {rows} από τα απορρίμματα"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Επαναφέρθηκαν {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Καταργήθηκαν {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Ελέγξτε τον φάκελο {folder} για μη επαναφερθέντα αρχεία."
 
 msgid "Undoing stopped"
 msgstr "Αποτρέψιμο σταμάτημα"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "αντικατέστησε το {name}· τα παλιά του περιεχόμενα χάθηκαν."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "αντικατέστησε το {name} και δεν μπόρεσε να το διατηρήσει."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"Δεν ήταν δυνατή η επαναφορά του {name} ({error}). Το πρωτότυπο αποθηκεύτηκε "
+"σε {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} από {shown} αντικείμενο επιλεγμένο"
+msgstr[1] "{count} από {shown} αντικείμενα επιλεγμένα"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Άδειος φάκελος"
+
+msgid "No matches. Clear the search to show all items."
+msgstr ""
+"Χωρίς συμπτώσεις. Καθαρίστε την αναζήτηση για να εμφανιστούν όλα τα στοιχεία."
+
+msgid "Clear Search"
+msgstr "Καθαρισμός αναζήτησης"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Δεν κατάφερα να φορτώσω αυτή τη θέση. Πατήστε F5 για επανάληψη."
+
+msgid "Retry"
+msgstr "Δοκιμή ξανά"
 
 msgid "Columns"
 msgstr "Στήλες"
@@ -531,14 +1148,20 @@ msgstr "Στήλες"
 msgid "Restore Selected"
 msgstr "Επαναφορά Επιλεγμένων"
 
-msgid "Empty Trash…"
-msgstr "Ντεπόζιτο άδειο…"
-
 msgid "Main Menu"
 msgstr "Κύριο Μενού"
 
 msgid "Could not start loading this collection."
 msgstr "Δεν κατάφερα να ξεκινήσω φόρτωση αυτής της συλλογής."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: δεν μπορεί να ξεκινήσει αναγνώστης."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: οι αλλαγές εδώ δεν θα εμφανιστούν έως ότου φορτωθεί ξανά ο φάκελος."
 
 msgid "Trash is empty"
 msgstr "Το ντεπόζιτο είναι άδειο"
@@ -553,14 +1176,18 @@ msgstr "Ακόμη τίποτα με σταυρό"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} απρόσιτο"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Δεν κατάφερα να φορτώσω αυτή τη θέση. Πατήστε F5 για επανάληψη."
+msgid "Enter Administrator Mode"
+msgstr "Είσοδος στη Λειτουργία Διαχειριστή"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Επαναφέρετε αυτό το στοιχείο από το ντεπόζιτο πριν το ανοίξετε."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Αλλάξτε πλευρική γραμμή (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Δεν είναι δυνατό το άνοιγμα του {name}: {error}"
+
+msgid "Dismiss"
+msgstr "Εξόδος"
 
 msgid "Show All Tabs"
 msgstr "Εμφάνιση όλων των καρτών"
@@ -588,10 +1215,12 @@ msgstr "Διεύθυνση"
 msgid "Filter names in this folder"
 msgstr "Φιλτράρισμα ονομάτων σε αυτό το φάκελο"
 
-msgid "No matches. Clear the search to show all items."
-msgstr ""
-"Χωρίς συμπτώσεις. Καθαρίστε την αναζήτηση για να εμφανιστούν όλα τα "
-"στοιχεία."
+msgid "New Tab"
+msgstr "Νέα καρτέλα"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Split View"
+msgstr "Διαχωρισμένη προβολή"
 
 msgid "Keyboard Shortcuts"
 msgstr "Συντομεύσεις πληκτρολογίου"
@@ -604,33 +1233,22 @@ msgstr "Αναίρεση"
 msgid "Sidebar"
 msgstr "Πλευρική στήλη"
 
-msgid "Automatic Preview"
-msgstr "Αυτόματη προβολή"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "Νέος φάκελος"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "Εμφάνιση κρυφών αρχείων"
 
-msgid "Picture previews"
-msgstr "Προβολές εικόνων"
+msgid "Show file extensions"
+msgstr "Εμφάνιση επεκτάσεων αρχείων"
+
+msgid "File previews"
+msgstr "Προεπισκοπήσεις αρχείων"
 
 msgid "New window"
 msgstr "Νέο παράθυρο"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Μέγεθος"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Τύπος"
-
-msgid "Date modified"
-msgstr "Ημερομηνία τροποποίησης"
 
 msgid "Reverse order"
 msgstr "Αντίστροφη σειρά"
@@ -642,8 +1260,9 @@ msgstr "Προβολή"
 msgid "Sort By"
 msgstr "Κατάταξη κατά"
 
-msgid "This volume cannot be opened."
-msgstr "Αυτό το βιβλίο δεν μπορεί να ανοιχθεί."
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Δεν είναι δυνατή η σύνδεση δικτύου: {error}"
 
 msgid "Drive ejected."
 msgstr "Δίσκος εξαέρωσης."
@@ -651,17 +1270,11 @@ msgstr "Δίσκος εξαέρωσης."
 msgid "Drive operation failed."
 msgstr "Αποτυχία λειτουργίας δίσκου."
 
-msgid "The mount point is in use."
-msgstr "Η τοποθεσία φόρτωσης χρησιμοποιείται."
-
 msgid "Volume mounted"
 msgstr "Δίσκος φόρτωμένος"
 
 msgid "Volume safe to remove"
 msgstr "Δίσκος ασφαλής για αφαίρεση"
-
-msgid "Could not change the volume mount"
-msgstr "Δεν καταφέρθηκε να αλλάξει η τοποθεσία φόρτωσης του δίσκου"
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Αποσυνδέστε τον παλιό κοινόχρηστο πριν επανενώσετε."
@@ -671,12 +1284,11 @@ msgstr ""
 "Δεν καταφέρθηκε να αποθηκεύσετε την προτιμώμενη είσοδο. Προσπαθήστε ξανά "
 "συντομάτως."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"Μόνο τοπικά αρχεία και φορτωμένοι κοινοί δίσκοι μπορούν να απορριφθούν."
+msgid "Could not create link."
+msgstr "Δεν μπόρεσε να δημιουργηθεί σύνδεσμος."
 
-msgid "Could not read the dropped files."
-msgstr "Δεν καταφέρθηκε να διαβαστεί η απορριφθείσα τράπουλα αρχείων."
+msgid "Restoring from Trash"
+msgstr "Επαναφορά από το Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -685,6 +1297,12 @@ msgstr "Κατάλογος βιβλιοθήκης αφαιρέθηκε για {n
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Κατάλογος βιβλιοθήκης {name}"
+
+msgid "Bookmark renamed"
+msgstr "Ο σελιδοδείκτης μετονομάστηκε"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Αυτός ο σελιδοδείκτης δεν βρίσκεται πλέον στην πλευρική στήλη"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -698,8 +1316,9 @@ msgstr "Αυτά τα στοιχεία δεν μπορούν να ανακτηθ
 msgid "Delete Permanently"
 msgstr "Διαγραφή μόνιμα"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Ο κώδικας rar είναι απαραίτητος για τη δημιουργία αρχείων RAR."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Δεν ήταν δυνατή η αντιγραφή αρχείων: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Αυτή η φάλαγγα δεν είναι διαθέσιμη."
@@ -710,69 +1329,11 @@ msgstr "Δεν καταφέρθηκε η ανοίγση του Terminal."
 msgid "Send via Bluetooth…"
 msgstr "Αποστολή μέσω Bluetooth…"
 
+msgid "New Document"
+msgstr "Νέο έγγραφο"
+
 msgid "Parent folders"
 msgstr "Παραπάνω φάλαγγες"
-
-msgid "Dismiss"
-msgstr "Εξόδος"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "Νέα καρτέλα (Ctrl+T)"
-
-msgid "File Manager"
-msgstr "Διαχειριστής αρχείων"
-
-msgid "Browse files, archives and network shares"
-msgstr "Κατέβασμα αρχείων, αρχείων RAR και δίκτυα κοινοποίησης"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "φάλαγγα;διαχειριστής;εξερεύνηση;δίσκος;έγγραφο;αρχείο RAR;"
-
-msgid "New Window"
-msgstr "Νέο παράθυρο"
-
-msgid "My Computer"
-msgstr "Ημιότατο υπολογιστή μου"
-
-msgid "Connect to a network share"
-msgstr "Σύνδεση σε δίκτυο κοινοποίησης"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr ""
-"Εισάγετε το κωδικό πρόσβασης του τοπικού λογαριασμού σας για να συνδεθείτε "
-"στη διαθέσιμη διαδικτυακή μερίδα."
-
-msgid "Disconnect a managed network share"
-msgstr "Αποσύνδεση μιας διαχειριζόμενης διαδικτυακής μερίδας"
-
-msgid "Disconnect a managed network share."
-msgstr "Αποσύνδεση μιας διαχειριζόμενης διαδικτυακής μερίδας."
-
-msgid "Mount a local volume"
-msgstr "Εγκατάσταση τοπικής περιοχής"
-
-msgid "Mount a local volume."
-msgstr "Εγκατάσταση τοπικής περιοχής."
-
-msgid "Safely unmount a local volume"
-msgstr "Αποεγκατάσταση τοπικής περιοχής με ασφάλεια"
-
-msgid "Safely unmount a local volume."
-msgstr "Αποεγκατάσταση τοπικής περιοχής με ασφάλεια."
-
-
-msgid "Rename"
-msgstr "Μετονομασία"
-
-msgid "Save"
-msgstr "Αποθήκευση"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Όγκος"
-
-msgid "Enter Administrator Mode"
-msgstr "Είσοδος στη Λειτουργία Διαχειριστή"
 
 msgid "Administrator Mode"
 msgstr "Λειτουργία Διαχειριστή"
@@ -789,9 +1350,6 @@ msgstr "Η αυθεντικοποίηση Διαχειριστή ακυρώθη�
 msgid "Absolute path"
 msgstr "Απόλυτος δρόμος"
 
-msgid "Parent Folder"
-msgstr "Γονικός φάκελος"
-
 msgid "Reload"
 msgstr "Επανφόρτωση"
 
@@ -803,6 +1361,9 @@ msgstr "Αντιγραφή σε…"
 
 msgid "Move To…"
 msgstr "Μετάβαση σε…"
+
+msgid "Save"
+msgstr "Αποθήκευση"
 
 msgid "Save or cancel the current edit first."
 msgstr "Αποθήκευσε πρώτα ή ακύρωσε την τρέχουσα επεξεργασία."
@@ -833,54 +1394,98 @@ msgstr ""
 msgid "Invalid name or path"
 msgstr "Μη έγκυρο όνομα ή διαδρομή"
 
-msgid "Paired tab"
-msgstr "Ζώνη που έχει συνδεθεί"
+msgid "This folder is read-only."
+msgstr "Αυτός ο φάκελος είναι μόνο για ανάγνωση."
 
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Επαληθέψου τα στοιχεία σου για να διαχειριστείς προστατευόμενα αρχε"
+msgid "Open Desktop in Files"
+msgstr "Άνοιγμα επιφάνειας εργασίας στα Αρχεία"
 
+msgid "Change Wallpaper"
+msgstr "Αλλαγή ταπετσαρίας"
 
-msgid "New Shortcut"
-msgstr "Νέο συντόμευμα"
+msgid "Display Settings"
+msgstr "Ρυθμίσεις Οθόνης"
 
-msgid "New Shortcut…"
-msgstr "Νέο συντόμευμα…"
+msgid "Delete"
+msgstr "Διαγραφή"
 
-msgid "Destination folder"
-msgstr "Φάκελος προορισμού"
+msgid "Copy"
+msgstr "Αντιγραφή"
 
-msgid "Link Target"
-msgstr "Σύνδεσμος-Στόχος"
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+"Μόνο τοπικά αρχεία και φορτωμένοι κοινοί δίσκοι μπορούν να απορριφθούν."
 
-msgid "Open Target Location"
-msgstr "Θέση Ανοιχτού Στόχου"
+msgid "Could not read the dropped files."
+msgstr "Δεν καταφέρθηκε να διαβαστεί η απορριφθείσα τράπουλα αρχείων."
 
-msgid "Paste as Link"
-msgstr "Επικόλληση ως σύνδεσμος"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Η φόλδα Desktop δεν είναι διαθέσιμη."
-
-msgid "Create Symbolic Link"
-msgstr "Δημιουργία Συμβολικού Συνδέσμου"
-
-msgid "Could not create link."
-msgstr "Δεν μπόρεσε να δημιουργηθεί σύνδεσμος."
-
-msgid "File, folder or web address"
-msgstr "Αρχείο, φάκελος ή διεύθυνση ιστού"
-
-msgid "Create Desktop Shortcut"
-msgstr "Δημιουργία συντόμευσης επιφάνειας εργασίας"
+msgid "A folder cannot be dropped into itself."
+msgstr "Ένας φάκελος δεν μπορεί να απορριφθεί μέσα σε εαυτόν."
 
 msgid "The link target is unavailable or invalid."
 msgstr "Το στόχος σύνδεσης δεν είναι διαθέσιμος ή είναι μη έγκυρος."
 
-msgid "Show file extensions"
-msgstr "Εμφάνιση επεκτάσεων αρχείων"
+msgid "New Shortcut"
+msgstr "Νέο συντόμευμα"
 
-msgid "File previews"
-msgstr "Προεπισκοπήσεις αρχείων"
+msgid "File, folder or web address"
+msgstr "Αρχείο, φάκελος ή διεύθυνση ιστού"
+
+msgid "Destination folder"
+msgstr "Φάκελος προορισμού"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Η φόλδα Desktop δεν είναι διαθέσιμη."
+
+msgid "New Shortcut…"
+msgstr "Νέο συντόμευμα…"
+
+msgid "Paste as Link"
+msgstr "Επικόλληση ως σύνδεσμος"
+
+msgid "Open Target Location"
+msgstr "Θέση Ανοιχτού Στόχου"
+
+msgid "Create Symbolic Link"
+msgstr "Δημιουργία Συμβολικού Συνδέσμου"
+
+msgid "Create Desktop Shortcut"
+msgstr "Δημιουργία συντόμευσης επιφάνειας εργασίας"
+
+msgid "New Tab (Ctrl+T)"
+msgstr "Νέα καρτέλα (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Ζώνη που έχει συνδεθεί"
+
+msgid "Tabs and panes"
+msgstr "Καρτέλες και πλαίσια"
+
+msgid "Next tab"
+msgstr "Επόμενη καρτέλα"
+
+msgid "Previous tab"
+msgstr "Προηγούμενη καρτέλα"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid"
+msgstr "Πλέγμα"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List"
+msgstr "Λίστα"
+
+msgid "Restore Closed Tab"
+msgstr "Επαναφορά κλειστής καρτέλας"
+
+msgid "Move Tab to New Window"
+msgstr "Μετακίνηση καρτέλας σε νέο παράθυρο"
+
+msgid "Close Other Tabs"
+msgstr "Κλείσιμο των άλλων καρτελών"
+
+msgid "Close Tab"
+msgstr "Κλείσιμο καρτέλας"
 
 msgid "Icon size"
 msgstr "Μέγεθος εικονιδίων"
@@ -894,79 +1499,58 @@ msgstr "Μεγέθυνση"
 msgid "Reset zoom"
 msgstr "Επαναφορά μεγέθυνσης"
 
-msgid "Open"
-msgstr "Άνοιγμα"
+msgid "File Manager"
+msgstr "Διαχειριστής αρχείων"
 
-msgid "Open With…"
-msgstr "Άνοιγμα με…"
+msgid "Browse files, archives and network shares"
+msgstr "Κατέβασμα αρχείων, αρχείων RAR και δίκτυα κοινοποίησης"
 
-msgid "Close Preview"
-msgstr "Κλείσιμο προεπισκόπησης"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "φάλαγγα;διαχειριστής;εξερεύνηση;δίσκος;έγγραφο;αρχείο RAR;"
 
-msgid "(empty file)"
-msgstr "(κενό αρχείο)"
+msgid "New Window"
+msgstr "Νέο παράθυρο"
 
-msgid "(cannot be shown)"
-msgstr "(δεν μπορεί να εμφανιστεί)"
+msgid "My Computer"
+msgstr "Ημιότατο υπολογιστή μου"
 
-msgid "Next File"
-msgstr "Επόμενο αρχείο"
+msgid "Connect to a network share"
+msgstr "Σύνδεση σε δίκτυο κοινοποίησης"
 
-msgid "Previous File"
-msgstr "Προηγούμενο αρχείο"
-
-msgid "Expand Preview"
-msgstr "Ανάπτυξη προεπισκόπησης"
-
-msgid "Select a file to preview"
-msgstr "Επιλέξτε ένα αρχείο για προεπισκόπηση"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} στοιχείο επιλεγμένο · {size} σε αρχεία"
-msgstr[1] "{count} στοιχεία επιλεγμένα · {size} σε αρχεία"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
+msgid "Enter your local account password to connect to the network share."
 msgstr ""
-"Αρχική θέση: {path}\n"
-"Διαγράφηκε: {date}"
+"Εισάγετε το κωδικό πρόσβασης του τοπικού λογαριασμού σας για να συνδεθείτε "
+"στη διαθέσιμη διαδικτυακή μερίδα."
 
-msgid "Applications could not be loaded"
-msgstr "Δεν ήταν δυνατή η φόρτωση των εφαρμογών"
+msgid "Disconnect a managed network share"
+msgstr "Αποσύνδεση μιας διαχειριζόμενης διαδικτυακής μερίδας"
 
-msgid "Show in Files"
-msgstr "Εμφάνιση στα Αρχεία"
+msgid "Disconnect a managed network share."
+msgstr "Αποσύνδεση μιας διαχειριζόμενης διαδικτυακής μερίδας."
 
-msgid "Applications"
-msgstr "Εφαρμογές"
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Επαληθέψου τα στοιχεία σου για να διαχειριστείς προστατευόμενα αρχε"
 
-msgid "Display Settings"
-msgstr "Ρυθμίσεις Οθόνης"
+msgid "Safely unmount a local volume"
+msgstr "Αποεγκατάσταση τοπικής περιοχής με ασφάλεια"
 
-msgid "Application unavailable"
-msgstr "Η εφαρμογή δεν είναι διαθέσιμη"
+msgid "Safely unmount a local volume."
+msgstr "Αποεγκατάσταση τοπικής περιοχής με ασφάλεια."
 
-msgid "UFlinux Store is unavailable"
-msgstr "Το UFlinux Store δεν είναι διαθέσιμο"
+#~ msgid "Picture previews"
+#~ msgstr "Προβολές εικόνων"
 
-msgid "Show in UFlinux Store"
-msgstr "Εμφάνιση στο UFlinux Store"
+#~ msgid "This volume cannot be opened."
+#~ msgstr "Αυτό το βιβλίο δεν μπορεί να ανοιχθεί."
 
-msgid "Move to Trash"
-msgstr "Μετακίνηση στα απορρίμματα"
+#~ msgid "The mount point is in use."
+#~ msgstr "Η τοποθεσία φόρτωσης χρησιμοποιείται."
 
-msgid "This folder is read-only."
-msgstr "Αυτός ο φάκελος είναι μόνο για ανάγνωση."
+#~ msgid "Could not change the volume mount"
+#~ msgstr "Δεν καταφέρθηκε να αλλάξει η τοποθεσία φόρτωσης του δίσκου"
 
-msgid "Open Desktop in Files"
-msgstr "Άνοιγμα επιφάνειας εργασίας στα Αρχεία"
+#~ msgid "Mount a local volume"
+#~ msgstr "Εγκατάσταση τοπικής περιοχής"
 
-msgid "Change Wallpaper"
-msgstr "Αλλαγή ταπετσαρίας"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Ένας φάκελος δεν μπορεί να απορριφθεί μέσα σε εαυτόν."
+#~ msgid "Mount a local volume."
+#~ msgstr "Εγκατάσταση τοπικής περιοχής."

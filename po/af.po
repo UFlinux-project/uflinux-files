@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after vereis 'n aantal sekondes"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} is nie 'n getal nie"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "onbekende opsie {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,27 @@ msgstr ""
 "uflinux-files — blêr deur lêers, argiewes en netwerkdele\n"
 "\n"
 "Gebruik:\n"
-"  uflinux-files [PATH|URL ...]          maak 'n venster oop, een tab per ligging\n"
-"  uflinux-files --sweep-mounts          ruim dode monteerings en oorblywende lêers op\n"
-"  uflinux-files --connect-at-login      monteer die dele wat by aanmelding as \"verbind\" gemerk is\n"
-"  uflinux-files --desktop-icons         teken die skryfborde, indien geen skel nie dit teken\n"
+"  uflinux-files [PATH|URL ...]          maak 'n venster oop, een tab per "
+"ligging\n"
+"  uflinux-files --sweep-mounts          ruim dode monteerings en oorblywende "
+"lêers op\n"
+"  uflinux-files --connect-at-login      monteer die dele wat by aanmelding "
+"as \"verbind\" gemerk is\n"
+"  uflinux-files --desktop-icons         teken die skryfborde, indien geen "
+"skel nie dit teken\n"
 "  uflinux-files --version\n"
 "\n"
 "Opsies vir --sweep-mounts:\n"
-"  --idle-after SECONDS   skei ook gedeelde lêers wat ten minste so lank nie gebruik word nie\n"
+"  --idle-after SECONDS   skei ook gedeelde lêers wat ten minste so lank nie "
+"gebruik word nie\n"
 "  --json                 rapporteer wat gedoen is as een JSON-objek\n"
 "\n"
 "Opsies vir --connect-at-login:\n"
 "  --json                 rapporteer wat probeer is as een JSON-objek\n"
 "\n"
 "Ander opsies:\n"
-"  --new-window           'n Nuwe venster oopmaak in plaas daarvan om op 'n oop venster te fokus\n"
+"  --new-window           'n Nuwe venster oopmaak in plaas daarvan om op 'n "
+"oop venster te fokus\n"
 "  -h, --help             hierdie teks wys\n"
 "  --version              die weergawe druk\n"
 
@@ -144,6 +161,33 @@ msgstr "Ongesteunde autentifikasiemetode."
 msgid "{share} is connected."
 msgstr "{share} is gekoppel."
 
+msgid "Applications could not be loaded"
+msgstr "Toepassings kon nie gelaai word nie"
+
+msgid "Application unavailable"
+msgstr "Toepassing onbeskikbaar"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store is onbeskikbaar"
+
+msgid "Open"
+msgstr "Maak oop"
+
+msgid "Show in UFlinux Store"
+msgstr "Wys in UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Die lêerklipbord bevat nie geldige teks nie."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Die klipbord bevat ’n onbekende lêerbewerking."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Slegs plaaslike lêers en gemonteerde gedeeltes kan geplak word"
+
+msgid "The file clipboard is too large"
+msgstr "Die lêerklipbord is te groot"
+
 msgid "Could not read clipboard files."
 msgstr "Kon die klipbordlêers nie lees nie."
 
@@ -152,6 +196,10 @@ msgstr "Kan geen leser begin nie."
 
 msgid "Read-only"
 msgstr "Lees-alleen"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} beskikbaar van {total}"
 
 msgid "Format…"
 msgstr "Formaat…"
@@ -182,10 +230,61 @@ msgstr "Herstel verbinding"
 msgid "Forget"
 msgstr "Vergeet"
 
+msgid "Already up to date"
+msgstr "Reeds op datum"
+
+msgid "Replace this folder?"
+msgstr "Vervang hierdie lêergids?"
+
+msgid "Replace this file?"
+msgstr "Vervang hierdie lêer?"
+
+msgid "Replace it with:"
+msgstr "Vervang met:"
+
+msgid "The one already there:"
+msgstr "Die een wat reeds daar is:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Op die {count} oorblywende botsings toepas"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Kanselleer"
+
+msgid "Skip"
+msgstr "Sla oor"
+
+msgid "_Rename"
+msgstr "_Hernoem"
+
+# Matched against installed GNOME translation catalogs.
+msgid "_Replace"
+msgstr "_Vervang"
+
+msgid "Overwrite if _newer"
+msgstr "Oorskryf as _nuwer"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Vervang die lêer in die lêergroep slegs as dié wat jy kopieer, nuwer is."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "'n Vouer met {items}"
+
+msgid "A folder"
+msgstr "'n Gids"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, gewysig {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "'n {kind} met die naam “{name}” is reeds in {place}."
 
 msgid "Server type"
 msgstr "Servertipe"
@@ -199,10 +298,6 @@ msgstr "Gebruik 'n veilige verbinding"
 
 msgid "Remember this password"
 msgstr "Onthou hierdie wagwoord"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Kanselleer"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -221,9 +316,54 @@ msgstr "Verbind tans…"
 msgid "The connection worker stopped. Try again."
 msgstr "Die verbindingswerker het gestaak. Probeer weer."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: kan nie monteer nie"
+
+msgid "Templates is disabled"
+msgstr "Sjablone is afgeskakel"
+
+msgid "The template is no longer available"
+msgstr "Die sjabloon is nie meer beskikbaar nie"
+
+msgid "No free name for this template"
+msgstr "Geen vrye naam vir hierdie sjabloon nie"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Formateer"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Archive name"
+msgstr "Archiefnaam"
+
+msgid "Enter a filename."
+msgstr "Voer ’n lêernaam in."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Die rar-opdrag is nodig om RAR-argiewe te skep."
+
+msgid "An item with this name already exists."
+msgstr "'n Item met hierdie naam bestaan reeds."
+
+msgid "Compress"
+msgstr "Komprimeer"
+
+msgid "Creation cancelled."
+msgstr "Skepping gekanselleer."
+
+msgid "The selected items must share a folder"
+msgstr "Die gekose items moet in dieselfde lêergids wees"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "{tool} word benodig om hierdie argief te skep."
+
+msgid "Show in Files"
+msgstr "Wys in Lêers"
+
+msgid "Move to Trash"
+msgstr "Skuif na asblik"
 
 msgid "Unmount"
 msgstr "Ontheg"
@@ -235,11 +375,24 @@ msgstr "Uitskiet"
 msgid "Properties"
 msgstr "Eienskappe"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volume"
+
+msgid "DVD Drive"
+msgstr "DVD-aandrywer"
+
+msgid "No readable disc"
+msgstr "Geen leesbare skyf nie"
+
 msgid "Could not open GNOME Disks."
 msgstr "Kon GNOME Disks nie oopmaak nie."
 
 msgid "The drive changed or is no longer available."
 msgstr "Die skyf het verander of is nie meer beskikbaar nie."
+
+msgid "Could not unmount the volume."
+msgstr "Kon die volume nie ontmonteer nie."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -250,8 +403,28 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "Hierdie skyf kan nie uitgetrek word nie. Ontmonteer sy volumes afsonderlik."
 
-msgid "Could not unmount the volume."
-msgstr "Kon die volume nie ontmonteer nie."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: uitpak het 'n argieflêer nodig."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: geen vouer om na uit te pak nie."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Uitpak van {label} gestop."
+
+msgid "Moving to trash"
+msgstr "Skuif na asblik"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: niks om te skryf nie."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: kan nie 'nwerker begin om dit te skryf nie."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -260,8 +433,130 @@ msgstr "Open met"
 msgid "No application is registered for this file."
 msgstr "Geen toepassing is vir hierdie lêer geregistreer nie."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Maak oop met {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Kan nie met {name} oopmaak nie: {error}"
+
+msgid "Untitled folder"
+msgstr "Naamlose gids"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: plak het 'n vouer op skyf nodig."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: nie 'n lêer op skyf nie."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: kan nie 'n vouer in homself kopieer nie."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: is reeds in hierdie vouer."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: kan nie 'n vouer na homself skuif nie."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: kan nie as naam gebruik word nie."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: is reeds op datum."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: nie geplak nie."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Plak van {items} na {place} gekanselleer."
+
+msgid "Operation cancelled"
+msgstr "Bewerking gekanselleer"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Kon nie na Asblik skuif nie; die item is op sy plek gelaat: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Kan nie 'n proses vir hierdie bewerking begin nie."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} gestop"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} na asblik geskuif"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} uitgevee"
+
 msgid "Nothing to paste."
 msgstr "Niks om in te plak nie."
+
+msgid "Multiple folders"
+msgstr "Verskeie gidsse"
+
+msgid "Missing destination directory"
+msgstr "Teikenlêergids ontbreek"
+
+msgid "Missing temporary file"
+msgstr "Tydelike lêer ontbreek"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Geskuifde lêer in {place} gestoor"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: bron en bestemming is dieselfde"
+
+msgid "Could not safely back up the existing file"
+msgstr "Kon nie die bestaande lêer veilig rugsteun nie"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "'n lêer met die naam {name} bestaan reeds."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: nie 'n lêer op skyf nie."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: nie 'n vouer op skyf nie."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "Gidsnaam:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Nuwe gids"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New name:"
+msgstr "Nuwe naam:"
+
+msgid "Rename"
+msgstr "Hernoem"
+
+msgid "Name for the shortcut:"
+msgstr "Naam vir die kortpad:"
+
+msgid "Rename Bookmark"
+msgstr "Herbenoem boekmerk"
 
 msgid "A name is needed."
 msgstr "'n Naam is nodig."
@@ -272,16 +567,68 @@ msgid_plural "{count} items"
 msgstr[0] "{count} item"
 msgstr[1] "{count} items"
 
+msgid "Applications"
+msgstr "Toepassings"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} grepe beskikbaar"
+
+msgid "Move Up"
+msgstr "Skuif op"
+
+msgid "Move Down"
+msgstr "Skuif af"
+
 msgid "Reconnect…"
 msgstr "Herkoppel…"
+
+msgid "Do Not Connect at Login"
+msgstr "Koppel nie by aanteken nie"
+
+msgid "Connect at Login"
+msgstr "Koppel by aanteken"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File name"
 msgstr "Lêernaam"
 
 # Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Maak lêers oop"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "Kies vouer"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Stoor lêers"
+
+msgid "UFlinux Files"
+msgstr "UFlinux-lêers"
+
+# Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Kanselleer"
+
+msgid "_Open"
+msgstr "_Open"
+
+msgid "_Select"
+msgstr "_Kies"
+
+msgid "_Save"
+msgstr "_Stoor"
+
+msgid "Back (Alt+Left)"
+msgstr "Terug (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Vorentoe (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Sybalk omskakel (F9)"
 
 msgid "Folder location"
 msgstr "Liggingsadres van lêergids"
@@ -289,8 +636,53 @@ msgstr "Liggingsadres van lêergids"
 msgid "Search this folder"
 msgstr "Soek in hierdie lêergids"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Ouerouer-vouer (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Soek (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Roosteraansig"
+
+msgid "List View"
+msgstr "Lysaansig"
+
+msgid "Sort by Name"
+msgstr "Sorteer volgens naam"
+
+msgid "Sort by Size"
+msgstr "Sorteer volgens grootte"
+
+msgid "Sort by Type"
+msgstr "Sorteer volgens tipe"
+
+msgid "Sort by Date"
+msgstr "Sorteer volgens datum"
+
+msgid "Automatic Preview"
+msgstr "Outomatiese voorbeeld"
+
+msgid "Show Hidden Files"
+msgstr "Wys versteekte lêers"
+
+msgid "Refresh"
+msgstr "Herlaai"
+
 msgid "View and Sort"
 msgstr "Bekyk en sorteer"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Nuwe vouer (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Ouerlêer"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Stoor {count} lêer in die huidige vouer"
+msgstr[1] "Stoor {count} lêers in die huidige vouer"
 
 msgid "File _name"
 msgstr "Lêer _name"
@@ -315,12 +707,22 @@ msgstr "Skep"
 msgid "Could not create the folder"
 msgstr "Kon die lêergids nie skep nie"
 
+msgid "Replace existing file?"
+msgstr "Vervang bestaande lêer?"
+
+msgid "A file with this name already exists."
+msgstr "'n Lêer met hierdie naam bestaan reeds."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "Vervang"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Voer 'n absolute pad of 'n plaaslike lêer-URI in"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "Maak gids oop"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Kies 'n plaaslike lêergids of 'n gekoppelde skyf"
@@ -332,8 +734,65 @@ msgstr "Laai tans…"
 msgid "Folder unavailable"
 msgstr "Lêergids is nie beskikbaar nie"
 
+msgid "No matching files"
+msgstr "Geen ooreenstemmende lêers nie"
+
+msgid "No available items"
+msgstr "Geen items beskikbaar nie"
+
+msgid "No files here"
+msgstr "Geen lêers hier nie"
+
+msgid "Bookmark This Folder"
+msgstr "Boekmerk hierdie lêergids"
+
+msgid "Remove Bookmark"
+msgstr "Verwyder boekmerk"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "Pak uit na lêergids"
+
 msgid "Open in Terminal"
 msgstr "Oopmaak in Terminal"
+
+msgid "Empty Trash…"
+msgstr "Leë Asblik…"
+
+msgid "Restore"
+msgstr "Herstel"
+
+msgid "Open in New Tab"
+msgstr "Maak in nuwe oortjie oop"
+
+msgid "Open in Other Pane"
+msgstr "Maak in ander paneel oop"
+
+msgid "Copy to Other Pane"
+msgstr "Kopieer na ander paneel"
+
+msgid "Move to Other Pane"
+msgstr "Skuif na ander paneel"
+
+msgid "More Actions"
+msgstr "Meer aksies"
+
+msgid "(empty file)"
+msgstr "(leë lêer)"
+
+msgid "(cannot be shown)"
+msgstr "(kan nie gewys word nie)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Grootte"
+
+msgid "Date modified"
+msgstr "Datum gewysig"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Toegangsregte"
 
 msgid "No visible items"
 msgstr "Geen sigbare items nie"
@@ -342,11 +801,43 @@ msgstr "Geen sigbare items nie"
 msgid "Preview"
 msgstr "Voorskou"
 
+msgid "Next File"
+msgstr "Volgende lêer"
+
+msgid "Previous File"
+msgstr "Vorige lêer"
+
+msgid "Open With…"
+msgstr "Open met…"
+
+msgid "Expand Preview"
+msgstr "Voorbeeld uitbrei"
+
+msgid "Close Preview"
+msgstr "Voorbeeld sluit"
+
+msgid "Select a file to preview"
+msgstr "Kies 'n lêer om voor te sien"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} item geselekteer · {size} in lêers"
+msgstr[1] "{count} items geselekteer · {size} in lêers"
+
 msgid "Contents"
 msgstr "Inhoud"
 
 msgid "Reading…"
 msgstr "Lees…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Oorspronklike ligging: {path}\n"
+"Verwyder: {date}"
 
 msgid "Play preview"
 msgstr "Vooruitsig speel"
@@ -354,21 +845,35 @@ msgstr "Vooruitsig speel"
 msgid "This media cannot be played here."
 msgstr "Hierdie media kan hier nie afgespeel word nie."
 
+msgid "Size unknown"
+msgstr "Grootte onbekend"
+
+msgid "Link Target"
+msgstr "Skakeldoelwit"
+
 msgid "Copy Location"
 msgstr "Ligging kopieer"
 
 msgid "Open Parent Folder"
 msgstr "Ouerlêer oopmaak"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Toegangsregte"
-
 msgid "Nothing could be read"
 msgstr "Niets kon gelees word nie"
 
+msgid "The search answer is not one this program can read."
+msgstr "Die soekantwoord is nie iets wat hierdie program kan lees nie."
+
 msgid "Search files and apps"
 msgstr "Lêers en toepassings soek"
+
+msgid "Folder and Subfolders"
+msgstr "Lêergids en subgids"
+
+msgid "Home"
+msgstr "Tuis"
+
+msgid "Everywhere"
+msgstr "Oral"
 
 msgid "Where to look"
 msgstr "Waar om te soek"
@@ -386,8 +891,30 @@ msgstr "Soek tans…"
 msgid "That search is too long to send."
 msgstr "Daardie soektog is te lank om te stuur."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Indekseer {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Indekseer {what} — {done} van {total} voltooi"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Wys {shown} van {total} treffers"
+
 msgid "No matches"
 msgstr "Geen ooreenstemmings nie"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} item"
+msgstr[1] "{count} items"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Soek is nie beskikbaar nie: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -454,6 +981,10 @@ msgstr "Oordragspoed"
 msgid "Measuring speed…"
 msgstr "Spoed meet…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} van {from} na {to}"
+
 msgid "100% complete"
 msgstr "100% cvoltooi"
 
@@ -492,6 +1023,28 @@ msgstr "Pouseer · {written} geskryf"
 msgid "{written} so far"
 msgstr "{written} tot dusver"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "ongeveer {count} sekondes"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} item"
+msgstr[1] "{count} items"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "ongeveer {count} uur"
+msgstr[1] "ongeveer {count} uur"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "ongeveer {count} dag"
+msgstr[1] "ongeveer {count} dae"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Lêeroperasies"
@@ -502,14 +1055,71 @@ msgstr "Alles pouseer"
 msgid "Cancel All"
 msgstr "Alles verwyder"
 
+msgid "In progress"
+msgstr "Aan die gang"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Lêerbedrywighede ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Hervat alles"
+
 msgid "Show transfer details"
 msgstr "Oordragbesonderhede toon"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "{rows} uit die asblik teruggeskuif"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} teruggeskuif"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} verwyder"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Controleer {folder} vir onherstelde lêers."
 
 msgid "Undoing stopped"
 msgstr "Terugdraaiing is gestaak"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "{name} vervang, en die ou inhoud is weg."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "{name} vervang, en kon dit nie behou nie."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Kon nie {name} herstel nie ({error}). Oorspronklike in {place} gestoor"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} van {shown} item gekies"
+msgstr[1] "{count} van {shown} items gekies"
+
 msgid "Empty folder"
 msgstr "Leë lêergids"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Geen ooreenkomste nie. Vee die soektog uit om alle items te wys."
+
+msgid "Clear Search"
+msgstr "Vee soektog uit"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Kon hierdie ligging nie laai nie. Druk F5 om opnuut te probeer."
+
+msgid "Retry"
+msgstr "Probeer weer"
 
 msgid "Columns"
 msgstr "Kolomme"
@@ -517,14 +1127,21 @@ msgstr "Kolomme"
 msgid "Restore Selected"
 msgstr "Herstel Geselekteer"
 
-msgid "Empty Trash…"
-msgstr "Leë Asblik…"
-
 msgid "Main Menu"
 msgstr "Hoofkieslys"
 
 msgid "Could not start loading this collection."
 msgstr "Kon hierdie versameling nie begin laai nie."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: kan nie 'n leser begin nie."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: veranderinge hier sal eers verskyn wanneer hierdie lêergids herlaai "
+"word."
 
 msgid "Trash is empty"
 msgstr "Die asblik is leeg"
@@ -539,14 +1156,18 @@ msgstr "Nog niks is met 'n ster gemerk nie"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} onbeskikbaar"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Kon hierdie ligging nie laai nie. Druk F5 om opnuut te probeer."
+msgid "Enter Administrator Mode"
+msgstr "Gaan na Bestuurdermodus"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Herstel hierdie item uit die Asblik voordat jy dit oopmaak."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Sybalk omskakel (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Kan nie {name} oopmaak nie: {error}"
+
+msgid "Dismiss"
+msgstr "Verwyder"
 
 msgid "Show All Tabs"
 msgstr "Alle blaaie wys"
@@ -575,8 +1196,11 @@ msgstr "Adres"
 msgid "Filter names in this folder"
 msgstr "Name in hierdie lêergids filter"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Geen ooreenkomste nie. Vee die soektog uit om alle items te wys."
+msgid "New Tab"
+msgstr "Nuwe oortjie"
+
+msgid "Split View"
+msgstr "Verdeelde aansig"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -589,31 +1213,20 @@ msgstr "Ontdoen"
 msgid "Sidebar"
 msgstr "Sybalk"
 
-msgid "Automatic Preview"
-msgstr "Outomatiese voorbeeld"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "Nuwe gids"
-
 msgid "Show hidden files"
 msgstr "Versteekte lêers wys"
 
-msgid "Picture previews"
-msgstr "Prente-voorbeelde"
+msgid "Show file extensions"
+msgstr "Wys lêeruitbreidings"
+
+msgid "File previews"
+msgstr "Lêervoorskoue"
 
 msgid "New window"
 msgstr "Nuwe venster"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Grootte"
-
 msgid "Type"
 msgstr "Soort"
-
-msgid "Date modified"
-msgstr "Datum gewysig"
 
 msgid "Reverse order"
 msgstr "Omgekeerde volgorde"
@@ -624,8 +1237,9 @@ msgstr "Bekyk"
 msgid "Sort By"
 msgstr "Sorteer volgens"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Kan nie netwerkverbinding maak nie: {error}"
 
 msgid "Drive ejected."
 msgstr "Stasie onttrek."
@@ -633,17 +1247,11 @@ msgstr "Stasie onttrek."
 msgid "Drive operation failed."
 msgstr "Stasie-operasie het misluk."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Volume gemonteer"
 
 msgid "Volume safe to remove"
 msgstr "Volume is veilig om te verwyder"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Koppel die verouderde gedeelde af voordat jy weer koppel."
@@ -651,11 +1259,11 @@ msgstr "Koppel die verouderde gedeelde af voordat jy weer koppel."
 msgid "Could not save the login preference. Try again shortly."
 msgstr "Kon die aanmeldvoorkeur nie stoor nie. Probeer binnekort weer."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Slegs plaaslike lêers en gemonteerde gedeelde kan weggegooi word."
+msgid "Could not create link."
+msgstr "Kon geen skakel skep nie."
 
-msgid "Could not read the dropped files."
-msgstr "Kon die verlore lêers nie lees nie."
+msgid "Restoring from Trash"
+msgstr "Word uit die asblik herstel"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -664,6 +1272,12 @@ msgstr "Blaaibalje verwyder vir {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Aan blaaibalje toegevoeg {name}"
+
+msgid "Bookmark renamed"
+msgstr "Boekmerk hernoem"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Daardie boekmerk is nie meer in die sybalk nie"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -677,8 +1291,9 @@ msgstr "Hierdie items kan nie uit die Asblik herstel word nie."
 msgid "Delete Permanently"
 msgstr "Permanently verwysig"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Die rar-opdrag is nodig om RAR-argiewe te skep."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Kon nie lêers kopieer nie: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Hierdie lêergids is nie beskikbaar nie."
@@ -689,14 +1304,172 @@ msgstr "Kon die Terminaal nie oopmaak nie."
 msgid "Send via Bluetooth…"
 msgstr "Stuur via Bluetooth…"
 
+msgid "New Document"
+msgstr "Nuwe dokument"
+
 msgid "Parent folders"
 msgstr "Ouer lêergidsse"
 
-msgid "Dismiss"
-msgstr "Verwyder"
+msgid "Administrator Mode"
+msgstr "Bestuurdermodus"
+
+msgid "Exit"
+msgstr "Uit"
+
+msgid "Exit Administrator Mode"
+msgstr "Verlaat Administrateurmodus"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Die administrateur-verifikasie is geannuleer of het misluk."
+
+msgid "Absolute path"
+msgstr "Absoluut pad"
+
+msgid "Reload"
+msgstr "Herlaai"
+
+msgid "New File"
+msgstr "Nuwe lêer"
+
+msgid "Copy To…"
+msgstr "Kopieer na…"
+
+msgid "Move To…"
+msgstr "Verskuif na…"
+
+msgid "Save"
+msgstr "Stoor"
+
+msgid "Save or cancel the current edit first."
+msgstr "Stoor of kanselleer eers die huidige wysiging."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Administrateurmodus ondersteun slegs plaaslike lêers."
+
+msgid "Working…"
+msgstr "Werk…"
+
+msgid "Could not complete the operation"
+msgstr "Kon die operasie nie voltooi nie"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Bestuurderverbinding gesluit. Verlaat en probeer weer."
+
+msgid "Select a file or folder first."
+msgstr "Kies eers 'n lêer of lêergids."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Permanent verwyder {path} en al sy inhoud?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Voer die volledige bestemmingspad in, insluitend die nuwe naam."
+
+msgid "Invalid name or path"
+msgstr "Ongeldige naam of pad"
+
+msgid "This folder is read-only."
+msgstr "Hierdie gids is lees-slegs."
+
+msgid "Open Desktop in Files"
+msgstr "Maak Bureblad oop in Lêers"
+
+msgid "Change Wallpaper"
+msgstr "Verander Muurpapier"
+
+msgid "Display Settings"
+msgstr "Vertooninstellings"
+
+msgid "Delete"
+msgstr "Skrap"
+
+msgid "Copy"
+msgstr "Kopieer"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Slegs plaaslike lêers en gemonteerde gedeelde kan weggegooi word."
+
+msgid "Could not read the dropped files."
+msgstr "Kon die verlore lêers nie lees nie."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "'n Gids kan nie in homself gedrup word nie."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Die skakeldoelwit is nie beskikbaar of ongeldig nie."
+
+msgid "New Shortcut"
+msgstr "Nuwe kortpad"
+
+msgid "File, folder or web address"
+msgstr "Lêer, lêergids of webadres"
+
+msgid "Destination folder"
+msgstr "Bestemmingslêergids"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Die Desktop-lêergids is nie beskikbaar nie."
+
+msgid "New Shortcut…"
+msgstr "Nuwe kortpad…"
+
+msgid "Paste as Link"
+msgstr "Plak as skakel"
+
+msgid "Open Target Location"
+msgstr "Oop Teikenligging"
+
+msgid "Create Symbolic Link"
+msgstr "Simboliese skakel skep"
+
+msgid "Create Desktop Shortcut"
+msgstr "Desktop-spoorskakel skep"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Nuwe tab (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Gepaarde tab"
+
+msgid "Tabs and panes"
+msgstr "Tabs en panele"
+
+msgid "Next tab"
+msgstr "Volgende oortjie"
+
+msgid "Previous tab"
+msgstr "Vorige oortjie"
+
+msgid "Grid"
+msgstr "Rooster"
+
+msgid "List"
+msgstr "Lys"
+
+msgid "Restore Closed Tab"
+msgstr "Herstel geslote oortjie"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Skuif oortjie na nuwe venster"
+
+msgid "Close Other Tabs"
+msgstr "Ander tabs sluit"
+
+msgid "Close Tab"
+msgstr "Sluit oortjie"
+
+msgid "Icon size"
+msgstr "Ikoongrootte"
+
+msgid "Zoom out"
+msgstr "Zoem uit"
+
+msgid "Zoom in"
+msgstr "Zoem in"
+
+msgid "Reset zoom"
+msgstr "Herstel zoem"
 
 msgid "File Manager"
 msgstr "Lêerbestuurder"
@@ -727,11 +1500,8 @@ msgstr "Ontkoppel 'n beheerde netwerkdeel"
 msgid "Disconnect a managed network share."
 msgstr "Ontkoppel 'n beheerde netwerkdeel."
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Authentifiseer om beskermde lêers op hierdie bladsy te bestuur."
 
 msgid "Safely unmount a local volume"
 msgstr "Maak 'n plaaslike volume veilig ontmonteer"
@@ -739,213 +1509,5 @@ msgstr "Maak 'n plaaslike volume veilig ontmonteer"
 msgid "Safely unmount a local volume."
 msgstr "Maak 'n plaaslike volume veilig ontmonteer."
 
-
-msgid "Rename"
-msgstr "Hernoem"
-
-msgid "Save"
-msgstr "Stoor"
-
-msgid "Enter Administrator Mode"
-msgstr "Gaan na Bestuurdermodus"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Authentifiseer om beskermde lêers op hierdie bladsy te bestuur."
-
-msgid "Exit Administrator Mode"
-msgstr "Verlaat Administrateurmodus"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "Die administrateur-verifikasie is geannuleer of het misluk."
-
-msgid "Absolute path"
-msgstr "Absoluut pad"
-
-msgid "Parent Folder"
-msgstr "Ouerlêer"
-
-msgid "Reload"
-msgstr "Herlaai"
-
-msgid "New File"
-msgstr "Nuwe lêer"
-
-msgid "Copy To…"
-msgstr "Kopieer na…"
-
-msgid "Move To…"
-msgstr "Verskuif na…"
-
-msgid "Save or cancel the current edit first."
-msgstr "Stoor of kanselleer eers die huidige wysiging."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Administrateurmodus ondersteun slegs plaaslike lêers."
-
-msgid "Working…"
-msgstr "Werk…"
-
-msgid "Could not complete the operation"
-msgstr "Kon die operasie nie voltooi nie"
-
-msgid "Administrator Mode"
-msgstr "Bestuurdermodus"
-
-msgid "Exit"
-msgstr "Uit"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "Bestuurderverbinding gesluit. Verlaat en probeer weer."
-
-msgid "Select a file or folder first."
-msgstr "Kies eers 'n lêer of lêergids."
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Voer die volledige bestemmingspad in, insluitend die nuwe naam."
-
-msgid "Invalid name or path"
-msgstr "Ongeldige naam of pad"
-
-msgid "Paired tab"
-msgstr "Gepaarde tab"
-
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "Permanent verwyder {path} en al sy inhoud?"
-
-
-msgid "New Shortcut"
-msgstr "Nuwe kortpad"
-
-msgid "New Shortcut…"
-msgstr "Nuwe kortpad…"
-
-msgid "Paste as Link"
-msgstr "Plak as skakel"
-
-msgid "Open Target Location"
-msgstr "Oop Teikenligging"
-
-msgid "Link Target"
-msgstr "Skakeldoelwit"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Volume"
-
-msgid "Destination folder"
-msgstr "Bestemmingslêergids"
-
-msgid "Could not create link."
-msgstr "Kon geen skakel skep nie."
-
-msgid "File, folder or web address"
-msgstr "Lêer, lêergids of webadres"
-
-msgid "Create Symbolic Link"
-msgstr "Simboliese skakel skep"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Die Desktop-lêergids is nie beskikbaar nie."
-
-msgid "Create Desktop Shortcut"
-msgstr "Desktop-spoorskakel skep"
-
-msgid "The link target is unavailable or invalid."
-msgstr "Die skakeldoelwit is nie beskikbaar of ongeldig nie."
-
-msgid "Show file extensions"
-msgstr "Wys lêeruitbreidings"
-
-msgid "File previews"
-msgstr "Lêervoorskoue"
-
-msgid "Icon size"
-msgstr "Ikoongrootte"
-
-msgid "Zoom out"
-msgstr "Zoem uit"
-
-msgid "Zoom in"
-msgstr "Zoem in"
-
-msgid "Reset zoom"
-msgstr "Herstel zoem"
-
-msgid "Open"
-msgstr "Maak oop"
-
-msgid "Open With…"
-msgstr "Open met…"
-
-msgid "(empty file)"
-msgstr "(leë lêer)"
-
-msgid "(cannot be shown)"
-msgstr "(kan nie gewys word nie)"
-
-msgid "Next File"
-msgstr "Volgende lêer"
-
-msgid "Previous File"
-msgstr "Vorige lêer"
-
-msgid "Expand Preview"
-msgstr "Voorbeeld uitbrei"
-
-msgid "Close Preview"
-msgstr "Voorbeeld sluit"
-
-msgid "Select a file to preview"
-msgstr "Kies 'n lêer om voor te sien"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} item geselekteer · {size} in lêers"
-msgstr[1] "{count} items geselekteer · {size} in lêers"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Oorspronklike ligging: {path}\n"
-"Verwyder: {date}"
-
-msgid "Applications could not be loaded"
-msgstr "Toepassings kon nie gelaai word nie"
-
-msgid "Applications"
-msgstr "Toepassings"
-
-msgid "Display Settings"
-msgstr "Vertooninstellings"
-
-msgid "Application unavailable"
-msgstr "Toepassing onbeskikbaar"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store is onbeskikbaar"
-
-msgid "Show in UFlinux Store"
-msgstr "Wys in UFlinux Store"
-
-msgid "Show in Files"
-msgstr "Wys in Lêers"
-
-msgid "Move to Trash"
-msgstr "Skuif na asblik"
-
-msgid "This folder is read-only."
-msgstr "Hierdie gids is lees-slegs."
-
-msgid "Open Desktop in Files"
-msgstr "Maak Bureblad oop in Lêers"
-
-msgid "Change Wallpaper"
-msgstr "Verander Muurpapier"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "'n Gids kan nie in homself gedrup word nie."
+#~ msgid "Picture previews"
+#~ msgstr "Prente-voorbeelde"

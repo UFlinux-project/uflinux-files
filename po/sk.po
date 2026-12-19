@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after vyžaduje počet sekúnd"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} nie je číslo"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "neznáma možnosť {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,28 @@ msgstr ""
 "uflinux-files — prehliadaj súbory, archívy a sieťové spoločné súbory\n"
 "\n"
 "Použitie:\n"
-"  uflinux-files [PATH|URL ...]          otvori okno, jeden záložka na každé miesto\n"
-"  uflinux-files --sweep-mounts          vyčisti mrtvé montáže a zbytkové súbory\n"
-"  uflinux-files --connect-at-login      montuj spoločné súbory označené connect pri prihlásení\n"
-"  uflinux-files --desktop-icons         nakreslí plochu, ak ju nekreslí shell\n"
+"  uflinux-files [PATH|URL ...]          otvori okno, jeden záložka na každé "
+"miesto\n"
+"  uflinux-files --sweep-mounts          vyčisti mrtvé montáže a zbytkové "
+"súbory\n"
+"  uflinux-files --connect-at-login      montuj spoločné súbory označené "
+"connect pri prihlásení\n"
+"  uflinux-files --desktop-icons         nakreslí plochu, ak ju nekreslí "
+"shell\n"
 "  uflinux-files --version\n"
 "\n"
 "Možnosti pre --sweep-mounts:\n"
-"  --idle-after SECONDS   tiež odpoj spoločné súbory, ktoré sa nepoužívajú aspoň tak dlho\n"
+"  --idle-after SECONDS   tiež odpoj spoločné súbory, ktoré sa nepoužívajú "
+"aspoň tak dlho\n"
 "  --json                 nahláš, čo bolo urobené, ako jeden objekt JSON\n"
 "\n"
 "Možnosti pre --connect-at-login:\n"
-"  --json                 nahláš, čo sa pokusilo urobiť, ako jeden objekt JSON\n"
+"  --json                 nahláš, čo sa pokusilo urobiť, ako jeden objekt "
+"JSON\n"
 "\n"
 "Ďalšie možnosti:\n"
-"  --new-window           otvori nové okno namiesto zamerania na otvorené okno\n"
+"  --new-window           otvori nové okno namiesto zamerania na otvorené "
+"okno\n"
 "  -h, --help             zobraz tento text\n"
 "  --version              vytlač versiu\n"
 
@@ -104,8 +122,7 @@ msgstr "{share} potrebuje heslo, ktoré nikdy nebolo zapamätané."
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
-"{share} potrebuje autentifikáciu na ploche. Znova pripojte sa z sieťe."
+msgstr "{share} potrebuje autentifikáciu na ploche. Znova pripojte sa z sieťe."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
@@ -144,6 +161,33 @@ msgstr "Nepodporovaná metóda autentifikácie."
 msgid "{share} is connected."
 msgstr "{share} je pripojený."
 
+msgid "Applications could not be loaded"
+msgstr "Aplikácie sa nepodarilo načítať"
+
+msgid "Application unavailable"
+msgstr "Aplikácia nie je k dispozícii"
+
+msgid "UFlinux Store is unavailable"
+msgstr "Obchod UFlinux nie je k dispozícii"
+
+msgid "Open"
+msgstr "Otvoriť"
+
+msgid "Show in UFlinux Store"
+msgstr "Zobraziť v Obchode UFlinux"
+
+msgid "The file clipboard is not valid text."
+msgstr "Obsah schránky nie je platný text."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Schránka obsahuje neznámu operáciu so súbormi."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Vložiť sa dajú len lokálne súbory a montované spoločné priestory"
+
+msgid "The file clipboard is too large"
+msgstr "Schránka so súbormi je príliš veľká"
+
 msgid "Could not read clipboard files."
 msgstr "Nemožno čítať súbory klienta."
 
@@ -152,6 +196,10 @@ msgstr "Nie je možné spustiť čítací program."
 
 msgid "Read-only"
 msgstr "Iba na čítanie"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "voľných {free} z {total}"
 
 msgid "Format…"
 msgstr "Formátovať…"
@@ -182,9 +230,59 @@ msgstr "Prepojiť"
 msgid "Forget"
 msgstr "Zabudnúť"
 
+msgid "Already up to date"
+msgstr "Už je aktuálny"
+
+msgid "Replace this folder?"
+msgstr "Nahradiť tento priečinok?"
+
+msgid "Replace this file?"
+msgstr "Nahradiť tento súbor?"
+
+msgid "Replace it with:"
+msgstr "Nahradiť tým:"
+
+msgid "The one already there:"
+msgstr "Ten, ktorý tam už je:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Použiť na zvyšných {count} konfliktov"
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
+msgid "Skip"
+msgstr "Preskočiť"
+
+msgid "_Rename"
+msgstr "_Premenovať"
+
+msgid "_Replace"
+msgstr "_Nahradiť"
+
+msgid "Overwrite if _newer"
+msgstr "Prepísať, ak je _novšia"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Nahradiť súbor v súbore len ak je ten, ktorý si kopírujete, novší."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Priečinok s položkami: {items}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "Priečinok"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, upravené {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{kind} s názvom „{name}“ sa už nachádza v {place}."
 
 msgid "Server type"
 msgstr "Typ servera"
@@ -198,9 +296,6 @@ msgstr "Použiť bezpečné pripojenie"
 
 msgid "Remember this password"
 msgstr "Zapamätať si tento heslo"
-
-msgid "Cancel"
-msgstr "Zrušiť"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -219,9 +314,54 @@ msgstr "Pripája sa…"
 msgid "The connection worker stopped. Try again."
 msgstr "Práca s pripojením prestala. Skúste to znova."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: pripojenie sa nedá spustiť"
+
+msgid "Templates is disabled"
+msgstr "Šablóny sú zakázané"
+
+msgid "The template is no longer available"
+msgstr "Šablóna už nie je dostupná"
+
+msgid "No free name for this template"
+msgstr "Pre túto šablónu nie je voľný názov"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Formát"
+
+msgid "Archive name"
+msgstr "Názov archívu"
+
+msgid "Enter a filename."
+msgstr "Zadajte názov súboru."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Pre vytváranie RAR archívov je potrebný príkaz rar."
+
+msgid "An item with this name already exists."
+msgstr "Prvok s týmto názvom už existuje."
+
+msgid "Compress"
+msgstr "Komprimovať"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "Vytváranie zrušené."
+
+msgid "The selected items must share a folder"
+msgstr "Vybrané položky musia byť v jednom priečinku"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Na vytvorenie tohto archívu je potrebný nástroj {tool}."
+
+msgid "Show in Files"
+msgstr "Zobraziť v aplikácii Súbory"
+
+msgid "Move to Trash"
+msgstr "Presunúť do koša"
 
 msgid "Unmount"
 msgstr "Odpojí"
@@ -233,11 +373,24 @@ msgstr "Vysunie"
 msgid "Properties"
 msgstr "Vlastnosti"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "Zväzok {size}"
+
+msgid "DVD Drive"
+msgstr "Jednotka DVD"
+
+msgid "No readable disc"
+msgstr "Žiadny čitateľný disk"
+
 msgid "Could not open GNOME Disks."
 msgstr "Nemožno otvoriť GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Disk sa zmenil alebo už nie je dostupný."
+
+msgid "Could not unmount the volume."
+msgstr "Nemožno odmontovať oddiel."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -248,8 +401,28 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Túto jednotku nie je možné vybrať. Odmontujte jej oddiely samostatne."
 
-msgid "Could not unmount the volume."
-msgstr "Nemožno odmontovať oddiel."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: na rozbalenie je potrebný archívny súbor."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: nie je k dispozícii priečinok na rozbalenie."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Rozbaľovanie {label} sa zastavilo."
+
+msgid "Moving to trash"
+msgstr "Presúvanie do koša"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: nie je čo zapísať."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: nepodarilo sa spustiť proces na zápis."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -258,8 +431,128 @@ msgstr "Otvoriť pomocou"
 msgid "No application is registered for this file."
 msgstr "Pre tento súbor nie je zaregistrovaná žiadna aplikácia."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Otvoriť pomocou {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Nedá sa otvoriť pomocou {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Priečinok bez názvu"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: na vloženie je potrebný priečinok na disku."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: nie je súbor na disku."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: priečinok nemožno skopírovať do seba samého."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: už sa nachádza v tomto priečinku."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: priečinok nemožno presunúť do seba samého."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: nemožno použiť ako názov."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: je už aktuálny."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: nebol vložený."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Vkladanie {items} do {place} bolo zrušené."
+
+msgid "Operation cancelled"
+msgstr "Operácia zrušená"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Položku sa nepodarilo presunúť do Trash; zostala na mieste: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Nie je možné spustiť proces pre túto operáciu."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} zastavené"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "Presunuté do koša: {rows}"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "Odstránené: {rows}"
+
 msgid "Nothing to paste."
 msgstr "Nie je čo vložiť."
+
+msgid "Multiple folders"
+msgstr "Viacero priečinkov"
+
+msgid "Missing destination directory"
+msgstr "Chýba cieľový adresár"
+
+msgid "Missing temporary file"
+msgstr "Chýba dočasný súbor"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Presunutý súbor je uložený v {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: zdroj a cieľ sú rovnaké"
+
+msgid "Could not safely back up the existing file"
+msgstr "Nepodarilo sa bezpečne vytvoriť zálohu existujúceho súboru"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "súbor s názvom {name} už existuje."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: nie je súbor na disku."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: nie je priečinok na disku."
+
+msgid "Folder name:"
+msgstr "Názov priečinku:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Nový priečinok"
+
+msgid "New name:"
+msgstr "Nový názov:"
+
+msgid "Rename"
+msgstr "Premenovať"
+
+msgid "Name for the shortcut:"
+msgstr "Názov pre zástupcu:"
+
+msgid "Rename Bookmark"
+msgstr "Premenovať záložku"
 
 msgid "A name is needed."
 msgstr "Je potrebné meno."
@@ -271,15 +564,67 @@ msgstr[0] "(počet 1) {count} položka"
 msgstr[1] "(počet 2, 3, 4) {count} položky"
 msgstr[2] "(počet 0, 5, 6, 7, 8, 9, 10, 11) {count} položky"
 
+msgid "Applications"
+msgstr "Aplikácie"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "Voľných {free} bajtov"
+
+msgid "Move Up"
+msgstr "Posunúť nahor"
+
+msgid "Move Down"
+msgstr "Posunúť nadol"
+
 msgid "Reconnect…"
 msgstr "Znovu pripoj…"
+
+msgid "Do Not Connect at Login"
+msgstr "Nepripájať pri prihlásení"
+
+msgid "Connect at Login"
+msgstr "Pripájať pri prihlásení"
 
 msgid "File name"
 msgstr "Názov súboru"
 
 # Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Otvoriť súbory"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "Vybrať priečinok"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Uložiť súbory"
+
+msgid "UFlinux Files"
+msgstr "Súbory UFlinux"
+
+# Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Zrušiť"
+
+msgid "_Open"
+msgstr "_Otvoriť"
+
+msgid "_Select"
+msgstr "_Vybrať"
+
+msgid "_Save"
+msgstr "_Uložiť"
+
+msgid "Back (Alt+Left)"
+msgstr "Späť (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Dopredu (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Premeniť bočnú lištu (F9)"
 
 msgid "Folder location"
 msgstr "Poloha súborovej štruktúry"
@@ -287,8 +632,57 @@ msgstr "Poloha súborovej štruktúry"
 msgid "Search this folder"
 msgstr "Prehliadniť túto súborovú štruktúru"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Nadradený priečinok (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Hľadať (Ctrl+F)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid View"
+msgstr "Zobraziť ako mriežku"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List View"
+msgstr "Zobraziť ako zoznam"
+
+msgid "Sort by Name"
+msgstr "Zoradiť podľa názvu"
+
+msgid "Sort by Size"
+msgstr "Zoradiť podľa veľkosti"
+
+msgid "Sort by Type"
+msgstr "Zoradiť podľa typu"
+
+msgid "Sort by Date"
+msgstr "Zoradiť podľa dátumu"
+
+msgid "Automatic Preview"
+msgstr "Automatické náhľady"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "Zobraziť skryté súbory"
+
+msgid "Refresh"
+msgstr "Načítať znova"
+
 msgid "View and Sort"
 msgstr "Zobraziť a triediť"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Nový priečinok (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Nadradený priečinok"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Uložiť {count} súbor do aktuálneho priečinka"
+msgstr[1] "Uložiť {count} súbory do aktuálneho priečinka"
+msgstr[2] "Uložiť {count} súborov do aktuálneho priečinka"
 
 msgid "File _name"
 msgstr "_Názov súboru"
@@ -311,11 +705,21 @@ msgstr "Vytvoriť priečinok"
 msgid "Could not create the folder"
 msgstr "Nemožno vytvoriť sloik"
 
+msgid "Replace existing file?"
+msgstr "Nahradiť existujúci súbor?"
+
+msgid "A file with this name already exists."
+msgstr "Súbor s týmto názvom už existuje."
+
 msgid "Replace"
 msgstr "Nahradiť"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Zadajte absolútny cestu alebo miestnu URI súboru"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "Otvoriť priečinok"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Vyberte miestny sloik alebo pripojený disk"
@@ -327,8 +731,65 @@ msgstr "Načítava sa…"
 msgid "Folder unavailable"
 msgstr "Priečinok nie je dostupný"
 
+msgid "No matching files"
+msgstr "Žiadne zodpovedajúce súbory"
+
+msgid "No available items"
+msgstr "Žiadne dostupné prvky"
+
+msgid "No files here"
+msgstr "Nie sú tu žiadne súbory"
+
+msgid "Bookmark This Folder"
+msgstr "Pridať tento priečinok do záložiek"
+
+msgid "Remove Bookmark"
+msgstr "Odstrániť záložku"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "Rozbaliť do priečinka"
+
 msgid "Open in Terminal"
 msgstr "Otvoriť v termináli"
+
+msgid "Empty Trash…"
+msgstr "Prázdny koš…"
+
+msgid "Restore"
+msgstr "Obnoviť"
+
+msgid "Open in New Tab"
+msgstr "Otvoriť na novej karte"
+
+msgid "Open in Other Pane"
+msgstr "Otvoriť v druhom paneli"
+
+msgid "Copy to Other Pane"
+msgstr "Kopírovať do druhého panela"
+
+msgid "Move to Other Pane"
+msgstr "Presunúť do druhého panela"
+
+msgid "More Actions"
+msgstr "Ďalšie akcie"
+
+msgid "(empty file)"
+msgstr "(prázdny súbor)"
+
+msgid "(cannot be shown)"
+msgstr "(nie je možné zobraziť)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Veľkosť"
+
+msgid "Date modified"
+msgstr "Dátum úpravy"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Oprávnenia"
 
 msgid "No visible items"
 msgstr "Žiadne viditeľné prvky"
@@ -337,6 +798,31 @@ msgstr "Žiadne viditeľné prvky"
 msgid "Preview"
 msgstr "Ukážka"
 
+msgid "Next File"
+msgstr "Ďalší súbor"
+
+msgid "Previous File"
+msgstr "Predchádzajúci súbor"
+
+msgid "Open With…"
+msgstr "Otvoriť pomocou…"
+
+msgid "Expand Preview"
+msgstr "Rozbaliť náhľad"
+
+msgid "Close Preview"
+msgstr "Zatvoriť ukážku"
+
+msgid "Select a file to preview"
+msgstr "Vyberte súbor na náhľad"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "Vybraná {count} položka · veľkosť súborov {size}"
+msgstr[1] "Vybrané {count} položky · veľkosť súborov {size}"
+msgstr[2] "Vybraných {count} položiek · veľkosť súborov {size}"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Obsah"
@@ -344,11 +830,25 @@ msgstr "Obsah"
 msgid "Reading…"
 msgstr "Čítanie…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Pôvodná umiestnenie: {path}\n"
+"Vymazané: {date}"
+
 msgid "Play preview"
 msgstr "Prehráť náhľad"
 
 msgid "This media cannot be played here."
 msgstr "Tento médiu sa tu nedá prehrávať."
+
+msgid "Size unknown"
+msgstr "Veľkosť je neznáma"
+
+msgid "Link Target"
+msgstr "Cieľ odkazu"
 
 msgid "Copy Location"
 msgstr "Kopírovať miesto"
@@ -357,15 +857,23 @@ msgstr "Kopírovať miesto"
 msgid "Open Parent Folder"
 msgstr "Otvoriť na_dradený priečinok"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Oprávnenia"
-
 msgid "Nothing could be read"
 msgstr "Nebolo možné nič prečítať"
 
+msgid "The search answer is not one this program can read."
+msgstr "Odpoveď z vyhľadávania nie je v tvare, ktorý môže tento program čítať."
+
 msgid "Search files and apps"
 msgstr "Vyhľadať súbory a aplikácie"
+
+msgid "Folder and Subfolders"
+msgstr "Priečinok a podpriečinky"
+
+msgid "Home"
+msgstr "Domov"
+
+msgid "Everywhere"
+msgstr "Všade"
 
 msgid "Where to look"
 msgstr "Kde hľadať"
@@ -383,8 +891,31 @@ msgstr "Hľadá sa…"
 msgid "That search is too long to send."
 msgstr "Toto vyhľadávanie je príliš dlhé na odošetrenie."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Indexuje sa {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Indexuje sa {what} — dokončené: {done} z {total}"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Zobrazuje sa {shown} z {total} zhôd"
+
 msgid "No matches"
 msgstr "Žiadne zhody"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "(počet 1) {count} položka"
+msgstr[1] "(počet 2, 3, 4) {count} položky"
+msgstr[2] "(počet 0, 5, 6, 7, 8, 9, 10, 11) {count} položky"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Vyhľadávanie nie je dostupné: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -450,6 +981,10 @@ msgstr "Rýchlosť prenosu"
 msgid "Measuring speed…"
 msgstr "Meraná rýchlosť…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} z {from} do {to}"
+
 msgid "100% complete"
 msgstr "100% ckompletný"
 
@@ -489,6 +1024,31 @@ msgstr "Pauzované · {written} napísané"
 msgid "{written} so far"
 msgstr "{written} dosiaľ"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "približne {count} sekúnd"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "(počet 1) {count} položka"
+msgstr[1] "(počet 2, 3, 4) {count} položky"
+msgstr[2] "(počet 0, 5, 6, 7, 8, 9, 10, 11) {count} položky"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "približne {count} hodina"
+msgstr[1] "približne {count} hodiny"
+msgstr[2] "približne {count} hodín"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "približne {count} deň"
+msgstr[1] "približne {count} dni"
+msgstr[2] "približne {count} dní"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Operácie so súbormi"
@@ -499,15 +1059,75 @@ msgstr "Pauza všetko"
 msgid "Cancel All"
 msgstr "Zrušiť všetko"
 
+msgid "In progress"
+msgstr "Prebieha"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Operácie so súbormi ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Obnoviť všetko"
+
 msgid "Show transfer details"
 msgstr "Zobraziť podrobnosti prenosu"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Obnovené z koša: {rows}"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Presunuté späť: {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Odstránené: {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Skontrolujte {folder}, či tam nie sú neobnovené súbory."
 
 msgid "Undoing stopped"
 msgstr "Odvrátené zastavené"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "nahradil sa {name}, ktorého pôvodný obsah sa stratil."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "nahradil sa {name}, ktorý sa nepodarilo zachovať."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"Nepodarilo sa obnoviť {name} ({error}). Pôvodný súbor je uložený v {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "Označená {count} položka z {shown}"
+msgstr[1] "Označené {count} položky z {shown}"
+msgstr[2] "Označených {count} položiek z {shown}"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Prázdny priečinok"
+
+msgid "No matches. Clear the search to show all items."
+msgstr ""
+"Žiadne zistenia. Vymažte vyhľadávanie, aby sa zobrazili všetky položky."
+
+msgid "Clear Search"
+msgstr "Vymazať hľadanie"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Nemožno načítať túto lokalitu. Stlačte F5, aby ste to znova pokusili."
+
+msgid "Retry"
+msgstr "Skúsiť znova"
 
 msgid "Columns"
 msgstr "Slúčky"
@@ -515,15 +1135,20 @@ msgstr "Slúčky"
 msgid "Restore Selected"
 msgstr "Obnoviť vybrané"
 
-msgid "Empty Trash…"
-msgstr "Prázdny koš…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Hlavná ponuka"
 
 msgid "Could not start loading this collection."
 msgstr "Nemožno začať načítať túto kolekciu."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: nepodarilo sa spustiť čítačku."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: zmeny sa tu zobrazia až po znovu načítaní tohto priečinka."
 
 msgid "Trash is empty"
 msgstr "Koš je prázdny"
@@ -538,14 +1163,19 @@ msgstr "Ešte nič nebol označené hviezdičkou"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} nedostupné"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Nemožno načítať túto lokalitu. Stlačte F5, aby ste to znova pokusili."
+msgid "Enter Administrator Mode"
+msgstr "Vstúpiť do režimu správcu"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Obnoviť tento prvok z koša pred jeho otvorením."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Premeniť bočnú lištu (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Nedá sa otvoriť {name}: {error}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Dismiss"
+msgstr "Zamietnuť"
 
 msgid "Show All Tabs"
 msgstr "Zobraziť všetky kartičky"
@@ -574,9 +1204,12 @@ msgstr "Adresa"
 msgid "Filter names in this folder"
 msgstr "Filtrovať názvy v tejto sloite"
 
-msgid "No matches. Clear the search to show all items."
-msgstr ""
-"Žiadne zistenia. Vymažte vyhľadávanie, aby sa zobrazili všetky položky."
+msgid "New Tab"
+msgstr "Nová karta"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Split View"
+msgstr "Rozdelené zobrazenie"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -589,33 +1222,22 @@ msgstr "Vrátiť späť"
 msgid "Sidebar"
 msgstr "Postranný panel"
 
-msgid "Automatic Preview"
-msgstr "Automatické náhľady"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "Nový priečinok"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "Zobrazí skryté súbory"
 
-msgid "Picture previews"
-msgstr "Náhľady obrázkov"
+msgid "Show file extensions"
+msgstr "Zobrazovať prípony súborov"
+
+msgid "File previews"
+msgstr "Náhľady súborov"
 
 msgid "New window"
 msgstr "Nové okno"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Veľkosť"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Typ"
-
-msgid "Date modified"
-msgstr "Dátum úpravy"
 
 msgid "Reverse order"
 msgstr "Zopakovaný poradie"
@@ -627,8 +1249,9 @@ msgstr "Zobrazenie"
 msgid "Sort By"
 msgstr "Triedenie podľa"
 
-msgid "This volume cannot be opened."
-msgstr "Toto súborové jednotky sa nedá otvoriť."
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Nedá sa otvoriť sieťové pripojenie: {error}"
 
 msgid "Drive ejected."
 msgstr "Disk vyjazdený."
@@ -636,17 +1259,11 @@ msgstr "Disk vyjazdený."
 msgid "Drive operation failed."
 msgstr "Neúspešné spustenie operácie disku."
 
-msgid "The mount point is in use."
-msgstr "Bod montáže je v užívaní."
-
 msgid "Volume mounted"
 msgstr "Súborová jednotka namontovaná"
 
 msgid "Volume safe to remove"
 msgstr "Hlasitosť bezpečne odstrátiť"
-
-msgid "Could not change the volume mount"
-msgstr "Nemožno zmeniť hlasitosť montovanie"
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Odpojte starý spoločný priestor pred opätovným pripojením."
@@ -654,11 +1271,11 @@ msgstr "Odpojte starý spoločný priestor pred opätovným pripojením."
 msgid "Could not save the login preference. Try again shortly."
 msgstr "Nemožno uložiť preferenciu pri prihlásení. Znova to skúste čoskoro."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Môžu sa odstrániť len lokálne súbory a montované spoločné priestory."
+msgid "Could not create link."
+msgstr "Odkaz sa nepodarilo vytvoriť."
 
-msgid "Could not read the dropped files."
-msgstr "Presunuté súbory sa nepodarilo prečítať."
+msgid "Restoring from Trash"
+msgstr "Obnovovanie z Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -667,6 +1284,12 @@ msgstr "Odstránená záložka pre {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Pridaná záložka pre {name}"
+
+msgid "Bookmark renamed"
+msgstr "Názov záložky bol zmenený"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Táto záložka už nie je v postrannom paneli"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -681,8 +1304,9 @@ msgstr "Tieto položky sa nemôžu vytiahnuť z Koše."
 msgid "Delete Permanently"
 msgstr "Trvale vymazať"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Pre vytváranie RAR archívov je potrebný príkaz rar."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Súbory sa nepodarilo skopírovať: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Táto súborová štruktúra nie je dostupná."
@@ -693,15 +1317,175 @@ msgstr "Nemožno otvoriť terminál."
 msgid "Send via Bluetooth…"
 msgstr "Odoslať cez Bluetooth…"
 
+msgid "New Document"
+msgstr "Nový dokument"
+
 msgid "Parent folders"
 msgstr "Nadriadené súbory"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Dismiss"
-msgstr "Zamietnuť"
+msgid "Administrator Mode"
+msgstr "Režim správcu"
+
+msgid "Exit"
+msgstr "Ukončiť"
+
+msgid "Exit Administrator Mode"
+msgstr "Ukončiť režim správcu"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Overenie správcu bolo zrušené alebo zlyhalo."
+
+msgid "Absolute path"
+msgstr "Absolútna cesta"
+
+msgid "Reload"
+msgstr "Znova načítať"
+
+msgid "New File"
+msgstr "Nový súbor"
+
+msgid "Copy To…"
+msgstr "Kopírovať do…"
+
+msgid "Move To…"
+msgstr "Presunúť do…"
+
+msgid "Save"
+msgstr "Uložiť"
+
+msgid "Save or cancel the current edit first."
+msgstr "Najskôr úpravy uložte alebo zrušte."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Režim správcu podporuje iba miestne priečinky."
+
+msgid "Working…"
+msgstr "Pracujem…"
+
+msgid "Could not complete the operation"
+msgstr "Operáciu sa nepodarilo dokončiť"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr ""
+"Spojenie so správcom sa ukončilo. Ukončite režim správcu a skúste to znova."
+
+msgid "Select a file or folder first."
+msgstr "Najskôr vyberte súbor alebo priečinok."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Natrvalo odstrániť {path} a celý obsah?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Zadajte celú cieľovú cestu vrátane nového názvu."
+
+msgid "Invalid name or path"
+msgstr "Neplatný názov alebo cesta"
+
+msgid "This folder is read-only."
+msgstr "Tento priečinok je len na čítanie."
+
+msgid "Open Desktop in Files"
+msgstr "Otvoriť pracovnú plochu v Súboroch"
+
+msgid "Change Wallpaper"
+msgstr "Zmeniť tapetu"
+
+msgid "Display Settings"
+msgstr "Nastavenia displeja"
+
+msgid "Delete"
+msgstr "Odstrániť"
+
+msgid "Copy"
+msgstr "Kopírovať"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Môžu sa odstrániť len lokálne súbory a montované spoločné priestory."
+
+msgid "Could not read the dropped files."
+msgstr "Presunuté súbory sa nepodarilo prečítať."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Priečinok sa nedá presunúť do seba samého."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Cieľ odkazu je nedostupný alebo neplatný."
+
+msgid "New Shortcut"
+msgstr "Nový odkaz"
+
+msgid "File, folder or web address"
+msgstr "Súbor, priečinok alebo webová adresa"
+
+msgid "Destination folder"
+msgstr "Cieľový priečinok"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Priečinok pracovnej plochy nie je dostupný."
+
+msgid "New Shortcut…"
+msgstr "Nový odkaz…"
+
+msgid "Paste as Link"
+msgstr "Vložiť ako odkaz"
+
+msgid "Open Target Location"
+msgstr "Otvoriť umiestnenie cieľa"
+
+msgid "Create Symbolic Link"
+msgstr "Vytvoriť symbolický odkaz"
+
+msgid "Create Desktop Shortcut"
+msgstr "Vytvoriť odkaz na ploche"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Nový okénok (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Spárovaná karta"
+
+msgid "Tabs and panes"
+msgstr "Karty a panely"
+
+msgid "Next tab"
+msgstr "Ďalšia karta"
+
+msgid "Previous tab"
+msgstr "Predchádzajúca karta"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid"
+msgstr "Mriežka"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List"
+msgstr "Zoznam"
+
+msgid "Restore Closed Tab"
+msgstr "Obnoviť zatvorenú kartu"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Presunúť kartu do nového okna"
+
+msgid "Close Other Tabs"
+msgstr "Zavrieť ostatné karty"
+
+msgid "Close Tab"
+msgstr "Zavrieť kartu"
+
+msgid "Icon size"
+msgstr "Veľkosť ikon"
+
+msgid "Zoom out"
+msgstr "Oddialiť"
+
+msgid "Zoom in"
+msgstr "Priblížiť"
+
+msgid "Reset zoom"
+msgstr "Obnoviť pôvodnú veľkosť"
 
 msgid "File Manager"
 msgstr "Správca súborov"
@@ -731,11 +1515,8 @@ msgstr "Odpojte riadené sieťové dáta"
 msgid "Disconnect a managed network share."
 msgstr "Odpojte riadené sieťové dáta."
 
-msgid "Mount a local volume"
-msgstr "Nainštalujte lokálny objem"
-
-msgid "Mount a local volume."
-msgstr "Nainštalujte lokálny objem."
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Na správu chránených súborov na tejto karte overte svoju totožnosť."
 
 msgid "Safely unmount a local volume"
 msgstr "Bezpečne odinštalujte lokálny objem"
@@ -743,210 +1524,20 @@ msgstr "Bezpečne odinštalujte lokálny objem"
 msgid "Safely unmount a local volume."
 msgstr "Bezpečne odinštalujte lokálny objem."
 
-msgid "{size} Volume"
-msgstr "Zväzok {size}"
+#~ msgid "Picture previews"
+#~ msgstr "Náhľady obrázkov"
 
-msgid "Enter Administrator Mode"
-msgstr "Vstúpiť do režimu správcu"
+#~ msgid "This volume cannot be opened."
+#~ msgstr "Toto súborové jednotky sa nedá otvoriť."
 
-msgid "Administrator Mode"
-msgstr "Režim správcu"
+#~ msgid "The mount point is in use."
+#~ msgstr "Bod montáže je v užívaní."
 
-msgid "Exit"
-msgstr "Ukončiť"
+#~ msgid "Could not change the volume mount"
+#~ msgstr "Nemožno zmeniť hlasitosť montovanie"
 
-msgid "Exit Administrator Mode"
-msgstr "Ukončiť režim správcu"
+#~ msgid "Mount a local volume"
+#~ msgstr "Nainštalujte lokálny objem"
 
-msgid "Administrator authentication was cancelled or failed."
-msgstr "Overenie správcu bolo zrušené alebo zlyhalo."
-
-msgid "Absolute path"
-msgstr "Absolútna cesta"
-
-msgid "Parent Folder"
-msgstr "Nadradený priečinok"
-
-msgid "Reload"
-msgstr "Znova načítať"
-
-msgid "New File"
-msgstr "Nový súbor"
-
-msgid "Copy To…"
-msgstr "Kopírovať do…"
-
-msgid "Move To…"
-msgstr "Presunúť do…"
-
-msgid "Rename"
-msgstr "Premenovať"
-
-msgid "Save"
-msgstr "Uložiť"
-
-msgid "Save or cancel the current edit first."
-msgstr "Najskôr úpravy uložte alebo zrušte."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Režim správcu podporuje iba miestne priečinky."
-
-msgid "Working…"
-msgstr "Pracujem…"
-
-msgid "Could not complete the operation"
-msgstr "Operáciu sa nepodarilo dokončiť"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr ""
-"Spojenie so správcom sa ukončilo. Ukončite režim správcu a skúste to znova."
-
-msgid "Select a file or folder first."
-msgstr "Najskôr vyberte súbor alebo priečinok."
-
-msgid "Permanently delete {path} and all its contents?"
-msgstr "Natrvalo odstrániť {path} a celý obsah?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Zadajte celú cieľovú cestu vrátane nového názvu."
-
-msgid "Invalid name or path"
-msgstr "Neplatný názov alebo cesta"
-
-msgid "Paired tab"
-msgstr "Spárovaná karta"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Na správu chránených súborov na tejto karte overte svoju totožnosť."
-
-msgid "Link Target"
-msgstr "Cieľ odkazu"
-
-msgid "The link target is unavailable or invalid."
-msgstr "Cieľ odkazu je nedostupný alebo neplatný."
-
-msgid "Could not create link."
-msgstr "Odkaz sa nepodarilo vytvoriť."
-
-msgid "New Shortcut"
-msgstr "Nový odkaz"
-
-msgid "File, folder or web address"
-msgstr "Súbor, priečinok alebo webová adresa"
-
-msgid "Destination folder"
-msgstr "Cieľový priečinok"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Priečinok pracovnej plochy nie je dostupný."
-
-msgid "Paste as Link"
-msgstr "Vložiť ako odkaz"
-
-msgid "Open Target Location"
-msgstr "Otvoriť umiestnenie cieľa"
-
-msgid "Create Symbolic Link"
-msgstr "Vytvoriť symbolický odkaz"
-
-msgid "Create Desktop Shortcut"
-msgstr "Vytvoriť odkaz na ploche"
-
-msgid "New Shortcut…"
-msgstr "Nový odkaz…"
-
-msgid "Show file extensions"
-msgstr "Zobrazovať prípony súborov"
-
-msgid "File previews"
-msgstr "Náhľady súborov"
-
-msgid "Icon size"
-msgstr "Veľkosť ikon"
-
-msgid "Zoom out"
-msgstr "Oddialiť"
-
-msgid "Zoom in"
-msgstr "Priblížiť"
-
-msgid "Reset zoom"
-msgstr "Obnoviť pôvodnú veľkosť"
-
-msgid "Open"
-msgstr "Otvoriť"
-
-msgid "Open With…"
-msgstr "Otvoriť pomocou…"
-
-msgid "Close Preview"
-msgstr "Zatvoriť ukážku"
-
-msgid "(empty file)"
-msgstr "(prázdny súbor)"
-
-msgid "(cannot be shown)"
-msgstr "(nie je možné zobraziť)"
-
-msgid "Next File"
-msgstr "Ďalší súbor"
-
-msgid "Previous File"
-msgstr "Predchádzajúci súbor"
-
-msgid "Expand Preview"
-msgstr "Rozbaliť náhľad"
-
-msgid "Select a file to preview"
-msgstr "Vyberte súbor na náhľad"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Pôvodná umiestnenie: {path}\n"
-"Vymazané: {date}"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "Vybraná {count} položka · veľkosť súborov {size}"
-msgstr[1] "Vybrané {count} položky · veľkosť súborov {size}"
-msgstr[2] "Vybraných {count} položiek · veľkosť súborov {size}"
-
-msgid "Applications could not be loaded"
-msgstr "Aplikácie sa nepodarilo načítať"
-
-msgid "Show in Files"
-msgstr "Zobraziť v aplikácii Súbory"
-
-msgid "Applications"
-msgstr "Aplikácie"
-
-msgid "Display Settings"
-msgstr "Nastavenia displeja"
-
-msgid "Application unavailable"
-msgstr "Aplikácia nie je k dispozícii"
-
-msgid "UFlinux Store is unavailable"
-msgstr "Obchod UFlinux nie je k dispozícii"
-
-msgid "Show in UFlinux Store"
-msgstr "Zobraziť v Obchode UFlinux"
-
-msgid "Move to Trash"
-msgstr "Presunúť do koša"
-
-msgid "This folder is read-only."
-msgstr "Tento priečinok je len na čítanie."
-
-msgid "Open Desktop in Files"
-msgstr "Otvoriť pracovnú plochu v Súboroch"
-
-msgid "Change Wallpaper"
-msgstr "Zmeniť tapetu"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Priečinok sa nedá presunúť do seba samého."
+#~ msgid "Mount a local volume."
+#~ msgstr "Nainštalujte lokálny objem."

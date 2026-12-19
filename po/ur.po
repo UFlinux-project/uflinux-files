@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after کو سیکنڈ کی تعداد درکار ہے"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} عدد نہیں ہے"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "نامعلوم اختیار {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,18 +51,25 @@ msgstr ""
 "uflinux-files — فائلیں، آرکائیوز اور نیٹ ورک شیئرز براؤز کریں\n"
 "\n"
 "استعمال:\n"
-"  uflinux-files [PATH|URL ...]          ایک ونڈو کھولیں، ہر مقام کے لیے ایک ٹیب\n"
-"  uflinux-files --sweep-mounts          غیر فعال ماؤنٹس اور باقی رہ جانے والی فائلیں صاف کریں\n"
-"  uflinux-files --connect-at-login      لاگ ان کے وقت \"connect\" کے نشان والے شیئرز ماؤنٹ کریں\n"
-"  uflinux-files --desktop-icons         ڈیسک ٹاپ کھینچو، اگر کوئی شیل اسے نہیں کھینچ رہا\n"
+"  uflinux-files [PATH|URL ...]          ایک ونڈو کھولیں، ہر مقام کے لیے ایک "
+"ٹیب\n"
+"  uflinux-files --sweep-mounts          غیر فعال ماؤنٹس اور باقی رہ جانے "
+"والی فائلیں صاف کریں\n"
+"  uflinux-files --connect-at-login      لاگ ان کے وقت \"connect\" کے نشان "
+"والے شیئرز ماؤنٹ کریں\n"
+"  uflinux-files --desktop-icons         ڈیسک ٹاپ کھینچو، اگر کوئی شیل اسے "
+"نہیں کھینچ رہا\n"
 "  uflinux-files --version\n"
 "\n"
 "--sweep-mounts کے لیے اختیارات:\n"
-"  --idle-after SECONDS   نیز کم از کم اتنی مدت تک غیر استعمال شدہ شیئرز کو الگ کر دو\n"
-"  --json                 جو کچھ کیا گیا اسے ایک JSON آبجیکٹ کے طور پر رپورٹ کرو\n"
+"  --idle-after SECONDS   نیز کم از کم اتنی مدت تک غیر استعمال شدہ شیئرز کو "
+"الگ کر دو\n"
+"  --json                 جو کچھ کیا گیا اسے ایک JSON آبجیکٹ کے طور پر رپورٹ "
+"کرو\n"
 "\n"
 "--connect-at-login کے لیے اختیارات:\n"
-"  --json                 جو کوشش کی گئی اسے ایک JSON آبجیکٹ کے طور پر رپورٹ کریں\n"
+"  --json                 جو کوشش کی گئی اسے ایک JSON آبجیکٹ کے طور پر رپورٹ "
+"کریں\n"
 "\n"
 "دیگر اختیارات:\n"
 "  --new-window           کھلی ونڈو پر فوکس کرنے کے بجائے نئی ونڈو کھولیں\n"
@@ -119,8 +137,7 @@ msgstr "{share} اب فہرست میں نہیں ہے۔"
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
-"سرور فولڈر پڑھا نہیں جا سکتا۔ ایڈریس، لاگ ان اور اجازتوں کی جانچ کریں۔"
+msgstr "سرور فولڈر پڑھا نہیں جا سکتا۔ ایڈریس، لاگ ان اور اجازتوں کی جانچ کریں۔"
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
@@ -143,6 +160,33 @@ msgstr "غیر معاون توثیقی طریقہ۔"
 msgid "{share} is connected."
 msgstr "{share} منسلک ہے۔"
 
+msgid "Applications could not be loaded"
+msgstr "ایپلیکیشنز لوڈ نہیں ہو سکیں"
+
+msgid "Application unavailable"
+msgstr "ایپلیکیشن دستیاب نہیں"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store دستیاب نہیں"
+
+msgid "Open"
+msgstr "کھولیں"
+
+msgid "Show in UFlinux Store"
+msgstr "UFlinux Store میں دکھائیں"
+
+msgid "The file clipboard is not valid text."
+msgstr "فائل کلپ بورڈ میں درست متن نہیں ہے۔"
+
+msgid "The clipboard has an unknown file operation."
+msgstr "کلپ بورڈ میں ایک نامعلوم فائل آپریشن ہے۔"
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "صرف مقامی فائلیں اور منسلک شیئرز ہی پیسٹ کیے جا سکتے ہیں"
+
+msgid "The file clipboard is too large"
+msgstr "فائل کلپ بورڈ بہت بڑا ہے"
+
 msgid "Could not read clipboard files."
 msgstr "کلپ بورڈ فائلیں پڑھی نہیں جا سکیں۔"
 
@@ -151,6 +195,10 @@ msgstr "ریڈر شروع نہیں کیا جا سکتا۔"
 
 msgid "Read-only"
 msgstr "صرف پڑھنے کے قابل"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{total} میں سے {free} خالی"
 
 msgid "Format…"
 msgstr "فارمیٹ…"
@@ -179,11 +227,60 @@ msgstr "دوبارہ جڑیں"
 msgid "Forget"
 msgstr "بھول جائیں"
 
+msgid "Already up to date"
+msgstr "پہلے سے تازہ ترین ہے"
+
+msgid "Replace this folder?"
+msgstr "یہ فولڈر تبدیل کریں؟"
+
+msgid "Replace this file?"
+msgstr "یہ فائل تبدیل کریں؟"
+
+msgid "Replace it with:"
+msgstr "اس سے بدلیں:"
+
+msgid "The one already there:"
+msgstr "جو پہلے سے وہاں ہے:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "باقی {count} تصادمات پر لاگو کریں"
+
+msgid "Cancel"
+msgstr "منسوخ کریں"
+
+msgid "Skip"
+msgstr "چھوڑیں"
+
+msgid "_Rename"
+msgstr "_نام بدلیں"
+
+msgid "_Replace"
+msgstr "_بدل دیں"
+
+msgid "Overwrite if _newer"
+msgstr "نیا ہو تو _بدل دیں"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
-"فولڈر میں موجود فائل کو صرف اسی صورت میں تبدیل کریں جب آپ جس فائل کو کاپی کر"
-" رہے ہیں وہ نئی ہو۔"
+"فولڈر میں موجود فائل کو صرف اسی صورت میں تبدیل کریں جب آپ جس فائل کو کاپی کر "
+"رہے ہیں وہ نئی ہو۔"
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "{items} پر مشتمل فولڈر"
+
+msgid "A folder"
+msgstr "ایک فولڈر"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}، {when} میں ترمیم شدہ"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{place} میں “{name}” نامی {kind} پہلے سے موجود ہے۔"
 
 msgid "Server type"
 msgstr "سرور کی قسم"
@@ -196,9 +293,6 @@ msgstr "محفوظ کنکشن استعمال کریں"
 
 msgid "Remember this password"
 msgstr "یہ پاس ورڈ یاد رکھیں"
-
-msgid "Cancel"
-msgstr "منسوخ کریں"
 
 msgid "Connect"
 msgstr "جڑیں"
@@ -216,8 +310,52 @@ msgstr "جڑ رہا ہے…"
 msgid "The connection worker stopped. Try again."
 msgstr "کنکشن ورکر رک گیا۔ دوبارہ کوشش کریں۔"
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: ماؤنٹ شروع نہیں ہو سکا"
+
+msgid "Templates is disabled"
+msgstr "سانچے غیر فعال ہیں"
+
+msgid "The template is no longer available"
+msgstr "سانچہ اب دستیاب نہیں ہے"
+
+msgid "No free name for this template"
+msgstr "اس سانچے کے لیے کوئی خالی نام موجود نہیں"
+
 msgid "Format"
 msgstr "فارمیٹ"
+
+msgid "Archive name"
+msgstr "آرکائیو کا نام"
+
+msgid "Enter a filename."
+msgstr "فائل کا نام درج کریں۔"
+
+msgid "The rar command is required to create RAR archives."
+msgstr "RAR آرکائیوز بنانے کے لیے rar کمانڈ درکار ہے۔"
+
+msgid "An item with this name already exists."
+msgstr "اس نام کی شے پہلے سے موجود ہے۔"
+
+msgid "Compress"
+msgstr "دَبائیں"
+
+msgid "Creation cancelled."
+msgstr "بنانا منسوخ ہوا."
+
+msgid "The selected items must share a folder"
+msgstr "منتخب شدہ آئٹمز کا ایک ہی فولڈر میں ہونا ضروری ہے"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "یہ آرکائیو بنانے کے لیے {tool} درکار ہے۔"
+
+msgid "Show in Files"
+msgstr "فائلز میں دکھائیں"
+
+msgid "Move to Trash"
+msgstr "ٹریش میں منتقل کریں"
 
 msgid "Unmount"
 msgstr "ان ماؤنٹ کریں"
@@ -228,11 +366,24 @@ msgstr "ایجیکٹ کریں"
 msgid "Properties"
 msgstr "خصوصیات"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} والیوم"
+
+msgid "DVD Drive"
+msgstr "DVD ڈرائیو"
+
+msgid "No readable disc"
+msgstr "کوئی پڑھنے کے قابل ڈسک نہیں"
+
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks کھولنا ممکن نہیں ہوا۔"
 
 msgid "The drive changed or is no longer available."
 msgstr "ڈرائیو تبدیل ہو گئی ہے یا اب دستیاب نہیں ہے۔"
+
+msgid "Could not unmount the volume."
+msgstr "والیوم کو ان ماؤنٹ کرنا ممکن نہیں ہوا۔"
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -242,11 +393,30 @@ msgstr ""
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
-"اس ڈرائیو کو باہر نہیں نکالا جا سکتا۔ اس کے والیومز کو الگ الگ ان ماؤنٹ "
-"کریں۔"
+"اس ڈرائیو کو باہر نہیں نکالا جا سکتا۔ اس کے والیومز کو الگ الگ ان ماؤنٹ کریں۔"
 
-msgid "Could not unmount the volume."
-msgstr "والیوم کو ان ماؤنٹ کرنا ممکن نہیں ہوا۔"
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: نکالنے کے لیے آرکائیو فائل چاہیے۔"
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: نکالنے کے لیے کوئی فولڈر نہیں۔"
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "{label} کو نکالنا روک دیا گیا۔"
+
+msgid "Moving to trash"
+msgstr "ٹریش میں منتقل کیا جا رہا ہے"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: لکھنے کے لیے کچھ نہیں۔"
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: لکھنے کے لیے ورکر شروع نہیں ہو سکا۔"
 
 msgid "Open With"
 msgstr "کھولیں:"
@@ -254,8 +424,127 @@ msgstr "کھولیں:"
 msgid "No application is registered for this file."
 msgstr "اس فائل کے لیے کوئی ایپلیکیشن رجسٹرڈ نہیں ہے۔"
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "{name} سے کھولیں"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "{name} سے نہیں کھولا جا سکا: {error}"
+
+msgid "Untitled folder"
+msgstr "بے نام فولڈر"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: چسپاں کرنے کے لیے ڈسک پر فولڈر چاہیے۔"
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: ڈسک پر کوئی فائل نہیں۔"
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: فولڈر کی نقل اس کے اندر نہیں ہو سکتی۔"
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: پہلے سے اسی فولڈر میں ہے۔"
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: فولڈر کو اس کے اندر منتقل نہیں کیا جا سکتا۔"
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: بطور نام استعمال نہیں ہو سکتا۔"
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: پہلے سے تازہ ترین ہے۔"
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: چسپاں نہیں ہوا۔"
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "{items} کو {place} میں چسپاں کرنا منسوخ کر دیا گیا۔"
+
+msgid "Operation cancelled"
+msgstr "عمل منسوخ ہوا"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Trash میں منتقل نہیں ہو سکا؛ آئٹم اپنی جگہ رہا: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "اس عمل کے لیے ورکر شروع نہیں کیا جا سکتا۔"
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} رک گیا"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} Trash میں منتقل ہو گئے"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} حذف ہو گئے"
+
 msgid "Nothing to paste."
 msgstr "پیسٹ کرنے کے لیے کچھ نہیں ہے۔"
+
+msgid "Multiple folders"
+msgstr "کئی فولڈر"
+
+msgid "Missing destination directory"
+msgstr "منزل فولڈر موجود نہیں"
+
+msgid "Missing temporary file"
+msgstr "عارضی فائل موجود نہیں"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}۔ منتقل شدہ فائل {place} میں محفوظ ہوئی"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: ماخذ اور منزل ایک ہی ہیں"
+
+msgid "Could not safely back up the existing file"
+msgstr "موجودہ فائل کا محفوظ بیک اپ نہیں بنایا جا سکا"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "{name} نامی فائل پہلے سے موجود ہے۔"
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: ڈسک پر کوئی فائل نہیں۔"
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: ڈسک پر کوئی فولڈر نہیں۔"
+
+msgid "Folder name:"
+msgstr "فولڈر کا نام:"
+
+msgid "New Folder"
+msgstr "نیا فولڈر"
+
+msgid "New name:"
+msgstr "نیا نام:"
+
+msgid "Rename"
+msgstr "نام تبدیل کریں"
+
+msgid "Name for the shortcut:"
+msgstr "شارٹ کٹ کا نام:"
+
+msgid "Rename Bookmark"
+msgstr "نشانے کا نام تبدیل کریں"
 
 msgid "A name is needed."
 msgstr "ایک نام درکار ہے۔"
@@ -266,14 +555,65 @@ msgid_plural "{count} items"
 msgstr[0] "{count} آئٹم"
 msgstr[1] "{count} آئٹمز"
 
+msgid "Applications"
+msgstr "ایپلیکیشنز"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} بائٹس خالی"
+
+msgid "Move Up"
+msgstr "اوپر لے جائیں"
+
+msgid "Move Down"
+msgstr "نیچے لے جائیں"
+
 msgid "Reconnect…"
 msgstr "دوبارہ جوڑیں…"
+
+msgid "Do Not Connect at Login"
+msgstr "لاگ ان پر منسلک نہ کریں"
+
+msgid "Connect at Login"
+msgstr "لاگ ان پر منسلک کریں"
 
 msgid "File name"
 msgstr "فائل کا نام"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "فائلز کھولیں"
+
+msgid "Select Folder"
+msgstr "فولڈر منتخب کریں"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "فائلز محفوظ کریں"
+
+msgid "UFlinux Files"
+msgstr "UFlinux فائلز"
+
 msgid "_Cancel"
 msgstr "_منسوخ کریں"
+
+msgid "_Open"
+msgstr "_کھولیں"
+
+msgid "_Select"
+msgstr "_منتخب کریں"
+
+msgid "_Save"
+msgstr "_محفوظ کریں"
+
+msgid "Back (Alt+Left)"
+msgstr "واپس (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "آگے (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "سائیڈ بار آن/آف کریں (F9)"
 
 msgid "Folder location"
 msgstr "فولڈر کا مقام"
@@ -281,8 +621,53 @@ msgstr "فولڈر کا مقام"
 msgid "Search this folder"
 msgstr "اس فولڈر میں تلاش کریں"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "بنیادی فولڈر (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "تلاش کریں (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "گرڈ منظر"
+
+msgid "List View"
+msgstr "فہرست منظر"
+
+msgid "Sort by Name"
+msgstr "نام کے لحاظ سے ترتیب"
+
+msgid "Sort by Size"
+msgstr "حجم کے لحاظ سے ترتیب"
+
+msgid "Sort by Type"
+msgstr "قسم کے لحاظ سے ترتیب"
+
+msgid "Sort by Date"
+msgstr "تاریخ کے لحاظ سے ترتیب"
+
+msgid "Automatic Preview"
+msgstr "خودکار پیش نظارہ"
+
+msgid "Show Hidden Files"
+msgstr "چھپی فائلز دکھائیں"
+
+msgid "Refresh"
+msgstr "تازہ کریں"
+
 msgid "View and Sort"
 msgstr "دیکھیں اور ترتیب دیں"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "نیا فولڈر (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "والد فولڈر"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "موجودہ فولڈر میں {count} فائل محفوظ کریں"
+msgstr[1] "موجودہ فولڈر میں {count} فائلیں محفوظ کریں"
 
 msgid "File _name"
 msgstr "فائل _نام"
@@ -305,11 +690,20 @@ msgstr "بنائیں"
 msgid "Could not create the folder"
 msgstr "فولڈر بنانے میں ناکامی"
 
+msgid "Replace existing file?"
+msgstr "موجودہ فائل تبدیل کریں؟"
+
+msgid "A file with this name already exists."
+msgstr "اس نام کی فائل پہلے سے موجود ہے۔"
+
 msgid "Replace"
 msgstr "تبدیل کریں"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "ایک مطلق پاتھ یا مقامی فائل URI درج کریں"
+
+msgid "Open Folder"
+msgstr "فولڈر کھولیں"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "کوئی مقامی فولڈر یا منسلک ڈرائیو منتخب کریں"
@@ -320,8 +714,62 @@ msgstr "لوڈ ہو رہا ہے…"
 msgid "Folder unavailable"
 msgstr "فولڈر دستیاب نہیں"
 
+msgid "No matching files"
+msgstr "کوئی ملتی جلتی فائل نہیں"
+
+msgid "No available items"
+msgstr "کوئی دستیاب اشیاء نہیں"
+
+msgid "No files here"
+msgstr "یہاں کوئی فائل نہیں"
+
+msgid "Bookmark This Folder"
+msgstr "اس فولڈر کو بک مارک کریں"
+
+msgid "Remove Bookmark"
+msgstr "نشانہ ہٹائیں"
+
+msgid "Extract to Folder"
+msgstr "فولڈر میں نکالیں"
+
 msgid "Open in Terminal"
 msgstr "ٹرمینل میں کھولیں"
+
+msgid "Empty Trash…"
+msgstr "ٹریش خالی کریں…"
+
+msgid "Restore"
+msgstr "بحال کریں"
+
+msgid "Open in New Tab"
+msgstr "نئی ٹیب میں کھولیں"
+
+msgid "Open in Other Pane"
+msgstr "دوسرے پین میں کھولیں"
+
+msgid "Copy to Other Pane"
+msgstr "دوسرے پین میں کاپی کریں"
+
+msgid "Move to Other Pane"
+msgstr "دوسرے پین میں منتقل کریں"
+
+msgid "More Actions"
+msgstr "مزید اعمال"
+
+msgid "(empty file)"
+msgstr "(خالی فائل)"
+
+msgid "(cannot be shown)"
+msgstr "(دکھائی نہیں جا سکتی)"
+
+msgid "Size"
+msgstr "سائز"
+
+msgid "Date modified"
+msgstr "ترمیم کی تاریخ"
+
+msgid "Permissions"
+msgstr "اجازتیں"
 
 msgid "No visible items"
 msgstr "کوئی نظر آنے والے اشیاء نہیں"
@@ -329,11 +777,43 @@ msgstr "کوئی نظر آنے والے اشیاء نہیں"
 msgid "Preview"
 msgstr "پیش نظارہ"
 
+msgid "Next File"
+msgstr "اگلی فائل"
+
+msgid "Previous File"
+msgstr "پچھلی فائل"
+
+msgid "Open With…"
+msgstr "کھولیں:…"
+
+msgid "Expand Preview"
+msgstr "پیش منظر بڑا کریں"
+
+msgid "Close Preview"
+msgstr "پیش منظر بند کریں"
+
+msgid "Select a file to preview"
+msgstr "پیش منظر کے لیے فائل منتخب کریں"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} آئٹم منتخب · فائلز میں {size}"
+msgstr[1] "{count} آئٹمز منتخب · فائلز میں {size}"
+
 msgid "Contents"
 msgstr "مندرجات"
 
 msgid "Reading…"
 msgstr "پڑھنا…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"اصل مقام: {path}\n"
+"حذف کی تاریخ: {date}"
 
 msgid "Play preview"
 msgstr "پلے پیشگی نظارہ"
@@ -341,20 +821,35 @@ msgstr "پلے پیشگی نظارہ"
 msgid "This media cannot be played here."
 msgstr "یہ میڈیا یہاں نہیں چلایا جا سکتا۔"
 
+msgid "Size unknown"
+msgstr "سائز نامعلوم"
+
+msgid "Link Target"
+msgstr "لنک ٹارگٹ"
+
 msgid "Copy Location"
 msgstr "مقام کاپی کریں"
 
 msgid "Open Parent Folder"
 msgstr "والد فولڈر کھولیں"
 
-msgid "Permissions"
-msgstr "اجازتیں"
-
 msgid "Nothing could be read"
 msgstr "کچھ بھی نہیں پڑھا جا سکا"
 
+msgid "The search answer is not one this program can read."
+msgstr "یہ پروگرام تلاش کا جواب نہیں پڑھ سکتا۔"
+
 msgid "Search files and apps"
 msgstr "فائلیں اور ایپس تلاش کریں"
+
+msgid "Folder and Subfolders"
+msgstr "فولڈر اور ذیلی فولڈرز"
+
+msgid "Home"
+msgstr "ہوم فولڈر"
+
+msgid "Everywhere"
+msgstr "ہر جگہ"
 
 msgid "Where to look"
 msgstr "کہاں تلاش کریں"
@@ -371,8 +866,30 @@ msgstr "تلاش کر رہا ہے…"
 msgid "That search is too long to send."
 msgstr "وہ تلاش بھیجنے کے لیے بہت طویل ہے۔"
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "{what} کی فہرست بنائی جا رہی ہے — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "{what} کی فہرست بنائی جا رہی ہے — {total} میں سے {done} مکمل"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "{total} میں سے {shown} مطابقتیں دکھائی جا رہی ہیں"
+
 msgid "No matches"
 msgstr "کوئی میچ نہیں"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} آئٹم"
+msgstr[1] "{count} آئٹمز"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "تلاش دستیاب نہیں: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -435,6 +952,10 @@ msgstr "ٹرانسفر کی رفتار"
 msgid "Measuring speed…"
 msgstr "پیمائش کی رفتار…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail}، {from} سے {to} تک"
+
 msgid "100% complete"
 msgstr "100% cمکمل"
 
@@ -472,6 +993,28 @@ msgstr "معطل · {written} لکھا گیا"
 msgid "{written} so far"
 msgstr "{written} اب تک"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "تقریباً {count} سیکنڈ"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} آئٹم"
+msgstr[1] "{count} آئٹمز"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "تقریباً {count} گھنٹہ"
+msgstr[1] "تقریباً {count} گھنٹے"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "تقریباً {count} دن"
+msgstr[1] "تقریباً {count} دن"
+
 msgid "File Operations"
 msgstr "فائل آپریشنز"
 
@@ -481,14 +1024,70 @@ msgstr "سب کو معطل کریں"
 msgid "Cancel All"
 msgstr "سب منسوخ کریں"
 
+msgid "In progress"
+msgstr "جاری"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "فائل کے عمل ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "سب دوبارہ جاری کریں"
+
 msgid "Show transfer details"
 msgstr "ٹرانسفر کی تفصیلات دکھائیں"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "{rows} Trash سے واپس منتقل ہو گئے"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} واپس منتقل ہو گئے"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} ہٹا دیے گئے"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " غیر بحال شدہ فائلوں کے لیے {folder} دیکھیں۔"
 
 msgid "Undoing stopped"
 msgstr "انڈو کرنا روک دیا گیا"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "{name} بدل دیا گیا، جس کا پرانا مواد ختم ہو گیا۔"
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "{name} بدل دیا گیا، اور اسے محفوظ نہیں رکھ سکے۔"
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "{name} بحال نہیں ہو سکا ({error})۔ اصل {place} میں محفوظ ہے"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} / {shown} شے منتخب"
+msgstr[1] "{count} / {shown} اشیاء منتخب"
+
 msgid "Empty folder"
 msgstr "خالی فولڈر"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "کوئی میچ نہیں۔ تمام آئٹمز دکھانے کے لیے تلاش صاف کریں۔"
+
+msgid "Clear Search"
+msgstr "تلاش صاف کریں"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "اس مقام کو لوڈ نہیں کیا جا سکا۔ دوبارہ کوشش کرنے کے لیے F5 دبائیں۔"
+
+msgid "Retry"
+msgstr "دوبارہ کوشش کریں"
 
 msgid "Columns"
 msgstr "کالم"
@@ -496,14 +1095,20 @@ msgstr "کالم"
 msgid "Restore Selected"
 msgstr "منتخب شدہ بحال کریں"
 
-msgid "Empty Trash…"
-msgstr "ٹریش خالی کریں…"
-
 msgid "Main Menu"
 msgstr "مین مینو"
 
 msgid "Could not start loading this collection."
 msgstr "اس کلیکشن کو لوڈ کرنا شروع نہیں کیا جا سکا۔"
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: ریڈر شروع نہیں ہو سکا۔"
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: یہاں کی تبدیلیاں اس فولڈر کے دوبارہ لوڈ ہونے تک نظر نہیں آئیں گی۔"
 
 msgid "Trash is empty"
 msgstr "ٹریش خالی ہے"
@@ -518,14 +1123,18 @@ msgstr "ابھی تک کوئی چیز اسٹار نہیں کی گئی"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} دستیاب نہیں"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "اس مقام کو لوڈ نہیں کیا جا سکا۔ دوبارہ کوشش کرنے کے لیے F5 دبائیں۔"
+msgid "Enter Administrator Mode"
+msgstr "ایڈمنسٹریٹر موڈ میں داخل ہوں"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "اسے کھولنے سے پہلے ٹریش سے یہ آئٹم بحال کریں۔"
 
-msgid "Toggle Sidebar (F9)"
-msgstr "سائیڈ بار آن/آف کریں (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "{name} نہیں کھولا جا سکا: {error}"
+
+msgid "Dismiss"
+msgstr "بند کریں"
 
 msgid "Show All Tabs"
 msgstr "تمام ٹیبز دکھائیں"
@@ -551,8 +1160,11 @@ msgstr "پتہ"
 msgid "Filter names in this folder"
 msgstr "اس فولڈر میں ناموں کو فلٹر کریں"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "کوئی میچ نہیں۔ تمام آئٹمز دکھانے کے لیے تلاش صاف کریں۔"
+msgid "New Tab"
+msgstr "نیا ٹیب"
+
+msgid "Split View"
+msgstr "تقسیم شدہ منظر"
 
 msgid "Keyboard Shortcuts"
 msgstr "کی بورڈ شارٹ کٹس"
@@ -563,29 +1175,20 @@ msgstr "ان ڈو"
 msgid "Sidebar"
 msgstr "سائیڈ بار"
 
-msgid "Automatic Preview"
-msgstr "خودکار پیش نظارہ"
-
-msgid "New Folder"
-msgstr "نیا فولڈر"
-
 msgid "Show hidden files"
 msgstr "چھپے ہوئے فائلیں دکھائیں"
 
-msgid "Picture previews"
-msgstr "تصویر کی پیش نظارہ"
+msgid "Show file extensions"
+msgstr "فائل ایکسٹینشن دکھائیں"
+
+msgid "File previews"
+msgstr "فائلوں کا پیش منظر"
 
 msgid "New window"
 msgstr "نیا ونڈو"
 
-msgid "Size"
-msgstr "سائز"
-
 msgid "Type"
 msgstr "قسم"
-
-msgid "Date modified"
-msgstr "ترمیم کی تاریخ"
 
 msgid "Reverse order"
 msgstr "الٹ ترتیب"
@@ -596,8 +1199,9 @@ msgstr "دیکھیں"
 msgid "Sort By"
 msgstr "ترتیب بدلیں"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "نیٹ ورک کنکشن نہیں کھولا جا سکا: {error}"
 
 msgid "Drive ejected."
 msgstr "ڈرائیو نکال لی گئی۔"
@@ -605,17 +1209,11 @@ msgstr "ڈرائیو نکال لی گئی۔"
 msgid "Drive operation failed."
 msgstr "ڈرائیو کا آپریشن ناکام ہو گیا۔"
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "وولیوم ماؤنٹ ہو گیا۔"
 
 msgid "Volume safe to remove"
 msgstr "حذف کرنے کے لیے محفوظ حجم"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "دوبارہ منسلک کرنے سے پہلے ختم شدہ شیئر کو الگ کریں۔"
@@ -623,11 +1221,11 @@ msgstr "دوبارہ منسلک کرنے سے پہلے ختم شدہ شیئر ک
 msgid "Could not save the login preference. Try again shortly."
 msgstr "لاگ ان ترجیح محفوظ نہیں ہو سکی۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔"
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "صرف مقامی فائلیں اور منسلک شیئرز ہی ڈراپ کیے جا سکتے ہیں۔"
+msgid "Could not create link."
+msgstr "لنک بنانا ممکن نہ ہو سکا۔"
 
-msgid "Could not read the dropped files."
-msgstr "ڈراپ کی گئی فائلیں پڑھی نہیں جا سکیں۔"
+msgid "Restoring from Trash"
+msgstr "ٹریش سے بحال کیا جا رہا ہے"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -636,6 +1234,12 @@ msgstr "{name} کے لیے بک مارک حذف کر دیا گیا"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} کو بک مارک کیا گیا"
+
+msgid "Bookmark renamed"
+msgstr "نشانہ کا نام بدلا گیا"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "وہ بک مارک اب سائیڈ بار میں نہیں ہے"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -649,8 +1253,9 @@ msgstr "ان آئٹمز کو ٹریش سے بحال نہیں کیا جا سکت�
 msgid "Delete Permanently"
 msgstr "مستقل طور پر حذف کریں"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "RAR آرکائیوز بنانے کے لیے rar کمانڈ درکار ہے۔"
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "فائلیں نقل نہیں ہو سکیں: {error}"
 
 msgid "This folder is unavailable."
 msgstr "یہ فولڈر دستیاب نہیں ہے۔"
@@ -661,67 +1266,11 @@ msgstr "ٹرمینل کھولا نہیں جا سکا۔"
 msgid "Send via Bluetooth…"
 msgstr "Bluetooth کے ذریعے بھیجیں…"
 
+msgid "New Document"
+msgstr "نئی دستاویز"
+
 msgid "Parent folders"
 msgstr "والد فولڈرز"
-
-msgid "Dismiss"
-msgstr "بند کریں"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "نیا ٹیب (Ctrl+T)"
-
-msgid "File Manager"
-msgstr "فائل مینیجر"
-
-msgid "Browse files, archives and network shares"
-msgstr "فائلیں، آرکائیوز اور نیٹ ورک شیئرز براؤز کریں"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "فولڈر؛مینیجر؛ایکسپلور؛ڈسک؛دستاویز؛آرکائیو؛;"
-
-msgid "New Window"
-msgstr "نیا ونڈو"
-
-msgid "My Computer"
-msgstr "مائی کمپیوٹر"
-
-msgid "Connect to a network share"
-msgstr "نیٹ ورک شیئر سے منسلک ہوں"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr "نیٹ ورک شیئر سے منسلک ہونے کے لیے اپنا مقامی اکاؤنٹ پاس ورڈ درج کریں۔"
-
-msgid "Disconnect a managed network share"
-msgstr "منظم شدہ نیٹ ورک شیئر سے منقطع کریں"
-
-msgid "Disconnect a managed network share."
-msgstr "منظم شدہ نیٹ ورک شیئر سے منقطع کریں۔"
-
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
-
-msgid "Safely unmount a local volume"
-msgstr "مقامی والیوم کو محفوظ طریقے سے ان ماؤنٹ کریں"
-
-msgid "Safely unmount a local volume."
-msgstr "مقامی والیوم کو محفوظ طریقے سے ان ماؤنٹ کریں۔"
-
-
-msgid "Rename"
-msgstr "نام تبدیل کریں"
-
-msgid "Save"
-msgstr "محفوظ کریں"
-
-msgid "Enter Administrator Mode"
-msgstr "ایڈمنسٹریٹر موڈ میں داخل ہوں"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} والیوم"
 
 msgid "Administrator Mode"
 msgstr "ایڈمنسٹریٹر موڈ"
@@ -738,9 +1287,6 @@ msgstr "ایڈمنسٹریٹر کی توثیق منسوخ ہو گئی یا نا�
 msgid "Absolute path"
 msgstr "مطلق پاتھ"
 
-msgid "Parent Folder"
-msgstr "والد فولڈر"
-
 msgid "Reload"
 msgstr "دوبارہ لوڈ کریں"
 
@@ -752,6 +1298,9 @@ msgstr "… میں کاپی کریں"
 
 msgid "Move To…"
 msgstr "… میں منتقل کریں"
+
+msgid "Save"
+msgstr "محفوظ کریں"
 
 msgid "Save or cancel the current edit first."
 msgstr "پہلے موجودہ ایڈیٹ محفوظ کریں یا منسوخ کریں۔"
@@ -781,54 +1330,95 @@ msgstr "نیا نام شامل کرتے ہوئے مکمل منزل کا راست
 msgid "Invalid name or path"
 msgstr "نام یا راستہ غیر معتبر ہے۔"
 
-msgid "Paired tab"
-msgstr "جوڑا گیا ٹیب"
+msgid "This folder is read-only."
+msgstr "یہ فولڈر صرف پڑھنے کے لیے ہے۔"
 
-msgid "Authenticate to manage protected files in this tab."
-msgstr "اس ٹیب میں محفوظ فائلوں کا انتظام کرنے کے لیے توثیق کریں۔"
+msgid "Open Desktop in Files"
+msgstr "فائلز میں ڈیسک ٹاپ کھولیں"
 
+msgid "Change Wallpaper"
+msgstr "وال پیپر تبدیل کریں"
 
-msgid "Destination folder"
-msgstr "منزل فولڈر"
+msgid "Display Settings"
+msgstr "ڈسپلے ترتیبات"
 
-msgid "New Shortcut"
-msgstr "نیا شارٹ کٹ"
+msgid "Delete"
+msgstr "حذف کریں"
 
-msgid "Link Target"
-msgstr "لنک ٹارگٹ"
+msgid "Copy"
+msgstr "کاپی کریں"
 
-msgid "New Shortcut…"
-msgstr "نیا شارٹ کٹ…"
+msgid "Only local files and mounted shares can be dropped."
+msgstr "صرف مقامی فائلیں اور منسلک شیئرز ہی ڈراپ کیے جا سکتے ہیں۔"
 
-msgid "Create Symbolic Link"
-msgstr "علامتی لنک بنائیں"
+msgid "Could not read the dropped files."
+msgstr "ڈراپ کی گئی فائلیں پڑھی نہیں جا سکیں۔"
 
-msgid "Open Target Location"
-msgstr "ٹارگٹ کا مقام کھولیں"
-
-msgid "Paste as Link"
-msgstr "لنک کے طور پر پیسٹ کریں"
-
-msgid "File, folder or web address"
-msgstr "فائل، فولڈر یا ویب ایڈریس"
-
-msgid "Could not create link."
-msgstr "لنک بنانا ممکن نہ ہو سکا۔"
-
-msgid "The Desktop folder is unavailable."
-msgstr "ڈیسک ٹاپ فولڈر دستیاب نہیں ہے۔"
-
-msgid "Create Desktop Shortcut"
-msgstr "ڈیسک ٹاپ شارٹ کٹ بنائیں"
+msgid "A folder cannot be dropped into itself."
+msgstr "فولڈر کو خود میں ڈراپ نہیں کیا جا سکتا۔"
 
 msgid "The link target is unavailable or invalid."
 msgstr "لنک ٹارگٹ دستیاب نہیں یا غیر معتبر ہے۔"
 
-msgid "Show file extensions"
-msgstr "فائل ایکسٹینشن دکھائیں"
+msgid "New Shortcut"
+msgstr "نیا شارٹ کٹ"
 
-msgid "File previews"
-msgstr "فائلوں کا پیش منظر"
+msgid "File, folder or web address"
+msgstr "فائل، فولڈر یا ویب ایڈریس"
+
+msgid "Destination folder"
+msgstr "منزل فولڈر"
+
+msgid "The Desktop folder is unavailable."
+msgstr "ڈیسک ٹاپ فولڈر دستیاب نہیں ہے۔"
+
+msgid "New Shortcut…"
+msgstr "نیا شارٹ کٹ…"
+
+msgid "Paste as Link"
+msgstr "لنک کے طور پر پیسٹ کریں"
+
+msgid "Open Target Location"
+msgstr "ٹارگٹ کا مقام کھولیں"
+
+msgid "Create Symbolic Link"
+msgstr "علامتی لنک بنائیں"
+
+msgid "Create Desktop Shortcut"
+msgstr "ڈیسک ٹاپ شارٹ کٹ بنائیں"
+
+msgid "New Tab (Ctrl+T)"
+msgstr "نیا ٹیب (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "جوڑا گیا ٹیب"
+
+msgid "Tabs and panes"
+msgstr "ٹیبز اور پینز"
+
+msgid "Next tab"
+msgstr "اگلا ٹیب"
+
+msgid "Previous tab"
+msgstr "پچھلا ٹیب"
+
+msgid "Grid"
+msgstr "گرڈ"
+
+msgid "List"
+msgstr "فہرست"
+
+msgid "Restore Closed Tab"
+msgstr "بند کیا گیا ٹیب بحال کریں"
+
+msgid "Move Tab to New Window"
+msgstr "ٹیب کو نئی ونڈو میں منتقل کریں"
+
+msgid "Close Other Tabs"
+msgstr "دیگر ٹیبز بند کریں"
+
+msgid "Close Tab"
+msgstr "ٹیب بند کریں"
 
 msgid "Icon size"
 msgstr "آئیکن کا سائز"
@@ -842,79 +1432,41 @@ msgstr "بڑا کریں"
 msgid "Reset zoom"
 msgstr "زوم بحال کریں"
 
-msgid "Open"
-msgstr "کھولیں"
+msgid "File Manager"
+msgstr "فائل مینیجر"
 
-msgid "Open With…"
-msgstr "کھولیں:…"
+msgid "Browse files, archives and network shares"
+msgstr "فائلیں، آرکائیوز اور نیٹ ورک شیئرز براؤز کریں"
 
-msgid "(empty file)"
-msgstr "(خالی فائل)"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "فولڈر؛مینیجر؛ایکسپلور؛ڈسک؛دستاویز؛آرکائیو؛;"
 
-msgid "(cannot be shown)"
-msgstr "(دکھائی نہیں جا سکتی)"
+msgid "New Window"
+msgstr "نیا ونڈو"
 
-msgid "Next File"
-msgstr "اگلی فائل"
+msgid "My Computer"
+msgstr "مائی کمپیوٹر"
 
-msgid "Previous File"
-msgstr "پچھلی فائل"
+msgid "Connect to a network share"
+msgstr "نیٹ ورک شیئر سے منسلک ہوں"
 
-msgid "Expand Preview"
-msgstr "پیش منظر بڑا کریں"
+msgid "Enter your local account password to connect to the network share."
+msgstr "نیٹ ورک شیئر سے منسلک ہونے کے لیے اپنا مقامی اکاؤنٹ پاس ورڈ درج کریں۔"
 
-msgid "Close Preview"
-msgstr "پیش منظر بند کریں"
+msgid "Disconnect a managed network share"
+msgstr "منظم شدہ نیٹ ورک شیئر سے منقطع کریں"
 
-msgid "Select a file to preview"
-msgstr "پیش منظر کے لیے فائل منتخب کریں"
+msgid "Disconnect a managed network share."
+msgstr "منظم شدہ نیٹ ورک شیئر سے منقطع کریں۔"
 
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} آئٹم منتخب · فائلز میں {size}"
-msgstr[1] "{count} آئٹمز منتخب · فائلز میں {size}"
+msgid "Authenticate to manage protected files in this tab."
+msgstr "اس ٹیب میں محفوظ فائلوں کا انتظام کرنے کے لیے توثیق کریں۔"
 
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"اصل مقام: {path}\n"
-"حذف کی تاریخ: {date}"
+msgid "Safely unmount a local volume"
+msgstr "مقامی والیوم کو محفوظ طریقے سے ان ماؤنٹ کریں"
 
-msgid "Applications could not be loaded"
-msgstr "ایپلیکیشنز لوڈ نہیں ہو سکیں"
+msgid "Safely unmount a local volume."
+msgstr "مقامی والیوم کو محفوظ طریقے سے ان ماؤنٹ کریں۔"
 
-msgid "Applications"
-msgstr "ایپلیکیشنز"
-
-msgid "Application unavailable"
-msgstr "ایپلیکیشن دستیاب نہیں"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store دستیاب نہیں"
-
-msgid "Show in UFlinux Store"
-msgstr "UFlinux Store میں دکھائیں"
-
-msgid "Show in Files"
-msgstr "فائلز میں دکھائیں"
-
-msgid "Move to Trash"
-msgstr "ٹریش میں منتقل کریں"
-
-msgid "This folder is read-only."
-msgstr "یہ فولڈر صرف پڑھنے کے لیے ہے۔"
-
-msgid "Open Desktop in Files"
-msgstr "فائلز میں ڈیسک ٹاپ کھولیں"
-
-msgid "Change Wallpaper"
-msgstr "وال پیپر تبدیل کریں"
-
-msgid "Display Settings"
-msgstr "ڈسپلے ترتیبات"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "فولڈر کو خود میں ڈراپ نہیں کیا جا سکتا۔"
+#~ msgid "Picture previews"
+#~ msgstr "تصویر کی پیش نظارہ"

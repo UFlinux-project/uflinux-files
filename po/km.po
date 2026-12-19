@@ -12,14 +12,28 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after ត្រូវការចំនួនវិនាទី"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} មិនមែនជាចំនួនទេ"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "ជម្រើសមិនស្គាល់ {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
 "Usage:\n"
 "  uflinux-files [PATH|URL ...]          open a window, one tab per location\n"
-"  uflinux-files --sweep-mounts          clean up dead mounts and leftover files\n"
-"  uflinux-files --connect-at-login      mount the shares marked connect at login\n"
-"  uflinux-files --desktop-icons         draw the desktop, if no shell is drawing it\n"
+"  uflinux-files --sweep-mounts          clean up dead mounts and leftover "
+"files\n"
+"  uflinux-files --connect-at-login      mount the shares marked connect at "
+"login\n"
+"  uflinux-files --desktop-icons         draw the desktop, if no shell is "
+"drawing it\n"
 "  uflinux-files --version\n"
 "\n"
 "Options for --sweep-mounts:\n"
@@ -38,13 +52,16 @@ msgstr ""
 "\n"
 "ការប្រើប្រាស់៖\n"
 "  uflinux-files [PATH|URL ...]          បើកបង្អួចមួយ ដោយមានផ្ទាំងមួយសម្រាប់ទីតាំងមួយ\n"
-"  uflinux-files --sweep-mounts          សម្អាតការភ្ជាប់ដែលមិនដំណើរការ និងឯកសារដែលនៅសល់\n"
-"  uflinux-files --connect-at-login      ភ្ជាប់ការចែករំលែកដែលមានសញ្ញាថា connect ពេលចូលប្រើ\n"
+"  uflinux-files --sweep-mounts          សម្អាតការភ្ជាប់ដែលមិនដំណើរការ "
+"និងឯកសារដែលនៅសល់\n"
+"  uflinux-files --connect-at-login      ភ្ជាប់ការចែករំលែកដែលមានសញ្ញាថា connect "
+"ពេលចូលប្រើ\n"
 "  uflinux-files --desktop-icons         គូរផ្ទៃតុ ប្រសិនបើសែលមិនកំពុងគូរវា\n"
 "  uflinux-files --version\n"
 "\n"
 "ជម្រើសសម្រាប់ --sweep-mounts:\n"
-"  --idle-after SECONDS   ផងដែរ ផ្តាច់ការចែករំលែកដែលមិនបានប្រើយ៉ាងហោចណាស់រយៈពេលប៉ុណ្ណេះ\n"
+"  --idle-after SECONDS   ផងដែរ "
+"ផ្តាច់ការចែករំលែកដែលមិនបានប្រើយ៉ាងហោចណាស់រយៈពេលប៉ុណ្ណេះ\n"
 "  --json                 រាយការណ៍អំពីអ្វីដែលបានធ្វើជាវត្ថុ JSON តែមួយ\n"
 "\n"
 "ជម្រើសសម្រាប់ --connect-at-login:\n"
@@ -62,12 +79,11 @@ msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
-"ភ្នាក់ងារផ្ទៀងផ្ទាត់អត្តសញ្ញាណផ្ទៃតុមិនអាចប្រើបានទេ។ សូមពិនិត្យថា UFlinux "
-"ផ្ទៃតុកំពុងដំណើរការ ហើយសាកល្បងម្តងទៀត។"
+"ភ្នាក់ងារផ្ទៀងផ្ទាត់អត្តសញ្ញាណផ្ទៃតុមិនអាចប្រើបានទេ។ សូមពិនិត្យថា UFlinux ផ្ទៃតុកំពុងដំណើរការ "
+"ហើយសាកល្បងម្តងទៀត។"
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
-"ប្រតិបត្តិការបណ្តាញផ្សេងទៀតកំពុងដំណើរការ។ សូមសាកល្បងម្តងទៀតក្នុងពេលឆាប់ៗនេះ។"
+msgstr "ប្រតិបត្តិការបណ្តាញផ្សេងទៀតកំពុងដំណើរការ។ សូមសាកល្បងម្តងទៀតក្នុងពេលឆាប់ៗនេះ។"
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
@@ -93,9 +109,7 @@ msgstr "{share} បានភ្ជាប់រួចហើយ។"
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
-"{share} ត្រូវបានដំឡើង ប៉ុន្តែគ្មានអ្វីឆ្លើយតបនៅទីនោះទេ "
-"ដូច្នេះសូមសម្អាតវាជាមុនសិន។"
+msgstr "{share} ត្រូវបានដំឡើង ប៉ុន្តែគ្មានអ្វីឆ្លើយតបនៅទីនោះទេ ដូច្នេះសូមសម្អាតវាជាមុនសិន។"
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
@@ -141,6 +155,33 @@ msgstr "វិធីសាស្ត្រផ្ទៀងផ្ទាត់"
 msgid "{share} is connected."
 msgstr "{share} ត្រូវបានភ្ជាប់។"
 
+msgid "Applications could not be loaded"
+msgstr "មិនអាចផ្ទុកកម្មវិធីបាន"
+
+msgid "Application unavailable"
+msgstr "កម្មវិធីមិនអាចប្រើបាន"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store មិនអាចប្រូបាន"
+
+msgid "Open"
+msgstr "បើក"
+
+msgid "Show in UFlinux Store"
+msgstr "បង្ហាញក្នុង UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "ឯកសារនៅក្នុងក្លីបប័រមិនមែនជាអត្ថបទត្រឹមត្រូវទេ។"
+
+msgid "The clipboard has an unknown file operation."
+msgstr "ក្លីបប័រមានប្រតិបត្តិការឯកសារដែលមិនស្គាល់។"
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "អាចបិទភ្ជាប់បានតែឯកសារក្នុងតំបន់ និងការចែករំលែកដែលបានតភ្ជាប់ប៉ុណ្ណោះ"
+
+msgid "The file clipboard is too large"
+msgstr "ឯកសារក្នុងក្លីបប័រធំពេក"
+
 msgid "Could not read clipboard files."
 msgstr "មិនអាចអានឯកសារក្លីបប័របានទេ។"
 
@@ -149,6 +190,10 @@ msgstr "មិនអាចចាប់ផ្តើមឧបករណ៍អាន
 
 msgid "Read-only"
 msgstr "អានតែ"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "ទទេ {free} ក្នុងចំណោម {total}"
 
 msgid "Format…"
 msgstr "ធ្វើ​ទ្រង់ទ្រាយ…"
@@ -177,9 +222,58 @@ msgstr "ភ្ជាប់ឡើងវិញ"
 msgid "Forget"
 msgstr "បំភ្លេច"
 
+msgid "Already up to date"
+msgstr "ទាន់សម័យហើយ"
+
+msgid "Replace this folder?"
+msgstr "ជំនួសថតនេះ?"
+
+msgid "Replace this file?"
+msgstr "ជំនួសឯកសារនេះ?"
+
+msgid "Replace it with:"
+msgstr "ជំនួសវាដោយ:"
+
+msgid "The one already there:"
+msgstr "អ្វីដែលមានស្រាប់:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "អនុវត្តជាមួយធាតុប៉ះទង្គិចដែលនៅសល់ {count}"
+
+msgid "Cancel"
+msgstr "បោះបង់"
+
+msgid "Skip"
+msgstr "រំលង"
+
+msgid "_Rename"
+msgstr "_ប្តូរឈ្មោះ"
+
+msgid "_Replace"
+msgstr "_ជំនួស"
+
+msgid "Overwrite if _newer"
+msgstr "សរសេរត្រួតបើ_ថ្មីជាង"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "�ំនួសឯកសារនៅក្នុងថត លុះត្រាតែឯកសារដែលអ្នកកំពុងចម្លងមានកំណែថ្មីជាង។"
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "ថតមួយដែលមាន {items}"
+
+msgid "A folder"
+msgstr "ថតមួយ"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what} បានកែប្រែ {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{kind} ដែលមានឈ្មោះ “{name}” មានស្រាប់នៅក្នុង {place}។"
 
 msgid "Server type"
 msgstr "ប្រភេទម៉ាស៊ីនមេ"
@@ -193,9 +287,6 @@ msgstr "ប្រើការតភ្ជាប់ដែលមានសុវត
 msgid "Remember this password"
 msgstr "ចងចាំពាក្យសម្ងាត់នេះ"
 
-msgid "Cancel"
-msgstr "បោះបង់"
-
 msgid "Connect"
 msgstr "តភ្ជាប់"
 
@@ -203,8 +294,7 @@ msgid "Connect to Server"
 msgstr "ភ្ជាប់ទៅម៉ាស៊ីនមេ"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
-"កំពុងភ្ជាប់… បញ្ចូលពាក្យសម្ងាត់គណនីក្នុងម៉ាស៊ីនរបស់អ្នក នៅពេលមានការស្ន"
+msgstr "កំពុងភ្ជាប់… បញ្ចូលពាក្យសម្ងាត់គណនីក្នុងម៉ាស៊ីនរបស់អ្នក នៅពេលមានការស្ន"
 
 msgid "Connecting…"
 msgstr "កំពុងភ្ជាប់…"
@@ -212,8 +302,52 @@ msgstr "កំពុងភ្ជាប់…"
 msgid "The connection worker stopped. Try again."
 msgstr "កម្មករតភ្ជាប់បានឈប់។ សូមព្យាយាមម្តងទៀត។"
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: មិនអាចចាប់ផ្តើមការភ្ជាប់បានទេ"
+
+msgid "Templates is disabled"
+msgstr "គំរូត្រូវបានបិទ"
+
+msgid "The template is no longer available"
+msgstr "គំរូនេះលែងមានឡើយ"
+
+msgid "No free name for this template"
+msgstr "គ្មានឈ្មោះទំនេរសម្រាប់គំរូនេះ"
+
 msgid "Format"
 msgstr "ទម្រង់"
+
+msgid "Archive name"
+msgstr "ឈ្មោះប័ណ្ណសារ"
+
+msgid "Enter a filename."
+msgstr "បញ្ចូលឈ្មោះឯកសារ។"
+
+msgid "The rar command is required to create RAR archives."
+msgstr "បញ្ជា rar គឺចាំបាច់ដើម្បីបង្កើតឯកសាររក្សាទុក RAR។"
+
+msgid "An item with this name already exists."
+msgstr "មានធាតុដែលមានឈ្មោះនេះរួចហើយ។"
+
+msgid "Compress"
+msgstr "បង្រួម"
+
+msgid "Creation cancelled."
+msgstr "ការបង្កើតត្រូវបានបោះបង់។"
+
+msgid "The selected items must share a folder"
+msgstr "ធាតុដែលបានជ្រើសត្រូវស្ថិតក្នុងថតតែមួយ"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "ត្រូវការ {tool} ដើម្បីបង្កើតសំណុំនេះ។"
+
+msgid "Show in Files"
+msgstr "បង្ហាញក្នុងឯកសារ"
+
+msgid "Move to Trash"
+msgstr "ផ្លាស់ទៅកន្រ៏ក"
 
 msgid "Unmount"
 msgstr "ដោះភ្ជាប់"
@@ -224,23 +358,54 @@ msgstr "ច្រានចេញ"
 msgid "Properties"
 msgstr "លក"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} បរិមាណ"
+
+msgid "DVD Drive"
+msgstr "ឧបករណ៍បើក DVD"
+
+msgid "No readable disc"
+msgstr "គ្មានឌីសដែលអាចអានបាន"
+
 msgid "Could not open GNOME Disks."
 msgstr "មិនអាចបើក GNOME Disks បានទេ។"
 
 msgid "The drive changed or is no longer available."
 msgstr "ឌ្រាយបានផ្លាស់ប្តូរ ឬលែងអាចប្រើបានទៀតហើយ។"
 
+msgid "Could not unmount the volume."
+msgstr "មិនអាចដោះភ្ជាប់បរិមាណបានទេ។"
+
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
-msgstr ""
-"ឌ្រាយនេះចែករំលែកថាមពលជាមួយឌ្រាយផ្សេងទៀត។ "
-"សូមដោះភ្ជាប់បរិមាណរបស់វាដោយឡែកពីគ្នា។"
+msgstr "ឌ្រាយនេះចែករំលែកថាមពលជាមួយឌ្រាយផ្សេងទៀត។ សូមដោះភ្ជាប់បរិមាណរបស់វាដោយឡែកពីគ្នា។"
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "មិនអាចដកឌ្រាយនេះចេញបានទេ។ សូមដោះភ្ជាប់បរិមាណរបស់វាដោយឡែកពីគ្នា។"
 
-msgid "Could not unmount the volume."
-msgstr "មិនអាចដោះភ្ជាប់បរិមាណបានទេ។"
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: ការបញ្ចេញត្រូវការឯកសារសំណុំ។"
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: គ្មានថតដើម្បីបញ្ចេញទៅក្នុង។"
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "ការបញ្ចេញ {label} ត្រូវបានបញ្ឈប់។"
+
+msgid "Moving to trash"
+msgstr "កំពុងផ្លាស់ទៅកន្ត្រាក់"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: គ្មានអ្វីត្រូវសរសេរ។"
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: មិនអាចចាប់ផ្តើមដំណើរការសរសេរបានទេ។"
 
 msgid "Open With"
 msgstr "បើកជាមួយ"
@@ -248,8 +413,127 @@ msgstr "បើកជាមួយ"
 msgid "No application is registered for this file."
 msgstr "គ្មានកម្មវិធីណាមួយបានចុះឈ្ម"
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "បើកជាមួយ {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "មិនអាចបើកជាមួយ {name}បានទេ: {error}"
+
+msgid "Untitled folder"
+msgstr "ថតគ្មានចំណងជើង"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: ការបិទភ្ជាប់ត្រូវការថតលើថាស។"
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: មិនមែនជាឯកសារលើថាសទេ។"
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: មិនអាចចម្លងថតចូលខ្លួនឯងបានទេ។"
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: មានស្រាប់នៅក្នុងថតនេះ។"
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: មិនអាចផ្លាស់ទីថតចូលខ្លួនឯងបានទេ។"
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: មិនអាចប្រើជាឈ្មោះបានទេ។"
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: ទាន់សម័យហើយ។"
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: មិនបានបិទភ្ជាប់ទេ។"
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "ការបិទភ្ជាប់ {items} ចូល {place} ត្រូវបានបោះបង់។"
+
+msgid "Operation cancelled"
+msgstr "ប្រតិបត្តិការត្រូវបានបោះបង់"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "មិនអាចផ្លាស់ទីទៅ Trash បានទេ ធាតុនៅតែនៅកន្លែងចាស់: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "មិនអាចដំណើរការកិច្ចការសម្រាប់ប្រតិបត្តិការនេះទេ។"
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} ត្រូវបានបញ្ឈប់"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} ត្រូវបានផ្លាស់ទីទៅទង្វិលសម្រាម"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "បានលុប {rows}"
+
 msgid "Nothing to paste."
 msgstr "គ្មានអ្វីត្រូវបិទភ្ជាប់ទេ។"
+
+msgid "Multiple folders"
+msgstr "ថតច្រើន"
+
+msgid "Missing destination directory"
+msgstr "បាត់ថតគោលដៅ"
+
+msgid "Missing temporary file"
+msgstr "បាត់ឯកសារបណ្ដោះអាសន្ន"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. ឯកសារដែលបានផ្លាស់ទី ត្រូវបានរក្សាទុកក្នុង {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: ប្រភព និងគោលដៅដូចគ្នា"
+
+msgid "Could not safely back up the existing file"
+msgstr "មិនអាចបម្រុងទុកឯកសារដែលមានស្រាប់ដោយសុវត្ថិភាពទេ"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "ឯកសារឈ្មោះ {name} មានស្រាប់។"
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: មិនមែនជាឯកសារលើថាសទេ។"
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: មិនមែនជាថតលើថាសទេ។"
+
+msgid "Folder name:"
+msgstr "ឈ្មោះថត:"
+
+msgid "New Folder"
+msgstr "ថតថ្មី"
+
+msgid "New name:"
+msgstr "ឈ្មោះថ្មី:"
+
+msgid "Rename"
+msgstr "ប្តូរឈ្មោះ"
+
+msgid "Name for the shortcut:"
+msgstr "ឈ្មោះសម្រាប់ផ្លូវកាត់:"
+
+msgid "Rename Bookmark"
+msgstr "ប្តូរឈ្មោះចំណាំ"
 
 msgid "A name is needed."
 msgstr "ត្រូវការឈ្មោះ។"
@@ -259,14 +543,63 @@ msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} ធាតុ"
 
+msgid "Applications"
+msgstr "កម្មវិធី"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "ទទេ {free} បៃ"
+
+msgid "Move Up"
+msgstr "ផ្លាស់ទីឡើងលើ"
+
+msgid "Move Down"
+msgstr "ផ្លាស់ទីចុះក្រោម"
+
 msgid "Reconnect…"
 msgstr "ភ្ជាប់ឡើងវិញ…"
+
+msgid "Do Not Connect at Login"
+msgstr "កុំតភ្ជាប់ពេលចូលប្រើ"
+
+msgid "Connect at Login"
+msgstr "តភ្ជាប់ពេលចូលប្រើ"
 
 msgid "File name"
 msgstr "ឈ្មោះឯកសារ"
 
+msgid "Open Files"
+msgstr "បើកឯកសារ"
+
+msgid "Select Folder"
+msgstr "ជ្រើសថត"
+
+msgid "Save Files"
+msgstr "រក្សាទុកឯកសារ"
+
+msgid "UFlinux Files"
+msgstr "ឯកសារ UFlinux"
+
 msgid "_Cancel"
 msgstr "_លុបចោល"
+
+msgid "_Open"
+msgstr "_បើក"
+
+msgid "_Select"
+msgstr "_ជ្រើស"
+
+msgid "_Save"
+msgstr "_រក្សាទុក"
+
+msgid "Back (Alt+Left)"
+msgstr "ថយក្រោយ (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "ទៅមុខ (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "បើក/បិទផ្នែកចំហៀង (F9)"
 
 msgid "Folder location"
 msgstr "ទីតាំងថត"
@@ -274,8 +607,52 @@ msgstr "ទីតាំងថត"
 msgid "Search this folder"
 msgstr "ស្វែងរកក្នុងថតនេះ"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "ថតមេ (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "ស្វែងរក (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "របៀបមើលជារាងក្រឡា"
+
+msgid "List View"
+msgstr "របៀបមើលជាបញ្ជី"
+
+msgid "Sort by Name"
+msgstr "តម្រៀបតាមឈ្មោះ"
+
+msgid "Sort by Size"
+msgstr "តម្រៀបតាមទំហំ"
+
+msgid "Sort by Type"
+msgstr "តម្រៀបតាមប្រភេទ"
+
+msgid "Sort by Date"
+msgstr "តម្រៀបតាមកាលបរិច្ឆេទ"
+
+msgid "Automatic Preview"
+msgstr "ការមើលជាមុនដោយស្វ័យប្រវត្តិ"
+
+msgid "Show Hidden Files"
+msgstr "បង្ហាញឯកសារលាក់"
+
+msgid "Refresh"
+msgstr "ផ្ទុកឡើងវិញ"
+
 msgid "View and Sort"
 msgstr "មើល និងតម្រៀប"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "ថតថ្មី (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "ថតឪពុក"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "រក្សាទុកឯកសារ {count} ក្នុងថតបច្ចុប្បន្ន"
 
 msgid "File _name"
 msgstr "_ឈ្មោះឯកសារ"
@@ -298,11 +675,20 @@ msgstr "បង្កើត"
 msgid "Could not create the folder"
 msgstr "មិនអាចបង្កើតថតបាន"
 
+msgid "Replace existing file?"
+msgstr "ជំនួសឯកសារដែលមានស្រាប់?"
+
+msgid "A file with this name already exists."
+msgstr "មានឯកសារដែលមានឈ្មោះនេះរួចហើយ។"
+
 msgid "Replace"
 msgstr "ជំនួស"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "បញ្ចូលផ្លូវដាច់ខាត ឬ URI ឯកសារក្នុងម៉ាស៊ីន"
+
+msgid "Open Folder"
+msgstr "បើកថត"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "ជ្រើសរើសថតក្នុងម៉ាស៊ីន ឬឌ្រាយដែលបានភ្ជ"
@@ -313,8 +699,62 @@ msgstr "កំពុងផ្ទុក…"
 msgid "Folder unavailable"
 msgstr "ថតមិនអាចប្រើបាន"
 
+msgid "No matching files"
+msgstr "គ្មានឯកសារត្រូវគ្នា"
+
+msgid "No available items"
+msgstr "គ្មានធាតុដែលអាចប្រើបាន"
+
+msgid "No files here"
+msgstr "គ្មានឯកសារនៅទីនេះ"
+
+msgid "Bookmark This Folder"
+msgstr "ដាក់ថតនេះក្នុងចំណាំ"
+
+msgid "Remove Bookmark"
+msgstr "យកចំណាំចេញ"
+
+msgid "Extract to Folder"
+msgstr "ដោះចេញទៅថត"
+
 msgid "Open in Terminal"
 msgstr "បើកក្នុង Terminal"
+
+msgid "Empty Trash…"
+msgstr "ធ្វើឱ្យធុងសំរាមទទេ…"
+
+msgid "Restore"
+msgstr "ស្តារឡើងវិញ"
+
+msgid "Open in New Tab"
+msgstr "បើកក្នុងផ្ទាំងថ្មី"
+
+msgid "Open in Other Pane"
+msgstr "បើកក្នុងផ្ទាំងចំហៀងម្ខាងទៀត"
+
+msgid "Copy to Other Pane"
+msgstr "ចម្លងទៅផ្ទាំងម្ខាងទៀត"
+
+msgid "Move to Other Pane"
+msgstr "ផ្លាស់ទៅផ្ទាំងម្ខាងទៀត"
+
+msgid "More Actions"
+msgstr "សកម្មភាពបន្ថែម"
+
+msgid "(empty file)"
+msgstr "(ឯកសារទទេ)"
+
+msgid "(cannot be shown)"
+msgstr "(មិនអាចបង្ហាញបាន)"
+
+msgid "Size"
+msgstr "ទំហំ"
+
+msgid "Date modified"
+msgstr "កាលបរិច្ឆេទកែប្រែ"
+
+msgid "Permissions"
+msgstr "សិទ្ធិអំណាច"
 
 msgid "No visible items"
 msgstr "គ្មានធាតុដែលអាចមើលឃើញ"
@@ -322,11 +762,42 @@ msgstr "គ្មានធាតុដែលអាចមើលឃើញ"
 msgid "Preview"
 msgstr "មើលជាមុន"
 
+msgid "Next File"
+msgstr "ឯកសារបន្ទាប់"
+
+msgid "Previous File"
+msgstr "ឯកសារមុន"
+
+msgid "Open With…"
+msgstr "បើកជាមួយ…"
+
+msgid "Expand Preview"
+msgstr "ពង្រីកការមើលមុន"
+
+msgid "Close Preview"
+msgstr "បិទការមើលមុន"
+
+msgid "Select a file to preview"
+msgstr "ជ្រើសរើសឯកសារដើម្បីមើលមុន"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "បានជ្រើសរើស {count} ឯកសារ · {size} នៅក្នុងឯកសារ"
+
 msgid "Contents"
 msgstr "មាតិកា"
 
 msgid "Reading…"
 msgstr "កំពុងអាន…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"ទីតាំងដើម: {path}\n"
+"បានលុប: {date}"
 
 msgid "Play preview"
 msgstr "ចាក់មើលជាមុន"
@@ -334,20 +805,35 @@ msgstr "ចាក់មើលជាមុន"
 msgid "This media cannot be played here."
 msgstr "មេឌៀនេះមិនអាចចាក់នៅទីនេះបានទេ។"
 
+msgid "Size unknown"
+msgstr "មិនស្គាល់ទំហំ"
+
+msgid "Link Target"
+msgstr "គោលដៅតំណ"
+
 msgid "Copy Location"
 msgstr "ចម្លងទីតាំង"
 
 msgid "Open Parent Folder"
 msgstr "បើកថតឪពុក"
 
-msgid "Permissions"
-msgstr "សិទ្ធិអំណាច"
-
 msgid "Nothing could be read"
 msgstr "មិនអាចអានអ្វីបានទេ"
 
+msgid "The search answer is not one this program can read."
+msgstr "ចម្លើយស្វែងរកមិនមែនជាទម្រង់ដែលកម្មវិធីនេះអាចអានបានទេ។"
+
 msgid "Search files and apps"
 msgstr "ស្វែងរកឯកសារ និងកម្មវិធ"
+
+msgid "Folder and Subfolders"
+msgstr "ថត និងថតរង"
+
+msgid "Home"
+msgstr "ថតផ្ទាល់ខ្លួន"
+
+msgid "Everywhere"
+msgstr "គ្រប់ទីកន្លែង"
 
 msgid "Where to look"
 msgstr "កន្លែងដែលត្រូវស្វែងរក"
@@ -364,13 +850,32 @@ msgstr "កំពុងស្វែងរក…"
 msgid "That search is too long to send."
 msgstr "ការស្វែងរកនោះវែងពេកមិនអាចផ្ញើបានទេ។"
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "កំពុងសន្ទស្សន៍ {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "កំពុងសន្ទស្សន៍ {what} — បានបញ្ចប់ {done} ក្នុងចំណោម {total}"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "បង្ហាញ {shown} ក្នុងចំណោមការត្រូវគ្នា {total}"
+
 msgid "No matches"
 msgstr "គ្មានលទ្ធផលត្រូវគ្នា"
 
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} ធាតុ"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "ការស្វែងរកមិនអាចប្រើបានទេ: {reason}"
+
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
-"ការស្វែងរកមិនកំពុងដំណើរការទេ។ ចាប់ផ្តើម uflinux-searchd ឬចេញពីគណនី "
-"ហើយចូលវិញ។"
+msgstr "ការស្វែងរកមិនកំពុងដំណើរការទេ។ ចាប់ផ្តើម uflinux-searchd ឬចេញពីគណនី ហើយចូលវិញ។"
 
 msgid "Search took too long to answer. Try again."
 msgstr "ការស្វែងរកចំណាយពេលយូរពេកដើម្បីឆ្លើយតប។ សាកល្បងម្តងទៀត។"
@@ -379,8 +884,7 @@ msgid "The index is being rebuilt. Try again in a moment."
 msgstr "សន្ទស្សន៍កំពុងត្រូវបានសាងសង់ឡើងវិញ។ សាកល្បងម្តងទៀតក្នុងពេលបន្តិច"
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
-"មានលទ្ធផលត្រូវគ្នាច្រើនពេក មិនអាចបង្ហាញក្នុងពេលតែមួយបានទេ។ ចង្អៀតការស្វែង"
+msgstr "មានលទ្ធផលត្រូវគ្នាច្រើនពេក មិនអាចបង្ហាញក្នុងពេលតែមួយបានទេ។ ចង្អៀតការស្វែង"
 
 msgid "The search index rejected this query."
 msgstr "សន្ទស្សន៍ស្វែងរកបានបដិសេធសំណួរនេះ។"
@@ -427,6 +931,10 @@ msgstr "ល្បឿនផ្ទេរ"
 msgid "Measuring speed…"
 msgstr "កំពុងវាស់ល្បឿន…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} ពី {from} ទៅ {to}"
+
 msgid "100% complete"
 msgstr "100% cបានបញ្ចប់"
 
@@ -464,6 +972,25 @@ msgstr "ផ្អាក · {written} បានសរសេរ"
 msgid "{written} so far"
 msgstr "{written} រហូតមកដល់ពេលនេះ"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "ប្រហែល {count} វិនាទី"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} ធាតុ"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "ប្រហែល {count} ម៉ោង"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "ប្រហែល {count} ថ្ងៃ"
+
 msgid "File Operations"
 msgstr "ប្រតិបត្តិការឯកសារ"
 
@@ -473,14 +1000,69 @@ msgstr "ផ្អាកទាំងអស់"
 msgid "Cancel All"
 msgstr "លុបចោលទាំងអស់"
 
+msgid "In progress"
+msgstr "កំពុងប្រព្រឹត្ត"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "ប្រតិបត្តិការឯកសារ ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "បន្តទាំងអស់"
+
 msgid "Show transfer details"
 msgstr "បង្ហាញព័ត៌មានលម្អិតនៃការផ្ទេរ"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "បានផ្លាស់ទី {rows} ត្រឡប់មកវិញពីទង្វិលសម្រាម"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "បានផ្លាស់ទី {rows} ត្រឡប់មកវិញ"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "បានដកហូត {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " ពិនិត្យ {folder} រកឯកសារដែលមិនបានស្តារ។"
 
 msgid "Undoing stopped"
 msgstr "ការដកការ"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "បានជំនួស {name} ដែលមាតិកាចាស់បាត់បង់។"
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "បានជំនួស {name} ហើយមិនអាចរក្សាទុកវាបានទេ។"
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "មិនអាចស្តារ {name} បានទេ ({error})។ ដើមត្រូវបានរក្សាទុកនៅ {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} ក្នុងចំណោម {shown} ត្រូវបានជ្រើសរើស"
+
 msgid "Empty folder"
 msgstr "ថតទទេ"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "គ្មានលទ្ធផលត្រូវគ្នា។ សម្អាតការស្វែងរក ដើម្បីបង្"
+
+msgid "Clear Search"
+msgstr "សម្អាតការស្វែងរក"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "មិនអាចផ្ទុកទីតាំងនេះបានទេ។ ចុច F5 ដើម្ប"
+
+msgid "Retry"
+msgstr "ព្យាយាមម្ដងទៀត"
 
 msgid "Columns"
 msgstr "�ួរ"
@@ -488,14 +1070,19 @@ msgstr "�ួរ"
 msgid "Restore Selected"
 msgstr "ស្ដារអ្វីដែលបានជ្រើសរើស"
 
-msgid "Empty Trash…"
-msgstr "ធ្វើឱ្យធុងសំរាមទទេ…"
-
 msgid "Main Menu"
 msgstr "ម៉ឺនុយមេ"
 
 msgid "Could not start loading this collection."
 msgstr "មិនអាចចាប់ផ្ដើមផ្ទុកបណ្ដុំនេះបានទេ។"
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: មិនអាចចាប់ផ្តើមម៉ាស៊ីនអានបានទេ។"
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: ការផ្លាស់ប្តូរនៅទីនេះនឹងមិនបង្ហាញទេ រហូតដល់ថតនេះត្រូវបានផ្ទុកឡើងវិញ។"
 
 msgid "Trash is empty"
 msgstr "ធុងសំរាមទទេ"
@@ -510,14 +1097,18 @@ msgstr "មិនទាន់មានអ្វីត្រូវដាក់ស
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} មិនអាចប្រើបាន"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "មិនអាចផ្ទុកទីតាំងនេះបានទេ។ ចុច F5 ដើម្ប"
+msgid "Enter Administrator Mode"
+msgstr "ចូលទៅកាន់របៀបអ្នកគ្រប់គ្រង"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "ស្ដារធាតុនេះពីធុងសំរាមឡើងវិញ មុនពេលបើកវា។"
 
-msgid "Toggle Sidebar (F9)"
-msgstr "បើក/បិទផ្នែកចំហៀង (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "មិនអាចបើក {name}បានទេ: {error}"
+
+msgid "Dismiss"
+msgstr "បិទ"
 
 msgid "Show All Tabs"
 msgstr "បង្ហាញផ្ទាំងទាំងអស់"
@@ -543,8 +1134,11 @@ msgstr "អាសយដ្ឋាន"
 msgid "Filter names in this folder"
 msgstr "តម្រងឈ្មោះក្នុងថតនេះ"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "គ្មានលទ្ធផលត្រូវគ្នា។ សម្អាតការស្វែងរក ដើម្បីបង្"
+msgid "New Tab"
+msgstr "ផ្ទាំងថ្មី"
+
+msgid "Split View"
+msgstr "ទិដ្ឋភាពបំបែក"
 
 msgid "Keyboard Shortcuts"
 msgstr "ផ្លូវកាត់ក្តារចុច"
@@ -555,29 +1149,20 @@ msgstr "មិនធ្វើវិញ"
 msgid "Sidebar"
 msgstr "របារចំ"
 
-msgid "Automatic Preview"
-msgstr "ការមើលជាមុនដោយស្វ័យប្រវត្តិ"
-
-msgid "New Folder"
-msgstr "ថតថ្មី"
-
 msgid "Show hidden files"
 msgstr "បង្ហាញឯកសារលាក់"
 
-msgid "Picture previews"
-msgstr "ការមើលជាមុនរូបភាព"
+msgid "Show file extensions"
+msgstr "បង្ហាញកន្ទុយឯកសារ"
+
+msgid "File previews"
+msgstr "ការមើលឯកសារជាមុន"
 
 msgid "New window"
 msgstr "បង្អួចថ្មី"
 
-msgid "Size"
-msgstr "ទំហំ"
-
 msgid "Type"
 msgstr "ប្រភេទ"
-
-msgid "Date modified"
-msgstr "កាលបរិច្ឆេទកែប្រែ"
 
 msgid "Reverse order"
 msgstr "លំដាប់បញ្ច្រាស"
@@ -588,8 +1173,9 @@ msgstr "មើល"
 msgid "Sort By"
 msgstr "តម្រៀបតាម"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "មិនអាចបើកការតភ្ជាប់បណ្តាញបានទេ: {error}"
 
 msgid "Drive ejected."
 msgstr "ឌ្រាយត្រូវបានដកចេញ។"
@@ -597,31 +1183,23 @@ msgstr "ឌ្រាយត្រូវបានដកចេញ។"
 msgid "Drive operation failed."
 msgstr "ប្រតិបត្តិការឌ្រាយបរាជ័យ។"
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "វ៉ុលុយ"
 
 msgid "Volume safe to remove"
 msgstr "បរិមាណដែលអាចដកចេញបានដោយសុវត្ថិភាព"
 
-msgid "Could not change the volume mount"
-msgstr ""
-
 msgid "Disconnect the stale share before reconnecting."
 msgstr "ផ្តាច់ការចែករំលែកដែលហួសសុពលភាព មុនពេលភ្ជាប់ឡើងវិញ។"
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
-"មិនអាចរក្សាទុកចំណូលចិត្តការចូលប្រើបានទេ។ សូមព្យាយាមម្តងទៀតក្នុងពេលឆាប់ៗនេះ។"
+msgstr "មិនអាចរក្សាទុកចំណូលចិត្តការចូលប្រើបានទេ។ សូមព្យាយាមម្តងទៀតក្នុងពេលឆាប់ៗនេះ។"
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"មានតែឯកសារក្នុងម៉ាស៊ីន និងការចែករំលែកដែលបានភ្ជាប់ប៉ុណ្ណោះ ដែលអាចដកចេញបាន។"
+msgid "Could not create link."
+msgstr "មិនអាចបង្កើតតំណភ្ជាប់បានទេ។"
 
-msgid "Could not read the dropped files."
-msgstr "មិនអាចអានឯកសារដែលបានដកចេញបានទេ។"
+msgid "Restoring from Trash"
+msgstr "កំពុងស្ដារពី Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -630,6 +1208,12 @@ msgstr "ប៊ុកម៉ាកត្រូវបានដកចេញសម្
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "ដាក់ជាសញ្ញា{name}"
+
+msgid "Bookmark renamed"
+msgstr "ចំណាំត្រូវបានប្ដូរឈ្មោះ"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "ចំណាំនោះលែងមាននៅក្នុងផ្នែកចំហៀងទៀតហើយ"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -642,8 +1226,9 @@ msgstr "ធាតុទាំងនេះមិនអាចយកមកវិញ
 msgid "Delete Permanently"
 msgstr "លុបជាអចិន្ត្រៃយ៍"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "បញ្ជា rar គឺចាំបាច់ដើម្បីបង្កើតឯកសាររក្សាទុក RAR។"
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "មិនអាចចម្លងឯកសារបានទេ: {error}"
 
 msgid "This folder is unavailable."
 msgstr "ថតនេះមិនអាចប្រើបាន"
@@ -654,63 +1239,11 @@ msgstr "មិនអាចបើក Terminal បាន។"
 msgid "Send via Bluetooth…"
 msgstr "ផ្ញើតាម Bluetooth…"
 
+msgid "New Document"
+msgstr "ឯកសារថ្មី"
+
 msgid "Parent folders"
 msgstr "ថតឪពុក"
-
-msgid "Dismiss"
-msgstr "បិទ"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "ផ្ទាំងថ្មី (Ctrl+T)"
-
-msgid "File Manager"
-msgstr "កម្មវិធីគ្រប់គ្រងឯកសារ"
-
-msgid "Browse files, archives and network shares"
-msgstr "រកមើលឯកសារ ស្វ៊ីប និងការភ្ជាប់បណ្តាញ"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "ឯកសារ;ថត;រកមើល;ឌីស្ក;"
-
-msgid "New Window"
-msgstr "បង្អួចថ្មី"
-
-msgid "My Computer"
-msgstr "កុំព្យូទ័ររបស់ខ្ញុំ"
-
-msgid "Connect to a network share"
-msgstr "ភ្ជាប់ទៅកាន់ការចែករំលែកបណ្តាញ"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr ""
-"បញ្ចូលពាក្យសម្ងាត់គណនីក្នុងតំបន់របស់អ្នក "
-"ដើម្បីភ្ជាប់ទៅកាន់ការចែករំលែកបណ្តាញ។"
-
-msgid "Disconnect a managed network share"
-msgstr "ផ្តាច់ការភ្ជាប់ពីការចែករំលែកបណ្តាញដែលគ្រប់គ្រង"
-
-msgid "Disconnect a managed network share."
-msgstr "ផ្តាច់ការភ្ជាប់ពីការចែករំលែកបណ្តាញដែលគ្រប់គ្រ"
-
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
-
-msgid "Safely unmount a local volume"
-msgstr "ដោះភ្ជាប់វ៉ុលយូមក្នុងតំបន់ដោយសុវត្ថិភាព"
-
-msgid "Safely unmount a local volume."
-msgstr "ដោ"
-
-
-msgid "Save"
-msgstr "រក្សាទុក"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} បរិមាណ"
 
 msgid "Administrator Mode"
 msgstr "របៀបអ្នកគ្រប់គ្រង"
@@ -727,9 +1260,6 @@ msgstr "ការផ្ទៀងផ្ទាត់អ្នកគ្រប់គ
 msgid "Absolute path"
 msgstr "ផ្លូវដាច់ខាត"
 
-msgid "Parent Folder"
-msgstr "ថតឪពុក"
-
 msgid "Reload"
 msgstr "ផ្ទុកឡើងវិញ"
 
@@ -742,8 +1272,8 @@ msgstr "ចម្លងទៅ…"
 msgid "Move To…"
 msgstr "ផ្លាស់ទីទៅ…"
 
-msgid "Rename"
-msgstr "ប្តូរឈ្មោះ"
+msgid "Save"
+msgstr "រក្សាទុក"
 
 msgid "Save or cancel the current edit first."
 msgstr "សូមរក្សាទុក ឬលុបចោលការកែសម្រួលបច្ចុប្បន្នជាមុនសិន។"
@@ -767,137 +1297,11 @@ msgstr "សូមជ្រើសរើសឯកសារ ឬថតជាមុ�
 msgid "Permanently delete {path} and all its contents?"
 msgstr "លុប {path} និងខ្លឹមសារទាំងអស់របស់វាជាអចិន្"
 
-
-msgid "Enter Administrator Mode"
-msgstr "ចូលទៅកាន់របៀបអ្នកគ្រប់គ្រង"
-
 msgid "Enter the full destination path, including the new name."
 msgstr "បញ្ចូលផ្លូវគោលដៅពេញលេញ រួមទាំងឈ្មោះថ្មី។"
 
 msgid "Invalid name or path"
 msgstr "ឈ្មោះ ឬផ្លូវមិនត្រឹមត្រូវ"
-
-msgid "Paired tab"
-msgstr "ផ្ទាំងដែលភ្ជាប់គ្នា"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "ផ្ទៀងផ្ទាត់អត្តស"
-
-
-msgid "Destination folder"
-msgstr "ថតគោលដៅ"
-
-msgid "Link Target"
-msgstr "គោលដៅតំណ"
-
-msgid "New Shortcut"
-msgstr "ផ្លូវកាត់ថ្មី"
-
-msgid "New Shortcut…"
-msgstr "ផ្លូវកាត់ថ្មី…"
-
-msgid "File, folder or web address"
-msgstr "ឯកសារ �ត ឬអាសយដ្ឋានគេហទំព័រ"
-
-msgid "Paste as Link"
-msgstr "បិទភ្ជាប់ជាតំណ"
-
-msgid "Could not create link."
-msgstr "មិនអាចបង្កើតតំណភ្ជាប់បានទេ។"
-
-msgid "The Desktop folder is unavailable."
-msgstr "ថត Desktop មិនអាចប្រើបាន។"
-
-msgid "Open Target Location"
-msgstr "បើកទីតាំងគោលដៅ"
-
-msgid "Create Symbolic Link"
-msgstr "បង្កើតតំណនិមិត្ត"
-
-msgid "The link target is unavailable or invalid."
-msgstr "គោលដៅតំណមិនអាចប្រើបាន ឬមិនត្រឹមត្រូវ។"
-
-msgid "Create Desktop Shortcut"
-msgstr "បង្កើតផ្លូវកាត់លើផ្ទៃតុ"
-
-msgid "Show file extensions"
-msgstr "បង្ហាញកន្ទុយឯកសារ"
-
-msgid "File previews"
-msgstr "ការមើលឯកសារជាមុន"
-
-msgid "Icon size"
-msgstr "ទំហំរូបតំណាង"
-
-msgid "Zoom out"
-msgstr "បង្រួម"
-
-msgid "Zoom in"
-msgstr "ពង្រីក"
-
-msgid "Reset zoom"
-msgstr "កំណត់ការពង្រីកឡើងវិញ"
-
-msgid "Open"
-msgstr "បើក"
-
-msgid "Open With…"
-msgstr "បើកជាមួយ…"
-
-msgid "(empty file)"
-msgstr "(ឯកសារទទេ)"
-
-msgid "(cannot be shown)"
-msgstr "(មិនអាចបង្ហាញបាន)"
-
-msgid "Next File"
-msgstr "ឯកសារបន្ទាប់"
-
-msgid "Previous File"
-msgstr "ឯកសារមុន"
-
-msgid "Expand Preview"
-msgstr "ពង្រីកការមើលមុន"
-
-msgid "Close Preview"
-msgstr "បិទការមើលមុន"
-
-msgid "Select a file to preview"
-msgstr "ជ្រើសរើសឯកសារដើម្បីមើលមុន"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "បានជ្រើសរើស {count} ឯកសារ · {size} នៅក្នុងឯកសារ"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"ទីតាំងដើម: {path}\n"
-"បានលុប: {date}"
-
-msgid "Applications could not be loaded"
-msgstr "មិនអាចផ្ទុកកម្មវិធីបាន"
-
-msgid "Applications"
-msgstr "កម្មវិធី"
-
-msgid "Application unavailable"
-msgstr "កម្មវិធីមិនអាចប្រើបាន"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store មិនអាចប្រូបាន"
-
-msgid "Show in UFlinux Store"
-msgstr "បង្ហាញក្នុង UFlinux Store"
-
-msgid "Show in Files"
-msgstr "បង្ហាញក្នុងឯកសារ"
-
-msgid "Move to Trash"
-msgstr "ផ្លាស់ទៅកន្រ៏ក"
 
 msgid "This folder is read-only."
 msgstr "ថតនេះអាចអានបានតែប៉ុណ្ណោះ។"
@@ -911,5 +1315,131 @@ msgstr "ផ្លាស់ប្តូរផ្ទៃខាងក្រោយ"
 msgid "Display Settings"
 msgstr "ការកំណត់អេក្រង់"
 
+msgid "Delete"
+msgstr "លុប"
+
+msgid "Copy"
+msgstr "ចម្លង"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "មានតែឯកសារក្នុងម៉ាស៊ីន និងការចែករំលែកដែលបានភ្ជាប់ប៉ុណ្ណោះ ដែលអាចដកចេញបាន។"
+
+msgid "Could not read the dropped files."
+msgstr "មិនអាចអានឯកសារដែលបានដកចេញបានទេ។"
+
 msgid "A folder cannot be dropped into itself."
 msgstr "ថតមិនអាចដាក់ចូលខ្លួនឯងបានទេ។"
+
+msgid "The link target is unavailable or invalid."
+msgstr "គោលដៅតំណមិនអាចប្រើបាន ឬមិនត្រឹមត្រូវ។"
+
+msgid "New Shortcut"
+msgstr "ផ្លូវកាត់ថ្មី"
+
+msgid "File, folder or web address"
+msgstr "ឯកសារ �ត ឬអាសយដ្ឋានគេហទំព័រ"
+
+msgid "Destination folder"
+msgstr "ថតគោលដៅ"
+
+msgid "The Desktop folder is unavailable."
+msgstr "ថត Desktop មិនអាចប្រើបាន។"
+
+msgid "New Shortcut…"
+msgstr "ផ្លូវកាត់ថ្មី…"
+
+msgid "Paste as Link"
+msgstr "បិទភ្ជាប់ជាតំណ"
+
+msgid "Open Target Location"
+msgstr "បើកទីតាំងគោលដៅ"
+
+msgid "Create Symbolic Link"
+msgstr "បង្កើតតំណនិមិត្ត"
+
+msgid "Create Desktop Shortcut"
+msgstr "បង្កើតផ្លូវកាត់លើផ្ទៃតុ"
+
+msgid "New Tab (Ctrl+T)"
+msgstr "ផ្ទាំងថ្មី (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "ផ្ទាំងដែលភ្ជាប់គ្នា"
+
+msgid "Tabs and panes"
+msgstr "ផ្ទាំង និងក្រឡា"
+
+msgid "Next tab"
+msgstr "ផ្ទាំងបន្ទាប់"
+
+msgid "Previous tab"
+msgstr "ផ្ទាំងមុន"
+
+msgid "Grid"
+msgstr "ក្រឡា"
+
+msgid "List"
+msgstr "បញ្ជី"
+
+msgid "Restore Closed Tab"
+msgstr "ស្តារផ្ទាំងដែលបិទ"
+
+msgid "Move Tab to New Window"
+msgstr "ផ្លាស់ផ្ទាំងទៅបង្អួចថ្មី"
+
+msgid "Close Other Tabs"
+msgstr "បិទផ្ទាំងផ្សេងទៀត"
+
+msgid "Close Tab"
+msgstr "បិទផ្ទាំង"
+
+msgid "Icon size"
+msgstr "ទំហំរូបតំណាង"
+
+msgid "Zoom out"
+msgstr "បង្រួម"
+
+msgid "Zoom in"
+msgstr "ពង្រីក"
+
+msgid "Reset zoom"
+msgstr "កំណត់ការពង្រីកឡើងវិញ"
+
+msgid "File Manager"
+msgstr "កម្មវិធីគ្រប់គ្រងឯកសារ"
+
+msgid "Browse files, archives and network shares"
+msgstr "រកមើលឯកសារ ស្វ៊ីប និងការភ្ជាប់បណ្តាញ"
+
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "ឯកសារ;ថត;រកមើល;ឌីស្ក;"
+
+msgid "New Window"
+msgstr "បង្អួចថ្មី"
+
+msgid "My Computer"
+msgstr "កុំព្យូទ័ររបស់ខ្ញុំ"
+
+msgid "Connect to a network share"
+msgstr "ភ្ជាប់ទៅកាន់ការចែករំលែកបណ្តាញ"
+
+msgid "Enter your local account password to connect to the network share."
+msgstr "បញ្ចូលពាក្យសម្ងាត់គណនីក្នុងតំបន់របស់អ្នក ដើម្បីភ្ជាប់ទៅកាន់ការចែករំលែកបណ្តាញ។"
+
+msgid "Disconnect a managed network share"
+msgstr "ផ្តាច់ការភ្ជាប់ពីការចែករំលែកបណ្តាញដែលគ្រប់គ្រង"
+
+msgid "Disconnect a managed network share."
+msgstr "ផ្តាច់ការភ្ជាប់ពីការចែករំលែកបណ្តាញដែលគ្រប់គ្រ"
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr "ផ្ទៀងផ្ទាត់អត្តស"
+
+msgid "Safely unmount a local volume"
+msgstr "ដោះភ្ជាប់វ៉ុលយូមក្នុងតំបន់ដោយសុវត្ថិភាព"
+
+msgid "Safely unmount a local volume."
+msgstr "ដោ"
+
+#~ msgid "Picture previews"
+#~ msgstr "ការមើលជាមុនរូបភាព"

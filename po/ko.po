@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after에는 초 단위로 숫자가 필요합니다"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value}는 숫자가 아닙니다"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "알 수 없는 옵션 {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -41,9 +52,11 @@ msgstr ""
 "\n"
 "사용법:\n"
 "  uflinux-files [PATH|URL ...]          창을 열고, 위치마다 탭 하나씩 사용\n"
-"  uflinux-files --sweep-mounts          더 이상 사용되지 않는 마운트와 남아 있는 파일 정리\n"
+"  uflinux-files --sweep-mounts          더 이상 사용되지 않는 마운트와 남아 "
+"있는 파일 정리\n"
 "  uflinux-files --connect-at-login      로그인 시 연결 표시된 공유를 마운트\n"
-"  uflinux-files --desktop-icons         셸이 데스크톱을 그리고 있지 않다면 데스크톱을 그리기\n"
+"  uflinux-files --desktop-icons         셸이 데스크톱을 그리고 있지 않다면 데"
+"스크톱을 그리기\n"
 "  uflinux-files --version\n"
 "\n"
 "--sweep-mounts 옵션:\n"
@@ -64,7 +77,9 @@ msgstr "데스크톱 세션 버스가 사용할 수 없습니다. 다시 로그�
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
-msgstr "데스크톱 인증 에이전트가 사용할 수 없습니다. UFlinux 데스크톱이 실행 중인지 확인하고 다시 시도하세요."
+msgstr ""
+"데스크톱 인증 에이전트가 사용할 수 없습니다. UFlinux 데스크톱이 실행 중인지 "
+"확인하고 다시 시도하세요."
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "다른 네트워크 작업이 진행 중입니다. 곧 다시 시도하세요."
@@ -93,7 +108,9 @@ msgstr "{share}는 이미 연결된 상태였습니다."
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr "{share}는 마운트되어 있지만 거기서 아무것도 응답하지 않으므로 먼저 정리하세요."
+msgstr ""
+"{share}는 마운트되어 있지만 거기서 아무것도 응답하지 않으므로 먼저 정리하세"
+"요."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
@@ -139,6 +156,33 @@ msgstr "지원되지 않는 인증 방법입니다."
 msgid "{share} is connected."
 msgstr "{share}는 연결되어 있습니다."
 
+msgid "Applications could not be loaded"
+msgstr "프로그램을 로드할 수 없습니다"
+
+msgid "Application unavailable"
+msgstr "프로그램을 사용할 수 없습니다"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux 스토어를 사용할 수 없습니다"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "Show in UFlinux Store"
+msgstr "UFlinux 스토어에서 보기"
+
+msgid "The file clipboard is not valid text."
+msgstr "클립보드의 파일이 올바른 텍스트가 아닙니다."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "클립보드에 알 수 없는 파일 작업이 있습니다."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "로컬 파일과 마운트된 공유만 붙여 넣을 수 있습니다"
+
+msgid "The file clipboard is too large"
+msgstr "클립보드 파일이 너무 큽니다"
+
 msgid "Could not read clipboard files."
 msgstr "클립보드 파일을 읽을 수 없었습니다."
 
@@ -147,6 +191,10 @@ msgstr "리더기를 시작할 수 없습니다."
 
 msgid "Read-only"
 msgstr "읽기 전용"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{total} 중 {free} 여유"
 
 msgid "Format…"
 msgstr "포맷…"
@@ -175,9 +223,60 @@ msgstr "다시 연결"
 msgid "Forget"
 msgstr "잊기"
 
+msgid "Already up to date"
+msgstr "이미 최신입니다"
+
+msgid "Replace this folder?"
+msgstr "이 폴더를 바꾸시겠습니까?"
+
+msgid "Replace this file?"
+msgstr "이 파일을 바꾸시겠습니까?"
+
+msgid "Replace it with:"
+msgstr "다음으로 바꾸기:"
+
+msgid "The one already there:"
+msgstr "이미 있는 파일:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "남은 충돌 {count}개에 모두 적용"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Skip"
+msgstr "건너뛰기"
+
+msgid "_Rename"
+msgstr "_이름 바꾸기"
+
+msgid "_Replace"
+msgstr "_바꾸기"
+
+msgid "Overwrite if _newer"
+msgstr "_더 새로운 경우 덮어쓰기"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "복사 중인 파일이 더 최신이라면 해당 폴더의 파일만 교체하십시오."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "{items}이(가) 있는 폴더"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "폴더"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, {when}에 수정됨"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "“{name}”이라는 {kind}이(가) 이미 {place}에 있습니다."
 
 msgid "Server type"
 msgstr "서버 유형"
@@ -191,10 +290,6 @@ msgstr "안전한 연결 사용"
 
 msgid "Remember this password"
 msgstr "이 비밀번호를 기억하십시오"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "취소"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -213,9 +308,54 @@ msgstr "연결 중…"
 msgid "The connection worker stopped. Try again."
 msgstr "연결 작업자가 중단되었습니다. 다시 시도하십시오."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: 마운트를 시작할 수 없습니다"
+
+msgid "Templates is disabled"
+msgstr "템플릿이 비활성화되었습니다"
+
+msgid "The template is no longer available"
+msgstr "템플릿을 더 이상 사용할 수 없습니다"
+
+msgid "No free name for this template"
+msgstr "이 템플릿에 쓸 수 있는 이름이 없습니다"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "포맷"
+
+msgid "Archive name"
+msgstr "압축 파일 이름"
+
+msgid "Enter a filename."
+msgstr "파일 이름을 입력하세요."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "RAR 아카이브를 생성하려면 rar 명령어가 필요함"
+
+msgid "An item with this name already exists."
+msgstr "같은 이름의 항목이 이미 있습니다."
+
+msgid "Compress"
+msgstr "압축"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "만들기를 취소했습니다."
+
+msgid "The selected items must share a folder"
+msgstr "선택한 항목은 같은 폴더에 있어야 합니다"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "이 압축 파일을 만들려면 {tool}이 필요합니다."
+
+msgid "Show in Files"
+msgstr "파일에서 보기"
+
+msgid "Move to Trash"
+msgstr "휴지통에 버리기"
 
 msgid "Unmount"
 msgstr "마운트 해제"
@@ -227,21 +367,56 @@ msgstr "꺼내기"
 msgid "Properties"
 msgstr "속성"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} 볼륨"
+
+msgid "DVD Drive"
+msgstr "DVD 드라이브"
+
+msgid "No readable disc"
+msgstr "읽을 수 있는 디스크가 없습니다"
+
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks를 열 수 없습니다."
 
 msgid "The drive changed or is no longer available."
 msgstr "드라이브가 변경되었거나 더 이상 사용할 수 없습니다."
 
+msgid "Could not unmount the volume."
+msgstr "볼륨을 마운트 해제할 수 없었습니다."
+
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
-msgstr "이 드라이브는 다른 드라이브들과 전력을 공유합니다. 볼륨을 별도로 마운트 해제하십시오."
+msgstr ""
+"이 드라이브는 다른 드라이브들과 전력을 공유합니다. 볼륨을 별도로 마운트 해제"
+"하십시오."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "이 드라이브는 꺼낼 수 없습니다. 볼륨을 별도로 마운트 해제하십시오."
 
-msgid "Could not unmount the volume."
-msgstr "볼륨을 마운트 해제할 수 없었습니다."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: 압축 풀려면 압축 파일이 필요합니다."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: 압축을 풀 폴더가 없습니다."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "{label} 압축 풀기를 중지했습니다."
+
+msgid "Moving to trash"
+msgstr "휴지통으로 이동 중"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: 저장할 내용이 없습니다."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: 저장을 위한 워커를 시작할 수 없습니다."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -250,8 +425,129 @@ msgstr "다른 프로그램으로 열기"
 msgid "No application is registered for this file."
 msgstr "이 파일에 대해 등록된 애플리케이션이 없습니다."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "{name}(으)로 열기"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "{name}(으)로 열 수 없습니다: {error}"
+
+msgid "Untitled folder"
+msgstr "제목 없는 폴더"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: 붙여넣으려면 디스크의 폴더가 필요합니다."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: 디스크의 파일이 아닙니다."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: 폴더를 자기 자신 안에는 복사할 수 없습니다."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: 이미 이 폴더에 있습니다."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: 폴더를 자기 자신 안에는 이동할 수 없습니다."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: 이름으로 쓸 수 없습니다."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: 이미 최신입니다."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: 붙여넣지 않았습니다."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "{place}에 {items} 붙여넣기를 취소했습니다."
+
+msgid "Operation cancelled"
+msgstr "작업을 취소했습니다"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Trash로 이동할 수 없습니다. 항목이 원래 자리에 남아 있습니다: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "이 작업의 워커를 시작할 수 없습니다."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} 중지됨"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows}을(를) 휴지통으로 이동했습니다"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows}을(를) 삭제했습니다"
+
 msgid "Nothing to paste."
 msgstr "붙여넣을 내용이 없습니다."
+
+msgid "Multiple folders"
+msgstr "여러 폴더"
+
+msgid "Missing destination directory"
+msgstr "대상 폴더가 없습니다"
+
+msgid "Missing temporary file"
+msgstr "임시 파일이 없습니다"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. 이동한 파일을 {place}에 저장했습니다"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: 원본과 대상이 같습니다"
+
+msgid "Could not safely back up the existing file"
+msgstr "기존 파일을 안전하게 백업할 수 없습니다"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "{name}이라는 파일이 이미 있습니다."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: 디스크의 파일이 아닙니다."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: 디스크의 폴더가 아닙니다."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "폴더 이름:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "새 폴더"
+
+msgid "New name:"
+msgstr "새 이름:"
+
+msgid "Rename"
+msgstr "이름 변경"
+
+msgid "Name for the shortcut:"
+msgstr "바로 가기 이름:"
+
+msgid "Rename Bookmark"
+msgstr "북마크 이름 바꾸기"
 
 msgid "A name is needed."
 msgstr "이름이 필요합니다."
@@ -261,14 +557,66 @@ msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "(개수 0, 1, 2, 3, 4, 5, 6, 7) {count} 개체"
 
+msgid "Applications"
+msgstr "프로그램"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free}바이트 여유"
+
+msgid "Move Up"
+msgstr "위로 이동"
+
+msgid "Move Down"
+msgstr "아래로 이동"
+
 msgid "Reconnect…"
 msgstr "재연결 중…"
+
+msgid "Do Not Connect at Login"
+msgstr "로그인 시 연결하지 않음"
+
+msgid "Connect at Login"
+msgstr "로그인 시 연결"
 
 msgid "File name"
 msgstr "파일 이름"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "파일 열기"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "폴더 선택"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "파일 저장"
+
+msgid "UFlinux Files"
+msgstr "UFlinux 파일 관리자"
+
 msgid "_Cancel"
 msgstr "취소（_C）"
+
+msgid "_Open"
+msgstr "_열기"
+
+msgid "_Select"
+msgstr "_선택"
+
+msgid "_Save"
+msgstr "_저장"
+
+msgid "Back (Alt+Left)"
+msgstr "뒤로 (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "앞으로 (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "사이드바 전환 (F9)"
 
 msgid "Folder location"
 msgstr "폴더 위치"
@@ -276,8 +624,55 @@ msgstr "폴더 위치"
 msgid "Search this folder"
 msgstr "이 폴더를 검색하십시오"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "상위 폴더 (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "검색 (Ctrl+F)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid View"
+msgstr "격자 보기"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List View"
+msgstr "목록 보기"
+
+msgid "Sort by Name"
+msgstr "이름 기준 정렬"
+
+msgid "Sort by Size"
+msgstr "크기 기준 정렬"
+
+msgid "Sort by Type"
+msgstr "종류 기준 정렬"
+
+msgid "Sort by Date"
+msgstr "날짜 기준 정렬"
+
+msgid "Automatic Preview"
+msgstr "자동 미리보기"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "숨김 파일 표시"
+
+msgid "Refresh"
+msgstr "새로 고침"
+
 msgid "View and Sort"
 msgstr "보기 및 정렬"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "새 폴더 (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "상위 폴더"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "현재 폴더에 파일 {count}개 저장"
 
 msgid "File _name"
 msgstr "파일 _명"
@@ -301,11 +696,21 @@ msgstr "만들기"
 msgid "Could not create the folder"
 msgstr "폴더를 만들 수 없었습니다"
 
+msgid "Replace existing file?"
+msgstr "기존 파일을 대체할까요?"
+
+msgid "A file with this name already exists."
+msgstr "같은 이름의 파일이 이미 있습니다."
+
 msgid "Replace"
 msgstr "대체"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "절대 경로 또는 로컬 파일 URI를 입력하세요"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "폴더 열기"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "로컬 폴더 또는 연결된 드라이브를 선택하세요"
@@ -316,8 +721,64 @@ msgstr "불러오는 중…"
 msgid "Folder unavailable"
 msgstr "폴더 이용 불가"
 
+msgid "No matching files"
+msgstr "일치하는 파일이 없습니다"
+
+msgid "No available items"
+msgstr "사용 가능한 항목이 없습니다"
+
+msgid "No files here"
+msgstr "여기에 파일이 없습니다"
+
+msgid "Bookmark This Folder"
+msgstr "이 폴더를 북마크에 추가"
+
+msgid "Remove Bookmark"
+msgstr "즐겨찾기 제거"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "폴더로 추출"
+
 msgid "Open in Terminal"
 msgstr "터미널에서 열기"
+
+msgid "Empty Trash…"
+msgstr "빈 휴지통…"
+
+msgid "Restore"
+msgstr "복원"
+
+msgid "Open in New Tab"
+msgstr "새 탭에서 열기"
+
+msgid "Open in Other Pane"
+msgstr "다른 창에서 열기"
+
+msgid "Copy to Other Pane"
+msgstr "다른 창에 복사"
+
+msgid "Move to Other Pane"
+msgstr "다른 창으로 이동"
+
+msgid "More Actions"
+msgstr "추가 작업"
+
+msgid "(empty file)"
+msgstr "(빈 파일)"
+
+msgid "(cannot be shown)"
+msgstr "(표시할 수 없음)"
+
+msgid "Size"
+msgstr "크기"
+
+msgid "Date modified"
+msgstr "수정 날짜"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "권한"
 
 msgid "No visible items"
 msgstr "표시되는 항목 없음"
@@ -326,6 +787,29 @@ msgstr "표시되는 항목 없음"
 msgid "Preview"
 msgstr "미리 보기"
 
+msgid "Next File"
+msgstr "다음 파일"
+
+msgid "Previous File"
+msgstr "이전 파일"
+
+msgid "Open With…"
+msgstr "다른 프로그램으로 열기…"
+
+msgid "Expand Preview"
+msgstr "미리보기 확대"
+
+msgid "Close Preview"
+msgstr "미리 보기 닫기"
+
+msgid "Select a file to preview"
+msgstr "미리볼 파일을 선택하세요"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count}개 항목 선택됨 · 파일 크기 {size}"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "내용"
@@ -333,11 +817,25 @@ msgstr "내용"
 msgid "Reading…"
 msgstr "읽는 중…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"원본 위치: {path}\n"
+"삭제됨: {date}"
+
 msgid "Play preview"
 msgstr "미리보기 재생"
 
 msgid "This media cannot be played here."
 msgstr "이 미디어는 여기에서 재생할 수 없습니다."
+
+msgid "Size unknown"
+msgstr "크기 알 수 없음"
+
+msgid "Link Target"
+msgstr "링크 대상"
 
 msgid "Copy Location"
 msgstr "위치 복사"
@@ -346,15 +844,23 @@ msgstr "위치 복사"
 msgid "Open Parent Folder"
 msgstr "상위 폴더 열기"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "권한"
-
 msgid "Nothing could be read"
 msgstr "읽을 수 있는 것은 없음"
 
+msgid "The search answer is not one this program can read."
+msgstr "검색 응답을 이 프로그램에서 읽을 수 없습니다."
+
 msgid "Search files and apps"
 msgstr "파일과 앱 검색"
+
+msgid "Folder and Subfolders"
+msgstr "폴더 및 하위 폴더"
+
+msgid "Home"
+msgstr "홈"
+
+msgid "Everywhere"
+msgstr "전체 위치"
 
 msgid "Where to look"
 msgstr "어디서 찾아야 할까"
@@ -372,11 +878,34 @@ msgstr "검색하는 중…"
 msgid "That search is too long to send."
 msgstr "그 검색은 보내기에는 너무 길다."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "{what} 색인 중 — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "{what} 색인 중 — {total}건 중 {done}건 완료"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "일치 항목 {total}개 중 {shown}개 표시"
+
 msgid "No matches"
 msgstr "일치 항목 없음"
 
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "(개수 0, 1, 2, 3, 4, 5, 6, 7) {count} 개체"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "검색을 사용할 수 없습니다: {reason}"
+
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr "검색이 실행되고 있지 않습니다. 시작 uflinux-searchd하거나, 로그아웃한 후 다시 로그인하세요."
+msgstr ""
+"검색이 실행되고 있지 않습니다. 시작 uflinux-searchd하거나, 로그아웃한 후 다"
+"시 로그인하세요."
 
 msgid "Search took too long to answer. Try again."
 msgstr "검색에 응답하는 데 너무 오래 걸렸습니다. 다시 시도해 보세요."
@@ -385,7 +914,8 @@ msgid "The index is being rebuilt. Try again in a moment."
 msgstr "인덱스가 재구축 중입니다. 잠시 후 다시 시도해 보세요."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr "한 번에 표시할 수 있는 일치 항목이 너무 많습니다. 검색 범위를 좁히세요."
+msgstr ""
+"한 번에 표시할 수 있는 일치 항목이 너무 많습니다. 검색 범위를 좁히세요."
 
 msgid "The search index rejected this query."
 msgstr "검색 인덱스가 이 쿼리를 거부했습니다."
@@ -437,6 +967,10 @@ msgstr "전송 속도"
 msgid "Measuring speed…"
 msgstr "측정 속도…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{from}에서 {to}(으)로 {detail} {verb}"
+
 msgid "100% complete"
 msgstr "100% c완료"
 
@@ -476,6 +1010,25 @@ msgstr "일시 중지 · {written} 작성됨"
 msgid "{written} so far"
 msgstr "{written} 지금까지"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "약 {count}초"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "(개수 0, 1, 2, 3, 4, 5, 6, 7) {count} 개체"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "약 {count}시간"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "약 {count}일"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "파일 동작"
@@ -486,15 +1039,72 @@ msgstr "전체 일시 중지"
 msgid "Cancel All"
 msgstr "전체 취소"
 
+msgid "In progress"
+msgstr "진행 중"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "파일 작업 ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "모두 재개"
+
 msgid "Show transfer details"
 msgstr "전송 세부 정보 표시"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "휴지통에서 {rows}을(를) 되돌렸습니다"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows}을(를) 되돌렸습니다"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows}을(를) 제거했습니다"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " {folder}에서 되돌리지 않은 파일을 확인하십시오."
 
 msgid "Undoing stopped"
 msgstr "중단된 작업 되돌리기"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "{name}을(를) 대체했으며 기존 내용은 사라졌습니다."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "{name}을(를) 대체했으며 기존 내용을 보존하지 못했습니다."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"{name}을(를) 복원할 수 없습니다 ({error}). 원본을 {place}에 저장했습니다"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count}개 선택됨 / 전체 {shown}개"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "빈 폴더"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "일치 항목 없음. 검색을 지우면 모든 항목을 표시합니다."
+
+msgid "Clear Search"
+msgstr "검색 지우기"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "이 위치를 불러오지 못했습니다. F5를 눌러 다시 시도하십시오."
+
+msgid "Retry"
+msgstr "다시 시도"
 
 msgid "Columns"
 msgstr "열"
@@ -502,15 +1112,21 @@ msgstr "열"
 msgid "Restore Selected"
 msgstr "선택 항목 복원"
 
-msgid "Empty Trash…"
-msgstr "빈 휴지통…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "주 메뉴"
 
 msgid "Could not start loading this collection."
 msgstr "이 컬렉션을 불러오지 못했습니다."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: 읽기 작업을 시작할 수 없습니다."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: 이 폴더를 다시 불러올 때까지 이곳의 변경 사항이 표시되지 않습니다."
 
 msgid "Trash is empty"
 msgstr "휴지통이 비어 있습니다"
@@ -525,14 +1141,18 @@ msgstr "아직 별표 표시된 항목은 없습니다"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} 이용할 수 없음"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "이 위치를 불러오지 못했습니다. F5를 눌러 다시 시도하십시오."
+msgid "Enter Administrator Mode"
+msgstr "관리자 모드로 들어가기"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "열기 전에 휴지통에서 이 항목을 복원하십시오."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "사이드바 전환 (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "{name}을(를) 열 수 없습니다: {error}"
+
+msgid "Dismiss"
+msgstr "닫기"
 
 msgid "Show All Tabs"
 msgstr "모든 탭 표시"
@@ -560,8 +1180,12 @@ msgstr "주소"
 msgid "Filter names in this folder"
 msgstr "이 폴더의 이름 필터링"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "일치 항목 없음. 검색을 지우면 모든 항목을 표시합니다."
+msgid "New Tab"
+msgstr "새 탭"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Split View"
+msgstr "분할 보기"
 
 msgid "Keyboard Shortcuts"
 msgstr "키보드 바로 가기"
@@ -573,31 +1197,21 @@ msgstr "입력 취소"
 msgid "Sidebar"
 msgstr "가장자리 창"
 
-msgid "Automatic Preview"
-msgstr "자동 미리보기"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "새 폴더"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "숨김 파일 표시"
 
-msgid "Picture previews"
-msgstr "이미지 미리보기"
+msgid "Show file extensions"
+msgstr "파일 확장자 표시"
+
+msgid "File previews"
+msgstr "파일 미리 보기"
 
 msgid "New window"
 msgstr "새 창"
 
-msgid "Size"
-msgstr "크기"
-
 msgid "Type"
 msgstr "유형"
-
-msgid "Date modified"
-msgstr "수정 날짜"
 
 msgid "Reverse order"
 msgstr "역순"
@@ -609,8 +1223,9 @@ msgstr "보기"
 msgid "Sort By"
 msgstr "정렬 기준"
 
-msgid "This volume cannot be opened."
-msgstr "이 볼륨은 열 수 없습니다."
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "네트워크 연결을 열 수 없습니다: {error}"
 
 msgid "Drive ejected."
 msgstr "드라이브 제거됨."
@@ -618,17 +1233,11 @@ msgstr "드라이브 제거됨."
 msgid "Drive operation failed."
 msgstr "드라이브 작동 실패."
 
-msgid "The mount point is in use."
-msgstr "마운트 지점이 사용 중입니다."
-
 msgid "Volume mounted"
 msgstr "볼륨 마운트됨"
 
 msgid "Volume safe to remove"
 msgstr "볼륨은 안전하게 제거 가능함"
-
-msgid "Could not change the volume mount"
-msgstr "볼륨 마운트 변경에 실패함"
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "다시 연결하기 전에 오래된 공유를 분리하십시오."
@@ -636,11 +1245,11 @@ msgstr "다시 연결하기 전에 오래된 공유를 분리하십시오."
 msgid "Could not save the login preference. Try again shortly."
 msgstr "로그인 설정을 저장할 수 없음. 곧 다시 시도해 주십시오."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "드롭할 수 있는 것은 로컬 파일과 마운트된 공유만 가능함"
+msgid "Could not create link."
+msgstr "링크를 만들 수 없습니다."
 
-msgid "Could not read the dropped files."
-msgstr "드롭한 파일을 읽을 수 없음"
+msgid "Restoring from Trash"
+msgstr "Trash에서 복원하는 중"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -650,10 +1259,17 @@ msgstr "{name}의 북마크 제거됨"
 msgid "Bookmarked {name}"
 msgstr "북마크된 {name}"
 
+msgid "Bookmark renamed"
+msgstr "즐겨찾기 이름을 변경했습니다"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "해당 북마크가 사이드바에 없습니다"
+
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "(개수 0, 1, 2, 3, 4, 5, 6, 7) {count} 항목을 영구적으로 삭제하시겠습니까?"
+msgstr[0] ""
+"(개수 0, 1, 2, 3, 4, 5, 6, 7) {count} 항목을 영구적으로 삭제하시겠습니까?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "이 항목들은 휴지통에서 복구할 수 없음"
@@ -661,8 +1277,9 @@ msgstr "이 항목들은 휴지통에서 복구할 수 없음"
 msgid "Delete Permanently"
 msgstr "영구 삭제"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "RAR 아카이브를 생성하려면 rar 명령어가 필요함"
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "파일을 복사할 수 없습니다: {error}"
 
 msgid "This folder is unavailable."
 msgstr "이 폴더는 사용할 수 없습니다."
@@ -673,71 +1290,11 @@ msgstr "터미널을 열 수 없었습니다."
 msgid "Send via Bluetooth…"
 msgstr "Bluetooth로 보내기…"
 
+msgid "New Document"
+msgstr "새 문서"
+
 msgid "Parent folders"
 msgstr "상위 폴더"
-
-msgid "Dismiss"
-msgstr "닫기"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "새 탭 (Ctrl+T)"
-
-msgid "File Manager"
-msgstr "파일 관리자"
-
-msgid "Browse files, archives and network shares"
-msgstr "파일, 아카이브 및 네트워크 공유를 탐색"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "폴더;관리자;탐색;디스크;문서;아카이브;"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Window"
-msgstr "새 창"
-
-msgid "My Computer"
-msgstr "내 컴퓨터"
-
-msgid "Connect to a network share"
-msgstr "네트워크 공유에 연결"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr "네트워크 공유에 연결하려면 로컬 계정 비밀번호를 입력하십시오."
-
-msgid "Disconnect a managed network share"
-msgstr "관리되는 네트워크 공유 연결 해제"
-
-msgid "Disconnect a managed network share."
-msgstr "관리된 네트워크 공유를 연결 해제합니다."
-
-msgid "Mount a local volume"
-msgstr "로컬 볼륨을 마운트합니다."
-
-msgid "Mount a local volume."
-msgstr "로컬 볼륨을 마운트합니다."
-
-msgid "Safely unmount a local volume"
-msgstr "로컬 볼륨을 안전하게 마운트 해제합니다."
-
-msgid "Safely unmount a local volume."
-msgstr "로컬 볼륨을 안전하게 마운트 해제합니다."
-
-
-msgid "Rename"
-msgstr "이름 변경"
-
-msgid "Save"
-msgstr "저장"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "이 탭에서 보호된 파일을 관리하려면 인증하십시오."
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} 볼륨"
-
-msgid "Enter Administrator Mode"
-msgstr "관리자 모드로 들어가기"
 
 msgid "Administrator Mode"
 msgstr "관리자 모드"
@@ -754,9 +1311,6 @@ msgstr "관리자 인증이 취소되었거나 실패했습니다."
 msgid "Absolute path"
 msgstr "절대 경로"
 
-msgid "Parent Folder"
-msgstr "상위 폴더"
-
 msgid "Reload"
 msgstr "다시 불러오기"
 
@@ -768,6 +1322,9 @@ msgstr "복사할 위치…"
 
 msgid "Move To…"
 msgstr "이동할 위치…"
+
+msgid "Save"
+msgstr "저장"
 
 msgid "Save or cancel the current edit first."
 msgstr "먼저 현재 편집을 저장하거나 취소하십시오."
@@ -797,17 +1354,35 @@ msgstr "새 이름을 포함하여 전체 대상 경로를 입력하십시오."
 msgid "Invalid name or path"
 msgstr "잘못된 이름 또는 경로"
 
-msgid "Paired tab"
-msgstr "짝지어진 탭"
+msgid "This folder is read-only."
+msgstr "이 폴더는 읽기 전용입니다."
 
-msgid "Link Target"
-msgstr "링크 대상"
+msgid "Open Desktop in Files"
+msgstr "파일에서 데스크탑 열기"
+
+msgid "Change Wallpaper"
+msgstr "배경화면 변경"
+
+msgid "Display Settings"
+msgstr "디스플레이 설정"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "드롭할 수 있는 것은 로컬 파일과 마운트된 공유만 가능함"
+
+msgid "Could not read the dropped files."
+msgstr "드롭한 파일을 읽을 수 없음"
+
+msgid "A folder cannot be dropped into itself."
+msgstr "폴더를 자신 안으로 끌어서 놓을 수 없습니다."
 
 msgid "The link target is unavailable or invalid."
 msgstr "링크 대상을 사용할 수 없거나 올바르지 않습니다."
-
-msgid "Could not create link."
-msgstr "링크를 만들 수 없습니다."
 
 msgid "New Shortcut"
 msgstr "새 바로 가기"
@@ -821,6 +1396,9 @@ msgstr "대상 폴더"
 msgid "The Desktop folder is unavailable."
 msgstr "바탕 화면 폴더를 사용할 수 없습니다."
 
+msgid "New Shortcut…"
+msgstr "새 바로 가기…"
+
 msgid "Paste as Link"
 msgstr "링크로 붙여넣기"
 
@@ -833,14 +1411,41 @@ msgstr "심볼릭 링크 만들기"
 msgid "Create Desktop Shortcut"
 msgstr "바탕 화면에 바로 가기 만들기"
 
-msgid "New Shortcut…"
-msgstr "새 바로 가기…"
+msgid "New Tab (Ctrl+T)"
+msgstr "새 탭 (Ctrl+T)"
 
-msgid "Show file extensions"
-msgstr "파일 확장자 표시"
+msgid "Paired tab"
+msgstr "짝지어진 탭"
 
-msgid "File previews"
-msgstr "파일 미리 보기"
+msgid "Tabs and panes"
+msgstr "탭 및 창"
+
+msgid "Next tab"
+msgstr "다음 탭"
+
+msgid "Previous tab"
+msgstr "이전 탭"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid"
+msgstr "격자"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List"
+msgstr "목록"
+
+msgid "Restore Closed Tab"
+msgstr "닫은 탭 복원"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "탭을 새 창으로 이동"
+
+msgid "Close Other Tabs"
+msgstr "다른 탭 닫기"
+
+msgid "Close Tab"
+msgstr "탭 닫기"
 
 msgid "Icon size"
 msgstr "아이콘 크기"
@@ -854,78 +1459,57 @@ msgstr "확대"
 msgid "Reset zoom"
 msgstr "확대 비율 초기화"
 
-msgid "Open"
-msgstr "열기"
+msgid "File Manager"
+msgstr "파일 관리자"
 
-msgid "Open With…"
-msgstr "다른 프로그램으로 열기…"
+msgid "Browse files, archives and network shares"
+msgstr "파일, 아카이브 및 네트워크 공유를 탐색"
 
-msgid "Close Preview"
-msgstr "미리 보기 닫기"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "폴더;관리자;탐색;디스크;문서;아카이브;"
 
-msgid "(empty file)"
-msgstr "(빈 파일)"
+# Matched against installed GNOME translation catalogs.
+msgid "New Window"
+msgstr "새 창"
 
-msgid "(cannot be shown)"
-msgstr "(표시할 수 없음)"
+msgid "My Computer"
+msgstr "내 컴퓨터"
 
-msgid "Next File"
-msgstr "다음 파일"
+msgid "Connect to a network share"
+msgstr "네트워크 공유에 연결"
 
-msgid "Previous File"
-msgstr "이전 파일"
+msgid "Enter your local account password to connect to the network share."
+msgstr "네트워크 공유에 연결하려면 로컬 계정 비밀번호를 입력하십시오."
 
-msgid "Expand Preview"
-msgstr "미리보기 확대"
+msgid "Disconnect a managed network share"
+msgstr "관리되는 네트워크 공유 연결 해제"
 
-msgid "Select a file to preview"
-msgstr "미리볼 파일을 선택하세요"
+msgid "Disconnect a managed network share."
+msgstr "관리된 네트워크 공유를 연결 해제합니다."
 
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"원본 위치: {path}\n"
-"삭제됨: {date}"
+msgid "Authenticate to manage protected files in this tab."
+msgstr "이 탭에서 보호된 파일을 관리하려면 인증하십시오."
 
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count}개 항목 선택됨 · 파일 크기 {size}"
+msgid "Safely unmount a local volume"
+msgstr "로컬 볼륨을 안전하게 마운트 해제합니다."
 
-msgid "Applications could not be loaded"
-msgstr "프로그램을 로드할 수 없습니다"
+msgid "Safely unmount a local volume."
+msgstr "로컬 볼륨을 안전하게 마운트 해제합니다."
 
-msgid "Show in Files"
-msgstr "파일에서 보기"
+#~ msgid "Picture previews"
+#~ msgstr "이미지 미리보기"
 
-msgid "Applications"
-msgstr "프로그램"
+#~ msgid "This volume cannot be opened."
+#~ msgstr "이 볼륨은 열 수 없습니다."
 
-msgid "Display Settings"
-msgstr "디스플레이 설정"
+#~ msgid "The mount point is in use."
+#~ msgstr "마운트 지점이 사용 중입니다."
 
-msgid "Application unavailable"
-msgstr "프로그램을 사용할 수 없습니다"
+#~ msgid "Could not change the volume mount"
+#~ msgstr "볼륨 마운트 변경에 실패함"
 
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux 스토어를 사용할 수 없습니다"
+#~ msgid "Mount a local volume"
+#~ msgstr "로컬 볼륨을 마운트합니다."
 
-msgid "Show in UFlinux Store"
-msgstr "UFlinux 스토어에서 보기"
-
-msgid "Move to Trash"
-msgstr "휴지통에 버리기"
-
-msgid "This folder is read-only."
-msgstr "이 폴더는 읽기 전용입니다."
-
-msgid "Open Desktop in Files"
-msgstr "파일에서 데스크탑 열기"
-
-msgid "Change Wallpaper"
-msgstr "배경화면 변경"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "폴더를 자신 안으로 끌어서 놓을 수 없습니다."
+#~ msgid "Mount a local volume."
+#~ msgstr "로컬 볼륨을 마운트합니다."

@@ -18,7 +18,7 @@
 //! has anything in it either.
 
 use std::cell::Cell;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::thread;
 use std::time::{Duration, Instant, SystemTime};
@@ -61,7 +61,7 @@ const SIDE_ATTRIBUTES: &str = "standard::type,standard::size,time::modified";
 const TIME_MODIFIED: &str = "time::modified";
 
 /// The name the new-folder dialog offers before any counter is added.
-const UNTITLED: &str = "Untitled folder";
+const UNTITLED: &str = super::window::mark("Untitled folder");
 
 /// What a paste should do with what the clipboard holds.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -453,24 +453,24 @@ pub fn plan(sources: &[Entry], folder: &Location, transfer: Transfer) -> Plan {
     // Archive rows and `computer://` have no directory to write into; the reader
     // that produced them can list them but not change them.
     if !folder.is_real() {
-        plan.skipped.push(format!(
-            "{}: paste needs a folder on disk.",
-            folder.display()
-        ));
+        plan.skipped.push(
+            crate::tr("{path}: paste needs a folder on disk.")
+                .replace("{path}", &folder.display().to_string()),
+        );
         return plan;
     }
     for source in sources {
         let from = &source.location;
         if !from.is_real() {
             plan.skipped
-                .push(format!("{}: not a file on disk.", source.name));
+                .push(crate::tr("{name}: not a file on disk.").replace("{name}", &source.name));
             continue;
         }
         if transfer == Transfer::Copy && source.kind.is_dir() && folder.is_within(from) {
-            plan.skipped.push(format!(
-                "{}: cannot copy a folder into itself.",
-                source.name
-            ));
+            plan.skipped.push(
+                crate::tr("{name}: cannot copy a folder into itself.")
+                    .replace("{name}", &source.name),
+            );
             continue;
         }
         if transfer == Transfer::Move {
@@ -478,23 +478,25 @@ pub fn plan(sources: &[Entry], folder: &Location, transfer: Transfer) -> Plan {
             // `g_file_move` answers with an error; saying so here is both cheaper
             // and clearer than passing that error through.
             if from.parent().as_ref() == Some(folder) {
-                plan.skipped
-                    .push(format!("{}: already in this folder.", source.name));
+                plan.skipped.push(
+                    crate::tr("{name}: already in this folder.").replace("{name}", &source.name),
+                );
                 continue;
             }
             // `mv a a/b` is the one move that cannot be answered by renaming, and
             // `GIO` reports it as a failure partway through.
             if source.kind.is_dir() && folder.is_within(from) {
-                plan.skipped.push(format!(
-                    "{}: cannot move a folder into itself.",
-                    source.name
-                ));
+                plan.skipped.push(
+                    crate::tr("{name}: cannot move a folder into itself.")
+                        .replace("{name}", &source.name),
+                );
                 continue;
             }
         }
         let Ok(base) = folder.join(&source.name) else {
-            plan.skipped
-                .push(format!("{}: cannot be used as a name.", source.name));
+            plan.skipped.push(
+                crate::tr("{name}: cannot be used as a name.").replace("{name}", &source.name),
+            );
             continue;
         };
         // One `stat` per row, and the answer decides everything below: a free
@@ -624,18 +626,20 @@ pub fn resolve(mut plan: Plan, mut answer: impl FnMut(&Conflict) -> Choose) -> P
                     step.replace = true;
                     kept.push(step);
                 } else {
-                    skipped.push(format!("{}: already up to date.", conflict.name));
+                    skipped.push(
+                        crate::tr("{name}: already up to date.").replace("{name}", &conflict.name),
+                    );
                 }
             }
             Choose::Skip | Choose::SkipAll => {
-                skipped.push(format!("{}: not pasted.", conflict.name));
+                skipped.push(crate::tr("{name}: not pasted.").replace("{name}", &conflict.name));
             }
             Choose::Cancel => {
-                skipped.push(format!(
-                    "Paste of {} into {} cancelled.",
-                    count(total),
-                    conflict.into.display()
-                ));
+                skipped.push(
+                    crate::tr("Paste of {items} into {place} cancelled.")
+                        .replace("{items}", &count(total))
+                        .replace("{place}", &conflict.into.display().to_string()),
+                );
                 plan.steps.clear();
                 plan.skipped = skipped;
                 return plan;
@@ -913,7 +917,7 @@ pub(super) fn copy_tree(
         if brake.pulled() {
             return Err(glib::Error::new(
                 gio::IOErrorEnum::Failed,
-                "Operation cancelled",
+                super::window::mark("Operation cancelled"),
             ));
         }
         let source = from.child(&child.name);
@@ -1010,7 +1014,10 @@ pub(crate) fn remove_all(file: &gio::File, brake: &Brake) -> Result<(), glib::Er
 fn discard_one(file: &gio::File, brake: &Brake) -> Result<Gone, String> {
     file.trash(Some(brake.gio()))
         .map(|()| Gone::Trashed)
-        .map_err(|error| format!("Could not move to Trash; the item was left in place: {error}"))
+        .map_err(|error| {
+            crate::tr("Could not move to Trash; the item was left in place: {error}")
+                .replace("{error}", &error.to_string())
+        })
 }
 
 /// Hand work to a worker and report its outcome through the queue.
@@ -1082,7 +1089,9 @@ pub(crate) fn spawn_transfer(
             worker.send(Event::JobFinished { id, outcome });
         });
     if spawned.is_err() {
-        let outcome = Outcome::failed("Cannot start a worker for this operation.");
+        let outcome = Outcome::failed(super::window::mark(
+            "Cannot start a worker for this operation.",
+        ));
         if let Some(hub) = failure {
             hub.send(Event::Ended {
                 id: id.raw(),
@@ -1161,8 +1170,36 @@ pub fn discard(handle: &Handle, jobs: &Jobs, entries: &[Entry], permanent: bool)
                     break;
                 }
                 let Some(target) = file(&entry.location) else {
-                    failures.push(format!("{}: not a file on disk.", entry.name));
+                    failures.push(
+                        crate::tr("{name}: not a file on disk.").replace("{name}", &entry.name),
+                    );
                     continue;
+                };
+                // A row that is already in the bin is deleted as a pair, and the
+                // pair comes apart in the order that cannot lie: the `trashinfo`
+                // first, then the bytes. A sidecar left behind by a delete that
+                // worked and a removal that did not is worse than either half on its
+                // own — the next row trashed under that stored name is read with this
+                // one's original path and deletion date, so the bin starts showing a
+                // file the user never put there. A sidecar that will not move stops
+                // the delete instead of following it, and a delete that then fails
+                // puts the sidecar back where it was found.
+                let sidecar = if permanent {
+                    match trash_items
+                        .iter()
+                        .find(|item| item.stored == entry.location)
+                    {
+                        Some(item) => match take_sidecar(&item.info) {
+                            Ok(body) => Some((item.info.clone(), body)),
+                            Err(error) => {
+                                failures.push(format!("{}: {error}", entry.name));
+                                continue;
+                            }
+                        },
+                        None => None,
+                    }
+                } else {
+                    None
                 };
                 let removed = if permanent {
                     remove_all(&target, brake)
@@ -1178,12 +1215,6 @@ pub fn discard(handle: &Handle, jobs: &Jobs, entries: &[Entry], permanent: bool)
                     }
                     Ok(Gone::Deleted) => {
                         deleted += 1;
-                        if let Some(item) = trash_items
-                            .iter()
-                            .find(|item| item.stored == entry.location)
-                        {
-                            let _ = std::fs::remove_file(&item.info);
-                        }
                         // The rows that went to the trash are left out of this
                         // list on purpose: a trashed row comes back under undo,
                         // and a star list that forgets a row the user can still
@@ -1191,6 +1222,7 @@ pub fn discard(handle: &Handle, jobs: &Jobs, entries: &[Entry], permanent: bool)
                         gone.push(entry.location.clone());
                     }
                     Err(message) => {
+                        put_back(&sidecar);
                         failures.push(format!("{}: {message}", entry.name));
                         continue;
                     }
@@ -1208,13 +1240,13 @@ pub fn discard(handle: &Handle, jobs: &Jobs, entries: &[Entry], permanent: bool)
             }
             let mut parts = Vec::new();
             if stopped {
-                parts.push(format!("{} stopped", kind.gerund()));
+                parts.push(crate::tr("{verb} stopped").replace("{verb}", &kind.gerund()));
             }
             if trashed > 0 {
-                parts.push(format!("{} moved to trash", count(trashed)));
+                parts.push(crate::tr("{rows} moved to trash").replace("{rows}", &count(trashed)));
             }
             if deleted > 0 {
-                parts.push(format!("{} deleted", count(deleted)));
+                parts.push(crate::tr("{rows} deleted").replace("{rows}", &count(deleted)));
             }
             let mut outcome = if parts.is_empty() {
                 Outcome::failed(String::new())
@@ -1233,6 +1265,28 @@ pub fn discard(handle: &Handle, jobs: &Jobs, entries: &[Entry], permanent: bool)
             outcome
         },
     );
+}
+
+/// Read a `.trashinfo` and take it out of `info/`, keeping what it said so an
+/// operation that fails afterwards can put it back.
+///
+/// A row whose sidecar cannot be read is still a row worth deleting, so the bytes
+/// of the record are optional; a sidecar that cannot be *removed* is the failure
+/// this returns, because deleting the row around it is what leaves an orphan.
+fn take_sidecar(info: &Path) -> std::io::Result<Option<Vec<u8>>> {
+    let body = std::fs::read(info).ok();
+    match std::fs::remove_file(info) {
+        Ok(()) => Ok(body),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error),
+    }
+}
+
+/// Put a sidecar back in `info/` because the bytes it describes are still there.
+fn put_back(sidecar: &Option<(PathBuf, Option<Vec<u8>>)>) {
+    if let Some((info, Some(body))) = sidecar {
+        let _ = std::fs::write(info, body);
+    }
 }
 
 /// Match rows that went to the trash against the entries holding their bytes.
@@ -1332,7 +1386,10 @@ pub fn paste(handle: &Handle, jobs: &Jobs, plan: Plan, transfer: Transfer) {
             .map(|loc| loc.to_string()),
         kind,
         detail: count(steps.len()),
-        from: source.map_or_else(|| "Multiple folders".into(), |s| s.display()),
+        from: source.map_or_else(
+            || super::window::mark("Multiple folders").into(),
+            |s| s.display(),
+        ),
         to: steps
             .first()
             .map(|step| folder(&step.to))
@@ -1418,14 +1475,16 @@ fn replace_file(
     progress: &mut dyn FnMut(u64, &str, bool),
 ) -> Result<(), String> {
     let path = step.to.as_path().ok_or("Missing destination")?;
-    let parent = path.parent().ok_or("Missing destination directory")?;
+    let parent = path
+        .parent()
+        .ok_or(super::window::mark("Missing destination directory"))?;
     let temp = tempfile::Builder::new()
         .prefix(".ufm-")
         .tempdir_in(parent)
         .map_err(|e| e.to_string())?;
     let staged = Step::new(step.from.clone(), Location::file(temp.path().join("data")));
     run(&staged, transfer, brake, progress)?;
-    let source = file(&staged.to).ok_or("Missing temporary file")?;
+    let source = file(&staged.to).ok_or(super::window::mark("Missing temporary file"))?;
     if let Err(error) = source.move_(
         &gio::File::for_path(path),
         gio::FileCopyFlags::NONE,
@@ -1442,10 +1501,9 @@ fn replace_file(
                 )
                 .is_err()
         {
-            return Err(format!(
-                "{error}. Moved file saved in {}",
-                temp.keep().display()
-            ));
+            return Err(crate::tr("{error}. Moved file saved in {place}")
+                .replace("{error}", &error.to_string())
+                .replace("{place}", &temp.keep().display().to_string()));
         }
         return Err(error.to_string());
     }
@@ -1498,10 +1556,10 @@ fn paste_all(
             break;
         }
         if step.from == step.to {
-            failures.push(format!(
-                "{}: source and destination are the same",
-                step.label()
-            ));
+            failures.push(
+                crate::tr("{name}: source and destination are the same")
+                    .replace("{name}", &step.label()),
+            );
             continue;
         }
         // Only a step the user answered by replacing can destroy anything, and
@@ -1538,7 +1596,7 @@ fn paste_all(
             if stash.holds(&step.to) {
                 replace_file(step, transfer, brake, &mut told)
             } else {
-                Err("Could not safely back up the existing file".into())
+                Err(super::window::mark("Could not safely back up the existing file").into())
             }
         } else {
             run(step, transfer, brake, &mut told)
@@ -1594,7 +1652,7 @@ fn paste_all(
     }
     let mut parts = Vec::new();
     if stopped {
-        parts.push(format!("{} stopped", kind.gerund()));
+        parts.push(crate::tr("{verb} stopped").replace("{verb}", &kind.gerund()));
     }
     if done > 0 {
         parts.push(format!("{} {}", transfer.past(), count(done)));
@@ -1633,13 +1691,15 @@ pub fn plan_rename(entry: &Entry, name: &str) -> RenamePlan {
         return refused("nowhere to rename it.".to_string());
     };
     let Ok(to) = folder.join(name) else {
-        return RenamePlan::Refused(format!("{name}: cannot be used as a name."));
+        return RenamePlan::Refused(
+            crate::tr("{name}: cannot be used as a name.").replace("{name}", &name),
+        );
     };
     if to == entry.location {
         return RenamePlan::Unchanged;
     }
     if exists(&to) {
-        return refused(format!("a file named {name} already exists."));
+        return refused(crate::tr("a file named {name} already exists.").replace("{name}", &name));
     }
     RenamePlan::Go {
         from: entry.location.clone(),
@@ -1688,7 +1748,7 @@ pub fn rename(handle: &Handle, entry: &Entry, name: &str) {
                 Err(error) => Outcome::failed(format!("{label}: {error}")),
             }
         }
-        _ => Outcome::failed(format!("{label}: not a file on disk.")),
+        _ => Outcome::failed(crate::tr("{label}: not a file on disk.").replace("{label}", &label)),
     });
 }
 
@@ -1697,7 +1757,9 @@ pub fn rename(handle: &Handle, entry: &Entry, name: &str) {
 pub fn create_folder(handle: &Handle, folder: &Location, name: &str) {
     let Ok(base) = folder.join(name) else {
         handle.send(Event::Operation {
-            outcome: Outcome::failed(format!("{name}: cannot be used as a name.")),
+            outcome: Outcome::failed(
+                crate::tr("{name}: cannot be used as a name.").replace("{name}", &name),
+            ),
         });
         return;
     };
@@ -1705,7 +1767,9 @@ pub fn create_folder(handle: &Handle, folder: &Location, name: &str) {
     let label = to.file_name().unwrap_or(name).to_string();
     let place = folder.clone();
     spawn(handle, move || match file(&to) {
-        None => Outcome::failed(format!("{label}: not a folder on disk.")),
+        None => {
+            Outcome::failed(crate::tr("{label}: not a folder on disk.").replace("{label}", &label))
+        }
         Some(target) => match target.make_directory(NO_CANCEL) {
             Ok(()) => {
                 let mut created = Outcome::done(format!("Created {label}."));
@@ -1734,7 +1798,7 @@ pub fn ask_new_folder(parent: &gtk::ApplicationWindow, handle: &Handle, folder: 
     ask(
         parent,
         "New Folder",
-        "Folder name:",
+        super::window::mark("Folder name:"),
         &name,
         "_Create",
         None,
@@ -1753,7 +1817,7 @@ pub fn ask_rename(parent: &gtk::ApplicationWindow, handle: &Handle, entry: &Entr
     ask(
         parent,
         "Rename",
-        "New name:",
+        super::window::mark("New name:"),
         &entry.name,
         "_Rename",
         Some((0, end)),
@@ -1778,7 +1842,7 @@ pub fn ask_bookmark_label(
     ask(
         parent,
         "Rename Bookmark",
-        "Name for the shortcut:",
+        super::window::mark("Name for the shortcut:"),
         current,
         "_Rename",
         Some((0, end)),
@@ -1939,7 +2003,7 @@ fn compose_checked(
 
     let cancel = gtk::Button::with_label(&crate::tr("Cancel"));
     cancel.set_widget_name("ufm-prompt-cancel");
-    let ok = gtk::Button::with_mnemonic(ok_label);
+    let ok = gtk::Button::with_mnemonic(&crate::tr(ok_label));
     ok.set_widget_name("ufm-prompt-ok");
     ok.add_css_class("suggested-action");
 
@@ -1984,7 +2048,7 @@ fn compose_checked(
         move || {
             let text = entry.text().trim().to_string();
             let message = if text.is_empty() {
-                Some("A name is needed.".to_string())
+                Some(crate::tr("A name is needed."))
             } else {
                 validate(&text)
             };
@@ -1996,7 +2060,7 @@ fn compose_checked(
             ok.set_sensitive(message.is_none());
             match message {
                 Some(message) if shown.get() => {
-                    status.set_label(&message);
+                    status.set_label(&crate::tr(&message));
                     status.set_visible(true);
                 }
                 _ => status.set_visible(false),
@@ -2427,6 +2491,41 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn a_sidecar_goes_before_the_bytes_and_comes_back_if_they_stay() {
+        let root = tempfile::tempdir().expect("a trash's info folder");
+        let info = root.path().join("notes.txt.trashinfo");
+        let record = b"[Trash Info]\nPath=/home/u/notes.txt\nDeletionDate=2026-12-19T10:00:00\n";
+        fs::write(&info, record).expect("a sidecar");
+
+        let taken = take_sidecar(&info).expect("a sidecar that can be taken");
+        assert!(
+            !info.exists(),
+            "the record leaves the bin before the bytes, so a delete that fails \
+             in between cannot leave an orphan behind"
+        );
+        assert_eq!(taken.as_deref(), Some(record.as_slice()));
+
+        // The bytes are still in `files/`, so the pair has to be a pair again.
+        put_back(&Some((info.clone(), taken)));
+        assert_eq!(
+            fs::read(&info).expect("the record is back").as_slice(),
+            record
+        );
+    }
+
+    #[test]
+    fn a_row_with_no_sidecar_is_still_deleted() {
+        let root = tempfile::tempdir().expect("a trash with a half-record");
+        let info = root.path().join("notes.txt.trashinfo");
+        assert_eq!(
+            take_sidecar(&info).expect("a missing record is not a failure"),
+            None,
+            "a row whose record is already gone is not a row that cannot be deleted"
+        );
+        put_back(&None);
     }
 
     #[test]

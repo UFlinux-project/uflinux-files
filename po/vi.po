@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after cần một số giây"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} không phải là số"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "tùy chọn không xác định {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -41,20 +52,27 @@ msgstr ""
 "\n"
 "Cách sử dụng:\n"
 "  uflinux-files [PATH|URL ...]          mở cửa sổ, một tab cho mỗi vị trí\n"
-"  uflinux-files --sweep-mounts          dọn dẹp các mount đã hết hiệu lực và tệp còn sót lại\n"
-"  uflinux-files --connect-at-login      mount các chia sẻ được đánh dấu connect khi đăng nhập\n"
-"  uflinux-files --desktop-icons         vẽ màn hình làm việc, nếu không có shell đang vẽ nó\n"
+"  uflinux-files --sweep-mounts          dọn dẹp các mount đã hết hiệu lực và "
+"tệp còn sót lại\n"
+"  uflinux-files --connect-at-login      mount các chia sẻ được đánh dấu "
+"connect khi đăng nhập\n"
+"  uflinux-files --desktop-icons         vẽ màn hình làm việc, nếu không có "
+"shell đang vẽ nó\n"
 "  uflinux-files --version\n"
 "\n"
 "Tùy chọn cho --sweep-mounts:\n"
-"  --idle-after SECONDS   cũng tách khỏi các chia sẻ không được sử dụng trong ít nhất khoảng thời gian này\n"
-"  --json                 báo cáo những gì đã thực hiện dưới dạng một đối tượng JSON\n"
+"  --idle-after SECONDS   cũng tách khỏi các chia sẻ không được sử dụng trong "
+"ít nhất khoảng thời gian này\n"
+"  --json                 báo cáo những gì đã thực hiện dưới dạng một đối "
+"tượng JSON\n"
 "\n"
 "Tùy chọn cho --connect-at-login:\n"
-"  --json                 báo cáo những gì đã được thử dưới dạng một đối tượng JSON\n"
+"  --json                 báo cáo những gì đã được thử dưới dạng một đối "
+"tượng JSON\n"
 "\n"
 "Các tùy chọn khác:\n"
-"  --new-window           mở một cửa sổ mới thay vì tập trung vào một cửa sổ đang mở\n"
+"  --new-window           mở một cửa sổ mới thay vì tập trung vào một cửa sổ "
+"đang mở\n"
 "  -h, --help             hiển thị văn bản này\n"
 "  --version              in phiên bản\n"
 
@@ -96,8 +114,8 @@ msgstr "{share} đã từng được kết nối."
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
-"{share} đã được gắn cài nhưng không có gì phản hồi ở đó, vì vậy hãy làm sạch"
-" trước."
+"{share} đã được gắn cài nhưng không có gì phản hồi ở đó, vì vậy hãy làm sạch "
+"trước."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
@@ -144,6 +162,33 @@ msgstr "Phương thức xác thực không được hỗ trợ."
 msgid "{share} is connected."
 msgstr "{share} đang kết nối."
 
+msgid "Applications could not be loaded"
+msgstr "Không thể tải ứng dụng"
+
+msgid "Application unavailable"
+msgstr "Ứng dụng không khả dụng"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store không khả dụng"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Show in UFlinux Store"
+msgstr "Hiển thị trong UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Bộ nhớ tạm của các tệp không phải là văn bản hợp lệ."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Bộ nhớ tạm chứa một thao tác tệp không xác định."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Chỉ có thể dán các tệp cục bộ và các chia sẻ đã gắn kết"
+
+msgid "The file clipboard is too large"
+msgstr "Bộ nhớ tạm của các tệp quá lớn"
+
 msgid "Could not read clipboard files."
 msgstr "Không thể đọc các tệp clipboard."
 
@@ -152,6 +197,10 @@ msgstr "Không thể khởi động trình đọc."
 
 msgid "Read-only"
 msgstr "Chỉ đọc"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} còn trống trong {total}"
 
 msgid "Format…"
 msgstr "Định dạng…"
@@ -182,9 +231,59 @@ msgstr "Kết nối lại"
 msgid "Forget"
 msgstr "Quên"
 
+msgid "Already up to date"
+msgstr "Đã mới nhất"
+
+msgid "Replace this folder?"
+msgstr "Thay thế thư mục này?"
+
+msgid "Replace this file?"
+msgstr "Thay thế tệp này?"
+
+msgid "Replace it with:"
+msgstr "Thay thế bằng:"
+
+msgid "The one already there:"
+msgstr "Cái đã có ở đó:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Áp dụng cho {count} mục xung đột còn lại"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "Skip"
+msgstr "Bỏ qua"
+
+msgid "_Rename"
+msgstr "_Đổi tên"
+
+msgid "_Replace"
+msgstr "_Ghi đè"
+
+msgid "Overwrite if _newer"
+msgstr "Ghi đè nếu _mới hơn"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Thay thế tệp trong thư mục chỉ khi tệp bạn đang sao chép mới hơn."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Một thư mục gồm {items}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "Một thư mục"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, sửa đổi {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "Một {kind} có tên “{name}” đã có trong {place}."
 
 msgid "Server type"
 msgstr "Loại máy chủ"
@@ -198,9 +297,6 @@ msgstr "Sử dụng kết nối an toàn"
 
 msgid "Remember this password"
 msgstr "Hãy nhớ mật khẩu này"
-
-msgid "Cancel"
-msgstr "Hủy"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -219,9 +315,54 @@ msgstr "Đang kết nối…"
 msgid "The connection worker stopped. Try again."
 msgstr "Người làm việc kết nối đã dừng. Hãy thử lại."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: không thể bắt đầu gắn kết"
+
+msgid "Templates is disabled"
+msgstr "Tính năng mẫu đã tắt"
+
+msgid "The template is no longer available"
+msgstr "Mẫu không còn khả dụng"
+
+msgid "No free name for this template"
+msgstr "Không còn tên trống cho mẫu này"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Định dạng"
+
+msgid "Archive name"
+msgstr "Tên nén"
+
+msgid "Enter a filename."
+msgstr "Hãy nhập tên tệp."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Lệnh rar cần thiết để tạo các tập tin RAR."
+
+msgid "An item with this name already exists."
+msgstr "Đã có mục mang tên này."
+
+msgid "Compress"
+msgstr "Nén"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "Đã hủy tạo."
+
+msgid "The selected items must share a folder"
+msgstr "Các mục đã chọn phải nằm trong cùng một thư mục"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Cần có {tool} để tạo tệp lưu trữ này."
+
+msgid "Show in Files"
+msgstr "Hiển thị trong Trình duyệt Tập tin"
+
+msgid "Move to Trash"
+msgstr "Chuyển vào thùng rác"
 
 msgid "Unmount"
 msgstr "Ngắt kết nối"
@@ -233,11 +374,24 @@ msgstr "Tháo"
 msgid "Properties"
 msgstr "Thuộc tính"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Thể tích"
+
+msgid "DVD Drive"
+msgstr "Ổ DVD"
+
+msgid "No readable disc"
+msgstr "Không có đĩa nào đọc được"
+
 msgid "Could not open GNOME Disks."
 msgstr "Không thể mở GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Bộ đĩa đã thay đổi hoặc không còn khả dụng nữa."
+
+msgid "Could not unmount the volume."
+msgstr "Không thể tháo khỏi mount phân vùng."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -250,8 +404,28 @@ msgstr ""
 "Đĩa này không thể được tháo ra. Tháo khỏi mount các phân vùng của nó riêng "
 "biệt."
 
-msgid "Could not unmount the volume."
-msgstr "Không thể tháo khỏi mount phân vùng."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: trích xuất cần một tệp lưu trữ."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: không có thư mục để trích xuất vào."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Đã dừng trích xuất {label}."
+
+msgid "Moving to trash"
+msgstr "Đang chuyển vào thùng rác"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: không có gì để ghi ra."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: không thể khởi chạy tiến trình để ghi ra."
 
 msgid "Open With"
 msgstr "Mở bằng"
@@ -259,8 +433,128 @@ msgstr "Mở bằng"
 msgid "No application is registered for this file."
 msgstr "Không có ứng dụng nào được đăng ký cho tệp này."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Mở bằng {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Không thể mở bằng {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Thư mục không tên"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: dán cần một thư mục trên đĩa."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: không phải tệp trên đĩa."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: không thể sao chép một thư mục vào chính nó."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: đã ở trong thư mục này."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: không thể di chuyển một thư mục vào chính nó."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: không thể dùng làm tên."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: đã mới nhất."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: chưa được dán."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Đã hủy việc dán {items} vào {place}."
+
+msgid "Operation cancelled"
+msgstr "Đã hủy thao tác"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Không thể chuyển vào Trash; mục vẫn còn ở nguyên chỗ: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Không thể khởi động tiến trình cho thao tác này."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} đã dừng"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} đã chuyển vào Trash"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} đã xóa"
+
 msgid "Nothing to paste."
 msgstr "Không có gì để dán."
+
+msgid "Multiple folders"
+msgstr "Nhiều thư mục"
+
+msgid "Missing destination directory"
+msgstr "Thiếu thư mục đích"
+
+msgid "Missing temporary file"
+msgstr "Thiếu tệp tạm"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Tệp đã chuyển được lưu trong {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: nguồn và đích giống nhau"
+
+msgid "Could not safely back up the existing file"
+msgstr "Không thể sao lưu an toàn cho tệp đã tồn tại"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "một tệp có tên {name} đã tồn tại."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: không phải tệp trên đĩa."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: không phải thư mục trên đĩa."
+
+msgid "Folder name:"
+msgstr "Tên thư mục:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Thư mục mới"
+
+msgid "New name:"
+msgstr "Tên mới:"
+
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgid "Name for the shortcut:"
+msgstr "Tên cho lối tắt:"
+
+msgid "Rename Bookmark"
+msgstr "Đổi tên bookmark"
 
 msgid "A name is needed."
 msgstr "Cần tên."
@@ -270,14 +564,66 @@ msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "(số lượng: 0, 1, 2, 3, 4, 5, 6, 7) {count} món hàng"
 
+msgid "Applications"
+msgstr "Ứng dụng"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} byte còn trống"
+
+msgid "Move Up"
+msgstr "Dịch lên trên"
+
+msgid "Move Down"
+msgstr "Dịch xuống dưới"
+
 msgid "Reconnect…"
 msgstr "Tái kết nối…"
+
+msgid "Do Not Connect at Login"
+msgstr "Không kết nối khi đăng nhập"
+
+msgid "Connect at Login"
+msgstr "Kết nối khi đăng nhập"
 
 msgid "File name"
 msgstr "Tên tệp"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Mở tệp"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "Chọn thư mục"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Lưu tệp"
+
+msgid "UFlinux Files"
+msgstr "Tệp UFlinux"
+
 msgid "_Cancel"
 msgstr "_Hủy"
+
+msgid "_Open"
+msgstr "_Mở"
+
+msgid "_Select"
+msgstr "_Chọn"
+
+msgid "_Save"
+msgstr "_Lưu"
+
+msgid "Back (Alt+Left)"
+msgstr "Quay lại (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Đi tới (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Đảo chiều thanh bên (F9)"
 
 msgid "Folder location"
 msgstr "Địa chỉ thư mục"
@@ -285,8 +631,52 @@ msgstr "Địa chỉ thư mục"
 msgid "Search this folder"
 msgstr "Tìm trong thư mục này"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Thư mục cha (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Tìm kiếm (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Dạng lưới"
+
+msgid "List View"
+msgstr "Dạng danh sách"
+
+msgid "Sort by Name"
+msgstr "Sắp xếp theo tên"
+
+msgid "Sort by Size"
+msgstr "Sắp xếp theo kích thước"
+
+msgid "Sort by Type"
+msgstr "Sắp xếp theo loại"
+
+msgid "Sort by Date"
+msgstr "Sắp xếp theo ngày"
+
+msgid "Automatic Preview"
+msgstr "Hiển thị trước tự động"
+
+msgid "Show Hidden Files"
+msgstr "Hiển thị tệp ẩn"
+
+msgid "Refresh"
+msgstr "Làm mới"
+
 msgid "View and Sort"
 msgstr "Xem và Sắp xếp"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Thư mục mới (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Thư mục cha"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Lưu {count} tệp trong thư mục hiện tại"
 
 msgid "File _name"
 msgstr "Tên tệp (_N)"
@@ -309,11 +699,21 @@ msgstr "Tạo"
 msgid "Could not create the folder"
 msgstr "Không thể tạo thư mục"
 
+msgid "Replace existing file?"
+msgstr "Thay thế tệp đã tồn tại?"
+
+msgid "A file with this name already exists."
+msgstr "Đã có tệp mang tên này."
+
 msgid "Replace"
 msgstr "Thay thế"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Nhập đường dẫn tuyệt đối hoặc URI tệp cục bộ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "Mở thư mục"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Chọn thư mục cục bộ hoặc đĩa kết nối"
@@ -325,8 +725,63 @@ msgstr "Đang tải…"
 msgid "Folder unavailable"
 msgstr "Thư mục không khả dụng"
 
+msgid "No matching files"
+msgstr "Không có tệp phù hợp"
+
+msgid "No available items"
+msgstr "Không có mục khả dụng"
+
+msgid "No files here"
+msgstr "Không có tệp ở đây"
+
+msgid "Bookmark This Folder"
+msgstr "Đánh dấu thư mục này"
+
+msgid "Remove Bookmark"
+msgstr "Gỡ đánh dấu"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "Trích xuất vào thư mục"
+
 msgid "Open in Terminal"
 msgstr "Mở trong Terminal"
+
+msgid "Empty Trash…"
+msgstr "Thùng rác trống…"
+
+msgid "Restore"
+msgstr "Khôi phục"
+
+msgid "Open in New Tab"
+msgstr "Mở dalam tab baru"
+
+msgid "Open in Other Pane"
+msgstr "Mở ở khung bên kia"
+
+msgid "Copy to Other Pane"
+msgstr "Sao chép sang khung bên kia"
+
+msgid "Move to Other Pane"
+msgstr "Chuyển sang khung bên kia"
+
+msgid "More Actions"
+msgstr "Thêm thao tác"
+
+msgid "(empty file)"
+msgstr "(tệp rỗng)"
+
+msgid "(cannot be shown)"
+msgstr "(không thể hiển thị)"
+
+msgid "Size"
+msgstr "Kích cỡ"
+
+msgid "Date modified"
+msgstr "Ngày chỉnh sửa"
+
+msgid "Permissions"
+msgstr "Quyền hạn"
 
 msgid "No visible items"
 msgstr "Không có các mục hiển thị"
@@ -335,6 +790,29 @@ msgstr "Không có các mục hiển thị"
 msgid "Preview"
 msgstr "Xem thử"
 
+msgid "Next File"
+msgstr "Tệp tiếp theo"
+
+msgid "Previous File"
+msgstr "Tệp trước"
+
+msgid "Open With…"
+msgstr "Mở bằng…"
+
+msgid "Expand Preview"
+msgstr "Mở rộng bản xem trước"
+
+msgid "Close Preview"
+msgstr "Đóng bản xem trước"
+
+msgid "Select a file to preview"
+msgstr "Chọn một tệp để xem trước"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "Đã chọn {count} mục · tổng dung lượng tệp {size}"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Nội dung"
@@ -342,11 +820,25 @@ msgstr "Nội dung"
 msgid "Reading…"
 msgstr "Đang đọc…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Vị trí ban đầu: {path}\n"
+"Ngày xóa: {date}"
+
 msgid "Play preview"
 msgstr "Chơi bản xem trước"
 
 msgid "This media cannot be played here."
 msgstr "Tài liệu này không thể được phát tại đây."
+
+msgid "Size unknown"
+msgstr "Không rõ kích thước"
+
+msgid "Link Target"
+msgstr "Liên kết mục tiêu"
 
 msgid "Copy Location"
 msgstr "Sao chép vị trí"
@@ -355,14 +847,23 @@ msgstr "Sao chép vị trí"
 msgid "Open Parent Folder"
 msgstr "Mở thư mục cha"
 
-msgid "Permissions"
-msgstr "Quyền hạn"
-
 msgid "Nothing could be read"
 msgstr "Không có gì có thể được đọc"
 
+msgid "The search answer is not one this program can read."
+msgstr "Chương trình này không đọc được phản hồi tìm kiếm."
+
 msgid "Search files and apps"
 msgstr "Tìm kiếm tệp và ứng dụng"
+
+msgid "Folder and Subfolders"
+msgstr "Thư mục và thư mục con"
+
+msgid "Home"
+msgstr "Thư mục riêng"
+
+msgid "Everywhere"
+msgstr "Mọi nơi"
 
 msgid "Where to look"
 msgstr "Nơi tìm kiếm"
@@ -380,8 +881,29 @@ msgstr "Tìm kiếm…"
 msgid "That search is too long to send."
 msgstr "Cuộc tìm kiếm đó quá dài để gửi."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Đang lập chỉ mục {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Đang lập chỉ mục {what} — hoàn tất {done} trong {total}"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Hiển thị {shown} trong {total} kết quả khớp"
+
 msgid "No matches"
 msgstr "Không có kết quả phù hợp"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "(số lượng: 0, 1, 2, 3, 4, 5, 6, 7) {count} món hàng"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Không dùng được tìm kiếm: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -448,6 +970,10 @@ msgstr "Tốc độ chuyển"
 msgid "Measuring speed…"
 msgstr "Đo tốc độ…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} từ {from} đến {to}"
+
 msgid "100% complete"
 msgstr "100% choàn tất"
 
@@ -487,6 +1013,25 @@ msgstr "Tạm dừng · {written}đã được viết"
 msgid "{written} so far"
 msgstr "{written} đến nay"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "khoảng {count} giây"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "(số lượng: 0, 1, 2, 3, 4, 5, 6, 7) {count} món hàng"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "khoảng {count} giờ"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "khoảng {count} ngày"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Thao tác tập tin"
@@ -497,15 +1042,71 @@ msgstr "Dừng tất cả"
 msgid "Cancel All"
 msgstr "Hủy tất cả"
 
+msgid "In progress"
+msgstr "Đang tiến hành"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Thao tác với tệp ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Tiếp tục tất cả"
+
 msgid "Show transfer details"
 msgstr "Hiển thị chi tiết chuyển đổi"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Đã chuyển lại {rows} từ Trash"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Đã chuyển lại {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Đã loại bỏ {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Hãy kiểm tra {folder} để tìm các tệp chưa được khôi phục."
 
 msgid "Undoing stopped"
 msgstr "Làm lại đã dừng"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "đã thay thế {name}, nội dung cũ đã mất."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "đã thay thế {name}, và không thể giữ lại."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Không thể khôi phục {name} ({error}). Bản gốc được lưu tại {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "Đã chọn {count} trong số {shown} mục"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Thư mục trống"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Không tìm thấy. Xóa tìm kiếm để hiển thị tất cả mục."
+
+msgid "Clear Search"
+msgstr "Xóa tìm kiếm"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Không thể tải vị trí này. Nhấn F5 để thử lại."
+
+msgid "Retry"
+msgstr "Thử lại"
 
 msgid "Columns"
 msgstr "Cột"
@@ -513,14 +1114,21 @@ msgstr "Cột"
 msgid "Restore Selected"
 msgstr "Khôi phục Chọn"
 
-msgid "Empty Trash…"
-msgstr "Thùng rác trống…"
-
 msgid "Main Menu"
 msgstr "Menu chính"
 
 msgid "Could not start loading this collection."
 msgstr "Không thể bắt đầu tải tập tin này."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: không thể khởi chạy bộ đọc."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: các thay đổi ở đây sẽ không xuất hiện cho tới khi thư mục này được "
+"tải lại."
 
 msgid "Trash is empty"
 msgstr "Thùng rác đã trống"
@@ -535,14 +1143,18 @@ msgstr "Vẫn chưa có gì được đánh dấu"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} không khả dụng"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Không thể tải vị trí này. Nhấn F5 để thử lại."
+msgid "Enter Administrator Mode"
+msgstr "Vào Chế độ Quản trị viên"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Khôi phục mục này từ Thùng rác trước khi mở nó."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Đảo chiều thanh bên (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Không thể mở {name}: {error}"
+
+msgid "Dismiss"
+msgstr "Hủy"
 
 msgid "Show All Tabs"
 msgstr "Hiển thị Tất cả Tab"
@@ -571,8 +1183,11 @@ msgstr "Địa chỉ"
 msgid "Filter names in this folder"
 msgstr "Lọc tên trong thư mục này"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Không tìm thấy. Xóa tìm kiếm để hiển thị tất cả mục."
+msgid "New Tab"
+msgstr "Tab mới"
+
+msgid "Split View"
+msgstr "Chia khung nhìn"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -585,30 +1200,20 @@ msgstr "Hoàn tác"
 msgid "Sidebar"
 msgstr "Khung bên"
 
-msgid "Automatic Preview"
-msgstr "Hiển thị trước tự động"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "Thư mục mới"
-
 msgid "Show hidden files"
 msgstr "Hiển thị tệp ẩn"
 
-msgid "Picture previews"
-msgstr "Hiển thị hình ảnh trước"
+msgid "Show file extensions"
+msgstr "Hiện phần mở rộng tập tin"
+
+msgid "File previews"
+msgstr "Bản xem trước tập tin"
 
 msgid "New window"
 msgstr "Cửa sổ mới"
 
-msgid "Size"
-msgstr "Kích cỡ"
-
 msgid "Type"
 msgstr "Kiểu"
-
-msgid "Date modified"
-msgstr "Ngày chỉnh sửa"
 
 msgid "Reverse order"
 msgstr "Đảo thứ tự"
@@ -619,8 +1224,9 @@ msgstr "Xem"
 msgid "Sort By"
 msgstr "Sắp xếp theo"
 
-msgid "This volume cannot be opened."
-msgstr "Khối này không thể mở được."
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Không thể mở kết nối mạng: {error}"
 
 msgid "Drive ejected."
 msgstr "Ổ đĩa đã được tháo ra."
@@ -628,17 +1234,11 @@ msgstr "Ổ đĩa đã được tháo ra."
 msgid "Drive operation failed."
 msgstr "Thao tác ổ đĩa thất bại."
 
-msgid "The mount point is in use."
-msgstr "Điểm gắn đang được sử dụng."
-
 msgid "Volume mounted"
 msgstr "Khối đã được gắn"
 
 msgid "Volume safe to remove"
 msgstr "Khối an toàn để tháo ra"
-
-msgid "Could not change the volume mount"
-msgstr "Không thể thay đổi điểm gắn khối"
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Hãy ngắt kết nối tài khoản cũ trước khi kết nối lại."
@@ -646,11 +1246,11 @@ msgstr "Hãy ngắt kết nối tài khoản cũ trước khi kết nối lại.
 msgid "Could not save the login preference. Try again shortly."
 msgstr "Không thể lưu thiết lập đăng nhập. Hãy thử lại trong chốc lát."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Chỉ có tệp lokal và tài khoản được gắn mới có thể bị xóa."
+msgid "Could not create link."
+msgstr "Không thể tạo liên kết."
 
-msgid "Could not read the dropped files."
-msgstr "Không thể đọc các tệp đã bị xóa."
+msgid "Restoring from Trash"
+msgstr "Đang khôi phục từ Thùng rác"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -659,6 +1259,12 @@ msgstr "Đặt lưu trữ {name} đã bị xóa"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Đã lưu {name}"
+
+msgid "Bookmark renamed"
+msgstr "Đã đổi tên đánh dấu"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Đánh dấu đó không còn ở trong khung bên"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -672,8 +1278,9 @@ msgstr "Các mục này không thể khôi phục từ Thùng rác."
 msgid "Delete Permanently"
 msgstr "Xóa vĩnh viễn"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Lệnh rar cần thiết để tạo các tập tin RAR."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Không thể sao chép các tệp: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Thư mục này không khả dụng."
@@ -684,14 +1291,172 @@ msgstr "Không thể mở Terminal."
 msgid "Send via Bluetooth…"
 msgstr "Gửi qua Bluetooth…"
 
+msgid "New Document"
+msgstr "Tài liệu mới"
+
 msgid "Parent folders"
 msgstr "Thư mục cha"
 
-msgid "Dismiss"
-msgstr "Hủy"
+msgid "Administrator Mode"
+msgstr "Chế độ Quản trị viên"
+
+msgid "Exit"
+msgstr "Thoát"
+
+msgid "Exit Administrator Mode"
+msgstr "Thoát Chế độ Quản trị viên"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Việc xác thực Quản trị viên đã bị hủy hoặc thất bại."
+
+msgid "Absolute path"
+msgstr "Dấu đường tuyệt đối"
+
+msgid "Reload"
+msgstr "Tải lại"
+
+msgid "New File"
+msgstr "Tệp mới"
+
+msgid "Copy To…"
+msgstr "Sao chép đến…"
+
+msgid "Move To…"
+msgstr "Di chuyển đến…"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Save or cancel the current edit first."
+msgstr "Lưu hoặc hủy bỏ thay đổi hiện tại trước."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Chế độ Quản trị viên chỉ hỗ trợ thư mục cục bộ."
+
+msgid "Working…"
+msgstr "Đang xử lý…"
+
+msgid "Could not complete the operation"
+msgstr "Không thể hoàn tất thao tác"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Kết nối Quản trị viên đã đóng.Thoát và thử lại."
+
+msgid "Select a file or folder first."
+msgstr "Hãy chọn một tệp hoặc thư mục trước."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Xóa vĩnh viễn {path} cùng toàn bộ nội dung của nó?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Nhập đường dẫn đích đầy đủ, bao gồm tên mới."
+
+msgid "Invalid name or path"
+msgstr "Tên hoặc đường dẫn không hợp lệ"
+
+msgid "This folder is read-only."
+msgstr "Thư mục này chỉ đọc."
+
+msgid "Open Desktop in Files"
+msgstr "Mở Màn hình nền trong Tập tin"
+
+msgid "Change Wallpaper"
+msgstr "Đổi hình nền"
+
+msgid "Display Settings"
+msgstr "Cài đặt hiển thị"
+
+msgid "Delete"
+msgstr "Xóa"
+
+msgid "Copy"
+msgstr "Sao chép"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Chỉ có tệp lokal và tài khoản được gắn mới có thể bị xóa."
+
+msgid "Could not read the dropped files."
+msgstr "Không thể đọc các tệp đã bị xóa."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Không thể thả thư mục vào chính nó."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Mục tiêu liên kết không khả dụng hoặc không hợp lệ."
+
+msgid "New Shortcut"
+msgstr "Phím tắt mới"
+
+msgid "File, folder or web address"
+msgstr "Tệp, thư mục hoặc địa chỉ web"
+
+msgid "Destination folder"
+msgstr "Thư mục đích đến"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Thư mục Máy tính để bàn không khả dụng."
+
+msgid "New Shortcut…"
+msgstr "Tắt nhanh mới…"
+
+msgid "Paste as Link"
+msgstr "Dán dưới dạng liên kết"
+
+msgid "Open Target Location"
+msgstr "Mở Vị trí Mục tiêu"
+
+msgid "Create Symbolic Link"
+msgstr "Tạo liên kết biểu tượng"
+
+msgid "Create Desktop Shortcut"
+msgstr "Tạo phím tắt trên màn hình nền"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Tab mới (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Tab đã ghép cặp"
+
+msgid "Tabs and panes"
+msgstr "Tab và khung"
+
+msgid "Next tab"
+msgstr "Tab tiếp theo"
+
+msgid "Previous tab"
+msgstr "Tab trước"
+
+msgid "Grid"
+msgstr "Lưới"
+
+msgid "List"
+msgstr "Danh sách"
+
+msgid "Restore Closed Tab"
+msgstr "Khôi phục tab đã đóng"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Chuyển tab sang cửa sổ mới"
+
+msgid "Close Other Tabs"
+msgstr "Đóng Các Tab Khác"
+
+msgid "Close Tab"
+msgstr "Đóng tab"
+
+msgid "Icon size"
+msgstr "Kích thước biểu tượng"
+
+msgid "Zoom out"
+msgstr "Thu nhỏ"
+
+msgid "Zoom in"
+msgstr "Phóng to"
+
+msgid "Reset zoom"
+msgstr "Đặt lại mức thu phóng"
 
 msgid "File Manager"
 msgstr "Quản lý tệp tin"
@@ -722,11 +1487,8 @@ msgstr "Ngắt kết nối chia sẻ mạng được quản lý"
 msgid "Disconnect a managed network share."
 msgstr "Ngắt kết nối chia sẻ mạng được quản lý."
 
-msgid "Mount a local volume"
-msgstr "Gắn ổ lưu trữ địa phương"
-
-msgid "Mount a local volume."
-msgstr "Gắn ổ lưu trữ địa phương."
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Đăng nhập để quản lý các tệp được bảo vệ trong tab này."
 
 msgid "Safely unmount a local volume"
 msgstr "Ngắt gắn ổ lưu trữ địa phương một cách an toàn"
@@ -734,212 +1496,20 @@ msgstr "Ngắt gắn ổ lưu trữ địa phương một cách an toàn"
 msgid "Safely unmount a local volume."
 msgstr "Ngắt gắn ổ lưu trữ địa phương một cách an toàn."
 
+#~ msgid "Picture previews"
+#~ msgstr "Hiển thị hình ảnh trước"
 
-msgid "Rename"
-msgstr "Đổi tên"
+#~ msgid "This volume cannot be opened."
+#~ msgstr "Khối này không thể mở được."
 
-msgid "Save"
-msgstr "Lưu"
+#~ msgid "The mount point is in use."
+#~ msgstr "Điểm gắn đang được sử dụng."
 
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Thể tích"
+#~ msgid "Could not change the volume mount"
+#~ msgstr "Không thể thay đổi điểm gắn khối"
 
-msgid "Enter Administrator Mode"
-msgstr "Vào Chế độ Quản trị viên"
+#~ msgid "Mount a local volume"
+#~ msgstr "Gắn ổ lưu trữ địa phương"
 
-msgid "Administrator Mode"
-msgstr "Chế độ Quản trị viên"
-
-msgid "Exit"
-msgstr "Thoát"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "Việc xác thực Quản trị viên đã bị hủy hoặc thất bại."
-
-msgid "Absolute path"
-msgstr "Dấu đường tuyệt đối"
-
-msgid "Parent Folder"
-msgstr "Thư mục cha"
-
-msgid "Reload"
-msgstr "Tải lại"
-
-msgid "New File"
-msgstr "Tệp mới"
-
-msgid "Copy To…"
-msgstr "Sao chép đến…"
-
-msgid "Move To…"
-msgstr "Di chuyển đến…"
-
-msgid "Save or cancel the current edit first."
-msgstr "Lưu hoặc hủy bỏ thay đổi hiện tại trước."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Chế độ Quản trị viên chỉ hỗ trợ thư mục cục bộ."
-
-msgid "Working…"
-msgstr "Đang xử lý…"
-
-msgid "Could not complete the operation"
-msgstr "Không thể hoàn tất thao tác"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "Kết nối Quản trị viên đã đóng.Thoát và thử lại."
-
-msgid "Select a file or folder first."
-msgstr "Hãy chọn một tệp hoặc thư mục trước."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "Xóa vĩnh viễn {path} cùng toàn bộ nội dung của nó?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Nhập đường dẫn đích đầy đủ, bao gồm tên mới."
-
-msgid "Invalid name or path"
-msgstr "Tên hoặc đường dẫn không hợp lệ"
-
-msgid "Paired tab"
-msgstr "Tab đã ghép cặp"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Đăng nhập để quản lý các tệp được bảo vệ trong tab này."
-
-
-msgid "Exit Administrator Mode"
-msgstr "Thoát Chế độ Quản trị viên"
-
-
-msgid "New Shortcut"
-msgstr "Phím tắt mới"
-
-msgid "New Shortcut…"
-msgstr "Tắt nhanh mới…"
-
-msgid "Destination folder"
-msgstr "Thư mục đích đến"
-
-msgid "Link Target"
-msgstr "Liên kết mục tiêu"
-
-msgid "Open Target Location"
-msgstr "Mở Vị trí Mục tiêu"
-
-msgid "Create Symbolic Link"
-msgstr "Tạo liên kết biểu tượng"
-
-msgid "Could not create link."
-msgstr "Không thể tạo liên kết."
-
-msgid "Paste as Link"
-msgstr "Dán dưới dạng liên kết"
-
-msgid "Create Desktop Shortcut"
-msgstr "Tạo phím tắt trên màn hình nền"
-
-msgid "File, folder or web address"
-msgstr "Tệp, thư mục hoặc địa chỉ web"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Thư mục Máy tính để bàn không khả dụng."
-
-msgid "The link target is unavailable or invalid."
-msgstr "Mục tiêu liên kết không khả dụng hoặc không hợp lệ."
-
-msgid "Show file extensions"
-msgstr "Hiện phần mở rộng tập tin"
-
-msgid "File previews"
-msgstr "Bản xem trước tập tin"
-
-msgid "Icon size"
-msgstr "Kích thước biểu tượng"
-
-msgid "Zoom out"
-msgstr "Thu nhỏ"
-
-msgid "Zoom in"
-msgstr "Phóng to"
-
-msgid "Reset zoom"
-msgstr "Đặt lại mức thu phóng"
-
-msgid "Open"
-msgstr "Mở"
-
-msgid "Open With…"
-msgstr "Mở bằng…"
-
-msgid "Close Preview"
-msgstr "Đóng bản xem trước"
-
-msgid "(empty file)"
-msgstr "(tệp rỗng)"
-
-msgid "(cannot be shown)"
-msgstr "(không thể hiển thị)"
-
-msgid "Next File"
-msgstr "Tệp tiếp theo"
-
-msgid "Previous File"
-msgstr "Tệp trước"
-
-msgid "Expand Preview"
-msgstr "Mở rộng bản xem trước"
-
-msgid "Select a file to preview"
-msgstr "Chọn một tệp để xem trước"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Vị trí ban đầu: {path}\n"
-"Ngày xóa: {date}"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "Đã chọn {count} mục · tổng dung lượng tệp {size}"
-
-msgid "Applications could not be loaded"
-msgstr "Không thể tải ứng dụng"
-
-msgid "Show in Files"
-msgstr "Hiển thị trong Trình duyệt Tập tin"
-
-msgid "Applications"
-msgstr "Ứng dụng"
-
-msgid "Display Settings"
-msgstr "Cài đặt hiển thị"
-
-msgid "Move to Trash"
-msgstr "Chuyển vào thùng rác"
-
-msgid "Application unavailable"
-msgstr "Ứng dụng không khả dụng"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store không khả dụng"
-
-msgid "Show in UFlinux Store"
-msgstr "Hiển thị trong UFlinux Store"
-
-msgid "This folder is read-only."
-msgstr "Thư mục này chỉ đọc."
-
-msgid "Open Desktop in Files"
-msgstr "Mở Màn hình nền trong Tập tin"
-
-msgid "Change Wallpaper"
-msgstr "Đổi hình nền"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Không thể thả thư mục vào chính nó."
+#~ msgid "Mount a local volume."
+#~ msgstr "Gắn ổ lưu trữ địa phương."

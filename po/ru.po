@@ -13,6 +13,17 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
 ">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after требует число секунд"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} не является числом"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "неизвестный параметр {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -41,18 +52,25 @@ msgstr ""
 "uflinux-files — просмотр файлов, архивов и сетевых ресурсов\n"
 "\n"
 "Использование:\n"
-"  uflinux-files [ПАУТКА|URL ...]          открыть окно, одна вкладка на каждое расположение\n"
-"  uflinux-files --sweep-mounts          очистить неработающие смонтированные тома и оставшиеся файлы\n"
-"  uflinux-files --connect-at-login      смонтировать ресурсы, отмеченные для подключения при входе\n"
-"  uflinux-files --desktop-icons         отрисовать рабочий стол, если оболочка этого не делает\n"
+"  uflinux-files [ПАУТКА|URL ...]          открыть окно, одна вкладка на "
+"каждое расположение\n"
+"  uflinux-files --sweep-mounts          очистить неработающие смонтированные "
+"тома и оставшиеся файлы\n"
+"  uflinux-files --connect-at-login      смонтировать ресурсы, отмеченные для "
+"подключения при входе\n"
+"  uflinux-files --desktop-icons         отрисовать рабочий стол, если "
+"оболочка этого не делает\n"
 "  uflinux-files --version\n"
 "\n"
 "Параметры для --sweep-mounts:\n"
-"  --idle-after СЕКУНД   также отключить ресурсы, не использовавшиеся как минимум это время\n"
-"  --json                 вывести отчёт о выполненных действиях в виде одного объекта JSON\n"
+"  --idle-after СЕКУНД   также отключить ресурсы, не использовавшиеся как "
+"минимум это время\n"
+"  --json                 вывести отчёт о выполненных действиях в виде одного "
+"объекта JSON\n"
 "\n"
 "Параметры для --connect-at-login:\n"
-"  --json                 вывести отчёт о предпринятых попытках в виде одного объекта JSON\n"
+"  --json                 вывести отчёт о предпринятых попытках в виде одного "
+"объекта JSON\n"
 "\n"
 "Другие параметры:\n"
 "  --new-window           открыть новое окно вместо фокусировки открытого\n"
@@ -71,8 +89,7 @@ msgstr ""
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
-"Выполняется другая сетевая операция. Повторите попытку через некоторое "
-"время."
+"Выполняется другая сетевая операция. Повторите попытку через некоторое время."
 
 #, rust-format
 msgid "{share} is already mounted. Disconnect it first."
@@ -148,6 +165,33 @@ msgstr "Неподдерживаемый метод аутентификации
 msgid "{share} is connected."
 msgstr "{share} подключен."
 
+msgid "Applications could not be loaded"
+msgstr "Не удалось загрузить приложения"
+
+msgid "Application unavailable"
+msgstr "Приложение недоступно"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store недоступен"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Show in UFlinux Store"
+msgstr "Показать в UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Содержимое буфера обмена не является допустимым текстом."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "В буфере обмена находится неизвестная файловая операция."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Вставлять можно только локальные файлы и смонтированные общие ресурсы"
+
+msgid "The file clipboard is too large"
+msgstr "Содержимое буфера обмена слишком велико"
+
 msgid "Could not read clipboard files."
 msgstr "Не удалось прочитать файлы из буфера обмена."
 
@@ -156,6 +200,10 @@ msgstr "Не удалось запустить считыватель."
 
 msgid "Read-only"
 msgstr "Только для чтения"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "свободно {free} из {total}"
 
 msgid "Format…"
 msgstr "Форматировать…"
@@ -184,10 +232,59 @@ msgstr "Переподключить"
 msgid "Forget"
 msgstr "Забыть"
 
+msgid "Already up to date"
+msgstr "Уже актуально"
+
+msgid "Replace this folder?"
+msgstr "Заменить эту папку?"
+
+msgid "Replace this file?"
+msgstr "Заменить этот файл?"
+
+msgid "Replace it with:"
+msgstr "Заменить на:"
+
+msgid "The one already there:"
+msgstr "Тот, что уже есть:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Применить к {count} оставшимся конфликтам"
+
+msgid "Cancel"
+msgstr "Отменить"
+
+msgid "Skip"
+msgstr "Пропустить"
+
+msgid "_Rename"
+msgstr "_Переименовать"
+
+msgid "_Replace"
+msgstr "_Заменить"
+
+msgid "Overwrite if _newer"
+msgstr "Заменить, если _новее"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
-"Заменить файл в папке только в том случае, если копируемый файл новее."
+msgstr "Заменить файл в папке только в том случае, если копируемый файл новее."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Папка с объектами: {items}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "Папка"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, изменено {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{kind} с именем «{name}» уже находится в {place}."
 
 msgid "Server type"
 msgstr "Тип сервера"
@@ -201,9 +298,6 @@ msgstr "Использовать защищенное соединение"
 
 msgid "Remember this password"
 msgstr "Запомнить этот пароль"
-
-msgid "Cancel"
-msgstr "Отменить"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -222,9 +316,54 @@ msgstr "Подключение…"
 msgid "The connection worker stopped. Try again."
 msgstr "Работник подключения остановлен. Повторите попытку."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: не удалось начать подключение"
+
+msgid "Templates is disabled"
+msgstr "Шаблоны отключены"
+
+msgid "The template is no longer available"
+msgstr "Шаблон больше недоступен"
+
+msgid "No free name for this template"
+msgstr "Нет свободного имени для этого шаблона"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Формат"
+
+msgid "Archive name"
+msgstr "Имя архива"
+
+msgid "Enter a filename."
+msgstr "Введите имя файла."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Для создания архивов RAR требуется команда rar."
+
+msgid "An item with this name already exists."
+msgstr "Элемент с таким названием уже существует."
+
+msgid "Compress"
+msgstr "Сжать"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "Создание отменено."
+
+msgid "The selected items must share a folder"
+msgstr "Выбранные объекты должны находиться в одной папке"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Для создания архива требуется {tool}."
+
+msgid "Show in Files"
+msgstr "Показать в Файлах"
+
+msgid "Move to Trash"
+msgstr "Отправить в корзину"
 
 msgid "Unmount"
 msgstr "Отмонтировать"
@@ -236,11 +375,24 @@ msgstr "Извлечь"
 msgid "Properties"
 msgstr "Свойства"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Объём"
+
+msgid "DVD Drive"
+msgstr "Привод DVD"
+
+msgid "No readable disc"
+msgstr "Нет доступного для чтения диска"
+
 msgid "Could not open GNOME Disks."
 msgstr "Не удалось открыть GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Диск был изменён или больше недоступен."
+
+msgid "Could not unmount the volume."
+msgstr "Не удалось отмонтировать том."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -251,8 +403,28 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Этот диск нельзя извлечь. Отмонтируйте его тома отдельно."
 
-msgid "Could not unmount the volume."
-msgstr "Не удалось отмонтировать том."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: для распаковки нужен файл архива."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: нет папки для распаковки."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Распаковка {label} остановлена."
+
+msgid "Moving to trash"
+msgstr "Перемещение в корзину"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: нечего записывать."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: не удалось запустить процесс записи."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -261,8 +433,129 @@ msgstr "Открыть с помощью"
 msgid "No application is registered for this file."
 msgstr "Для этого файла не зарегистрировано ни одного приложения."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Открыть с помощью {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Не удалось открыть с помощью {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Папка без названия"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: для вставки нужна папка на диске."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: это не файл на диске."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: нельзя скопировать папку в саму себя."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: уже находится в этой папке."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: нельзя переместить папку в саму себя."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: нельзя использовать в качестве имени."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: уже актуально."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: не вставлен."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Вставка {items} в {place} отменена."
+
+msgid "Operation cancelled"
+msgstr "Операция отменена"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Не удалось переместить в Trash; объект оставлен на месте: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Не удалось запустить рабочий процесс для этой операции."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} остановлено"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "Перемещено в корзину: {rows}"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "Удалено: {rows}"
+
 msgid "Nothing to paste."
 msgstr "Нечего вставить."
+
+msgid "Multiple folders"
+msgstr "Несколько папок"
+
+msgid "Missing destination directory"
+msgstr "Не указана папка назначения"
+
+msgid "Missing temporary file"
+msgstr "Не найден временный файл"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Перемещённый файл сохранён в {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: источник и место назначения совпадают"
+
+msgid "Could not safely back up the existing file"
+msgstr "Не удалось безопасно создать резервную копию существующего файла"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "файл с именем {name} уже существует."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: это не файл на диске."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: это не папка на диске."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "Имя папки:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Создать папку"
+
+msgid "New name:"
+msgstr "Новое имя:"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Name for the shortcut:"
+msgstr "Имя для ярлыка:"
+
+msgid "Rename Bookmark"
+msgstr "Переименовать закладку"
 
 msgid "A name is needed."
 msgstr "Требуется имя."
@@ -274,14 +567,66 @@ msgstr[0] "{count} элемент"
 msgstr[1] "{count} элемента"
 msgstr[2] "{count} элементов"
 
+msgid "Applications"
+msgstr "Приложения"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "Свободно {free} байт"
+
+msgid "Move Up"
+msgstr "Переместить вверх"
+
+msgid "Move Down"
+msgstr "Переместить вниз"
+
 msgid "Reconnect…"
 msgstr "Переподключить…"
+
+msgid "Do Not Connect at Login"
+msgstr "Не подключать при входе"
+
+msgid "Connect at Login"
+msgstr "Подключать при входе"
 
 msgid "File name"
 msgstr "Имя файла"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Открытие файлов"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "Выбор папки"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Сохранение файлов"
+
+msgid "UFlinux Files"
+msgstr "UFlinux Files"
+
 msgid "_Cancel"
 msgstr "_Отмена"
+
+msgid "_Open"
+msgstr "_Открыть"
+
+msgid "_Select"
+msgstr "_Выбрать"
+
+msgid "_Save"
+msgstr "_Сохранить"
+
+msgid "Back (Alt+Left)"
+msgstr "Назад (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Вперёд (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Показать/скрыть боковую панель (F9)"
 
 msgid "Folder location"
 msgstr "Расположение папки"
@@ -289,8 +634,57 @@ msgstr "Расположение папки"
 msgid "Search this folder"
 msgstr "Поиск в этой папке"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "В папку выше (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Поиск (Ctrl+F)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid View"
+msgstr "Вид сетки"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List View"
+msgstr "Вид списка"
+
+msgid "Sort by Name"
+msgstr "Сортировка по имени"
+
+msgid "Sort by Size"
+msgstr "Сортировка по размеру"
+
+msgid "Sort by Type"
+msgstr "Сортировка по типу"
+
+msgid "Sort by Date"
+msgstr "Сортировка по дате"
+
+msgid "Automatic Preview"
+msgstr "Автоматический предпросмотр"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "Показать скрытые файлы"
+
+msgid "Refresh"
+msgstr "Обновить"
+
 msgid "View and Sort"
 msgstr "Вид и сортировка"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Создать папку (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Родительская папка"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Сохранить {count} файл в текущей папке"
+msgstr[1] "Сохранить {count} файла в текущей папке"
+msgstr[2] "Сохранить {count} файлов в текущей папке"
 
 msgid "File _name"
 msgstr "Имя _файла"
@@ -314,11 +708,21 @@ msgstr "С_оздать"
 msgid "Could not create the folder"
 msgstr "Не удалось создать папку"
 
+msgid "Replace existing file?"
+msgstr "Заменить существующий файл?"
+
+msgid "A file with this name already exists."
+msgstr "Файл с таким названием уже существует."
+
 msgid "Replace"
 msgstr "Заменить"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Enter абсолютный путь или URI локального файла"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "Открыть папку"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Выберите локальную папку или подключённый диск"
@@ -330,8 +734,64 @@ msgstr "Загрузка…"
 msgid "Folder unavailable"
 msgstr "Папка недоступна"
 
+msgid "No matching files"
+msgstr "Нет подходящих файлов"
+
+msgid "No available items"
+msgstr "Нет доступных элементов"
+
+msgid "No files here"
+msgstr "Здесь нет файлов"
+
+msgid "Bookmark This Folder"
+msgstr "Добавить эту папку в закладки"
+
+msgid "Remove Bookmark"
+msgstr "Удалить закладку"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "Извлечь в папку"
+
 msgid "Open in Terminal"
 msgstr "Открыть в терминале"
+
+msgid "Empty Trash…"
+msgstr "Очистить корзину…"
+
+msgid "Restore"
+msgstr "Восстановить"
+
+msgid "Open in New Tab"
+msgstr "Открыть в новой вкладке"
+
+msgid "Open in Other Pane"
+msgstr "Открыть в другой панели"
+
+msgid "Copy to Other Pane"
+msgstr "Копировать в другую панель"
+
+msgid "Move to Other Pane"
+msgstr "Переместить в другую панель"
+
+msgid "More Actions"
+msgstr "Дополнительные действия"
+
+msgid "(empty file)"
+msgstr "(пустой файл)"
+
+msgid "(cannot be shown)"
+msgstr "(не может быть отображён)"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Date modified"
+msgstr "Дата изменения"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Разрешения"
 
 msgid "No visible items"
 msgstr "Нет видимых элементов"
@@ -340,6 +800,31 @@ msgstr "Нет видимых элементов"
 msgid "Preview"
 msgstr "Предпросмотр"
 
+msgid "Next File"
+msgstr "Следующий файл"
+
+msgid "Previous File"
+msgstr "Предыдущий файл"
+
+msgid "Open With…"
+msgstr "Открыть с помощью…"
+
+msgid "Expand Preview"
+msgstr "Развернуть предпросмотр"
+
+msgid "Close Preview"
+msgstr "Закрыть предпросмотр"
+
+msgid "Select a file to preview"
+msgstr "Выберите файл для предпросмотра"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "Выбран {count} элемент · размер файлов: {size}"
+msgstr[1] "Выбрано {count} элемента · размер файлов: {size}"
+msgstr[2] "Выбрано {count} элементов · размер файлов: {size}"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Содержимое"
@@ -347,11 +832,25 @@ msgstr "Содержимое"
 msgid "Reading…"
 msgstr "Чтение…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Исходное расположение: {path}\n"
+"Удалён: {date}"
+
 msgid "Play preview"
 msgstr "Воспроизвести предпросмотр"
 
 msgid "This media cannot be played here."
 msgstr "Это медиафайл не может быть воспроизведён здесь."
+
+msgid "Size unknown"
+msgstr "Размер неизвестен"
+
+msgid "Link Target"
+msgstr "Цель ссылки"
 
 msgid "Copy Location"
 msgstr "Копировать расположение"
@@ -360,15 +859,24 @@ msgstr "Копировать расположение"
 msgid "Open Parent Folder"
 msgstr "Открыть родительскую папку"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Разрешения"
-
 msgid "Nothing could be read"
 msgstr "Не удалось прочитать ничего"
 
+msgid "The search answer is not one this program can read."
+msgstr ""
+"Ответ поиска получен в формате, который эта программа не может прочитать."
+
 msgid "Search files and apps"
 msgstr "Поиск файлов и приложений"
+
+msgid "Folder and Subfolders"
+msgstr "Папка и вложенные папки"
+
+msgid "Home"
+msgstr "Домашняя папка"
+
+msgid "Everywhere"
+msgstr "Везде"
 
 msgid "Where to look"
 msgstr "Где искать"
@@ -386,8 +894,31 @@ msgstr "Поиск…"
 msgid "That search is too long to send."
 msgstr "Этот запрос слишком длинный для отправки."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Индексирование {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Индексирование {what} — выполнено {done} из {total}"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Показано совпадений: {shown} из {total}"
+
 msgid "No matches"
 msgstr "Совпадений не найдено"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} элемент"
+msgstr[1] "{count} элемента"
+msgstr[2] "{count} элементов"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Поиск недоступен: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -454,6 +985,10 @@ msgstr "Скорость передачи"
 msgid "Measuring speed…"
 msgstr "Измерение скорости…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} из {from} в {to}"
+
 msgid "100% complete"
 msgstr "100% cончено"
 
@@ -493,6 +1028,31 @@ msgstr "Пауза · записано {written}"
 msgid "{written} so far"
 msgstr "Пока {written}"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "около {count} секунд"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} элемент"
+msgstr[1] "{count} элемента"
+msgstr[2] "{count} элементов"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "около {count} часа"
+msgstr[1] "около {count} часов"
+msgstr[2] "около {count} часов"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "около {count} дня"
+msgstr[1] "около {count} дней"
+msgstr[2] "около {count} дней"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Действия над файлами"
@@ -503,15 +1063,73 @@ msgstr "Приостановить все"
 msgid "Cancel All"
 msgstr "Отменить все"
 
+msgid "In progress"
+msgstr "Выполняется"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Операции с файлами ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Продолжить все"
+
 msgid "Show transfer details"
 msgstr "Показать детали передачи"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Восстановлено из корзины: {rows}"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Перемещено обратно: {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Удалено: {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Проверьте {folder} на наличие невосстановленных файлов."
 
 msgid "Undoing stopped"
 msgstr "Отмена остановлена"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "заменён {name}, прежнее содержимое которого утрачено."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "заменён {name}, сохранить который не удалось."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Не удалось восстановить {name} ({error}). Оригинал сохранён в {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "Выбран {count} элемент из {shown}"
+msgstr[1] "Выбрано {count} элемента из {shown}"
+msgstr[2] "Выбрано {count} элементов из {shown}"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Пустая папка"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Совпадений не найдено. Очистите поиск, чтобы показать все элементы."
+
+msgid "Clear Search"
+msgstr "Очистить поиск"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Не удалось загрузить это расположение. Нажмите F5, чтобы повторить."
+
+msgid "Retry"
+msgstr "Повторить"
 
 msgid "Columns"
 msgstr "Колонки"
@@ -519,15 +1137,20 @@ msgstr "Колонки"
 msgid "Restore Selected"
 msgstr "Восстановить выбранное"
 
-msgid "Empty Trash…"
-msgstr "Очистить корзину…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Главное меню"
 
 msgid "Could not start loading this collection."
 msgstr "Не удалось начать загрузку этой коллекции."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: не удалось запустить средство чтения."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: изменения здесь появятся только после перезагрузки этой папки."
 
 msgid "Trash is empty"
 msgstr "Корзина пуста"
@@ -542,14 +1165,19 @@ msgstr "Пока нет отмеченных"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} недоступно"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Не удалось загрузить это расположение. Нажмите F5, чтобы повторить."
+msgid "Enter Administrator Mode"
+msgstr "Войти в режим администратора"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Восстановите этот элемент из корзины перед открытием."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Показать/скрыть боковую панель (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Не удалось открыть {name}: {error}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Dismiss"
+msgstr "Отклонить"
 
 msgid "Show All Tabs"
 msgstr "Показать все вкладки"
@@ -576,8 +1204,12 @@ msgstr "Адрес"
 msgid "Filter names in this folder"
 msgstr "Фильтрация имён в этой папке"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Совпадений не найдено. Очистите поиск, чтобы показать все элементы."
+msgid "New Tab"
+msgstr "Создать вкладку"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Split View"
+msgstr "Разделённый вид"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -591,31 +1223,21 @@ msgstr "Отменить"
 msgid "Sidebar"
 msgstr "Боковая панель"
 
-msgid "Automatic Preview"
-msgstr "Автоматический предпросмотр"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "Создать папку"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "Показывать скрытые файлы"
 
-msgid "Picture previews"
-msgstr "Предпросмотр изображений"
+msgid "Show file extensions"
+msgstr "Показывать расширения файлов"
+
+msgid "File previews"
+msgstr "Миниатюры файлов"
 
 msgid "New window"
 msgstr "Новое окно"
 
-msgid "Size"
-msgstr "Размер"
-
 msgid "Type"
 msgstr "Тип"
-
-msgid "Date modified"
-msgstr "Дата изменения"
 
 msgid "Reverse order"
 msgstr "Обратный порядок"
@@ -627,8 +1249,9 @@ msgstr "Вид"
 msgid "Sort By"
 msgstr "Сортировка по"
 
-msgid "This volume cannot be opened."
-msgstr "Этот том не может быть открыт."
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Не удалось открыть сетевое подключение: {error}"
 
 msgid "Drive ejected."
 msgstr "Диск извлечён."
@@ -636,32 +1259,24 @@ msgstr "Диск извлечён."
 msgid "Drive operation failed."
 msgstr "Операция с диском не удалась."
 
-msgid "The mount point is in use."
-msgstr "Точка монтирования используется."
-
 msgid "Volume mounted"
 msgstr "Том смонтирован"
 
 msgid "Volume safe to remove"
 msgstr "Том можно безопасно извлечь"
 
-msgid "Could not change the volume mount"
-msgstr "Не удалось изменить точку монтирования тома"
-
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Отключите устаревшее общее ресурс перед повторным подключением."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
-"Не удалось сохранить параметр входа. Повторите попытку через некоторое "
-"время."
+"Не удалось сохранить параметр входа. Повторите попытку через некоторое время."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"Перетаскивать можно только локальные файлы и смонтированные общие ресурсы."
+msgid "Could not create link."
+msgstr "Не удалось создать ссылку."
 
-msgid "Could not read the dropped files."
-msgstr "Не удалось прочитать перетаснутые файлы."
+msgid "Restoring from Trash"
+msgstr "Восстановление из Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -670,6 +1285,12 @@ msgstr "Закладка для {name} удалена"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} добавлено в закладки"
+
+msgid "Bookmark renamed"
+msgstr "Закладка переименована"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Этой закладки больше нет на боковой панели"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -684,8 +1305,9 @@ msgstr "Эти элементы нельзя восстановить из Ко�
 msgid "Delete Permanently"
 msgstr "Удалить без возможности восстановления"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Для создания архивов RAR требуется команда rar."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Не удалось скопировать файлы: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Эта папка недоступна."
@@ -696,15 +1318,174 @@ msgstr "Не удалось открыть Терминал."
 msgid "Send via Bluetooth…"
 msgstr "Отправить через Bluetooth…"
 
+msgid "New Document"
+msgstr "Создать документ"
+
 msgid "Parent folders"
 msgstr "Родительские папки"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Dismiss"
-msgstr "Отклонить"
+msgid "Administrator Mode"
+msgstr "Режим администратора"
+
+msgid "Exit"
+msgstr "Выход"
+
+msgid "Exit Administrator Mode"
+msgstr "Выход из режима администратора"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Аутентификация администратора отменена или не удалась."
+
+msgid "Absolute path"
+msgstr "Абсолютный путь"
+
+msgid "Reload"
+msgstr "Перезагрузить"
+
+msgid "New File"
+msgstr "Новый файл"
+
+msgid "Copy To…"
+msgstr "Скопировать в…"
+
+msgid "Move To…"
+msgstr "Переместить в…"
+
+msgid "Save"
+msgstr "_Сохранить"
+
+msgid "Save or cancel the current edit first."
+msgstr "Сначала сохраните или отмените текущую правку."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Режим администратора поддерживает только локальные папки."
+
+msgid "Working…"
+msgstr "Выполнение…"
+
+msgid "Could not complete the operation"
+msgstr "Не удалось завершить операцию"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Соединение с администратором разорвано. Выйдите и повторите попытку."
+
+msgid "Select a file or folder first."
+msgstr "Сначала выберите файл или папку."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Окончательно удалить {path} и всё его содержимое?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Укажите полный путь назначения, включая новое имя."
+
+msgid "Invalid name or path"
+msgstr "Недопустимое имя или путь"
+
+msgid "This folder is read-only."
+msgstr "Эта папка доступна только для чтения."
+
+msgid "Open Desktop in Files"
+msgstr "Открыть рабочий стол в «Файлы»"
+
+msgid "Change Wallpaper"
+msgstr "Изменить обои"
+
+msgid "Display Settings"
+msgstr "Настройки дисплея"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+"Перетаскивать можно только локальные файлы и смонтированные общие ресурсы."
+
+msgid "Could not read the dropped files."
+msgstr "Не удалось прочитать перетаснутые файлы."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Папку нельзя перетащить в саму себя."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Цель ссылки недоступна или указана неверно."
+
+msgid "New Shortcut"
+msgstr "Новый ярлык"
+
+msgid "File, folder or web address"
+msgstr "Файл, папка или веб-адрес"
+
+msgid "Destination folder"
+msgstr "Папка назначения"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Папка рабочего стола недоступна."
+
+msgid "New Shortcut…"
+msgstr "Новый ярлык…"
+
+msgid "Paste as Link"
+msgstr "Вставить как ссылку"
+
+msgid "Open Target Location"
+msgstr "Открыть расположение объекта"
+
+msgid "Create Symbolic Link"
+msgstr "Создать символическую ссылку"
+
+msgid "Create Desktop Shortcut"
+msgstr "Создать ярлык на рабочем столе"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Новая вкладка (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Связанная вкладка"
+
+msgid "Tabs and panes"
+msgstr "Вкладки и панели"
+
+msgid "Next tab"
+msgstr "Следующая вкладка"
+
+msgid "Previous tab"
+msgstr "Предыдущая вкладка"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid"
+msgstr "Сетка"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List"
+msgstr "Список"
+
+msgid "Restore Closed Tab"
+msgstr "Восстановить закрытую вкладку"
+
+msgid "Move Tab to New Window"
+msgstr "Переместить вкладку в новое окно"
+
+msgid "Close Other Tabs"
+msgstr "Закрыть другие вкладки"
+
+msgid "Close Tab"
+msgstr "Закрыть вкладку"
+
+msgid "Icon size"
+msgstr "Размер значков"
+
+msgid "Zoom out"
+msgstr "Уменьшить"
+
+msgid "Zoom in"
+msgstr "Увеличить"
+
+msgid "Reset zoom"
+msgstr "Сбросить масштаб"
 
 msgid "File Manager"
 msgstr "Файловый менеджер"
@@ -735,11 +1516,8 @@ msgstr "Отключение управляемого сетевого ресу�
 msgid "Disconnect a managed network share."
 msgstr "Отключение управляемого сетевого ресурса."
 
-msgid "Mount a local volume"
-msgstr "Подключение локального тома"
-
-msgid "Mount a local volume."
-msgstr "Подключение локального тома."
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Авторизуйтесь, чтобы управлять защищёнными файлами на этой вкладке."
 
 msgid "Safely unmount a local volume"
 msgstr "Безопасное отключение локального тома"
@@ -747,213 +1525,20 @@ msgstr "Безопасное отключение локального тома"
 msgid "Safely unmount a local volume."
 msgstr "Безопасное отключение локального тома."
 
+#~ msgid "Picture previews"
+#~ msgstr "Предпросмотр изображений"
 
-msgid "Rename"
-msgstr "Переименовать"
+#~ msgid "This volume cannot be opened."
+#~ msgstr "Этот том не может быть открыт."
 
-msgid "Save"
-msgstr "_Сохранить"
+#~ msgid "The mount point is in use."
+#~ msgstr "Точка монтирования используется."
 
+#~ msgid "Could not change the volume mount"
+#~ msgstr "Не удалось изменить точку монтирования тома"
 
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Объём"
+#~ msgid "Mount a local volume"
+#~ msgstr "Подключение локального тома"
 
-msgid "Enter Administrator Mode"
-msgstr "Войти в режим администратора"
-
-msgid "Administrator Mode"
-msgstr "Режим администратора"
-
-msgid "Exit"
-msgstr "Выход"
-
-msgid "Exit Administrator Mode"
-msgstr "Выход из режима администратора"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "Аутентификация администратора отменена или не удалась."
-
-msgid "Absolute path"
-msgstr "Абсолютный путь"
-
-msgid "Parent Folder"
-msgstr "Родительская папка"
-
-msgid "Reload"
-msgstr "Перезагрузить"
-
-msgid "New File"
-msgstr "Новый файл"
-
-msgid "Copy To…"
-msgstr "Скопировать в…"
-
-msgid "Move To…"
-msgstr "Переместить в…"
-
-msgid "Save or cancel the current edit first."
-msgstr "Сначала сохраните или отмените текущую правку."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Режим администратора поддерживает только локальные папки."
-
-msgid "Working…"
-msgstr "Выполнение…"
-
-msgid "Could not complete the operation"
-msgstr "Не удалось завершить операцию"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "Соединение с администратором разорвано. Выйдите и повторите попытку."
-
-msgid "Select a file or folder first."
-msgstr "Сначала выберите файл или папку."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "Окончательно удалить {path} и всё его содержимое?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Укажите полный путь назначения, включая новое имя."
-
-msgid "Invalid name or path"
-msgstr "Недопустимое имя или путь"
-
-msgid "Paired tab"
-msgstr "Связанная вкладка"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Авторизуйтесь, чтобы управлять защищёнными файлами на этой вкладке."
-
-msgid "Link Target"
-msgstr "Цель ссылки"
-
-msgid "The link target is unavailable or invalid."
-msgstr "Цель ссылки недоступна или указана неверно."
-
-msgid "Could not create link."
-msgstr "Не удалось создать ссылку."
-
-msgid "New Shortcut"
-msgstr "Новый ярлык"
-
-msgid "File, folder or web address"
-msgstr "Файл, папка или веб-адрес"
-
-msgid "Destination folder"
-msgstr "Папка назначения"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Папка рабочего стола недоступна."
-
-msgid "Paste as Link"
-msgstr "Вставить как ссылку"
-
-msgid "Open Target Location"
-msgstr "Открыть расположение объекта"
-
-msgid "Create Symbolic Link"
-msgstr "Создать символическую ссылку"
-
-msgid "Create Desktop Shortcut"
-msgstr "Создать ярлык на рабочем столе"
-
-msgid "New Shortcut…"
-msgstr "Новый ярлык…"
-
-msgid "Show file extensions"
-msgstr "Показывать расширения файлов"
-
-msgid "File previews"
-msgstr "Миниатюры файлов"
-
-msgid "Icon size"
-msgstr "Размер значков"
-
-msgid "Zoom out"
-msgstr "Уменьшить"
-
-msgid "Zoom in"
-msgstr "Увеличить"
-
-msgid "Reset zoom"
-msgstr "Сбросить масштаб"
-
-msgid "Open"
-msgstr "Открыть"
-
-msgid "Open With…"
-msgstr "Открыть с помощью…"
-
-msgid "Close Preview"
-msgstr "Закрыть предпросмотр"
-
-msgid "(empty file)"
-msgstr "(пустой файл)"
-
-msgid "(cannot be shown)"
-msgstr "(не может быть отображён)"
-
-msgid "Next File"
-msgstr "Следующий файл"
-
-msgid "Previous File"
-msgstr "Предыдущий файл"
-
-msgid "Expand Preview"
-msgstr "Развернуть предпросмотр"
-
-msgid "Select a file to preview"
-msgstr "Выберите файл для предпросмотра"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Исходное расположение: {path}\n"
-"Удалён: {date}"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "Выбран {count} элемент · размер файлов: {size}"
-msgstr[1] "Выбрано {count} элемента · размер файлов: {size}"
-msgstr[2] "Выбрано {count} элементов · размер файлов: {size}"
-
-msgid "Applications could not be loaded"
-msgstr "Не удалось загрузить приложения"
-
-msgid "Show in Files"
-msgstr "Показать в Файлах"
-
-msgid "Applications"
-msgstr "Приложения"
-
-msgid "Display Settings"
-msgstr "Настройки дисплея"
-
-msgid "Application unavailable"
-msgstr "Приложение недоступно"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store недоступен"
-
-msgid "Show in UFlinux Store"
-msgstr "Показать в UFlinux Store"
-
-msgid "Move to Trash"
-msgstr "Отправить в корзину"
-
-msgid "This folder is read-only."
-msgstr "Эта папка доступна только для чтения."
-
-msgid "Open Desktop in Files"
-msgstr "Открыть рабочий стол в «Файлы»"
-
-msgid "Change Wallpaper"
-msgstr "Изменить обои"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Папку нельзя перетащить в саму себя."
+#~ msgid "Mount a local volume."
+#~ msgstr "Подключение локального тома."

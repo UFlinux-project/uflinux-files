@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after სჭირდება წამების რაოდენობა"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} არ არის რიცხვი"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "უცნობი პარამეტრი {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -37,21 +48,28 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
-"uflinux-files — ფაილების, არქივებისა და გაზიარებული ქსელური დოსიების გადახედვა\n"
+"uflinux-files — ფაილების, არქივებისა და გაზიარებული ქსელური დოსიების "
+"გადახედვა\n"
 "\n"
 "გამოყენება:\n"
-"  uflinux-files [PATH|URL ...]          თითოეული მდებარეობის გახსნა ცალკე ფანჯარაში\n"
-"  uflinux-files --sweep-mounts          არაფუნქციონალური კავშირებისა და დარჩენილი ფაილების მოცილება\n"
-"  uflinux-files --connect-at-login      შერჩეული გაზიარებული დოსიების დაკავშირება შესვლისას\n"
-"  uflinux-files --desktop-icons         დესკტოპის ნახატიზაცია, თუ მას გარემო არ მართავს\n"
+"  uflinux-files [PATH|URL ...]          თითოეული მდებარეობის გახსნა ცალკე "
+"ფანჯარაში\n"
+"  uflinux-files --sweep-mounts          არაფუნქციონალური კავშირებისა და "
+"დარჩენილი ფაილების მოცილება\n"
+"  uflinux-files --connect-at-login      შერჩეული გაზიარებული დოსიების "
+"დაკავშირება შესვლისას\n"
+"  uflinux-files --desktop-icons         დესკტოპის ნახატიზაცია, თუ მას გარემო "
+"არ მართავს\n"
 "  uflinux-files --version\n"
 "\n"
 "პარამეტრები --sweep-mounts-ისთვის:\n"
-"  --idle-after SECONDS   გათიშოს ასევე დოსიები, რომლებიც არ გამოიყენება მინიმუმ მითითებული წამების განმავლობაში\n"
+"  --idle-after SECONDS   გათიშოს ასევე დოსიები, რომლებიც არ გამოიყენება "
+"მინიმუმ მითითებული წამების განმავლობაში\n"
 "  --json                 შედეგის გამოტანა ერთ JSON ობიექტად\n"
 "\n"
 "პარამეტრები --connect-at-login-ისთვის:\n"
-"  --json                 დაკავშირების მცდელობების გამოტანა ერთ JSON ობიექტად\n"
+"  --json                 დაკავშირების მცდელობების გამოტანა ერთ JSON "
+"ობიექტად\n"
 "\n"
 "დამატებითი პარამეტრები:\n"
 "  --new-window           ახალი ფანჯრის გახსნა არსებულზე გადართვის ნაცვლად\n"
@@ -145,6 +163,34 @@ msgstr "მხარდაჭერილი არ არის ავთენ
 msgid "{share} is connected."
 msgstr "{share} დაკავშირებულია."
 
+msgid "Applications could not be loaded"
+msgstr "აპლიკაციების ჩატვირთვა ვერ მოხერხდა"
+
+msgid "Application unavailable"
+msgstr "აპლიკაცია ხელმისაწვდომი არ არის"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux მაღაზია ხელმისაწდომი არ არის"
+
+msgid "Open"
+msgstr "გახსნა"
+
+msgid "Show in UFlinux Store"
+msgstr "ჩვენება UFlinux მაღაზიაში"
+
+msgid "The file clipboard is not valid text."
+msgstr "ბუფერში არსებული ფაილები სწორი ტექსტი არ არის."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "ბუფერში უცნობი ფაილის ოპერაციაა."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr ""
+"მხოლოდ ლოკალური ფაილებისა და მიერთებული გაზიარებების ჩასმაა შესაძლებელი"
+
+msgid "The file clipboard is too large"
+msgstr "ფაილების ბუფერი ზედმეტად დიდია"
+
 msgid "Could not read clipboard files."
 msgstr "ვერ ვკითხე ჩანართის ფაილები."
 
@@ -153,6 +199,10 @@ msgstr "ვერ იწყებ მკითხველს."
 
 msgid "Read-only"
 msgstr "მხოლოდ წაკითხვა"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{total}-დან {free} თავისუფალი"
 
 msgid "Format…"
 msgstr "ფორმატი…"
@@ -182,10 +232,60 @@ msgstr "კავშირის აღდგენა"
 msgid "Forget"
 msgstr "დაივიწყე"
 
+msgid "Already up to date"
+msgstr "უკვე უახლესია"
+
+msgid "Replace this folder?"
+msgstr "ჩავანაცვლოთ ეს საქაღალდე?"
+
+msgid "Replace this file?"
+msgstr "ჩავანაცვლოთ ეს ფაილი?"
+
+msgid "Replace it with:"
+msgstr "შეცვალეთ ამით:"
+
+msgid "The one already there:"
+msgstr "უკვე არსებული:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "გამოიყენეთ დარჩენილ {count} შეჯახებაზე"
+
+msgid "Cancel"
+msgstr "გაუქმება"
+
+msgid "Skip"
+msgstr "გამოტოვება"
+
+msgid "_Rename"
+msgstr "_გადარქმევა"
+
+msgid "_Replace"
+msgstr "_ჩანაცვლება"
+
+msgid "Overwrite if _newer"
+msgstr "_ჩანაცვლება თუ უფრო ახალია"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "ფაილის ჩანაცვლება ფოლდში მხოლოდ იმ შემთხვევაში, თუ რომელიც კოპირებთი ახალია."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "საქაღალდე {items}-ით"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "საქაღალდე"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, შეცვლილია {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "“{name}” სახელის მქონე {kind} უკვე არსებობს აქ: {place}."
 
 msgid "Server type"
 msgstr "სერვერის ტიპი"
@@ -199,9 +299,6 @@ msgstr "გამოიყენე უსაფრთხო კავშირ�
 
 msgid "Remember this password"
 msgstr "დაიმახსოვრე ეს პაროლი"
-
-msgid "Cancel"
-msgstr "გაუქმება"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -222,9 +319,54 @@ msgstr "მიერთება…"
 msgid "The connection worker stopped. Try again."
 msgstr "კავშირის სამუშაო მოწყობილობა გაჩერდა. გამოეცადე კვლავ."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: მიმაგრების დაწყება ვერ ხერხდება"
+
+msgid "Templates is disabled"
+msgstr "შაბლონები გამორთულია"
+
+msgid "The template is no longer available"
+msgstr "შაბლონი აღარ არის ხელმისაწვდომი"
+
+msgid "No free name for this template"
+msgstr "ამ შაბლონისთვის თავისუფალი სახელი არ არის"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "_ფორმატი"
+
+msgid "Archive name"
+msgstr "არქივის სახელი"
+
+msgid "Enter a filename."
+msgstr "შეიყვანეთ ფაილის სახელი."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "RAR არქივების შესაქმნელად საჭიროა rar ბრძანება."
+
+msgid "An item with this name already exists."
+msgstr "ამ სახელის ჩანაწერი უკვე არსებობს."
+
+msgid "Compress"
+msgstr "შეკუმშვა"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "შექმნა გაუქმდა."
+
+msgid "The selected items must share a folder"
+msgstr "შერჩეული ელემენტები ერთ საქატალდეში უნდა იიყოს"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "{tool} აუცილებელია ამ არქივის შესაქმნელად."
+
+msgid "Show in Files"
+msgstr "ფაილებში ჩვენება"
+
+msgid "Move to Trash"
+msgstr "ნაგვის ყუთში გადატანა"
 
 msgid "Unmount"
 msgstr "მოხსნა"
@@ -235,24 +377,56 @@ msgstr "გამოღება"
 msgid "Properties"
 msgstr "თვისებები"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} მოცულობა"
+
+msgid "DVD Drive"
+msgstr "DVD-მამოძრავებელი"
+
+msgid "No readable disc"
+msgstr "წაკითხვადი დისკი არ არის"
+
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks-ის გახსნა ვერ მოხერხდა."
 
 msgid "The drive changed or is no longer available."
 msgstr "დრაივი შეიცვალა ან აღარ არის ხელმისაწვდომი."
 
+msgid "Could not unmount the volume."
+msgstr "ბულის გამორთვა ვერ მოხერხდა."
+
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
-"ეს დრაივი ენერგიას გაზიარებს სხვა დრაივებთან. მისი ბულები ცალ-ცალკე "
-"გამორთეთ."
+"ეს დრაივი ენერგიას გაზიარებს სხვა დრაივებთან. მისი ბულები ცალ-ცალკე გამორთეთ."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "ამ დრაივს არ შეუძლია გასატანად გამოყენება. მისი ბულები ცალ-ცალკე გამორთეთ."
 
-msgid "Could not unmount the volume."
-msgstr "ბულის გამორთვა ვერ მოხერხდა."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: ამოღებას არქივის ფაილი სჭირდება."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: ამოსაღები საქაღალდე არ არის."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "{label}-ის ამოღება შეჩერდა."
+
+msgid "Moving to trash"
+msgstr "ნაგვის ყუთში გადატანა"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: დასაწერად არაფერია."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: დასაწერი პროცესის დაწყება ვერ მოხერხდა."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -261,8 +435,129 @@ msgstr "გახსნა პროგრამით"
 msgid "No application is registered for this file."
 msgstr "ამ ფაილისთვის არ არის რეგისტრირებული აპლიკაცია."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "გახსნა {name}-ით"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "ვერ გაიხსნა {name}-ით: {error}"
+
+msgid "Untitled folder"
+msgstr "უსახელო საქაღალდე"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: ჩასმას სჭირდება საქაღალდე დისკზე."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: ეს არ არის ფაილი დისკზე."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: საქაღალდის საკუთარ თავში კოპირება შეუძლებელია."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: უკვე ამ საქაღალდეშია."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: საქაღალდის საკუთარ თავში გადატანა შეუძლებელია."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: ვერ გამოიყენება სახელად."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: უკვე უახლესია."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: არ ჩასულა."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "{items}-ის {place}-ში ჩასმა გაუქმდა."
+
+msgid "Operation cancelled"
+msgstr "ოპერაცია გაუქმდა"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Trash-ში გადატანა ვერ მოხერხდა; ელემენტი ადგილზე დარჩა: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "ამ ოპერაციისთვის დამმუშავის გაშვება შეუძლებელია."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} შეჩერდა"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} გადატანილია სანაგვეში"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} წაიშალა"
+
 msgid "Nothing to paste."
 msgstr "ჩასმისთვის არაფერია."
+
+msgid "Multiple folders"
+msgstr "რამდენიმე საქაღალდე"
+
+msgid "Missing destination directory"
+msgstr "სამიზნე საქაღალდე აკლია"
+
+msgid "Missing temporary file"
+msgstr "დროებითი ფაილი აკლია"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. გადატანილი ფაილი შენახულია აქ: {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: წყარო და დანიშნულება ერთია"
+
+msgid "Could not safely back up the existing file"
+msgstr "არსებული ფაილის უსაფრთხოდ სარეზერვოდ დადება ვერ მოხერხდა"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "{name} სახელის მქონე ფაილი უკვე არსებობს."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: ეს არ არის ფაილი დისკზე."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: ეს არ არის საქაღალდე დისკზე."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "საქაღალდის სახელი:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "ახალი საქაღალდე"
+
+msgid "New name:"
+msgstr "ახალი სახელი:"
+
+msgid "Rename"
+msgstr "გადარქმევა"
+
+msgid "Name for the shortcut:"
+msgstr "მალსახმელის სახელი:"
+
+msgid "Rename Bookmark"
+msgstr "საყრდენის სახელის შეცვლა"
 
 msgid "A name is needed."
 msgstr "სახელი საჭიროა."
@@ -273,14 +568,66 @@ msgid_plural "{count} items"
 msgstr[0] "{count} ნიმუში"
 msgstr[1] "{count} ნიმუშები"
 
+msgid "Applications"
+msgstr "აპლიკაციები"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} ბაიტი თავისუფალია"
+
+msgid "Move Up"
+msgstr "ზემოთ გადატანა"
+
+msgid "Move Down"
+msgstr "ქვემოთ გადატანა"
+
 msgid "Reconnect…"
 msgstr "ხელახლა დაკავშირება…"
+
+msgid "Do Not Connect at Login"
+msgstr "არ დაუკავშირდეს შესვლისას"
+
+msgid "Connect at Login"
+msgstr "დაუკავშირდეს შესვლისას"
 
 msgid "File name"
 msgstr "ფაილის სახელი"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "ფაილების გახსნა"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "საქაღალდის არჩევა"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "ფაილების შენახვა"
+
+msgid "UFlinux Files"
+msgstr "UFlinux Files"
+
 msgid "_Cancel"
 msgstr "გაუ_ქმება"
+
+msgid "_Open"
+msgstr "_გახსნა"
+
+msgid "_Select"
+msgstr "_არჩევა"
+
+msgid "_Save"
+msgstr "_შენახვა"
+
+msgid "Back (Alt+Left)"
+msgstr "უკან (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "წინ (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "საიდუბას გადართვა (F9)"
 
 msgid "Folder location"
 msgstr "ფოლდერის მდებარეობა"
@@ -288,8 +635,56 @@ msgstr "ფოლდერის მდებარეობა"
 msgid "Search this folder"
 msgstr "ამ ფოლდერში ძიება"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "მაღლა მდგარი საქაღალდე (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "ძებნა (Ctrl+F)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid View"
+msgstr "ბადის ხედი"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List View"
+msgstr "სიის ხედი"
+
+msgid "Sort by Name"
+msgstr "სახელის მიხედვით დალაგება"
+
+msgid "Sort by Size"
+msgstr "ზომის მიხედვით დალაგება"
+
+msgid "Sort by Type"
+msgstr "ტიპის მიხედვით დალაგება"
+
+msgid "Sort by Date"
+msgstr "თარიღის მიხედვით დალაგება"
+
+msgid "Automatic Preview"
+msgstr "ავტომატური წინასწარდაზრება"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "დამალული ფაილების ჩვენება"
+
+msgid "Refresh"
+msgstr "განახლება"
+
 msgid "View and Sort"
 msgstr "ნახვა და სისტემატიზაცია"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "ახალი საქაღალდე (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "მშობელი ჩანართი"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "შეინახე {count} ფაილი მიმდინარე საქაღალდეში"
+msgstr[1] "შეინახე {count} ფაილი მიმდინარე საქაღალდეში"
 
 msgid "File _name"
 msgstr "ფაილის _სახელი"
@@ -313,11 +708,21 @@ msgstr "შექმნა"
 msgid "Could not create the folder"
 msgstr "ვერ შექმნა ფოლდერი"
 
+msgid "Replace existing file?"
+msgstr "ჩავანაცვლოთ არსებული ფაილი?"
+
+msgid "A file with this name already exists."
+msgstr "ამ სახელის ფაილი უკვე არსებობს."
+
 msgid "Replace"
 msgstr "შეცვალე"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "შეიყვანე აბსოლუტური გზა ან ადგილობრივი ფაილის URI"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "საქაღალდის გახსნა"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "აირჩიე ადგილობრივი ფოლდერი ან დაკავშირებული მთავარი მეხსიერება"
@@ -329,8 +734,64 @@ msgstr "იტვირთება…"
 msgid "Folder unavailable"
 msgstr "ფოლდერი ხელმისაწვდომი არ არის"
 
+msgid "No matching files"
+msgstr "შესაბამისი ფაილები არ მოიძებნა"
+
+msgid "No available items"
+msgstr "ხელმისაწვდომი ჩანაწერები არ არის"
+
+msgid "No files here"
+msgstr "აქ ფაილები არ არის"
+
+msgid "Bookmark This Folder"
+msgstr "ამ საქაღალდის საყრდენში დამატება"
+
+msgid "Remove Bookmark"
+msgstr "სანიშნის წაშლა"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "საქაღალდეში ამოხსნა"
+
 msgid "Open in Terminal"
 msgstr "გახსნე ტერმინალში"
+
+msgid "Empty Trash…"
+msgstr "ცარიელი ნაგავი…"
+
+msgid "Restore"
+msgstr "აღდგენა"
+
+msgid "Open in New Tab"
+msgstr "ახალ ჩანართში გახსნა"
+
+msgid "Open in Other Pane"
+msgstr "მეორე პანელში გახსნა"
+
+msgid "Copy to Other Pane"
+msgstr "მეორე პანელში კოპირება"
+
+msgid "Move to Other Pane"
+msgstr "მეორე პანელში გადატანა"
+
+msgid "More Actions"
+msgstr "მეტი ქმედება"
+
+msgid "(empty file)"
+msgstr "(ცარიელი ფაილი)"
+
+msgid "(cannot be shown)"
+msgstr "(ჩვენება შეუძლებელია)"
+
+msgid "Size"
+msgstr "ზომა"
+
+msgid "Date modified"
+msgstr "შეცვლის თარიღი"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "წვდომები"
 
 msgid "No visible items"
 msgstr "ვერადგენელი პროდუქტები არ არის"
@@ -339,6 +800,30 @@ msgstr "ვერადგენელი პროდუქტები არ 
 msgid "Preview"
 msgstr "გადახედვა"
 
+msgid "Next File"
+msgstr "შემდეგი ფაილი"
+
+msgid "Previous File"
+msgstr "წინა ფაილი"
+
+msgid "Open With…"
+msgstr "გახსნა პროგრამით…"
+
+msgid "Expand Preview"
+msgstr "წინასწარი ნახვის გაფართოება"
+
+msgid "Close Preview"
+msgstr "მინიატურის დახურვა"
+
+msgid "Select a file to preview"
+msgstr "აირჩიეთ ფაილი წინასწარი ნახვისთვის"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "მონიშნულია {count} ელემენტი · ფაილების ზომა: {size}"
+msgstr[1] "მონიშნულია {count} ელემენტი · ფაილების ზომა: {size}"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "შიგთავსი"
@@ -346,11 +831,25 @@ msgstr "შიგთავსი"
 msgid "Reading…"
 msgstr "კითხვა…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"ორიგინალური მდებარეობა: {path}\n"
+"წაშლილია: {date}"
+
 msgid "Play preview"
 msgstr "გადმოსცეს წინასწარმოქმნა"
 
 msgid "This media cannot be played here."
 msgstr "ამ მედიას აქ ვერ გადმოიღებენ"
+
+msgid "Size unknown"
+msgstr "ზომა უცნობია"
+
+msgid "Link Target"
+msgstr "ბმულის სამიზნე"
 
 msgid "Copy Location"
 msgstr "ადგილის კოპირება"
@@ -359,15 +858,23 @@ msgstr "ადგილის კოპირება"
 msgid "Open Parent Folder"
 msgstr "მშობელი საქაღალდის გახსნა"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "წვდომები"
-
 msgid "Nothing could be read"
 msgstr "არაფერი შეიძლებოდა წაკითხვად იყოს"
 
+msgid "The search answer is not one this program can read."
+msgstr "ძიების პასუხი ისეთი ფორმატისაა, ამ პროგრამას წაკითხვა არ შეუძლია."
+
 msgid "Search files and apps"
 msgstr "ფაილებისა და აპლიკაციების ძიება"
+
+msgid "Folder and Subfolders"
+msgstr "საქაღალდე და ქვესაქაღალდეები"
+
+msgid "Home"
+msgstr "მთავარი საქაღალდე"
+
+msgid "Everywhere"
+msgstr "ყველგან"
 
 msgid "Where to look"
 msgstr "სად უნდა ვეძებო"
@@ -385,8 +892,30 @@ msgstr "ძებნა…"
 msgid "That search is too long to send."
 msgstr "ეს ძიება ძალიან გრძელია, რომ გაგზავნოს."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "{what}-ის ინდექსაცია — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "{what}-ის ინდექსაცია — შესრულებულია {done} {total}-დან"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "ნაჩვენებია {shown} {total} შესაბამისობიდან"
+
 msgid "No matches"
 msgstr "მთხვევები არ მოიძებნა"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} ნიმუში"
+msgstr[1] "{count} ნიმუშები"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "ძებნა მიუწვდომელია: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -453,6 +982,10 @@ msgstr "გადატანის სიჩქარე"
 msgid "Measuring speed…"
 msgstr "სიჩქარის გაზომვა…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} {from}-დან {to}-ში"
+
 msgid "100% complete"
 msgstr "100% cმთლიანი"
 
@@ -492,6 +1025,28 @@ msgstr "შეჩერებული · {written} დაწერილი"
 msgid "{written} so far"
 msgstr "{written} აქამდე"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "დაახლოებით {count} წამი"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} ნიმუში"
+msgstr[1] "{count} ნიმუშები"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "დაახლოებით {count} საათი"
+msgstr[1] "დაახლოებით {count} საათი"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "დაახლოებით {count} დღე"
+msgstr[1] "დაახლოებით {count} დღე"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "ფაილის ოპერაციები"
@@ -502,15 +1057,72 @@ msgstr "ყველა შეჩერება"
 msgid "Cancel All"
 msgstr "ყველაფერი გაუქმება"
 
+msgid "In progress"
+msgstr "მიმდინარეობს"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "ფაილების ოპერაციები ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "ყველას გაგრძელება"
+
 msgid "Show transfer details"
 msgstr "გამოავლინე გადატანის დეტალები"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "{rows} დაბრუნებულია სანაგვიდან"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} დაბრუნებულია"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} მოცილებულია"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " შეამოწმეთ {folder} აღუდგენელი ფაილებისთვის."
 
 msgid "Undoing stopped"
 msgstr "გაკეთებული ხელახლა გაუქმება"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "ჩანაცვლებულია {name}, ძველი შიგთავსი დაკარგულია."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "ჩანაცვლებულია {name} და შენახვა ვერ მოხერხდა."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "ვერ აღდგა {name} ({error}). ორიგინალი შენახულია აქ: {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} {shown}-დან არჩეული"
+msgstr[1] "{count} {shown}-დან არჩეული"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "საქაღალდე ცარიელია"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "არავითარი შესაბამისობა. გაასუფთავე ძიება, რათა გამოჩნდეს ყველა ნივთი."
+
+msgid "Clear Search"
+msgstr "ძიების გასუფთავება"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "ვერ დამოტვირთე ეს ადგილი. F5 დაწექი, რომ განმეორება გააკეთო."
+
+msgid "Retry"
+msgstr "გამეორება"
 
 msgid "Columns"
 msgstr "სვეტები"
@@ -518,15 +1130,22 @@ msgstr "სვეტები"
 msgid "Restore Selected"
 msgstr "აღადგინე შერჩეული"
 
-msgid "Empty Trash…"
-msgstr "ცარიელი ნაგავი…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "მთავარი მენიუ"
 
 msgid "Could not start loading this collection."
 msgstr "ვერ დავიწყე ამ კოლექციის ჩამოტვირთვა."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: მკითხველის გაშვება ვერ მოხერხდა."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: ცვლილებები აქ არ გამოჩნდება, სანამ ეს საქაღალდე ხელახლა არ "
+"ჩაიტვირთება."
 
 msgid "Trash is empty"
 msgstr "ნაგავი ცარიელია"
@@ -541,14 +1160,18 @@ msgstr "ჯერ არაფერი სტარსირებულია"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} ხელმისაწვდომი არ არის"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "ვერ დამოტვირთე ეს ადგილი. F5 დაწექი, რომ განმეორება გააკეთო."
+msgid "Enter Administrator Mode"
+msgstr "შესვლა ადმინისტრატორის რეჟიმში"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "ნაგავიდან ამ ნივთის აღდგენა, სანამ იგი გახსნიდი."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "საიდუბას გადართვა (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "ვერ იხსნება {name}: {error}"
+
+msgid "Dismiss"
+msgstr "დახურვა"
 
 msgid "Show All Tabs"
 msgstr "ყველა პანელის ჩვენება"
@@ -576,8 +1199,12 @@ msgstr "მისამართი"
 msgid "Filter names in this folder"
 msgstr "ფილტრი სახელები ამ ფოლდერში"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "არავითარი შესაბამისობა. გაასუფთავე ძიება, რათა გამოჩნდეს ყველა ნივთი."
+msgid "New Tab"
+msgstr "ახალი ჩანართი"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Split View"
+msgstr "გაყოფილი ხედი"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -590,31 +1217,21 @@ msgstr "დაბრუნება"
 msgid "Sidebar"
 msgstr "გვერდითი ზოლი"
 
-msgid "Automatic Preview"
-msgstr "ავტომატური წინასწარდაზრება"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "ახალი საქაღალდე"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "დამალული ფაილების ჩვენება"
 
-msgid "Picture previews"
-msgstr "სურათების წინასწარდაზრებები"
+msgid "Show file extensions"
+msgstr "ფაილის გაფართოებების ჩვენება"
+
+msgid "File previews"
+msgstr "ფაილების წინასწარი ხედი"
 
 msgid "New window"
 msgstr "ახალი ფანჯარა"
 
-msgid "Size"
-msgstr "ზომა"
-
 msgid "Type"
 msgstr "ტიპი"
-
-msgid "Date modified"
-msgstr "შეცვლის თარიღი"
 
 msgid "Reverse order"
 msgstr "უკუსვლა რიგში"
@@ -626,8 +1243,9 @@ msgstr "ხედი"
 msgid "Sort By"
 msgstr "სრულყოფა შემდეგად"
 
-msgid "This volume cannot be opened."
-msgstr "ამ ტომს ვერ გახსნი."
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "ქსელური კავშირის დამყარება ვერ მოხერხდა: {error}"
 
 msgid "Drive ejected."
 msgstr "დრაივი გამოტანილია."
@@ -635,17 +1253,11 @@ msgstr "დრაივი გამოტანილია."
 msgid "Drive operation failed."
 msgstr "დრაივის მუშაობა წარუმატებდა."
 
-msgid "The mount point is in use."
-msgstr "მაგნიტირების პუნქტი გამოყენებულია."
-
 msgid "Volume mounted"
 msgstr "მოწყობილობა დამაგრებულია"
 
 msgid "Volume safe to remove"
 msgstr "მოწყობილობა უსაფრთხოა მოცილებისთვის"
-
-msgid "Could not change the volume mount"
-msgstr "ვერ გადავინიშნე მოწყობილობის დამაგრება"
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "გათიშე არასანდო საჯარო ფაილი ხელახლა დაკავშირებამდე."
@@ -653,12 +1265,11 @@ msgstr "გათიშე არასანდო საჯარო ფაი
 msgid "Could not save the login preference. Try again shortly."
 msgstr "ვერ შემოვინახე შესვლის პრეფერენცია. გამოეცადე მალე."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"მხოლოდ ადგილობრივი ფაილები და დამაგრებული საჯარო ფაილები შეიძლება გადაედნოს."
+msgid "Could not create link."
+msgstr "ბმულის შექმნა ვერ მოხერხდა."
 
-msgid "Could not read the dropped files."
-msgstr "ვერ წაიკითხე გადაედნენი ფაილები."
+msgid "Restoring from Trash"
+msgstr "Trash-დან აღდგენა"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -667,6 +1278,12 @@ msgstr "მარკერი {name}-ისთვის მოცილებუ
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "მარკერი {name}"
+
+msgid "Bookmark renamed"
+msgstr "სანიშნის სახელი შეიცვალა"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "ეს საყრდენი გვერდით ზოლში აღარ არის"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -680,8 +1297,9 @@ msgstr "ეს აქტივები ტრასიდან ვერ გ�
 msgid "Delete Permanently"
 msgstr "მუდმივად მონაცვლა"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "RAR არქივების შესაქმნელად საჭიროა rar ბრძანება."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "ფაილების კოპირება ვერ მოხერხდა: {error}"
 
 msgid "This folder is unavailable."
 msgstr "ეს ფოლდერი ხელმისაწვდომი არ არის."
@@ -692,14 +1310,175 @@ msgstr "ტერმინალი ვერ გაიღო."
 msgid "Send via Bluetooth…"
 msgstr "გაუგზავნე Bluetooth-ით…"
 
+msgid "New Document"
+msgstr "ახალი დოკუმენტი"
+
 msgid "Parent folders"
 msgstr "მშობლიური ფოლდერები"
 
-msgid "Dismiss"
-msgstr "დახურვა"
+msgid "Administrator Mode"
+msgstr "ადმინისტრატორის რეჟიმი"
+
+msgid "Exit"
+msgstr "გასვლა"
+
+msgid "Exit Administrator Mode"
+msgstr "გასვლა ადმინისტრატორის რეჟიმიდან"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "ადმინისტრატორის ავთენტიფიკაცია გაუქმდა ან წარუმატებლად დასრულდა."
+
+msgid "Absolute path"
+msgstr "აბ"
+
+msgid "Reload"
+msgstr "ხელახლა დატვირთვა"
+
+msgid "New File"
+msgstr "ახალი ფაილი"
+
+msgid "Copy To…"
+msgstr "შეკვრა…"
+
+msgid "Move To…"
+msgstr "გადატანა…"
+
+msgid "Save"
+msgstr "_შენახვა"
+
+msgid "Save or cancel the current edit first."
+msgstr "ჯერ შეინახეთ ან გააუქმეთ ამჟამინდელი რედაქტირება."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "ადმინისტრატორის რეჟიმი მხოლოდ ლოკალურ ჩანაწერებს უჭერს მხარს."
+
+msgid "Working…"
+msgstr "მუშაობს…"
+
+msgid "Could not complete the operation"
+msgstr "ოპერაციის დასრულება ვერ მოხერხდა."
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "ადმინისტრატორის კავშირი დაიხურა. გამოდით და კვლავ სცადეთ."
+
+msgid "Select a file or folder first."
+msgstr "ჯერ აირჩიეთ ფაილი ან ჩანაწერი."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "სამუდამოდ წაშალოთ {path} და მისი მთელი შიგთავ"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "შეიყვანეთ სრული დანიშნულების ბილიკი, მათ შორის ახალი სახელი."
+
+msgid "Invalid name or path"
+msgstr "არავალიდური სახელი ან ბილიკი"
+
+msgid "This folder is read-only."
+msgstr "ეს საქაღალდე მხოლოდ წაკითხვისთვისაა."
+
+msgid "Open Desktop in Files"
+msgstr "სამუშაო მაგიდის გახსნა ფაილებში"
+
+msgid "Change Wallpaper"
+msgstr "ფონის შეცვლა"
+
+msgid "Display Settings"
+msgstr "ეკრანის მორგება"
+
+msgid "Delete"
+msgstr "წაშლა"
+
+msgid "Copy"
+msgstr "კოპირება"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+"მხოლოდ ადგილობრივი ფაილები და დამაგრებული საჯარო ფაილები შეიძლება გადაედნოს."
+
+msgid "Could not read the dropped files."
+msgstr "ვერ წაიკითხე გადაედნენი ფაილები."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "საქაღალდე ვერ გადაიტანა თავის თავში."
+
+msgid "The link target is unavailable or invalid."
+msgstr "ბმულის სამიზნე ხელმიუწვდომელია ან ბათილია."
+
+msgid "New Shortcut"
+msgstr "ახალი მოკლე გზა"
+
+msgid "File, folder or web address"
+msgstr "ფაილი, პორტფოლიო ან ვებ-მისამართი"
+
+msgid "Destination folder"
+msgstr "დანიშნულების საქაღალდე"
+
+msgid "The Desktop folder is unavailable."
+msgstr "დესკტოპის ჩანაწერი ხელმიუწვდომელია."
+
+msgid "New Shortcut…"
+msgstr "ახალი მოკლე ბილიკი…"
+
+msgid "Paste as Link"
+msgstr "ჩასმა როგორც ბმული"
+
+msgid "Open Target Location"
+msgstr "ღია სამიზნის მდებარეობა"
+
+msgid "Create Symbolic Link"
+msgstr "შექმენი სიმბოლური ბმული"
+
+msgid "Create Desktop Shortcut"
+msgstr "შექმენი მაგიდის ბრტყელი ეკრანის დამაჩქარებელი"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "ახალი პანელი (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "წყვილირებული ჩანართ"
+
+msgid "Tabs and panes"
+msgstr "ჩანართები და პანელები"
+
+msgid "Next tab"
+msgstr "შემდეგი ჩანართი"
+
+msgid "Previous tab"
+msgstr "წინა ჩანართი"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid"
+msgstr "ბადე"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List"
+msgstr "სია"
+
+msgid "Restore Closed Tab"
+msgstr "დახურული ჩანართის აღდგენა"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "ჩანართის ახალ ფანჯარაში გადატანა"
+
+msgid "Close Other Tabs"
+msgstr "სხვა ჩანართების დახურვა"
+
+msgid "Close Tab"
+msgstr "ჩანართის დახურვა"
+
+msgid "Icon size"
+msgstr "ხატულების ზომა"
+
+msgid "Zoom out"
+msgstr "დაპატარავება"
+
+msgid "Zoom in"
+msgstr "გადიდება"
+
+msgid "Reset zoom"
+msgstr "მასშტაბის აღდგენა"
 
 msgid "File Manager"
 msgstr "ფაილების მენეჯერი"
@@ -731,11 +1510,8 @@ msgstr "დისკონექტი მართული ქსელურ�
 msgid "Disconnect a managed network share."
 msgstr "გათიშეთ მართული ქსელური საჯარო ფაილის კონექტი."
 
-msgid "Mount a local volume"
-msgstr "დაამონტაჟეთ ადგილობრივი ბაულიტე."
-
-msgid "Mount a local volume."
-msgstr "დაამონტაჟეთ ადგილობრივი ბაულიტე."
+msgid "Authenticate to manage protected files in this tab."
+msgstr "ა"
 
 msgid "Safely unmount a local volume"
 msgstr "უსაფრთხოდ გათავისუფლეთ ადგილობრივი ბაულიტე."
@@ -743,215 +1519,20 @@ msgstr "უსაფრთხოდ გათავისუფლეთ ად�
 msgid "Safely unmount a local volume."
 msgstr "უსაფრთხოდ გათავისუფლეთ ადგილობ"
 
+#~ msgid "Picture previews"
+#~ msgstr "სურათების წინასწარდაზრებები"
 
-msgid "Rename"
-msgstr "გადარქმევა"
+#~ msgid "This volume cannot be opened."
+#~ msgstr "ამ ტომს ვერ გახსნი."
 
-msgid "Save"
-msgstr "_შენახვა"
+#~ msgid "The mount point is in use."
+#~ msgstr "მაგნიტირების პუნქტი გამოყენებულია."
 
+#~ msgid "Could not change the volume mount"
+#~ msgstr "ვერ გადავინიშნე მოწყობილობის დამაგრება"
 
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} მოცულობა"
+#~ msgid "Mount a local volume"
+#~ msgstr "დაამონტაჟეთ ადგილობრივი ბაულიტე."
 
-msgid "Enter Administrator Mode"
-msgstr "შესვლა ადმინისტრატორის რეჟიმში"
-
-msgid "Administrator Mode"
-msgstr "ადმინისტრატორის რეჟიმი"
-
-msgid "Exit"
-msgstr "გასვლა"
-
-msgid "Exit Administrator Mode"
-msgstr "გასვლა ადმინისტრატორის რეჟიმიდან"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "ადმინისტრატორის ავთენტიფიკაცია გაუქმდა ან წარუმატებლად დასრულდა."
-
-msgid "Absolute path"
-msgstr "აბ"
-
-msgid "Save or cancel the current edit first."
-msgstr "ჯერ შეინახეთ ან გააუქმეთ ამჟამინდელი რედაქტირება."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "ადმინისტრატორის რეჟიმი მხოლოდ ლოკალურ ჩანაწერებს უჭერს მხარს."
-
-msgid "Working…"
-msgstr "მუშაობს…"
-
-msgid "Could not complete the operation"
-msgstr "ოპერაციის დასრულება ვერ მოხერხდა."
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "ადმინისტრატორის კავშირი დაიხურა. გამოდით და კვლავ სცადეთ."
-
-msgid "Select a file or folder first."
-msgstr "ჯერ აირჩიეთ ფაილი ან ჩანაწერი."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "სამუდამოდ წაშალოთ {path} და მისი მთელი შიგთავ"
-
-
-msgid "Parent Folder"
-msgstr "მშობელი ჩანართი"
-
-msgid "Reload"
-msgstr "ხელახლა დატვირთვა"
-
-msgid "New File"
-msgstr "ახალი ფაილი"
-
-msgid "Copy To…"
-msgstr "შეკვრა…"
-
-msgid "Move To…"
-msgstr "გადატანა…"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "შეიყვანეთ სრული დანიშნულების ბილიკი, მათ შორის ახალი სახელი."
-
-msgid "Invalid name or path"
-msgstr "არავალიდური სახელი ან ბილიკი"
-
-msgid "Paired tab"
-msgstr "წყვილირებული ჩანართ"
-
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "ა"
-
-
-msgid "Link Target"
-msgstr "ბმულის სამიზნე"
-
-msgid "New Shortcut"
-msgstr "ახალი მოკლე გზა"
-
-msgid "Paste as Link"
-msgstr "ჩასმა როგორც ბმული"
-
-msgid "New Shortcut…"
-msgstr "ახალი მოკლე ბილიკი…"
-
-msgid "Destination folder"
-msgstr "დანიშნულების საქაღალდე"
-
-msgid "Create Symbolic Link"
-msgstr "შექმენი სიმბოლური ბმული"
-
-msgid "Open Target Location"
-msgstr "ღია სამიზნის მდებარეობა"
-
-msgid "Could not create link."
-msgstr "ბმულის შექმნა ვერ მოხერხდა."
-
-msgid "File, folder or web address"
-msgstr "ფაილი, პორტფოლიო ან ვებ-მისამართი"
-
-msgid "The Desktop folder is unavailable."
-msgstr "დესკტოპის ჩანაწერი ხელმიუწვდომელია."
-
-msgid "The link target is unavailable or invalid."
-msgstr "ბმულის სამიზნე ხელმიუწვდომელია ან ბათილია."
-
-msgid "Create Desktop Shortcut"
-msgstr "შექმენი მაგიდის ბრტყელი ეკრანის დამაჩქარებელი"
-
-msgid "Show file extensions"
-msgstr "ფაილის გაფართოებების ჩვენება"
-
-msgid "File previews"
-msgstr "ფაილების წინასწარი ხედი"
-
-msgid "Icon size"
-msgstr "ხატულების ზომა"
-
-msgid "Zoom out"
-msgstr "დაპატარავება"
-
-msgid "Zoom in"
-msgstr "გადიდება"
-
-msgid "Reset zoom"
-msgstr "მასშტაბის აღდგენა"
-
-msgid "Open"
-msgstr "გახსნა"
-
-msgid "Open With…"
-msgstr "გახსნა პროგრამით…"
-
-msgid "Close Preview"
-msgstr "მინიატურის დახურვა"
-
-msgid "(empty file)"
-msgstr "(ცარიელი ფაილი)"
-
-msgid "(cannot be shown)"
-msgstr "(ჩვენება შეუძლებელია)"
-
-msgid "Next File"
-msgstr "შემდეგი ფაილი"
-
-msgid "Previous File"
-msgstr "წინა ფაილი"
-
-msgid "Expand Preview"
-msgstr "წინასწარი ნახვის გაფართოება"
-
-msgid "Select a file to preview"
-msgstr "აირჩიეთ ფაილი წინასწარი ნახვისთვის"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"ორიგინალური მდებარეობა: {path}\n"
-"წაშლილია: {date}"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "მონიშნულია {count} ელემენტი · ფაილების ზომა: {size}"
-msgstr[1] "მონიშნულია {count} ელემენტი · ფაილების ზომა: {size}"
-
-msgid "Applications could not be loaded"
-msgstr "აპლიკაციების ჩატვირთვა ვერ მოხერხდა"
-
-msgid "Show in Files"
-msgstr "ფაილებში ჩვენება"
-
-msgid "Applications"
-msgstr "აპლიკაციები"
-
-msgid "Display Settings"
-msgstr "ეკრანის მორგება"
-
-msgid "Move to Trash"
-msgstr "ნაგვის ყუთში გადატანა"
-
-msgid "Application unavailable"
-msgstr "აპლიკაცია ხელმისაწვდომი არ არის"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux მაღაზია ხელმისაწდომი არ არის"
-
-msgid "Show in UFlinux Store"
-msgstr "ჩვენება UFlinux მაღაზიაში"
-
-msgid "This folder is read-only."
-msgstr "ეს საქაღალდე მხოლოდ წაკითხვისთვისაა."
-
-msgid "Open Desktop in Files"
-msgstr "სამუშაო მაგიდის გახსნა ფაილებში"
-
-msgid "Change Wallpaper"
-msgstr "ფონის შეცვლა"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "საქაღალდე ვერ გადაიტანა თავის თავში."
+#~ msgid "Mount a local volume."
+#~ msgstr "დაამონტაჟეთ ადგილობრივი ბაულიტე."

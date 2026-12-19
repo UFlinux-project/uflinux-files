@@ -1,0 +1,30 @@
+name: Rust checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+# Alpine 3.25 is the distribution this workspace is packaged for, and its `rust`
+# package is the toolchain floor declared in rust-toolchain.toml, so the CI
+# toolchain is the one that ships the released packages. The image is pinned by
+# digest, the digest the uflinux repository already pins this tag to in
+# .github/workflows/apk-tools.yml, so a new distribution's toolchain cannot turn
+# a green tree red on its own.
+jobs:
+  default-members:
+    runs-on: ubuntu-latest
+    container: alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+    steps:
+      # build-base: ufm-core and ufm-archive compile C. git: cargo falls back to
+      # it for any registry operation that is not the sparse index. No -dev
+      # packages: no crate in this job's graph links a system library, which is
+      # why the GLib crates are not in default-members at all.
+      - run: apk add --no-cache build-base rust cargo rustfmt git diffutils
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Formatting
+        # The contributing docs require `cargo fmt --all` before committing; this
+        # is the step that makes that enforceable.
+        run: cargo fmt --all --check
+      - name: Tests
+        # Default members only: the GLib-linked crates build in the packaging
+        # chroot, where gtk4-dev exists. See the workspace manifest.
+        run: cargo test --locked

@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after kërkon një numër sekondash"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} nuk është numër"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "opsion i panjohur {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,34 +51,39 @@ msgstr ""
 "uflinux-files — shfletoni file, arkiva dhe ndarjet e rrjetit\n"
 "\n"
 "Përdorimi:\n"
-"  uflinux-files [PATH|URL ...]          hap një dritare, një tab për çdo vendndodhje\n"
-"  uflinux-files --sweep-mounts          pastron montimet e vdekura dhe file-t e mbetur\n"
-"  uflinux-files --connect-at-login      monton ndarjet e shënuara për lidhje në hyrje\n"
-"  uflinux-files --desktop-icons         vizaton desktop-in, nëse asnjë shell nuk e vizaton atë\n"
+"  uflinux-files [PATH|URL ...]          hap një dritare, një tab për çdo "
+"vendndodhje\n"
+"  uflinux-files --sweep-mounts          pastron montimet e vdekura dhe file-"
+"t e mbetur\n"
+"  uflinux-files --connect-at-login      monton ndarjet e shënuara për lidhje "
+"në hyrje\n"
+"  uflinux-files --desktop-icons         vizaton desktop-in, nëse asnjë shell "
+"nuk e vizaton atë\n"
 "  uflinux-files --version\n"
 "\n"
 "Opsionet për --sweep-mounts:\n"
-"  --idle-after SEKONDA   shkëput edhe ndarjet e papërdorura për të paktën aq kohë\n"
+"  --idle-after SEKONDA   shkëput edhe ndarjet e papërdorura për të paktën aq "
+"kohë\n"
 "  --json                 raporton çfarë u bë si një objekt JSON\n"
 "\n"
 "Opsionet për --connect-at-login:\n"
 "  --json                 raporton çfarë u provua si një objekt JSON\n"
 "\n"
 "Opsione të tjera:\n"
-"  --new-window           hap një dritare të re në vend që të fokusosh një të hapur\n"
+"  --new-window           hap një dritare të re në vend që të fokusosh një të "
+"hapur\n"
 "  -h, --help             shfaq këtë tekst\n"
 "  --version              shtyp versionin\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
-"Bus-i i sesionit të desktop-it nuk është i disponueshëm. Hyri përsëri."
+msgstr "Bus-i i sesionit të desktop-it nuk është i disponueshëm. Hyri përsëri."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
-"Agjenti i autentifikimit të desktop-it nuk është i disponueshëm. Kontrolloni"
-" që UFlinux Desktop po ekzekutohet dhe provoni përsëri."
+"Agjenti i autentifikimit të desktop-it nuk është i disponueshëm. Kontrolloni "
+"që UFlinux Desktop po ekzekutohet dhe provoni përsëri."
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Një operacion tjetër rrjeti po kryhet. Provojeni përsëri pak më vonë."
@@ -146,6 +162,33 @@ msgstr "Mënyrë autentifikimi e papërkrahur."
 msgid "{share} is connected."
 msgstr "{share} është i lidhur."
 
+msgid "Applications could not be loaded"
+msgstr "Aplikacionet nuk mund të u ngarkuar"
+
+msgid "Application unavailable"
+msgstr "Aplikacioni i padisponueshëm"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store është i padisponueshëm"
+
+msgid "Open"
+msgstr "Hap"
+
+msgid "Show in UFlinux Store"
+msgstr "Shfaq në UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Clipboard-i i skedarëve nuk është tekst i vlefshëm."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Clipboard-i përmban një veprim të panjohur me skedarët."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Vetëm skedarët lokalë dhe ndarjet e montuara mund të ngjiten"
+
+msgid "The file clipboard is too large"
+msgstr "Clipboard-i i skedarëve është shumë i madh"
+
 msgid "Could not read clipboard files."
 msgstr "Nuk mund të lexohen file-t nga clipboard."
 
@@ -154,6 +197,10 @@ msgstr "Nuk mund të niset një lexues."
 
 msgid "Read-only"
 msgstr "Vetëm lexim"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} të lira nga {total}"
 
 msgid "Format…"
 msgstr "Formati…"
@@ -183,10 +230,59 @@ msgstr "Rilidhu"
 msgid "Forget"
 msgstr "Harr"
 
+msgid "Already up to date"
+msgstr "Tashmë i përditësuar"
+
+msgid "Replace this folder?"
+msgstr "Zëvendësohet ky dosje?"
+
+msgid "Replace this file?"
+msgstr "Zëvendësohet ky skedar?"
+
+msgid "Replace it with:"
+msgstr "Zëvendësoje me:"
+
+msgid "The one already there:"
+msgstr "Ai që ekziston tashmë:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Zbatoje për {count} përplasje që mbeten"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Anullo"
+
+msgid "Skip"
+msgstr "Përto"
+
+msgid "_Rename"
+msgstr "_Riemërto"
+
+msgid "_Replace"
+msgstr "_Zëvendëso"
+
+msgid "Overwrite if _newer"
+msgstr "Shkruaj sipër nëse është _më i ri"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
-"Zëvendëso file-in në folder vetëm nëse ai që po kopjoni është më i ri."
+msgstr "Zëvendëso file-in në folder vetëm nëse ai që po kopjoni është më i ri."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Një dosje me {items}"
+
+msgid "A folder"
+msgstr "Një dosje"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, ndryshuar më {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "Një {kind} me emrin “{name}” ndodhet tashmë te {place}."
 
 msgid "Server type"
 msgstr "Lloji i server-it"
@@ -199,10 +295,6 @@ msgstr "Përdor një lidhje të sigurt"
 
 msgid "Remember this password"
 msgstr "Kujto këtë fjalëkalim"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Anullo"
 
 msgid "Connect"
 msgstr "Lidhu"
@@ -221,8 +313,52 @@ msgstr "Duke u lidhur…"
 msgid "The connection worker stopped. Try again."
 msgstr "Punëtori i lidhjes u ndal. Provojeni përsëri."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: nuk mund të nisë montimi"
+
+msgid "Templates is disabled"
+msgstr "Shabllonet janë çaktivizuar"
+
+msgid "The template is no longer available"
+msgstr "Shablloni nuk është më i disponueshëm"
+
+msgid "No free name for this template"
+msgstr "Nuk ka emër të lirë për këtë shabllon"
+
 msgid "Format"
 msgstr "Formatimi"
+
+msgid "Archive name"
+msgstr "Emri i arkivit"
+
+msgid "Enter a filename."
+msgstr "Jepni një emër skedari."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Urdhri rar kërkohet për të krijuar arkivat RAR."
+
+msgid "An item with this name already exists."
+msgstr "Ekziston tashmë një element me këtë emër."
+
+msgid "Compress"
+msgstr "Ngjesh"
+
+msgid "Creation cancelled."
+msgstr "Krijimi u anulua."
+
+msgid "The selected items must share a folder"
+msgstr "Elementet e përzgjedhura duhet të jenë në të njëjtën dosje"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Për krijimin e kësaj arkive nevojitet {tool}."
+
+msgid "Show in Files"
+msgstr "Shfaq në File"
+
+msgid "Move to Trash"
+msgstr "Lëviz në kosh"
 
 msgid "Unmount"
 msgstr "Çmontimi"
@@ -234,11 +370,24 @@ msgstr "Heqja"
 msgid "Properties"
 msgstr "Pronësitë"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Vëllim"
+
+msgid "DVD Drive"
+msgstr "Njësi DVD"
+
+msgid "No readable disc"
+msgstr "Asnjë disk i lexueshëm"
+
 msgid "Could not open GNOME Disks."
 msgstr "Nuk u hapën disqet GNOME."
 
 msgid "The drive changed or is no longer available."
 msgstr "Njësia u ndryshua ose nuk është më e disponueshme."
+
+msgid "Could not unmount the volume."
+msgstr "Nuk u çmontua vëllimi."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -248,8 +397,28 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Kjo njësi nuk mund të hiqet. Çmontoni vëllimet e saj veçmas."
 
-msgid "Could not unmount the volume."
-msgstr "Nuk u çmontua vëllimi."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: për nxjerrjen nevojitet një skedar arkive."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: nuk ka dosje ku të nxirren skedarët."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Nxjerrja e {label} u ndal."
+
+msgid "Moving to trash"
+msgstr "Duke u zhvendosur te koshi"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: nuk ka asgjë për të shkruar."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: nuk mund të nisë një proces shkrimi."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -258,8 +427,127 @@ msgstr "Hap me"
 msgid "No application is registered for this file."
 msgstr "Nuk ka aplikacion të regjistruar për këtë skedar."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Hape me {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Nuk mund të hapet me {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Dosje pa titull"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: ngjitja kërkon një dosje në disk."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: nuk është skedar në disk."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: një dosje nuk mund të kopjohet brenda vetes."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: ndodhet tashmë në këtë dosje."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: një dosje nuk mund të zhvendoset brenda vetes."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: nuk mund të përdoret si emër."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: është tashmë i përditësuar."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: nuk u ngjit."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Ngjitja e {items} te {place} u anulua."
+
+msgid "Operation cancelled"
+msgstr "Operacioni u anulua"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Nuk u zhvendos dot te Trash; artikulli mbeti në vend: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Nuk mund të nisë një proces për këtë operacion."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} u ndal"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} u zhvendosën te koshi"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} u fshinë"
+
 msgid "Nothing to paste."
 msgstr "Nuk ka asgjë për t'u ngjitur."
+
+msgid "Multiple folders"
+msgstr "Disa dosje"
+
+msgid "Missing destination directory"
+msgstr "Mungon drejtoria e destinacionit"
+
+msgid "Missing temporary file"
+msgstr "Mungon skedari i përkohshëm"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Skedari i zhvendosur u ruajt te {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: burimi dhe destinacioni janë të njëjtë"
+
+msgid "Could not safely back up the existing file"
+msgstr "S'u mundësua ruajtja e sigurt e skedarit ekzistues"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "ekziston tashmë një skedar me emrin {name}."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: nuk është skedar në disk."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: nuk është dosje në disk."
+
+msgid "Folder name:"
+msgstr "Emri i dosjes:"
+
+msgid "New Folder"
+msgstr "Dosje e re"
+
+msgid "New name:"
+msgstr "Emri i ri:"
+
+msgid "Rename"
+msgstr "Riemërto"
+
+msgid "Name for the shortcut:"
+msgstr "Emri për shkurtoren:"
+
+msgid "Rename Bookmark"
+msgstr "Riemërto faqeruajtësin"
 
 msgid "A name is needed."
 msgstr "Nevojitet një emër."
@@ -270,14 +558,65 @@ msgid_plural "{count} items"
 msgstr[0] "{count} element"
 msgstr[1] "{count} elemente"
 
+msgid "Applications"
+msgstr "Aplikativë"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} bajte të lira"
+
+msgid "Move Up"
+msgstr "Lëviz lart"
+
+msgid "Move Down"
+msgstr "Lëviz poshtë"
+
 msgid "Reconnect…"
 msgstr "Rilidhja…"
+
+msgid "Do Not Connect at Login"
+msgstr "Mos U Lidh gjatë Hyrjes"
+
+msgid "Connect at Login"
+msgstr "Lidhu gjatë Hyrjes"
 
 msgid "File name"
 msgstr "Emri i skedarit"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Hap skedarët"
+
+msgid "Select Folder"
+msgstr "Përzgjidhni dosje"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Ruaj skedarët"
+
+msgid "UFlinux Files"
+msgstr "Skedarët UFlinux"
+
 msgid "_Cancel"
 msgstr "_Anulo"
+
+msgid "_Open"
+msgstr "_Hap"
+
+msgid "_Select"
+msgstr "_Përzgjidh"
+
+msgid "_Save"
+msgstr "_Ruaj"
+
+msgid "Back (Alt+Left)"
+msgstr "Mbrapsht (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Përpara (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Ndrysho anashoren (F9)"
 
 msgid "Folder location"
 msgstr "Vendndodhja e dosjes"
@@ -285,8 +624,53 @@ msgstr "Vendndodhja e dosjes"
 msgid "Search this folder"
 msgstr "Kërko në këtë dosje"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Dosja amtare (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Kërko (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Pamje me rrjetë"
+
+msgid "List View"
+msgstr "Pamje me listë"
+
+msgid "Sort by Name"
+msgstr "Rendit sipas emrit"
+
+msgid "Sort by Size"
+msgstr "Rendit sipas madhësisë"
+
+msgid "Sort by Type"
+msgstr "Rendit sipas llojit"
+
+msgid "Sort by Date"
+msgstr "Rendit sipas datës"
+
+msgid "Automatic Preview"
+msgstr "Pamje e parë automatike"
+
+msgid "Show Hidden Files"
+msgstr "Shfaq skedarët e fshehur"
+
+msgid "Refresh"
+msgstr "Rifresko"
+
 msgid "View and Sort"
 msgstr "Shikimi dhe renditja"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Dosje e re (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Dosja prindërore"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Ruaj {count} skedar në dosjen aktuale"
+msgstr[1] "Ruaj {count} skedarë në dosjen aktuale"
 
 msgid "File _name"
 msgstr "_Emri i skedarit"
@@ -309,11 +693,20 @@ msgstr "Krijo"
 msgid "Could not create the folder"
 msgstr "Nuk u krijua dosja"
 
+msgid "Replace existing file?"
+msgstr "Zëvendësohet skedari ekzistues?"
+
+msgid "A file with this name already exists."
+msgstr "Ekziston tashmë një skedar me këtë emër."
+
 msgid "Replace"
 msgstr "Zëvendëso"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Enter një rrugë absolute ose një URI skedari lokal"
+
+msgid "Open Folder"
+msgstr "Hap Dosjen"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Zgjidhni një dosje lokale ose një njësi të lidhur"
@@ -324,8 +717,64 @@ msgstr "Duke ngarkuar…"
 msgid "Folder unavailable"
 msgstr "Dosja nuk është e disponueshme"
 
+msgid "No matching files"
+msgstr "Asnjë skedar që përputhet"
+
+msgid "No available items"
+msgstr "Asnjë element i disponueshëm"
+
+msgid "No files here"
+msgstr "Asnjë skedar këtu"
+
+msgid "Bookmark This Folder"
+msgstr "Shënoje këtë Dosje"
+
+msgid "Remove Bookmark"
+msgstr "Hiq Faqeruajtësin"
+
+msgid "Extract to Folder"
+msgstr "Nxjerr në Dosje"
+
 msgid "Open in Terminal"
 msgstr "Hap në Terminal"
+
+msgid "Empty Trash…"
+msgstr "Boshe shfrytëzuesin…"
+
+msgid "Restore"
+msgstr "Rikthe"
+
+msgid "Open in New Tab"
+msgstr "Hap në një skedë të re"
+
+msgid "Open in Other Pane"
+msgstr "Hap në panelin tjetër"
+
+msgid "Copy to Other Pane"
+msgstr "Kopjo në Panelin Tjetër"
+
+msgid "Move to Other Pane"
+msgstr "Lëviz në Panelin Tjetër"
+
+msgid "More Actions"
+msgstr "Më shumë veprime"
+
+msgid "(empty file)"
+msgstr "(skedar bosh)"
+
+msgid "(cannot be shown)"
+msgstr "(nuk mund të shfaqet)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Madhësia"
+
+msgid "Date modified"
+msgstr "Data e ndryshimit"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Autorizimet"
 
 msgid "No visible items"
 msgstr "Nuk ka elemente të dukshme"
@@ -334,11 +783,43 @@ msgstr "Nuk ka elemente të dukshme"
 msgid "Preview"
 msgstr "Pamja e parë"
 
+msgid "Next File"
+msgstr "Skedari tjetër"
+
+msgid "Previous File"
+msgstr "Skedari i mëparshëm"
+
+msgid "Open With…"
+msgstr "Hap me…"
+
+msgid "Expand Preview"
+msgstr "Zgjero paraparjen"
+
+msgid "Close Preview"
+msgstr "Mbyll paraparjen"
+
+msgid "Select a file to preview"
+msgstr "Zgjidhni një skedar për ta paraparë"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} artikull i zgjedhur · {size} në skedarë"
+msgstr[1] "{count} artikuj të zgjedhur · {size} në skedarë"
+
 msgid "Contents"
 msgstr "Përmbajtja"
 
 msgid "Reading…"
 msgstr "Duke lexuar…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Vendndodhja origjinale: {path}\n"
+"Fshirë: {date}"
 
 msgid "Play preview"
 msgstr "Luaj pamjen e parë"
@@ -346,21 +827,36 @@ msgstr "Luaj pamjen e parë"
 msgid "This media cannot be played here."
 msgstr "Kjo medi nuk mund të luajet këtu."
 
+msgid "Size unknown"
+msgstr "Madhësi e panjohur"
+
+msgid "Link Target"
+msgstr "Objektivi i lidhjes"
+
 msgid "Copy Location"
 msgstr "Kopjo vendndodhjen"
 
 msgid "Open Parent Folder"
 msgstr "Hap dosjen prind"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Autorizimet"
-
 msgid "Nothing could be read"
 msgstr "Nuk u lexua asgjë"
 
+msgid "The search answer is not one this program can read."
+msgstr ""
+"Përgjigja e kërkimit nuk është në një format që ky program mund ta lexojë."
+
 msgid "Search files and apps"
 msgstr "Kërko file dhe aplikacione"
+
+msgid "Folder and Subfolders"
+msgstr "Dosje dhe nëndosje"
+
+msgid "Home"
+msgstr "Shtëpia"
+
+msgid "Everywhere"
+msgstr "Kudo"
 
 msgid "Where to look"
 msgstr "Ku të kërkohet"
@@ -377,8 +873,30 @@ msgstr "Duke kërkuar…"
 msgid "That search is too long to send."
 msgstr "Kjo kërkim është shumë e gjatë për t'u dërguar."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Po indeksohet {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Po indeksohet {what} — u kryen {done} nga {total}"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Po shfaqen {shown} nga {total} përputhje"
+
 msgid "No matches"
 msgstr "Nuk ka përputhje"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} element"
+msgstr[1] "{count} elemente"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Kërkimi nuk është i disponueshëm: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -441,6 +959,10 @@ msgstr "Shpejtësia e transferimit"
 msgid "Measuring speed…"
 msgstr "Duke matur shpejtësinë…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} nga {from} te {to}"
+
 msgid "100% complete"
 msgstr "100% e përfunduar"
 
@@ -479,6 +1001,28 @@ msgstr "Në pauzë · {written} u shkruan"
 msgid "{written} so far"
 msgstr "{written} deri tani"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "rreth {count} sekonda"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} element"
+msgstr[1] "{count} elemente"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "rreth {count} orë"
+msgstr[1] "rreth {count} orë"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "rreth {count} ditë"
+msgstr[1] "rreth {count} ditë"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Operacione mbi file"
@@ -489,14 +1033,70 @@ msgstr "Pauzo të gjitha"
 msgid "Cancel All"
 msgstr "Anulo të gjitha"
 
+msgid "In progress"
+msgstr "Në ecurim e sipër"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Veprime skedarësh ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "Vazhdo të Gjitha"
+
 msgid "Show transfer details"
 msgstr "Shfaq detajet e transferimit"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "U rikthyen nga koshi: {rows}"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "U zhvendosën sërish: {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "U hoqën: {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Kontrollo {folder} për skedarët e parikthyer."
 
 msgid "Undoing stopped"
 msgstr "Anulimi u ndalua"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "zëvendësoi {name}, përmbajtja e vjetër e të cilit humbi."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "zëvendësoi {name} dhe nuk mundi ta ruante."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Nuk u rikthye dot {name} ({error}). Origjinali u ruajt te {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} e zgjedhur nga {shown}"
+msgstr[1] "{count} të zgjedhura nga {shown}"
+
 msgid "Empty folder"
 msgstr "Dosje bosh"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Nuk ka përputhje. Pastro kërkimin për të shfaqur të gjitha artikujt."
+
+msgid "Clear Search"
+msgstr "Pastro kërkimin"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Nuk mund të ngarkohet kjo vendndodhje. Shtypni F5 për të riprovuar."
+
+msgid "Retry"
+msgstr "Provo sërish"
 
 msgid "Columns"
 msgstr "Kolonat"
@@ -504,14 +1104,20 @@ msgstr "Kolonat"
 msgid "Restore Selected"
 msgstr "Rikthe të përzgjedhurit"
 
-msgid "Empty Trash…"
-msgstr "Boshe shfrytëzuesin…"
-
 msgid "Main Menu"
 msgstr "Menyja kryesore"
 
 msgid "Could not start loading this collection."
 msgstr "Nuk mund të nisë ngarkimi i këtij bashkimi."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: nuk mund të nisë një lexues."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: ndryshimet këtu nuk do të shfaqen derisa të rilodohet ky dosje."
 
 msgid "Trash is empty"
 msgstr "Shfrytëzuesi është bosh"
@@ -526,14 +1132,18 @@ msgstr "Ende nuk ka asgjë të shënuar"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} jo i disponueshëm"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Nuk mund të ngarkohet kjo vendndodhje. Shtypni F5 për të riprovuar."
+msgid "Enter Administrator Mode"
+msgstr "Hyni në Modalitetin e Administruesit"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Rikthe këtë artikull nga shfrytëzuesi para se ta hapësh."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Ndrysho anashoren (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Nuk mund të hapet {name}: {error}"
+
+msgid "Dismiss"
+msgstr "Mbyll"
 
 msgid "Show All Tabs"
 msgstr "Shfaq të gjitha skedat"
@@ -560,8 +1170,11 @@ msgstr "Adresa"
 msgid "Filter names in this folder"
 msgstr "Filtro emrat në këtë dosje"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Nuk ka përputhje. Pastro kërkimin për të shfaqur të gjitha artikujt."
+msgid "New Tab"
+msgstr "Skedë e re"
+
+msgid "Split View"
+msgstr "Pamje e ndarë"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -573,31 +1186,21 @@ msgstr "Anulo"
 msgid "Sidebar"
 msgstr "Anashore"
 
-msgid "Automatic Preview"
-msgstr "Pamje e parë automatike"
-
-msgid "New Folder"
-msgstr "Dosje e re"
-
 msgid "Show hidden files"
 msgstr "Shfaq file të fshehura"
 
-msgid "Picture previews"
-msgstr "Pamje të para të imazheve"
+msgid "Show file extensions"
+msgstr "Shfaq prapashtesat e skedarëve"
+
+msgid "File previews"
+msgstr "Parapamje skedarësh"
 
 msgid "New window"
 msgstr "Dritare e re"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Madhësia"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Lloji"
-
-msgid "Date modified"
-msgstr "Data e ndryshimit"
 
 msgid "Reverse order"
 msgstr "Renditje e kundërt"
@@ -608,8 +1211,9 @@ msgstr "Pamja"
 msgid "Sort By"
 msgstr "Rendit sipas"
 
-msgid "This volume cannot be opened."
-msgstr "Ky vëllim nuk mund të hapet."
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Nuk mund të hapet lidhja e rrjetit: {error}"
 
 msgid "Drive ejected."
 msgstr "Disku u nxor."
@@ -617,17 +1221,11 @@ msgstr "Disku u nxor."
 msgid "Drive operation failed."
 msgstr "Veprimi i diskut dështoi."
 
-msgid "The mount point is in use."
-msgstr "Pika e montimit është në përdorim."
-
 msgid "Volume mounted"
 msgstr "Vëllimi u montua"
 
 msgid "Volume safe to remove"
 msgstr "Vëllimi është i sigurt për t'u hequr"
-
-msgid "Could not change the volume mount"
-msgstr "Nuk mund të ndryshohet montimi i vëllimit"
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Shkëput ndarjen e vjetër para se të rilidhesh."
@@ -635,11 +1233,11 @@ msgstr "Shkëput ndarjen e vjetër para se të rilidhesh."
 msgid "Could not save the login preference. Try again shortly."
 msgstr "Nuk mund të ruhet preferenca e hyrjes. Provo përsëri pak më vonë."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Vetëm file lokale dhe ndarje të montuara mund të lëshohen."
+msgid "Could not create link."
+msgstr "Nuk u mundua të krijohet lidhja."
 
-msgid "Could not read the dropped files."
-msgstr "Nuk u lexuan file-t e hedhura."
+msgid "Restoring from Trash"
+msgstr "Rikthim nga Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -648,6 +1246,12 @@ msgstr "U hoq shënuesi i faqes për {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} u shënua si faqe"
+
+msgid "Bookmark renamed"
+msgstr "Faqeruajtësi u riemërtua"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Ai shënues s'është më në anashore"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -661,8 +1265,9 @@ msgstr "Këto artikuj nuk mund të rikthehen nga Kosha e mbeturinave."
 msgid "Delete Permanently"
 msgstr "Fshi Përgjithmonë"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Urdhri rar kërkohet për të krijuar arkivat RAR."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Skedarët nuk u kopjuan dot: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Ky dosje nuk është i disponueshëm."
@@ -673,14 +1278,171 @@ msgstr "Nuk u hap Terminali."
 msgid "Send via Bluetooth…"
 msgstr "Dërgo me Bluetooth…"
 
+msgid "New Document"
+msgstr "Dokument i ri"
+
 msgid "Parent folders"
 msgstr "Dosjet prind"
 
-msgid "Dismiss"
-msgstr "Mbyll"
+msgid "Administrator Mode"
+msgstr "Modaliteti i Administruesit"
+
+msgid "Exit"
+msgstr "Dilo"
+
+msgid "Exit Administrator Mode"
+msgstr "Dilo nga Modaliteti i Administruesit"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Autentifikimi i administruesit u anulua ose dështoi."
+
+msgid "Absolute path"
+msgstr "Shteg absolut"
+
+msgid "Reload"
+msgstr "Rilargoj"
+
+msgid "New File"
+msgstr "Skedar i ri"
+
+msgid "Copy To…"
+msgstr "Kopjo në…"
+
+msgid "Move To…"
+msgstr "Zhvendos në…"
+
+msgid "Save"
+msgstr "Ruaj"
+
+msgid "Save or cancel the current edit first."
+msgstr "Ruaje ose anuloje fillimisht redaktimin aktual."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Modaliteti Administrator mbështet vetëm folderë lokale."
+
+msgid "Working…"
+msgstr "Po punohet…"
+
+msgid "Could not complete the operation"
+msgstr "Nuk u mundua të përfundohej operacioni"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Lidhja e administratorit është mbyllur. Dilo dhe provo përsëri."
+
+msgid "Select a file or folder first."
+msgstr "Zgjidh fillimisht një skedar ose folder."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "T'i fshijësh përgjithmonë {path} dhe të gjithë përmbajtjen e tij?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Hyrje në rrugën e plotë të destinacionit, duke përfshirë emrin e ri."
+
+msgid "Invalid name or path"
+msgstr "Emër ose rrugë jovalide"
+
+msgid "This folder is read-only."
+msgstr "Ky dosje është vetëm për lexim."
+
+msgid "Open Desktop in Files"
+msgstr "Hap Desktopin në File"
+
+msgid "Change Wallpaper"
+msgstr "Ndrysho Tapetin"
+
+msgid "Display Settings"
+msgstr "Cilësimet e Shfaqjes"
+
+msgid "Delete"
+msgstr "Fshi"
+
+msgid "Copy"
+msgstr "Kopjo"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Vetëm file lokale dhe ndarje të montuara mund të lëshohen."
+
+msgid "Could not read the dropped files."
+msgstr "Nuk u lexuan file-t e hedhura."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Një dosje nuk mund të lihet brenda vetes."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Objektivi i lidhjes nuk është i disponueshëm ose është i pavlefshëm."
+
+msgid "New Shortcut"
+msgstr "Shkurtore e re"
+
+msgid "File, folder or web address"
+msgstr "Skedar, dosje ose adresë uebi"
+
+msgid "Destination folder"
+msgstr "Dosja e destinacionit"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Dosja Desktop nuk është e disponueshme."
+
+msgid "New Shortcut…"
+msgstr "Shkurtore e re…"
+
+msgid "Paste as Link"
+msgstr "Ngjit si lidhje"
+
+msgid "Open Target Location"
+msgstr "Hap Lokacionin e Objektivit"
+
+msgid "Create Symbolic Link"
+msgstr "Krijo Lidhje Simbolike"
+
+msgid "Create Desktop Shortcut"
+msgstr "Krijo shkurtesë desktopi"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Skedë e Re (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Fletë e çiftuar"
+
+msgid "Tabs and panes"
+msgstr "Skeda dhe panele"
+
+msgid "Next tab"
+msgstr "Skeda tjetër"
+
+msgid "Previous tab"
+msgstr "Skeda e mëparshme"
+
+msgid "Grid"
+msgstr "Rrjetë"
+
+msgid "List"
+msgstr "Listë"
+
+msgid "Restore Closed Tab"
+msgstr "Rikthe Skedën e Mbyllur"
+
+msgid "Move Tab to New Window"
+msgstr "Lëviz Skedën në Dritare të Re"
+
+msgid "Close Other Tabs"
+msgstr "Mbyll Skedat e Tjera"
+
+msgid "Close Tab"
+msgstr "Mbyll Skedën"
+
+msgid "Icon size"
+msgstr "Madhësia e ikonave"
+
+msgid "Zoom out"
+msgstr "Zvogëlo"
+
+msgid "Zoom in"
+msgstr "Zmadho"
+
+msgid "Reset zoom"
+msgstr "Rikthe zmadhimin"
 
 msgid "File Manager"
 msgstr "Menaxheri i File-ve"
@@ -711,11 +1473,8 @@ msgstr "Shkëput një ndarje rrjeti të menaxhuar"
 msgid "Disconnect a managed network share."
 msgstr "Shkëput një ndarje rrjeti të menaxhuar."
 
-msgid "Mount a local volume"
-msgstr "Monto një vëllim lokal"
-
-msgid "Mount a local volume."
-msgstr "Monto një vëllim lokal."
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Autentikohu për të menaxhuar skedarët e mbrojtur në këtë fletë."
 
 msgid "Safely unmount a local volume"
 msgstr "Demonto me siguri një vëllim lokal"
@@ -723,213 +1482,20 @@ msgstr "Demonto me siguri një vëllim lokal"
 msgid "Safely unmount a local volume."
 msgstr "Demonto me siguri një vëllim lokal."
 
+#~ msgid "Picture previews"
+#~ msgstr "Pamje të para të imazheve"
 
-msgid "Rename"
-msgstr "Riemërto"
+#~ msgid "This volume cannot be opened."
+#~ msgstr "Ky vëllim nuk mund të hapet."
 
-msgid "Save"
-msgstr "Ruaj"
+#~ msgid "The mount point is in use."
+#~ msgstr "Pika e montimit është në përdorim."
 
+#~ msgid "Could not change the volume mount"
+#~ msgstr "Nuk mund të ndryshohet montimi i vëllimit"
 
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Vëllim"
+#~ msgid "Mount a local volume"
+#~ msgstr "Monto një vëllim lokal"
 
-msgid "Enter Administrator Mode"
-msgstr "Hyni në Modalitetin e Administruesit"
-
-msgid "Administrator Mode"
-msgstr "Modaliteti i Administruesit"
-
-msgid "Exit"
-msgstr "Dilo"
-
-msgid "Exit Administrator Mode"
-msgstr "Dilo nga Modaliteti i Administruesit"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "Autentifikimi i administruesit u anulua ose dështoi."
-
-msgid "Absolute path"
-msgstr "Shteg absolut"
-
-msgid "Parent Folder"
-msgstr "Dosja prindërore"
-
-msgid "Reload"
-msgstr "Rilargoj"
-
-msgid "New File"
-msgstr "Skedar i ri"
-
-msgid "Copy To…"
-msgstr "Kopjo në…"
-
-msgid "Move To…"
-msgstr "Zhvendos në…"
-
-msgid "Save or cancel the current edit first."
-msgstr "Ruaje ose anuloje fillimisht redaktimin aktual."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Modaliteti Administrator mbështet vetëm folderë lokale."
-
-msgid "Working…"
-msgstr "Po punohet…"
-
-msgid "Could not complete the operation"
-msgstr "Nuk u mundua të përfundohej operacioni"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "Lidhja e administratorit është mbyllur. Dilo dhe provo përsëri."
-
-msgid "Select a file or folder first."
-msgstr "Zgjidh fillimisht një skedar ose folder."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "T'i fshijësh përgjithmonë {path} dhe të gjithë përmbajtjen e tij?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Hyrje në rrugën e plotë të destinacionit, duke përfshirë emrin e ri."
-
-msgid "Invalid name or path"
-msgstr "Emër ose rrugë jovalide"
-
-msgid "Paired tab"
-msgstr "Fletë e çiftuar"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Autentikohu për të menaxhuar skedarët e mbrojtur në këtë fletë."
-
-
-msgid "New Shortcut"
-msgstr "Shkurtore e re"
-
-msgid "Link Target"
-msgstr "Objektivi i lidhjes"
-
-msgid "New Shortcut…"
-msgstr "Shkurtore e re…"
-
-msgid "Destination folder"
-msgstr "Dosja e destinacionit"
-
-msgid "Paste as Link"
-msgstr "Ngjit si lidhje"
-
-msgid "Create Symbolic Link"
-msgstr "Krijo Lidhje Simbolike"
-
-msgid "Create Desktop Shortcut"
-msgstr "Krijo shkurtesë desktopi"
-
-msgid "File, folder or web address"
-msgstr "Skedar, dosje ose adresë uebi"
-
-msgid "Open Target Location"
-msgstr "Hap Lokacionin e Objektivit"
-
-msgid "Could not create link."
-msgstr "Nuk u mundua të krijohet lidhja."
-
-msgid "The Desktop folder is unavailable."
-msgstr "Dosja Desktop nuk është e disponueshme."
-
-msgid "The link target is unavailable or invalid."
-msgstr "Objektivi i lidhjes nuk është i disponueshëm ose është i pavlefshëm."
-
-msgid "Show file extensions"
-msgstr "Shfaq prapashtesat e skedarëve"
-
-msgid "File previews"
-msgstr "Parapamje skedarësh"
-
-msgid "Icon size"
-msgstr "Madhësia e ikonave"
-
-msgid "Zoom out"
-msgstr "Zvogëlo"
-
-msgid "Zoom in"
-msgstr "Zmadho"
-
-msgid "Reset zoom"
-msgstr "Rikthe zmadhimin"
-
-msgid "Open"
-msgstr "Hap"
-
-msgid "Open With…"
-msgstr "Hap me…"
-
-msgid "(empty file)"
-msgstr "(skedar bosh)"
-
-msgid "(cannot be shown)"
-msgstr "(nuk mund të shfaqet)"
-
-msgid "Next File"
-msgstr "Skedari tjetër"
-
-msgid "Previous File"
-msgstr "Skedari i mëparshëm"
-
-msgid "Expand Preview"
-msgstr "Zgjero paraparjen"
-
-msgid "Close Preview"
-msgstr "Mbyll paraparjen"
-
-msgid "Select a file to preview"
-msgstr "Zgjidhni një skedar për ta paraparë"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} artikull i zgjedhur · {size} në skedarë"
-msgstr[1] "{count} artikuj të zgjedhur · {size} në skedarë"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Vendndodhja origjinale: {path}\n"
-"Fshirë: {date}"
-
-msgid "Applications could not be loaded"
-msgstr "Aplikacionet nuk mund të u ngarkuar"
-
-msgid "Move to Trash"
-msgstr "Lëviz në kosh"
-
-msgid "Applications"
-msgstr "Aplikativë"
-
-msgid "Application unavailable"
-msgstr "Aplikacioni i padisponueshëm"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store është i padisponueshëm"
-
-msgid "Show in UFlinux Store"
-msgstr "Shfaq në UFlinux Store"
-
-msgid "Show in Files"
-msgstr "Shfaq në File"
-
-msgid "This folder is read-only."
-msgstr "Ky dosje është vetëm për lexim."
-
-msgid "Open Desktop in Files"
-msgstr "Hap Desktopin në File"
-
-msgid "Change Wallpaper"
-msgstr "Ndrysho Tapetin"
-
-msgid "Display Settings"
-msgstr "Cilësimet e Shfaqjes"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Një dosje nuk mund të lihet brenda vetes."
+#~ msgid "Mount a local volume."
+#~ msgstr "Monto një vëllim lokal."

@@ -372,18 +372,18 @@ impl Picker {
             name.set_text(&filename);
         }
         let default_title = match mode {
-            Mode::Open => "Open Files",
-            Mode::Folder => "Select Folder",
-            Mode::Save | Mode::SaveMany => "Save Files",
+            Mode::Open => super::window::mark("Open Files"),
+            Mode::Folder => super::window::mark("Select Folder"),
+            Mode::Save | Mode::SaveMany => super::window::mark("Save Files"),
         };
         let title = if title.is_empty() {
-            default_title
+            crate::tr(default_title)
         } else {
-            title
+            title.to_string()
         };
         let window = adw::ApplicationWindow::builder()
             .application(app)
-            .title(title)
+            .title(&title)
             .default_width(1040)
             .default_height(680)
             .modal(option(&options, "modal").unwrap_or(true))
@@ -397,22 +397,19 @@ impl Picker {
             .show_end_title_buttons(false)
             .build();
         let subtitle = if app_id.is_empty() {
-            "UFlinux Files"
+            crate::tr("UFlinux Files")
         } else {
-            app_id
+            app_id.to_string()
         };
-        let identity = adw::WindowTitle::new(title, subtitle);
+        let identity = adw::WindowTitle::new(&title, &subtitle);
         identity.set_tooltip_text(Some(&format!("{title}\n{subtitle}")));
         header.set_title_widget(Some(&identity));
-        window.update_property(&[gtk::accessible::Property::Description(subtitle)]);
+        window.update_property(&[gtk::accessible::Property::Description(&subtitle)]);
         let cancel = gtk::Button::with_mnemonic(&crate::tr("_Cancel"));
-        let label = option::<String>(&options, "accept_label").unwrap_or_else(|| {
-            match mode {
-                Mode::Open => "_Open",
-                Mode::Folder => "_Select",
-                _ => "_Save",
-            }
-            .into()
+        let label = option::<String>(&options, "accept_label").unwrap_or_else(|| match mode {
+            Mode::Open => crate::tr("_Open"),
+            Mode::Folder => crate::tr("_Select"),
+            _ => crate::tr("_Save"),
         });
         let accept = gtk::Button::with_mnemonic(&label);
         accept.add_css_class("suggested-action");
@@ -498,16 +495,24 @@ impl Picker {
         bar.set_title_widget(Some(&controls));
         let nav = |icon: &str, label: &str, action: &str| {
             let button = gtk::Button::from_icon_name(icon);
-            button.set_tooltip_text(Some(label));
+            button.set_tooltip_text(Some(&crate::tr(label)));
             button.set_action_name(Some(action));
             navigation.append(&button);
             button
         };
-        let back = nav("go-previous-symbolic", "Back (Alt+Left)", "win.back");
-        let forward = nav("go-next-symbolic", "Forward (Alt+Right)", "win.forward");
+        let back = nav(
+            "go-previous-symbolic",
+            super::window::mark("Back (Alt+Left)"),
+            "win.back",
+        );
+        let forward = nav(
+            "go-next-symbolic",
+            super::window::mark("Forward (Alt+Right)"),
+            "win.forward",
+        );
         nav(
             "sidebar-show-symbolic",
-            "Toggle Sidebar (F9)",
+            super::window::mark("Toggle Sidebar (F9)"),
             "win.sidebar",
         );
         let address = gtk::Entry::builder()
@@ -530,40 +535,64 @@ impl Picker {
         location_bar.add_named(&address, Some("address"));
         location_bar.add_named(&search, Some("search"));
         navigation.append(&location_bar);
-        let up = nav("go-up-symbolic", "Parent Folder (Alt+Up)", "win.up");
-        let find = nav("system-search-symbolic", "Search (Ctrl+F)", "win.search");
+        let up = nav(
+            "go-up-symbolic",
+            super::window::mark("Parent Folder (Alt+Up)"),
+            "win.up",
+        );
+        let find = nav(
+            "system-search-symbolic",
+            super::window::mark("Search (Ctrl+F)"),
+            "win.search",
+        );
         window.add_action(&automatic);
         let menu = gio::Menu::new();
         for (text, action, icon) in [
-            ("Grid View", "win.grid", "view-grid-symbolic"),
-            ("List View", "win.list", "view-list-symbolic"),
             (
-                "Sort by Name",
+                super::window::mark("Grid View"),
+                "win.grid",
+                "view-grid-symbolic",
+            ),
+            (
+                super::window::mark("List View"),
+                "win.list",
+                "view-list-symbolic",
+            ),
+            (
+                super::window::mark("Sort by Name"),
                 "win.sort-name",
                 "view-sort-ascending-symbolic",
             ),
             (
-                "Sort by Size",
+                super::window::mark("Sort by Size"),
                 "win.sort-size",
                 "view-sort-descending-symbolic",
             ),
             (
-                "Sort by Type",
+                super::window::mark("Sort by Type"),
                 "win.sort-kind",
                 "view-sort-ascending-symbolic",
             ),
             (
-                "Sort by Date",
+                super::window::mark("Sort by Date"),
                 "win.sort-date",
                 "view-sort-descending-symbolic",
             ),
             (
-                "Automatic Preview",
+                super::window::mark("Automatic Preview"),
                 "win.automatic-preview",
                 "view-reveal-symbolic",
             ),
-            ("Show Hidden Files", "win.hidden", "view-reveal-symbolic"),
-            ("Refresh", "win.refresh", "view-refresh-symbolic"),
+            (
+                super::window::mark("Show Hidden Files"),
+                "win.hidden",
+                "view-reveal-symbolic",
+            ),
+            (
+                super::window::mark("Refresh"),
+                "win.refresh",
+                "view-refresh-symbolic",
+            ),
         ] {
             menu.append_item(&popup::menu_item(text, action, icon));
         }
@@ -576,7 +605,7 @@ impl Picker {
         let new_folder = (mode != Mode::Open).then(|| {
             nav(
                 "folder-new-symbolic",
-                "New Folder (Ctrl+Shift+N)",
+                super::window::mark("New Folder (Ctrl+Shift+N)"),
                 "win.new-folder",
             )
         });
@@ -659,11 +688,11 @@ impl Picker {
         bottom.set_margin_bottom(8);
         if mode == Mode::SaveMany {
             let count = files.len();
-            let text = if count == 1 {
-                "Save 1 file in the current folder".into()
-            } else {
-                format!("Save {count} files in the current folder")
-            };
+            let text = crate::trn(
+                "Save {count} file in the current folder",
+                "Save {count} files in the current folder",
+                count,
+            );
             let info = gtk::Label::builder()
                 .label(text)
                 .xalign(0.)
@@ -1090,8 +1119,8 @@ impl Picker {
 
     fn confirm_overwrite(self: &Rc<Self>, paths: Vec<PathBuf>) {
         let alert = adw::AlertDialog::new(
-            Some("Replace existing file?"),
-            Some("A file with this name already exists."),
+            Some(crate::tr("Replace existing file?").as_str()),
+            Some(crate::tr("A file with this name already exists.").as_str()),
         );
         alert.add_response("cancel", &crate::tr("Cancel"));
         alert.add_response("replace", &crate::tr("Replace"));

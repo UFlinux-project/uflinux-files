@@ -13,6 +13,17 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n "
 "== 3 ? 3 : n == 6 ? 4 : 5);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "Mae --idle-after eisiau nifer o eiliadau"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: nid yw {value} yn rhif"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "dewodiad anhysbys {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -41,21 +52,27 @@ msgstr ""
 "uflinux-files — pori ffeiliau, archifau a rhannau rhwydwaith\n"
 "\n"
 "Defnydd:\n"
-"  uflinux-files [PATH|URL ...]          agor ffenestr, un tab fesul lleoliad\n"
-"  uflinux-files --sweep-mounts          glanhau gosodiadau marw a ffeiliau sydd wedi gweddill\n"
-"  uflinux-files --connect-at-login      gosod y rhannau sydd wedi’u marcio i gysylltu wrth fewngofnodi\n"
-"  uflinux-files --desktop-icons         tynnu’r desg waith, os nad oes cregyn yn ei thynnu\n"
+"  uflinux-files [PATH|URL ...]          agor ffenestr, un tab fesul "
+"lleoliad\n"
+"  uflinux-files --sweep-mounts          glanhau gosodiadau marw a ffeiliau "
+"sydd wedi gweddill\n"
+"  uflinux-files --connect-at-login      gosod y rhannau sydd wedi’u marcio i "
+"gysylltu wrth fewngofnodi\n"
+"  uflinux-files --desktop-icons         tynnu’r desg waith, os nad oes "
+"cregyn yn ei thynnu\n"
 "  uflinux-files --version\n"
 "\n"
 "Opsiynau ar gyfer --sweep-mounts:\n"
-"  --idle-after EILIADAU   hefyd datgysylltu rhannau nad ydynt yn cael eu defnyddio am o leiaf yr hyd hwn\n"
+"  --idle-after EILIADAU   hefyd datgysylltu rhannau nad ydynt yn cael eu "
+"defnyddio am o leiaf yr hyd hwn\n"
 "  --json                 adrodd beth a wnaed fel un gwrthrych JSON\n"
 "\n"
 "Opsiynau ar gyfer --connect-at-login:\n"
 "  --json                 adrodd beth a geisiwyd fel un gwrthrych JSON\n"
 "\n"
 "Opsiynau eraill:\n"
-"  --new-window           agor ffenestr newydd yn lle canolbwyntio ar un agored\n"
+"  --new-window           agor ffenestr newydd yn lle canolbwyntio ar un "
+"agored\n"
 "  -h, --help             dangos y testun hwn\n"
 "  --version              argraffu’r fersiwn\n"
 
@@ -148,6 +165,33 @@ msgstr "Dull dilysu heb ei gefnogi."
 msgid "{share} is connected."
 msgstr "{share} mae wedi'i gysylltu."
 
+msgid "Applications could not be loaded"
+msgstr "Ni lwyddwyd i lwytho'r cymwysiadau"
+
+msgid "Application unavailable"
+msgstr "Cymwysiad ddim ar gael"
+
+msgid "UFlinux Store is unavailable"
+msgstr "Nid yw Stôr UFlinux ar gael"
+
+msgid "Open"
+msgstr "Agor"
+
+msgid "Show in UFlinux Store"
+msgstr "Dangos yn Stôr UFlinux"
+
+msgid "The file clipboard is not valid text."
+msgstr "Nid yw’r clipbord ffeiliau yn destun dilys."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Mae’r clipbord yn cynnwys gweithrediad ffeil anhysbys."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Dim ond ffeiliau lleol a rhannu wedi'u mowntio y gellir eu gludo"
+
+msgid "The file clipboard is too large"
+msgstr "Mae’r clipbord ffeiliau yn rhy fawr"
+
 msgid "Could not read clipboard files."
 msgstr "Ni lwyddwyd i ddarllen ffeiliau'r clipbord."
 
@@ -156,6 +200,10 @@ msgstr "Ni ellir cychwyn darllenydd."
 
 msgid "Read-only"
 msgstr "Darllen yn unig"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} rhydd o {total}"
 
 msgid "Format…"
 msgstr "Fformatio…"
@@ -185,11 +233,61 @@ msgstr "Ailgysylltu"
 msgid "Forget"
 msgstr "Anghofio"
 
+msgid "Already up to date"
+msgstr "Eisoes yn gyfredol"
+
+msgid "Replace this folder?"
+msgstr "Amnewid y ffolder hwn?"
+
+msgid "Replace this file?"
+msgstr "Amnewid y ffeil hon?"
+
+msgid "Replace it with:"
+msgstr "Amnewid â:"
+
+msgid "The one already there:"
+msgstr "Yr un sydd yno yn barod:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Cymhwyso i'r {count} gwrthdrawiad sy'n weddill"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Diddymu"
+
+msgid "Skip"
+msgstr "Hepgor"
+
+msgid "_Rename"
+msgstr "_Ailenwi"
+
+msgid "_Replace"
+msgstr "_Amnewid"
+
+msgid "Overwrite if _newer"
+msgstr "Ysgrifennu drosodd os yn fwy _newydd"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Disodli'r ffeil yn y ffolder dim ond os yw'r un rydych chi'n ei gopïo yn "
 "newyddach."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Ffolder o {items}"
+
+msgid "A folder"
+msgstr "Ffolder"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, wedi'i addasu {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "Mae {kind} o'r enw “{name}” yn {place} yn barod."
 
 msgid "Server type"
 msgstr "Math o weinydd"
@@ -202,10 +300,6 @@ msgstr "Defnyddio cysylltiad diogel"
 
 msgid "Remember this password"
 msgstr "Cofio'r cyfrinair hwn"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Diddymu"
 
 msgid "Connect"
 msgstr "Cysylltu"
@@ -223,8 +317,52 @@ msgstr "Yn cysylltu…"
 msgid "The connection worker stopped. Try again."
 msgstr "Stopiodd y gweithiwr cysylltu. Rhowch gynnig arall."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: methu dechrau glynu"
+
+msgid "Templates is disabled"
+msgstr "Mae’r templedi wedi’u hamallu"
+
+msgid "The template is no longer available"
+msgstr "Nid yw'r templed ar gael mwyach"
+
+msgid "No free name for this template"
+msgstr "Dim enw rhydd ar gyfer y templed hwn"
+
 msgid "Format"
 msgstr "Fformatio"
+
+msgid "Archive name"
+msgstr "Enw'r archif"
+
+msgid "Enter a filename."
+msgstr "Rhowch enw ffeil."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Mae angen y gorchymyn rar i greu archifau RAR."
+
+msgid "An item with this name already exists."
+msgstr "Mae eitem â'r enw hwn yn bodoli eisoes."
+
+msgid "Compress"
+msgstr "Cywasgu"
+
+msgid "Creation cancelled."
+msgstr "Creadigaeth wedi'i diddymu."
+
+msgid "The selected items must share a folder"
+msgstr "Rhaid i’r eitemau a ddewiswyd fod yn yr un ffolder"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Angen {tool} i greu'r archif hon."
+
+msgid "Show in Files"
+msgstr "Dangos yn Ffeiliau"
+
+msgid "Move to Trash"
+msgstr "Symud i'r Sbwriel"
 
 msgid "Unmount"
 msgstr "Dadfachu"
@@ -236,11 +374,24 @@ msgstr "Allfwrw"
 msgid "Properties"
 msgstr "Priodweddau"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Cyfaint"
+
+msgid "DVD Drive"
+msgstr "Gyrrydd DVD"
+
+msgid "No readable disc"
+msgstr "Dim disg y gellir ei ddarllen"
+
 msgid "Could not open GNOME Disks."
 msgstr "Ni lwyddwyd i agor GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Mae'r gyriant wedi newid neu nid yw ar gael mwyach."
+
+msgid "Could not unmount the volume."
+msgstr "Ni lwyddwyd i ddatgymhwyso'r cyfaint."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -251,8 +402,28 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Ni ellir echdynnu'r gyriant hwn. Datgymhwyso ei gyfaintiau ar wahân."
 
-msgid "Could not unmount the volume."
-msgstr "Ni lwyddwyd i ddatgymhwyso'r cyfaint."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: mae ecsdynnu angen ffeil archif."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: dim ffolder i ecsdynnu iddo."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Atalwyd ecsdynnu {label}."
+
+msgid "Moving to trash"
+msgstr "Symud i'r Sbwriel"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: dim i'w ysgrifennu."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: methu cychwyn gweithiwr i'w ysgrifennu."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -261,8 +432,127 @@ msgstr "Agor Gyda"
 msgid "No application is registered for this file."
 msgstr "Nid oes unrhyw gymhwysiad wedi'i gofrestru ar gyfer y ffeil hon."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Agor gyda {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Methu agor gyda {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Ffolder dienw"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: mae gludo angen ffolder ar y ddisg."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: nid yw'n ffeil ar y ddisg."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: methu copïo ffolder i'w hun."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: yn y ffolder hwn yn barod."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: methu symud ffolder i'w hun."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: dim modd ei ddefnyddio fel enw."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: yn gyfredol yn barod."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: heb ei ludo."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Canslwyd gludo {items} i {place}."
+
+msgid "Operation cancelled"
+msgstr "Gweithrediad wedi'i ddiddymu"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Methu symud i Trash; gadawyd yr eitem yn ei lle: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Methu cychwyn proses ar gyfer y gweithrediad hwn."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} wedi'i atal"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} wedi'u symud i'r bin"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} wedi'u dileu"
+
 msgid "Nothing to paste."
 msgstr "Nid oes dim i'w gludo."
+
+msgid "Multiple folders"
+msgstr "Ffolderau lluosog"
+
+msgid "Missing destination directory"
+msgstr "Ffolder cyrchfan ar goll"
+
+msgid "Missing temporary file"
+msgstr "Ffeil dros dro ar goll"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Cadwyd y ffeil a symudwyd yn {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: mae'r ffynhonnell a'r cyrchfan yr un peth"
+
+msgid "Could not safely back up the existing file"
+msgstr "Methu gwneud copi wrth gefn diogel o'r ffeil bresennol"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "mae ffeil o'r enw {name} yn bodoli yn barod."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: nid yw'n ffeil ar y ddisg."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: nid yw'n ffolder ar y ddisg."
+
+msgid "Folder name:"
+msgstr "Enw'r ffolder:"
+
+msgid "New Folder"
+msgstr "Ffolder newydd"
+
+msgid "New name:"
+msgstr "Enw newydd:"
+
+msgid "Rename"
+msgstr "Ailenwi"
+
+msgid "Name for the shortcut:"
+msgstr "Enw ar gyfer y llwybr byr:"
+
+msgid "Rename Bookmark"
+msgstr "Ailenwi Nodmarc"
 
 msgid "A name is needed."
 msgstr "Mae angen enw."
@@ -277,14 +567,65 @@ msgstr[3] "{count} eitemau"
 msgstr[4] "{count} eitemau"
 msgstr[5] "{count} eitemau"
 
+msgid "Applications"
+msgstr "Cymwysiadau"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} beit rhydd"
+
+msgid "Move Up"
+msgstr "Symud i fyny"
+
+msgid "Move Down"
+msgstr "Symud i lawr"
+
 msgid "Reconnect…"
 msgstr "Ailgysylltu…"
+
+msgid "Do Not Connect at Login"
+msgstr "Peidio Chysylltu wrth Mewngofnodi"
+
+msgid "Connect at Login"
+msgstr "Cysylltu wrth Mewngofnodi"
 
 msgid "File name"
 msgstr "Enw'r ffeil"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Agor ffeiliau"
+
+msgid "Select Folder"
+msgstr "Dewis ffolder"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Cadw ffeiliau"
+
+msgid "UFlinux Files"
+msgstr "Ffeiliau UFlinux"
+
 msgid "_Cancel"
 msgstr "_Canslo"
+
+msgid "_Open"
+msgstr "_Agor"
+
+msgid "_Select"
+msgstr "_Dewis"
+
+msgid "_Save"
+msgstr "_Cadw"
+
+msgid "Back (Alt+Left)"
+msgstr "Nôl (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Ymlaen (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Newid Ymyl ochr ymlaen ac i ffwrdd (F9)"
 
 msgid "Folder location"
 msgstr "Lleoliad ffolder"
@@ -292,8 +633,57 @@ msgstr "Lleoliad ffolder"
 msgid "Search this folder"
 msgstr "Chwilio yn y ffolder hwn"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Ffolder rhiant (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Chwilio (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Golwg grid"
+
+msgid "List View"
+msgstr "Golwg rhestr"
+
+msgid "Sort by Name"
+msgstr "Trefnu yn ôl enw"
+
+msgid "Sort by Size"
+msgstr "Trefnu yn ôl maint"
+
+msgid "Sort by Type"
+msgstr "Trefnu yn ôl math"
+
+msgid "Sort by Date"
+msgstr "Trefnu yn ôl dyddiad"
+
+msgid "Automatic Preview"
+msgstr "Rhagolwg awtomatig"
+
+msgid "Show Hidden Files"
+msgstr "Dangos ffeiliau cudd"
+
+msgid "Refresh"
+msgstr "Adnewyddu"
+
 msgid "View and Sort"
 msgstr "Gwylio a Threfnu"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Ffolder newydd (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Ffolder Rhiant"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Cadw {count} ffeil yn y ffolder cyfredol"
+msgstr[1] "Cadw {count} ffeil yn y ffolder cyfredol"
+msgstr[2] "Cadw {count} ffeil yn y ffolder cyfredol"
+msgstr[3] "Cadw {count} ffeil yn y ffolder cyfredol"
+msgstr[4] "Cadw {count} ffeil yn y ffolder cyfredol"
+msgstr[5] "Cadw {count} o ffeiliau yn y ffolder cyfredol"
 
 msgid "File _name"
 msgstr "Enw ffeil (_N)"
@@ -317,11 +707,20 @@ msgstr "Creu"
 msgid "Could not create the folder"
 msgstr "Ni lwyddwyd i greu'r ffolder"
 
+msgid "Replace existing file?"
+msgstr "Disodli’r ffeil bresennol?"
+
+msgid "A file with this name already exists."
+msgstr "Mae ffeil â'r enw hwn yn bodoli eisoes."
+
 msgid "Replace"
 msgstr "Disodli"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Rhowch lwybr absoliwt neu URI ffeil lleol"
+
+msgid "Open Folder"
+msgstr "Agor Ffolder"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Dewiswch ffolder lleol neu gyriant cysylltiedig"
@@ -332,8 +731,64 @@ msgstr "Yn llwytho…"
 msgid "Folder unavailable"
 msgstr "Ffolder anghymeradwy"
 
+msgid "No matching files"
+msgstr "Dim ffeiliau cyfatebol"
+
+msgid "No available items"
+msgstr "Dim eitemau ar gael"
+
+msgid "No files here"
+msgstr "Dim ffeiliau yma"
+
+msgid "Bookmark This Folder"
+msgstr "Ychwanegu'r ffolder hon at y nodau tudalen"
+
+msgid "Remove Bookmark"
+msgstr "Tynnu Nodmarc"
+
+msgid "Extract to Folder"
+msgstr "Echdynnu i Ffolder"
+
 msgid "Open in Terminal"
 msgstr "Agor yn y Terfynell"
+
+msgid "Empty Trash…"
+msgstr "Gwagio'r Sgwriben…"
+
+msgid "Restore"
+msgstr "Adfer"
+
+msgid "Open in New Tab"
+msgstr "Agor mewn tab newydd"
+
+msgid "Open in Other Pane"
+msgstr "Agor yn y cwarel arall"
+
+msgid "Copy to Other Pane"
+msgstr "Copïo i'r cwarel arall"
+
+msgid "Move to Other Pane"
+msgstr "Symud i'r cwarel arall"
+
+msgid "More Actions"
+msgstr "Mwy o weithredoedd"
+
+msgid "(empty file)"
+msgstr "(ffeil gwag)"
+
+msgid "(cannot be shown)"
+msgstr "(ni ellir ei ddangos)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Maint"
+
+msgid "Date modified"
+msgstr "Dyddiad diwygiedig"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Caniatadau"
 
 msgid "No visible items"
 msgstr "Dim eitemau gweladwy"
@@ -342,11 +797,47 @@ msgstr "Dim eitemau gweladwy"
 msgid "Preview"
 msgstr "Rhagolwg"
 
+msgid "Next File"
+msgstr "Y Ffeil Nesaf"
+
+msgid "Previous File"
+msgstr "Y Ffeil Flaenorol"
+
+msgid "Open With…"
+msgstr "Agor Gyda…"
+
+msgid "Expand Preview"
+msgstr "Ehangu Rhagolwg"
+
+msgid "Close Preview"
+msgstr "Cau Rhagolwg"
+
+msgid "Select a file to preview"
+msgstr "Dewiswch ffeil i'w rhagolwg"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
+msgstr[1] "{count} eitem wedi'i dewis · {size} mewn ffeiliau"
+msgstr[2] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
+msgstr[3] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
+msgstr[4] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
+msgstr[5] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
+
 msgid "Contents"
 msgstr "Cynnwys"
 
 msgid "Reading…"
 msgstr "Yn darllen…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Lleoliad gwreiddiol: {path}\n"
+"Dilewyd: {date}"
 
 msgid "Play preview"
 msgstr "Chwarae rhagolwg"
@@ -354,21 +845,35 @@ msgstr "Chwarae rhagolwg"
 msgid "This media cannot be played here."
 msgstr "Ni ellir chwarae'r cyfryngau hyn yma."
 
+msgid "Size unknown"
+msgstr "Maint anhysbys"
+
+msgid "Link Target"
+msgstr "Darged Dolen"
+
 msgid "Copy Location"
 msgstr "Copïo Lleoliad"
 
 msgid "Open Parent Folder"
 msgstr "Agor Ffolder Rhiant"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Caniatadau"
-
 msgid "Nothing could be read"
 msgstr "Ni ellid darllen dim"
 
+msgid "The search answer is not one this program can read."
+msgstr "Nid yw ateb y chwiliad yn un y mae’r rhaglen hon yn gallu ei ddarllen."
+
 msgid "Search files and apps"
 msgstr "Chwilio ffeiliau a rhaglenni"
+
+msgid "Folder and Subfolders"
+msgstr "Ffolder ac Isffolderi"
+
+msgid "Home"
+msgstr "Hafan"
+
+msgid "Everywhere"
+msgstr "Ym mhobman"
 
 msgid "Where to look"
 msgstr "Ble i chwilio"
@@ -385,8 +890,34 @@ msgstr "Yn chwilio…"
 msgid "That search is too long to send."
 msgstr "Mae'r chwiliad hwnnw'n rhy hir i'w anfon."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Yn mynegeio {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Yn mynegeio {what} — {done} o {total} wedi gorffen"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Yn dangos {shown} o {total} o gyfateoliadau"
+
 msgid "No matches"
 msgstr "Dim cyfatebiadau"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} eitemau"
+msgstr[1] "{count} eitem"
+msgstr[2] "{count} eitemau"
+msgstr[3] "{count} eitemau"
+msgstr[4] "{count} eitemau"
+msgstr[5] "{count} eitemau"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Nid yw chwilio ar gael: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -451,6 +982,10 @@ msgstr "Cyflymder trosglwyddo"
 msgid "Measuring speed…"
 msgstr "Cyflymder mesur…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} o {from} i {to}"
+
 msgid "100% complete"
 msgstr "100% cgorffenedig"
 
@@ -489,6 +1024,40 @@ msgstr "Wedi oedi · {written} wedi'i ysgrifennu"
 msgid "{written} so far"
 msgstr "{written} hyd yma"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "tua {count} eiliad"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} eitemau"
+msgstr[1] "{count} eitem"
+msgstr[2] "{count} eitemau"
+msgstr[3] "{count} eitemau"
+msgstr[4] "{count} eitemau"
+msgstr[5] "{count} eitemau"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "tua {count} awr"
+msgstr[1] "tua {count} awr"
+msgstr[2] "tua {count} awr"
+msgstr[3] "tua {count} awr"
+msgstr[4] "tua {count} awr"
+msgstr[5] "tua {count} o oriau"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "tua {count} diwrnod"
+msgstr[1] "tua {count} diwrnod"
+msgstr[2] "tua {count} diwrnod"
+msgstr[3] "tua {count} diwrnod"
+msgstr[4] "tua {count} diwrnod"
+msgstr[5] "tua {count} o ddiwrnodau"
+
 msgid "File Operations"
 msgstr "Gweithrediadau Ffeil"
 
@@ -498,14 +1067,74 @@ msgstr "Oedi Popeth"
 msgid "Cancel All"
 msgstr "Dileu Popeth"
 
+msgid "In progress"
+msgstr "Wrthi'n digwydd"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Gweithrediadau ffeiliau ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "Ailgychwyn Popeth"
+
 msgid "Show transfer details"
 msgstr "Dangos manylion trosglwyddo"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Dychwelwyd {rows} o'r bin"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Dychwelwyd {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Tynnwyd {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Gwiriwch {folder} am ffeiliau heb eu hadfer."
 
 msgid "Undoing stopped"
 msgstr "Mae dirymu wedi stopio"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "disodlwyd {name}, ac mae'r cynnwys gwreiddiol wedi diflannu."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "disodlwyd {name}, ac roedd yn amhosib ei gadw."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Methu adfer {name} ({error}). Cadwyd y gwreiddiol yn {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} o {shown} eitem wedi’u dewis"
+msgstr[1] "{count} o {shown} eitem wedi’i ddewis"
+msgstr[2] "{count} o {shown} eitem wedi’u dewis"
+msgstr[3] "{count} o {shown} eitem wedi’u dewis"
+msgstr[4] "{count} o {shown} eitemau wedi’u dewis"
+msgstr[5] "{count} o {shown} eitemau wedi’u dewis"
+
 msgid "Empty folder"
 msgstr "Ffolder gwag"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Dim cyfatebiadau. Clirio'r chwiliad i ddangos yr holl eitemau."
+
+msgid "Clear Search"
+msgstr "Clirio'r chwilio"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Ni lwyddwyd i llwytho'r lleoliad hwn. Pwyswch F5 i ailgeisio."
+
+msgid "Retry"
+msgstr "Ailgeisio"
 
 msgid "Columns"
 msgstr "Colofnau"
@@ -513,14 +1142,20 @@ msgstr "Colofnau"
 msgid "Restore Selected"
 msgstr "Adfer y Dewisedig"
 
-msgid "Empty Trash…"
-msgstr "Gwagio'r Sgwriben…"
-
 msgid "Main Menu"
 msgstr "Prif Fwydlen"
 
 msgid "Could not start loading this collection."
 msgstr "Ni lwyddwyd i ddechrau llwytho'r casgliad hwn."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: methu cychwyn darllenydd."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: ni fydd y newidiadau yma'n ymddangos nes ail-lwytho'r ffolder hon."
 
 msgid "Trash is empty"
 msgstr "Mae'r sbwriel yn wag"
@@ -535,14 +1170,18 @@ msgstr "Nid oes dim wedi'i nodi â sêr eto"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} anghymeradwy"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Ni lwyddwyd i llwytho'r lleoliad hwn. Pwyswch F5 i ailgeisio."
+msgid "Enter Administrator Mode"
+msgstr "Mewngofnodwch i Fodd Gweinyddwr"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Adfer yr eitem hon o'r sbwriel cyn ei hagor."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Newid Ymyl ochr ymlaen ac i ffwrdd (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Methu agor {name}: {error}"
+
+msgid "Dismiss"
+msgstr "Caewch"
 
 msgid "Show All Tabs"
 msgstr "Dangos pob tab"
@@ -569,8 +1208,11 @@ msgstr "Cyfeiriad"
 msgid "Filter names in this folder"
 msgstr "Hidlo enwau yn y ffolder hwn"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Dim cyfatebiadau. Clirio'r chwiliad i ddangos yr holl eitemau."
+msgid "New Tab"
+msgstr "Tab Newydd"
+
+msgid "Split View"
+msgstr "Golwg Rhannedig"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -582,31 +1224,21 @@ msgstr "Dileu"
 msgid "Sidebar"
 msgstr "Bar ochr"
 
-msgid "Automatic Preview"
-msgstr "Rhagolwg awtomatig"
-
-msgid "New Folder"
-msgstr "Ffolder newydd"
-
 msgid "Show hidden files"
 msgstr "Dangos ffeiliau cudd"
 
-msgid "Picture previews"
-msgstr "Rhagolwgau delweddau"
+msgid "Show file extensions"
+msgstr "Dangos estyniadau ffeiliau"
+
+msgid "File previews"
+msgstr "Rhagolygon ffeiliau"
 
 msgid "New window"
 msgstr "ffenestr newydd"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Maint"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Math"
-
-msgid "Date modified"
-msgstr "Dyddiad diwygiedig"
 
 msgid "Reverse order"
 msgstr "Drefn wrthdro"
@@ -617,8 +1249,9 @@ msgstr "Gwylio"
 msgid "Sort By"
 msgstr "Trefnu yn ôl"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Methu agor cysylltiad rhwydwaith: {error}"
 
 msgid "Drive ejected."
 msgstr "Y gyriant wedi'i echdynnu."
@@ -626,17 +1259,11 @@ msgstr "Y gyriant wedi'i echdynnu."
 msgid "Drive operation failed."
 msgstr "Methiodd gweithrediad y gyriant."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Cyfrol wedi'i chlymu"
 
 msgid "Volume safe to remove"
 msgstr "Mae'r gyfrol yn ddiogel i'w thynnu"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Datgysylltwch y rhannu hen cyn ailgysylltu."
@@ -644,11 +1271,11 @@ msgstr "Datgysylltwch y rhannu hen cyn ailgysylltu."
 msgid "Could not save the login preference. Try again shortly."
 msgstr "Ni lwyddwyd i arbed y dewis mynediad. Ceisiwch eto ymhen ychydig."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Dim ond ffeiliau lleol a rhannau wedi'u clymu y gellir eu gollwng."
+msgid "Could not create link."
+msgstr "Ni lwyddwyd i greu dolen."
 
-msgid "Could not read the dropped files."
-msgstr "Ni lwyddwyd i ddarllen y ffeiliau a gollwyd."
+msgid "Restoring from Trash"
+msgstr "Yn adfer o’r Sbwriel"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -657,6 +1284,12 @@ msgstr "Bwcl llyfr wedi'i dynnu ar gyfer {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Wedi'i fwclio {name}"
+
+msgid "Bookmark renamed"
+msgstr "Ailenwyd y nodmarc"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Nid yw'r nod tudalen hwnnw yn y bar ochr mwyach"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -674,8 +1307,9 @@ msgstr "Ni ellir adfer y eitemau hyn o'r Sgwbr."
 msgid "Delete Permanently"
 msgstr "Dileu'n Barhaol"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Mae angen y gorchymyn rar i greu archifau RAR."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Methu copïo ffeiliau: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Nid yw'r ffolder hwn ar gael."
@@ -686,72 +1320,11 @@ msgstr "Ni lwyddwyd i agor y Terfynell."
 msgid "Send via Bluetooth…"
 msgstr "Anfon drwy Bluetooth…"
 
+msgid "New Document"
+msgstr "Dogfen newydd"
+
 msgid "Parent folders"
 msgstr "Ffolderau rhiant"
-
-msgid "Dismiss"
-msgstr "Caewch"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "Tab Newydd (Ctrl+T)"
-
-# Matched against installed GNOME translation catalogs.
-msgid "File Manager"
-msgstr "Trefnydd Ffeiliau"
-
-msgid "Browse files, archives and network shares"
-msgstr "Porwch ffeiliau, archifau a rhannau rhwydwaith"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "ffolder; rheolwr; archwilio; disg; dogfen; archif;"
-
-msgid "New Window"
-msgstr "Ffenestr Newydd"
-
-msgid "My Computer"
-msgstr "fy Nghyfrifiadur"
-
-msgid "Connect to a network share"
-msgstr "Cysylltu â rhannwr rhwydwaith"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr "Rhowch gyfrinair eich cyfrif lleol i gysylltu â'r rhannwr rhwydwaith."
-
-msgid "Disconnect a managed network share"
-msgstr "Datgysylltu rhannu rhwydwaith a reolir"
-
-msgid "Disconnect a managed network share."
-msgstr "Datgysylltu rhannu rhwydwaith a reolir."
-
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
-
-msgid "Safely unmount a local volume"
-msgstr "Dadfachu cyfaint lleol yn ddiogel"
-
-msgid "Safely unmount a local volume."
-msgstr "Dadfachu cyfaint lleol yn ddiogel."
-
-
-msgid "Rename"
-msgstr "Ailenwi"
-
-
-msgid "Save"
-msgstr "Cadw"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Cyfaint"
-
-msgid "Enter Administrator Mode"
-msgstr "Mewngofnodwch i Fodd Gweinyddwr"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Dilysu i reoli ffeiliau wedi'u hamddiffyn yn y tab hwn."
 
 msgid "Administrator Mode"
 msgstr "Modd Gweinyddwr"
@@ -768,9 +1341,6 @@ msgstr "Canslwyd dilysu gweinyddwr neu fei methodd."
 msgid "Absolute path"
 msgstr "Llwybr absoliwt"
 
-msgid "Parent Folder"
-msgstr "Ffolder Rhiant"
-
 msgid "Reload"
 msgstr "Ail-lwytho"
 
@@ -782,6 +1352,9 @@ msgstr "Copïo I…"
 
 msgid "Move To…"
 msgstr "Symud I…"
+
+msgid "Save"
+msgstr "Cadw"
 
 msgid "Save or cancel the current edit first."
 msgstr "Cadw neu ganslo'r golygiad presennol yn gyntaf."
@@ -811,51 +1384,95 @@ msgstr "Rhowch y llwybr cyrchfan llawn, gan gynnwys y enw newydd."
 msgid "Invalid name or path"
 msgstr "Enw neu lwybr annilys"
 
-msgid "Paired tab"
-msgstr "Tab wedi'i baru"
+msgid "This folder is read-only."
+msgstr "Mae'r ffolder hon yn darllen-unig."
 
+msgid "Open Desktop in Files"
+msgstr "Agor Penbwrdd yn Ffeiliau"
 
-msgid "Link Target"
-msgstr "Darged Dolen"
+msgid "Change Wallpaper"
+msgstr "Newid Papur Wall"
 
-msgid "Destination folder"
-msgstr "Ffolder cyrchfan"
+msgid "Display Settings"
+msgstr "Gosodiadau Arddangos"
 
-msgid "Paste as Link"
-msgstr "Gludo fel Dolen"
+msgid "Delete"
+msgstr "Dileu"
 
-msgid "New Shortcut"
-msgstr "Byrdro newydd"
+msgid "Copy"
+msgstr "Copïo"
 
-msgid "Create Symbolic Link"
-msgstr "Creu Dolen Symbolaidd"
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Dim ond ffeiliau lleol a rhannau wedi'u clymu y gellir eu gollwng."
 
-msgid "Open Target Location"
-msgstr "Lleoliad Target Agored"
+msgid "Could not read the dropped files."
+msgstr "Ni lwyddwyd i ddarllen y ffeiliau a gollwyd."
 
-msgid "New Shortcut…"
-msgstr "Lwybr Byr Newydd…"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Mae ffolder y Desg ar gael."
-
-msgid "Could not create link."
-msgstr "Ni lwyddwyd i greu dolen."
-
-msgid "File, folder or web address"
-msgstr "Ffeil, ffolder neu gyfeiriad gwe"
-
-msgid "Create Desktop Shortcut"
-msgstr "Creu Byrddor Desg"
+msgid "A folder cannot be dropped into itself."
+msgstr "Ni ellir gollwng ffolder ei hun."
 
 msgid "The link target is unavailable or invalid."
 msgstr "Mae targed y ddolen yn anghymeradwy neu'n annilys."
 
-msgid "Show file extensions"
-msgstr "Dangos estyniadau ffeiliau"
+msgid "New Shortcut"
+msgstr "Byrdro newydd"
 
-msgid "File previews"
-msgstr "Rhagolygon ffeiliau"
+msgid "File, folder or web address"
+msgstr "Ffeil, ffolder neu gyfeiriad gwe"
+
+msgid "Destination folder"
+msgstr "Ffolder cyrchfan"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Mae ffolder y Desg ar gael."
+
+msgid "New Shortcut…"
+msgstr "Lwybr Byr Newydd…"
+
+msgid "Paste as Link"
+msgstr "Gludo fel Dolen"
+
+msgid "Open Target Location"
+msgstr "Lleoliad Target Agored"
+
+msgid "Create Symbolic Link"
+msgstr "Creu Dolen Symbolaidd"
+
+msgid "Create Desktop Shortcut"
+msgstr "Creu Byrddor Desg"
+
+msgid "New Tab (Ctrl+T)"
+msgstr "Tab Newydd (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Tab wedi'i baru"
+
+msgid "Tabs and panes"
+msgstr "Tabiau a chwarelau"
+
+msgid "Next tab"
+msgstr "Tab nesaf"
+
+msgid "Previous tab"
+msgstr "Tab flaenorol"
+
+msgid "Grid"
+msgstr "Grid"
+
+msgid "List"
+msgstr "Rhestr"
+
+msgid "Restore Closed Tab"
+msgstr "Adfer y tab a gaewyd"
+
+msgid "Move Tab to New Window"
+msgstr "Symud y tab i ffenestr newydd"
+
+msgid "Close Other Tabs"
+msgstr "Cau tabiau eraill"
+
+msgid "Close Tab"
+msgstr "Cau Tab"
 
 msgid "Icon size"
 msgstr "Maint eiconau"
@@ -869,83 +1486,42 @@ msgstr "Chwyddo i mewn"
 msgid "Reset zoom"
 msgstr "Ailosod y chwyddo"
 
-msgid "Open"
-msgstr "Agor"
+# Matched against installed GNOME translation catalogs.
+msgid "File Manager"
+msgstr "Trefnydd Ffeiliau"
 
-msgid "Open With…"
-msgstr "Agor Gyda…"
+msgid "Browse files, archives and network shares"
+msgstr "Porwch ffeiliau, archifau a rhannau rhwydwaith"
 
-msgid "(empty file)"
-msgstr "(ffeil gwag)"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "ffolder; rheolwr; archwilio; disg; dogfen; archif;"
 
-msgid "(cannot be shown)"
-msgstr "(ni ellir ei ddangos)"
+msgid "New Window"
+msgstr "Ffenestr Newydd"
 
-msgid "Next File"
-msgstr "Y Ffeil Nesaf"
+msgid "My Computer"
+msgstr "fy Nghyfrifiadur"
 
-msgid "Previous File"
-msgstr "Y Ffeil Flaenorol"
+msgid "Connect to a network share"
+msgstr "Cysylltu â rhannwr rhwydwaith"
 
-msgid "Expand Preview"
-msgstr "Ehangu Rhagolwg"
+msgid "Enter your local account password to connect to the network share."
+msgstr "Rhowch gyfrinair eich cyfrif lleol i gysylltu â'r rhannwr rhwydwaith."
 
-msgid "Close Preview"
-msgstr "Cau Rhagolwg"
+msgid "Disconnect a managed network share"
+msgstr "Datgysylltu rhannu rhwydwaith a reolir"
 
-msgid "Select a file to preview"
-msgstr "Dewiswch ffeil i'w rhagolwg"
+msgid "Disconnect a managed network share."
+msgstr "Datgysylltu rhannu rhwydwaith a reolir."
 
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
-msgstr[1] "{count} eitem wedi'i dewis · {size} mewn ffeiliau"
-msgstr[2] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
-msgstr[3] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
-msgstr[4] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
-msgstr[5] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Dilysu i reoli ffeiliau wedi'u hamddiffyn yn y tab hwn."
 
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Lleoliad gwreiddiol: {path}\n"
-"Dilewyd: {date}"
+msgid "Safely unmount a local volume"
+msgstr "Dadfachu cyfaint lleol yn ddiogel"
 
-msgid "Applications could not be loaded"
-msgstr "Ni lwyddwyd i lwytho'r cymwysiadau"
+msgid "Safely unmount a local volume."
+msgstr "Dadfachu cyfaint lleol yn ddiogel."
 
-msgid "Move to Trash"
-msgstr "Symud i'r Sbwriel"
-
-msgid "Applications"
-msgstr "Cymwysiadau"
-
-msgid "Application unavailable"
-msgstr "Cymwysiad ddim ar gael"
-
-msgid "UFlinux Store is unavailable"
-msgstr "Nid yw Stôr UFlinux ar gael"
-
-msgid "Show in UFlinux Store"
-msgstr "Dangos yn Stôr UFlinux"
-
-msgid "Show in Files"
-msgstr "Dangos yn Ffeiliau"
-
-msgid "This folder is read-only."
-msgstr "Mae'r ffolder hon yn darllen-unig."
-
-msgid "Open Desktop in Files"
-msgstr "Agor Penbwrdd yn Ffeiliau"
-
-msgid "Change Wallpaper"
-msgstr "Newid Papur Wall"
-
-msgid "Display Settings"
-msgstr "Gosodiadau Arddangos"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Ni ellir gollwng ffolder ei hun."
+#~ msgid "Picture previews"
+#~ msgstr "Rhagolwgau delweddau"

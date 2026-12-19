@@ -506,11 +506,15 @@ impl Runner {
             let _ = std::fs::remove_dir(&record.mountpoint);
             self.unpublish(&record);
             let _ = self.table.save();
-            return Report::done(id, tr("{share} is disconnected.").replace("{share}", &label));
+            return Report::done(
+                id,
+                tr("{share} is disconnected.").replace("{share}", &label),
+            );
         }
         let message = match outcome {
-            Ok(()) => tr("{share} is still mounted because it is in use.")
-                .replace("{share}", &label),
+            Ok(()) => {
+                tr("{share} is still mounted because it is in use.").replace("{share}", &label)
+            }
             Err(message) => message,
         };
         self.table.record_failure(id, message.clone());
@@ -771,7 +775,10 @@ impl Runner {
         }
         self.unpublish(&record);
         let _ = std::fs::remove_dir(&record.mountpoint);
-        Report::done(id, tr("{share} is no longer listed.").replace("{share}", &record.label()))
+        Report::done(
+            id,
+            tr("{share} is no longer listed.").replace("{share}", &record.label()),
+        )
     }
 
     /// Build the plan for `share`, run it, then ask the kernel whether it worked.
@@ -832,9 +839,12 @@ impl Runner {
                 }
                 Ok(())
             }
-            MountState::Stale => Err(tr("{share} is mounted but unresponsive.")
-                .replace("{share}", &share.label())),
-            MountState::Absent => Err(tr("{share} did not mount.").replace("{share}", &share.label())),
+            MountState::Stale => {
+                Err(tr("{share} is mounted but unresponsive.").replace("{share}", &share.label()))
+            }
+            MountState::Absent => {
+                Err(tr("{share} did not mount.").replace("{share}", &share.label()))
+            }
         }
     }
 

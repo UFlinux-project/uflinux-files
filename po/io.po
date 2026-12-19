@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after volas nombro di sekundi"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} ne esas nombro"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "nekonata opcio {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,27 @@ msgstr ""
 "uflinux-files — trarigardu dosierojn, arkivojn kaj retnajn dividojn\n"
 "\n"
 "Uzo:\n"
-"  uflinux-files [PATH|URL ...]          malfermu fenestron, unu tabulo por loko\n"
-"  uflinux-files --sweep-mounts          purigu mortintajn muntadojn kaj restantajn dosierojn\n"
-"  uflinux-files --connect-at-login      muntu la dividojn markitajn kiel konekti ĉe eniro\n"
-"  uflinux-files --desktop-icons         desegnu la labortablon, se neniu ŝelo ĝin desegnas\n"
+"  uflinux-files [PATH|URL ...]          malfermu fenestron, unu tabulo por "
+"loko\n"
+"  uflinux-files --sweep-mounts          purigu mortintajn muntadojn kaj "
+"restantajn dosierojn\n"
+"  uflinux-files --connect-at-login      muntu la dividojn markitajn kiel "
+"konekti ĉe eniro\n"
+"  uflinux-files --desktop-icons         desegnu la labortablon, se neniu "
+"ŝelo ĝin desegnas\n"
 "  uflinux-files --version\n"
 "\n"
 "Opcioj por --sweep-mounts:\n"
-"  --idle-after SEKUNDOJ   ankaŭ dekonektu dividojn neuzatajn dum almenaŭ tiom da tempo\n"
+"  --idle-after SEKUNDOJ   ankaŭ dekonektu dividojn neuzatajn dum almenaŭ "
+"tiom da tempo\n"
 "  --json                 raportu, kio estis farita, kiel unu JSON-objekto\n"
 "\n"
 "Opcioj por --connect-at-login:\n"
 "  --json                 raportu, kio estis provita, kiel unu JSON-objekto\n"
 "\n"
 "Aliaj opcioj:\n"
-"  --new-window           malfermu novan fenestron anstataŭ fokusi jam malfermitan fenestron\n"
+"  --new-window           malfermu novan fenestron anstataŭ fokusi jam "
+"malfermitan fenestron\n"
 "  -h, --help             montru ĉi tiun tekston\n"
 "  --version              presu la version\n"
 
@@ -143,6 +160,33 @@ msgstr "Ne subtenata metodo de aŭtentikigo."
 msgid "{share} is connected."
 msgstr "{share} estas konektita."
 
+msgid "Applications could not be loaded"
+msgstr "Programi ne povis esar chargata"
+
+msgid "Application unavailable"
+msgstr "Programo nedisponebla"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store nedisponebla"
+
+msgid "Open"
+msgstr "Ferar"
+
+msgid "Show in UFlinux Store"
+msgstr "Montrar en UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "La dosieri de la kliptolo ne esas valida texto."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "La kliptolo kontenas nekonocata dosiero-operaco."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Nur lokala dosieri e montita kompartaji povas esar kopiita"
+
+msgid "The file clipboard is too large"
+msgstr "La kliptolo de dosieri esas tro granda"
+
 msgid "Could not read clipboard files."
 msgstr "Ne eblis legi la dosierojn de la kliptolo."
 
@@ -151,6 +195,10 @@ msgstr "Ne eblas komenci legilon."
 
 msgid "Read-only"
 msgstr "Nur legado"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} libera ek {total}"
 
 msgid "Format…"
 msgstr "Formato…"
@@ -180,11 +228,61 @@ msgstr "Rekonektar"
 msgid "Forget"
 msgstr "Forgesu"
 
+msgid "Already up to date"
+msgstr "Ja aktual"
+
+msgid "Replace this folder?"
+msgstr "Substitucar ca dosierujo?"
+
+msgid "Replace this file?"
+msgstr "Substitucar ca dosiero?"
+
+msgid "Replace it with:"
+msgstr "Substitucar per:"
+
+msgid "The one already there:"
+msgstr "La jam existanta:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Aplikar a la {count} restanta konflikti"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Abrogez"
+
+msgid "Skip"
+msgstr "Evitez"
+
+msgid "_Rename"
+msgstr "_Rinomarez"
+
+msgid "_Replace"
+msgstr "_Anstarez"
+
+msgid "Overwrite if _newer"
+msgstr "Surskribez se _plu nova"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Anstataŭigu la dosieron en la dosierujo nur se tiu, kiun vi kopiadas, estas "
 "pli nova."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Foldilo kun {items}"
+
+msgid "A folder"
+msgstr "Dosieruyo"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, modifikita {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{kind} nomizita “{name}” ja existas en {place}."
 
 msgid "Server type"
 msgstr "Tipo de servilo"
@@ -197,10 +295,6 @@ msgstr "Uzu sekuran konekton"
 
 msgid "Remember this password"
 msgstr "Memoru ĉi tiun pasvorton"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Abrogez"
 
 msgid "Connect"
 msgstr "Konektar"
@@ -217,8 +311,52 @@ msgstr "Konektante…"
 msgid "The connection worker stopped. Try again."
 msgstr "La konekta laboristo haltis. Provu denove."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: on ne povas komencar montado"
+
+msgid "Templates is disabled"
+msgstr "La shabloni esas desactivizita"
+
+msgid "The template is no longer available"
+msgstr "La shablono ne plus esas disponebla"
+
+msgid "No free name for this template"
+msgstr "Nula libera nomo por ca shablono"
+
 msgid "Format"
 msgstr "Formato"
+
+msgid "Archive name"
+msgstr "Arkivo-nomo"
+
+msgid "Enter a filename."
+msgstr "Enskripez dosieronomo."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "La komando rar estas necesa por krei RAR-arkivojn."
+
+msgid "An item with this name already exists."
+msgstr "Un elemento kun ca nomo ja existas."
+
+msgid "Compress"
+msgstr "Kompresar"
+
+msgid "Creation cancelled."
+msgstr "Kreado nuligita."
+
+msgid "The selected items must share a folder"
+msgstr "La elektita eri mustas esar en la sama dosierujo"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "{tool} esas bezonata por crear ca arkivo."
+
+msgid "Show in Files"
+msgstr "Montrar en Dokumenti"
+
+msgid "Move to Trash"
+msgstr "Movar a Rubujo"
 
 msgid "Unmount"
 msgstr "Demonto"
@@ -230,11 +368,24 @@ msgstr "Elĵeto"
 msgid "Properties"
 msgstr "Propraji"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volumo"
+
+msgid "DVD Drive"
+msgstr "DVD-uniteso"
+
+msgid "No readable disc"
+msgstr "Nula legebla disko"
+
 msgid "Could not open GNOME Disks."
 msgstr "Ne eblis malfermi GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "La disko ŝanĝiĝis aŭ ne plu estas disponebla."
+
+msgid "Could not unmount the volume."
+msgstr "Ne eblis demonti la volumon."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -245,8 +396,28 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Ĉi tiun diskon ne eblas elĵeti. Demontu ĝiajn volumojn aparte."
 
-msgid "Could not unmount the volume."
-msgstr "Ne eblis demonti la volumon."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: extraktado bezonas dossiero di arkivo."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: nula foldilo aden qua extraktar."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Extraktado di {label} cesis."
+
+msgid "Moving to trash"
+msgstr "Movado a la rubuyo"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: nulo por skribar."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: on ne povas komencar proceseso por skribar ol."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -255,8 +426,127 @@ msgstr "Apertez Per"
 msgid "No application is registered for this file."
 msgstr "Neniu aplikaĵo estas registrita por ĉi tiu dosiero."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Apertar kun {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Ne povas apertar kun {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Sennoma dosieruyo"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: algluado bezonas foldilo sur disko."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: ne esas dossiero sur disko."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: on ne povas kopiar foldilo aden su ipse."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: ja esas en ca foldilo."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: on ne povas movar foldilo aden su ipse."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: ne povas uzesar kom nomo."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: ja aktuala."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: ne algluita."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Algluado di {items} aden {place} nuligita."
+
+msgid "Operation cancelled"
+msgstr "Operaco nuligita"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Ne povis movar aden Trash; la objekto restis loke: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Ne possas startar laboristo por ca operaco."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} cesigita"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} movita aden Trash"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} efacita"
+
 msgid "Nothing to paste."
 msgstr "Nenio por kopi-pastei."
+
+msgid "Multiple folders"
+msgstr "Plura dosierui"
+
+msgid "Missing destination directory"
+msgstr "Mankas la dosierujo di destino"
+
+msgid "Missing temporary file"
+msgstr "Mankas la provizora dosiero"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Movita dossiero konservita en {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: origino e destino esas la sama"
+
+msgid "Could not safely back up the existing file"
+msgstr "Ne sucessis secur-kopiar la existanta dosiero"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "dossiero nomizita {name} ja existas."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: ne esas dossiero sur disko."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: ne esas foldilo sur disko."
+
+msgid "Folder name:"
+msgstr "Dosieruyo-nomo:"
+
+msgid "New Folder"
+msgstr "Nova dosierujo"
+
+msgid "New name:"
+msgstr "Nova nomo:"
+
+msgid "Rename"
+msgstr "Rinomizez"
+
+msgid "Name for the shortcut:"
+msgstr "Nomo por la kurcvoyo:"
+
+msgid "Rename Bookmark"
+msgstr "Rinomar la legosigno"
 
 msgid "A name is needed."
 msgstr "Nomo necesas."
@@ -267,14 +557,65 @@ msgid_plural "{count} items"
 msgstr[0] "{count} artiklo"
 msgstr[1] "{count} artiklos"
 
+msgid "Applications"
+msgstr "Programi"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} bayti libera"
+
+msgid "Move Up"
+msgstr "Movar supren"
+
+msgid "Move Down"
+msgstr "Movar infren"
+
 msgid "Reconnect…"
 msgstr "Rekonekti…"
+
+msgid "Do Not Connect at Login"
+msgstr "Ne Konektar Dum Ensalto"
+
+msgid "Connect at Login"
+msgstr "Konektar Dum Ensalto"
 
 msgid "File name"
 msgstr "Nomo de dosiero"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Malfermar dosieri"
+
+msgid "Select Folder"
+msgstr "Selektar dosieruyo"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Konservar dosieri"
+
+msgid "UFlinux Files"
+msgstr "UFlinux Files"
+
 msgid "_Cancel"
 msgstr "_Nuligi"
+
+msgid "_Open"
+msgstr "_Malfermar"
+
+msgid "_Select"
+msgstr "_Selektar"
+
+msgid "_Save"
+msgstr "_Konservar"
+
+msgid "Back (Alt+Left)"
+msgstr "Retro (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Advcen (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Ŝaltu/Ŝaltu Malferman Panelon (F9)"
 
 msgid "Folder location"
 msgstr "Loko de dosierujo"
@@ -282,8 +623,53 @@ msgstr "Loko de dosierujo"
 msgid "Search this folder"
 msgstr "Serĉi en ĉi tiu dosierujo"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Dosieruyo gepatra (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Serchar (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Kadra vido"
+
+msgid "List View"
+msgstr "Lista vido"
+
+msgid "Sort by Name"
+msgstr "Klasifikar segun nomo"
+
+msgid "Sort by Size"
+msgstr "Klasifikar segun grandeso"
+
+msgid "Sort by Type"
+msgstr "Klasifikar segun tipo"
+
+msgid "Sort by Date"
+msgstr "Klasifikar segun dato"
+
+msgid "Automatic Preview"
+msgstr "Aŭtomata antaŭrigardo"
+
+msgid "Show Hidden Files"
+msgstr "Montrar celita dosieri"
+
+msgid "Refresh"
+msgstr "Rifreshigar"
+
 msgid "View and Sort"
 msgstr "Vidu kaj ordigu"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Nova dosieruyo (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Parenta Dosiero"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Konservar {count} dossiero en la nuna foldilo"
+msgstr[1] "Konservar {count} dossieri en la nuna foldilo"
 
 msgid "File _name"
 msgstr "Nomo de dosiero _name"
@@ -306,11 +692,20 @@ msgstr "Krear"
 msgid "Could not create the folder"
 msgstr "Ne povis krei la dosierujon"
 
+msgid "Replace existing file?"
+msgstr "Anstataŋar la existanta dosiero?"
+
+msgid "A file with this name already exists."
+msgstr "Dosiero kun ca nomo ja existas."
+
 msgid "Replace"
 msgstr "Anstataŭigi"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Enigu absolutan vojon aŭ lokan dosieran URI"
+
+msgid "Open Folder"
+msgstr "Apertar dosieruyo"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Elektu lokan dosierujon aŭ konektitan diskon"
@@ -321,8 +716,63 @@ msgstr "Chargante…"
 msgid "Folder unavailable"
 msgstr "Dosierujo ne disponebla"
 
+msgid "No matching files"
+msgstr "Nula kongruanta dosieri"
+
+msgid "No available items"
+msgstr "Nula disponebla elementi"
+
+msgid "No files here"
+msgstr "Hike esas nula dosieri"
+
+msgid "Bookmark This Folder"
+msgstr "Adjuntar ca dosierujo a la legosigni"
+
+msgid "Remove Bookmark"
+msgstr "Forigar legmarko"
+
+msgid "Extract to Folder"
+msgstr "Extrahar a dosierujo"
+
 msgid "Open in Terminal"
 msgstr "Malfermi en Terminalo"
+
+msgid "Empty Trash…"
+msgstr "Malpleni rubujon…"
+
+msgid "Restore"
+msgstr "Restaurar"
+
+msgid "Open in New Tab"
+msgstr "Malfermar en nova langeto"
+
+msgid "Open in Other Pane"
+msgstr "Malfermar en l'altra pannelo"
+
+msgid "Copy to Other Pane"
+msgstr "Kopiar a l'altra pannelo"
+
+msgid "Move to Other Pane"
+msgstr "Movar a l'altra pannelo"
+
+msgid "More Actions"
+msgstr "Plu agi"
+
+msgid "(empty file)"
+msgstr "(fileo nula)"
+
+msgid "(cannot be shown)"
+msgstr "(ne monstrebla)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Grandeso"
+
+msgid "Date modified"
+msgstr "Dato de modifo"
+
+msgid "Permissions"
+msgstr "Permesoj"
 
 msgid "No visible items"
 msgstr "Neniu videbla eroj"
@@ -330,11 +780,43 @@ msgstr "Neniu videbla eroj"
 msgid "Preview"
 msgstr "Antaŭrigardo"
 
+msgid "Next File"
+msgstr "Sekvanta fileo"
+
+msgid "Previous File"
+msgstr "Antea fileo"
+
+msgid "Open With…"
+msgstr "Apertez Per…"
+
+msgid "Expand Preview"
+msgstr "Expandar la previzion"
+
+msgid "Close Preview"
+msgstr "Klozar la previzion"
+
+msgid "Select a file to preview"
+msgstr "Selektar fileo por previzion"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} dokumento selektita · {size} en dokumenti"
+msgstr[1] "{count} dokumenti selektita · {size} en dokumenti"
+
 msgid "Contents"
 msgstr "Enhavo"
 
 msgid "Reading…"
 msgstr "Legado…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Originala loko: {path}\n"
+"Deletita: {date}"
 
 msgid "Play preview"
 msgstr "Ludu antaŭrigardon"
@@ -342,20 +824,35 @@ msgstr "Ludu antaŭrigardon"
 msgid "This media cannot be played here."
 msgstr "Ĉi tiu medio ne povas esti ludata ĉi tie."
 
+msgid "Size unknown"
+msgstr "Nekonocata grandeso"
+
+msgid "Link Target"
+msgstr "Celo de ligilo"
+
 msgid "Copy Location"
 msgstr "Kopiu lokon"
 
 msgid "Open Parent Folder"
 msgstr "Malfermu gepatra dosierujon"
 
-msgid "Permissions"
-msgstr "Permesoj"
-
 msgid "Nothing could be read"
 msgstr "Nenio povis esti legita"
 
+msgid "The search answer is not one this program can read."
+msgstr "La respondo dil sercho ne esas legebla da ca programo."
+
 msgid "Search files and apps"
 msgstr "Serĉu dosierojn kaj aplikaĵojn"
+
+msgid "Folder and Subfolders"
+msgstr "Dosierujo e subdosierui"
+
+msgid "Home"
+msgstr "Hejmo"
+
+msgid "Everywhere"
+msgstr "Omnaloke"
 
 msgid "Where to look"
 msgstr "Kie serĉi"
@@ -372,8 +869,30 @@ msgstr "Serĉado…"
 msgid "That search is too long to send."
 msgstr "Tiu serĉo estas tro longa por sendi."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Indexizo di {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Indexizo di {what} — {done} ek {total} facita"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Montras {shown} ek {total} koncidenci"
+
 msgid "No matches"
 msgstr "Neniu kongruo"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} artiklo"
+msgstr[1] "{count} artiklos"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Sercho ne esas disponebla: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr "La serĉo ne funkcias. Komencu uflinux-searchd, aŭ eliru kaj reeniru."
@@ -434,6 +953,10 @@ msgstr "Rapido de translokado"
 msgid "Measuring speed…"
 msgstr "Rapido de mezurado…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} de {from} aden {to}"
+
 msgid "100% complete"
 msgstr "100% ckompleta"
 
@@ -472,6 +995,28 @@ msgstr "Pauzita · {written} skribita"
 msgid "{written} so far"
 msgstr "{written} ĝis nun"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "circa {count} sekundi"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} artiklo"
+msgstr[1] "{count} artiklos"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "circa {count} horo"
+msgstr[1] "circa {count} hori"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "circa {count} dio"
+msgstr[1] "circa {count} dii"
+
 msgid "File Operations"
 msgstr "Dosieraj operacioj"
 
@@ -481,14 +1026,70 @@ msgstr "Pauzi ĉion"
 msgid "Cancel All"
 msgstr "Nuligi ĉion"
 
+msgid "In progress"
+msgstr "En faco"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Operaci di dossieri ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "Daurigez omna"
+
 msgid "Show transfer details"
 msgstr "Montri detalojn de transigo"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "{rows} riportita de Trash"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} riportita"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} forigita"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Kontrolar {folder} por nerestaurita dossieri."
 
 msgid "Undoing stopped"
 msgstr "Malfarado haltigita"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "anstatigita {name}, qua olda enhavo esas perdita."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "anstatigita {name}, e on ne povis konservar ol."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Ne povis restaurar {name} ({error}). Origino konservita en {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} ek {shown} elemento elektita"
+msgstr[1] "{count} ek {shown} elementi elektiti"
+
 msgid "Empty folder"
 msgstr "Vida dosiero"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Neniu kongruo. Malplenigu la serĉon por montri ĉiujn erojn."
+
+msgid "Clear Search"
+msgstr "Efacigar la sercho"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Ne eblis ŝargi ĉi tiun lokon. Premu F5 por ripeti."
+
+msgid "Retry"
+msgstr "Riprovar"
 
 msgid "Columns"
 msgstr "Kolumnoj"
@@ -496,14 +1097,19 @@ msgstr "Kolumnoj"
 msgid "Restore Selected"
 msgstr "Restarigi elektitajn"
 
-msgid "Empty Trash…"
-msgstr "Malpleni rubujon…"
-
 msgid "Main Menu"
 msgstr "Chef-menuo"
 
 msgid "Could not start loading this collection."
 msgstr "Ne eblis komenci ŝargi ĉi tiun kolekton."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: on ne povas komencar legilo."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: modifiki hike ne aperos til ca dosierujo esos rikargata."
 
 msgid "Trash is empty"
 msgstr "La rubujo estas vida"
@@ -518,14 +1124,18 @@ msgstr "Nenio ankoraŭ estis markita per stelo"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} ne disponebla"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Ne eblis ŝargi ĉi tiun lokon. Premu F5 por ripeti."
+msgid "Enter Administrator Mode"
+msgstr "Eniru Administran Reĝimon"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Restarigu ĉi tiun objekton el la Rubujo antaŭ ol malfermi ĝin."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Ŝaltu/Ŝaltu Malferman Panelon (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Ne povas apertar {name}: {error}"
+
+msgid "Dismiss"
+msgstr "Fermu"
 
 msgid "Show All Tabs"
 msgstr "Montru Ĉiujn Tabulojn"
@@ -551,8 +1161,11 @@ msgstr "Adreso"
 msgid "Filter names in this folder"
 msgstr "Filtru nomojn en ĉi tiu dosierujo"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Neniu kongruo. Malplenigu la serĉon por montri ĉiujn erojn."
+msgid "New Tab"
+msgstr "Nova tabulo"
+
+msgid "Split View"
+msgstr "Partigita vido"
 
 msgid "Keyboard Shortcuts"
 msgstr "Ŝlosilvortaj mallongigoj de klavaro"
@@ -563,31 +1176,21 @@ msgstr "Annular"
 msgid "Sidebar"
 msgstr "Flanka panelo"
 
-msgid "Automatic Preview"
-msgstr "Aŭtomata antaŭrigardo"
-
-msgid "New Folder"
-msgstr "Nova dosierujo"
-
 msgid "Show hidden files"
 msgstr "Montru kaŝitajn dosierojn"
 
-msgid "Picture previews"
-msgstr "Antaŭrigardoj de bildoj"
+msgid "Show file extensions"
+msgstr "Montrez la extensi di arkivi"
+
+msgid "File previews"
+msgstr "Previdi di arkivi"
 
 msgid "New window"
 msgstr "Nova fenestro"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Grandeso"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Tipo"
-
-msgid "Date modified"
-msgstr "Dato de modifo"
 
 msgid "Reverse order"
 msgstr "Inversa ordo"
@@ -598,8 +1201,9 @@ msgstr "Vidado"
 msgid "Sort By"
 msgstr "Ordigi laŭ"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Ne povas apertar reto-konekto: {error}"
 
 msgid "Drive ejected."
 msgstr "Drivo elĵetita."
@@ -607,32 +1211,24 @@ msgstr "Drivo elĵetita."
 msgid "Drive operation failed."
 msgstr "Operacio de la drivo malsukcesis."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Volumo muntita"
 
 msgid "Volume safe to remove"
 msgstr "Volumo sekura por forigi"
 
-msgid "Could not change the volume mount"
-msgstr ""
-
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Malkonektu la malnoviĝintan komunan dosierujon antaŭ ol rekonekti."
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr ""
-"Ne eblis konservi la preferon pri ensaluto. Provu denove post mallonga "
-"tempo."
+"Ne eblis konservi la preferon pri ensaluto. Provu denove post mallonga tempo."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"Nur lokaj dosieroj kaj muntitaj komunaj dosierujoj povas esti forĵetitaj."
+msgid "Could not create link."
+msgstr "Ne povis krei ligon."
 
-msgid "Could not read the dropped files."
-msgstr "Ne eblis legi la forĵetitajn dosierojn."
+msgid "Restoring from Trash"
+msgstr "Restarigo de Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -641,6 +1237,12 @@ msgstr "Markilo forigita por {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Markita kiel markilo {name}"
+
+msgid "Bookmark renamed"
+msgstr "Legmarko rinomizita"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Ta legosigno ne plus esas en la flanko-panelo"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -654,8 +1256,9 @@ msgstr "Ĉi tiuj eroj ne povas esti reakiritaj el Rubo."
 msgid "Delete Permanently"
 msgstr "Forigi permanente"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "La komando rar estas necesa por krei RAR-arkivojn."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Ne povis kopiar dossieri: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Ĉi tiu dosierujo ne estas disponebla."
@@ -666,71 +1269,11 @@ msgstr "Ne eblis malfermi Terminalon."
 msgid "Send via Bluetooth…"
 msgstr "Sendi per Bluetooth…"
 
+msgid "New Document"
+msgstr "Nova dokumento"
+
 msgid "Parent folders"
 msgstr "Patro-dosierujoj"
-
-msgid "Dismiss"
-msgstr "Fermu"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "Nova tabulo (Ctrl+T)"
-
-msgid "File Manager"
-msgstr "Dosiermanaĝero"
-
-msgid "Browse files, archives and network shares"
-msgstr "Esploru dosierojn, arkivojn kaj retnajn komunajn dosierujojn"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "dosierujo;manaĝero;esplori;disko;dokumento;arkivo;"
-
-msgid "New Window"
-msgstr "Nova fenestro"
-
-msgid "My Computer"
-msgstr "Mia Komputilo"
-
-msgid "Connect to a network share"
-msgstr "Konektiĝi al retna komuna dosierujo"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr ""
-"Enigu vian lokan kontpasvorton por konektiĝi al la retna komuna dosierujo."
-
-msgid "Disconnect a managed network share"
-msgstr "Malkonekti administritan retnan komunan dosierujon"
-
-msgid "Disconnect a managed network share."
-msgstr "Malkonektu administrata reto-divido."
-
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
-
-msgid "Safely unmount a local volume"
-msgstr "Sekure demontu lokan volumenon"
-
-msgid "Safely unmount a local volume."
-msgstr "Sekure demontu lokan volumenon."
-
-
-msgid "Rename"
-msgstr "Rinomizez"
-
-msgid "Save"
-msgstr "Savar"
-
-msgid "Enter Administrator Mode"
-msgstr "Eniru Administran Reĝimon"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Volumo"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Aŭtentikigu por administri protektitajn dosierojn en ĉi tiu tabulo."
 
 msgid "Administrator Mode"
 msgstr "Reĝimo de administranto"
@@ -747,9 +1290,6 @@ msgstr "La aŭtentikigo de administranto estis nuligita aŭ malsukcesis."
 msgid "Absolute path"
 msgstr "Absoluta vojo"
 
-msgid "Parent Folder"
-msgstr "Parenta Dosiero"
-
 msgid "Reload"
 msgstr "Reŝargi"
 
@@ -761,6 +1301,9 @@ msgstr "Kopii al…"
 
 msgid "Move To…"
 msgstr "Movi al…"
+
+msgid "Save"
+msgstr "Savar"
 
 msgid "Save or cancel the current edit first."
 msgstr "Unue konservu aŭ nuligu la nunan redaktadon."
@@ -790,24 +1333,51 @@ msgstr "Enigu la plenan vojon de destino, inkluzive de la nova nomo."
 msgid "Invalid name or path"
 msgstr "Nevalida nomo aŭ vojo"
 
-msgid "Paired tab"
-msgstr "Paria tabulo"
+msgid "This folder is read-only."
+msgstr "Ca dosiero esas nur-legala."
 
+msgid "Open Desktop in Files"
+msgstr "Malfermar Laborpordo en Dokumenti"
 
-msgid "New Shortcut…"
-msgstr "Nova Shortcut…"
+msgid "Change Wallpaper"
+msgstr "Chanjar Fono"
 
-msgid "Destination folder"
-msgstr "Cesto de cello"
+msgid "Display Settings"
+msgstr "Monitora Konfiguri"
 
-msgid "Link Target"
-msgstr "Celo de ligilo"
+msgid "Delete"
+msgstr "Efacar"
+
+msgid "Copy"
+msgstr "Kopiar"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+"Nur lokaj dosieroj kaj muntitaj komunaj dosierujoj povas esti forĵetitaj."
+
+msgid "Could not read the dropped files."
+msgstr "Ne eblis legi la forĵetitajn dosierojn."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Dosiero ne povas esar faligita en su."
+
+msgid "The link target is unavailable or invalid."
+msgstr "La celo de ligilo ne estas disponebla aŭ estas nula."
 
 msgid "New Shortcut"
 msgstr "Nova Ŝparvojo"
 
-msgid "Create Symbolic Link"
-msgstr "Kreu Simbola Ligilo"
+msgid "File, folder or web address"
+msgstr "Dosiero, dosierujo aŭ retpoŝto"
+
+msgid "Destination folder"
+msgstr "Cesto de cello"
+
+msgid "The Desktop folder is unavailable."
+msgstr "La dosiero Desktop ne estas disponebla."
+
+msgid "New Shortcut…"
+msgstr "Nova Shortcut…"
 
 msgid "Paste as Link"
 msgstr "Kolekti kiel ligilo"
@@ -815,26 +1385,44 @@ msgstr "Kolekti kiel ligilo"
 msgid "Open Target Location"
 msgstr "Malfermu Loko de Celo"
 
-msgid "Could not create link."
-msgstr "Ne povis krei ligon."
-
-msgid "The Desktop folder is unavailable."
-msgstr "La dosiero Desktop ne estas disponebla."
-
-msgid "File, folder or web address"
-msgstr "Dosiero, dosierujo aŭ retpoŝto"
+msgid "Create Symbolic Link"
+msgstr "Kreu Simbola Ligilo"
 
 msgid "Create Desktop Shortcut"
 msgstr "Kreu rapidklavon por skribotablo"
 
-msgid "The link target is unavailable or invalid."
-msgstr "La celo de ligilo ne estas disponebla aŭ estas nula."
+msgid "New Tab (Ctrl+T)"
+msgstr "Nova tabulo (Ctrl+T)"
 
-msgid "Show file extensions"
-msgstr "Montrez la extensi di arkivi"
+msgid "Paired tab"
+msgstr "Paria tabulo"
 
-msgid "File previews"
-msgstr "Previdi di arkivi"
+msgid "Tabs and panes"
+msgstr "Tabuli e panneli"
+
+msgid "Next tab"
+msgstr "Sequanta tabulo"
+
+msgid "Previous tab"
+msgstr "Precedanta tabulo"
+
+msgid "Grid"
+msgstr "Krado"
+
+msgid "List"
+msgstr "Listo"
+
+msgid "Restore Closed Tab"
+msgstr "Restaurar la klozita langeto"
+
+msgid "Move Tab to New Window"
+msgstr "Movar la langeto a nova fenestro"
+
+msgid "Close Other Tabs"
+msgstr "Klozar la altra tabuli"
+
+msgid "Close Tab"
+msgstr "Klozar tabulo"
 
 msgid "Icon size"
 msgstr "Grandeso di ikoni"
@@ -848,79 +1436,42 @@ msgstr "Grandigar"
 msgid "Reset zoom"
 msgstr "Restaurar la grandeso"
 
-msgid "Open"
-msgstr "Ferar"
+msgid "File Manager"
+msgstr "Dosiermanaĝero"
 
-msgid "Open With…"
-msgstr "Apertez Per…"
+msgid "Browse files, archives and network shares"
+msgstr "Esploru dosierojn, arkivojn kaj retnajn komunajn dosierujojn"
 
-msgid "(empty file)"
-msgstr "(fileo nula)"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "dosierujo;manaĝero;esplori;disko;dokumento;arkivo;"
 
-msgid "(cannot be shown)"
-msgstr "(ne monstrebla)"
+msgid "New Window"
+msgstr "Nova fenestro"
 
-msgid "Next File"
-msgstr "Sekvanta fileo"
+msgid "My Computer"
+msgstr "Mia Komputilo"
 
-msgid "Previous File"
-msgstr "Antea fileo"
+msgid "Connect to a network share"
+msgstr "Konektiĝi al retna komuna dosierujo"
 
-msgid "Expand Preview"
-msgstr "Expandar la previzion"
-
-msgid "Close Preview"
-msgstr "Klozar la previzion"
-
-msgid "Select a file to preview"
-msgstr "Selektar fileo por previzion"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} dokumento selektita · {size} en dokumenti"
-msgstr[1] "{count} dokumenti selektita · {size} en dokumenti"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
+msgid "Enter your local account password to connect to the network share."
 msgstr ""
-"Originala loko: {path}\n"
-"Deletita: {date}"
+"Enigu vian lokan kontpasvorton por konektiĝi al la retna komuna dosierujo."
 
-msgid "Applications could not be loaded"
-msgstr "Programi ne povis esar chargata"
+msgid "Disconnect a managed network share"
+msgstr "Malkonekti administritan retnan komunan dosierujon"
 
-msgid "Applications"
-msgstr "Programi"
+msgid "Disconnect a managed network share."
+msgstr "Malkonektu administrata reto-divido."
 
-msgid "Application unavailable"
-msgstr "Programo nedisponebla"
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Aŭtentikigu por administri protektitajn dosierojn en ĉi tiu tabulo."
 
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store nedisponebla"
+msgid "Safely unmount a local volume"
+msgstr "Sekure demontu lokan volumenon"
 
-msgid "Show in UFlinux Store"
-msgstr "Montrar en UFlinux Store"
+msgid "Safely unmount a local volume."
+msgstr "Sekure demontu lokan volumenon."
 
-msgid "Show in Files"
-msgstr "Montrar en Dokumenti"
-
-msgid "Move to Trash"
-msgstr "Movar a Rubujo"
-
-msgid "This folder is read-only."
-msgstr "Ca dosiero esas nur-legala."
-
-msgid "Open Desktop in Files"
-msgstr "Malfermar Laborpordo en Dokumenti"
-
-msgid "Change Wallpaper"
-msgstr "Chanjar Fono"
-
-msgid "Display Settings"
-msgstr "Monitora Konfiguri"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Dosiero ne povas esar faligita en su."
+#~ msgid "Picture previews"
+#~ msgstr "Antaŭrigardoj de bildoj"

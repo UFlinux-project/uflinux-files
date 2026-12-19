@@ -129,18 +129,21 @@ impl Indicator {
         }
         let status = if jobs.iter().all(|j| j.brake.holding() && !j.brake.pulled()) {
             self.stack.set_visible_child_name("paused");
-            "Paused".into()
+            crate::tr(crate::ui::window::mark("Paused")).to_string()
         } else if let Some(value) = aggregate(jobs) {
             self.stack.set_visible_child_name("pie");
             if (self.value.replace(value) - value).abs() > f64::EPSILON {
                 self.pie.queue_draw()
             }
-            format!("{}% complete", (value * 100.) as u32)
+            crate::tr(crate::ui::window::mark("{percent}% complete"))
+                .replace("{percent}", &((value * 100.) as u32).to_string())
         } else {
             self.stack.set_visible_child_name("busy");
-            "In progress".into()
+            crate::tr(crate::ui::window::mark("In progress")).to_string()
         };
-        let label = format!("File operations ({}) · {status}", jobs.len());
+        let label = crate::tr("File operations ({count}) · {status}")
+            .replace("{count}", &jobs.len().to_string())
+            .replace("{status}", &status);
         self.button.set_tooltip_text(Some(&label));
         self.button
             .update_property(&[gtk::accessible::Property::Label(&label)]);
@@ -149,11 +152,11 @@ impl Indicator {
         }
         self.group.set_visible(jobs.len() > 1);
         self.pause_all
-            .set_label(if jobs.iter().all(|j| j.brake.holding()) {
-                "Resume All"
+            .set_label(&crate::tr(if jobs.iter().all(|j| j.brake.holding()) {
+                super::super::window::mark("Resume All")
             } else {
-                "Pause All"
-            });
+                super::super::window::mark("Pause All")
+            }));
         let mut rows = self.rows.borrow_mut();
         rows.retain(|id, row| {
             if jobs.iter().any(|j| j.id == *id) {

@@ -158,13 +158,16 @@ fn layout(conflict: &Conflict, answer: &Rc<Cell<Option<Choose>>>) -> Form {
     // directory needs to be told that is what it is.
     let folder = existing_is_folder(conflict);
     let window = gtk::Window::builder()
-        .title(if conflict.identical {
-            "Already up to date"
-        } else if folder {
-            "Replace this folder?"
-        } else {
-            "Replace this file?"
-        })
+        .title(
+            crate::tr(if conflict.identical {
+                super::window::mark("Already up to date")
+            } else if folder {
+                super::window::mark("Replace this folder?")
+            } else {
+                super::window::mark("Replace this file?")
+            })
+            .as_str(),
+        )
         .modal(true)
         .resizable(false)
         .build();
@@ -175,11 +178,16 @@ fn layout(conflict: &Conflict, answer: &Rc<Cell<Option<Choose>>>) -> Form {
     heading.set_xalign(0.0);
     heading.set_max_width_chars(52);
 
-    let incoming = compare("Replace it with:", &describe(&conflict.incoming));
-    let existing = conflict
-        .existing
-        .as_ref()
-        .map(|side| compare("The one already there:", &describe(side)));
+    let incoming = compare(
+        &crate::tr(super::window::mark("Replace it with:")),
+        &describe(&conflict.incoming),
+    );
+    let existing = conflict.existing.as_ref().map(|side| {
+        compare(
+            &crate::tr(super::window::mark("The one already there:")),
+            &describe(side),
+        )
+    });
 
     let grid = gtk::Grid::new();
     grid.set_row_spacing(4);
@@ -200,10 +208,10 @@ fn layout(conflict: &Conflict, answer: &Rc<Cell<Option<Choose>>>) -> Form {
     // change the answer is noise, and one that is hidden but still consulted is a
     // bug waiting for a widget name to be typed.
     let every = (conflict.more > 0).then(|| {
-        let every = gtk::CheckButton::with_label(&format!(
-            "Apply to the {} remaining collisions",
-            conflict.more
-        ));
+        let every = gtk::CheckButton::with_label(
+            &crate::tr("Apply to the {count} remaining collisions")
+                .replace("{count}", &conflict.more.to_string()),
+        );
         every.set_widget_name("ufm-conflict-all");
         every.set_margin_start(18);
         every.set_margin_end(18);
@@ -211,18 +219,21 @@ fn layout(conflict: &Conflict, answer: &Rc<Cell<Option<Choose>>>) -> Form {
         every
     });
 
-    let cancel = button("Cancel", "ufm-conflict-cancel");
-    let skip = button("Skip", "ufm-conflict-skip");
-    let rename = button("_Rename", "ufm-conflict-rename");
-    let replace = button("_Replace", "ufm-conflict-replace");
+    let cancel = button(super::window::mark("Cancel"), "ufm-conflict-cancel");
+    let skip = button(super::window::mark("Skip"), "ufm-conflict-skip");
+    let rename = button(super::window::mark("_Rename"), "ufm-conflict-rename");
+    let replace = button(super::window::mark("_Replace"), "ufm-conflict-replace");
     // Offered only where it is true: a button that says "if newer" about a file that
     // is not newer is an invitation to a no-op, and one about an older incoming file
     // would be a lie about what pressing it does.
     let newer = conflict.newer.then(|| {
-        let newer = button("Overwrite if _newer", "ufm-conflict-newer");
-        newer.set_tooltip_text(Some(
-            &crate::tr("Replace the file in the folder only if the one you are copying is newer."),
-        ));
+        let newer = button(
+            super::window::mark("Overwrite if _newer"),
+            "ufm-conflict-newer",
+        );
+        newer.set_tooltip_text(Some(&crate::tr(
+            "Replace the file in the folder only if the one you are copying is newer.",
+        )));
         newer
     });
     if conflict.identical {
@@ -359,7 +370,7 @@ fn compare(label: &str, value: &str) -> (gtk::Label, gtk::Label) {
 
 #[must_use]
 fn button(label: &str, name: &str) -> gtk::Button {
-    let button = gtk::Button::with_mnemonic(label);
+    let button = gtk::Button::with_mnemonic(&crate::tr(label));
     button.set_widget_name(name);
     button
 }
@@ -370,15 +381,17 @@ fn button(label: &str, name: &str) -> gtk::Button {
 fn describe(side: &Side) -> String {
     let what = if side.folder {
         if side.size > 0 {
-            format!("A folder of {}", format_items(side.size))
+            crate::tr("A folder of {items}").replace("{items}", &format_items(side.size))
         } else {
-            "A folder".to_string()
+            crate::tr(super::window::mark("A folder")).to_string()
         }
     } else {
         human_size(side.size)
     };
     match side.modified {
-        Some(when) => format!("{what}, modified {}", format_modified(when)),
+        Some(when) => crate::tr("{what}, modified {when}")
+            .replace("{what}", &what)
+            .replace("{when}", &format_modified(when)),
         None => what,
     }
 }
@@ -399,12 +412,10 @@ fn headline(conflict: &Conflict, folder: bool) -> String {
             conflict.into.display()
         )
     } else {
-        format!(
-            "A {} named \u{201c}{}\u{201d} is already in {}.",
-            if folder { "folder" } else { "file" },
-            conflict.name,
-            conflict.into.display()
-        )
+        crate::tr("A {kind} named \u{201c}{name}\u{201d} is already in {place}.")
+            .replace("{kind}", &crate::tr(if folder { "folder" } else { "file" }))
+            .replace("{name}", &conflict.name)
+            .replace("{place}", &conflict.into.display().to_string())
     }
 }
 

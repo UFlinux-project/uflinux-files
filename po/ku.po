@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after hejmareyeke çirkeyan dixwaze"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} ne hejmar e"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "vebijarka nenas {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,28 @@ msgstr ""
 "uflinux-files — pelan, arşîvan û parvekirinên torê bigerin\n"
 "\n"
 "Bikaranîn:\n"
-"  uflinux-files [PATH|URL ...]          paceyekê vekin, ji bo her cihê yek tab\n"
-"  uflinux-files --sweep-mounts          girêdanên mirî û pelên mayî paqij bikin\n"
-"  uflinux-files --connect-at-login      parvekirinên ku di dema têketinê de bi \"connect\" hatine nîşankirin girêdin\n"
-"  uflinux-files --desktop-icons         maseya xebatê xêz bike, heke tu shell wê nexêze\n"
+"  uflinux-files [PATH|URL ...]          paceyekê vekin, ji bo her cihê yek "
+"tab\n"
+"  uflinux-files --sweep-mounts          girêdanên mirî û pelên mayî paqij "
+"bikin\n"
+"  uflinux-files --connect-at-login      parvekirinên ku di dema têketinê de "
+"bi \"connect\" hatine nîşankirin girêdin\n"
+"  uflinux-files --desktop-icons         maseya xebatê xêz bike, heke tu "
+"shell wê nexêze\n"
 "  uflinux-files --version\n"
 "\n"
 "Vebijarkên --sweep-mounts:\n"
-"  --idle-after SECONDS   her wiha parvekirinên ku bi kêmanî ji vê dirêjahiyê ve nehatine bikaranîn veqetîne\n"
+"  --idle-after SECONDS   her wiha parvekirinên ku bi kêmanî ji vê dirêjahiyê "
+"ve nehatine bikaranîn veqetîne\n"
 "  --json                 tiştê ku hat kirin wek yek objeya JSON ragihîne\n"
 "\n"
 "Vebijarkên --connect-at-login:\n"
-"  --json                 tiştê ku hate hewldan wekî yek objeya JSON ragihîne\n"
+"  --json                 tiştê ku hate hewldan wekî yek objeya JSON "
+"ragihîne\n"
 "\n"
 "Vebijarkên din:\n"
-"  --new-window           pencereyeke nû vekire li şûna ku balê bide pencereyeke vekirî\n"
+"  --new-window           pencereyeke nû vekire li şûna ku balê bide "
+"pencereyeke vekirî\n"
 "  -h, --help             vê nivîsê nîşan bide\n"
 "  --version              guhertoyê çap bike\n"
 
@@ -65,8 +83,8 @@ msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
-"Ajenta pejirandina maseyê berdest nîne. Piştrast bike ku UFlinux Mase dimeşe"
-" û dîsa biceribîne."
+"Ajenta pejirandina maseyê berdest nîne. Piştrast bike ku UFlinux Mase dimeşe "
+"û dîsa biceribîne."
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
@@ -146,6 +164,34 @@ msgstr "Rêbaza piştrastkirina nasnameyê tê piştgirîkirin nîne."
 msgid "{share} is connected."
 msgstr "{share} girêdayî ye."
 
+msgid "Applications could not be loaded"
+msgstr "Sepan nekarîn bên barkirin"
+
+msgid "Application unavailable"
+msgstr "Sepan berdest nîne"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store berdest nîne"
+
+msgid "Open"
+msgstr "Vekir"
+
+msgid "Show in UFlinux Store"
+msgstr "Di UFlinux Store de nîşan bide"
+
+msgid "The file clipboard is not valid text."
+msgstr "Pelên clipboardê ne nivîsa derbasdar in."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Di clipboardê de tevgereke pelan a nenas heye."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr ""
+"Tenê pelên herêmî û parvekirinên hatine girêdan dikarin werin bicihkirin"
+
+msgid "The file clipboard is too large"
+msgstr "Clipboarda pelan pir mezin e"
+
 msgid "Could not read clipboard files."
 msgstr "Nekarî pelên clipboardê bixwîne."
 
@@ -154,6 +200,10 @@ msgstr "Nikare xwendevanekê dest pê bike."
 
 msgid "Read-only"
 msgstr "Tenê tê xwendin"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "ji {total} re {free} vala"
 
 msgid "Format…"
 msgstr "Format…"
@@ -183,11 +233,61 @@ msgstr "Ji nû ve girêde"
 msgid "Forget"
 msgstr "Ji bîr bike"
 
+msgid "Already up to date"
+msgstr "Jixwe nû ye"
+
+msgid "Replace this folder?"
+msgstr "Vê peldankê biguherîne?"
+
+msgid "Replace this file?"
+msgstr "Vê pelê biguherîne?"
+
+msgid "Replace it with:"
+msgstr "Bi vê biguherîne:"
+
+msgid "The one already there:"
+msgstr "Ya berê li wir:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Li ser {count} lihevnekirinên mayî bicîh bike"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Betal"
+
+msgid "Skip"
+msgstr "تێپەڕاندن"
+
+msgid "_Rename"
+msgstr "_گۆڕینی ناو"
+
+# Matched against installed GNOME translation catalogs.
+msgid "_Replace"
+msgstr "_لەشوێندانان"
+
+msgid "Overwrite if _newer"
+msgstr "_بەسەردا نووسین ئەگەر نوێتر بوو"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
-"Pelê di peldankan de tenê wê demê biguherîne ku ya ku tu kopî dikî nûjtir "
-"be."
+"Pelê di peldankan de tenê wê demê biguherîne ku ya ku tu kopî dikî nûjtir be."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Peldankek bi {items}"
+
+msgid "A folder"
+msgstr "Peldanke"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, {when} hatiye guhertin"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{kind} bi navê “{name}” jixwe di {place} de heye."
 
 msgid "Server type"
 msgstr "Cureyê serverê"
@@ -201,10 +301,6 @@ msgstr "Girêdaneke ewle bikar bîne"
 # Matched against installed GNOME translation catalogs.
 msgid "Remember this password"
 msgstr "Şîfreyê bi bîr bîne"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Betal"
 
 msgid "Connect"
 msgstr "Girêde"
@@ -222,8 +318,53 @@ msgstr "Girêdan…"
 msgid "The connection worker stopped. Try again."
 msgstr "Karkera girêdanê rawestiya. Dîsa biceribîne."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: nikare girêdanê dest pê bike"
+
+msgid "Templates is disabled"
+msgstr "Şablon hatine vemirandin"
+
+msgid "The template is no longer available"
+msgstr "Şablon êdî tune ye"
+
+msgid "No free name for this template"
+msgstr "Ji bo vê şablonê naveke vala tune ye"
+
 msgid "Format"
 msgstr "Format"
+
+msgid "Archive name"
+msgstr "Navê arşîvê"
+
+msgid "Enter a filename."
+msgstr "Navê pelê binivîse."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Fermana rar pêwîst e ji bo afirandina arşîvên RAR."
+
+msgid "An item with this name already exists."
+msgstr "Bi vî navî babetek jixwe heye."
+
+msgid "Compress"
+msgstr "Biçiqisîne"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "Afirandin hate betal kirin."
+
+msgid "The selected items must share a folder"
+msgstr "Divê hêmanên hilbijartî di peldankekê de bin"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Ji bo afirandina vê arşîvê {tool} pêwîst e."
+
+msgid "Show in Files"
+msgstr "Di Pelan de nîşan bide"
+
+msgid "Move to Trash"
+msgstr "Bireve ber bi Qutîya Zîbê"
 
 msgid "Unmount"
 msgstr "Jêbirîne"
@@ -235,11 +376,24 @@ msgstr "Bavêje"
 msgid "Properties"
 msgstr "Taybetî"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Qebare"
+
+msgid "DVD Drive"
+msgstr "Ajokera DVD"
+
+msgid "No readable disc"
+msgstr "Dîseke ku tê xwendin tune ye"
+
 msgid "Could not open GNOME Disks."
 msgstr "Nekarî GNOME Disks vekim."
 
 msgid "The drive changed or is no longer available."
 msgstr "Dîsk guheriye an êdî berdest nîne."
+
+msgid "Could not unmount the volume."
+msgstr "Nekarî volûmê ji dîskê derxim."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -250,8 +404,28 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Ev dîsk nayê derxistin. Volûmên wê bi cuda ji dîskê derxin."
 
-msgid "Could not unmount the volume."
-msgstr "Nekarî volûmê ji dîskê derxim."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: ji bo derxistinê dosya arşîvê pêwîst e."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: peldanka ku tê de were derxistin tune ye."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Derxistina {label} sekinî."
+
+msgid "Moving to trash"
+msgstr "Tê birin ber bi qutîya zîbê"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: tiştek ji bo nivîsandinê tune ye."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: nikare karê nivîsandinê dest pê bike."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -260,8 +434,127 @@ msgstr "Veke bi"
 msgid "No application is registered for this file."
 msgstr "Ji bo vê pelê tu sepan nehatiye tomarkirin."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Bi {name} veke"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Bi {name} re nayê vekirin: {error}"
+
+msgid "Untitled folder"
+msgstr "Peldanka bênav"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: ji bo yapixandinê peldankeke li ser dîskê pêwîst e."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: li ser dîskê ne dosya ye."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: nikare peldankê bixe nav xwe."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: jixwe di vê peldankê de ye."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: nikare peldankê biveje nav xwe."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: nikare wek nav were bikaranîn."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: jixwe nû ye."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: nehatiye yapixandin."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Yapixandina {items} bo {place} hate betalkirin."
+
+msgid "Operation cancelled"
+msgstr "Xebat hate betal kirin"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Neşe bibe Trash; item li cihê xwe ma: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Ji bo vê xebatê nikare kardestek were destpêkirin."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} sekinî"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} hate veguhestin sindoka zibilê"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} hate jêbirin"
+
 msgid "Nothing to paste."
 msgstr "Tiştek tune ku were lêkirin."
+
+msgid "Multiple folders"
+msgstr "Gelek peldank"
+
+msgid "Missing destination directory"
+msgstr "Peldanka armancê kêm e"
+
+msgid "Missing temporary file"
+msgstr "Pelê demkî kêm e"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Dosya veguhestin li {place} hate tomarkirin"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: çavkanî û armanc heman in"
+
+msgid "Could not safely back up the existing file"
+msgstr "Ji pelê heyî nikare kopîya ewle were çêkirin"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "dosyeke bi navê {name} jixwe heye."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: li ser dîskê ne dosya ye."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: li ser dîskê ne peldank e."
+
+msgid "Folder name:"
+msgstr "Navê peldankê:"
+
+msgid "New Folder"
+msgstr "Peldanka nû"
+
+msgid "New name:"
+msgstr "Navê nû:"
+
+msgid "Rename"
+msgstr "Navê biguherîne"
+
+msgid "Name for the shortcut:"
+msgstr "Navê ji bo kurtirahtî:"
+
+msgid "Rename Bookmark"
+msgstr "Navê nîşankerê biguherîne"
 
 msgid "A name is needed."
 msgstr "Pêdivî bi navê heye."
@@ -272,15 +565,66 @@ msgid_plural "{count} items"
 msgstr[0] "{count} tişt"
 msgstr[1] "{count} tişt"
 
+msgid "Applications"
+msgstr "Sepan"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} bayt vala ne"
+
+msgid "Move Up"
+msgstr "Jor bike"
+
+msgid "Move Down"
+msgstr "Jêr bike"
+
 msgid "Reconnect…"
 msgstr "Dîsa girêde…"
+
+msgid "Do Not Connect at Login"
+msgstr "لە کاتی چوونەژوورەوە پەیوەندی مەکە"
+
+msgid "Connect at Login"
+msgstr "پەیوەندی لە کاتی چوونەژوورەوە"
 
 msgid "File name"
 msgstr "Navê pelê"
 
 # Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Pelan Veke"
+
+msgid "Select Folder"
+msgstr "Peldankê Hilbijêre"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Pelan Tomar Bike"
+
+msgid "UFlinux Files"
+msgstr "Pelên UFlinux"
+
+# Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Betal"
+
+msgid "_Open"
+msgstr "_Veke"
+
+msgid "_Select"
+msgstr "_Hilbijêre"
+
+msgid "_Save"
+msgstr "_Tomar Bike"
+
+msgid "Back (Alt+Left)"
+msgstr "Paş (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Pêş (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Panela Aliyê biguherîne (F9)"
 
 msgid "Folder location"
 msgstr "Cihê peldankê"
@@ -288,8 +632,53 @@ msgstr "Cihê peldankê"
 msgid "Search this folder"
 msgstr "Di vê peldankê de bigere"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Peldanka Jor (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Lêgerîn (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Dîmena Torê"
+
+msgid "List View"
+msgstr "Dîmena Lîsteyê"
+
+msgid "Sort by Name"
+msgstr "Li gorî Navê Rêz Bike"
+
+msgid "Sort by Size"
+msgstr "Li gorî Mezinahiyê Rêz Bike"
+
+msgid "Sort by Type"
+msgstr "Li gorî Cureyê Rêz Bike"
+
+msgid "Sort by Date"
+msgstr "Li gorî Dîrokê Rêz Bike"
+
+msgid "Automatic Preview"
+msgstr "Pêşdîtina otomatîk"
+
+msgid "Show Hidden Files"
+msgstr "Pelên Veşartî Nîşan Bide"
+
+msgid "Refresh"
+msgstr "Nûve Bike"
+
 msgid "View and Sort"
 msgstr "Dîtin û Rêzkirin"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Peldanka Nû (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Pelgeya Bav"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "{count} dosyeyê di peldanka heyî de tomar bike"
+msgstr[1] "{count} dosyeyê di peldanka heyî de tomar bike"
 
 msgid "File _name"
 msgstr "_Navê pelê"
@@ -312,12 +701,21 @@ msgstr "Çêbike"
 msgid "Could not create the folder"
 msgstr "Nekarî peldankan biafirîne"
 
+msgid "Replace existing file?"
+msgstr "Pela heyî biguherîn?"
+
+msgid "A file with this name already exists."
+msgstr "Bi vî navî pelek jixwe heye."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "Guherandin"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Rêyeke mutleq an URIyeke pelê ya herêmî binivîse"
+
+msgid "Open Folder"
+msgstr "Peldankê veke"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Peldankeke herêmî an dîskeke girêdayî hilbijêre"
@@ -328,8 +726,64 @@ msgstr "Bar dikin…"
 msgid "Folder unavailable"
 msgstr "Peldank berdest nîne"
 
+msgid "No matching files"
+msgstr "Tu pelê lihevhatî tune ne"
+
+msgid "No available items"
+msgstr "Tu babeta heyî tune ye"
+
+msgid "No files here"
+msgstr "Li vir pel tune ne"
+
+msgid "Bookmark This Folder"
+msgstr "Vê peldankê wek nîşanker tomar bike"
+
+msgid "Remove Bookmark"
+msgstr "Nîşanê rake"
+
+msgid "Extract to Folder"
+msgstr "Veke peldankekê"
+
 msgid "Open in Terminal"
 msgstr "Di Terminalê de vekire"
+
+msgid "Empty Trash…"
+msgstr "Çopê vala bike…"
+
+msgid "Restore"
+msgstr "Vegerîne"
+
+msgid "Open in New Tab"
+msgstr "Di Hilpekî Nû de Veke"
+
+msgid "Open in Other Pane"
+msgstr "Di Beşa Din de Veke"
+
+msgid "Copy to Other Pane"
+msgstr "Bo beşa din kopî bike"
+
+msgid "Move to Other Pane"
+msgstr "Bireve beşa din"
+
+msgid "More Actions"
+msgstr "Çalakiyên Zêdetir"
+
+msgid "(empty file)"
+msgstr "(pelê vala)"
+
+msgid "(cannot be shown)"
+msgstr "(nîşan nayê)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Mezinahî"
+
+msgid "Date modified"
+msgstr "Dîroka guhertinê"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Destûr"
 
 msgid "No visible items"
 msgstr "Ti hêmanên xuya tune"
@@ -338,11 +792,43 @@ msgstr "Ti hêmanên xuya tune"
 msgid "Preview"
 msgstr "Pêşdîtin"
 
+msgid "Next File"
+msgstr "Pela Pêş"
+
+msgid "Previous File"
+msgstr "Pela Berê"
+
+msgid "Open With…"
+msgstr "Veke bi…"
+
+msgid "Expand Preview"
+msgstr "Pêşdîtinê Fireh Bike"
+
+msgid "Close Preview"
+msgstr "Pêşdîtinê Bigire"
+
+msgid "Select a file to preview"
+msgstr "Ji bo pêşdîtinê pelê hilbijêre"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} pel hilbijartî · {size} di pelan de"
+msgstr[1] "{count} pel hilbijartî · {size} di pelan de"
+
 msgid "Contents"
 msgstr "Naverok"
 
 msgid "Reading…"
 msgstr "Dixwîne…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Cihê orjînal: {path}\n"
+"Jêkirî: {date}"
 
 msgid "Play preview"
 msgstr "Pêşdîtina lîstinê"
@@ -350,21 +836,35 @@ msgstr "Pêşdîtina lîstinê"
 msgid "This media cannot be played here."
 msgstr "Ev medya li vir nayê lîstin."
 
+msgid "Size unknown"
+msgstr "Mezinahî nayê zanîn"
+
+msgid "Link Target"
+msgstr "Armancê Girêdanê"
+
 msgid "Copy Location"
 msgstr "Cih kopî bike"
 
 msgid "Open Parent Folder"
 msgstr "Peldanka bavê vekire"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Destûr"
-
 msgid "Nothing could be read"
 msgstr "Tiştek nehat xwendin"
 
+msgid "The search answer is not one this program can read."
+msgstr "Ev bername nikare bersiva vê lêgerînê bixwîne."
+
 msgid "Search files and apps"
 msgstr "Pel û sepanan bigere"
+
+msgid "Folder and Subfolders"
+msgstr "Peldank û Binpeldank"
+
+msgid "Home"
+msgstr "Mal"
+
+msgid "Everywhere"
+msgstr "Her der"
 
 msgid "Where to look"
 msgstr "Li ku were gerandin"
@@ -381,13 +881,35 @@ msgstr "Lêgerîn tê kirin…"
 msgid "That search is too long to send."
 msgstr "Ew lêgerîn ji bo şandinê pir dirêj e."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "{what} tê nîşankirin — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "{what} tê nîşankirin — {done} ji {total} qediya"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "{shown} ji {total} encam tên nîşandan"
+
 msgid "No matches"
 msgstr "Ti lihevhatinan tune"
 
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} tişt"
+msgstr[1] "{count} tişt"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Lêgerîn ne berdest e: {reason}"
+
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
-"Lêgerîn nayê meşandin. Destpêre uflinux-searchd, an jî derkeve û dîsa bikeve"
-" hesabê xwe."
+"Lêgerîn nayê meşandin. Destpêre uflinux-searchd, an jî derkeve û dîsa bikeve "
+"hesabê xwe."
 
 msgid "Search took too long to answer. Try again."
 msgstr "Lêgerîn ji bo bersivdanê pir dirêj ma. Dîsa biceribîne."
@@ -447,6 +969,10 @@ msgstr "Leza veguheztinê"
 msgid "Measuring speed…"
 msgstr "Leza pîvandinê…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} ji {from} bo {to}"
+
 msgid "100% complete"
 msgstr "100% cqediyayî"
 
@@ -486,6 +1012,28 @@ msgstr "Rawestayî · {written} nivîsandiye"
 msgid "{written} so far"
 msgstr "{written} heta niha"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "nêzîkî {count} çirke"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} tişt"
+msgstr[1] "{count} tişt"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "nêzîkî {count} saet"
+msgstr[1] "nêzîkî {count} saet"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "nêzîkî {count} roj"
+msgstr[1] "nêzîkî {count} roj"
+
 msgid "File Operations"
 msgstr "Karên pelan"
 
@@ -495,14 +1043,71 @@ msgstr "Hemû rawestîne"
 msgid "Cancel All"
 msgstr "Hemû betal bike"
 
+msgid "In progress"
+msgstr "Di pêvajoyê de"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Xebatên dosyan ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "بەردەوامبوون بە هەموو"
+
 msgid "Show transfer details"
 msgstr "Hûrgiliyên veguheztinê nîşan bide"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "{rows} ji sindoka zibilê vegeriya"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} vegeriya"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} hate rakirin"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Ji bo dosyên venegeriyayî li {folder} binêre."
 
 msgid "Undoing stopped"
 msgstr "Vegerandina paşve rawestiya"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "{name} hate cihgohertin, naveroka wê ya kevin winda bû."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "{name} hate cihgohertin, û neşe waser kir."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"Neşe {name} were vegerandin ({error}). Orjînal li {place} hate tomarkirin"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} ji {shown} babetê de hilbijartî"
+msgstr[1] "{count} ji {shown} babetan de hilbijartî"
+
 msgid "Empty folder"
 msgstr "Peldanka vala"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Ti lihevhatin tune. Lêgerînê paqij bike da ku hemû tişt nîşan bide."
+
+msgid "Clear Search"
+msgstr "Lêgerînê vala bike"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Nekarî vê cihê bar bikim. Ji bo dîsa hewldanê F5 bitikîne."
+
+msgid "Retry"
+msgstr "Dupare bike"
 
 msgid "Columns"
 msgstr "Stûn"
@@ -510,14 +1115,20 @@ msgstr "Stûn"
 msgid "Restore Selected"
 msgstr "Hilbijartî vegerîne"
 
-msgid "Empty Trash…"
-msgstr "Çopê vala bike…"
-
 msgid "Main Menu"
 msgstr "Menûya sereke"
 
 msgid "Could not start loading this collection."
 msgstr "Nekarî barkirina vê berhevokê dest pê bike."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: nikare xwîner dest pê bike."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: guherînên li vir heta peldank ji nû ve neyê barkirin nayên xuyakirin."
 
 msgid "Trash is empty"
 msgstr "Çop vala ye"
@@ -532,14 +1143,18 @@ msgstr "Hîn tiştek nehatiye nîşankirin"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} negihîştî"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Nekarî vê cihê bar bikim. Ji bo dîsa hewldanê F5 bitikîne."
+msgid "Enter Administrator Mode"
+msgstr "bikeve Moda Rêvebir"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Berî vekirina vê tiştê, wê ji Çopê vegerîne."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Panela Aliyê biguherîne (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "{name} nayê vekirin: {error}"
+
+msgid "Dismiss"
+msgstr "Bigire"
 
 msgid "Show All Tabs"
 msgstr "Hemû Taban nîşan bide"
@@ -566,8 +1181,11 @@ msgstr "Navnîşan"
 msgid "Filter names in this folder"
 msgstr "Navên di vê peldankê de fîltre bike"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Ti lihevhatin tune. Lêgerînê paqij bike da ku hemû tişt nîşan bide."
+msgid "New Tab"
+msgstr "Hilpekîna nû"
+
+msgid "Split View"
+msgstr "Dîmena dabeşkirî"
 
 msgid "Keyboard Shortcuts"
 msgstr "Kurtenivîsên klavyeyê"
@@ -579,31 +1197,21 @@ msgstr "Vegerîne paşve"
 msgid "Sidebar"
 msgstr "Darika kelekê"
 
-msgid "Automatic Preview"
-msgstr "Pêşdîtina otomatîk"
-
-msgid "New Folder"
-msgstr "Peldanka nû"
-
 msgid "Show hidden files"
 msgstr "Pelên veşartî nîşan bide"
 
-msgid "Picture previews"
-msgstr "Pêşdîtinên wêneyan"
+msgid "Show file extensions"
+msgstr "Pêvekên pelan nîşan bide"
+
+msgid "File previews"
+msgstr "Pêşdîtinên pelan"
 
 msgid "New window"
 msgstr "Pencereya nû"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Mezinahî"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Cure"
-
-msgid "Date modified"
-msgstr "Dîroka guhertinê"
 
 msgid "Reverse order"
 msgstr "Rêza berevajî"
@@ -614,8 +1222,9 @@ msgstr "Nîşan bide"
 msgid "Sort By"
 msgstr "Li gorî ... rêz bike"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Girêdana torê nayê vekirin: {error}"
 
 msgid "Drive ejected."
 msgstr "Drive hate derxistin."
@@ -623,17 +1232,11 @@ msgstr "Drive hate derxistin."
 msgid "Drive operation failed."
 msgstr "Karê drive têk çû."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Volume hat girêdan."
 
 msgid "Volume safe to remove"
 msgstr "Volume ewle ye ku were rakirin."
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Berî ku dîsa were girêdan, parvekirina kevn qut bike."
@@ -642,11 +1245,11 @@ msgid "Could not save the login preference. Try again shortly."
 msgstr ""
 "Nekarî tercîha têketinê hilîne. Di demeke kin de careke din biceribîne."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Tenê pelên herêmî û parvekirinên hatine girêdan dikarin bên avêtin."
+msgid "Could not create link."
+msgstr "Nekarî girêdanê biafirîne."
 
-msgid "Could not read the dropped files."
-msgstr "Nekarî pelên hatine avêtin bixwîne."
+msgid "Restoring from Trash"
+msgstr "Vegerandina ji Trashê"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -655,6 +1258,12 @@ msgstr "Nîşana pirtûkê ji bo {name} hate rakirin."
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} wek nîşana pirtûkê hat tomarkirin."
+
+msgid "Bookmark renamed"
+msgstr "Navê nîşanê hate guhertin"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Ew nîşanker êdî di panela aliyê de nîne"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -668,8 +1277,9 @@ msgstr "Ev tişt nikarin ji Çopê werin vegerandin."
 msgid "Delete Permanently"
 msgstr "Bi awayekî mayînde jêbibe."
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Fermana rar pêwîst e ji bo afirandina arşîvên RAR."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Dosya neşe werin kopîkirin: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Ev pelge ne berdest e."
@@ -680,14 +1290,172 @@ msgstr "Nekarî Terminal vekim."
 msgid "Send via Bluetooth…"
 msgstr "Bi Bluetooth bişîne…"
 
+msgid "New Document"
+msgstr "Belgeya Nû"
+
 msgid "Parent folders"
 msgstr "Pelgeyên bav"
 
-msgid "Dismiss"
-msgstr "Bigire"
+msgid "Administrator Mode"
+msgstr "Rejîma Rêvebir"
+
+msgid "Exit"
+msgstr "Derkeve"
+
+msgid "Exit Administrator Mode"
+msgstr "Ji Rejîma Rêvebir derkeve"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Pêbawerkirina rêvebir hat betalkirin an têk çû."
+
+msgid "Absolute path"
+msgstr "Rêya mutleq"
+
+msgid "Reload"
+msgstr "Ji nû ve bar bike"
+
+msgid "New File"
+msgstr "Pelê Nû"
+
+msgid "Copy To…"
+msgstr "Kopî bike bo…"
+
+msgid "Move To…"
+msgstr "Bimeşîne bo…"
+
+msgid "Save"
+msgstr "Tomarkirin"
+
+msgid "Save or cancel the current edit first."
+msgstr "Pêşî edîta niha hilîne an betal bike."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Moda Rêvebir tenê peldankên herêmî piştgirî dike."
+
+msgid "Working…"
+msgstr "Di xebatê de…"
+
+msgid "Could not complete the operation"
+msgstr "Nekarî operasyonê temam bike"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Girêdana Rêvebir hat girtin. Derkeve û dîsa biceribîne."
+
+msgid "Select a file or folder first."
+msgstr "Pêşî pel an peldanekê hilbijêre."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} û hemû naveroka wê bi awayekî mayînde jêbibe?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Rêça armancê ya temam binivîse, tevî navê nû."
+
+msgid "Invalid name or path"
+msgstr "Nav an rêçe ne derbasdar e"
+
+msgid "This folder is read-only."
+msgstr "Ev peldanik tenê-xwendin e."
+
+msgid "Open Desktop in Files"
+msgstr "Sermaseyê di Pelan de veke"
+
+msgid "Change Wallpaper"
+msgstr "Dîwarê Paşîn Biguherîne"
+
+msgid "Display Settings"
+msgstr "Mîhengên Nîşanderê"
+
+msgid "Delete"
+msgstr "Jê bibe"
+
+msgid "Copy"
+msgstr "Ji ber bigire"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Tenê pelên herêmî û parvekirinên hatine girêdan dikarin bên avêtin."
+
+msgid "Could not read the dropped files."
+msgstr "Nekarî pelên hatine avêtin bixwîne."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Peldanik nikare di nav xwe de were danîn."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Armanca girêdanê ne berdest e an jî derew e."
+
+msgid "New Shortcut"
+msgstr "Kurteya Nû"
+
+msgid "File, folder or web address"
+msgstr "Pel, peldanek an navnîşana webê"
+
+msgid "Destination folder"
+msgstr "Papera cihê"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Papoka Maseyê berdest nîne."
+
+msgid "New Shortcut…"
+msgstr "Kurteya Nû…"
+
+msgid "Paste as Link"
+msgstr "Wek Girêdan Paste bike"
+
+msgid "Open Target Location"
+msgstr "Cihê Armancê yê Vekirî"
+
+msgid "Create Symbolic Link"
+msgstr "Girêdana Sembolîk Biafirîne"
+
+msgid "Create Desktop Shortcut"
+msgstr "Kurtkirina Maseyê Biafirîne"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Tabê Nû (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Tabê cot"
+
+msgid "Tabs and panes"
+msgstr "Tab û Beş"
+
+msgid "Next tab"
+msgstr "Hilpekîna pêş"
+
+msgid "Previous tab"
+msgstr "Hilpekîna berê"
+
+msgid "Grid"
+msgstr "Xetorî"
+
+msgid "List"
+msgstr "Lîste"
+
+msgid "Restore Closed Tab"
+msgstr "Hilpeka girtî vegerîne"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Hilpekê bibe paceyeke nû"
+
+msgid "Close Other Tabs"
+msgstr "Tabên Din Bigire"
+
+msgid "Close Tab"
+msgstr "Hilpekînê bigire"
+
+msgid "Icon size"
+msgstr "Mezinahiya îkonan"
+
+msgid "Zoom out"
+msgstr "Biçûk bike"
+
+msgid "Zoom in"
+msgstr "Mezin bike"
+
+msgid "Reset zoom"
+msgstr "Mezinahiyê vegerîne"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Manager"
@@ -720,11 +1488,8 @@ msgstr "Parvekirineke torê ya rêvebirî qut bike"
 msgid "Disconnect a managed network share."
 msgstr "Parvekirineke torê ya rêvebirî qut bike."
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Ji bo rêvebirina pelên parastî di vê tabê de xwe piştrast bike."
 
 msgid "Safely unmount a local volume"
 msgstr "Qebareyeke herêmî bi ewlehî ji dîskê derxe"
@@ -732,212 +1497,5 @@ msgstr "Qebareyeke herêmî bi ewlehî ji dîskê derxe"
 msgid "Safely unmount a local volume."
 msgstr "Qebareyeke herêmî bi ewlehî ji dîskê derxe."
 
-
-msgid "Rename"
-msgstr "Navê biguherîne"
-
-msgid "Save"
-msgstr "Tomarkirin"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Qebare"
-
-msgid "Enter Administrator Mode"
-msgstr "bikeve Moda Rêvebir"
-
-msgid "Administrator Mode"
-msgstr "Rejîma Rêvebir"
-
-msgid "Exit"
-msgstr "Derkeve"
-
-msgid "Exit Administrator Mode"
-msgstr "Ji Rejîma Rêvebir derkeve"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "Pêbawerkirina rêvebir hat betalkirin an têk çû."
-
-msgid "Absolute path"
-msgstr "Rêya mutleq"
-
-msgid "Parent Folder"
-msgstr "Pelgeya Bav"
-
-msgid "Reload"
-msgstr "Ji nû ve bar bike"
-
-msgid "New File"
-msgstr "Pelê Nû"
-
-msgid "Copy To…"
-msgstr "Kopî bike bo…"
-
-msgid "Move To…"
-msgstr "Bimeşîne bo…"
-
-msgid "Save or cancel the current edit first."
-msgstr "Pêşî edîta niha hilîne an betal bike."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Moda Rêvebir tenê peldankên herêmî piştgirî dike."
-
-msgid "Working…"
-msgstr "Di xebatê de…"
-
-msgid "Could not complete the operation"
-msgstr "Nekarî operasyonê temam bike"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "Girêdana Rêvebir hat girtin. Derkeve û dîsa biceribîne."
-
-msgid "Select a file or folder first."
-msgstr "Pêşî pel an peldanekê hilbijêre."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "{path} û hemû naveroka wê bi awayekî mayînde jêbibe?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Rêça armancê ya temam binivîse, tevî navê nû."
-
-msgid "Invalid name or path"
-msgstr "Nav an rêçe ne derbasdar e"
-
-msgid "Paired tab"
-msgstr "Tabê cot"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Ji bo rêvebirina pelên parastî di vê tabê de xwe piştrast bike."
-
-
-msgid "Destination folder"
-msgstr "Papera cihê"
-
-msgid "New Shortcut"
-msgstr "Kurteya Nû"
-
-msgid "Paste as Link"
-msgstr "Wek Girêdan Paste bike"
-
-msgid "Link Target"
-msgstr "Armancê Girêdanê"
-
-msgid "New Shortcut…"
-msgstr "Kurteya Nû…"
-
-msgid "Could not create link."
-msgstr "Nekarî girêdanê biafirîne."
-
-msgid "The Desktop folder is unavailable."
-msgstr "Papoka Maseyê berdest nîne."
-
-msgid "File, folder or web address"
-msgstr "Pel, peldanek an navnîşana webê"
-
-msgid "Open Target Location"
-msgstr "Cihê Armancê yê Vekirî"
-
-msgid "Create Symbolic Link"
-msgstr "Girêdana Sembolîk Biafirîne"
-
-msgid "The link target is unavailable or invalid."
-msgstr "Armanca girêdanê ne berdest e an jî derew e."
-
-msgid "Create Desktop Shortcut"
-msgstr "Kurtkirina Maseyê Biafirîne"
-
-msgid "Show file extensions"
-msgstr "Pêvekên pelan nîşan bide"
-
-msgid "File previews"
-msgstr "Pêşdîtinên pelan"
-
-msgid "Icon size"
-msgstr "Mezinahiya îkonan"
-
-msgid "Zoom out"
-msgstr "Biçûk bike"
-
-msgid "Zoom in"
-msgstr "Mezin bike"
-
-msgid "Reset zoom"
-msgstr "Mezinahiyê vegerîne"
-
-msgid "Open"
-msgstr "Vekir"
-
-msgid "Open With…"
-msgstr "Veke bi…"
-
-msgid "(empty file)"
-msgstr "(pelê vala)"
-
-msgid "(cannot be shown)"
-msgstr "(nîşan nayê)"
-
-msgid "Next File"
-msgstr "Pela Pêş"
-
-msgid "Previous File"
-msgstr "Pela Berê"
-
-msgid "Expand Preview"
-msgstr "Pêşdîtinê Fireh Bike"
-
-msgid "Close Preview"
-msgstr "Pêşdîtinê Bigire"
-
-msgid "Select a file to preview"
-msgstr "Ji bo pêşdîtinê pelê hilbijêre"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} pel hilbijartî · {size} di pelan de"
-msgstr[1] "{count} pel hilbijartî · {size} di pelan de"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Cihê orjînal: {path}\n"
-"Jêkirî: {date}"
-
-msgid "Applications could not be loaded"
-msgstr "Sepan nekarîn bên barkirin"
-
-msgid "Applications"
-msgstr "Sepan"
-
-msgid "Application unavailable"
-msgstr "Sepan berdest nîne"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store berdest nîne"
-
-msgid "Show in UFlinux Store"
-msgstr "Di UFlinux Store de nîşan bide"
-
-msgid "Show in Files"
-msgstr "Di Pelan de nîşan bide"
-
-msgid "Move to Trash"
-msgstr "Bireve ber bi Qutîya Zîbê"
-
-msgid "This folder is read-only."
-msgstr "Ev peldanik tenê-xwendin e."
-
-msgid "Open Desktop in Files"
-msgstr "Sermaseyê di Pelan de veke"
-
-msgid "Change Wallpaper"
-msgstr "Dîwarê Paşîn Biguherîne"
-
-msgid "Display Settings"
-msgstr "Mîhengên Nîşanderê"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Peldanik nikare di nav xwe de were danîn."
+#~ msgid "Picture previews"
+#~ msgstr "Pêşdîtinên wêneyan"

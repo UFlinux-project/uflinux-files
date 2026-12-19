@@ -222,15 +222,15 @@ impl Command {
             Self::NewFolder => "New Folder",
             Self::Star => "Star",
             Self::Unstar => "Unstar",
-            Self::Bookmark => "Bookmark This Folder",
-            Self::Unbookmark => "Remove Bookmark",
+            Self::Bookmark => super::window::mark("Bookmark This Folder"),
+            Self::Unbookmark => super::window::mark("Remove Bookmark"),
             Self::Rename => "Rename",
             Self::Trash => "Move to Trash",
             Self::Delete => "Delete Permanently",
             Self::Copy => "Copy",
             Self::Cut => "Cut",
             Self::Paste => "Paste",
-            Self::Extract => "Extract to Folder",
+            Self::Extract => super::window::mark("Extract to Folder"),
             Self::Properties => "Properties",
         }
     }
@@ -937,8 +937,16 @@ pub fn compact(entries: &[Entry], scope: Scope, trash: bool, compress: bool) -> 
         ));
     }
     for (label, action, icon) in [
-        ("Copy to Other Pane", "win.copy-other", "edit-copy-symbolic"),
-        ("Move to Other Pane", "win.move-other", "go-jump-symbolic"),
+        (
+            super::window::mark("Copy to Other Pane"),
+            "win.copy-other",
+            "edit-copy-symbolic",
+        ),
+        (
+            super::window::mark("Move to Other Pane"),
+            "win.move-other",
+            "go-jump-symbolic",
+        ),
     ] {
         let item = menu_item(label, action, icon);
         item.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));

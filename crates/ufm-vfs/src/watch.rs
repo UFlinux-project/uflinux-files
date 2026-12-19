@@ -18,7 +18,10 @@
 //! Bounding: at most [`Watcher::MAX_WATCHES`] directories are watched, which is
 //! the visible column chain plus the current folder. Watching a whole home
 //! directory recursively would cost one kernel watch per subdirectory, and on a
-//! tree with 50 000 folders that is memory the file manager does not have.
+//! tree with 50 000 folders that is memory the file manager does not have. A
+//! folder the cap leaves out, or the kernel refuses, is named by
+//! [`Watcher::dropped`] instead of passing silently: a listing nobody is watching
+//! looks exactly like one that is, and stops updating without saying why.
 
 // This module is the syscall boundary: every block here is a direct `libc` call
 // with arguments this file controls.
@@ -60,6 +63,10 @@ struct State {
     dirty: HashMap<PathBuf, Instant>,
     /// Debounced and ready to hand to the UI.
     ready: VecDeque<PathBuf>,
+    /// Asked for and not watched, because the cap was reached or the kernel
+    /// refused the folder. Kept beside `watches` rather than derived from it so
+    /// that [`Watcher::dropped`] can name the folders a listing went quiet in.
+    dropped: HashSet<PathBuf>,
     /// The kernel queue overflowed, so events were lost and everything must be
     /// re-read rather than trusted.
     overflowed: bool,
@@ -144,8 +151,9 @@ impl Watcher {
         })
     }
 
-    /// Watch `path`, replacing any previous watch on it. Silently does nothing
-    /// once [`MAX_WATCHES`](Self::MAX_WATCHES) is reached, keeping the oldest set.
+    /// Watch `path`, replacing any previous watch on it. Does nothing once
+    /// [`MAX_WATCHES`](Self::MAX_WATCHES) is reached, keeping the oldest set; the
+    /// folder then appears in [`dropped`](Self::dropped).
     pub fn watch(&self, path: &Path) {
         let Ok(c_path) = CString::new(path.as_os_str().as_bytes()) else {
             return;
@@ -155,14 +163,20 @@ impl Watcher {
             return;
         }
         if state.watches.len() >= Self::MAX_WATCHES {
+            state.dropped.insert(path.to_path_buf());
             return;
         }
         // SAFETY: c_path is a valid NUL-terminated path and `inotify` is an open
         // descriptor owned by this instance.
         let wd = unsafe { libc::inotify_add_watch(self.inotify, c_path.as_ptr(), MASK) };
         if wd < 0 {
-            return; // A remote mount that went away, or a permission hole.
+            // A remote mount that went away, or a permission hole. Recorded rather
+            // than swallowed: the folder will look like every other folder on
+            // screen and simply never update by itself.
+            state.dropped.insert(path.to_path_buf());
+            return;
         }
+        state.dropped.remove(path);
         state.by_wd.insert(wd, path.to_path_buf());
         state.watches.push(Watch {
             wd,
@@ -179,7 +193,8 @@ impl Watcher {
     /// this method is to keep up with a listing without losing events.
     ///
     /// Directories past [`MAX_WATCHES`](Self::MAX_WATCHES) are not watched, same
-    /// as [`watch`](Self::watch), so the set can end up smaller than asked.
+    /// as [`watch`](Self::watch), so the set can end up smaller than asked; what
+    /// is missing is then listed by [`dropped`](Self::dropped).
     pub fn sync(&self, paths: &[PathBuf]) {
         let wanted: HashSet<&PathBuf> = paths.iter().collect();
         let stale: Vec<PathBuf> = self
@@ -193,6 +208,10 @@ impl Watcher {
         for path in paths {
             self.watch(path);
         }
+        // A folder this window no longer shows is not a folder that failed to be
+        // watched. It is not in `watches`, so the sweep above never sees it, and
+        // without this the next window would be told about it.
+        self.state().dropped.retain(|path| paths.contains(path));
     }
 
     /// Stop watching `path` and drop any pending change for it.
@@ -213,6 +232,7 @@ impl Watcher {
             })
             .collect();
         state.watches = keep;
+        state.dropped.remove(path);
     }
 
     #[must_use]
@@ -222,6 +242,20 @@ impl Watcher {
             .iter()
             .map(|w| w.path.clone())
             .collect()
+    }
+
+    /// Directories that were asked for and are not being watched, sorted.
+    ///
+    /// Two things put a folder here: the set already holds [`MAX_WATCHES`](Self::MAX_WATCHES)
+    /// of them, which is ordinary on a window with many columns open, or the kernel
+    /// refused this one, which is a mount that went away or a permission hole. Either
+    /// way the listing looks the same as a live one and simply stops updating itself,
+    /// so the caller is expected to say so rather than stay quiet.
+    #[must_use]
+    pub fn dropped(&self) -> Vec<PathBuf> {
+        let mut out: Vec<PathBuf> = self.state().dropped.iter().cloned().collect();
+        out.sort();
+        out
     }
 
     /// Directories that changed and have settled, oldest first. Each appears at
@@ -620,6 +654,60 @@ mod tests {
             watcher.watched().is_empty(),
             "adding a watch that fails leaves no trace"
         );
+    }
+
+    #[test]
+    fn a_folder_left_out_by_the_cap_is_named_as_unwatched() {
+        // More folders on screen than there are watches, which is what a window
+        // with several columns open and a deep path actually asks for. The cap is
+        // not the interesting part — the report is: the folders that did not get a
+        // watch have to be named, or the listing looks live while it is frozen.
+        let dir = scratch("cap-report");
+        let watcher = Watcher::new().unwrap();
+        let mut asked = Vec::new();
+        for i in 0..(Watcher::MAX_WATCHES + 2) {
+            let sub = dir.join(format!("d{i}"));
+            std::fs::create_dir_all(&sub).unwrap();
+            asked.push(sub);
+        }
+
+        watcher.sync(&asked);
+
+        assert_eq!(watcher.watched().len(), Watcher::MAX_WATCHES);
+        let dropped = watcher.dropped();
+        assert_eq!(dropped.len(), 2, "the two that did not get a watch");
+        for path in &dropped {
+            assert!(asked.contains(path), "only asked-for folders are reported");
+            assert!(
+                !watcher.watched().contains(path),
+                "and they are not watched"
+            );
+        }
+
+        // Showing one of them again, this time with room, ends the complaint.
+        let one = dropped[0].clone();
+        watcher.sync(&[one.clone()]);
+        assert_eq!(watcher.watched(), vec![one.clone()]);
+        assert!(watcher.dropped().is_empty());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_folder_the_kernel_refuses_is_named_once_it_is_on_screen() {
+        let dir = scratch("refused");
+        let watcher = Watcher::new().unwrap();
+        let gone = PathBuf::from("/definitely-not-a-directory-ufm-dropped");
+
+        watcher.sync(&[dir.clone(), gone.clone()]);
+
+        assert_eq!(watcher.watched(), vec![dir.clone()]);
+        assert_eq!(watcher.dropped(), vec![gone.clone()]);
+
+        // Navigating away from it clears the report: the next folder the window
+        // shows has not failed anything.
+        watcher.sync(&[dir.clone()]);
+        assert!(watcher.dropped().is_empty());
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

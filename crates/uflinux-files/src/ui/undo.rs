@@ -109,9 +109,11 @@ impl Effect {
     pub fn said(&self, done: usize) -> String {
         let rows = ops::count(done);
         match self {
-            Self::Trashed(_) => format!("Moved back {rows} from the trash"),
-            Self::Moved(_) => format!("Moved back {rows}"),
-            Self::Created(_) => format!("Removed {rows}"),
+            Self::Trashed(_) => {
+                crate::tr("Moved back {rows} from the trash").replace("{rows}", &rows)
+            }
+            Self::Moved(_) => crate::tr("Moved back {rows}").replace("{rows}", &rows),
+            Self::Created(_) => crate::tr("Removed {rows}").replace("{rows}", &rows),
         }
     }
 }
@@ -225,9 +227,10 @@ impl Record {
             && error.kind() != std::io::ErrorKind::NotFound
         {
             outcome.ok = false;
-            outcome
-                .message
-                .push_str(&format!(" Check {} for unrestored files.", dir.display()));
+            outcome.message.push_str(
+                &crate::tr(" Check {folder} for unrestored files.")
+                    .replace("{folder}", &dir.display().to_string()),
+            );
         }
         outcome
     }
@@ -463,14 +466,16 @@ impl Stash {
             return Displaced::Nothing;
         }
         if ops::is_directory(&target, brake) {
-            self.lost.push(format!(
-                "replaced {}, whose old contents are gone.",
-                step.label()
-            ));
+            self.lost.push(
+                crate::tr("replaced {name}, whose old contents are gone.")
+                    .replace("{name}", &step.label()),
+            );
             return Displaced::Folder;
         }
         let name = step.to.file_name().unwrap_or("item");
-        let gone = || format!("replaced {}, and could not keep it.", step.label());
+        let gone = || {
+            crate::tr("replaced {name}, and could not keep it.").replace("{name}", &step.label())
+        };
         let Some(dir) = self.place() else {
             self.lost.push(gone());
             return Displaced::File;
@@ -508,11 +513,12 @@ impl Stash {
         let (home, kept) = self.kept.remove(at);
         if let Err(error) = carry(&kept, &home, &Brake::new()) {
             // Never sweep a backup that could not be restored.
-            self.lost.push(format!(
-                "Could not restore {} ({error}). Original saved at {}",
-                home.display(),
-                kept.display()
-            ));
+            self.lost.push(
+                crate::tr("Could not restore {name} ({error}). Original saved at {place}")
+                    .replace("{name}", &home.display().to_string())
+                    .replace("{error}", &error.to_string())
+                    .replace("{place}", &kept.display().to_string()),
+            );
             self.dir = None;
         }
     }

@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after vill fjölda sekúnda"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} er ekki tala"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "óþekkur valkostur {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,27 @@ msgstr ""
 "uflinux-files — skoða skrár, safn og netdeilingar\n"
 "\n"
 "Notkun:\n"
-"  uflinux-files [PATH|URL ...]          opna glugga, einn flipa fyrir hverja staðsetningu\n"
-"  uflinux-files --sweep-mounts          hreinsa upp dauðar tengingar og afgangsskrár\n"
-"  uflinux-files --connect-at-login      tengja deilingarnar sem merktar eru „tengja við innskráningu“\n"
-"  uflinux-files --desktop-icons         teikna skjáborðið, ef enginn skel teiknar það\n"
+"  uflinux-files [PATH|URL ...]          opna glugga, einn flipa fyrir hverja "
+"staðsetningu\n"
+"  uflinux-files --sweep-mounts          hreinsa upp dauðar tengingar og "
+"afgangsskrár\n"
+"  uflinux-files --connect-at-login      tengja deilingarnar sem merktar eru "
+"„tengja við innskráningu“\n"
+"  uflinux-files --desktop-icons         teikna skjáborðið, ef enginn skel "
+"teiknar það\n"
 "  uflinux-files --version\n"
 "\n"
 "Valkostir fyrir --sweep-mounts:\n"
-"  --idle-after SECONDS   aftengja einnig deilingar sem ekki hafa verið notaðar í að minnsta kosti svona lengi\n"
+"  --idle-after SECONDS   aftengja einnig deilingar sem ekki hafa verið "
+"notaðar í að minnsta kosti svona lengi\n"
 "  --json                 skýra frá því hvað var gert sem eitt JSON-hlut︎\n"
 "\n"
 "Valkostir fyrir --connect-at-login:\n"
 "  --json                 skýra frá því hvað var reynt sem eitt JSON-hlut︎\n"
 "\n"
 "Aðrir valkostir:\n"
-"  --new-window           opna nýjan glugga í stað þess að einbeita sér að opnum glugga\n"
+"  --new-window           opna nýjan glugga í stað þess að einbeita sér að "
+"opnum glugga\n"
 "  -h, --help             sýna þennan texta\n"
 "  --version              prenta út útgáfuna\n"
 
@@ -143,6 +160,33 @@ msgstr "Stuðningur er ekki við auðkenningaraaðferðina."
 msgid "{share} is connected."
 msgstr "{share} er tengt."
 
+msgid "Applications could not be loaded"
+msgstr "Gat ekki hlaðið inn forritum"
+
+msgid "Application unavailable"
+msgstr "Forrit ótilbúið"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store er ótilbúið"
+
+msgid "Open"
+msgstr "Opna"
+
+msgid "Show in UFlinux Store"
+msgstr "Sýna í UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Skrárnar á klippiborðinu eru ekki gildur texti."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Á klippiborðinu er óþekkt skráaaðgerð."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Aðeins er hægt að líma staðbundnar skrár og tengdar skráadeilingar"
+
+msgid "The file clipboard is too large"
+msgstr "Skráaklippiborðið er of stórt"
+
 msgid "Could not read clipboard files."
 msgstr "Tókst ekki að lesa skrárnar í klippiborðinu."
 
@@ -151,6 +195,10 @@ msgstr "Get ekki ræst lesara."
 
 msgid "Read-only"
 msgstr "Skrifvarið"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} laust af {total}"
 
 msgid "Format…"
 msgstr "Forsníða…"
@@ -181,10 +229,61 @@ msgstr "Endurtengjast"
 msgid "Forget"
 msgstr "Gleyma"
 
+msgid "Already up to date"
+msgstr "Þegar uppfært"
+
+msgid "Replace this folder?"
+msgstr "Ersta þessari möppu?"
+
+msgid "Replace this file?"
+msgstr "Ersta þessari skrá?"
+
+msgid "Replace it with:"
+msgstr "Skipta út með:"
+
+msgid "The one already there:"
+msgstr "Það sem þegar er til staðar:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Beita á {count} árekstra sem eftir eru"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Hætta við"
+
+msgid "Skip"
+msgstr "Sleppa"
+
+msgid "_Rename"
+msgstr "_Endurnefna"
+
+msgid "_Replace"
+msgstr "_Skipta út"
+
+msgid "Overwrite if _newer"
+msgstr "Skrifa yfir ef _nýri"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Skipta út skránni í möppunni aðeins ef sú sem þú ert að afrita er nýrri."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Mappa með {items}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "Mappa"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, breytt {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{kind} að nafni “{name}” er þegar í {place}."
 
 msgid "Server type"
 msgstr "Tegund netþjóns"
@@ -198,10 +297,6 @@ msgstr "Nota örugga tengingu"
 
 msgid "Remember this password"
 msgstr "Muna þetta lykilorð"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Hætta við"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -222,9 +317,54 @@ msgstr "Tengir…"
 msgid "The connection worker stopped. Try again."
 msgstr "Tengingarvinnan hætti. Reyndu aftur."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: gat ekki hafist tenging"
+
+msgid "Templates is disabled"
+msgstr "Sniðmát eru óvirk"
+
+msgid "The template is no longer available"
+msgstr "Sniðmátið er ekki lengur tiltækt"
+
+msgid "No free name for this template"
+msgstr "Ekkert laust heiti fyrir þetta sniðmát"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Snið"
+
+msgid "Archive name"
+msgstr "Heiti safns"
+
+msgid "Enter a filename."
+msgstr "Sláðu inn skráarnafn."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "rar-skipunin er nauðsynleg til að búa til RAR-safn."
+
+msgid "An item with this name already exists."
+msgstr "Fær með þessu heiti er þegar til."
+
+msgid "Compress"
+msgstr "Þjappa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "Gerðin var hætt við."
+
+msgid "The selected items must share a folder"
+msgstr "Valdir hlutir verða að vera í sömu möppu"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "{tool} þarf til að búa til þetta safn."
+
+msgid "Show in Files"
+msgstr "Sýna í skrám"
+
+msgid "Move to Trash"
+msgstr "Flytja í ruslið"
 
 msgid "Unmount"
 msgstr "Aftengja"
@@ -235,11 +375,24 @@ msgstr "Spýta út"
 msgid "Properties"
 msgstr "Stillingar"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Rúmmál"
+
+msgid "DVD Drive"
+msgstr "DVD-drif"
+
+msgid "No readable disc"
+msgstr "Enginn lesanlegur diskur"
+
 msgid "Could not open GNOME Disks."
 msgstr "Tókst ekki að opna GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Drifinn breyttist eða er ekki lengur í boði."
+
+msgid "Could not unmount the volume."
+msgstr "Tókst ekki að aftengja bindið."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -248,11 +401,30 @@ msgstr ""
 "sérstaklega."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
-"Ekki er hægt að draga þetta drif út. Aftengdu bindin þess sérstaklega."
+msgstr "Ekki er hægt að draga þetta drif út. Aftengdu bindin þess sérstaklega."
 
-msgid "Could not unmount the volume."
-msgstr "Tókst ekki að aftengja bindið."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: afþjöppun þarfnast safnskrár."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: engin mappa til að afþjappa í."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Afþjöppun á {label} stöðvuð."
+
+msgid "Moving to trash"
+msgstr "Flyt í ruslið"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: ekkert að skrifa."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: gat ekki rænt vinnslu til að skrifa hana."
 
 msgid "Open With"
 msgstr "Opna með"
@@ -260,8 +432,128 @@ msgstr "Opna með"
 msgid "No application is registered for this file."
 msgstr "Engin forrit eru skráð fyrir þessa skrá."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Opna með {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Get ekki opnað með {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Ónefnd mappa"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: líming þarfnast möppu á diski."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: er ekki skrá á diski."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: er ekki hægt að afrita möppu inn í sjálfa sig."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: er þegar í þessari möppu."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: er ekki hægt að færa möppu inn í sjálfa sig."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: má ekki nota sem nafn."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: er þegar uppfært."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: var ekki límt."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Líming á {items} í {place} var hætt við."
+
+msgid "Operation cancelled"
+msgstr "Aðgerð hætt við"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Ekki tókst að færa í Trash; efnið var skilið eftir á staðnum: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Ekki er hægt að ræsa vinnara fyrir þessa aðgerð."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} stöðvuð"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} fært í ruslið"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} eytt"
+
 msgid "Nothing to paste."
 msgstr "Ekkert til að líma inn."
+
+msgid "Multiple folders"
+msgstr "Margar möppur"
+
+msgid "Missing destination directory"
+msgstr "Áfangamappa vantar"
+
+msgid "Missing temporary file"
+msgstr "Bráðabirgðaskrá vantar"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Færð skrá vistuð í {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: uppruni og áfangastaður eru það sama"
+
+msgid "Could not safely back up the existing file"
+msgstr "Gat ekki gert öryggisafrit af fyrirliggjandi skrá"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "skrá að nafni {name} er þegar til."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: er ekki skrá á diski."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: er ekki mappa á diski."
+
+msgid "Folder name:"
+msgstr "Heiti möppu:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Ný mappa"
+
+msgid "New name:"
+msgstr "Nýtt heiti:"
+
+msgid "Rename"
+msgstr "Endurnefna"
+
+msgid "Name for the shortcut:"
+msgstr "Heiti flýtivísis:"
+
+msgid "Rename Bookmark"
+msgstr "Endurnefna bókamerki"
 
 msgid "A name is needed."
 msgstr "Nafn er nauðsynlegt."
@@ -272,15 +564,67 @@ msgid_plural "{count} items"
 msgstr[0] "{count} hlutir"
 msgstr[1] "{count} hlutir"
 
+msgid "Applications"
+msgstr "Forrit"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} bayt laust"
+
+msgid "Move Up"
+msgstr "Færa upp"
+
+msgid "Move Down"
+msgstr "Færa niður"
+
 msgid "Reconnect…"
 msgstr "Endurtengja…"
+
+msgid "Do Not Connect at Login"
+msgstr "Ekki tengja við innskráningu"
+
+msgid "Connect at Login"
+msgstr "Tengja við innskráningu"
 
 msgid "File name"
 msgstr "Skráarnafn"
 
 # Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Opna skrár"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "Velja möppu"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Vista skrár"
+
+msgid "UFlinux Files"
+msgstr "UFlinux Files"
+
+# Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Hætta við"
+
+msgid "_Open"
+msgstr "_Opna"
+
+msgid "_Select"
+msgstr "_Velja"
+
+msgid "_Save"
+msgstr "_Vista"
+
+msgid "Back (Alt+Left)"
+msgstr "Til baka (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Áfram (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Skipta um hliðarstikuna (F9)"
 
 msgid "Folder location"
 msgstr "Staðsetning möppu"
@@ -288,8 +632,53 @@ msgstr "Staðsetning möppu"
 msgid "Search this folder"
 msgstr "Leita í þessari möppu"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Yfirmappa (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Leita (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Reitayfirlit"
+
+msgid "List View"
+msgstr "Listayfirlit"
+
+msgid "Sort by Name"
+msgstr "Raða eftir nafni"
+
+msgid "Sort by Size"
+msgstr "Raða eftir stærð"
+
+msgid "Sort by Type"
+msgstr "Raða eftir tegund"
+
+msgid "Sort by Date"
+msgstr "Raða eftir dagsetningu"
+
+msgid "Automatic Preview"
+msgstr "Sjálfvirk forskoðun"
+
+msgid "Show Hidden Files"
+msgstr "Sýna faldar skrár"
+
+msgid "Refresh"
+msgstr "Endurhlaða"
+
 msgid "View and Sort"
 msgstr "Skoða og raða"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Ný mappa (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Yfirskrá"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Vista {count} skrá í núverandi möppu"
+msgstr[1] "Vista {count} skrár í núverandi möppu"
 
 msgid "File _name"
 msgstr "Skrá _name"
@@ -313,11 +702,21 @@ msgstr "Búa til"
 msgid "Could not create the folder"
 msgstr "Tókst ekki að búa til möppuna"
 
+msgid "Replace existing file?"
+msgstr "Skipta út fyrirliggjandi skrá?"
+
+msgid "A file with this name already exists."
+msgstr "Skrá með þessu heiti er þegar til."
+
 msgid "Replace"
 msgstr "Skipta út"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Sláðu inn algilda slóð eða staðbundna skrá-URI"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "Opna möppu"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Veldu staðbundna möppu eða tengda drif"
@@ -328,8 +727,65 @@ msgstr "Hleð inn..."
 msgid "Folder unavailable"
 msgstr "Möppan er ekki í boði"
 
+msgid "No matching files"
+msgstr "Engar skrár passa"
+
+msgid "No available items"
+msgstr "Engar færur í boði"
+
+msgid "No files here"
+msgstr "Engar skrár hér"
+
+msgid "Bookmark This Folder"
+msgstr "Bókamerkja þessa möppu"
+
+msgid "Remove Bookmark"
+msgstr "Fjarlægja bókamerki"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "Afþjappa í möppu"
+
 msgid "Open in Terminal"
 msgstr "Opna í Terminal"
+
+msgid "Empty Trash…"
+msgstr "Tæma ruslið…"
+
+msgid "Restore"
+msgstr "Endurheimta"
+
+msgid "Open in New Tab"
+msgstr "Opna í nýjum flipa"
+
+msgid "Open in Other Pane"
+msgstr "Opna í öðrum rúðu"
+
+msgid "Copy to Other Pane"
+msgstr "Afrita á aðra rúðu"
+
+msgid "Move to Other Pane"
+msgstr "Færa á aðra rúðu"
+
+msgid "More Actions"
+msgstr "Fleiri aðgerðir"
+
+msgid "(empty file)"
+msgstr "[tóm skrá]"
+
+msgid "(cannot be shown)"
+msgstr "(ekki hægt að sýna)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Stærð"
+
+msgid "Date modified"
+msgstr "Dagsetning breytinga"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Heimildir"
 
 msgid "No visible items"
 msgstr "Engir sýnilegir hlutir"
@@ -338,6 +794,30 @@ msgstr "Engir sýnilegir hlutir"
 msgid "Preview"
 msgstr "Forskoðun"
 
+msgid "Next File"
+msgstr "Næsta skrá"
+
+msgid "Previous File"
+msgstr "Fyrri skrá"
+
+msgid "Open With…"
+msgstr "Opna með…"
+
+msgid "Expand Preview"
+msgstr "Stækka forskoðun"
+
+msgid "Close Preview"
+msgstr "Loka forskoðun"
+
+msgid "Select a file to preview"
+msgstr "Veldu skrá til að forskoða"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} skrá valin · {size} í skránum"
+msgstr[1] "{count} skrár valdar · {size} í skránum"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Innihald"
@@ -345,11 +825,25 @@ msgstr "Innihald"
 msgid "Reading…"
 msgstr "Lesa…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Upprunalegur staðsetning: {path}\n"
+"Eytt: {date}"
+
 msgid "Play preview"
 msgstr "Forspá spilunar"
 
 msgid "This media cannot be played here."
 msgstr "Ekki er hægt að spila þetta miðil hér."
+
+msgid "Size unknown"
+msgstr "Stærð óþekkt"
+
+msgid "Link Target"
+msgstr "Tengilmark"
 
 msgid "Copy Location"
 msgstr "Afrita staðsetningu"
@@ -358,15 +852,23 @@ msgstr "Afrita staðsetningu"
 msgid "Open Parent Folder"
 msgstr "Opna yfirmöppu"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Heimildir"
-
 msgid "Nothing could be read"
 msgstr "Ekkert gat verið lesið"
 
+msgid "The search answer is not one this program can read."
+msgstr "Svar við leit er ekki á formi sem þetta forrit getur lesið."
+
 msgid "Search files and apps"
 msgstr "Leita að skrám og forritum"
+
+msgid "Folder and Subfolders"
+msgstr "Mappa og undirmöppur"
+
+msgid "Home"
+msgstr "Heim"
+
+msgid "Everywhere"
+msgstr "Hvar sem er"
 
 msgid "Where to look"
 msgstr "Hvar á að leita"
@@ -384,8 +886,30 @@ msgstr "Leita..."
 msgid "That search is too long to send."
 msgstr "Þessi leit er of löng til að senda."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Skrásetning {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Skrásetning {what} — {done} af {total} klárat"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Sýni {shown} af {total} niðurstöðum"
+
 msgid "No matches"
 msgstr "Engar samsvörunir"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} hlutir"
+msgstr[1] "{count} hlutir"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Leit er ekki í boði: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -450,6 +974,10 @@ msgstr "Flutningshraði"
 msgid "Measuring speed…"
 msgstr "Er að mæla hraða…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} frá {from} í {to}"
+
 msgid "100% complete"
 msgstr "100% cklárt"
 
@@ -489,6 +1017,28 @@ msgstr "Í bið · {written} skrifað"
 msgid "{written} so far"
 msgstr "{written} hingað til"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "u.þ.b. {count} sekúndur"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} hlutir"
+msgstr[1] "{count} hlutir"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "u.þ.b. {count} klukkustund"
+msgstr[1] "u.þ.b. {count} klukkustundir"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "u.þ.b. {count} dagur"
+msgstr[1] "u.þ.b. {count} dagar"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Skráaraðgerðir"
@@ -499,15 +1049,73 @@ msgstr "Setja allt í bið"
 msgid "Cancel All"
 msgstr "Hætta öllu"
 
+msgid "In progress"
+msgstr "Í vinnslu"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Aðgerðir með skrár ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Halda öllu áfram"
+
 msgid "Show transfer details"
 msgstr "Sýna upplýsingar um flutning"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "{rows} endurfært úr ruslinu"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} endurfært"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} fjarlægt"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Skoðaðu {folder} til að finna óendurheimtar skrár."
 
 msgid "Undoing stopped"
 msgstr "Afturköllun stöðvuð"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "skrifaði yfir {name}, gamla innihaldið er glatað."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "skrifaði yfir {name}, og gat ekki vistað það."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"Gat ekki endurheimt {name} ({error}). Upprunalega skráin vistuð í {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} af {shown} lið valinn"
+msgstr[1] "{count} af {shown} liðum valdir"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Tóm mappa"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Engar niðurstöður. Hreinsa leitina til að sýna allar atriði."
+
+msgid "Clear Search"
+msgstr "Hreinsa leit"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Tókst ekki að hlaða þessum stað. Ýttu á F5 til að reyna aftur."
+
+msgid "Retry"
+msgstr "Reyna aftur"
 
 msgid "Columns"
 msgstr "Dálkar"
@@ -515,15 +1123,20 @@ msgstr "Dálkar"
 msgid "Restore Selected"
 msgstr "Endurheimta valið"
 
-msgid "Empty Trash…"
-msgstr "Tæma ruslið…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Aðalvalmynd"
 
 msgid "Could not start loading this collection."
 msgstr "Tókst ekki að hefja hleðslu þessa safns."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: gat ekki rænt lesara."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: breytingar hér birtast ekki fyrr en þessi mappa er endurlesin."
 
 msgid "Trash is empty"
 msgstr "Ruslið er tómt"
@@ -538,14 +1151,18 @@ msgstr "Ekkert hefur enn verið merkt með stjörnu"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} óaðgengilegt"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Tókst ekki að hlaða þessum stað. Ýttu á F5 til að reyna aftur."
+msgid "Enter Administrator Mode"
+msgstr "Farðu í stjórnandaham"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Endurheimt þennan hlut úr ruslinu áður en hann er opnaður."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Skipta um hliðarstikuna (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Get ekki opnað {name}: {error}"
+
+msgid "Dismiss"
+msgstr "Loka"
 
 msgid "Show All Tabs"
 msgstr "Sýna allar flipa"
@@ -574,8 +1191,11 @@ msgstr "Vistfang"
 msgid "Filter names in this folder"
 msgstr "Sía nöfn í þessari möppu"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Engar niðurstöður. Hreinsa leitina til að sýna allar atriði."
+msgid "New Tab"
+msgstr "Nýr flipi"
+
+msgid "Split View"
+msgstr "Skipt sýn"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -589,32 +1209,21 @@ msgstr "Afturkalla"
 msgid "Sidebar"
 msgstr "Hliðarspjald"
 
-msgid "Automatic Preview"
-msgstr "Sjálfvirk forskoðun"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "Ný mappa"
-
 msgid "Show hidden files"
 msgstr "Sýna falnar skrár"
 
-msgid "Picture previews"
-msgstr "Myndforskoðanir"
+msgid "Show file extensions"
+msgstr "Sýna skráarendingar"
+
+msgid "File previews"
+msgstr "Forskoðun skráa"
 
 msgid "New window"
 msgstr "Nýtt gluggi"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Stærð"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Tegund"
-
-msgid "Date modified"
-msgstr "Dagsetning breytinga"
 
 msgid "Reverse order"
 msgstr "Öfug röð"
@@ -625,8 +1234,9 @@ msgstr "Skoða"
 msgid "Sort By"
 msgstr "Raða eftir"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Get ekki opnað nettengingu: {error}"
 
 msgid "Drive ejected."
 msgstr "Drif útkastað."
@@ -634,17 +1244,11 @@ msgstr "Drif útkastað."
 msgid "Drive operation failed."
 msgstr "Drifvirkni mistókst."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Tæki tengt"
 
 msgid "Volume safe to remove"
 msgstr "Tæki er öruggt til að fjarlægja"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Aftengdu gamla deilinguna áður en þú tengir aftur."
@@ -652,11 +1256,11 @@ msgstr "Aftengdu gamla deilinguna áður en þú tengir aftur."
 msgid "Could not save the login preference. Try again shortly."
 msgstr "Tókst ekki að vista innskráningarvalið. Reyndu aftur fljótlega."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Aðeins staðbundnir skrár og tengdar deilingar má fella."
+msgid "Could not create link."
+msgstr "Tókst ekki að búa til tengil."
 
-msgid "Could not read the dropped files."
-msgstr "Tókst ekki að lesa fallnar skrár."
+msgid "Restoring from Trash"
+msgstr "Endurheimti úr Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -665,6 +1269,12 @@ msgstr "Bókamerki fjarlægt fyrir {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Bókamerkt {name}"
+
+msgid "Bookmark renamed"
+msgstr "Bókamerki endurnefnt"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Það bókamerki er ekki lengur í hliðarstikunni"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -678,8 +1288,9 @@ msgstr "Þessi atriði er ekki hægt að endurheimta úr ruslinu."
 msgid "Delete Permanently"
 msgstr "Eyða varanlega"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "rar-skipunin er nauðsynleg til að búa til RAR-safn."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Ekki tókst að afrita skrár: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Þessi möppa er ekki í boði."
@@ -690,14 +1301,172 @@ msgstr "Tókst ekki að opna Terminal."
 msgid "Send via Bluetooth…"
 msgstr "Senda með Bluetooth…"
 
+msgid "New Document"
+msgstr "Nýtt skjal"
+
 msgid "Parent folders"
 msgstr "Yfirmöppur"
 
-msgid "Dismiss"
-msgstr "Loka"
+msgid "Administrator Mode"
+msgstr "Stjórnandahamur"
+
+msgid "Exit"
+msgstr "Hætta"
+
+msgid "Exit Administrator Mode"
+msgstr "Hætta í stjórnandaham"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Auðkenning stjórnanda var aflýst eða mistókst."
+
+msgid "Absolute path"
+msgstr "Algjör slóð"
+
+msgid "Reload"
+msgstr "Endurhlaða"
+
+msgid "New File"
+msgstr "Ný skrá"
+
+msgid "Copy To…"
+msgstr "Afrita í…"
+
+msgid "Move To…"
+msgstr "Færa í…"
+
+msgid "Save"
+msgstr "Vista"
+
+msgid "Save or cancel the current edit first."
+msgstr "Vistaðu eða hafnaðu núverandi breytingu fyrst."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Stjórnandahamurinn styður aðeins staðbundnar möppur."
+
+msgid "Working…"
+msgstr "Er að vinna…"
+
+msgid "Could not complete the operation"
+msgstr "Tókst ekki að ljúka aðgerðinni"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Tenging stjórnanda lokuð. Hættu og reyndu aftur."
+
+msgid "Select a file or folder first."
+msgstr "Veldu skrá eða möppu fyrst."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Eyða {path} og öllu innihaldi þess varanlega?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Sláðu inn fulla slóð áfangastaðarins, þar með talið nýja nafnið."
+
+msgid "Invalid name or path"
+msgstr "Ógilt nafn eða slóð"
+
+msgid "This folder is read-only."
+msgstr "Þessi möppu er aðeins lesanleg."
+
+msgid "Open Desktop in Files"
+msgstr "Opna skjáborð í Skrár"
+
+msgid "Change Wallpaper"
+msgstr "Skipta um bakgrunnsmynd"
+
+msgid "Display Settings"
+msgstr "Birtingarstillingar"
+
+msgid "Delete"
+msgstr "Eyða"
+
+msgid "Copy"
+msgstr "Afrita"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Aðeins staðbundnir skrár og tengdar deilingar má fella."
+
+msgid "Could not read the dropped files."
+msgstr "Tókst ekki að lesa fallnar skrár."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Möppu er ekki hægt að draga inn í sig sjálfa."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Tengilmarkmiðið er ekki tiltækt eða ógilt."
+
+msgid "New Shortcut"
+msgstr "Ný flýtileið"
+
+msgid "File, folder or web address"
+msgstr "Skrá, möppa eða vefslóð"
+
+msgid "Destination folder"
+msgstr "Áfangamappa"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Skjáborðsmöppan er ekki í boði."
+
+msgid "New Shortcut…"
+msgstr "Ný flýtileið…"
+
+msgid "Paste as Link"
+msgstr "Líma sem hlekk"
+
+msgid "Open Target Location"
+msgstr "Opna staðsetning markmiðs"
+
+msgid "Create Symbolic Link"
+msgstr "Búa til táknræna tengingu"
+
+msgid "Create Desktop Shortcut"
+msgstr "Búa til skjáborðshraðflutning"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Nýr flipi (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Pöruður flipi"
+
+msgid "Tabs and panes"
+msgstr "Flipar og rúður"
+
+msgid "Next tab"
+msgstr "Næsti flipi"
+
+msgid "Previous tab"
+msgstr "Fyrri flipi"
+
+msgid "Grid"
+msgstr "Reitir"
+
+msgid "List"
+msgstr "Listi"
+
+msgid "Restore Closed Tab"
+msgstr "Endurheimta lokaðan flipa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Færa flipa í nýjan glugga"
+
+msgid "Close Other Tabs"
+msgstr "Loka öðrum flipum"
+
+msgid "Close Tab"
+msgstr "Loka flipa"
+
+msgid "Icon size"
+msgstr "Stærð tákna"
+
+msgid "Zoom out"
+msgstr "Minnka"
+
+msgid "Zoom in"
+msgstr "Stækka"
+
+msgid "Reset zoom"
+msgstr "Endurstilla aðdrátt"
 
 msgid "File Manager"
 msgstr "Skráastjóri"
@@ -729,11 +1498,8 @@ msgstr "Aftengja stýrða netdeild"
 msgid "Disconnect a managed network share."
 msgstr "Aftengja stýrða netdeilingu."
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Sannreyna sig til að stjórna verndaðum skrám á þessari flipa."
 
 msgid "Safely unmount a local volume"
 msgstr "Afmonta staðbundinn diskur á öruggan hátt"
@@ -741,212 +1507,5 @@ msgstr "Afmonta staðbundinn diskur á öruggan hátt"
 msgid "Safely unmount a local volume."
 msgstr "Afmonta staðbundinn diskur á öruggan hátt."
 
-
-msgid "Rename"
-msgstr "Endurnefna"
-
-msgid "Save"
-msgstr "Vista"
-
-msgid "Enter Administrator Mode"
-msgstr "Farðu í stjórnandaham"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Rúmmál"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Sannreyna sig til að stjórna verndaðum skrám á þessari flipa."
-
-msgid "Absolute path"
-msgstr "Algjör slóð"
-
-msgid "Parent Folder"
-msgstr "Yfirskrá"
-
-msgid "Reload"
-msgstr "Endurhlaða"
-
-msgid "New File"
-msgstr "Ný skrá"
-
-msgid "Copy To…"
-msgstr "Afrita í…"
-
-msgid "Move To…"
-msgstr "Færa í…"
-
-msgid "Save or cancel the current edit first."
-msgstr "Vistaðu eða hafnaðu núverandi breytingu fyrst."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Stjórnandahamurinn styður aðeins staðbundnar möppur."
-
-msgid "Working…"
-msgstr "Er að vinna…"
-
-msgid "Could not complete the operation"
-msgstr "Tókst ekki að ljúka aðgerðinni"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "Tenging stjórnanda lokuð. Hættu og reyndu aftur."
-
-msgid "Select a file or folder first."
-msgstr "Veldu skrá eða möppu fyrst."
-
-msgid "Administrator Mode"
-msgstr "Stjórnandahamur"
-
-msgid "Exit"
-msgstr "Hætta"
-
-msgid "Exit Administrator Mode"
-msgstr "Hætta í stjórnandaham"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "Auðkenning stjórnanda var aflýst eða mistókst."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "Eyða {path} og öllu innihaldi þess varanlega?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Sláðu inn fulla slóð áfangastaðarins, þar með talið nýja nafnið."
-
-msgid "Invalid name or path"
-msgstr "Ógilt nafn eða slóð"
-
-msgid "Paired tab"
-msgstr "Pöruður flipi"
-
-
-msgid "Destination folder"
-msgstr "Áfangamappa"
-
-msgid "Link Target"
-msgstr "Tengilmark"
-
-msgid "Paste as Link"
-msgstr "Líma sem hlekk"
-
-msgid "New Shortcut"
-msgstr "Ný flýtileið"
-
-msgid "New Shortcut…"
-msgstr "Ný flýtileið…"
-
-msgid "Create Symbolic Link"
-msgstr "Búa til táknræna tengingu"
-
-msgid "Open Target Location"
-msgstr "Opna staðsetning markmiðs"
-
-msgid "Create Desktop Shortcut"
-msgstr "Búa til skjáborðshraðflutning"
-
-msgid "Could not create link."
-msgstr "Tókst ekki að búa til tengil."
-
-msgid "File, folder or web address"
-msgstr "Skrá, möppa eða vefslóð"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Skjáborðsmöppan er ekki í boði."
-
-msgid "The link target is unavailable or invalid."
-msgstr "Tengilmarkmiðið er ekki tiltækt eða ógilt."
-
-msgid "Show file extensions"
-msgstr "Sýna skráarendingar"
-
-msgid "File previews"
-msgstr "Forskoðun skráa"
-
-msgid "Icon size"
-msgstr "Stærð tákna"
-
-msgid "Zoom out"
-msgstr "Minnka"
-
-msgid "Zoom in"
-msgstr "Stækka"
-
-msgid "Reset zoom"
-msgstr "Endurstilla aðdrátt"
-
-msgid "Open"
-msgstr "Opna"
-
-msgid "Open With…"
-msgstr "Opna með…"
-
-msgid "(empty file)"
-msgstr "[tóm skrá]"
-
-msgid "(cannot be shown)"
-msgstr "(ekki hægt að sýna)"
-
-msgid "Next File"
-msgstr "Næsta skrá"
-
-msgid "Previous File"
-msgstr "Fyrri skrá"
-
-msgid "Expand Preview"
-msgstr "Stækka forskoðun"
-
-msgid "Close Preview"
-msgstr "Loka forskoðun"
-
-msgid "Select a file to preview"
-msgstr "Veldu skrá til að forskoða"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} skrá valin · {size} í skránum"
-msgstr[1] "{count} skrár valdar · {size} í skránum"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Upprunalegur staðsetning: {path}\n"
-"Eytt: {date}"
-
-msgid "Applications could not be loaded"
-msgstr "Gat ekki hlaðið inn forritum"
-
-msgid "Show in Files"
-msgstr "Sýna í skrám"
-
-msgid "Applications"
-msgstr "Forrit"
-
-msgid "Change Wallpaper"
-msgstr "Skipta um bakgrunnsmynd"
-
-msgid "Display Settings"
-msgstr "Birtingarstillingar"
-
-msgid "Move to Trash"
-msgstr "Flytja í ruslið"
-
-msgid "Application unavailable"
-msgstr "Forrit ótilbúið"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store er ótilbúið"
-
-msgid "Show in UFlinux Store"
-msgstr "Sýna í UFlinux Store"
-
-msgid "This folder is read-only."
-msgstr "Þessi möppu er aðeins lesanleg."
-
-msgid "Open Desktop in Files"
-msgstr "Opna skjáborð í Skrár"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Möppu er ekki hægt að draga inn í sig sjálfa."
+#~ msgid "Picture previews"
+#~ msgstr "Myndforskoðanir"

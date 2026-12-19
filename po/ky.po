@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after үчүн секунданын саны керек"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} — сан эмес"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "белгисиз параметр {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -37,21 +48,28 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
-"uflinux-files — файлдарды, архивдерди жана тармактык бөлүштүрүлгөн ресурстарды карап чыгуу\n"
+"uflinux-files — файлдарды, архивдерди жана тармактык бөлүштүрүлгөн "
+"ресурстарды карап чыгуу\n"
 "\n"
 "Колдонуу:\n"
-"  uflinux-files [PATH|URL ...]          терезе ачуу, ар бир жайгашкан жер үчүн бир вкладка\n"
-"  uflinux-files --sweep-mounts          иштебей калган маунттарды жана калдык файлдарды тазалоо\n"
-"  uflinux-files --connect-at-login      кириш учурунда «connect» деп белгиленген бөлүштүрүлгөн ресурстарды маунттоо\n"
-"  uflinux-files --desktop-icons         эгер шелл аны сүрөттөп жатпаса, десктопту сүрөттө\n"
+"  uflinux-files [PATH|URL ...]          терезе ачуу, ар бир жайгашкан жер "
+"үчүн бир вкладка\n"
+"  uflinux-files --sweep-mounts          иштебей калган маунттарды жана "
+"калдык файлдарды тазалоо\n"
+"  uflinux-files --connect-at-login      кириш учурунда «connect» деп "
+"белгиленген бөлүштүрүлгөн ресурстарды маунттоо\n"
+"  uflinux-files --desktop-icons         эгер шелл аны сүрөттөп жатпаса, "
+"десктопту сүрөттө\n"
 "  uflinux-files --version\n"
 "\n"
 "--sweep-mounts үчүн опциялар:\n"
-"  --idle-after SECONDS   ошондой эле жок дегенде ушунча убакыт бою колдонулбаган шерлерди ажырат\n"
+"  --idle-after SECONDS   ошондой эле жок дегенде ушунча убакыт бою "
+"колдонулбаган шерлерди ажырат\n"
 "  --json                 жасалгандарды бир JSON объектиси катары билдир\n"
 "\n"
 "--connect-at-login үчүн опциялар:\n"
-"  --json                 аткарылган аракеттерди бир JSON объектиси катары билдир\n"
+"  --json                 аткарылган аракеттерди бир JSON объектиси катары "
+"билдир\n"
 "\n"
 "Башка варианттар:\n"
 "  --new-window           ачык терезени фокустоо ордуна жаңы терезе ач\n"
@@ -147,6 +165,34 @@ msgstr "Колдоого алынбаган аутентификация ыкм�
 msgid "{share} is connected."
 msgstr "{share} туташкан."
 
+msgid "Applications could not be loaded"
+msgstr "Колдонмолор жүктөлө алган жок"
+
+msgid "Application unavailable"
+msgstr "Колдонмо жеткиликсиз"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Дүкөнү жеткиликсиз"
+
+msgid "Open"
+msgstr "Ачуу"
+
+msgid "Show in UFlinux Store"
+msgstr "UFlinux Дүкөндө көрсөтүү"
+
+msgid "The file clipboard is not valid text."
+msgstr "Файлдардын алмашуу буфериндеги маалымат жараксыз текст."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Алмашуу буферинде белгисиз файл аракети көрсөтүлгөн."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr ""
+"Тек гана жергиликтүү файлдарды жана кошулган бөлүштүрүүлөрдү коюуга болот"
+
+msgid "The file clipboard is too large"
+msgstr "Файлдардын алмашуу буфериндеги маалымат өтө чоң"
+
 msgid "Could not read clipboard files."
 msgstr "Клипборддогу файлдарды окуу мүмкүн болгон жок."
 
@@ -155,6 +201,10 @@ msgstr "Окугучту баштоо мүмкүн эмес."
 
 msgid "Read-only"
 msgstr "Окуу гана"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{total} ичинен {free} бош"
 
 msgid "Format…"
 msgstr "Форматтоо…"
@@ -186,10 +236,60 @@ msgstr "Кайта туташуу"
 msgid "Forget"
 msgstr "Унутуу"
 
+msgid "Already up to date"
+msgstr "Мурунтан эле жаңы"
+
+msgid "Replace this folder?"
+msgstr "Бул каталогду алмаштырасызбы?"
+
+msgid "Replace this file?"
+msgstr "Бул файлды алмаштырасызбы?"
+
+msgid "Replace it with:"
+msgstr "Муну менен алмаштыруу:"
+
+msgid "The one already there:"
+msgstr "Азыр бары:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Калган {count} кагылышка колдонуу"
+
+msgid "Cancel"
+msgstr "Айынуу"
+
+msgid "Skip"
+msgstr "Өткөрүп жиберүү"
+
+msgid "_Rename"
+msgstr "_Атын өзгөртүү"
+
+# Matched against installed GNOME translation catalogs.
+msgid "_Replace"
+msgstr "_Алмаштыруу"
+
+msgid "Overwrite if _newer"
+msgstr "Жаңыраак болса үстүнөн _жазуу"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Каталогдогу файлды көчүрүп жаткан файл жаңыраак болсо гана алмаштырыңыз."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "{items} элементтен турган папка"
+
+msgid "A folder"
+msgstr "Каталог"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, {when} өзгөртүлгөн"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{place} ичинде “{name}” аттуу {kind} мурунтан эле бар."
 
 msgid "Server type"
 msgstr "Сервердин түрү"
@@ -202,9 +302,6 @@ msgstr "Коопсуз туташууну колдонуу"
 
 msgid "Remember this password"
 msgstr "Бул сырсөздү эстеп калуу"
-
-msgid "Cancel"
-msgstr "Айынуу"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -223,8 +320,52 @@ msgstr "Туташууда…"
 msgid "The connection worker stopped. Try again."
 msgstr "Туташуу процессору токтоду. Кайра аракет кылыңыз."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: туташтырууну баштоо мүмкүн эмес"
+
+msgid "Templates is disabled"
+msgstr "Калыптар өчүрүлгөн"
+
+msgid "The template is no longer available"
+msgstr "Калып эми жеткиликтүү эмес"
+
+msgid "No free name for this template"
+msgstr "Бул калып үчүн бош ат табылган жок"
+
 msgid "Format"
 msgstr "Форматтоо"
+
+msgid "Archive name"
+msgstr "Архив аты"
+
+msgid "Enter a filename."
+msgstr "Файлдын атын киргизиңиз."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "RAR архивдерин түзүү үчүн rar буйругу талап кылынат."
+
+msgid "An item with this name already exists."
+msgstr "Бул аттагы элемент мурунтан эле бар."
+
+msgid "Compress"
+msgstr "Кысуу"
+
+msgid "Creation cancelled."
+msgstr "Түзүү токтотулду."
+
+msgid "The selected items must share a folder"
+msgstr "Тандалган элементтер бир папкада болушу керек"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Бул архивди түзүү үчүн {tool} керек."
+
+msgid "Show in Files"
+msgstr "Файлдарда көрсөтүү"
+
+msgid "Move to Trash"
+msgstr "Көчөткө көчүрүү"
 
 msgid "Unmount"
 msgstr "Ажыратуу"
@@ -236,23 +377,56 @@ msgstr "Чыгаруу"
 msgid "Properties"
 msgstr "Өзгөчөлүктөр"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Объект"
+
+msgid "DVD Drive"
+msgstr "DVD жүргүзгүчү"
+
+msgid "No readable disc"
+msgstr "Окула турган диск жок"
+
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks ачыла алган жок."
 
 msgid "The drive changed or is no longer available."
 msgstr "Диск өзгөрдү же эми жеткиликтүү эмес."
 
+msgid "Could not unmount the volume."
+msgstr "Томду ажыратуу мүмкүн болгон жок."
+
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
-"Бул диск башка дисктер менен электр кубатын бөлүшөт. Анын томдорун өз-өзүнчө"
-" ажыратыңыз."
+"Бул диск башка дисктер менен электр кубатын бөлүшөт. Анын томдорун өз-өзүнчө "
+"ажыратыңыз."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Бул дискти чыгарууга болбойт. Анын томдорун өз-өзүнчө ажыратыңыз."
 
-msgid "Could not unmount the volume."
-msgstr "Томду ажыратуу мүмкүн болгон жок."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: чыгаруу үчүн архив файлы керек."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: чыгарууга папка жок."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "{label} чыгаруу токтотулду."
+
+msgid "Moving to trash"
+msgstr "Көчөткөгө көчүрүлүүдө"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: жазууга эч нерсе жок."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: жазуу үчүн процессти баштоо мүмкүн эмес."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -261,8 +435,127 @@ msgstr "Башка менен ачуу"
 msgid "No application is registered for this file."
 msgstr "Бул файл үчүн эч кандай колдонмо катталган жок."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "{name} менен ачуу"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "{name} менен ачылган жок: {error}"
+
+msgid "Untitled folder"
+msgstr "Аталбаган каталог"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: чаптоо үчүн дисктеги папка керек."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: дисктеги файл эмес."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: папканы өзүнүн ичине көчүрүү мүмкүн эмес."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: бул папкада мурунтан эле бар."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: папканы өзүнүн ичине жылдыруу мүмкүн эмес."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: ат катары колдонсо болбойт."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: мурунтан эле жаңырылган."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: чапталган жок."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "{items} элементин {place} папкасына чаптоо жокко чыгарылды."
+
+msgid "Operation cancelled"
+msgstr "Аракет токтотулду"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Trash ичине жылдыруу мүмкүн болгон жок; элемент ордунда калды: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Бул амал үчүн процессти иштетүү мүмүн эмес."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} токтотулду"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} Trash ичине жылдырылды"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} өчүрүлдү"
+
 msgid "Nothing to paste."
 msgstr "Чаптоого эч нерсе жок."
+
+msgid "Multiple folders"
+msgstr "Бир нече каталог"
+
+msgid "Missing destination directory"
+msgstr "Бара турган каталог көрсөтүлгөн эмес"
+
+msgid "Missing temporary file"
+msgstr "Убактылуу файл жок"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Жылган файл {place} ичинде сакталды"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: булагы да, баруу жери да бир"
+
+msgid "Could not safely back up the existing file"
+msgstr "Бар файлдан коопсуз резервдик көчүрмө жасоо мүмүн болгон жок"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "{name} аттуу файл мурунтан эле бар."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: дисктеги файл эмес."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: дисктеги папка эмес."
+
+msgid "Folder name:"
+msgstr "Каталог аты:"
+
+msgid "New Folder"
+msgstr "Жаңы каталог"
+
+msgid "New name:"
+msgstr "Жаңы аты:"
+
+msgid "Rename"
+msgstr "Аталышын өзгөртүү"
+
+msgid "Name for the shortcut:"
+msgstr "Кыскача шилтеме аты:"
+
+msgid "Rename Bookmark"
+msgstr "Бет белгисинин атын өзгөртүү"
 
 msgid "A name is needed."
 msgstr "Аталыш керек."
@@ -273,15 +566,66 @@ msgid_plural "{count} items"
 msgstr[0] "{count} элемент"
 msgstr[1] "{count} элементтер"
 
+msgid "Applications"
+msgstr "Иштемелер"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} байт бош"
+
+msgid "Move Up"
+msgstr "Жогору жылдыруу"
+
+msgid "Move Down"
+msgstr "Төмөн жылдыруу"
+
 msgid "Reconnect…"
 msgstr "Кайра туташтыр…"
+
+msgid "Do Not Connect at Login"
+msgstr "Системага киргенде туташпа"
+
+msgid "Connect at Login"
+msgstr "Системага киргенде туташуу"
 
 msgid "File name"
 msgstr "Файлдын аталышы"
 
 # Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Файлдарды ачуу"
+
+msgid "Select Folder"
+msgstr "Папканы тандоо"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Файлдарды сактоо"
+
+msgid "UFlinux Files"
+msgstr "UFlinux Файлдары"
+
+# Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Айынуу"
+
+msgid "_Open"
+msgstr "_Ачуу"
+
+msgid "_Select"
+msgstr "_Тандоо"
+
+msgid "_Save"
+msgstr "_Сактоо"
+
+msgid "Back (Alt+Left)"
+msgstr "Артка (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Алга (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Каптал панелди ачуу/жабуу (F9)"
 
 msgid "Folder location"
 msgstr "Каталогдун жайгашкан жери"
@@ -289,8 +633,53 @@ msgstr "Каталогдун жайгашкан жери"
 msgid "Search this folder"
 msgstr "Бул каталогду изде"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Жогорку папка (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Издөө (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Тор көрүнүшү"
+
+msgid "List View"
+msgstr "Тизме көрүнүшү"
+
+msgid "Sort by Name"
+msgstr "Аты боюнча иреттөө"
+
+msgid "Sort by Size"
+msgstr "Өлчөмү боюнча иреттөө"
+
+msgid "Sort by Type"
+msgstr "Түрү боюнча иреттөө"
+
+msgid "Sort by Date"
+msgstr "Күнү боюнча иреттөө"
+
+msgid "Automatic Preview"
+msgstr "Автоматтык алдын ала көрүү"
+
+msgid "Show Hidden Files"
+msgstr "Жашыруун файлдарды көрсөтүү"
+
+msgid "Refresh"
+msgstr "Жаңылоо"
+
 msgid "View and Sort"
 msgstr "Көрүү жана иреттөө"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Жаңы папка (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Үстөм каталог"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "{count} файлды учурдагы папкага сактоо"
+msgstr[1] "{count} файлды учурдагы папкага сактоо"
 
 msgid "File _name"
 msgstr "Файл _name"
@@ -314,12 +703,21 @@ msgstr "Түзүү"
 msgid "Could not create the folder"
 msgstr "Каталог түзүү мүмкүн болгон жок"
 
+msgid "Replace existing file?"
+msgstr "Учурдагы файл алмаштырылсынбы?"
+
+msgid "A file with this name already exists."
+msgstr "Бул аттагы файл мурунтан эле бар."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "Алмаштыруу"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Абсолюттук жолду же локалдык файл URIсин киргизиңиз"
+
+msgid "Open Folder"
+msgstr "Каталогду ачуу"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Локалдык каталогду же туташтырылган дискти тандаңыз"
@@ -330,8 +728,63 @@ msgstr "Жүктөлүүдө…"
 msgid "Folder unavailable"
 msgstr "Каталог жеткиликсиз"
 
+msgid "No matching files"
+msgstr "Шайкеш файлдар жок"
+
+msgid "No available items"
+msgstr "Жеткиликтүү элементтер жок"
+
+msgid "No files here"
+msgstr "Бул жерде файлдар жок"
+
+msgid "Bookmark This Folder"
+msgstr "Бул каталогду бет белгисине кошуу"
+
+msgid "Remove Bookmark"
+msgstr "Бет белгисин өчүрүү"
+
+msgid "Extract to Folder"
+msgstr "Каталогго чечүү"
+
 msgid "Open in Terminal"
 msgstr "Терминалда ачуу"
+
+msgid "Empty Trash…"
+msgstr "Кошумча кутуну бошотуу…"
+
+msgid "Restore"
+msgstr "Калыбына келтирүү"
+
+msgid "Open in New Tab"
+msgstr "Жаңы өтмөктө ачуу"
+
+msgid "Open in Other Pane"
+msgstr "Башка панелде ачуу"
+
+msgid "Copy to Other Pane"
+msgstr "Башка панелге көчүрүү"
+
+msgid "Move to Other Pane"
+msgstr "Башка панелге жылдыруу"
+
+msgid "More Actions"
+msgstr "Башка аракеттер"
+
+msgid "(empty file)"
+msgstr "(бош файл)"
+
+msgid "(cannot be shown)"
+msgstr "(көрсөтүүгө болбойт)"
+
+msgid "Size"
+msgstr "Көлөм"
+
+msgid "Date modified"
+msgstr "Өзгөртүлгөн күнү"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Укуктар"
 
 msgid "No visible items"
 msgstr "Көрүнүп турган элементтер жок"
@@ -340,11 +793,43 @@ msgstr "Көрүнүп турган элементтер жок"
 msgid "Preview"
 msgstr "Алдын ала көрүү"
 
+msgid "Next File"
+msgstr "Кийинки файл"
+
+msgid "Previous File"
+msgstr "Мурунку файл"
+
+msgid "Open With…"
+msgstr "Башка менен ачуу…"
+
+msgid "Expand Preview"
+msgstr "Алдын ала көрүүнү кеңейтүү"
+
+msgid "Close Preview"
+msgstr "Алдын ала көрүүнү жабуу"
+
+msgid "Select a file to preview"
+msgstr "Алдын ала көрүү үчүн файлды тандаңыз"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} файл тандалды · {size} файлдарда"
+msgstr[1] "{count} файл тандалды · {size} файлдарда"
+
 msgid "Contents"
 msgstr "Мазмуну"
 
 msgid "Reading…"
 msgstr "Окулууда…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Баштапкы жайгашуу: {path}\n"
+"Өчүрүлгөн: {date}"
 
 msgid "Play preview"
 msgstr "Ойнотууну алдын ала көрүү"
@@ -352,21 +837,35 @@ msgstr "Ойнотууну алдын ала көрүү"
 msgid "This media cannot be played here."
 msgstr "Бул медиа бул жерде ойнотулбайт."
 
+msgid "Size unknown"
+msgstr "Өлчөмү белгисиз"
+
+msgid "Link Target"
+msgstr "Шилтеме максаты"
+
 msgid "Copy Location"
 msgstr "Жайгашкан жерди көчүрүү"
 
 msgid "Open Parent Folder"
 msgstr "Ата каталогун ачуу"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Укуктар"
-
 msgid "Nothing could be read"
 msgstr "Эч нерсе окула алган жок"
 
+msgid "The search answer is not one this program can read."
+msgstr "Издөө жообун бул программа окуй албайт."
+
 msgid "Search files and apps"
 msgstr "Файлдарды жана колдонмолорду издөө"
+
+msgid "Folder and Subfolders"
+msgstr "Папка жана ички папкалар"
+
+msgid "Home"
+msgstr "Башкы папка"
+
+msgid "Everywhere"
+msgstr "Бардык жерден"
 
 msgid "Where to look"
 msgstr "Кайдан издөө керек"
@@ -383,8 +882,30 @@ msgstr "Издөө уланууда…"
 msgid "That search is too long to send."
 msgstr "Бул издөө жөнөтүү үчүн өтө узун."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "{what} индекстелүүдө — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "{what} индекстелүүдө — {total} ичинен {done} аткарылды"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "{total} дал келүүдөн {shown} көрсөтүлдү"
+
 msgid "No matches"
 msgstr "Дал келүүлөр жок"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} элемент"
+msgstr[1] "{count} элементтер"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Издөө жеткиликтүү эмес: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr "Издөө иштеп жатпайт. uflinux-searchd баштаңыз, же кирип-чыгыңыз."
@@ -444,6 +965,10 @@ msgstr "Өткөрүп берүү ылдамдыгы"
 msgid "Measuring speed…"
 msgstr "Өлчөө ылдамдыгы…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} {from} жеринен {to} жерине"
+
 msgid "100% complete"
 msgstr "100% cбүттү"
 
@@ -481,6 +1006,28 @@ msgstr "Токтотулду · {written} жазылды"
 msgid "{written} so far"
 msgstr "{written} ушул убакка чейин"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "болжол менен {count} секунд"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} элемент"
+msgstr[1] "{count} элементтер"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "болжол менен {count} саат"
+msgstr[1] "болжол менен {count} саат"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "болжол менен {count} күн"
+msgstr[1] "болжол менен {count} күн"
+
 msgid "File Operations"
 msgstr "Файл операциялары"
 
@@ -490,14 +1037,75 @@ msgstr "Баарын токтотуу"
 msgid "Cancel All"
 msgstr "Баарын жокко чыгаруу"
 
+msgid "In progress"
+msgstr "Аткарылууда"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Файл амалдары ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "Баарын улантуу"
+
 msgid "Show transfer details"
 msgstr "Өткөрүп берүүнүн чоо-жайын көрсөтүү"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Trash ичинен {rows} кайтарылды"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} кайтарылды"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} алынды"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr ""
+" Калыбына келтирилбеген файлдарды көрүү үчүн {folder} папкасын караңыз."
 
 msgid "Undoing stopped"
 msgstr "Кайтаруу токтотулду"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "{name} алмаштырылды, эски мазмуну жоголду."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "{name} алмаштырылды, бирок сакталган жок."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"{name} калыбына келтирилген жок ({error}). Түп нуска {place} ичинде сакталды"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} / {shown} элемент тандалды"
+msgstr[1] "{count} / {shown} элемент тандалды"
+
 msgid "Empty folder"
 msgstr "Бош каталог"
+
+msgid "No matches. Clear the search to show all items."
+msgstr ""
+"Дал келген нерсе жок. Бардык элементтерди көрсөтүү үчүн издөөнү тазалаңыз."
+
+msgid "Clear Search"
+msgstr "Изөөдү тазалоо"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr ""
+"Бул жайгашкан жерди жүктөө мүмкүн болгон жок. Кайра аракет кылуу үчүн F5 "
+"басыңыз."
+
+msgid "Retry"
+msgstr "Кайталоо"
 
 msgid "Columns"
 msgstr "Багандар"
@@ -505,14 +1113,19 @@ msgstr "Багандар"
 msgid "Restore Selected"
 msgstr "Тандалгандарды калыбына келтирүү"
 
-msgid "Empty Trash…"
-msgstr "Кошумча кутуну бошотуу…"
-
 msgid "Main Menu"
 msgstr "Негизги меню"
 
 msgid "Could not start loading this collection."
 msgstr "Бул коллекцияны жүктөөнү баштоого мүмкүн болгон жок."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: окуу процессин баштоо мүмкүн эмес."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: бул жердеги өзгөрүүлөр каталог кайта жүктөлгөнчө көрүнбөйт."
 
 msgid "Trash is empty"
 msgstr "Таштанды кутусу бош"
@@ -527,16 +1140,18 @@ msgstr "Азырынча эч нерсе жылдызча менен белги�
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} жеткиликсиз"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr ""
-"Бул жайгашкан жерди жүктөө мүмкүн болгон жок. Кайра аракет кылуу үчүн F5 "
-"басыңыз."
+msgid "Enter Administrator Mode"
+msgstr "Администратор режимине кириңиз"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Бул элементти ачуудан мурун Таштанды кутусунан калыбына келтириңиз."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Каптал панелди ачуу/жабуу (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "{name} ачылган жок: {error}"
+
+msgid "Dismiss"
+msgstr "Жап"
 
 msgid "Show All Tabs"
 msgstr "Бардык үзүндүлөрдү көрсөт"
@@ -563,9 +1178,11 @@ msgstr "Дареги"
 msgid "Filter names in this folder"
 msgstr "Бул каталогдогу аталыштарды чыпкалоо"
 
-msgid "No matches. Clear the search to show all items."
-msgstr ""
-"Дал келген нерсе жок. Бардык элементтерди көрсөтүү үчүн издөөнү тазалаңыз."
+msgid "New Tab"
+msgstr "Жаңы өтмөк"
+
+msgid "Split View"
+msgstr "Бөлүнгөн көрүнүш"
 
 msgid "Keyboard Shortcuts"
 msgstr "Клавиатура аркылуу жарлыктар"
@@ -577,29 +1194,20 @@ msgstr "Жокко чыгаруу"
 msgid "Sidebar"
 msgstr "Каптал панель"
 
-msgid "Automatic Preview"
-msgstr "Автоматтык алдын ала көрүү"
-
-msgid "New Folder"
-msgstr "Жаңы каталог"
-
 msgid "Show hidden files"
 msgstr "Жашыруун файлдарды көрсөтүү"
 
-msgid "Picture previews"
-msgstr "Сүрөттөрдүн алдын ала көрүнүштөрү"
+msgid "Show file extensions"
+msgstr "Файл кеңейтүүлөрүн көрсөтүү"
+
+msgid "File previews"
+msgstr "Файлдарды алдын ала көрүү"
 
 msgid "New window"
 msgstr "Жаңы терезе"
 
-msgid "Size"
-msgstr "Көлөм"
-
 msgid "Type"
 msgstr "Түр"
-
-msgid "Date modified"
-msgstr "Өзгөртүлгөн күнү"
 
 msgid "Reverse order"
 msgstr "Тескери тартип"
@@ -610,8 +1218,9 @@ msgstr "Көрүү"
 msgid "Sort By"
 msgstr "Сорттоо боюнча"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Тармак туташуусу ачылган жок: {error}"
 
 msgid "Drive ejected."
 msgstr "Драйв чыгарылды."
@@ -619,17 +1228,11 @@ msgstr "Драйв чыгарылды."
 msgid "Drive operation failed."
 msgstr "Драйв операциясы ийгиликсиз аяктады."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Том тиркелген"
 
 msgid "Volume safe to remove"
 msgstr "Томду алып салууга коопсуз"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Кайра туташтыруудан мурун эскирген бөлүштү ажыратыңыз."
@@ -639,12 +1242,11 @@ msgstr ""
 "Киришүү артыкчылыгын сактоого мүмкүн болгон жок. Жакында кайра аракет "
 "кылыңыз."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"Тек жергиликтүү файлдар жана тиркелген бөлүштөр гана ташталышы мүмкүн."
+msgid "Could not create link."
+msgstr "Шилтеме түзүү мүмкүн болгон жок."
 
-msgid "Could not read the dropped files."
-msgstr "Ташталган файлдарды окууга мүмкүн болгон жок."
+msgid "Restoring from Trash"
+msgstr "Trash'тан калыбына келтирүү"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -653,6 +1255,12 @@ msgstr "{name} үчүн бетбелги алынып салынды"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Белгиленген {name}"
+
+msgid "Bookmark renamed"
+msgstr "Бет белгисинин аты өзгөрдү"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Ал бет белгиси каптал панелде жок"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -666,8 +1274,9 @@ msgstr "Бул элементтерди Таштандыдан калыбына 
 msgid "Delete Permanently"
 msgstr "Толугу менен жок кыл"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "RAR архивдерин түзүү үчүн rar буйругу талап кылынат."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Файлдар көчүрүлгөн жок: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Бул каталог жеткиликсиз."
@@ -678,14 +1287,173 @@ msgstr "Терминалды ачуу мүмкүн болгон жок."
 msgid "Send via Bluetooth…"
 msgstr "Bluetooth аркылуу жибер…"
 
+msgid "New Document"
+msgstr "Жаңы документ"
+
 msgid "Parent folders"
 msgstr "Үстүнкү каталогдор"
 
-msgid "Dismiss"
-msgstr "Жап"
+msgid "Administrator Mode"
+msgstr "Администратор режими"
+
+msgid "Exit"
+msgstr "Чык"
+
+msgid "Exit Administrator Mode"
+msgstr "Администратор режиминен чык"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr ""
+"Администраторду аутентификациялоо жокко чыгарылды же ийгиликсиз аяктады."
+
+msgid "Absolute path"
+msgstr "Абсолюттук жол"
+
+msgid "Reload"
+msgstr "Кайра жүктөө"
+
+msgid "New File"
+msgstr "Жаңы файл"
+
+msgid "Copy To…"
+msgstr "…га көчүрүү"
+
+msgid "Move To…"
+msgstr "…га жылдыруу"
+
+msgid "Save"
+msgstr "Сактоо"
+
+msgid "Save or cancel the current edit first."
+msgstr "Азыркы өзгөртүүнү алгач сактаңыз же жокко чыгарыңыз."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Администратор режими жергиликтүү каталогдорду гана колдойт."
+
+msgid "Working…"
+msgstr "Иштеп жатат…"
+
+msgid "Could not complete the operation"
+msgstr "Операцияны аяктоого мүмкүн болгон жок"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Администратордун туташуусу жабылды. Чыгып, кайра аракет кылыңыз."
+
+msgid "Select a file or folder first."
+msgstr "Алгач файл же каталог тандаңыз."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} жана анын бардык мазмунун туруктуу жок кылуу?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Жаңы аталышын кошкондо, толук багыт жолун киргизиңиз."
+
+msgid "Invalid name or path"
+msgstr "Жараксыз аталыш же жол"
+
+msgid "This folder is read-only."
+msgstr "Бул папка окуу гана."
+
+msgid "Open Desktop in Files"
+msgstr "Жумушчу столду Файлдарда ачуу"
+
+msgid "Change Wallpaper"
+msgstr "Фондук сүрөттү өзгөртүү"
+
+msgid "Display Settings"
+msgstr "Дисплей жөндөөлөрү"
+
+msgid "Delete"
+msgstr "Өчүрүү"
+
+msgid "Copy"
+msgstr "Көчүрүү"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Тек жергиликтүү файлдар жана тиркелген бөлүштөр гана ташталышы мүмкүн."
+
+msgid "Could not read the dropped files."
+msgstr "Ташталган файлдарды окууга мүмкүн болгон жок."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Папканы өзүнө салууга болбойт."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Шилтеме багыты жеткиликсиз же жараксыз."
+
+msgid "New Shortcut"
+msgstr "Жаңы жарлык"
+
+msgid "File, folder or web address"
+msgstr "Файл, каталог же веб-дарек"
+
+msgid "Destination folder"
+msgstr "Багыт кутусу"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Desktop каталогу жеткиликсиз."
+
+msgid "New Shortcut…"
+msgstr "Жаңы жарлык…"
+
+msgid "Paste as Link"
+msgstr "Шилтеме катары чапта"
+
+msgid "Open Target Location"
+msgstr "Ачык максаттын жайгашуусу"
+
+msgid "Create Symbolic Link"
+msgstr "Символикалык шилтеме түз"
+
+msgid "Create Desktop Shortcut"
+msgstr "Рабочий столго жарлык түзүү"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Жаңы үстүнкү көрсөткүч (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Жупташкан үстүнкү көрсөткүч"
+
+msgid "Tabs and panes"
+msgstr "Өтмөктөр жана панелдер"
+
+msgid "Next tab"
+msgstr "Кийинки өтмөк"
+
+msgid "Previous tab"
+msgstr "Мурунку өтмөк"
+
+msgid "Grid"
+msgstr "Тор"
+
+msgid "List"
+msgstr "Тизме"
+
+msgid "Restore Closed Tab"
+msgstr "Жабылган өтмөктү калыбына келтирүү"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Өтмөктү жаңа терезеге жылдыруу"
+
+msgid "Close Other Tabs"
+msgstr "Башка өтмөктөрдү жабуу"
+
+msgid "Close Tab"
+msgstr "Өтмөктү жабуу"
+
+msgid "Icon size"
+msgstr "Сүрөтчөлөрдүн өлчөмү"
+
+msgid "Zoom out"
+msgstr "Кичирейтүү"
+
+msgid "Zoom in"
+msgstr "Чоңойтуу"
+
+msgid "Reset zoom"
+msgstr "Масштабды калыбына келтирүү"
 
 msgid "File Manager"
 msgstr "Файл менеджери"
@@ -717,11 +1485,9 @@ msgstr "Башкарылуучу тармактык бөлүшүлүштөн а�
 msgid "Disconnect a managed network share."
 msgstr "Башкарылуучу тармактык бөлүштү ажыратыңыз."
 
-msgid "Mount a local volume"
+msgid "Authenticate to manage protected files in this tab."
 msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+"Ушул баракчадагы корголгон файлдарды башкаруу үчүн аутентификациялаңыз."
 
 msgid "Safely unmount a local volume"
 msgstr "Жергиликтүү томду коопсуз түрдө ажыратыңыз"
@@ -729,214 +1495,5 @@ msgstr "Жергиликтүү томду коопсуз түрдө ажырат
 msgid "Safely unmount a local volume."
 msgstr "Жергиликтүү томду коопсуз түрдө ажыратыңыз."
 
-
-msgid "Rename"
-msgstr "Аталышын өзгөртүү"
-
-msgid "Save"
-msgstr "Сактоо"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Объект"
-
-msgid "Enter Administrator Mode"
-msgstr "Администратор режимине кириңиз"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr ""
-"Ушул баракчадагы корголгон файлдарды башкаруу үчүн аутентификациялаңыз."
-
-msgid "Absolute path"
-msgstr "Абсолюттук жол"
-
-msgid "Parent Folder"
-msgstr "Үстөм каталог"
-
-msgid "Reload"
-msgstr "Кайра жүктөө"
-
-msgid "New File"
-msgstr "Жаңы файл"
-
-msgid "Copy To…"
-msgstr "…га көчүрүү"
-
-msgid "Move To…"
-msgstr "…га жылдыруу"
-
-msgid "Save or cancel the current edit first."
-msgstr "Азыркы өзгөртүүнү алгач сактаңыз же жокко чыгарыңыз."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Администратор режими жергиликтүү каталогдорду гана колдойт."
-
-msgid "Working…"
-msgstr "Иштеп жатат…"
-
-msgid "Could not complete the operation"
-msgstr "Операцияны аяктоого мүмкүн болгон жок"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "Администратордун туташуусу жабылды. Чыгып, кайра аракет кылыңыз."
-
-msgid "Select a file or folder first."
-msgstr "Алгач файл же каталог тандаңыз."
-
-msgid "Administrator Mode"
-msgstr "Администратор режими"
-
-msgid "Exit"
-msgstr "Чык"
-
-msgid "Exit Administrator Mode"
-msgstr "Администратор режиминен чык"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr ""
-"Администраторду аутентификациялоо жокко чыгарылды же ийгиликсиз аяктады."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "{path} жана анын бардык мазмунун туруктуу жок кылуу?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Жаңы аталышын кошкондо, толук багыт жолун киргизиңиз."
-
-msgid "Invalid name or path"
-msgstr "Жараксыз аталыш же жол"
-
-msgid "Paired tab"
-msgstr "Жупташкан үстүнкү көрсөткүч"
-
-
-msgid "Destination folder"
-msgstr "Багыт кутусу"
-
-msgid "Link Target"
-msgstr "Шилтеме максаты"
-
-msgid "New Shortcut"
-msgstr "Жаңы жарлык"
-
-msgid "New Shortcut…"
-msgstr "Жаңы жарлык…"
-
-msgid "Paste as Link"
-msgstr "Шилтеме катары чапта"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Desktop каталогу жеткиликсиз."
-
-msgid "File, folder or web address"
-msgstr "Файл, каталог же веб-дарек"
-
-msgid "Open Target Location"
-msgstr "Ачык максаттын жайгашуусу"
-
-msgid "Create Symbolic Link"
-msgstr "Символикалык шилтеме түз"
-
-msgid "The link target is unavailable or invalid."
-msgstr "Шилтеме багыты жеткиликсиз же жараксыз."
-
-msgid "Could not create link."
-msgstr "Шилтеме түзүү мүмкүн болгон жок."
-
-msgid "Create Desktop Shortcut"
-msgstr "Рабочий столго жарлык түзүү"
-
-msgid "Show file extensions"
-msgstr "Файл кеңейтүүлөрүн көрсөтүү"
-
-msgid "File previews"
-msgstr "Файлдарды алдын ала көрүү"
-
-msgid "Icon size"
-msgstr "Сүрөтчөлөрдүн өлчөмү"
-
-msgid "Zoom out"
-msgstr "Кичирейтүү"
-
-msgid "Zoom in"
-msgstr "Чоңойтуу"
-
-msgid "Reset zoom"
-msgstr "Масштабды калыбына келтирүү"
-
-msgid "Open"
-msgstr "Ачуу"
-
-msgid "Open With…"
-msgstr "Башка менен ачуу…"
-
-msgid "(empty file)"
-msgstr "(бош файл)"
-
-msgid "(cannot be shown)"
-msgstr "(көрсөтүүгө болбойт)"
-
-msgid "Next File"
-msgstr "Кийинки файл"
-
-msgid "Previous File"
-msgstr "Мурунку файл"
-
-msgid "Expand Preview"
-msgstr "Алдын ала көрүүнү кеңейтүү"
-
-msgid "Close Preview"
-msgstr "Алдын ала көрүүнү жабуу"
-
-msgid "Select a file to preview"
-msgstr "Алдын ала көрүү үчүн файлды тандаңыз"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} файл тандалды · {size} файлдарда"
-msgstr[1] "{count} файл тандалды · {size} файлдарда"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Баштапкы жайгашуу: {path}\n"
-"Өчүрүлгөн: {date}"
-
-msgid "Applications could not be loaded"
-msgstr "Колдонмолор жүктөлө алган жок"
-
-msgid "Applications"
-msgstr "Иштемелер"
-
-msgid "Application unavailable"
-msgstr "Колдонмо жеткиликсиз"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Дүкөнү жеткиликсиз"
-
-msgid "Show in UFlinux Store"
-msgstr "UFlinux Дүкөндө көрсөтүү"
-
-msgid "Show in Files"
-msgstr "Файлдарда көрсөтүү"
-
-msgid "Move to Trash"
-msgstr "Көчөткө көчүрүү"
-
-msgid "This folder is read-only."
-msgstr "Бул папка окуу гана."
-
-msgid "Open Desktop in Files"
-msgstr "Жумушчу столду Файлдарда ачуу"
-
-msgid "Change Wallpaper"
-msgstr "Фондук сүрөттү өзгөртүү"
-
-msgid "Display Settings"
-msgstr "Дисплей жөндөөлөрү"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Папканы өзүнө салууга болбойт."
+#~ msgid "Picture previews"
+#~ msgstr "Сүрөттөрдүн алдын ала көрүнүштөрү"

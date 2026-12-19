@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after కు సెకన్ల సంఖ్య అవసరం"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} సంఖ్య కాదు"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "తెలియని ఎంపిక {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -41,8 +52,10 @@ msgstr ""
 "\n"
 "ఉపయోగం:\n"
 "  uflinux-files [PATH|URL ...]          ఒక విండోను తెరవండి, ప్రతి లొకేషన్‌కు ఒక ట్యాబ్\n"
-"  uflinux-files --sweep-mounts          చనిపోయిన మౌంట్‌లు మరియు మిగిలిపోయిన ఫైళ్లను శుభ్రం చేయండి\n"
-"  uflinux-files --connect-at-login      లాగిన్ సమయంలో కనెక్ట్ అని గుర్తించబడిన షేర్‌లను మౌంట్ చేయండి\n"
+"  uflinux-files --sweep-mounts          చనిపోయిన మౌంట్‌లు మరియు మిగిలిపోయిన ఫైళ్లను శుభ్రం "
+"చేయండి\n"
+"  uflinux-files --connect-at-login      లాగిన్ సమయంలో కనెక్ట్ అని గుర్తించబడిన షేర్‌లను "
+"మౌంట్ చేయండి\n"
 "  uflinux-files --desktop-icons         షెల్ దాన్ని డ్రా చేయకపోతే, డెస్క్‌టాప్‌ను డ్రా చేయండి\n"
 "  uflinux-files --version\n"
 "\n"
@@ -65,8 +78,8 @@ msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
-"డెస్క్‌టాప్ ఆథెంటికేషన్ ఏజెంట్ అందుబాటులో లేదు. UFlinux డెస్క్‌టాప్ రన్ "
-"అవుతోందని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి."
+"డెస్క్‌టాప్ ఆథెంటికేషన్ ఏజెంట్ అందుబాటులో లేదు. UFlinux డెస్క్‌టాప్ రన్ అవుతోందని తనిఖీ చేసి, మళ్లీ "
+"ప్రయత్నించండి."
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "మరో నెట్‌వర్క్ ఆపరేషన్ జరుగుతోంది. కొద్దిసేపట్లో మళ్లీ ప్రయత్నించండి."
@@ -95,9 +108,7 @@ msgstr "{share} ఇప్పటికే కనెక్ట్ చేయబడ�
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
-"{share} మౌంట్ అయింది కానీ అక్కడ ఏదీ స్పందించడం లేదు, కాబట్టి మొదట దాన్ని "
-"శుభ్రం చేయండి."
+msgstr "{share} మౌంట్ అయింది కానీ అక్కడ ఏదీ స్పందించడం లేదు, కాబట్టి మొదట దాన్ని శుభ్రం చేయండి."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
@@ -105,9 +116,7 @@ msgstr "{share}కి ఎప్పుడూ గుర్తుం"
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
-"{share}కు డెస్క్‌టాప్ ధృవీకరణ అవసరం. నెట్‌వర్క్ నుండి తిరిగి కనెక్ట్ "
-"అవ్వండి."
+msgstr "{share}కు డెస్క్‌టాప్ ధృవీకరణ అవసరం. నెట్‌వర్క్ నుండి తిరిగి కనెక్ట్ అవ్వండి."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
@@ -122,8 +131,7 @@ msgstr "{share} ఇకపై జాబితాలో లేదు."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
-"సర్వర్ ఫోల్డర్‌ను చదవలేము. చిరునామా, లాగిన్ మరియు అనుమతులను తనిఖీ చేయండి."
+msgstr "సర్వర్ ఫోల్డర్‌ను చదవలేము. చిరునామా, లాగిన్ మరియు అనుమతులను తనిఖీ చేయండి."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
@@ -146,6 +154,33 @@ msgstr "మద్దతు లేని ప్రామాణీకరణ పద
 msgid "{share} is connected."
 msgstr "{share} కనెక్ట్ చేయబడింది."
 
+msgid "Applications could not be loaded"
+msgstr "అప్లికేషన్లను లోడ్ చేయలేకపోయాము"
+
+msgid "Application unavailable"
+msgstr "అనువర్తనం అందుబాటులో లేదు"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store అందుబాటులో లేదు"
+
+msgid "Open"
+msgstr "తెరువు"
+
+msgid "Show in UFlinux Store"
+msgstr "UFlinux Store లో చూపించు"
+
+msgid "The file clipboard is not valid text."
+msgstr "క్లిప్‌బోర్డ్‌లోని విషయం చెల్లుబాటు అయ్యే టెక్స్ట్ కాదు."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "క్లిప్‌బోర్డ్‌లో తెలియని ఫైల్ ఆపరేషన్ ఉంది."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "స్థానిక ఫైళ్లు మరియు మౌంట్ చేయబడిన షేర్లను మాత్రమే అతికించవచ్చు"
+
+msgid "The file clipboard is too large"
+msgstr "ఫైల్ క్లిప్‌బోర్డ్ చాలా పెద్దది"
+
 msgid "Could not read clipboard files."
 msgstr "క్లిప్‌బోర్డ్ ఫైళ్లను చదవలేకపో"
 
@@ -154,6 +189,10 @@ msgstr "రీడర్‌ను ప్రారంభించలేము."
 
 msgid "Read-only"
 msgstr "చదువుటకు-మాత్రమే"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{total} లో {free} ఖాళీ"
 
 msgid "Format…"
 msgstr "ఆకృతి…"
@@ -183,11 +222,60 @@ msgstr "తిరిగి కనెక్ట్ అవ్వు"
 msgid "Forget"
 msgstr "మర్చిపో"
 
+msgid "Already up to date"
+msgstr "ఇప్పటికే తాజాగా ఉంది"
+
+msgid "Replace this folder?"
+msgstr "ఈ ఫోల్డర్‌ను ప్రతిక్షేపించాలా?"
+
+msgid "Replace this file?"
+msgstr "ఈ ఫైల్‌ను ప్రతిక్షేపించాలా?"
+
+msgid "Replace it with:"
+msgstr "దీనితో ప్రతిక్షేపించండి:"
+
+msgid "The one already there:"
+msgstr "ఇప్పటికే ఉన్నది:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "మిగిలిన {count} ఘర్షణలపై వర్దింపచేయి"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "రద్దుచేయి"
+
+msgid "Skip"
+msgstr "దాటవేయండి"
+
+msgid "_Rename"
+msgstr "_పేరు మార్చండి"
+
+# Matched against installed GNOME translation catalogs.
+msgid "_Replace"
+msgstr "_ప్రతిక్షేపించండి"
+
+msgid "Overwrite if _newer"
+msgstr "_కొత్తదైతే రాయండి"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
-"మీరు కాపీ చేస్తున్న ఫైల్ కొత్తదైతే మాత్రమే ఫోల్డర్‌లోని ఫైల్‌ను భర్తీ "
-"చేయండి."
+msgstr "మీరు కాపీ చేస్తున్న ఫైల్ కొత్తదైతే మాత్రమే ఫోల్డర్‌లోని ఫైల్‌ను భర్తీ చేయండి."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "{items} ఉన్న ఫోల్డర్"
+
+msgid "A folder"
+msgstr "ఒక ఫోల్డర్"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, సవరించిన సమయం {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "“{name}” పేరుతో ఉన్న {kind} ఇప్పటికే {place} లో ఉంది."
 
 msgid "Server type"
 msgstr "సర్వర్ రకం"
@@ -201,10 +289,6 @@ msgstr "సురక్షితమైన కనెక్షన్‌ను ఉ�
 
 msgid "Remember this password"
 msgstr "ఈ పాస్‌వర్డ్‌ను గుర్తుంచుకోండి"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "రద్దుచేయి"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -223,8 +307,52 @@ msgstr "కనెక్ట్ అవుతోంది…"
 msgid "The connection worker stopped. Try again."
 msgstr "కనెక్షన్ వర్కర్ ఆగిపోయింది. మళ్లీ ప్రయత్నించండి."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: మౌంట్‌ను ప్రారంభించలేరు"
+
+msgid "Templates is disabled"
+msgstr "టెంప్లేట్‌లు నిలిపివేయబడ్డాయి"
+
+msgid "The template is no longer available"
+msgstr "టెంప్లేట్ ఇకపై అందుబాటులో లేదు"
+
+msgid "No free name for this template"
+msgstr "ఈ టెంప్లేట్‌కు ఖాళీ పేరు లేదు"
+
 msgid "Format"
 msgstr "ఫార్మాట్"
+
+msgid "Archive name"
+msgstr "ఆర్కైవ్ పేరు"
+
+msgid "Enter a filename."
+msgstr "ఫైల్ పేరును నమోదు చేయండి."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "RAR ఆర్కైవ్‌లను సృష్టించడానికి rar కమాండ్ అవసరం."
+
+msgid "An item with this name already exists."
+msgstr "ఈ పేరుతో అంశం ఇప్పటికే ఉంది."
+
+msgid "Compress"
+msgstr "సంపీడించు"
+
+msgid "Creation cancelled."
+msgstr "సృష్టి రద్దు చేయబడింది."
+
+msgid "The selected items must share a folder"
+msgstr "ఎంచుకున్న అంశాలు ఒకే ఫోల్డర్‌లో ఉండాలి"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "ఈ ఆర్కైవ్‌ను సృష్టించడానికి {tool} అవసరం."
+
+msgid "Show in Files"
+msgstr "ఫైళ్ళులో చూపించు"
+
+msgid "Move to Trash"
+msgstr "ట్రాష్‌కు తరలింపు"
 
 msgid "Unmount"
 msgstr "అన్‌మౌంట్"
@@ -236,24 +364,54 @@ msgstr "బయటకునెట్టు"
 msgid "Properties"
 msgstr "లక్షణాలు"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} వాల్యూమ్"
+
+msgid "DVD Drive"
+msgstr "DVD డ్రైవ్"
+
+msgid "No readable disc"
+msgstr "చదవగలిగే డిస్క్ లేదు"
+
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks తెరవలేకపోయాము."
 
 msgid "The drive changed or is no longer available."
 msgstr "డ్రైవ్ మారింది లేదా ఇకపై అందుబాటులో లేదు."
 
-msgid ""
-"This drive shares power with other drives. Unmount its volumes separately."
-msgstr ""
-"ఈ డ్రైవ్ ఇతర డ్రైవ్‌లతో పవర్‌ను పంచుకుంటుంది. దాని వాల్యూమ్‌లను విడిగా "
-"అన్‌మౌంట్ చేయండి."
-
-msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
-"ఈ డ్రైవ్‌ను ఎజెక్ట్ చేయలేము. దాని వాల్యూమ్‌లను విడిగా అన్‌మౌంట్ చేయండి."
-
 msgid "Could not unmount the volume."
 msgstr "వాల్యూమ్‌ను అన్‌మౌంట్ చేయలేకపోయాము."
+
+msgid ""
+"This drive shares power with other drives. Unmount its volumes separately."
+msgstr "ఈ డ్రైవ్ ఇతర డ్రైవ్‌లతో పవర్‌ను పంచుకుంటుంది. దాని వాల్యూమ్‌లను విడిగా అన్‌మౌంట్ చేయండి."
+
+msgid "This drive cannot be ejected. Unmount its volumes separately."
+msgstr "ఈ డ్రైవ్‌ను ఎజెక్ట్ చేయలేము. దాని వాల్యూమ్‌లను విడిగా అన్‌మౌంట్ చేయండి."
+
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: వెలికితీయడానికి ఆర్కైవ్ ఫైల్ అవసరం."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: వెలికితీయడానికి ఫోల్డర్ లేదు."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "{label} వెలికితీత ఆగిపోయింది."
+
+msgid "Moving to trash"
+msgstr "చెత్తకు తరలించబడుతోంది"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: రాయడానికి ఏమీ లేదు."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: రాయడానికి ప్రక్రియను ప్రారంభించలేరు."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -262,8 +420,127 @@ msgstr "దీనితో తెరువు"
 msgid "No application is registered for this file."
 msgstr "ఈ ఫైల్ కోసం ఏ అప్లికేషన్ రిజిస్టర్"
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "{name} తో తెరువు"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "{name} తో తెరవలేరు: {error}"
+
+msgid "Untitled folder"
+msgstr "శీర్షిక లేని ఫోల్డర్"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: అతికించడానికి డిస్క్‌లో ఫోల్డర్ అవసరం."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: డిస్క్‌లోని ఫైల్ కాదు."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: ఫోల్డర్‌ను దానిలోకే కాపీ చేయలేరు."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: ఇప్పటికే ఈ ఫోల్డర్‌లో ఉంది."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: ఫోల్డర్‌ను దానిలోకే తరలించలేరు."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: పేరుగా ఉపయోగించలేరు."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: ఇప్పటికే తాజాగానే ఉంది."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: అతికించబడలేదు."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "{items} ను {place} లో అతికించడం రద్దయింది."
+
+msgid "Operation cancelled"
+msgstr "కార్యకలాపం రద్దు చేయబడింది"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Trash కు తరలించలేకపోయాం; అంశం ఉన్నచోటే ఉంది: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "ఈ ఆపరేషన్ కోసం వర్కర్‌ను ప్రారంభించలేము."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} ఆగిపోయింది"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} చెత్తబుట్టకు తరలించబడ్డాయి"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} తొలగించబడ్డాయి"
+
 msgid "Nothing to paste."
 msgstr "అతికించడానికి ఏ"
+
+msgid "Multiple folders"
+msgstr "అనేక ఫోల్డర్‌లు"
+
+msgid "Missing destination directory"
+msgstr "గమ్య ఫోల్డర్ లేదు"
+
+msgid "Missing temporary file"
+msgstr "తాత్కాలిక ఫైల్ లేదు"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. తరలించిన ఫైల్ {place} లో సేవ్ చేయబడింది"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: మూలం, గమ్యస్థానం ఒకటే"
+
+msgid "Could not safely back up the existing file"
+msgstr "ఉన్న ఫైల్‌ను సురక్షితంగా బ్యాకప్ చేయలేము"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "{name} పేరుతో ఫైల్ ఇప్పటికే ఉంది."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: డిస్క్‌లోని ఫైల్ కాదు."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: డిస్క్‌లోని ఫోల్డర్ కాదు."
+
+msgid "Folder name:"
+msgstr "ఫోల్డర్ పేరు:"
+
+msgid "New Folder"
+msgstr "కొత్త ఫోల్డర్"
+
+msgid "New name:"
+msgstr "కొత్త పేరు:"
+
+msgid "Rename"
+msgstr "పేరు మార్చు"
+
+msgid "Name for the shortcut:"
+msgstr "షార్ట్‌కట్‌కు పేరు:"
+
+msgid "Rename Bookmark"
+msgstr "పుస్తక గుర్తు పేరు మార్చు"
 
 msgid "A name is needed."
 msgstr "ఒక పేరు అవసరం."
@@ -274,15 +551,64 @@ msgid_plural "{count} items"
 msgstr[0] "{count} వస్తువు"
 msgstr[1] "{count} వస్తువులు"
 
+msgid "Applications"
+msgstr "అనువర్తనాలు"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} బైట్లు ఖాళీ"
+
+msgid "Move Up"
+msgstr "పైకి జరపండి"
+
+msgid "Move Down"
+msgstr "కిందికి జరపండి"
+
 msgid "Reconnect…"
 msgstr "తిరిగి కనెక్ట్ చేయండి…"
+
+msgid "Do Not Connect at Login"
+msgstr "లాగిన్‌లో అనుసంధానం చేయవద్దు"
+
+msgid "Connect at Login"
+msgstr "లాగిన్‌లో అనుసంధానం చేయండి"
 
 msgid "File name"
 msgstr "ఫైల్ పేరు"
 
+msgid "Open Files"
+msgstr "ఫైళ్ళను తెరవండి"
+
+msgid "Select Folder"
+msgstr "ఫోల్డర్‌ను ఎంచుకోండి"
+
+msgid "Save Files"
+msgstr "ఫైళ్ళను భద్రపరచండి"
+
+msgid "UFlinux Files"
+msgstr "UFlinux ఫైల్స్"
+
 # Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "రద్దుచేయి (_C)"
+
+msgid "_Open"
+msgstr "_తెరువు"
+
+msgid "_Select"
+msgstr "_ఎంచుకో"
+
+msgid "_Save"
+msgstr "_భద్రపరచు"
+
+msgid "Back (Alt+Left)"
+msgstr "వెనుకకు (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "ముందుకు (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "సైడ్‌బార్‌ను టాగిల్ చేయండి (F9)"
 
 msgid "Folder location"
 msgstr "ఫోల్డర్ స్థానం"
@@ -290,8 +616,53 @@ msgstr "ఫోల్డర్ స్థానం"
 msgid "Search this folder"
 msgstr "ఈ ఫోల్డర్‌లో వెతకండి"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "తల్లి ఫోల్డర్ (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "శోధన (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "గ్రిడ్ దృశ్యం"
+
+msgid "List View"
+msgstr "జాబితా దృశ్యం"
+
+msgid "Sort by Name"
+msgstr "పేరు ప్రకారం క్రమబద్ధించు"
+
+msgid "Sort by Size"
+msgstr "పరిమాణం ప్రకారం క్రమబద్ధించు"
+
+msgid "Sort by Type"
+msgstr "రకం ప్రకారం క్రమబద్ధించు"
+
+msgid "Sort by Date"
+msgstr "తేదీ ప్రకారం క్రమబద్ధించు"
+
+msgid "Automatic Preview"
+msgstr "ఆటోమేటిక్ ప్రివ్యూ"
+
+msgid "Show Hidden Files"
+msgstr "దాచిన ఫైళ్ళను చూపించు"
+
+msgid "Refresh"
+msgstr "రీఫ్రెష్ చేయి"
+
 msgid "View and Sort"
 msgstr "చూ"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "కొత్త ఫోల్డర్ (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "పేరెంట్ ఫోల్డర్"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "ప్రస్తుత ఫోల్డర్‌లో {count} ఫైల్‌ను సేవ్ చేయి"
+msgstr[1] "ప్రస్తుత ఫోల్డర్‌లో {count} ఫైళ్లను సేవ్ చేయి"
 
 msgid "File _name"
 msgstr "ఫైల్ _name"
@@ -315,12 +686,21 @@ msgstr "సృష్టించండి"
 msgid "Could not create the folder"
 msgstr "ఫోల్డర్‌ను సృష్టించలేకపోయాము"
 
+msgid "Replace existing file?"
+msgstr "ఉన్న ఫైల్‌ను ప్రతిక్షేపించాలా?"
+
+msgid "A file with this name already exists."
+msgstr "ఈ పేరుతో ఫైల్ ఇప్పటికే ఉంది."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "పునఃస్థాపించు"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "అబ్సొల్యూట్ పాత్ లేదా లోకల్ ఫైల్ URIని నమోదు చేయండి"
+
+msgid "Open Folder"
+msgstr "ఫోల్డర్‌ను తెరవండి"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "లోకల్ ఫోల్డర్ లేదా కనెక్ట్ చేసిన డ్రైవ్‌ను ఎంచుకోండి"
@@ -332,8 +712,63 @@ msgstr "లోడవుతోంది…"
 msgid "Folder unavailable"
 msgstr "ఫోల్డర్ అందుబా"
 
+msgid "No matching files"
+msgstr "సరిపోలే ఫైళ్లు లేవు"
+
+msgid "No available items"
+msgstr "అందుబాటులో అంశాలు లేవు"
+
+msgid "No files here"
+msgstr "ఇక్కడ ఫైళ్లు లేవు"
+
+msgid "Bookmark This Folder"
+msgstr "ఈ ఫోల్డర్‌ను బుక్‌మార్క్ చేయండి"
+
+msgid "Remove Bookmark"
+msgstr "పుస్తక గుర్తును తీసివేయండి"
+
+msgid "Extract to Folder"
+msgstr "ఫోల్డర్‌కు వెలికితీయండి"
+
 msgid "Open in Terminal"
 msgstr "టెర్మినల్‌లో తెరవండి"
+
+msgid "Empty Trash…"
+msgstr "చెత్తను ఖాళీ చేయి…"
+
+msgid "Restore"
+msgstr "పునరుద్ధరించు"
+
+msgid "Open in New Tab"
+msgstr "కొత్త ట్యాబ్‌లో తెరవండి"
+
+msgid "Open in Other Pane"
+msgstr "ఇతర ప్యానెల్‌లో తెరవండి"
+
+msgid "Copy to Other Pane"
+msgstr "ఇతర ప్యానెల్‌లోకి కాపీ చేయండి"
+
+msgid "Move to Other Pane"
+msgstr "ఇతర ప్యానెల్‌లోకి తరలించండి"
+
+msgid "More Actions"
+msgstr "మరిన్ని చర్యలు"
+
+msgid "(empty file)"
+msgstr "(ఖాళీ ఫైలు)"
+
+msgid "(cannot be shown)"
+msgstr "(చూపడం సాధ్యం కాదు)"
+
+msgid "Size"
+msgstr "పరిమాణం"
+
+msgid "Date modified"
+msgstr "సవరించిన తేదీ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "అనుమతులు"
 
 msgid "No visible items"
 msgstr "కనిపించే అంశాలు లేవు"
@@ -342,6 +777,30 @@ msgstr "కనిపించే అంశాలు లేవు"
 msgid "Preview"
 msgstr "మునుజూపు"
 
+msgid "Next File"
+msgstr "తదుపరి ఫైలు"
+
+msgid "Previous File"
+msgstr "మునుపటి ఫైలు"
+
+msgid "Open With…"
+msgstr "దీనితో తెరువు…"
+
+msgid "Expand Preview"
+msgstr "మునుజూపును విస్తరించు"
+
+msgid "Close Preview"
+msgstr "మునుజూపును మూసివేయి"
+
+msgid "Select a file to preview"
+msgstr "మునుజూపు చూడటానికి ఒక ఫైలును ఎంచుకోండి"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} దస్త్రం ఎంపిక చేయబడింది · దస్త్రాల్లో {size}"
+msgstr[1] "{count} దస్త్రాలు ఎంపిక చేయబడ్డాయి · దస్త్రాల్లో {size}"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "విషయములు"
@@ -349,11 +808,25 @@ msgstr "విషయములు"
 msgid "Reading…"
 msgstr "చదువుతోంది…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"అసలు స్థానం: {path}\n"
+"తొలగించిన తేదీ: {date}"
+
 msgid "Play preview"
 msgstr "ప్రివ్యూ ప్లే చేయండి"
 
 msgid "This media cannot be played here."
 msgstr "ఈ మీడియాను ఇక్కడ ప్లే చేయలేరు."
+
+msgid "Size unknown"
+msgstr "పరిమాణం తెలియదు"
+
+msgid "Link Target"
+msgstr "లింక్ టార్గెట్"
 
 msgid "Copy Location"
 msgstr "కాపీ చేయించే స్థానం"
@@ -361,15 +834,23 @@ msgstr "కాపీ చేయించే స్థానం"
 msgid "Open Parent Folder"
 msgstr "తల్లి ఫోల్డర్‌ను తెరువు"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "అనుమతులు"
-
 msgid "Nothing could be read"
 msgstr "ఏమీ చదవబడలేదు"
 
+msgid "The search answer is not one this program can read."
+msgstr "శోధన సమాధానం ఈ ప్రోగ్రామ్ చదవగలిగే ప్రారూపంలో లేదు."
+
 msgid "Search files and apps"
 msgstr "ఫైళ్లు మరియు యాప్‌లను శోధించు"
+
+msgid "Folder and Subfolders"
+msgstr "ఫోల్డర్ మరియు ఉప ఫోల్డర్లు"
+
+msgid "Home"
+msgstr "హోమ్"
+
+msgid "Everywhere"
+msgstr "అన్ని చోట్లా"
 
 msgid "Where to look"
 msgstr "ఎక్కడ వెతకాలి"
@@ -387,12 +868,33 @@ msgstr "వెతుకుతోంది..."
 msgid "That search is too long to send."
 msgstr "ఆ శోధనను పంపడానికి చాలా పొడవుగా ఉంది."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "{what} సూచిక రూపొందుతోంది — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "{what} సూచిక రూపొందుతోంది — {total} లో {done} పూర్తయ్యాయి"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "{total} సరిపోలికల్లో {shown} చూపిస్తోంది"
+
 msgid "No matches"
 msgstr "సరిపోలికలు లేవు"
 
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} వస్తువు"
+msgstr[1] "{count} వస్తువులు"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "శోధన అందుబాటులో లేదు: {reason}"
+
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
-"శోధన నడుస్తోంది కాదు. uflinux-searchd ప్రారంభించు, లేదా లాగ్ అవుట్ చేసి"
+msgstr "శోధన నడుస్తోంది కాదు. uflinux-searchd ప్రారంభించు, లేదా లాగ్ అవుట్ చేసి"
 
 msgid "Search took too long to answer. Try again."
 msgstr "సెర్చ్"
@@ -401,8 +903,7 @@ msgid "The index is being rebuilt. Try again in a moment."
 msgstr "ఇండెక్స్ పునర్నిర్మించబడుతోంది. కొద్దిసేపట్లో మళ్లీ ప్రయత్నించండి."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
-"ఒకేసారి చూపించడానికి చాలా ఎక్కువ మ్యాచ్‌లు ఉన్నాయి. శోధనను సంకుచితం చేయండి."
+msgstr "ఒకేసారి చూపించడానికి చాలా ఎక్కువ మ్యాచ్‌లు ఉన్నాయి. శోధనను సంకుచితం చేయండి."
 
 msgid "The search index rejected this query."
 msgstr "శోధన ఇండెక్స్ ఈ క్వెరీని తిరస్కరించింది."
@@ -451,6 +952,10 @@ msgstr "బదిలీ వేగం"
 msgid "Measuring speed…"
 msgstr "వేగాన్ని కొలుస్తోంది…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{from} నుండి {to} కు {verb} {detail}"
+
 msgid "100% complete"
 msgstr "100% cపూర్తయింది"
 
@@ -489,6 +994,28 @@ msgstr "నిలిపివేయబడింది · {written} రాయబ�
 msgid "{written} so far"
 msgstr "{written} ఇప్పటివరకు"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "సుమారు {count} సెకన్లు"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} వస్తువు"
+msgstr[1] "{count} వస్తువులు"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "సుమారు {count} గంట"
+msgstr[1] "సుమారు {count} గంటలు"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "సుమారు {count} రోజు"
+msgstr[1] "సుమారు {count} రోజులు"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "దస్త్ర పరిక్రియలు"
@@ -499,14 +1026,71 @@ msgstr "అన్నీ నిలిపివేయి"
 msgid "Cancel All"
 msgstr "అన్నింటినీ రద్దు చేయి"
 
+msgid "In progress"
+msgstr "జరుగుతోంది"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "ఫైల్ చర్యలు ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "అన్నీ కొనసాగించండి"
+
 msgid "Show transfer details"
 msgstr "బదిలీ వివరాలు చూపించు"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "చెత్తబుట్ట నుంచి తిరిగి తీసుకొచ్చినవి: {rows}"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "తిరిగి తరలించినవి: {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "తొలగించినవి: {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " పునరుద్ధరించని ఫైళ్లు ఉన్నాయేమో {folder} లో చూడండి."
 
 msgid "Undoing stopped"
 msgstr "రద్దు ఆపబడింది"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "పాత విషయాలు పోయిన {name} భర్తీ చేయబడింది."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "{name} భర్తీ చేయబడింది, దాన్ని ఉంచలేకపోయాం."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "{name} ను పునరుద్ధరించలేకపోయాం ({error}). అసలు ఫైల్ {place} లో సేవ్ చేయబడింది"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} / {shown} అంశం ఎంపిక చేయబడింది"
+msgstr[1] "{count} / {shown} అంశాలు ఎంపిక చేయబడ్డాయి"
+
 msgid "Empty folder"
 msgstr "ఖాళీ ఫోల్డర్"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "సరిపోలికలు లేవు. అన్ని ఐటమ్‌లను చూపించడానికి శోధనను తొలగించండి."
+
+msgid "Clear Search"
+msgstr "శోధనను తొలగించండి"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "ఈ స్థానాన్ని లోడ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించడానికి F5 నొక్కండి."
+
+msgid "Retry"
+msgstr "తిరిగి ప్రయత్నించండి"
 
 msgid "Columns"
 msgstr "కాలమ్‌లు"
@@ -514,14 +1098,19 @@ msgstr "కాలమ్‌లు"
 msgid "Restore Selected"
 msgstr "ఎంచుకున్నవి పునరుద్ధరించు"
 
-msgid "Empty Trash…"
-msgstr "చెత్తను ఖాళీ చేయి…"
-
 msgid "Main Menu"
 msgstr "ప్రధాన మెనూ"
 
 msgid "Could not start loading this collection."
 msgstr "ఈ సేకరణను లోడ్ చేయడం ప్రారంభించలేకపోయాము."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: రీడర్‌ను ప్రారంభించలేరు."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: ఈ ఫోల్డర్‌ను రీలోడ్ చేసే వరకు ఇక్కడి మార్పులు కనిపించవు."
 
 msgid "Trash is empty"
 msgstr "చెత"
@@ -536,14 +1125,18 @@ msgstr "ఇంకా ఏదీ స్టార్ చేయబడలేదు"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} అందుబాటులో లేదు"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "ఈ స్థానాన్ని లోడ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించడానికి F5 నొక్కండి."
+msgid "Enter Administrator Mode"
+msgstr "అడ్మినిస్ట్రేటర్ మోడ్‌లోకి ప్రవేశించండి"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "దీన్ని తెరవడానికి ముందు ట్రాష్ నుండి ఈ అంశాన్ని పునరుద్ధరించండి."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "సైడ్‌బార్‌ను టాగిల్ చేయండి (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "{name} ను తెరవలేరు: {error}"
+
+msgid "Dismiss"
+msgstr "మూసివేయి"
 
 msgid "Show All Tabs"
 msgstr "అన్ని ట"
@@ -572,8 +1165,11 @@ msgstr "చిరునామా"
 msgid "Filter names in this folder"
 msgstr "ఈ ఫోల్డర్‌లోని ఫిల్టర్ పేర్లు"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "సరిపోలికలు లేవు. అన్ని ఐటమ్‌లను చూపించడానికి శోధనను తొలగించండి."
+msgid "New Tab"
+msgstr "కొత్త ట్యాబ్"
+
+msgid "Split View"
+msgstr "విభజిత దృశ్యం"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -586,30 +1182,21 @@ msgstr "రద్దుచేయి"
 msgid "Sidebar"
 msgstr "సైడ్‌బార్"
 
-msgid "Automatic Preview"
-msgstr "ఆటోమేటిక్ ప్రివ్యూ"
-
-msgid "New Folder"
-msgstr "కొత్త ఫోల్డర్"
-
 msgid "Show hidden files"
 msgstr "దాచిన ఫైళ్లను చూపించు"
 
-msgid "Picture previews"
-msgstr "చిత్ర ప్రివ్యూలు"
+msgid "Show file extensions"
+msgstr "దస్త్రపు పొడిగింతలను చూపించు"
+
+msgid "File previews"
+msgstr "దస్త్రాల మునుజూపులు"
 
 msgid "New window"
 msgstr "కొత్త విండో"
 
-msgid "Size"
-msgstr "పరిమాణం"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "రకం"
-
-msgid "Date modified"
-msgstr "సవరించిన తేదీ"
 
 msgid "Reverse order"
 msgstr "విలోమ క్రమం"
@@ -620,8 +1207,9 @@ msgstr "వీక్షించు"
 msgid "Sort By"
 msgstr "ద్వారా అమర్చు"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "నెట్‌వర్క్ కనెక్షన్‌ను తెరవలేరు: {error}"
 
 msgid "Drive ejected."
 msgstr "డ్రైవ్ బయటకు తీయ"
@@ -629,31 +1217,23 @@ msgstr "డ్రైవ్ బయటకు తీయ"
 msgid "Drive operation failed."
 msgstr "డ్రైవ్ ఆపరేషన్ విఫలమైంది."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "వాల్యూమ్ మౌంట్ చేయబడింది"
 
 msgid "Volume safe to remove"
 msgstr "వాల్యూమ్‌ను తొలగించడానికి సురక్షితం"
 
-msgid "Could not change the volume mount"
-msgstr ""
-
 msgid "Disconnect the stale share before reconnecting."
 msgstr "తిరిగి కనెక్ట్ చేయడానికి ముందు స్టేల్ షేర్‌ను డిస్‌కనెక్ట్ చేయండి."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
-"లాగిన్ ప్రాధాన్యతను సేవ్ చేయలేకపోయాము. కొద్దిసేపట్లో మళ్లీ ప్రయత్నించండి."
+msgstr "లాగిన్ ప్రాధాన్యతను సేవ్ చేయలేకపోయాము. కొద్దిసేపట్లో మళ్లీ ప్రయత్నించండి."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"కేవలం స్థానిక ఫైళ్లు మరియు మౌంట్ చేయబడిన షేర్లను మాత్రమే డ్రాప్ చేయవచ్చు."
+msgid "Could not create link."
+msgstr "లింక్‌ను సృష్టించలేకపోయాము."
 
-msgid "Could not read the dropped files."
-msgstr "డ్రాప్ చేస"
+msgid "Restoring from Trash"
+msgstr "Trash నుండి పునరుద్ధరించబడుతోంది"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -662,6 +1242,12 @@ msgstr "{name} కోసం బుక్‌మార్క్ తొలగి"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "బుక్‌మార్క్ చేయబడింది {name}"
+
+msgid "Bookmark renamed"
+msgstr "పుస్తక గుర్తు పేరు మార్చబడింది"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "ఆ బుక్‌మార్క్ ఇకపై సైడ్‌బార్‌లో లేదు"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -675,8 +1261,9 @@ msgstr "ఈ అంశాలను చెత్త నుండి తిరి�
 msgid "Delete Permanently"
 msgstr "శాశ్వతంగా తొలగించు"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "RAR ఆర్కైవ్‌లను సృష్టించడానికి rar కమాండ్ అవసరం."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "ఫైళ్లను కాపీ చేయలేకపోయాం: {error}"
 
 msgid "This folder is unavailable."
 msgstr "ఈ ఫోల్డర్ అందుబాటులో లేదు."
@@ -687,14 +1274,172 @@ msgstr "టెర్మినల్‌ను తెరవలేకపోయా�
 msgid "Send via Bluetooth…"
 msgstr "Bluetooth ద్వారా పంపండి…"
 
+msgid "New Document"
+msgstr "కొత్త పత్రం"
+
 msgid "Parent folders"
 msgstr "పేరెంట్ ఫోల్డర్లు"
 
-msgid "Dismiss"
-msgstr "మూసివేయి"
+msgid "Administrator Mode"
+msgstr "అడ్మినిస్ట్రేటర్ మోడ్"
+
+msgid "Exit"
+msgstr "నిష్క్రమించు"
+
+msgid "Exit Administrator Mode"
+msgstr "అడ్మినిస్ట్రేటర్ మోడ్ నుండి నిష్క్రమించు"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "అడ్మినిస్ట్రేటర్ ప్రామాణీకరణ రద్దు చేయబడింది లేద"
+
+msgid "Absolute path"
+msgstr "అబ్సొల్"
+
+msgid "Reload"
+msgstr "రీలోడ్"
+
+msgid "New File"
+msgstr "కొత్త ఫైల్"
+
+msgid "Copy To…"
+msgstr "కాపీ చేయి…"
+
+msgid "Move To…"
+msgstr "వెళ్లు…"
+
+msgid "Save"
+msgstr "సేవ్"
+
+msgid "Save or cancel the current edit first."
+msgstr "మొదట ప్రస్తుత ఎడిట్‌ను సేవ్ చేయండి లేదా రద్దు చేయండి."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "అడ్మినిస్ట్రేటర్ మోడ్ లోకల్ ఫోల్డర్లకు మాత్రమే మద్దతు ఇస్తుంది."
+
+msgid "Working…"
+msgstr "పని చేస్తోంది…"
+
+msgid "Could not complete the operation"
+msgstr "ఆపరేషన్‌ను పూర్తి చేయలేకపోయాము"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "అడ్మినిస్ట్రేటర్ కనెక్షన్ మూసివేయబడింది. బయటకు వెళ్లి మళ్లీ ప్రయత్నించండి."
+
+msgid "Select a file or folder first."
+msgstr "మొదట ఒక ఫైల్ లేదా ఫోల్డర"
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path} మరియు దానిలోని అన్ని విషయాలను శాశ్వతంగా తొలగించాలా?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "కొత్త పేరుతో సహా"
+
+msgid "Invalid name or path"
+msgstr "చెల్లని పేరు లేదా మార్గం"
+
+msgid "This folder is read-only."
+msgstr "ఈ ఫోల్డర్ రీడ్-ఆన్లీ."
+
+msgid "Open Desktop in Files"
+msgstr "ఫైళ్ళులో డెస్క్‌టాప్ తెరవండి"
+
+msgid "Change Wallpaper"
+msgstr "వాల్‌పేపర్ మార్చు"
+
+msgid "Display Settings"
+msgstr "డిస్‌ప్లే అమరికలు"
+
+msgid "Delete"
+msgstr "తొలగించు"
+
+msgid "Copy"
+msgstr "ప్రతి"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "కేవలం స్థానిక ఫైళ్లు మరియు మౌంట్ చేయబడిన షేర్లను మాత్రమే డ్రాప్ చేయవచ్చు."
+
+msgid "Could not read the dropped files."
+msgstr "డ్రాప్ చేస"
+
+msgid "A folder cannot be dropped into itself."
+msgstr "ఒక ఫోల్డర్‌ను దానిలోనే డ్రాప్ చేయలేరు."
+
+msgid "The link target is unavailable or invalid."
+msgstr "లింక్ టార్గెట్ అందుబాటులో లేదు లేదా చెల్లనిది."
+
+msgid "New Shortcut"
+msgstr "కొత్త షార్ట్‌కట్"
+
+msgid "File, folder or web address"
+msgstr "ఫైల్, ఫోల్డర్ లేదా వెబ్ చిరునామా"
+
+msgid "Destination folder"
+msgstr "�మ్య ఫోల్డర్"
+
+msgid "The Desktop folder is unavailable."
+msgstr "డెస్క్‌టాప్ ఫోల్డర్ అందుబాటులో లేదు."
+
+msgid "New Shortcut…"
+msgstr "కొత్త షార్ట్‌కట్…"
+
+msgid "Paste as Link"
+msgstr "లింక్‌గా అతికించు"
+
+msgid "Open Target Location"
+msgstr "ఓపెన్ టార్గెట్ లొకేషన్"
+
+msgid "Create Symbolic Link"
+msgstr "సింబాలిక్ లింక్‌ను సృష్టించు"
+
+msgid "Create Desktop Shortcut"
+msgstr "డెస్క్‌టాప్ షార్ట్‌కట్ సృష్టించు"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "కొత్త ట్యాబ్ (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "జత చేయబడిన ట్యాబ్"
+
+msgid "Tabs and panes"
+msgstr "ట్యాబ్‌లు మరియు ప్యానెల్లు"
+
+msgid "Next tab"
+msgstr "తదుపరి ట్యాబ్"
+
+msgid "Previous tab"
+msgstr "మునుపటి ట్యాబ్"
+
+msgid "Grid"
+msgstr "గ్రిడ్"
+
+msgid "List"
+msgstr "జాబితా"
+
+msgid "Restore Closed Tab"
+msgstr "మూసివేసిన ట్యాబ్‌ను పునరుద్ధరించండి"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "ట్యాబ్‌ను కొత్త కిటికీకి తరలించండి"
+
+msgid "Close Other Tabs"
+msgstr "ఇతర ట్యాబ్‌లను మూసివేయండి"
+
+msgid "Close Tab"
+msgstr "ట్యాబ్‌ను మూసివేయండి"
+
+msgid "Icon size"
+msgstr "ప్రతీక పరిమాణం"
+
+msgid "Zoom out"
+msgstr "చిన్నదిచేయి"
+
+msgid "Zoom in"
+msgstr "పెద్దదిచేయి"
+
+msgid "Reset zoom"
+msgstr "జూమ్ తిరిగి అమర్చు"
 
 msgid "File Manager"
 msgstr "ఫైల్ మేనేజర్"
@@ -716,9 +1461,7 @@ msgid "Connect to a network share"
 msgstr "నెట్‌వర్క్ షేర్‌కు కనెక్ట్ అవ్వండి"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
-"నెట్‌వర్క్ షేర్‌కు కనెక్ట్ అవ్వడానికి మీ లోకల్ ఖాతా పాస్‌వర్డ్‌ను నమోదు "
-"చేయండి."
+msgstr "నెట్‌వర్క్ షేర్‌కు కనెక్ట్ అవ్వడానికి మీ లోకల్ ఖాతా పాస్‌వర్డ్‌ను నమోదు చేయండి."
 
 msgid "Disconnect a managed network share"
 msgstr "నిర్వహించ"
@@ -726,11 +1469,8 @@ msgstr "నిర్వహించ"
 msgid "Disconnect a managed network share."
 msgstr "నిర్వహించబడే నెట్‌వర్క్ షేర్‌ను డిస్‌కనెక్"
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+msgid "Authenticate to manage protected files in this tab."
+msgstr "ఈ ట్యాబ్‌లో రక్షిత ఫైళ్లను నిర్వహించడానికి ప్రమాణీకరించండి."
 
 msgid "Safely unmount a local volume"
 msgstr "స్థానిక వాల్యూమ్‌ను సురక్షితంగా అన్‌మౌంట్ చే"
@@ -738,214 +1478,5 @@ msgstr "స్థానిక వాల్యూమ్‌ను సురక్�
 msgid "Safely unmount a local volume."
 msgstr "స్థానిక వాల్యూమ్‌ను సురక్షితంగా అన్‌మౌంట్ చేయండి."
 
-
-msgid "Rename"
-msgstr "పేరు మార్చు"
-
-msgid "Save"
-msgstr "సేవ్"
-
-msgid "Enter Administrator Mode"
-msgstr "అడ్మినిస్ట్రేటర్ మోడ్‌లోకి ప్రవేశించండి"
-
-msgid "Administrator Mode"
-msgstr "అడ్మినిస్ట్రేటర్ మోడ్"
-
-msgid "Exit"
-msgstr "నిష్క్రమించు"
-
-msgid "Exit Administrator Mode"
-msgstr "అడ్మినిస్ట్రేటర్ మోడ్ నుండి నిష్క్రమించు"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "అడ్మినిస్ట్రేటర్ ప్రామాణీకరణ రద్దు చేయబడింది లేద"
-
-msgid "Move To…"
-msgstr "వెళ్లు…"
-
-msgid "Save or cancel the current edit first."
-msgstr "మొదట ప్రస్తుత ఎడిట్‌ను సేవ్ చేయండి లేదా రద్దు చేయండి."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "అడ్మినిస్ట్రేటర్ మోడ్ లోకల్ ఫోల్డర్లకు మాత్రమే మద్దతు ఇస్తుంది."
-
-msgid "Working…"
-msgstr "పని చేస్తోంది…"
-
-msgid "Could not complete the operation"
-msgstr "ఆపరేషన్‌ను పూర్తి చేయలేకపోయాము"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr ""
-"అడ్మినిస్ట్రేటర్ కనెక్షన్ మూసివేయబడింది. బయటకు వెళ్లి మళ్లీ ప్రయత్నించండి."
-
-msgid "Select a file or folder first."
-msgstr "మొదట ఒక ఫైల్ లేదా ఫోల్డర"
-
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} వాల్యూమ్"
-
-msgid "Absolute path"
-msgstr "అబ్సొల్"
-
-msgid "Reload"
-msgstr "రీలోడ్"
-
-msgid "New File"
-msgstr "కొత్త ఫైల్"
-
-msgid "Copy To…"
-msgstr "కాపీ చేయి…"
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "{path} మరియు దానిలోని అన్ని విషయాలను శాశ్వతంగా తొలగించాలా?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "కొత్త పేరుతో సహా"
-
-msgid "Invalid name or path"
-msgstr "చెల్లని పేరు లేదా మార్గం"
-
-msgid "Paired tab"
-msgstr "జత చేయబడిన ట్యాబ్"
-
-
-msgid "Link Target"
-msgstr "లింక్ టార్గెట్"
-
-msgid "Parent Folder"
-msgstr "పేరెంట్ ఫోల్డర్"
-
-msgid "Destination folder"
-msgstr "�మ్య ఫోల్డర్"
-
-msgid "New Shortcut"
-msgstr "కొత్త షార్ట్‌కట్"
-
-msgid "Could not create link."
-msgstr "లింక్‌ను సృష్టించలేకపోయాము."
-
-msgid "New Shortcut…"
-msgstr "కొత్త షార్ట్‌కట్…"
-
-msgid "Paste as Link"
-msgstr "లింక్‌గా అతికించు"
-
-msgid "The link target is unavailable or invalid."
-msgstr "లింక్ టార్గెట్ అందుబాటులో లేదు లేదా చెల్లనిది."
-
-msgid "File, folder or web address"
-msgstr "ఫైల్, ఫోల్డర్ లేదా వెబ్ చిరునామా"
-
-msgid "Open Target Location"
-msgstr "ఓపెన్ టార్గెట్ లొకేషన్"
-
-msgid "The Desktop folder is unavailable."
-msgstr "డెస్క్‌టాప్ ఫోల్డర్ అందుబాటులో లేదు."
-
-msgid "Create Symbolic Link"
-msgstr "సింబాలిక్ లింక్‌ను సృష్టించు"
-
-msgid "Create Desktop Shortcut"
-msgstr "డెస్క్‌టాప్ షార్ట్‌కట్ సృష్టించు"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "ఈ ట్యాబ్‌లో రక్షిత ఫైళ్లను నిర్వహించడానికి ప్రమాణీకరించండి."
-
-msgid "Show file extensions"
-msgstr "దస్త్రపు పొడిగింతలను చూపించు"
-
-msgid "File previews"
-msgstr "దస్త్రాల మునుజూపులు"
-
-msgid "Icon size"
-msgstr "ప్రతీక పరిమాణం"
-
-msgid "Zoom out"
-msgstr "చిన్నదిచేయి"
-
-msgid "Zoom in"
-msgstr "పెద్దదిచేయి"
-
-msgid "Reset zoom"
-msgstr "జూమ్ తిరిగి అమర్చు"
-
-msgid "Open"
-msgstr "తెరువు"
-
-msgid "Open With…"
-msgstr "దీనితో తెరువు…"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} దస్త్రం ఎంపిక చేయబడింది · దస్త్రాల్లో {size}"
-msgstr[1] "{count} దస్త్రాలు ఎంపిక చేయబడ్డాయి · దస్త్రాల్లో {size}"
-
-msgid "(empty file)"
-msgstr "(ఖాళీ ఫైలు)"
-
-msgid "(cannot be shown)"
-msgstr "(చూపడం సాధ్యం కాదు)"
-
-msgid "Next File"
-msgstr "తదుపరి ఫైలు"
-
-msgid "Previous File"
-msgstr "మునుపటి ఫైలు"
-
-msgid "Expand Preview"
-msgstr "మునుజూపును విస్తరించు"
-
-msgid "Close Preview"
-msgstr "మునుజూపును మూసివేయి"
-
-msgid "Select a file to preview"
-msgstr "మునుజూపు చూడటానికి ఒక ఫైలును ఎంచుకోండి"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"అసలు స్థానం: {path}\n"
-"తొలగించిన తేదీ: {date}"
-
-msgid "Applications could not be loaded"
-msgstr "అప్లికేషన్లను లోడ్ చేయలేకపోయాము"
-
-msgid "Applications"
-msgstr "అనువర్తనాలు"
-
-msgid "Application unavailable"
-msgstr "అనువర్తనం అందుబాటులో లేదు"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store అందుబాటులో లేదు"
-
-msgid "Show in UFlinux Store"
-msgstr "UFlinux Store లో చూపించు"
-
-msgid "Show in Files"
-msgstr "ఫైళ్ళులో చూపించు"
-
-msgid "Move to Trash"
-msgstr "ట్రాష్‌కు తరలింపు"
-
-msgid "This folder is read-only."
-msgstr "ఈ ఫోల్డర్ రీడ్-ఆన్లీ."
-
-msgid "Open Desktop in Files"
-msgstr "ఫైళ్ళులో డెస్క్‌టాప్ తెరవండి"
-
-msgid "Change Wallpaper"
-msgstr "వాల్‌పేపర్ మార్చు"
-
-msgid "Display Settings"
-msgstr "డిస్‌ప్లే అమరికలు"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "ఒక ఫోల్డర్‌ను దానిలోనే డ్రాప్ చేయలేరు."
+#~ msgid "Picture previews"
+#~ msgstr "చిత్ర ప్రివ్యూలు"

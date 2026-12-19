@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after: ilaina ny isa amin’ny segondra"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: tsy isa ny {value}"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "Safidy tsy fantatra {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,27 @@ msgstr ""
 "uflinux-files — mikaroka rakitra, tahirin-kevitra ary fitovizana tambajotra\n"
 "\n"
 "Fampiasana:\n"
-"  uflinux-files [PATH|URL ...]          sokafy varavarankely iray, tabilao iray isaky ny toerana\n"
-"  uflinux-files --sweep-mounts          fanadiovana ny mount maty sy ny rakitra sisa tavela\n"
-"  uflinux-files --connect-at-login      ampidiro amin'ny mount ny fitovizana voamarika connect rehefa miditra\n"
-"  uflinux-files --desktop-icons         soraty ny desktop, raha tsy misy shell manao izany\n"
+"  uflinux-files [PATH|URL ...]          sokafy varavarankely iray, tabilao "
+"iray isaky ny toerana\n"
+"  uflinux-files --sweep-mounts          fanadiovana ny mount maty sy ny "
+"rakitra sisa tavela\n"
+"  uflinux-files --connect-at-login      ampidiro amin'ny mount ny fitovizana "
+"voamarika connect rehefa miditra\n"
+"  uflinux-files --desktop-icons         soraty ny desktop, raha tsy misy "
+"shell manao izany\n"
 "  uflinux-files --version\n"
 "\n"
 "Safidy ho an'ny --sweep-mounts:\n"
-"  --idle-after SECONDS   esory koa ny shares tsy ampiasaina nandritra ny fotoana farafahakeliny toy izao\n"
+"  --idle-after SECONDS   esory koa ny shares tsy ampiasaina nandritra ny "
+"fotoana farafahakeliny toy izao\n"
 "  --json                 tatitra ny zavatra natao ho singa JSON iray\n"
 "\n"
 "Safidy ho an'ny --connect-at-login:\n"
 "  --json                 tatitra ny zavatra niezahana ho singa JSON iray\n"
 "\n"
 "Safidy hafa:\n"
-"  --new-window           sokafy varavarankely vaovao fa tsy mifantoka amin'ny varavarankely efa misokatra\n"
+"  --new-window           sokafy varavarankely vaovao fa tsy mifantoka "
+"amin'ny varavarankely efa misokatra\n"
 "  -h, --help             aseho ity lahatsoratra ity\n"
 "  --version              atao pirinty ny kinova\n"
 
@@ -146,6 +163,33 @@ msgstr "Fomba fanamarinana tsy tohanana."
 msgid "{share} is connected."
 msgstr "{share} mifandray."
 
+msgid "Applications could not be loaded"
+msgstr "Tsy azo nampidirina ny rindranasa"
+
+msgid "Application unavailable"
+msgstr "Tsy misy rindranasa"
+
+msgid "UFlinux Store is unavailable"
+msgstr "Tsy misy ny UFlinux Store"
+
+msgid "Open"
+msgstr "Sokafy"
+
+msgid "Show in UFlinux Store"
+msgstr "Aseho ao amin'ny UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Tsy lahatsoratra manan-kery ny votoatin'ny clipboard-n'ny rakitra."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Misy hetsika rakitra tsy fantatra ao amin'ny clipboard."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Rakitra eo an-toerana sy zaridaina voamarika ihany no azo apetaka"
+
+msgid "The file clipboard is too large"
+msgstr "Lehibe loatra ny votoatin'ny clipboard-n'ny rakitra"
+
 msgid "Could not read clipboard files."
 msgstr "Tsy azo vakiana ny rakitra ao amin'ny clipboard."
 
@@ -154,6 +198,10 @@ msgstr "Tsy azo atomboka ny mpamaky."
 
 msgid "Read-only"
 msgstr "Mamaky fotsiny"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} toerana banga amin’ny {total}"
 
 msgid "Format…"
 msgstr "Endrika…"
@@ -183,11 +231,61 @@ msgstr "Ampifandraiso indray"
 msgid "Forget"
 msgstr "Hadino"
 
+msgid "Already up to date"
+msgstr "Efa vaovao"
+
+msgid "Replace this folder?"
+msgstr "Soloy ity laharana ity?"
+
+msgid "Replace this file?"
+msgstr "Soloy ity rakitra ity?"
+
+msgid "Replace it with:"
+msgstr "Ovay amin'ny:"
+
+msgid "The one already there:"
+msgstr "Ny efa eo:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Ampiharina amin'ny fifandonana {count} sisa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Ajanony"
+
+msgid "Skip"
+msgstr "Atsipazo"
+
+msgid "_Rename"
+msgstr "_Ovao anarana"
+
+msgid "_Replace"
+msgstr "_Soloy"
+
+msgid "Overwrite if _newer"
+msgstr "Soloy raha _vaovao kokoa"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Soloy ao amin'ny lahara ny rakitra raha toa ka vaovao kokoa noho ilay "
 "dikaozinao."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Folder feno {items}"
+
+msgid "A folder"
+msgstr "Laharana iray"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, novaina {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "Efa ao anatin’ny {place} ny {kind} antsoina hoe “{name}”."
 
 msgid "Server type"
 msgstr "Karazana Server"
@@ -200,10 +298,6 @@ msgstr "Ampiasao fifandraisana azo antoka"
 
 msgid "Remember this password"
 msgstr "Tadidio ity tenimiafina ity"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Ajanony"
 
 msgid "Connect"
 msgstr "Ampifandraiso"
@@ -223,8 +317,52 @@ msgstr "Mifandray…"
 msgid "The connection worker stopped. Try again."
 msgstr "Nijanona ny mpiasa mampifandray. Andramo indray."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: tsy azo manomboka ny fametahana"
+
+msgid "Templates is disabled"
+msgstr "Tsy mandeha ny môdely"
+
+msgid "The template is no longer available"
+msgstr "Tsy mety azo ny môdely"
+
+msgid "No free name for this template"
+msgstr "Tsy misy anarana malalaka ho an'ity môdely ity"
+
 msgid "Format"
 msgstr "Endrika"
+
+msgid "Archive name"
+msgstr "Anaran'ny arsiva"
+
+msgid "Enter a filename."
+msgstr "Ampidiro ny anaran'ny rakitra."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Ilaina ny baiko rar hamoronana rakitra RAR."
+
+msgid "An item with this name already exists."
+msgstr "Efa misy singa manana anarana toy izao."
+
+msgid "Compress"
+msgstr "Fanerena"
+
+msgid "Creation cancelled."
+msgstr "Voafana ny famoronana."
+
+msgid "The selected items must share a folder"
+msgstr "Tsy maintsy ao anaty lahatahiry iray ihany ireo singa voafantina"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Ilaina ny {tool} hamoronana ity archive ity."
+
+msgid "Show in Files"
+msgstr "Aseho ao amin'ny Rakitra"
+
+msgid "Move to Trash"
+msgstr "Alefa any anaty daba"
 
 msgid "Unmount"
 msgstr "Famoahana amin'ny mount"
@@ -236,11 +374,24 @@ msgstr "Tsoahy"
 msgid "Properties"
 msgstr "Toetoetra"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Habetsahan'ny boky"
+
+msgid "DVD Drive"
+msgstr "Disika DVD"
+
+msgid "No readable disc"
+msgstr "Tsy misy kapila azo vakina"
+
 msgid "Could not open GNOME Disks."
 msgstr "Tsy afaka nisokatra ny GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Niova ny kapila na tsy hita intsony izy."
+
+msgid "Could not unmount the volume."
+msgstr "Tsy afaka namoaka amin'ny mount ny volume."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -250,11 +401,31 @@ msgstr ""
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
-"Tsy azo esorina amin'ny slot ity kapila ity.amoaha amin'ny mount misaraka ny"
-" volume-ny."
+"Tsy azo esorina amin'ny slot ity kapila ity.amoaha amin'ny mount misaraka ny "
+"volume-ny."
 
-msgid "Could not unmount the volume."
-msgstr "Tsy afaka namoaka amin'ny mount ny volume."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: mila rakitra archive ny fanesorana."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: tsy misy folder hamoahana."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Ajanona ny fanesorana an’i {label}."
+
+msgid "Moving to trash"
+msgstr "Alefa any anaty daba"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: tsy misy ho soratana."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: tsy azo manomboka asa hanoratan’izany."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -263,8 +434,127 @@ msgstr "Sokafy amin'ny alalan'ny"
 msgid "No application is registered for this file."
 msgstr "Tsy misy fampiharana voasoratra ho an'ity rakitra ity."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Hanokatra amin’ny {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Tsy azo novokafana amin’ny {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Laharana tsy misy lohateny"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: mila folder eo amin’ny diska ny paste."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: tsy rakitra eo amin’ny diska."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: tsy azo hakona ao anaty tenany ny folder."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: efa ao anatin’ity folder ity."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: tsy azo entina ao anaty tenany ny folder."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: tsy azo ampiasaina ho anarana."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: efa vaovao."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: tsy napetaka."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Nohamaivanina ny paste {items} ho any anatin’ny {place}."
+
+msgid "Operation cancelled"
+msgstr "Voafana ny fiasana"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Tsy azo entina any Trash; navela tao amin’ny toerany ny singa: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Tsy azo hanomboka mpiasa ho an'ity fiasa ity."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "Ajanona ny {verb}"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "Nentina any Trash ny {rows}"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "Voafo ny {rows}"
+
 msgid "Nothing to paste."
 msgstr "Tsy misy zavatra hafafazina."
+
+msgid "Multiple folders"
+msgstr "Laharana maromaro"
+
+msgid "Missing destination directory"
+msgstr "Tsy voafaritra ny lahatahiry haleha"
+
+msgid "Missing temporary file"
+msgstr "Tsy hita ny rakitra vonjimaika"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Voatahiry tao amin’ny {place} ny rakitra nalaina"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: mitovy ny loharano sy ny toeram-pandrasana"
+
+msgid "Could not safely back up the existing file"
+msgstr "Tsy nahomby ny fitahirizana ny rakitra efa misy"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "Efa misy ny rakitra antsoina hoe {name}."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: tsy rakitra eo amin’ny diska."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: tsy folder eo amin’ny diska."
+
+msgid "Folder name:"
+msgstr "Anaran'ny laharana:"
+
+msgid "New Folder"
+msgstr "Laharana vaovao"
+
+msgid "New name:"
+msgstr "Anarana vaovao:"
+
+msgid "Rename"
+msgstr "Ovay"
+
+msgid "Name for the shortcut:"
+msgstr "Anarana ho an'ny befahana:"
+
+msgid "Rename Bookmark"
+msgstr "Ovay ny anaran'ny rohy"
 
 msgid "A name is needed."
 msgstr "Mila anarana."
@@ -275,14 +565,63 @@ msgid_plural "{count} items"
 msgstr[0] "{count} zavatra"
 msgstr[1] "{count} zavatra"
 
+msgid "Applications"
+msgstr "Rindranasa"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} okleta banga"
+
+msgid "Move Up"
+msgstr "Afindra ambony"
+
+msgid "Move Down"
+msgstr "Afindra ambany"
+
 msgid "Reconnect…"
 msgstr "Ampifandraiso indray…"
+
+msgid "Do Not Connect at Login"
+msgstr "Aza mampifandray rehefa miditra"
+
+msgid "Connect at Login"
+msgstr "Ampifandraiso rehefa miditra"
 
 msgid "File name"
 msgstr "Anaran'ny rakitra"
 
+msgid "Open Files"
+msgstr "Sokafy ny rakitra"
+
+msgid "Select Folder"
+msgstr "Safidio ny aho"
+
+msgid "Save Files"
+msgstr "Tehirizo ny rakitra"
+
+msgid "UFlinux Files"
+msgstr "Rakitra UFlinux"
+
 msgid "_Cancel"
 msgstr "_Foanao"
+
+msgid "_Open"
+msgstr "_Sokafy"
+
+msgid "_Select"
+msgstr "_Safidio"
+
+msgid "_Save"
+msgstr "_Tehirizo"
+
+msgid "Back (Alt+Left)"
+msgstr "Miverina (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Mandroso (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Alefaso sy afeno ny Tabilao sisiny (F9)"
 
 msgid "Folder location"
 msgstr "Toerana misy ny lahatahiry"
@@ -290,8 +629,53 @@ msgstr "Toerana misy ny lahatahiry"
 msgid "Search this folder"
 msgstr "Tadiavo ao amin'ity lahatahiry ity"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Reny aho (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Hikaroka (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Fijery karejona"
+
+msgid "List View"
+msgstr "Fijery lisitra"
+
+msgid "Sort by Name"
+msgstr "Alahara araka ny anarana"
+
+msgid "Sort by Size"
+msgstr "Alahara araka ny habe"
+
+msgid "Sort by Type"
+msgstr "Alahara araka ny karazana"
+
+msgid "Sort by Date"
+msgstr "Alahara araka ny daty"
+
+msgid "Automatic Preview"
+msgstr "Fijery mialoha mandeha ho azy"
+
+msgid "Show Hidden Files"
+msgstr "Aseho ny rakitra miafina"
+
+msgid "Refresh"
+msgstr "Havaozana"
+
 msgid "View and Sort"
 msgstr "Jereo sy alamina"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "aho vaovao (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Laharana rehetra"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Atahiry ao amin’ny folder ankehitriny ny rakitra {count}"
+msgstr[1] "Atahiry ao amin’ny folder ankehitriny ny rakitra {count}"
 
 msgid "File _name"
 msgstr "_Anaran'ny rakitra"
@@ -315,11 +699,20 @@ msgstr "Manangana"
 msgid "Could not create the folder"
 msgstr "Tsy azo noforonina ny lahatahiry"
 
+msgid "Replace existing file?"
+msgstr "Soloina ve ilay rakitra efa misy?"
+
+msgid "A file with this name already exists."
+msgstr "Efa misy ny rakitra manana anarana toy izao."
+
 msgid "Replace"
 msgstr "Soloy"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Idiro lalana tanteraka na URI rakitra eo an-toerana"
+
+msgid "Open Folder"
+msgstr "Sokafy ny laharana"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Safidio ny lahatahiry eo an-toerana na ny kapila mifandray"
@@ -330,8 +723,64 @@ msgstr "Mampiditra…"
 msgid "Folder unavailable"
 msgstr "Tsy azo ampiasaina ny lahatahiry"
 
+msgid "No matching files"
+msgstr "Tsy misy rakitra mifanaraka"
+
+msgid "No available items"
+msgstr "Tsy misy singa azo ampiasaina"
+
+msgid "No files here"
+msgstr "Tsy misy rakitra eto"
+
+msgid "Bookmark This Folder"
+msgstr "Apetaka amin'ny rohy ity laharana ity"
+
+msgid "Remove Bookmark"
+msgstr "Esory ny marika pejy"
+
+msgid "Extract to Folder"
+msgstr "Alao any amin'ny laharana"
+
 msgid "Open in Terminal"
 msgstr "Sokafy ao amin'ny Terminal"
+
+msgid "Empty Trash…"
+msgstr "Foana ny Kaopy Fako…"
+
+msgid "Restore"
+msgstr "Avereno"
+
+msgid "Open in New Tab"
+msgstr "Sokafy amin'izahatsoratra vaovao"
+
+msgid "Open in Other Pane"
+msgstr "Sokafy amin'ny paneli hafa"
+
+msgid "Copy to Other Pane"
+msgstr "Kapoka amin'ny paneli hafa"
+
+msgid "Move to Other Pane"
+msgstr "Alefa amin'ny paneli hafa"
+
+msgid "More Actions"
+msgstr "Hetsika bebe kokoa"
+
+msgid "(empty file)"
+msgstr "(rakitra tsy misy)"
+
+msgid "(cannot be shown)"
+msgstr "(tsy azo aseho)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Habe"
+
+msgid "Date modified"
+msgstr "Daty novaina"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Alalana"
 
 msgid "No visible items"
 msgstr "Tsy misy zavatra hita"
@@ -340,11 +789,43 @@ msgstr "Tsy misy zavatra hita"
 msgid "Preview"
 msgstr "Topy maso"
 
+msgid "Next File"
+msgstr "Rakitra manaraka"
+
+msgid "Previous File"
+msgstr "Rakitra taloha"
+
+msgid "Open With…"
+msgstr "Sokafy amin'ny alalan'ny…"
+
+msgid "Expand Preview"
+msgstr "Hampitahiry ny fanehoana"
+
+msgid "Close Preview"
+msgstr "Akatona ny fanehoana"
+
+msgid "Select a file to preview"
+msgstr "Misafidy rakitra hampiseho"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} rakitra voafidy · {size} ao amin'ny rakitra"
+msgstr[1] "{count} rakitra voafidy · {size} ao amin'ny rakitra"
+
 msgid "Contents"
 msgstr "Votoaty"
 
 msgid "Reading…"
 msgstr "Mamaky…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Toerana tany am-boalohany: {path}\n"
+"Nesorina: {date}"
 
 msgid "Play preview"
 msgstr "Lalaovao ny fanandramana"
@@ -352,21 +833,35 @@ msgstr "Lalaovao ny fanandramana"
 msgid "This media cannot be played here."
 msgstr "Tsy azo lalaovina eto ity haino aman-jery ity."
 
+msgid "Size unknown"
+msgstr "Tsy fantatra ny habe"
+
+msgid "Link Target"
+msgstr "Tanjona rohy"
+
 msgid "Copy Location"
 msgstr "Dika ny Toerana"
 
 msgid "Open Parent Folder"
 msgstr "Sokafy ny Lahatahiry Ray"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Alalana"
-
 msgid "Nothing could be read"
 msgstr "Tsy nisy zavatra azo vakiana"
 
+msgid "The search answer is not one this program can read."
+msgstr "Tsy azon'ity programa vakina ny valin'ny fikarohana."
+
 msgid "Search files and apps"
 msgstr "Tadiavo rakitra sy rindranasa"
+
+msgid "Folder and Subfolders"
+msgstr "Lahatahiry sy zana-lahatahiry"
+
+msgid "Home"
+msgstr "Lahatahiry an-trano"
+
+msgid "Everywhere"
+msgstr "Na aiza na aiza"
 
 msgid "Where to look"
 msgstr "Aiza no hitadiavana"
@@ -383,8 +878,30 @@ msgstr "Mikaroka…"
 msgid "That search is too long to send."
 msgstr "lava loatra io fikarohana io ka tsy azo alefa."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Atao index an’i {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Atao index an’i {what} — vita {done} amin’ny {total}"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Mampiseho {shown} amin’ny {total} mifanaraka"
+
 msgid "No matches"
 msgstr "Tsy misy mifanaraka"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} zavatra"
+msgstr[1] "{count} zavatra"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Tsy misy ny fikarohana: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -451,6 +968,10 @@ msgstr "Hafainganam-pandefasana"
 msgid "Measuring speed…"
 msgstr "Fandrefesana hafainganam-pandeha…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} avy amin’ny {from} ka any amin’ny {to}"
+
 msgid "100% complete"
 msgstr "100% c vita"
 
@@ -488,6 +1009,28 @@ msgstr "Nijanona · {written} voasoratra"
 msgid "{written} so far"
 msgstr "{written} hatreto"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "manodidina ny {count} segondra"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} zavatra"
+msgstr[1] "{count} zavatra"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "manodidina ny {count} ora"
+msgstr[1] "manodidina ny {count} ora"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "manodidina ny {count} andro"
+msgstr[1] "manodidina ny {count} andro"
+
 msgid "File Operations"
 msgstr "Asa amin'ny rakitra"
 
@@ -497,14 +1040,74 @@ msgstr "Ajanona avokoa"
 msgid "Cancel All"
 msgstr "Afafazo avokoa"
 
+msgid "In progress"
+msgstr "Mandeha"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Asa rakitra ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "Tohizo daholo"
+
 msgid "Show transfer details"
 msgstr "Aseho ny antsipirian'ny famindrana"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Naverina avy any Trash ny {rows}"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Naverina ny {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Nesorina ny {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Jereo ny {folder} raha misy rakitra tsy naverina."
 
 msgid "Undoing stopped"
 msgstr "Nijanona ny fanesorana"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "novaina {name}, very ny votoaty taloha."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "novaina {name}, ary tsy azo tazonina."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"Tsy azo averina {name} ({error}). Voatahiry any amin’ny {place} ny rakitra "
+"tany am-boalohany"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "Voafidy {count} amin'ny {shown}"
+msgstr[1] "Voafidy {count} amin'ireo {shown}"
+
 msgid "Empty folder"
 msgstr "Laharana foana"
+
+msgid "No matches. Clear the search to show all items."
+msgstr ""
+"Tsy misy mifanaraka. Fafao ny fikarohana mba haseho ny zavatra rehetra."
+
+msgid "Clear Search"
+msgstr "Fafao ny fikarohana"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr ""
+"Tsy afaka nampiditra ity toerana ity. Tsindrio F5 hamerenana ny fiezahana."
+
+msgid "Retry"
+msgstr "Maverio"
 
 msgid "Columns"
 msgstr "Tsanganana"
@@ -512,14 +1115,21 @@ msgstr "Tsanganana"
 msgid "Restore Selected"
 msgstr "Avereno ny voafantina"
 
-msgid "Empty Trash…"
-msgstr "Foana ny Kaopy Fako…"
-
 msgid "Main Menu"
 msgstr "Menio lehibe"
 
 msgid "Could not start loading this collection."
 msgstr "Tsy afaka nanomboka nampiditra ity fanangonana ity."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: tsy azo manomboka mpamaky."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: tsy haseho ny fanovana atao eto raha tsy averina mampiditra ny "
+"laharana."
 
 msgid "Trash is empty"
 msgstr "Foana ny Kaopy Fako"
@@ -534,15 +1144,18 @@ msgstr "Tsy mbola nisy zavatra nasiana kintana"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} tsy azo ampiasaina"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr ""
-"Tsy afaka nampiditra ity toerana ity. Tsindrio F5 hamerenana ny fiezahana."
+msgid "Enter Administrator Mode"
+msgstr "Idiro ny Mode Mpitantana"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Avereno ity zavatra ity avy ao amin'ny Fako alohan'ny hanokafana azy."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Alefaso sy afeno ny Tabilao sisiny (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Tsy azo sokafana ny {name}: {error}"
+
+msgid "Dismiss"
+msgstr "Ario"
 
 msgid "Show All Tabs"
 msgstr "Aseho ny tab rehetra"
@@ -569,9 +1182,11 @@ msgstr "Adiresy"
 msgid "Filter names in this folder"
 msgstr "Sivana ny anarana ao amin'ity lahatahiry ity"
 
-msgid "No matches. Clear the search to show all items."
-msgstr ""
-"Tsy misy mifanaraka. Fafao ny fikarohana mba haseho ny zavatra rehetra."
+msgid "New Tab"
+msgstr "Ongolika vaovao"
+
+msgid "Split View"
+msgstr "Jery voazaraina"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -583,31 +1198,21 @@ msgstr "Afovoa"
 msgid "Sidebar"
 msgstr "Tabilao sisiny"
 
-msgid "Automatic Preview"
-msgstr "Fijery mialoha mandeha ho azy"
-
-msgid "New Folder"
-msgstr "Laharana vaovao"
-
 msgid "Show hidden files"
 msgstr "Aseho ny rakitra miafina"
 
-msgid "Picture previews"
-msgstr "Sary mialoha"
+msgid "Show file extensions"
+msgstr "Asehoy ny tovan'ny rakitra"
+
+msgid "File previews"
+msgstr "Topimaso ny rakitra"
 
 msgid "New window"
 msgstr "Varavarankely vaovao"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Habe"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Karazana"
-
-msgid "Date modified"
-msgstr "Daty novaina"
 
 msgid "Reverse order"
 msgstr "Mivadika ny filaharana"
@@ -618,8 +1223,9 @@ msgstr "Jereo"
 msgid "Sort By"
 msgstr "Alamina araka"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Tsy azo sokafana ny fifandraisana tambajotra: {error}"
 
 msgid "Drive ejected."
 msgstr "Nesorina ny kapila."
@@ -627,17 +1233,11 @@ msgstr "Nesorina ny kapila."
 msgid "Drive operation failed."
 msgstr "Tsy nahomby ny asan'ny kapila."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Napetraka ny volume"
 
 msgid "Volume safe to remove"
 msgstr "Azo esorina soa aman-tsara ny volume"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Esory ny share efa lany andro alohan'ny hampifandraisana indray."
@@ -645,11 +1245,11 @@ msgstr "Esory ny share efa lany andro alohan'ny hampifandraisana indray."
 msgid "Could not save the login preference. Try again shortly."
 msgstr "Tsy azo tehirizina ny safidy fidirana. Andramo indray tsy ho ela."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Ny rakitra eo an-toerana sy ny share voatahiry ihany no azo esorina."
+msgid "Could not create link."
+msgstr "Tsy afaka namorona rohy."
 
-msgid "Could not read the dropped files."
-msgstr "Tsy azo vakiana ny rakitra nesorina."
+msgid "Restoring from Trash"
+msgstr "Averina avy ao amin'ny Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -658,6 +1258,12 @@ msgstr "Nesorina ny bookmark ho an'ny {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Voasoratra ao amin'ny bookmark ny {name}"
+
+msgid "Bookmark renamed"
+msgstr "Ovaina anarana ny marika pejy"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Tsy ao amin'ny tabilao sisiny intsony ny rohy"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -671,8 +1277,9 @@ msgstr "Tsy azo averina avy ao amin'ny Trash ireo zavatra ireo."
 msgid "Delete Permanently"
 msgstr "Fafoa mandrakizay"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Ilaina ny baiko rar hamoronana rakitra RAR."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Tsy azo nakona ny rakitra: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Tsy azo idirana ity lahatahiry ity."
@@ -683,72 +1290,11 @@ msgstr "Tsy azo nosokafana ny Terminal."
 msgid "Send via Bluetooth…"
 msgstr "Alefaso amin'ny alalan'ny Bluetooth…"
 
+msgid "New Document"
+msgstr "Taratasy vaovao"
+
 msgid "Parent folders"
 msgstr "Laharana rehetra"
-
-msgid "Dismiss"
-msgstr "Ario"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "Tab vaovao (Ctrl+T)"
-
-# Matched against installed GNOME translation catalogs.
-msgid "File Manager"
-msgstr "Mpandrindra rakitra"
-
-msgid "Browse files, archives and network shares"
-msgstr ""
-"Diniho rakitra, tahirin-kevitra ary zavatra zaraina amin'ny tambajotra"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "lahatahiry;mpitantana;diniho;diska;antontan-taratasy;tahirin-kevitra;"
-
-msgid "New Window"
-msgstr "Varavarankely Vaovao"
-
-msgid "My Computer"
-msgstr "Ny Solosainako"
-
-msgid "Connect to a network share"
-msgstr "Mifandray amin'ny fitahirizana iombonana amin'ny tambajotra"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr ""
-"Idiro ny tenimiafina amin'ny kaontinao eo an-toerana mba hifandraisana "
-"amin'ny fitahirizana iombonana amin'ny tambajotra."
-
-msgid "Disconnect a managed network share"
-msgstr ""
-"Tapaho ny fifandraisana amin'ny fitahirizana iombonana amin'ny tambajotra "
-"tantanana"
-
-msgid "Disconnect a managed network share."
-msgstr ""
-"Tapaho ny fifandraisana amin'ny fitahirizana iombonana amin'ny tambajotra "
-"tantanana."
-
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
-
-msgid "Safely unmount a local volume"
-msgstr "Esory am-piarovana ny volume eo an-toerana"
-
-msgid "Safely unmount a local volume."
-msgstr "Esory am-piarovana ny volume eo an-toerana."
-
-
-msgid "Rename"
-msgstr "Ovay"
-
-
-msgid "Save"
-msgstr "Tehirizo"
-
-msgid "Enter Administrator Mode"
-msgstr "Idiro ny Mode Mpitantana"
 
 msgid "Administrator Mode"
 msgstr "Fomba Mpitantana"
@@ -765,9 +1311,6 @@ msgstr "Nofoanana na tsy nahomby ny fanamarinana ny mpitantana."
 msgid "Absolute path"
 msgstr "Lalana tanteraka"
 
-msgid "Parent Folder"
-msgstr "Laharana rehetra"
-
 msgid "Reload"
 msgstr "Ampidino indray"
 
@@ -780,13 +1323,11 @@ msgstr "Dika mitovy ho…"
 msgid "Move To…"
 msgstr "Afindra ho…"
 
+msgid "Save"
+msgstr "Tehirizo"
+
 msgid "Save or cancel the current edit first."
 msgstr "Tehirizo na foana aloha ny fanovana ankehitriny."
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr ""
-"Hamarinio ny maha-ianao mba hitantana rakitra voaaro ao amin'ity tabilao "
-"ity."
 
 msgid "Administrator Mode only supports local folders."
 msgstr "Ny Mode Administrator dia manohana lahatahiry eo an-toerana ihany."
@@ -816,56 +1357,95 @@ msgstr ""
 msgid "Invalid name or path"
 msgstr "Anarana na lalana tsy mety."
 
-msgid "Paired tab"
-msgstr "Tab mifamatotra"
+msgid "This folder is read-only."
+msgstr "Ity folder ity dia voatahiry fotsiny."
 
+msgid "Open Desktop in Files"
+msgstr "Sokafy ny Desktop ao amin'ny Rakitra"
 
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Habetsahan'ny boky"
+msgid "Change Wallpaper"
+msgstr "Hanova Wallpaper"
 
+msgid "Display Settings"
+msgstr "Fandrindrana Display"
 
-msgid "Link Target"
-msgstr "Tanjona rohy"
+msgid "Delete"
+msgstr "Fafao"
 
-msgid "Paste as Link"
-msgstr "Apetraho ho rohy"
+msgid "Copy"
+msgstr "Kapoka"
 
-msgid "Destination folder"
-msgstr "Lohataona haleha"
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Ny rakitra eo an-toerana sy ny share voatahiry ihany no azo esorina."
 
-msgid "Create Symbolic Link"
-msgstr "Mamorona Rohy Simbolika"
+msgid "Could not read the dropped files."
+msgstr "Tsy azo vakiana ny rakitra nesorina."
 
-msgid "Could not create link."
-msgstr "Tsy afaka namorona rohy."
-
-msgid "New Shortcut…"
-msgstr "Lalana fohy vaovao…"
-
-msgid "New Shortcut"
-msgstr "Laharana fohy vaovao"
-
-msgid "Open Target Location"
-msgstr "Toerana misy ny Tanjona Misokatra"
-
-msgid "File, folder or web address"
-msgstr "Rakitra, folder na adiresy aterineto"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Tsy azo idirana ny lahatahiry Desktop."
+msgid "A folder cannot be dropped into itself."
+msgstr "Tsy afaka nampiditra folder ao aminy."
 
 msgid "The link target is unavailable or invalid."
 msgstr "Tsy misy na tsy marina ny tanjona rohy."
 
+msgid "New Shortcut"
+msgstr "Laharana fohy vaovao"
+
+msgid "File, folder or web address"
+msgstr "Rakitra, folder na adiresy aterineto"
+
+msgid "Destination folder"
+msgstr "Lohataona haleha"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Tsy azo idirana ny lahatahiry Desktop."
+
+msgid "New Shortcut…"
+msgstr "Lalana fohy vaovao…"
+
+msgid "Paste as Link"
+msgstr "Apetraho ho rohy"
+
+msgid "Open Target Location"
+msgstr "Toerana misy ny Tanjona Misokatra"
+
+msgid "Create Symbolic Link"
+msgstr "Mamorona Rohy Simbolika"
+
 msgid "Create Desktop Shortcut"
 msgstr "Mamorona Shortcut amin'ny Desktop"
 
-msgid "Show file extensions"
-msgstr "Asehoy ny tovan'ny rakitra"
+msgid "New Tab (Ctrl+T)"
+msgstr "Tab vaovao (Ctrl+T)"
 
-msgid "File previews"
-msgstr "Topimaso ny rakitra"
+msgid "Paired tab"
+msgstr "Tab mifamatotra"
+
+msgid "Tabs and panes"
+msgstr "Kiheba sy takelaka"
+
+msgid "Next tab"
+msgstr "Ongolika manaraka"
+
+msgid "Previous tab"
+msgstr "Ongolika teo aloha"
+
+msgid "Grid"
+msgstr "Tabilao"
+
+msgid "List"
+msgstr "Lisitra"
+
+msgid "Restore Closed Tab"
+msgstr "Avereno ny takelaka varana"
+
+msgid "Move Tab to New Window"
+msgstr "Alefaso amin'ny varavarindra vaovao ny takelaka"
+
+msgid "Close Other Tabs"
+msgstr "Hidio ny kiheba hafa"
+
+msgid "Close Tab"
+msgstr "Akatony ny ongolika"
 
 msgid "Icon size"
 msgstr "Haben'ny kisary"
@@ -879,79 +1459,49 @@ msgstr "Ampitomboy"
 msgid "Reset zoom"
 msgstr "Avereno ny habe"
 
-msgid "Open"
-msgstr "Sokafy"
+# Matched against installed GNOME translation catalogs.
+msgid "File Manager"
+msgstr "Mpandrindra rakitra"
 
-msgid "Open With…"
-msgstr "Sokafy amin'ny alalan'ny…"
+msgid "Browse files, archives and network shares"
+msgstr "Diniho rakitra, tahirin-kevitra ary zavatra zaraina amin'ny tambajotra"
 
-msgid "(empty file)"
-msgstr "(rakitra tsy misy)"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "lahatahiry;mpitantana;diniho;diska;antontan-taratasy;tahirin-kevitra;"
 
-msgid "(cannot be shown)"
-msgstr "(tsy azo aseho)"
+msgid "New Window"
+msgstr "Varavarankely Vaovao"
 
-msgid "Next File"
-msgstr "Rakitra manaraka"
+msgid "My Computer"
+msgstr "Ny Solosainako"
 
-msgid "Previous File"
-msgstr "Rakitra taloha"
+msgid "Connect to a network share"
+msgstr "Mifandray amin'ny fitahirizana iombonana amin'ny tambajotra"
 
-msgid "Expand Preview"
-msgstr "Hampitahiry ny fanehoana"
-
-msgid "Close Preview"
-msgstr "Akatona ny fanehoana"
-
-msgid "Select a file to preview"
-msgstr "Misafidy rakitra hampiseho"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
+msgid "Enter your local account password to connect to the network share."
 msgstr ""
-"Toerana tany am-boalohany: {path}\n"
-"Nesorina: {date}"
+"Idiro ny tenimiafina amin'ny kaontinao eo an-toerana mba hifandraisana "
+"amin'ny fitahirizana iombonana amin'ny tambajotra."
 
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} rakitra voafidy · {size} ao amin'ny rakitra"
-msgstr[1] "{count} rakitra voafidy · {size} ao amin'ny rakitra"
+msgid "Disconnect a managed network share"
+msgstr ""
+"Tapaho ny fifandraisana amin'ny fitahirizana iombonana amin'ny tambajotra "
+"tantanana"
 
-msgid "Applications could not be loaded"
-msgstr "Tsy azo nampidirina ny rindranasa"
+msgid "Disconnect a managed network share."
+msgstr ""
+"Tapaho ny fifandraisana amin'ny fitahirizana iombonana amin'ny tambajotra "
+"tantanana."
 
-msgid "Move to Trash"
-msgstr "Alefa any anaty daba"
+msgid "Authenticate to manage protected files in this tab."
+msgstr ""
+"Hamarinio ny maha-ianao mba hitantana rakitra voaaro ao amin'ity tabilao ity."
 
-msgid "Applications"
-msgstr "Rindranasa"
+msgid "Safely unmount a local volume"
+msgstr "Esory am-piarovana ny volume eo an-toerana"
 
-msgid "Application unavailable"
-msgstr "Tsy misy rindranasa"
+msgid "Safely unmount a local volume."
+msgstr "Esory am-piarovana ny volume eo an-toerana."
 
-msgid "UFlinux Store is unavailable"
-msgstr "Tsy misy ny UFlinux Store"
-
-msgid "Show in UFlinux Store"
-msgstr "Aseho ao amin'ny UFlinux Store"
-
-msgid "Show in Files"
-msgstr "Aseho ao amin'ny Rakitra"
-
-msgid "This folder is read-only."
-msgstr "Ity folder ity dia voatahiry fotsiny."
-
-msgid "Open Desktop in Files"
-msgstr "Sokafy ny Desktop ao amin'ny Rakitra"
-
-msgid "Change Wallpaper"
-msgstr "Hanova Wallpaper"
-
-msgid "Display Settings"
-msgstr "Fandrindrana Display"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Tsy afaka nampiditra folder ao aminy."
+#~ msgid "Picture previews"
+#~ msgstr "Sary mialoha"

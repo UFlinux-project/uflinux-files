@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after бара број на секунди"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} не е број"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "непозната опција {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,28 @@ msgstr ""
 "uflinux-files — прегледувај датотеки, архиви и мрежни споделени ресурси\n"
 "\n"
 "Употреба:\n"
-"  uflinux-files [PATH|URL ...]          отвори прозорец, по еден таб за секое место\n"
-"  uflinux-files --sweep-mounts          отстрани мртви маунтирања и остаточни датотеки\n"
-"  uflinux-files --connect-at-login      маунтирај ги споделените ресурси означени како „connect at login“\n"
-"  uflinux-files --desktop-icons         нацртај го работниот плот, ако никаков шел не го црта\n"
+"  uflinux-files [PATH|URL ...]          отвори прозорец, по еден таб за "
+"секое место\n"
+"  uflinux-files --sweep-mounts          отстрани мртви маунтирања и "
+"остаточни датотеки\n"
+"  uflinux-files --connect-at-login      маунтирај ги споделените ресурси "
+"означени како „connect at login“\n"
+"  uflinux-files --desktop-icons         нацртај го работниот плот, ако "
+"никаков шел не го црта\n"
 "  uflinux-files --version\n"
 "\n"
 "Опции за --sweep-mounts:\n"
-"  --idle-after SECONDS   исто така одвои споделени ресурси што не се користат најмалку толку долго\n"
+"  --idle-after SECONDS   исто така одвои споделени ресурси што не се "
+"користат најмалку толку долго\n"
 "  --json                 извести што е направено како еден JSON објект\n"
 "\n"
 "Опции за --connect-at-login:\n"
-"  --json                 извести за она што беше обидено како еден JSON објект\n"
+"  --json                 извести за она што беше обидено како еден JSON "
+"објект\n"
 "\n"
 "Други опции:\n"
-"  --new-window           отвори нов прозорец наместо да се фокусира отворен прозорец\n"
+"  --new-window           отвори нов прозорец наместо да се фокусира отворен "
+"прозорец\n"
 "  -h, --help             прикажи го овој текст\n"
 "  --version              испечати ја верзијата\n"
 
@@ -66,8 +84,8 @@ msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
-"Агентот за автентикација на работната површина не е достапен. Проверете дали"
-" UFlinux Работната површина работи и обидете се повторно."
+"Агентот за автентикација на работната површина не е достапен. Проверете дали "
+"UFlinux Работната површина работи и обидете се повторно."
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Друга мрежна операција е во тек. Обидете се повторно по некое време."
@@ -147,6 +165,33 @@ msgstr "Неподдржан метод на автентикација."
 msgid "{share} is connected."
 msgstr "{share} е поврзан."
 
+msgid "Applications could not be loaded"
+msgstr "Апликациите не можеа да се вчитаат"
+
+msgid "Application unavailable"
+msgstr "Апликацијата не е достапна"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store не е достапен"
+
+msgid "Open"
+msgstr "Отвори"
+
+msgid "Show in UFlinux Store"
+msgstr "Прикажи во UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Податоците за датотеките во меѓуспоната не се важечки текст."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Во меѓуспоната е наведено непознато дејство со датотека."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Само локални датотеки и монтирани споделувања можат да се вметнат"
+
+msgid "The file clipboard is too large"
+msgstr "Податоците за датотеките во меѓуспоната се преголеми"
+
 msgid "Could not read clipboard files."
 msgstr "Не можеа да се прочитаат датотеките од буферот за копирање."
 
@@ -155,6 +200,10 @@ msgstr "Не може да се започне читач."
 
 msgid "Read-only"
 msgstr "Замо за читање"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} слободно од {total}"
 
 msgid "Format…"
 msgstr "Форматирај…"
@@ -185,10 +234,61 @@ msgstr "Поврзи се пак"
 msgid "Forget"
 msgstr "Заборави"
 
+msgid "Already up to date"
+msgstr "Веќе е ажурирано"
+
+msgid "Replace this folder?"
+msgstr "Да ја заменам оваа папка?"
+
+msgid "Replace this file?"
+msgstr "Да ја заменам оваа датотека?"
+
+msgid "Replace it with:"
+msgstr "Замени со:"
+
+msgid "The one already there:"
+msgstr "Она што веќе е тука:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Примени ги на преостанатите {count} судири"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Откажи"
+
+msgid "Skip"
+msgstr "Прескокни"
+
+msgid "_Rename"
+msgstr "_Преименувај"
+
+# Matched against installed GNOME translation catalogs.
+msgid "_Replace"
+msgstr "_Замени"
+
+msgid "Overwrite if _newer"
+msgstr "Презапиши ако е _поново"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Замени ја датотеката во фолдерот само ако онаа што ја копираш е понова."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Папка со {items}"
+
+msgid "A folder"
+msgstr "Папка"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, изменето {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{kind} со име „{name}“ веќе постои во {place}."
 
 msgid "Server type"
 msgstr "Тип на сервер"
@@ -201,10 +301,6 @@ msgstr "Користи безбедна врска"
 
 msgid "Remember this password"
 msgstr "Запамети го овој лозинка"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Откажи"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -223,8 +319,53 @@ msgstr "Се поврзува…"
 msgid "The connection worker stopped. Try again."
 msgstr "Работникот за поврзување престана. Обиди уште еднаш."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: не може да започне монтирање"
+
+msgid "Templates is disabled"
+msgstr "Шаблоните се оневозможени"
+
+msgid "The template is no longer available"
+msgstr "Шаблонот повеќе не е достапен"
+
+msgid "No free name for this template"
+msgstr "Нема слободно име за овој шаблон"
+
 msgid "Format"
 msgstr "Формат"
+
+msgid "Archive name"
+msgstr "Име на архивата"
+
+msgid "Enter a filename."
+msgstr "Внесете име на датотека."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Командата rar е потребна за создавање RAR архиви."
+
+msgid "An item with this name already exists."
+msgstr "Ставка со ова име веќе постои."
+
+msgid "Compress"
+msgstr "Компресирај"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "Создавањето е откажано."
+
+msgid "The selected items must share a folder"
+msgstr "Избраните ставки мора да бидат во иста папка"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "{tool} е потребен за создавање на оваа архива."
+
+msgid "Show in Files"
+msgstr "Прикажи во Датотеки"
+
+msgid "Move to Trash"
+msgstr "Премести во Кош"
 
 msgid "Unmount"
 msgstr "Демонтирај"
@@ -236,11 +377,24 @@ msgstr "Извади"
 msgid "Properties"
 msgstr "Својства"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Волумен"
+
+msgid "DVD Drive"
+msgstr "DVD единица"
+
+msgid "No readable disc"
+msgstr "Нема читлив диск"
+
 msgid "Could not open GNOME Disks."
 msgstr "Не можеше да се отвори GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Уредот се промени или повеќе не е достапен."
+
+msgid "Could not unmount the volume."
+msgstr "Не можеше да се демонтира волуменот."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -252,8 +406,28 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "Овој уред не може да се извади. Демонтирај ги неговите волуми поединечно."
 
-msgid "Could not unmount the volume."
-msgstr "Не можеше да се демонтира волуменот."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: за распакување е потребна архивска датотека."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: нема папка за распакување."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Распакувањето на {label} е запрено."
+
+msgid "Moving to trash"
+msgstr "Преместување во кошот"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: нема што да се запише."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: не може да се стартува процес за запишување."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -262,8 +436,128 @@ msgstr "Отвори со"
 msgid "No application is registered for this file."
 msgstr "Нема апликација регистрирана за овој фајл."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Отвори со {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Не може да се отвори со {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Папка без име"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: за лепење е потребна папка на диск."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: не е датотека на диск."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: не може да се копира папка во сама себе."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: веќе е во оваа папка."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: не може да се премести папка во сама себе."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: не може да се користи како име."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: веќе е ажурирано."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: не е залепено."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Лепењето на {items} во {place} е откажано."
+
+msgid "Operation cancelled"
+msgstr "Дејството е откажано"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Не може да се премести во Trash; предметот остана на место: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Не може да се стартува процес за оваа операција."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} е запрено"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} е преместено во Trash"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} е избришано"
+
 msgid "Nothing to paste."
 msgstr "Нема нешто за лепење."
+
+msgid "Multiple folders"
+msgstr "Повеќе папки"
+
+msgid "Missing destination directory"
+msgstr "Недостасува одредишна папка"
+
+msgid "Missing temporary file"
+msgstr "Недостасува привремена датотека"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Преместената датотека е зачувана во {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: изворот и одредиштето се исти"
+
+msgid "Could not safely back up the existing file"
+msgstr ""
+"Не можеше безбедно да се направи резервна копија на постоечката датотека"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "датотека со име {name} веќе постои."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: не е датотека на диск."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: не е папка на диск."
+
+msgid "Folder name:"
+msgstr "Име на папката:"
+
+msgid "New Folder"
+msgstr "Нова фолдера"
+
+msgid "New name:"
+msgstr "Ново име:"
+
+msgid "Rename"
+msgstr "Преименувај"
+
+msgid "Name for the shortcut:"
+msgstr "Име на кратенката:"
+
+msgid "Rename Bookmark"
+msgstr "Преименувај го обележувачот"
 
 msgid "A name is needed."
 msgstr "Потребно е име."
@@ -274,15 +568,66 @@ msgid_plural "{count} items"
 msgstr[0] "{count} предмети"
 msgstr[1] "{count} предмети"
 
+msgid "Applications"
+msgstr "Апликации"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} бајти слободно"
+
+msgid "Move Up"
+msgstr "Помести нагоре"
+
+msgid "Move Down"
+msgstr "Помести надолу"
+
 msgid "Reconnect…"
 msgstr "Повторно поврзи…"
+
+msgid "Do Not Connect at Login"
+msgstr "Не поврзувај при најава"
+
+msgid "Connect at Login"
+msgstr "Поврзи при најава"
 
 msgid "File name"
 msgstr "Име на фајл"
 
 # Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Отвори датотеки"
+
+msgid "Select Folder"
+msgstr "Избери папка"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Зачувај датотеки"
+
+msgid "UFlinux Files"
+msgstr "Датотеки на UFlinux"
+
+# Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Откажи"
+
+msgid "_Open"
+msgstr "_Отвори"
+
+msgid "_Select"
+msgstr "_Избери"
+
+msgid "_Save"
+msgstr "_Зачувај"
+
+msgid "Back (Alt+Left)"
+msgstr "Назад (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Напред (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Промени ја видливоста на страничната лента (F9)"
 
 msgid "Folder location"
 msgstr "Локација на фолдерот"
@@ -290,8 +635,53 @@ msgstr "Локација на фолдерот"
 msgid "Search this folder"
 msgstr "Пребара во овој фолдер"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Натпапка (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Пребарај (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Мрежен приказ"
+
+msgid "List View"
+msgstr "Приказ на список"
+
+msgid "Sort by Name"
+msgstr "Сортирај по име"
+
+msgid "Sort by Size"
+msgstr "Сортирај по големина"
+
+msgid "Sort by Type"
+msgstr "Сортирај по тип"
+
+msgid "Sort by Date"
+msgstr "Сортирај по датум"
+
+msgid "Automatic Preview"
+msgstr "Автоматско предгледување"
+
+msgid "Show Hidden Files"
+msgstr "Прикажи скриени датотеки"
+
+msgid "Refresh"
+msgstr "Освежи"
+
 msgid "View and Sort"
 msgstr "Прикажи и сортирај"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Нова папка (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Родителска фолдера"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Зачувај {count} датотека во тековната папка"
+msgstr[1] "Зачувај {count} датотеки во тековната папка"
 
 msgid "File _name"
 msgstr "Име на датотеката (_N)"
@@ -314,12 +704,21 @@ msgstr "Креирај"
 msgid "Could not create the folder"
 msgstr "Не можеше да се создаде фолдерот"
 
+msgid "Replace existing file?"
+msgstr "Да се замени постојната датотека?"
+
+msgid "A file with this name already exists."
+msgstr "Датотека со ова име веќе постои."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "Замени"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Внеси апсолутен пат или локален URI на датотека"
+
+msgid "Open Folder"
+msgstr "Отвори папка"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Избери локален фолдер или поврзан драјв"
@@ -330,8 +729,64 @@ msgstr "Се вчитува…"
 msgid "Folder unavailable"
 msgstr "Фолдерот не е достапен"
 
+msgid "No matching files"
+msgstr "Нема совпадачки датотеки"
+
+msgid "No available items"
+msgstr "Нема достапни ставки"
+
+msgid "No files here"
+msgstr "Тука нема датотеки"
+
+msgid "Bookmark This Folder"
+msgstr "Додај ја оваа папка во обележувачи"
+
+msgid "Remove Bookmark"
+msgstr "Отстрани обележувач"
+
+msgid "Extract to Folder"
+msgstr "Распакуј во папка"
+
 msgid "Open in Terminal"
 msgstr "Отвори во Терминал"
+
+msgid "Empty Trash…"
+msgstr "Исчисти кошот…"
+
+msgid "Restore"
+msgstr "Врати"
+
+msgid "Open in New Tab"
+msgstr "Отвори во ново јазиче"
+
+msgid "Open in Other Pane"
+msgstr "Отвори во другиот панел"
+
+msgid "Copy to Other Pane"
+msgstr "Копирај во другиот панел"
+
+msgid "Move to Other Pane"
+msgstr "Премести во другиот панел"
+
+msgid "More Actions"
+msgstr "Повеќе дејства"
+
+msgid "(empty file)"
+msgstr "(празна датотека)"
+
+msgid "(cannot be shown)"
+msgstr "(не може да се прикаже)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Големина"
+
+msgid "Date modified"
+msgstr "Датум на измена"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Пермисии"
 
 msgid "No visible items"
 msgstr "Нема видливи елементи"
@@ -340,11 +795,43 @@ msgstr "Нема видливи елементи"
 msgid "Preview"
 msgstr "Преглед"
 
+msgid "Next File"
+msgstr "Следна датотека"
+
+msgid "Previous File"
+msgstr "Претходна датотека"
+
+msgid "Open With…"
+msgstr "Отвори со…"
+
+msgid "Expand Preview"
+msgstr "Прошири преглед"
+
+msgid "Close Preview"
+msgstr "Затвори преглед"
+
+msgid "Select a file to preview"
+msgstr "Изберете датотека за преглед"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} избрана датотека · {size} во датотеки"
+msgstr[1] "{count} избрани датотеки · {size} во датотеки"
+
 msgid "Contents"
 msgstr "Содржина"
 
 msgid "Reading…"
 msgstr "Читање…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Оригинална локација: {path}\n"
+"Избришано: {date}"
 
 msgid "Play preview"
 msgstr "Преглед на репродукција"
@@ -352,21 +839,35 @@ msgstr "Преглед на репродукција"
 msgid "This media cannot be played here."
 msgstr "Овој медиум не може да се репродуцира овде."
 
+msgid "Size unknown"
+msgstr "Непозната големина"
+
+msgid "Link Target"
+msgstr "Цел на линкот"
+
 msgid "Copy Location"
 msgstr "Копирај локација"
 
 msgid "Open Parent Folder"
 msgstr "Отвори родителска фолдера"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Пермисии"
-
 msgid "Nothing could be read"
 msgstr "Не можеше да се прочита ништо"
 
+msgid "The search answer is not one this program can read."
+msgstr "Програмата не може да го прочита одговорот од пребарувањето."
+
 msgid "Search files and apps"
 msgstr "Пребарувај датотеки и апликации"
+
+msgid "Folder and Subfolders"
+msgstr "Папка и потпапки"
+
+msgid "Home"
+msgstr "Домашна папка"
+
+msgid "Everywhere"
+msgstr "Насекаде"
 
 msgid "Where to look"
 msgstr "Каде да се бара"
@@ -383,8 +884,30 @@ msgstr "Пребарување…"
 msgid "That search is too long to send."
 msgstr "Тоа пребарување е премногу долго за испраќање."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Индексирање на {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Индексирање на {what} — {done} од {total} готово"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Прикажани се {shown} од {total} совпаѓања"
+
 msgid "No matches"
 msgstr "Нема совпаѓања"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} предмети"
+msgstr[1] "{count} предмети"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Пребарувањето не е достапно: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -448,6 +971,10 @@ msgstr "Брзина на пренос"
 msgid "Measuring speed…"
 msgstr "Брзина на мерење…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} од {from} во {to}"
+
 msgid "100% complete"
 msgstr "100% cзавршено"
 
@@ -487,6 +1014,28 @@ msgstr "Паузирано · {written} напишано"
 msgid "{written} so far"
 msgstr "{written} досега"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "околу {count} секунди"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} предмети"
+msgstr[1] "{count} предмети"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "околу {count} час"
+msgstr[1] "околу {count} часа"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "околу {count} ден"
+msgstr[1] "околу {count} дена"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Операции со датотеки"
@@ -497,14 +1046,71 @@ msgstr "Паузирај сè"
 msgid "Cancel All"
 msgstr "Откажи сè"
 
+msgid "In progress"
+msgstr "Во тек"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Операции со датотеки ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "Продолжи сите"
+
 msgid "Show transfer details"
 msgstr "Покажи детали за преносот"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Вратени се {rows} од Trash"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Вратени се {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Отстранети се {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Проверете во {folder} за невратени датотеки."
 
 msgid "Undoing stopped"
 msgstr "Откажувањето е запрено"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "замени {name}, старата содржина е изгубена."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "замени {name}, и не можеше да се зачува."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Не може да се врати {name} ({error}). Оригиналот е зачуван во {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "избран {count} од {shown} ставки"
+msgstr[1] "избрани {count} од {shown} ставки"
+
 msgid "Empty folder"
 msgstr "Празна фолдера"
+
+msgid "No matches. Clear the search to show all items."
+msgstr ""
+"Нема совпаѓања. Очисти ја пребарувачката за да се прикажат сите елементи."
+
+msgid "Clear Search"
+msgstr "Исчисти пребарување"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Не можеше да се подготви оваа локација. Притисни F5 за повторен обид."
+
+msgid "Retry"
+msgstr "Повтори"
 
 msgid "Columns"
 msgstr "Колони"
@@ -512,14 +1118,20 @@ msgstr "Колони"
 msgid "Restore Selected"
 msgstr "Врати избраното"
 
-msgid "Empty Trash…"
-msgstr "Исчисти кошот…"
-
 msgid "Main Menu"
 msgstr "Главен мени"
 
 msgid "Could not start loading this collection."
 msgstr "Не можеше да се започне со полнењето на оваа збирка."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: не може да се стартува читач."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: промените овде нема да се појават додека папкава не се превчита."
 
 msgid "Trash is empty"
 msgstr "Кошот е празен"
@@ -534,14 +1146,18 @@ msgstr "Сè уште ништо не е означено со ѕвезда"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} недостапно"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Не можеше да се подготви оваа локација. Притисни F5 за повторен обид."
+msgid "Enter Administrator Mode"
+msgstr "Влез во режим на администратор"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Врати го овој елемент од кошчето пред да го отвориш."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Промени ја видливоста на страничната лента (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Не може да се отвори {name}: {error}"
+
+msgid "Dismiss"
+msgstr "Затвори"
 
 msgid "Show All Tabs"
 msgstr "Покажи сите ленти"
@@ -570,9 +1186,11 @@ msgstr "Адреса"
 msgid "Filter names in this folder"
 msgstr "Филтрирај имиња во оваа фолдера"
 
-msgid "No matches. Clear the search to show all items."
-msgstr ""
-"Нема совпаѓања. Очисти ја пребарувачката за да се прикажат сите елементи."
+msgid "New Tab"
+msgstr "Ново јазиче"
+
+msgid "Split View"
+msgstr "Поделен приказ"
 
 msgid "Keyboard Shortcuts"
 msgstr "Кратки комбинации со тастатурата"
@@ -585,31 +1203,21 @@ msgstr "Врати"
 msgid "Sidebar"
 msgstr "Странична лента"
 
-msgid "Automatic Preview"
-msgstr "Автоматско предгледување"
-
-msgid "New Folder"
-msgstr "Нова фолдера"
-
 msgid "Show hidden files"
 msgstr "Прикажи скриени датотеки"
 
-msgid "Picture previews"
-msgstr "Предгледи на слики"
+msgid "Show file extensions"
+msgstr "Прикажи ги наставките на датотеките"
+
+msgid "File previews"
+msgstr "Прегледи на датотеки"
 
 msgid "New window"
 msgstr "Нов прозорец"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Големина"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Тип"
-
-msgid "Date modified"
-msgstr "Датум на измена"
 
 msgid "Reverse order"
 msgstr "Обратен редослед"
@@ -620,8 +1228,9 @@ msgstr "Прикажи"
 msgid "Sort By"
 msgstr "Сортирај по"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Не може да се отвори мрежна врска: {error}"
 
 msgid "Drive ejected."
 msgstr "Драјвот е избркан."
@@ -629,17 +1238,11 @@ msgstr "Драјвот е избркан."
 msgid "Drive operation failed."
 msgstr "Операцијата со драјвот не успеа."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Волуменот е монтиран"
 
 msgid "Volume safe to remove"
 msgstr "Волуменот може безбедно да се отстрани"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr ""
@@ -650,12 +1253,11 @@ msgstr ""
 "Не можеше да се зачува преференцијата за влегување. Обидете уште еднаш "
 "набргу."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"Само локални датотеки и монтирани споделени директории можат да се отфрлат."
+msgid "Could not create link."
+msgstr "Не можеше да се создаде врска."
 
-msgid "Could not read the dropped files."
-msgstr "Не можеше да се прочитаат отфрлените датотеки."
+msgid "Restoring from Trash"
+msgstr "Се обновува од Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -664,6 +1266,12 @@ msgstr "Забелешката е отстранета за {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Забележано како забелешка {name}"
+
+msgid "Bookmark renamed"
+msgstr "Обележувачот е преименуван"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Тој обележувач повеќе не е во страничната лента"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -677,8 +1285,9 @@ msgstr "Овие елементи не можат да се обноват од 
 msgid "Delete Permanently"
 msgstr "Трајно избриши"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Командата rar е потребна за создавање RAR архиви."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Не може да се копираат датотеките: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Оваа фолдера не е достапна."
@@ -689,70 +1298,11 @@ msgstr "Не можеше да се отвори Терминалот."
 msgid "Send via Bluetooth…"
 msgstr "Испрати преку Bluetooth…"
 
+msgid "New Document"
+msgstr "Нов документ"
+
 msgid "Parent folders"
 msgstr "Родителски фолдери"
-
-msgid "Dismiss"
-msgstr "Затвори"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "Нова картичка (Ctrl+T)"
-
-msgid "File Manager"
-msgstr "Менаџер за датотеки"
-
-msgid "Browse files, archives and network shares"
-msgstr "Пребарувај датотеки, архиви и мрежни споделени ресурси"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "фолдер;менаџер;истражувај;диск;документ;архива;"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Window"
-msgstr "Нов прозорец"
-
-msgid "My Computer"
-msgstr "Мој компјутер"
-
-msgid "Connect to a network share"
-msgstr "Поврзи се со мрежен споделен ресурс"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr ""
-"Внеси ја локалната лозинка за сметката за да се поврзеш со мрежниот споделен"
-" ресурс."
-
-msgid "Disconnect a managed network share"
-msgstr "Исклучи управуван мрежен споделен ресурс"
-
-msgid "Disconnect a managed network share."
-msgstr "Исклучи управуван мрежен споделен ресурс."
-
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
-
-msgid "Safely unmount a local volume"
-msgstr "Безбедно размонтирај локален волумен"
-
-msgid "Safely unmount a local volume."
-msgstr "Безбедно демонтирај локален волумен."
-
-
-msgid "Rename"
-msgstr "Преименувај"
-
-msgid "Save"
-msgstr "Зачувај"
-
-msgid "Enter Administrator Mode"
-msgstr "Влез во режим на администратор"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Волумен"
 
 msgid "Administrator Mode"
 msgstr "Режим на администратор"
@@ -769,9 +1319,6 @@ msgstr "Аутентификацијата на администраторот �
 msgid "Absolute path"
 msgstr "Апсолутен пат"
 
-msgid "Parent Folder"
-msgstr "Родителска фолдера"
-
 msgid "Reload"
 msgstr "Поново полнење"
 
@@ -783,6 +1330,9 @@ msgstr "Копирај во…"
 
 msgid "Move To…"
 msgstr "Премести во…"
+
+msgid "Save"
+msgstr "Зачувај"
 
 msgid "Save or cancel the current edit first."
 msgstr "Прво зачувај или откажи ја тековната уредување."
@@ -807,135 +1357,10 @@ msgid "Permanently delete {path} and all its contents?"
 msgstr "Да се избрише трајно {path} и сите негови содржини?"
 
 msgid "Enter the full destination path, including the new name."
-msgstr ""
-"Внеси ја целосната патека до дестинацијата, вклучувајќи го новото име."
+msgstr "Внеси ја целосната патека до дестинацијата, вклучувајќи го новото име."
 
 msgid "Invalid name or path"
 msgstr "Невалидно име или патека"
-
-msgid "Paired tab"
-msgstr "Парна картичка"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr ""
-"Аутентифицирај се за да управуваш со заштитени датотеки на оваа картичка."
-
-
-msgid "New Shortcut"
-msgstr "Нов скратен пат"
-
-msgid "Link Target"
-msgstr "Цел на линкот"
-
-msgid "Paste as Link"
-msgstr "Лепи како линк"
-
-msgid "New Shortcut…"
-msgstr "Нов скратокопче…"
-
-msgid "Destination folder"
-msgstr "Фолдер за дестинација"
-
-msgid "Open Target Location"
-msgstr "Отвори локација на целта"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Фолдерот „Desktop“ не е достапен."
-
-msgid "Could not create link."
-msgstr "Не можеше да се создаде врска."
-
-msgid "Create Symbolic Link"
-msgstr "Креирај симболичка врска"
-
-msgid "File, folder or web address"
-msgstr "Датотека, фолдер или веб-адреса"
-
-msgid "The link target is unavailable or invalid."
-msgstr "Целта на линкот е недостапна или невалидна."
-
-msgid "Create Desktop Shortcut"
-msgstr "Креирај пречика на работната површина"
-
-msgid "Show file extensions"
-msgstr "Прикажи ги наставките на датотеките"
-
-msgid "File previews"
-msgstr "Прегледи на датотеки"
-
-msgid "Icon size"
-msgstr "Големина на иконите"
-
-msgid "Zoom out"
-msgstr "Намали"
-
-msgid "Zoom in"
-msgstr "Зголеми"
-
-msgid "Reset zoom"
-msgstr "Врати ја големината"
-
-msgid "Open"
-msgstr "Отвори"
-
-msgid "Open With…"
-msgstr "Отвори со…"
-
-msgid "(empty file)"
-msgstr "(празна датотека)"
-
-msgid "(cannot be shown)"
-msgstr "(не може да се прикаже)"
-
-msgid "Next File"
-msgstr "Следна датотека"
-
-msgid "Previous File"
-msgstr "Претходна датотека"
-
-msgid "Expand Preview"
-msgstr "Прошири преглед"
-
-msgid "Close Preview"
-msgstr "Затвори преглед"
-
-msgid "Select a file to preview"
-msgstr "Изберете датотека за преглед"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Оригинална локација: {path}\n"
-"Избришано: {date}"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} избрана датотека · {size} во датотеки"
-msgstr[1] "{count} избрани датотеки · {size} во датотеки"
-
-msgid "Applications could not be loaded"
-msgstr "Апликациите не можеа да се вчитаат"
-
-msgid "Applications"
-msgstr "Апликации"
-
-msgid "Application unavailable"
-msgstr "Апликацијата не е достапна"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store не е достапен"
-
-msgid "Show in UFlinux Store"
-msgstr "Прикажи во UFlinux Store"
-
-msgid "Show in Files"
-msgstr "Прикажи во Датотеки"
-
-msgid "Move to Trash"
-msgstr "Премести во Кош"
 
 msgid "This folder is read-only."
 msgstr "Оваа папка е само за читање."
@@ -949,5 +1374,137 @@ msgstr "Промени тапет"
 msgid "Display Settings"
 msgstr "Поставки за дисплеј"
 
+msgid "Delete"
+msgstr "Избриши"
+
+msgid "Copy"
+msgstr "Копирај"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+"Само локални датотеки и монтирани споделени директории можат да се отфрлат."
+
+msgid "Could not read the dropped files."
+msgstr "Не можеше да се прочитаат отфрлените датотеки."
+
 msgid "A folder cannot be dropped into itself."
 msgstr "Папката не може да се фрли во себе."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Целта на линкот е недостапна или невалидна."
+
+msgid "New Shortcut"
+msgstr "Нов скратен пат"
+
+msgid "File, folder or web address"
+msgstr "Датотека, фолдер или веб-адреса"
+
+msgid "Destination folder"
+msgstr "Фолдер за дестинација"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Фолдерот „Desktop“ не е достапен."
+
+msgid "New Shortcut…"
+msgstr "Нов скратокопче…"
+
+msgid "Paste as Link"
+msgstr "Лепи како линк"
+
+msgid "Open Target Location"
+msgstr "Отвори локација на целта"
+
+msgid "Create Symbolic Link"
+msgstr "Креирај симболичка врска"
+
+msgid "Create Desktop Shortcut"
+msgstr "Креирај пречика на работната површина"
+
+msgid "New Tab (Ctrl+T)"
+msgstr "Нова картичка (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Парна картичка"
+
+msgid "Tabs and panes"
+msgstr "Јазичиња и панели"
+
+msgid "Next tab"
+msgstr "Следно јазиче"
+
+msgid "Previous tab"
+msgstr "Претходно јазиче"
+
+msgid "Grid"
+msgstr "Мрежа"
+
+msgid "List"
+msgstr "Листа"
+
+msgid "Restore Closed Tab"
+msgstr "Врати затворено јазиче"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Премести јазиче во нов прозорец"
+
+msgid "Close Other Tabs"
+msgstr "Затвори ги другите јазичиња"
+
+msgid "Close Tab"
+msgstr "Затвори јазиче"
+
+msgid "Icon size"
+msgstr "Големина на иконите"
+
+msgid "Zoom out"
+msgstr "Намали"
+
+msgid "Zoom in"
+msgstr "Зголеми"
+
+msgid "Reset zoom"
+msgstr "Врати ја големината"
+
+msgid "File Manager"
+msgstr "Менаџер за датотеки"
+
+msgid "Browse files, archives and network shares"
+msgstr "Пребарувај датотеки, архиви и мрежни споделени ресурси"
+
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "фолдер;менаџер;истражувај;диск;документ;архива;"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Window"
+msgstr "Нов прозорец"
+
+msgid "My Computer"
+msgstr "Мој компјутер"
+
+msgid "Connect to a network share"
+msgstr "Поврзи се со мрежен споделен ресурс"
+
+msgid "Enter your local account password to connect to the network share."
+msgstr ""
+"Внеси ја локалната лозинка за сметката за да се поврзеш со мрежниот споделен "
+"ресурс."
+
+msgid "Disconnect a managed network share"
+msgstr "Исклучи управуван мрежен споделен ресурс"
+
+msgid "Disconnect a managed network share."
+msgstr "Исклучи управуван мрежен споделен ресурс."
+
+msgid "Authenticate to manage protected files in this tab."
+msgstr ""
+"Аутентифицирај се за да управуваш со заштитени датотеки на оваа картичка."
+
+msgid "Safely unmount a local volume"
+msgstr "Безбедно размонтирај локален волумен"
+
+msgid "Safely unmount a local volume."
+msgstr "Безбедно демонтирај локален волумен."
+
+#~ msgid "Picture previews"
+#~ msgstr "Предгледи на слики"

@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after-k segundotan zenbaki bat behar du"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} ez da zenbakia"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "{option} aukera ezezaguna"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,27 @@ msgstr ""
 "uflinux-files — fitxategiak, arkuak eta sare partekatzeak ikustea\n"
 "\n"
 "Erabilera:\n"
-"  uflinux-files [PATH|URL ...]          leiho bat irekitzea, kokapen bakoitzeko tab bat\n"
-"  uflinux-files --sweep-mounts          hondatutako mountak eta gainerako fitxategiak garbitzea\n"
-"  uflinux-files --connect-at-login      loginan \"connect\" markatuta dauden partekatzeak mountatzea\n"
-"  uflinux-files --desktop-icons         desktopa marraztea, shellik ez badu marrazten\n"
+"  uflinux-files [PATH|URL ...]          leiho bat irekitzea, kokapen "
+"bakoitzeko tab bat\n"
+"  uflinux-files --sweep-mounts          hondatutako mountak eta gainerako "
+"fitxategiak garbitzea\n"
+"  uflinux-files --connect-at-login      loginan \"connect\" markatuta dauden "
+"partekatzeak mountatzea\n"
+"  uflinux-files --desktop-icons         desktopa marraztea, shellik ez badu "
+"marrazten\n"
 "  uflinux-files --version\n"
 "\n"
 " --sweep-mounts aurrekariak:\n"
-"  --idle-after SECONDS   gainera, gutxienez denbora horretan erabili gabeko partekatzeak deskonektatzea\n"
+"  --idle-after SECONDS   gainera, gutxienez denbora horretan erabili gabeko "
+"partekatzeak deskonektatzea\n"
 "  --json                 egin dena JSON objektu bakar batean jakinaraztea\n"
 "\n"
 " --connect-at-login aurrekariak:\n"
 "  --json                 saiatu dena JSON objektu bakar batean jakinaraztea\n"
 "\n"
 " Beste aurrekariak:\n"
-"  --new-window           irekitako leiho bat irekitzeari ordez, irekitako bat fokatzea\n"
+"  --new-window           irekitako leiho bat irekitzeari ordez, irekitako "
+"bat fokatzea\n"
 "  -h, --help             testu hau erakustea\n"
 "  --version              bertsioa inprimatzea\n"
 
@@ -65,8 +82,8 @@ msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
-"Desktop autentikazio-agentea ez dago eskuragarri. Egiaztatu UFlinux Desktopa"
-" martxan dagoela eta berriro saiatu."
+"Desktop autentikazio-agentea ez dago eskuragarri. Egiaztatu UFlinux Desktopa "
+"martxan dagoela eta berriro saiatu."
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Beste sare-eragiketa bat gertatzen ari da. Laster berriro saiatu."
@@ -146,6 +163,34 @@ msgstr "Autentifikazio-metodo ezezkoa da."
 msgid "{share} is connected."
 msgstr "{share} konektatuta dago."
 
+msgid "Applications could not be loaded"
+msgstr "Ezin izan dira aplikazioak kargatu"
+
+msgid "Application unavailable"
+msgstr "Aplikazioa ez dago erabilgarri"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Denda ez dago erabilgarri"
+
+msgid "Open"
+msgstr "Ireki"
+
+msgid "Show in UFlinux Store"
+msgstr "Erakutsi UFlinux Dendan"
+
+msgid "The file clipboard is not valid text."
+msgstr "Artiletak ez du testu baliodunik."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Artiletak fitxategi-eragiketa ezezaguna du."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr ""
+"Tokiko fitxategiak eta muntatutako partekatuak baino ez dira itsats daitezke"
+
+msgid "The file clipboard is too large"
+msgstr "Artileta handiegia da"
+
 msgid "Could not read clipboard files."
 msgstr "Blockeko fitxategiak irakurtu ezin izan ziren."
 
@@ -154,6 +199,10 @@ msgstr "Irakurgailu bat abiarazi ezin da."
 
 msgid "Read-only"
 msgstr "Irakurtzeko soilik"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} libre, {total} guztira"
 
 msgid "Format…"
 msgstr "Formatua…"
@@ -185,10 +234,61 @@ msgstr "Berriro konektatu"
 msgid "Forget"
 msgstr "Ahaztu"
 
+msgid "Already up to date"
+msgstr "Jada eguneratuta dago"
+
+msgid "Replace this folder?"
+msgstr "Ordeztu karpeta hau?"
+
+msgid "Replace this file?"
+msgstr "Ordeztu fitxategi hau?"
+
+msgid "Replace it with:"
+msgstr "Ordeztu honekin:"
+
+msgid "The one already there:"
+msgstr "Dagoeneko han dagoena:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Aplikatu geratzen diren {count} gatazkei"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Utzi"
+
+msgid "Skip"
+msgstr "Baztertu"
+
+msgid "_Rename"
+msgstr "_Berriztu izena"
+
+msgid "_Replace"
+msgstr "_Ordeztu"
+
+msgid "Overwrite if _newer"
+msgstr "Gainidatzi _berriagoa bada"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Fitxea karpetan ordeztu soilik kopiatzen ari zaren fitxa berriagoa bada."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "{items} dituen karpeta"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "Karpeta bat"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, aldatua {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "“{name}” izeneko {kind} bat jada {place} kokalekuan dago."
 
 msgid "Server type"
 msgstr "Serboko mota"
@@ -202,10 +302,6 @@ msgstr "Konexio segurua erabili"
 
 msgid "Remember this password"
 msgstr "Gogoratu pasahitza hau"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Utzi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -225,9 +321,54 @@ msgstr "Konektatzen…"
 msgid "The connection worker stopped. Try again."
 msgstr "Konexio lanerak gelditu egin zen. Berriro saiatu."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: ezin da muntaketa hasi"
+
+msgid "Templates is disabled"
+msgstr "Txantiloiak desgaituta daude"
+
+msgid "The template is no longer available"
+msgstr "Txantiloia ez dago erabilgarri"
+
+msgid "No free name for this template"
+msgstr "Ez dago izen librerik txantiloi honentzat"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Formateatu"
+
+msgid "Archive name"
+msgstr "Konprimatuaren izena"
+
+msgid "Enter a filename."
+msgstr "Sartu fitxategi-izena."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "RAR komandoa behar da RAR arkuak sortzeko."
+
+msgid "An item with this name already exists."
+msgstr "Badago izen hau duen elementurik."
+
+msgid "Compress"
+msgstr "Konprimatu"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "Sortzea utzi da."
+
+msgid "The selected items must share a folder"
+msgstr "Hautatutako elementuek karpeta berean egon behar dute"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "{tool} behar da artxibo hau sortzeko."
+
+msgid "Show in Files"
+msgstr "Erakutsi Fitxategiak aplikazioan"
+
+msgid "Move to Trash"
+msgstr "Bota zakarrontzira"
 
 msgid "Unmount"
 msgstr "Desmuntatu"
@@ -239,11 +380,24 @@ msgstr "Egotzi"
 msgid "Properties"
 msgstr "Propietateak"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Bolumena"
+
+msgid "DVD Drive"
+msgstr "DVD unitatea"
+
+msgid "No readable disc"
+msgstr "Ez dago irakurgarria den diskorik"
+
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks ireki ezin izan zen."
 
 msgid "The drive changed or is no longer available."
 msgstr "Gida aldatu da edo jada ez dago eskuragarri."
+
+msgid "Could not unmount the volume."
+msgstr "Boluma ez zen desmonta egin ahal izan."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -254,8 +408,28 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Drive hau kanpora ezin da eraman. Bere bolumak bereizita desmontatu."
 
-msgid "Could not unmount the volume."
-msgstr "Boluma ez zen desmonta egin ahal izan."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: ateratzeko artxibo-fitxategi bat behar da."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: ez dago ateratzeko karpetarik."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "{label} ateratzea geldiarazi da."
+
+msgid "Moving to trash"
+msgstr "Zakarrontira eramaten"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: ez dago idaztekorik."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: ezin da idazteko lana abiarazi."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -264,8 +438,130 @@ msgstr "Ireki honekin"
 msgid "No application is registered for this file."
 msgstr "Ez dago aplikazio bat erregistratuta fitxategi honetarako."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Ireki honekin: {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Ezin da {name} erabiliz ireki: {error}"
+
+msgid "Untitled folder"
+msgstr "Izenik gabeko karpeta"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: itsasteko diskoan karpeta bat behar da."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: ez da diskoan dagoen fitxategia."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: ezin da karpeta bat bere buruan kopiatu."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: jada karpeta honetan dago."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: ezin da karpeta bat bere burura mugitu."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: ezin da izen gisa erabili."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: jada eguneratuta dago."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: ez da itsatsi."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "{items} {place} kokalekuan itsastea utzi egin da."
+
+msgid "Operation cancelled"
+msgstr "Eragiketa utzi da"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Ezin izan da Trash-era eraman; elementua bere lekuan utzi da: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Ezin da lana abiarazi eragiketa honetarako."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} geldiarazita"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} zakarrontira eraman dira"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} ezabatu dira"
+
 msgid "Nothing to paste."
 msgstr "Eutsi beharreko ezer ez dago."
+
+msgid "Multiple folders"
+msgstr "Hainbat karpeta"
+
+msgid "Missing destination directory"
+msgstr "Helburuko direktorioa falta da"
+
+msgid "Missing temporary file"
+msgstr "Behin-behineko fitxategia falta da"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Eramandako fitxategia {place} lekuan gorde da"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: jatorria eta helmuga berdinak dira"
+
+msgid "Could not safely back up the existing file"
+msgstr ""
+"Ezin izan da lehendik zegoen fitxategiaren segurtasun-kopia egokia egin"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "{name} izeneko fitxategia jada existitzen da."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: ez da diskoan dagoen fitxategia."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: ez da diskoan dagoen karpeta bat."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "Karpeta-izena:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Karpeta berria"
+
+msgid "New name:"
+msgstr "Izen berria:"
+
+msgid "Rename"
+msgstr "Izena aldatu"
+
+msgid "Name for the shortcut:"
+msgstr "Lasterbidearen izena:"
+
+msgid "Rename Bookmark"
+msgstr "Ildmarkoaren izena aldatu"
 
 msgid "A name is needed."
 msgstr "Izena behar da."
@@ -276,15 +572,67 @@ msgid_plural "{count} items"
 msgstr[0] "(kopuru 1) {count} elementua"
 msgstr[1] "(kopuru 0, 2, 3, 4, 5, 6, 7, 8) {count} elementuak"
 
+msgid "Applications"
+msgstr "Aplikazioak"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} byte libre"
+
+msgid "Move Up"
+msgstr "Eraman gora"
+
+msgid "Move Down"
+msgstr "Eraman behera"
+
 msgid "Reconnect…"
 msgstr "Berriro konektatu…"
+
+msgid "Do Not Connect at Login"
+msgstr "Ez konektatu saioa hastean"
+
+msgid "Connect at Login"
+msgstr "Konektatu saioa hastean"
 
 msgid "File name"
 msgstr "Fitxategi-izena"
 
 # Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Ireki fitxategiak"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "Hautatu karpeta"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Gorde fitxategiak"
+
+msgid "UFlinux Files"
+msgstr "UFlinux fitxategiak"
+
+# Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Utzi"
+
+msgid "_Open"
+msgstr "_Ireki"
+
+msgid "_Select"
+msgstr "_Hautatu"
+
+msgid "_Save"
+msgstr "_Gorde"
+
+msgid "Back (Alt+Left)"
+msgstr "Atzera (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Aurrera (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Sidebar aldatu (F9)"
 
 msgid "Folder location"
 msgstr "Karpeta-kokapena"
@@ -292,8 +640,56 @@ msgstr "Karpeta-kokapena"
 msgid "Search this folder"
 msgstr "Karpeta hau bilatu"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Guraso-karpeta (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Bilatu (Ctrl+F)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid View"
+msgstr "Sareta-ikuspegia"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List View"
+msgstr "Zerrenda-ikuspegia"
+
+msgid "Sort by Name"
+msgstr "Ordenatu izenaren arabera"
+
+msgid "Sort by Size"
+msgstr "Ordenatu tamainaren arabera"
+
+msgid "Sort by Type"
+msgstr "Ordenatu motaren arabera"
+
+msgid "Sort by Date"
+msgstr "Ordenatu dataren arabera"
+
+msgid "Automatic Preview"
+msgstr "Aurrebista automatikoa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "Erakutsi ezkutuko fitxategiak"
+
+msgid "Refresh"
+msgstr "Freskatu"
+
 msgid "View and Sort"
 msgstr "Ikusi eta ordenatu"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Karpeta berria (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Aita-karpeta"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Gorde {count} fitxategi karpeta honetan"
+msgstr[1] "Gorde {count} fitxategi karpeta honetan"
 
 msgid "File _name"
 msgstr "Fitxategi _izena"
@@ -317,11 +713,21 @@ msgstr "Sortu"
 msgid "Could not create the folder"
 msgstr "Karpeta ez da sortu ahal egin"
 
+msgid "Replace existing file?"
+msgstr "Ordeztu lehendik dagoen fitxategia?"
+
+msgid "A file with this name already exists."
+msgstr "Badago izen hau duen fitxategirik."
+
 msgid "Replace"
 msgstr "Ordeztu"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Sartu bidea absolutua edo fitxategi URI lokal bat"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "Ireki karpeta"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Hautatu karpeta lokal bat edo konektatutako diskoa"
@@ -333,8 +739,65 @@ msgstr "Kargatzen…"
 msgid "Folder unavailable"
 msgstr "Karpeta eskuragarri ez da"
 
+msgid "No matching files"
+msgstr "Ez dago bat datorren fitxategirik"
+
+msgid "No available items"
+msgstr "Ez dago elementurik erabilgarri"
+
+msgid "No files here"
+msgstr "Ez dago fitxategirik hemen"
+
+msgid "Bookmark This Folder"
+msgstr "Gehitu karpeta hau laster-markoei"
+
+msgid "Remove Bookmark"
+msgstr "Kendu laster-markoa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "Atera karpetara"
+
 msgid "Open in Terminal"
 msgstr "Terminalean ireki"
+
+msgid "Empty Trash…"
+msgstr "Poltza hutsa…"
+
+msgid "Restore"
+msgstr "Leheneratu"
+
+msgid "Open in New Tab"
+msgstr "Ireki fitxa berri batean"
+
+msgid "Open in Other Pane"
+msgstr "Ireki beste panelean"
+
+msgid "Copy to Other Pane"
+msgstr "Kopiatu beste panelean"
+
+msgid "Move to Other Pane"
+msgstr "Eraman beste panelean"
+
+msgid "More Actions"
+msgstr "Ekintza gehiago"
+
+msgid "(empty file)"
+msgstr "(fitxategi hutsa)"
+
+msgid "(cannot be shown)"
+msgstr "(ezin da erakutsi)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Tamaina"
+
+msgid "Date modified"
+msgstr "Aldatu zen data"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Baimenak"
 
 msgid "No visible items"
 msgstr "Ez dago ikusgai den elementurik"
@@ -343,6 +806,30 @@ msgstr "Ez dago ikusgai den elementurik"
 msgid "Preview"
 msgstr "Aurrebista"
 
+msgid "Next File"
+msgstr "Hurrengo fitxategia"
+
+msgid "Previous File"
+msgstr "Aurreko fitxategia"
+
+msgid "Open With…"
+msgstr "Ireki honekin…"
+
+msgid "Expand Preview"
+msgstr "Zabaldu aurrebista"
+
+msgid "Close Preview"
+msgstr "Itxi aurrebista"
+
+msgid "Select a file to preview"
+msgstr "Aukeratu fitxategi bat aurrebistatzeko"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} elementu hautatuta · {size} fitxategietan"
+msgstr[1] "{count} elementu hautatuta · {size} fitxategietan"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Edukia"
@@ -350,11 +837,25 @@ msgstr "Edukia"
 msgid "Reading…"
 msgstr "Irakurtzen…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Jatorrizko kokapena: {path}\n"
+"Ezabatua: {date}"
+
 msgid "Play preview"
 msgstr "Jaso aurrebista"
 
 msgid "This media cannot be played here."
 msgstr "Medio hau ez da hemen joko ahal."
+
+msgid "Size unknown"
+msgstr "Tamaina ezezaguna"
+
+msgid "Link Target"
+msgstr "Estekaren helburua"
 
 msgid "Copy Location"
 msgstr "Kopiatu kokapena"
@@ -363,15 +864,23 @@ msgstr "Kopiatu kokapena"
 msgid "Open Parent Folder"
 msgstr "Ireki karpeta gurasoa"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Baimenak"
-
 msgid "Nothing could be read"
 msgstr "Ezinezkoa zen irakurtzea"
 
+msgid "The search answer is not one this program can read."
+msgstr "Bilaketaren erantzuna ez da programa honek irakur dezakeen bat."
+
 msgid "Search files and apps"
 msgstr "Bilatu fitxak eta aplikazioak"
+
+msgid "Folder and Subfolders"
+msgstr "Karpeta eta azpikarpetak"
+
+msgid "Home"
+msgstr "Karpeta pertsonala"
+
+msgid "Everywhere"
+msgstr "Nonahi"
 
 msgid "Where to look"
 msgstr "Non bilatu"
@@ -389,8 +898,30 @@ msgstr "Bilatzen…"
 msgid "That search is too long to send."
 msgstr "Bilaketa hori oso luzea da bidaltzeko."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "{what} indizatzen — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "{what} indizatzen — {done} / {total} eginda"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "{total} emaitzatik {shown} erakusten"
+
 msgid "No matches"
 msgstr "Ez dago batuketarik"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "(kopuru 1) {count} elementua"
+msgstr[1] "(kopuru 0, 2, 3, 4, 5, 6, 7, 8) {count} elementuak"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Bilaketa ez dago erabilgarri: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -457,6 +988,10 @@ msgstr "Transferentzia-abiadura"
 msgid "Measuring speed…"
 msgstr "Abiadura neurtzeko…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} hemendik {from} hona {to}"
+
 msgid "100% complete"
 msgstr "100% cosatu"
 
@@ -496,6 +1031,28 @@ msgstr "Pausatuta · {written} idatzita"
 msgid "{written} so far"
 msgstr "{written} oraingoz"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "gutxi gorabehera {count} segundo"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "(kopuru 1) {count} elementua"
+msgstr[1] "(kopuru 0, 2, 3, 4, 5, 6, 7, 8) {count} elementuak"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "gutxi gorabehera {count} ordu"
+msgstr[1] "gutxi gorabehera {count} ordu"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "gutxi gorabehera {count} egun"
+msgstr[1] "gutxi gorabehera {count} egun"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Fitxategiaren eragiketak"
@@ -506,15 +1063,74 @@ msgstr "Pausa guztiak"
 msgid "Cancel All"
 msgstr "Desaktibatu guztiak"
 
+msgid "In progress"
+msgstr "Abian"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Fitxategi eragiketak ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Berrekin dena"
+
 msgid "Show transfer details"
 msgstr "Transferiaren xehetasunak erakutsi"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Zakarrontzitik {rows} itzuli dira"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} itzuli dira"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} kendu dira"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Begiratu {folder} karpeta berreskuratu gabeko fitxategiak."
 
 msgid "Undoing stopped"
 msgstr "Itxi gelditu dena"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "{name} ordezkatu du, eta edukiera zaharra galdu da."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "{name} ordezkatu du, eta ezin izan da gorde."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"Ezin izan da {name} berreskuratu ({error}). Jatorrizkoa hemen gorde da: "
+"{place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} / {shown} elementu hautatuta"
+msgstr[1] "{count} / {shown} elementu hautatuta"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Karpeta hutsa"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Ez dago batuak. Bilaketa garbitu, elementu guztiak erakusteko."
+
+msgid "Clear Search"
+msgstr "Garbitu bilaketa"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Ezin izan zen kokapena kargatu. F5 sakatu berrabiarazi arte."
+
+msgid "Retry"
+msgstr "Saiatu berriro"
 
 msgid "Columns"
 msgstr "Kolumnak"
@@ -522,15 +1138,22 @@ msgstr "Kolumnak"
 msgid "Restore Selected"
 msgstr "Aukeratutakoa berrezarri"
 
-msgid "Empty Trash…"
-msgstr "Poltza hutsa…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Menu nagusia"
 
 msgid "Could not start loading this collection."
 msgstr "Ezin izan zen bilduma hau kargatzen hasi."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: ezin da irakurlea abiarazi."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: hemen egindako aldaketak ez dira agertuko karpeta hau berriz kargatu "
+"arte."
 
 msgid "Trash is empty"
 msgstr "Poltza hutsa da"
@@ -545,14 +1168,19 @@ msgstr "Ez dago oraindik estelatutako ezer"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} eskuragarri ez daude"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Ezin izan zen kokapena kargatu. F5 sakatu berrabiarazi arte."
+msgid "Enter Administrator Mode"
+msgstr "Sartu Administrazio-moduan"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Elementu hau poltzatik berreskuratu, irekitu aurretik."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Sidebar aldatu (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Ezin da {name} ireki: {error}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Dismiss"
+msgstr "Baztertu"
 
 msgid "Show All Tabs"
 msgstr "Tabak guztiak erakutsi"
@@ -581,8 +1209,12 @@ msgstr "Helbidea"
 msgid "Filter names in this folder"
 msgstr "Nomenak honetako karpetan iragazi"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Ez dago batuak. Bilaketa garbitu, elementu guztiak erakusteko."
+msgid "New Tab"
+msgstr "Fitxa berria"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Split View"
+msgstr "Ikuspegi zatitua"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -596,33 +1228,22 @@ msgstr "Desegin"
 msgid "Sidebar"
 msgstr "Alboko barra"
 
-msgid "Automatic Preview"
-msgstr "Aurrebista automatikoa"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "Karpeta berria"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "Erakutsi ezkutuko fitxategiak"
 
-msgid "Picture previews"
-msgstr "Irudi aurrebistak"
+msgid "Show file extensions"
+msgstr "Erakutsi fitxategi-luzapenak"
+
+msgid "File previews"
+msgstr "Fitxategien aurrebistak"
 
 msgid "New window"
 msgstr "Leiho berria"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Tamaina"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Mota"
-
-msgid "Date modified"
-msgstr "Aldatu zen data"
 
 msgid "Reverse order"
 msgstr "Ordena alderantzikatua"
@@ -634,8 +1255,9 @@ msgstr "Ikusi"
 msgid "Sort By"
 msgstr "Sortu zehazki"
 
-msgid "This volume cannot be opened."
-msgstr "Liburu hau ireki ezin da."
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Ezin da sareko konexioa ireki: {error}"
 
 msgid "Drive ejected."
 msgstr "Gida ateratua."
@@ -643,17 +1265,11 @@ msgstr "Gida ateratua."
 msgid "Drive operation failed."
 msgstr "Gidaren eragiketa ez lortu."
 
-msgid "The mount point is in use."
-msgstr "Muntatze-puntuak erabiltzen da."
-
 msgid "Volume mounted"
 msgstr "Bolumena muntatuta dago."
 
 msgid "Volume safe to remove"
 msgstr "Bolumena kendu seguru da."
-
-msgid "Could not change the volume mount"
-msgstr "Ezin izan zen bolumen-muntaketa aldatu."
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Berriro konektatu aurretik, deskonektatu zaharkitutako partea."
@@ -662,12 +1278,11 @@ msgid "Could not save the login preference. Try again shortly."
 msgstr ""
 "Sarrera-preferentea ezinezkoa izan zen gordetzeko. Berriro saiatu laster."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"Tokiko fitxategiak eta muntatutako parteak baino ez dira kendu daitezke."
+msgid "Could not create link."
+msgstr "Esteka sortu ezin izan da."
 
-msgid "Could not read the dropped files."
-msgstr "Kendutako fitxategiak irakurtzeko ezin izan zen."
+msgid "Restoring from Trash"
+msgstr "Leheneratzen Trash-etik"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -676,6 +1291,12 @@ msgstr "{name}-eragiketarako marka kenduta dago."
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} markatuta dago."
+
+msgid "Bookmark renamed"
+msgstr "Laster-markoari izena aldatu zaio"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Laster-marka hori ez dago jada alboko barran"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -690,8 +1311,9 @@ msgstr "Elementu hauek Errautsetik berreskuratu ezin dira."
 msgid "Delete Permanently"
 msgstr "Ezabatu iraunkozko moduan"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "RAR komandoa behar da RAR arkuak sortzeko."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Ezin izan dira fitxategiak kopiatu: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Karpeta hau ez dago eskuragarri."
@@ -702,72 +1324,11 @@ msgstr "Terminala ireki ezin izan zen."
 msgid "Send via Bluetooth…"
 msgstr "Bluetooth bidez bidali."
 
+msgid "New Document"
+msgstr "Dokumentu berria"
+
 msgid "Parent folders"
 msgstr "Aitaren karpetak"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Dismiss"
-msgstr "Baztertu"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "Tab berria (Ctrl+T)"
-
-msgid "File Manager"
-msgstr "Fitxategi-kudeatzailea"
-
-msgid "Browse files, archives and network shares"
-msgstr "Fitxategiak, arkuak eta sare partekatuak ikusteko"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "karpetea;kudeatzailea;esploratu;diskoa;dokumentua;artxiboa;"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Window"
-msgstr "Leiho berria"
-
-msgid "My Computer"
-msgstr "Nire ordenagailua"
-
-msgid "Connect to a network share"
-msgstr "Sare partekatura konektatzeko"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr "Sare partekatura konektatzeko zure tokiko kontuaren pasahitza sartu."
-
-msgid "Disconnect a managed network share"
-msgstr "Kudeatutako sare parte bat deskonektatu"
-
-msgid "Disconnect a managed network share."
-msgstr "Kudeatutako sare parte bat deskonektatu."
-
-msgid "Mount a local volume"
-msgstr "Tokiko bolumena muntatu"
-
-msgid "Mount a local volume."
-msgstr "Tokiko bolumena muntatu."
-
-msgid "Safely unmount a local volume"
-msgstr "Tokiko bolumena segurtasunez desmontatu"
-
-msgid "Safely unmount a local volume."
-msgstr "Tokiko bolumena segurtasunez desmontatu."
-
-
-msgid "Rename"
-msgstr "Izena aldatu"
-
-msgid "Save"
-msgstr "Gorde"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Autentikatu tab honetako fitxategi babestuak kudeatzeko."
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Bolumena"
-
-msgid "Enter Administrator Mode"
-msgstr "Sartu Administrazio-moduan"
 
 msgid "Administrator Mode"
 msgstr "Administrazio-modua"
@@ -784,9 +1345,6 @@ msgstr "Administrazio-autentifikazioa bertan behera utzi da edo huts egin du."
 msgid "Absolute path"
 msgstr "Bidea absolutua"
 
-msgid "Parent Folder"
-msgstr "Aita-karpeta"
-
 msgid "Reload"
 msgstr "Berrargitu"
 
@@ -798,6 +1356,9 @@ msgstr "Kopiatu hona…"
 
 msgid "Move To…"
 msgstr "Mugitu hona…"
+
+msgid "Save"
+msgstr "Gorde"
 
 msgid "Save or cancel the current edit first."
 msgstr "Lehenengo gorde edo bertan behera utzi uneko editazioa."
@@ -827,24 +1388,57 @@ msgstr "Sartu helmugako bidea osoa, izen berria barne."
 msgid "Invalid name or path"
 msgstr "Izen edo bide baliogabea"
 
-msgid "Paired tab"
-msgstr "Bateratutako tab"
+msgid "This folder is read-only."
+msgstr "Karpeta hau irakurtzeko soilik da."
 
+msgid "Open Desktop in Files"
+msgstr "Ireki Mahaigaina Fitxategietan"
 
-msgid "Link Target"
-msgstr "Estekaren helburua"
+msgid "Change Wallpaper"
+msgstr "Aldatu Atzeko-planoa"
+
+msgid "Display Settings"
+msgstr "Pantailaren ezarpenak"
+
+msgid "Delete"
+msgstr "Ezabatu"
+
+msgid "Copy"
+msgstr "Kopiatu"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+"Tokiko fitxategiak eta muntatutako parteak baino ez dira kendu daitezke."
+
+msgid "Could not read the dropped files."
+msgstr "Kendutako fitxategiak irakurtzeko ezin izan zen."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Ezin da karpeta bere buruan jaregin."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Estekaren helburua ez dago eskuragarri edo baliogabea da."
 
 msgid "New Shortcut"
 msgstr "Bisitoki berria"
 
+msgid "File, folder or web address"
+msgstr "Fitxategia, karpetea edo web-helbidea"
+
 msgid "Destination folder"
 msgstr "Helburuko karpetea"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Mahaigaineko karpetea eskuragarri ez dago."
+
+msgid "New Shortcut…"
+msgstr "Bide labur berria…"
 
 msgid "Paste as Link"
 msgstr "Esteka gisa itsatsi"
 
-msgid "New Shortcut…"
-msgstr "Bide labur berria…"
+msgid "Open Target Location"
+msgstr "Helburuaren Kokapena Ireki"
 
 msgid "Create Symbolic Link"
 msgstr "Esteka Simbolikoa Sortu"
@@ -852,26 +1446,41 @@ msgstr "Esteka Simbolikoa Sortu"
 msgid "Create Desktop Shortcut"
 msgstr "Sohailu birtuala sortu"
 
-msgid "Open Target Location"
-msgstr "Helburuaren Kokapena Ireki"
+msgid "New Tab (Ctrl+T)"
+msgstr "Tab berria (Ctrl+T)"
 
-msgid "Could not create link."
-msgstr "Esteka sortu ezin izan da."
+msgid "Paired tab"
+msgstr "Bateratutako tab"
 
-msgid "File, folder or web address"
-msgstr "Fitxategia, karpetea edo web-helbidea"
+msgid "Tabs and panes"
+msgstr "Fitxak eta panelak"
 
-msgid "The Desktop folder is unavailable."
-msgstr "Mahaigaineko karpetea eskuragarri ez dago."
+msgid "Next tab"
+msgstr "Hurrengo fitxa"
 
-msgid "The link target is unavailable or invalid."
-msgstr "Estekaren helburua ez dago eskuragarri edo baliogabea da."
+msgid "Previous tab"
+msgstr "Aurreko fitxa"
 
-msgid "Show file extensions"
-msgstr "Erakutsi fitxategi-luzapenak"
+# Matched against installed GNOME translation catalogs.
+msgid "Grid"
+msgstr "Sareta"
 
-msgid "File previews"
-msgstr "Fitxategien aurrebistak"
+# Matched against installed GNOME translation catalogs.
+msgid "List"
+msgstr "Zerrenda"
+
+msgid "Restore Closed Tab"
+msgstr "Leheneratu itxitako fitxa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Eraman fitxa leiho berrira"
+
+msgid "Close Other Tabs"
+msgstr "Itxi beste fitxak"
+
+msgid "Close Tab"
+msgstr "Itxi fitxa"
 
 msgid "Icon size"
 msgstr "Ikonoen tamaina"
@@ -885,79 +1494,57 @@ msgstr "Handiagotu"
 msgid "Reset zoom"
 msgstr "Berrezarri zooma"
 
-msgid "Open"
-msgstr "Ireki"
+msgid "File Manager"
+msgstr "Fitxategi-kudeatzailea"
 
-msgid "Open With…"
-msgstr "Ireki honekin…"
+msgid "Browse files, archives and network shares"
+msgstr "Fitxategiak, arkuak eta sare partekatuak ikusteko"
 
-msgid "Close Preview"
-msgstr "Itxi aurrebista"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "karpetea;kudeatzailea;esploratu;diskoa;dokumentua;artxiboa;"
 
-msgid "(empty file)"
-msgstr "(fitxategi hutsa)"
+# Matched against installed GNOME translation catalogs.
+msgid "New Window"
+msgstr "Leiho berria"
 
-msgid "(cannot be shown)"
-msgstr "(ezin da erakutsi)"
+msgid "My Computer"
+msgstr "Nire ordenagailua"
 
-msgid "Next File"
-msgstr "Hurrengo fitxategia"
+msgid "Connect to a network share"
+msgstr "Sare partekatura konektatzeko"
 
-msgid "Previous File"
-msgstr "Aurreko fitxategia"
+msgid "Enter your local account password to connect to the network share."
+msgstr "Sare partekatura konektatzeko zure tokiko kontuaren pasahitza sartu."
 
-msgid "Expand Preview"
-msgstr "Zabaldu aurrebista"
+msgid "Disconnect a managed network share"
+msgstr "Kudeatutako sare parte bat deskonektatu"
 
-msgid "Select a file to preview"
-msgstr "Aukeratu fitxategi bat aurrebistatzeko"
+msgid "Disconnect a managed network share."
+msgstr "Kudeatutako sare parte bat deskonektatu."
 
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} elementu hautatuta · {size} fitxategietan"
-msgstr[1] "{count} elementu hautatuta · {size} fitxategietan"
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Autentikatu tab honetako fitxategi babestuak kudeatzeko."
 
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Jatorrizko kokapena: {path}\n"
-"Ezabatua: {date}"
+msgid "Safely unmount a local volume"
+msgstr "Tokiko bolumena segurtasunez desmontatu"
 
-msgid "Applications could not be loaded"
-msgstr "Ezin izan dira aplikazioak kargatu"
+msgid "Safely unmount a local volume."
+msgstr "Tokiko bolumena segurtasunez desmontatu."
 
-msgid "Show in Files"
-msgstr "Erakutsi Fitxategiak aplikazioan"
+#~ msgid "Picture previews"
+#~ msgstr "Irudi aurrebistak"
 
-msgid "Applications"
-msgstr "Aplikazioak"
+#~ msgid "This volume cannot be opened."
+#~ msgstr "Liburu hau ireki ezin da."
 
-msgid "Display Settings"
-msgstr "Pantailaren ezarpenak"
+#~ msgid "The mount point is in use."
+#~ msgstr "Muntatze-puntuak erabiltzen da."
 
-msgid "Application unavailable"
-msgstr "Aplikazioa ez dago erabilgarri"
+#~ msgid "Could not change the volume mount"
+#~ msgstr "Ezin izan zen bolumen-muntaketa aldatu."
 
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Denda ez dago erabilgarri"
+#~ msgid "Mount a local volume"
+#~ msgstr "Tokiko bolumena muntatu"
 
-msgid "Show in UFlinux Store"
-msgstr "Erakutsi UFlinux Dendan"
-
-msgid "Move to Trash"
-msgstr "Bota zakarrontzira"
-
-msgid "This folder is read-only."
-msgstr "Karpeta hau irakurtzeko soilik da."
-
-msgid "Open Desktop in Files"
-msgstr "Ireki Mahaigaina Fitxategietan"
-
-msgid "Change Wallpaper"
-msgstr "Aldatu Atzeko-planoa"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Ezin da karpeta bere buruan jaregin."
+#~ msgid "Mount a local volume."
+#~ msgstr "Tokiko bolumena muntatu."

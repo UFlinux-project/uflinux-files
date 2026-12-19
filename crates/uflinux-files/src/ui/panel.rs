@@ -265,11 +265,13 @@ impl Usage {
     #[must_use]
     pub fn detail(&self) -> String {
         match (self.total, self.free) {
-            (Some(total), Some(free)) => {
-                format!("{} free of {}", human_size(free), human_size(total))
-            }
+            (Some(total), Some(free)) => crate::tr("{free} free of {total}")
+                .replace("{free}", &human_size(free))
+                .replace("{total}", &human_size(total)),
             (Some(total), None) => human_size(total),
-            (None, Some(free)) => format!("{free} bytes free"),
+            (None, Some(free)) => {
+                crate::tr("{free} bytes free").replace("{free}", &free.to_string())
+            }
             (None, None) => String::new(),
         }
     }
@@ -310,12 +312,12 @@ pub fn menu_for(place: &Place) -> Vec<MenuRow> {
                 // the reversible ones and because a menu that files `Remove` in
                 // the middle invites the mistake it is there to allow.
                 MenuRow {
-                    label: "Move Up",
+                    label: super::window::mark("Move Up"),
                     action: "win.bookmark-up",
                     target: Some(uri.clone()),
                 },
                 MenuRow {
-                    label: "Move Down",
+                    label: super::window::mark("Move Down"),
                     action: "win.bookmark-down",
                     target: Some(uri.clone()),
                 },
@@ -354,9 +356,9 @@ pub fn menu_for(place: &Place) -> Vec<MenuRow> {
             if let Some(enabled) = autostart {
                 rows.push(row(
                     if *enabled {
-                        "Do Not Connect at Login"
+                        super::window::mark("Do Not Connect at Login")
                     } else {
-                        "Connect at Login"
+                        super::window::mark("Connect at Login")
                     },
                     "win.autostart-share",
                 ));

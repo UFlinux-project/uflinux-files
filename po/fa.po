@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after به عددی بر حسب ثانیه نیاز دارد"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} عدد نیست"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "گزینهٔ ناشناخته {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,28 @@ msgstr ""
 "uflinux-files — مرور فایل‌ها، آرشیوها و اشتراک‌های شبکه\n"
 "\n"
 "استفاده:\n"
-"  uflinux-files [PATH|URL ...]          باز کردن یک پنجره، یک تب برای هر مکان\n"
-"  uflinux-files --sweep-mounts          تمیز کردن مونت‌های مرده و فایل‌های باقی‌مانده\n"
-"  uflinux-files --connect-at-login      مونت‌کردن اشتراک‌هایی که در ورود به سیستم با علامت connect مشخص شده‌اند\n"
-"  uflinux-files --desktop-icons         ترسیم رایانه اصلی، در صورتی که هیچ شل نیز آن را ترسیم نکند\n"
+"  uflinux-files [PATH|URL ...]          باز کردن یک پنجره، یک تب برای هر "
+"مکان\n"
+"  uflinux-files --sweep-mounts          تمیز کردن مونت‌های مرده و فایل‌های "
+"باقی‌مانده\n"
+"  uflinux-files --connect-at-login      مونت‌کردن اشتراک‌هایی که در ورود به "
+"سیستم با علامت connect مشخص شده‌اند\n"
+"  uflinux-files --desktop-icons         ترسیم رایانه اصلی، در صورتی که هیچ "
+"شل نیز آن را ترسیم نکند\n"
 "  uflinux-files --version\n"
 "\n"
 "گزینه‌ها برای --sweep-mounts:\n"
-"  --idle-after SECONDS   همچنین جدا کردن اشتراک‌هایی که حداقل به این مدت استفاده نشده‌اند\n"
+"  --idle-after SECONDS   همچنین جدا کردن اشتراک‌هایی که حداقل به این مدت "
+"استفاده نشده‌اند\n"
 "  --json                 گزارش دادن کاری که انجام شده به صورت یک شیء JSON\n"
 "\n"
 "گزینه‌ها برای --connect-at-login:\n"
-"  --json                 گزارش دادن تلاش‌هایی که انجام شده بود به صورت یک شیء JSON\n"
+"  --json                 گزارش دادن تلاش‌هایی که انجام شده بود به صورت یک شیء "
+"JSON\n"
 "\n"
 "گزینه‌های دیگر:\n"
-"  --new-window           باز کردن یک پنجره جدید به جای تمرکز روی یک پنجره باز\n"
+"  --new-window           باز کردن یک پنجره جدید به جای تمرکز روی یک پنجره "
+"باز\n"
 "  -h, --help             نمایش این متن\n"
 "  --version              چاپ نسخه\n"
 
@@ -143,6 +161,33 @@ msgstr "روش احراز هویت پشتیبانی نشده است."
 msgid "{share} is connected."
 msgstr "{share} متصل است."
 
+msgid "Applications could not be loaded"
+msgstr "امکان بارگذاری برنامه‌ها وجود ندارد"
+
+msgid "Application unavailable"
+msgstr "برنامه در دسترس نیست"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store در دسترس نیست"
+
+msgid "Open"
+msgstr "گشودن"
+
+msgid "Show in UFlinux Store"
+msgstr "نمایش در UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "کلیپ‌بار شامل متن معتبر نیست."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "عملیات فایل ناشناخته‌ای در کلیپ‌بار وجود دارد."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "فقط فایل‌های محلی و شاره‌های متصل‌شده را می‌توان چسباند"
+
+msgid "The file clipboard is too large"
+msgstr "کلیپ‌بار خیلی بزرگ است"
+
 msgid "Could not read clipboard files."
 msgstr "نتوانست فایل‌های کلیپ‌بار را بخواند."
 
@@ -151,6 +196,10 @@ msgstr "نمی‌توان یک خواننده را راه‌اندازی کرد.
 
 msgid "Read-only"
 msgstr "فقط خواندنی"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} آزاد از {total}"
 
 msgid "Format…"
 msgstr "قالب‌بندی…"
@@ -181,10 +230,61 @@ msgstr "اتصال مجدد"
 msgid "Forget"
 msgstr "فراموش کردن"
 
+msgid "Already up to date"
+msgstr "از قبل به‌روز است"
+
+msgid "Replace this folder?"
+msgstr "این پوشه جایگزین شود؟"
+
+msgid "Replace this file?"
+msgstr "این فایل جایگزین شود؟"
+
+msgid "Replace it with:"
+msgstr "جایگزینی با:"
+
+msgid "The one already there:"
+msgstr "آن که از قبل آنجا است:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "روی {count} تداخل باقی‌مانده اعمال کن"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "لغو"
+
+msgid "Skip"
+msgstr "رد کردن"
+
+msgid "_Rename"
+msgstr "_تغییر نام"
+
+msgid "_Replace"
+msgstr "_جایگزینی"
+
+msgid "Overwrite if _newer"
+msgstr "_بازنویسی در صورت تازه‌تر بودن"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "جایگزین کردن فایل در پوشه تنها در صورتی که فایلی که کپی می‌کنید جدیدتر باشد."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "پوشه‌ای با {items}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "یک پوشه"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}، تغییر یافته در {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "یک {kind} با نام “{name}” از قبل در {place} وجود دارد."
 
 msgid "Server type"
 msgstr "نوع سرور"
@@ -198,10 +298,6 @@ msgstr "استفاده از اتصال امن"
 
 msgid "Remember this password"
 msgstr "به یاد داشتن این رمز عبور"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "لغو"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -220,9 +316,54 @@ msgstr "در حال اتصال…"
 msgid "The connection worker stopped. Try again."
 msgstr "کارگر اتصال متوقف شد. دوباره تلاش کنید."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: نمی‌توان عملیات سوار کردن را آغاز کرد"
+
+msgid "Templates is disabled"
+msgstr "قالب‌ها غیرفعال هستند"
+
+msgid "The template is no longer available"
+msgstr "قالب دیگر در دسترس نیست"
+
+msgid "No free name for this template"
+msgstr "نام آزادی برای این قالب وجود ندارد"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "قالب"
+
+msgid "Archive name"
+msgstr "نام بایگانی"
+
+msgid "Enter a filename."
+msgstr "نام یک فایل را وارد کنید."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "برای ایجاد آرشیوهای RAR، دستور rar لازم است."
+
+msgid "An item with this name already exists."
+msgstr "موردی با این نام از قبل وجود دارد."
+
+msgid "Compress"
+msgstr "فشرده‌سازی"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "ایجاد لغو شد."
+
+msgid "The selected items must share a folder"
+msgstr "موارد انتخاب‌شده باید در یک پوشه باشند"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "ساخت این بایگانی به {tool} نیاز دارد."
+
+msgid "Show in Files"
+msgstr "نمایش در پرونده‌ها"
+
+msgid "Move to Trash"
+msgstr "انتقال به زباله‌دان"
 
 msgid "Unmount"
 msgstr "پیاده کردن"
@@ -234,11 +375,24 @@ msgstr "بیرون دادن"
 msgid "Properties"
 msgstr "ویژگی‌ها"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} حجم"
+
+msgid "DVD Drive"
+msgstr "درایو DVD"
+
+msgid "No readable disc"
+msgstr "دیسک قابل خواندنی وجود ندارد"
+
 msgid "Could not open GNOME Disks."
 msgstr "نتوانستم GNOME Disks را باز کنم."
 
 msgid "The drive changed or is no longer available."
 msgstr "درایو تغییر کرده یا دیگر در دسترس نیست."
+
+msgid "Could not unmount the volume."
+msgstr "نتوانستم حجم را بازنمون کنم."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -249,8 +403,28 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "این درایو قابل خارج کردن نیست. حجم‌های آن را جداگانه بازنمون کنید."
 
-msgid "Could not unmount the volume."
-msgstr "نتوانستم حجم را بازنمون کنم."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: استخراج به یک پروندهٔ بایگانی نیاز دارد."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: پوشه‌ای برای استخراج وجود ندارد."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "استخراج {label} متوقف شد."
+
+msgid "Moving to trash"
+msgstr "در حال انتقال به زباله‌دان"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: چیزی برای نوشتن نیست."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: نمی‌توان پردازشی برای نوشتن آن آغاز کرد."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -259,8 +433,129 @@ msgstr "گشودن با"
 msgid "No application is registered for this file."
 msgstr "هیچ برنامه‌ای برای این فایل ثبت نشده است."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "باز کردن با {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "نمی‌توان با {name} باز کرد: {error}"
+
+msgid "Untitled folder"
+msgstr "پوشهٔ بی‌نام"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: چسباندن به پوشه‌ای روی دیسک نیاز دارد."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: پرونده‌ای روی دیسک نیست."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: نمی‌توان پوشه را در خودش کپی کرد."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: از قبل در این پوشه است."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: نمی‌توان پوشه را به خودش منتقل کرد."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: نمی‌تواند به‌عنوان نام استفاده شود."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: از قبل به‌روز است."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: چسبانده نشد."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "چسباندن {items} در {place} لغو شد."
+
+msgid "Operation cancelled"
+msgstr "عملیات لغو شد"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "نمی‌توان به Trash منتقل کرد؛ مورد در جای خود ماند: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "نمی‌توان پردازشی برای این عملیات آغاز کرد."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} متوقف شد"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} به زباله منتقل شد"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} حذف شد"
+
 msgid "Nothing to paste."
 msgstr "چیزی برای پیست کردن وجود ندارد."
+
+msgid "Multiple folders"
+msgstr "چند پوشه"
+
+msgid "Missing destination directory"
+msgstr "پوشه مقصد وجود ندارد"
+
+msgid "Missing temporary file"
+msgstr "فایل موقت وجود ندارد"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. پروندهٔ منتقل‌شده در {place} ذخیره شد"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: مبدأ و مقصد یکی هستند"
+
+msgid "Could not safely back up the existing file"
+msgstr "نتوانست نسخه پشتیبان ایمن از فایل موجود بگیرد"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "پرونده‌ای با نام {name} از قبل وجود دارد."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: پرونده‌ای روی دیسک نیست."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: پوشه‌ای روی دیسک نیست."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "نام پوشه:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "شاخهٔ جدید"
+
+msgid "New name:"
+msgstr "نام جدید:"
+
+msgid "Rename"
+msgstr "تغییر نام"
+
+msgid "Name for the shortcut:"
+msgstr "نام برای میان‌بر:"
+
+msgid "Rename Bookmark"
+msgstr "تغییر نام نشانک"
 
 msgid "A name is needed."
 msgstr "نامی لازم است."
@@ -271,14 +566,66 @@ msgid_plural "{count} items"
 msgstr[0] "(تعداد: 0، 1) {count} مورد"
 msgstr[1] "(تعداد: 2، 3، 4، 5، 6، 7، 8، 9) {count} مورد"
 
+msgid "Applications"
+msgstr "برنامه‌ها"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} بایت آزاد"
+
+msgid "Move Up"
+msgstr "انتقال به بالا"
+
+msgid "Move Down"
+msgstr "انتقال به پایین"
+
 msgid "Reconnect…"
 msgstr "دوباره متصل شوید…"
+
+msgid "Do Not Connect at Login"
+msgstr "در ورود متصل نشو"
+
+msgid "Connect at Login"
+msgstr "اتصال در ورود"
 
 msgid "File name"
 msgstr "نام فایل"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "باز کردن فایل‌ها"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "انتخاب پوشه"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "ذخیره فایل‌ها"
+
+msgid "UFlinux Files"
+msgstr "فایل‌های UFlinux"
+
 msgid "_Cancel"
 msgstr "_لغو"
+
+msgid "_Open"
+msgstr "_باز کردن"
+
+msgid "_Select"
+msgstr "_انتخاب"
+
+msgid "_Save"
+msgstr "_ذخیره"
+
+msgid "Back (Alt+Left)"
+msgstr "عقب (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "جلو (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "تغییر حالت نوار کناری (F9)"
 
 msgid "Folder location"
 msgstr "موقعیت پوشه"
@@ -286,8 +633,56 @@ msgstr "موقعیت پوشه"
 msgid "Search this folder"
 msgstr "این پوشه را جستجو کنید"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "پوشه والد (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "جست‌وجو (Ctrl+F)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid View"
+msgstr "نمای شبکه‌ای"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List View"
+msgstr "نمای فهرست"
+
+msgid "Sort by Name"
+msgstr "مرتب‌سازی بر اساس نام"
+
+msgid "Sort by Size"
+msgstr "مرتب‌سازی بر اساس اندازه"
+
+msgid "Sort by Type"
+msgstr "مرتب‌سازی بر اساس نوع"
+
+msgid "Sort by Date"
+msgstr "مرتب‌سازی بر اساس تاریخ"
+
+msgid "Automatic Preview"
+msgstr "پیش‌نمایش خودکار"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "نمایش فایل‌های پنهان"
+
+msgid "Refresh"
+msgstr "نوسازی"
+
 msgid "View and Sort"
 msgstr "مشاهده و مرتب‌سازی"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "پوشه جدید (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "پوشه والد"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "ذخیرهٔ {count} پرونده در پوشهٔ فعلی"
+msgstr[1] "ذخیرهٔ {count} پرونده در پوشهٔ فعلی"
 
 msgid "File _name"
 msgstr "نام فایل (_N)"
@@ -311,11 +706,21 @@ msgstr "ایجاد"
 msgid "Could not create the folder"
 msgstr "امکان ایجاد پوشه وجود نداشت"
 
+msgid "Replace existing file?"
+msgstr "فایل موجود جایگزین شود؟"
+
+msgid "A file with this name already exists."
+msgstr "فایلی با این نام از قبل وجود دارد."
+
 msgid "Replace"
 msgstr "جایگزینی"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "مسیر مطلق یا URI فایل محلی را وارد کنید"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "باز کردن پوشه"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "پوشه محلی یا درایوی متصل را انتخاب کنید"
@@ -326,8 +731,65 @@ msgstr "در حال بارگذاری…"
 msgid "Folder unavailable"
 msgstr "پوشه در دسترس نیست"
 
+msgid "No matching files"
+msgstr "هیچ فایل منطبقی یافت نشد"
+
+msgid "No available items"
+msgstr "هیچ مورد در دسترس نیست"
+
+msgid "No files here"
+msgstr "اینجا فایلی وجود ندارد"
+
+msgid "Bookmark This Folder"
+msgstr "این پوشه را نشانک کنید"
+
+msgid "Remove Bookmark"
+msgstr "حذف نشانک"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "استخراج در پوشه"
+
 msgid "Open in Terminal"
 msgstr "باز کردن در ترمینال"
+
+msgid "Empty Trash…"
+msgstr "سطل خالی…"
+
+msgid "Restore"
+msgstr "بازگردانی"
+
+msgid "Open in New Tab"
+msgstr "باز کردن در زبانه جدید"
+
+msgid "Open in Other Pane"
+msgstr "باز کردن در پنل دیگر"
+
+msgid "Copy to Other Pane"
+msgstr "کپی در پنل دیگر"
+
+msgid "Move to Other Pane"
+msgstr "انتقال به پنل دیگر"
+
+msgid "More Actions"
+msgstr "کنش‌های بیشتر"
+
+msgid "(empty file)"
+msgstr "(پرونده خالی)"
+
+msgid "(cannot be shown)"
+msgstr "(قابل نمایش نیست)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "اندازه"
+
+msgid "Date modified"
+msgstr "تاریخ تغییر"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "اجازه‌ها"
 
 msgid "No visible items"
 msgstr "هیچ آیتم قابل مشاهده‌ای وجود ندارد"
@@ -336,6 +798,30 @@ msgstr "هیچ آیتم قابل مشاهده‌ای وجود ندارد"
 msgid "Preview"
 msgstr "پیش‌نمایش"
 
+msgid "Next File"
+msgstr "پرونده بعدی"
+
+msgid "Previous File"
+msgstr "پرونده قبلی"
+
+msgid "Open With…"
+msgstr "گشودن با…"
+
+msgid "Expand Preview"
+msgstr "بسط پیش‌نمایش"
+
+msgid "Close Preview"
+msgstr "بستن پیش‌نمایش"
+
+msgid "Select a file to preview"
+msgstr "برای پیش‌نمایش یک پرونده انتخاب کنید"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} پرونده انتخاب شده · {size} در پرونده‌ها"
+msgstr[1] "{count} پرونده انتخاب شده · {size} در پرونده‌ها"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "مندرجات"
@@ -343,11 +829,25 @@ msgstr "مندرجات"
 msgid "Reading…"
 msgstr "خواندن…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"مکان اصلی: {path}\n"
+"حذف شده: {date}"
+
 msgid "Play preview"
 msgstr "پیش‌نمایش را اجرا کنید"
 
 msgid "This media cannot be played here."
 msgstr "این رسانه را نمی‌توان در اینجا پخش کرد."
+
+msgid "Size unknown"
+msgstr "اندازه نامعلوم"
+
+msgid "Link Target"
+msgstr "پیوند به هدف"
 
 msgid "Copy Location"
 msgstr "کپی موقعیت"
@@ -356,15 +856,23 @@ msgstr "کپی موقعیت"
 msgid "Open Parent Folder"
 msgstr "گشودن شاخهٔ والد"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "اجازه‌ها"
-
 msgid "Nothing could be read"
 msgstr "هیچ چیز قابل خواندن نبود"
 
+msgid "The search answer is not one this program can read."
+msgstr "پاسخ جستجو برای این برنامه قابل خواندن نیست."
+
 msgid "Search files and apps"
 msgstr "جستجو در فایل‌ها و برنامه‌ها"
+
+msgid "Folder and Subfolders"
+msgstr "پوشه و زیرپوشه‌ها"
+
+msgid "Home"
+msgstr "خانه"
+
+msgid "Everywhere"
+msgstr "همه‌جا"
 
 msgid "Where to look"
 msgstr "کجا را باید جستجو کرد؟"
@@ -382,8 +890,30 @@ msgstr "جست‌وجو کردن…"
 msgid "That search is too long to send."
 msgstr "این جستجو آنقدر طولانی است که نمی‌توان آن را ارسال کرد."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "نمایه‌سازی {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "نمایه‌سازی {what} — {done} از {total} انجام شد"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "نمایش {shown} از {total} تطابق"
+
 msgid "No matches"
 msgstr "موردی یافت نشد"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "(تعداد: 0، 1) {count} مورد"
+msgstr[1] "(تعداد: 2، 3، 4، 5، 6، 7، 8، 9) {count} مورد"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "جست‌وجو در دسترس نیست: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -451,6 +981,10 @@ msgstr "سرعت انتقال"
 msgid "Measuring speed…"
 msgstr "اندازه‌گیری سرعت…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} از {from} به {to}"
+
 msgid "100% complete"
 msgstr "۱۰۰% cکامل"
 
@@ -490,6 +1024,28 @@ msgstr "متوقف · {written}نوشته شده"
 msgid "{written} so far"
 msgstr "{written} تاکنون"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "حدود {count} ثانیه"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "(تعداد: 0، 1) {count} مورد"
+msgstr[1] "(تعداد: 2، 3، 4، 5، 6، 7، 8، 9) {count} مورد"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "حدود {count} ساعت"
+msgstr[1] "حدود {count} ساعت"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "حدود {count} روز"
+msgstr[1] "حدود {count} روز"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "عملیات پرونده"
@@ -500,15 +1056,73 @@ msgstr "متوقف کردن همه"
 msgid "Cancel All"
 msgstr "لغو همه"
 
+msgid "In progress"
+msgstr "در حال انجام"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "عملیات پرونده ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "ادامه همه"
+
 msgid "Show transfer details"
 msgstr "نمایش جزئیات انتقال"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "{rows} از زباله برگردانده شد"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} برگردانده شد"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} برداشته شد"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " پوشهٔ {folder} را برای پرونده‌های بازگردانده‌نشده بررسی کنید."
 
 msgid "Undoing stopped"
 msgstr "لغو متوقف‌شده"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "{name} را جایگزین کرد و محتوای قدیمی‌اش از بین رفت."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "{name} را جایگزین کرد و نتوانست آن را نگه دارد."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "بازگردانی {name} ممکن نشد ({error}). نسخهٔ اصلی در {place} ذخیره شد"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} از {shown} مورد انتخاب‌شده"
+msgstr[1] "{count} از {shown} مورد انتخاب‌شده"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "شاخهٔ خالی"
+
+msgid "No matches. Clear the search to show all items."
+msgstr ""
+"هیچ مطابقتی وجود ندارد. جستجو را پاک کنید تا تمام آیتم‌ها نمایش داده شوند."
+
+msgid "Clear Search"
+msgstr "پاک کردن جستجو"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "نتوانستم این مکان را بارگذاری کنم. برای تلاش مجدد، F5 را فشار دهید."
+
+msgid "Retry"
+msgstr "تلاش دوباره"
 
 msgid "Columns"
 msgstr "ستون‌ها"
@@ -516,15 +1130,20 @@ msgstr "ستون‌ها"
 msgid "Restore Selected"
 msgstr "بازگرداندن انتخاب‌شده"
 
-msgid "Empty Trash…"
-msgstr "سطل خالی…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "فهرست اصلی"
 
 msgid "Could not start loading this collection."
 msgstr "نتوانسته‌ام این مجموعه را بارگذاری کنم."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: نمی‌توان خواننده‌ای آغاز کرد."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: تغییرات اینجا تا بارگذاری مجدد این پوشه نمایش داده نمی‌شوند."
 
 msgid "Trash is empty"
 msgstr "سطل خالی است"
@@ -539,14 +1158,18 @@ msgstr "هنوز چیزی ستاره‌گذاری نشده است"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} در دسترس نیست"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "نتوانستم این مکان را بارگذاری کنم. برای تلاش مجدد، F5 را فشار دهید."
+msgid "Enter Administrator Mode"
+msgstr "ورود به حالت مدیر"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "قبل از باز کردن آن، این آیتم را از سطل بازیابی کنید."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "تغییر حالت نوار کناری (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "نمی‌توان {name} را باز کرد: {error}"
+
+msgid "Dismiss"
+msgstr "بستن"
 
 msgid "Show All Tabs"
 msgstr "نمایش همه تب‌ها"
@@ -572,9 +1195,12 @@ msgstr "نشانی"
 msgid "Filter names in this folder"
 msgstr "فیلتر کردن نام‌ها در این پوشه"
 
-msgid "No matches. Clear the search to show all items."
-msgstr ""
-"هیچ مطابقتی وجود ندارد. جستجو را پاک کنید تا تمام آیتم‌ها نمایش داده شوند."
+msgid "New Tab"
+msgstr "زبانهٔ جدید"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Split View"
+msgstr "نمای دوپاره"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -588,32 +1214,21 @@ msgstr "برگردان"
 msgid "Sidebar"
 msgstr "نوار جانبی"
 
-msgid "Automatic Preview"
-msgstr "پیش‌نمایش خودکار"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "شاخهٔ جدید"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "نمایش پرونده‌های نهفته"
 
-msgid "Picture previews"
-msgstr "پیش‌نمایش تصاویر"
+msgid "Show file extensions"
+msgstr "نمایش پسوند پرونده‌ها"
+
+msgid "File previews"
+msgstr "پیش‌نمایش پرونده‌ها"
 
 msgid "New window"
 msgstr "پنجره جدید"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "اندازه"
-
 msgid "Type"
 msgstr "گونه"
-
-msgid "Date modified"
-msgstr "تاریخ تغییر"
 
 msgid "Reverse order"
 msgstr "ترتیب معکوس"
@@ -625,8 +1240,9 @@ msgstr "نما"
 msgid "Sort By"
 msgstr "مرتب‌سازی بر اساس"
 
-msgid "This volume cannot be opened."
-msgstr "این حجم قابل باز شدن نیست."
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "نمی‌توان اتصال شبکه را باز کرد: {error}"
 
 msgid "Drive ejected."
 msgstr "درایو خارج شده است."
@@ -634,17 +1250,11 @@ msgstr "درایو خارج شده است."
 msgid "Drive operation failed."
 msgstr "عملیات درایو با شکست مواجه شد."
 
-msgid "The mount point is in use."
-msgstr "نقطه متصل‌شدن در حال استفاده است."
-
 msgid "Volume mounted"
 msgstr "حجم متصل شده است"
 
 msgid "Volume safe to remove"
 msgstr "حجم برای برداشتن ایمن است"
-
-msgid "Could not change the volume mount"
-msgstr "نتوانستم حالت اتصال حجم را تغییر دهم"
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "قبل از مجدد اتصال، شیشه قدیمی را قطع کنید."
@@ -652,11 +1262,11 @@ msgstr "قبل از مجدد اتصال، شیشه قدیمی را قطع کنی
 msgid "Could not save the login preference. Try again shortly."
 msgstr "نتوانستم ترجیح ورود را ذخیره کنم. به‌زودی دوباره امتحان کنید."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "فقط فایل‌های محلی و شیشه‌های متصل شده می‌توانند دور انداخته شوند."
+msgid "Could not create link."
+msgstr "امکان ایجاد پیوند وجود ندارد."
 
-msgid "Could not read the dropped files."
-msgstr "نتوانستم فایل‌های دور انداخته‌شده را بخوانم."
+msgid "Restoring from Trash"
+msgstr "بازیابی از Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -665,6 +1275,12 @@ msgstr "کتابخانه برای {name} حذف شد"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} کتابخانه‌شده شد"
+
+msgid "Bookmark renamed"
+msgstr "نام نشانک تغییر کرد"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "آن نشانک دیگر در نوار جانبی نیست"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -678,8 +1294,9 @@ msgstr "این آیتم‌ها نمی‌توانند از سبد پاک‌ساز
 msgid "Delete Permanently"
 msgstr "به‌طور دائم حذف کنید"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "برای ایجاد آرشیوهای RAR، دستور rar لازم است."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "نمی‌توان پرونده‌ها را کپی کرد: {error}"
 
 msgid "This folder is unavailable."
 msgstr "این پوشه در دسترس نیست."
@@ -690,68 +1307,11 @@ msgstr "نتوانستم ترمینال را باز کنم."
 msgid "Send via Bluetooth…"
 msgstr "ارسال از طریق Bluetooth…"
 
+msgid "New Document"
+msgstr "سند جدید"
+
 msgid "Parent folders"
 msgstr "پوشه‌های والد"
-
-msgid "Dismiss"
-msgstr "بستن"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "تب جدید (Ctrl+T)"
-
-msgid "File Manager"
-msgstr "مدیر فایل"
-
-msgid "Browse files, archives and network shares"
-msgstr "مرور فایل‌ها، آرشیوها و اشتراک‌های شبکه"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "پوشه؛مدیر؛مرور؛دیسک؛اسناد؛آرشیو؛;"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Window"
-msgstr "پنجرهٔ جدید"
-
-msgid "My Computer"
-msgstr "رایانه من"
-
-msgid "Connect to a network share"
-msgstr "اتصال به اشتراک شبکه"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr "وارد رمز حساب محلی خود برای اتصال به اشتراک شبکه شوید."
-
-msgid "Disconnect a managed network share"
-msgstr "جدا کردن اشتراک شبکه مدیریت‌شده"
-
-msgid "Disconnect a managed network share."
-msgstr "جدا کردن اشتراک شبکه مدیریت‌شده."
-
-msgid "Mount a local volume"
-msgstr "راه‌اندازی حجم محلی"
-
-msgid "Mount a local volume."
-msgstr "راه‌اندازی حجم محلی."
-
-msgid "Safely unmount a local volume"
-msgstr "خارج کردن حجم محلی به‌صورت ایمن"
-
-msgid "Safely unmount a local volume."
-msgstr "خارج کردن حجم محلی به‌صورت ایمن."
-
-
-msgid "Rename"
-msgstr "تغییر نام"
-
-msgid "Save"
-msgstr "ذخیره"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} حجم"
-
-msgid "Enter Administrator Mode"
-msgstr "ورود به حالت مدیر"
 
 msgid "Administrator Mode"
 msgstr "حالت مدیر"
@@ -768,9 +1328,6 @@ msgstr "احراز هویت مدیر لغو شد یا ناموفق بود."
 msgid "Absolute path"
 msgstr "مسیر مطلق"
 
-msgid "Parent Folder"
-msgstr "پوشه والد"
-
 msgid "Reload"
 msgstr "بارگذاری مجدد"
 
@@ -782,6 +1339,9 @@ msgstr "کپی به…"
 
 msgid "Move To…"
 msgstr "انتقال به…"
+
+msgid "Save"
+msgstr "ذخیره"
 
 msgid "Save or cancel the current edit first."
 msgstr "ابتدا ویرایش فعلی را ذخیره یا لغو کنید."
@@ -811,54 +1371,98 @@ msgstr "مسیر کامل مقصد را، شامل نام جدید، وارد ک
 msgid "Invalid name or path"
 msgstr "نام یا مسیر نامعتبر است"
 
-msgid "Paired tab"
-msgstr "تب جفت‌شده"
+msgid "This folder is read-only."
+msgstr "این پوشه فقط خواندنی است."
 
-msgid "Authenticate to manage protected files in this tab."
-msgstr "برای مدیریت فایل‌های محافظت‌شده در این تب، وارد سیستم شوید."
+msgid "Open Desktop in Files"
+msgstr "باز کردن دسکتاپ در پرونده‌ها"
 
+msgid "Change Wallpaper"
+msgstr "تغییر تصویر زمینه"
 
-msgid "New Shortcut"
-msgstr "میانبر جدید"
+msgid "Display Settings"
+msgstr "تنظیمات نمایشگر"
 
-msgid "New Shortcut…"
-msgstr "میانبر جدید…"
+msgid "Delete"
+msgstr "حذف"
 
-msgid "Destination folder"
-msgstr "پوشه مقصد"
+msgid "Copy"
+msgstr "کپی"
 
-msgid "Link Target"
-msgstr "پیوند به هدف"
+msgid "Only local files and mounted shares can be dropped."
+msgstr "فقط فایل‌های محلی و شیشه‌های متصل شده می‌توانند دور انداخته شوند."
 
-msgid "Create Symbolic Link"
-msgstr "ایجاد پیوند نمادین"
+msgid "Could not read the dropped files."
+msgstr "نتوانستم فایل‌های دور انداخته‌شده را بخوانم."
 
-msgid "Open Target Location"
-msgstr "مکان هدف را باز کنید"
-
-msgid "File, folder or web address"
-msgstr "فایل، پوشه یا نشانی وب"
-
-msgid "Create Desktop Shortcut"
-msgstr "میانبر روی دسکتاپ ایجاد کن"
-
-msgid "Paste as Link"
-msgstr "به‌صورت پیوند چسباندن"
-
-msgid "The Desktop folder is unavailable."
-msgstr "پوشه دسکتاپ در دسترس نیست."
-
-msgid "Could not create link."
-msgstr "امکان ایجاد پیوند وجود ندارد."
+msgid "A folder cannot be dropped into itself."
+msgstr "یک پوشه نمی‌تواند در خودش رها شود."
 
 msgid "The link target is unavailable or invalid."
 msgstr "هدف پیوند در دسترس نیست یا معتبر نیست."
 
-msgid "Show file extensions"
-msgstr "نمایش پسوند پرونده‌ها"
+msgid "New Shortcut"
+msgstr "میانبر جدید"
 
-msgid "File previews"
-msgstr "پیش‌نمایش پرونده‌ها"
+msgid "File, folder or web address"
+msgstr "فایل، پوشه یا نشانی وب"
+
+msgid "Destination folder"
+msgstr "پوشه مقصد"
+
+msgid "The Desktop folder is unavailable."
+msgstr "پوشه دسکتاپ در دسترس نیست."
+
+msgid "New Shortcut…"
+msgstr "میانبر جدید…"
+
+msgid "Paste as Link"
+msgstr "به‌صورت پیوند چسباندن"
+
+msgid "Open Target Location"
+msgstr "مکان هدف را باز کنید"
+
+msgid "Create Symbolic Link"
+msgstr "ایجاد پیوند نمادین"
+
+msgid "Create Desktop Shortcut"
+msgstr "میانبر روی دسکتاپ ایجاد کن"
+
+msgid "New Tab (Ctrl+T)"
+msgstr "تب جدید (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "تب جفت‌شده"
+
+msgid "Tabs and panes"
+msgstr "زبانه‌ها و پنل‌ها"
+
+msgid "Next tab"
+msgstr "زبانهٔ بعدی"
+
+msgid "Previous tab"
+msgstr "زبانهٔ قبلی"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid"
+msgstr "شبکه"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List"
+msgstr "فهرست"
+
+msgid "Restore Closed Tab"
+msgstr "بازیابی زبانه بسته‌شده"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "انتقال زبانه به پنجره جدید"
+
+msgid "Close Other Tabs"
+msgstr "بستن زبانه‌های دیگر"
+
+msgid "Close Tab"
+msgstr "بستن زبانه"
 
 msgid "Icon size"
 msgstr "اندازهٔ نقشک‌ها"
@@ -872,79 +1476,57 @@ msgstr "بزرگ‌نمایی"
 msgid "Reset zoom"
 msgstr "بازنشانی بزرگ‌نمایی"
 
-msgid "Open"
-msgstr "گشودن"
+msgid "File Manager"
+msgstr "مدیر فایل"
 
-msgid "Open With…"
-msgstr "گشودن با…"
+msgid "Browse files, archives and network shares"
+msgstr "مرور فایل‌ها، آرشیوها و اشتراک‌های شبکه"
 
-msgid "Close Preview"
-msgstr "بستن پیش‌نمایش"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "پوشه؛مدیر؛مرور؛دیسک؛اسناد؛آرشیو؛;"
 
-msgid "(empty file)"
-msgstr "(پرونده خالی)"
+# Matched against installed GNOME translation catalogs.
+msgid "New Window"
+msgstr "پنجرهٔ جدید"
 
-msgid "(cannot be shown)"
-msgstr "(قابل نمایش نیست)"
+msgid "My Computer"
+msgstr "رایانه من"
 
-msgid "Next File"
-msgstr "پرونده بعدی"
+msgid "Connect to a network share"
+msgstr "اتصال به اشتراک شبکه"
 
-msgid "Previous File"
-msgstr "پرونده قبلی"
+msgid "Enter your local account password to connect to the network share."
+msgstr "وارد رمز حساب محلی خود برای اتصال به اشتراک شبکه شوید."
 
-msgid "Expand Preview"
-msgstr "بسط پیش‌نمایش"
+msgid "Disconnect a managed network share"
+msgstr "جدا کردن اشتراک شبکه مدیریت‌شده"
 
-msgid "Select a file to preview"
-msgstr "برای پیش‌نمایش یک پرونده انتخاب کنید"
+msgid "Disconnect a managed network share."
+msgstr "جدا کردن اشتراک شبکه مدیریت‌شده."
 
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} پرونده انتخاب شده · {size} در پرونده‌ها"
-msgstr[1] "{count} پرونده انتخاب شده · {size} در پرونده‌ها"
+msgid "Authenticate to manage protected files in this tab."
+msgstr "برای مدیریت فایل‌های محافظت‌شده در این تب، وارد سیستم شوید."
 
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"مکان اصلی: {path}\n"
-"حذف شده: {date}"
+msgid "Safely unmount a local volume"
+msgstr "خارج کردن حجم محلی به‌صورت ایمن"
 
-msgid "Applications could not be loaded"
-msgstr "امکان بارگذاری برنامه‌ها وجود ندارد"
+msgid "Safely unmount a local volume."
+msgstr "خارج کردن حجم محلی به‌صورت ایمن."
 
-msgid "Show in Files"
-msgstr "نمایش در پرونده‌ها"
+#~ msgid "Picture previews"
+#~ msgstr "پیش‌نمایش تصاویر"
 
-msgid "Applications"
-msgstr "برنامه‌ها"
+#~ msgid "This volume cannot be opened."
+#~ msgstr "این حجم قابل باز شدن نیست."
 
-msgid "Display Settings"
-msgstr "تنظیمات نمایشگر"
+#~ msgid "The mount point is in use."
+#~ msgstr "نقطه متصل‌شدن در حال استفاده است."
 
-msgid "Application unavailable"
-msgstr "برنامه در دسترس نیست"
+#~ msgid "Could not change the volume mount"
+#~ msgstr "نتوانستم حالت اتصال حجم را تغییر دهم"
 
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store در دسترس نیست"
+#~ msgid "Mount a local volume"
+#~ msgstr "راه‌اندازی حجم محلی"
 
-msgid "Show in UFlinux Store"
-msgstr "نمایش در UFlinux Store"
-
-msgid "Move to Trash"
-msgstr "انتقال به زباله‌دان"
-
-msgid "This folder is read-only."
-msgstr "این پوشه فقط خواندنی است."
-
-msgid "Open Desktop in Files"
-msgstr "باز کردن دسکتاپ در پرونده‌ها"
-
-msgid "Change Wallpaper"
-msgstr "تغییر تصویر زمینه"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "یک پوشه نمی‌تواند در خودش رها شود."
+#~ msgid "Mount a local volume."
+#~ msgstr "راه‌اندازی حجم محلی."

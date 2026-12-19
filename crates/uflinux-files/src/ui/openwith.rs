@@ -152,7 +152,12 @@ pub fn materialise(location: &Location, into: &Path) -> ufm_core::Result<PathBuf
         .node(at)
         .filter(|node| !node.kind.is_dir())
         .map(|node| node.name.clone())
-        .ok_or_else(|| Error::Archive(format!("{}: nothing to write out.", location.display())))?;
+        .ok_or_else(|| {
+            Error::Archive(
+                crate::tr("{path}: nothing to write out.")
+                    .replace("{path}", &location.display().to_string()),
+            )
+        })?;
     std::fs::create_dir_all(into)?;
     sweep(into);
     // The member's own name, with the counter [`ops::unique_name`] adds when a
@@ -281,10 +286,10 @@ fn start(parent: &gtk::ApplicationWindow, handle: &Handle, entry: &Entry, kind: 
     if spawned.is_err() {
         forget(id);
         handle.send(Event::Operation {
-            outcome: refused(&format!(
-                "{}: cannot start a worker to write it out.",
-                entry.name
-            )),
+            outcome: refused(
+                &crate::tr("{name}: cannot start a worker to write it out.")
+                    .replace("{name}", &entry.name),
+            ),
         });
     }
 }
@@ -387,7 +392,9 @@ fn header(name: &str, kind: &str) -> gtk::Box {
 /// registered — which is also what `gio mime` says when asked the same question.
 fn nothing_registered(kind: &str) -> gtk::Box {
     let box_ = gtk::Box::new(gtk::Orientation::Vertical, 3);
-    let line = gtk::Label::new(Some(&crate::tr("No application is registered for this file.")));
+    let line = gtk::Label::new(Some(&crate::tr(
+        "No application is registered for this file.",
+    )));
     line.set_widget_name("ufm-open-with-none");
     line.set_wrap(true);
     line.set_xalign(0.0);
@@ -446,7 +453,9 @@ fn app_row(
     let launch = gtk::Button::from_icon_name("go-next-symbolic");
     launch.add_css_class("flat");
     launch.set_valign(gtk::Align::Center);
-    launch.set_tooltip_text(Some(&format!("Open with {name}")));
+    launch.set_tooltip_text(Some(
+        &crate::tr("Open with {name}").replace("{name}", &name),
+    ));
     launch.update_property(&[gtk::accessible::Property::Label(&name)]);
     row.add_suffix(&launch);
     row.set_activatable_widget(Some(&launch));
@@ -465,7 +474,11 @@ fn app_row(
             }
             Err(error) => {
                 dialog.set_sensitive(true);
-                status.set_label(&format!("Cannot open with {name}: {error}"));
+                status.set_label(
+                    &crate::tr("Cannot open with {name}: {error}")
+                        .replace("{name}", &name)
+                        .replace("{error}", &error.to_string()),
+                );
                 status.set_visible(true);
             }
         }

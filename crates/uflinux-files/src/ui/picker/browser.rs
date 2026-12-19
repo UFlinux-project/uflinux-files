@@ -363,14 +363,19 @@ impl Picker {
             if p.view.selected_count() == 0 && !selected.is_empty() {
                 p.view.restore_selection(&selected);
             }
+            let (matching, unavailable, empty) = (
+                crate::tr("No matching files"),
+                crate::tr("No available items"),
+                crate::tr("No files here"),
+            );
             p.view.set_status(if !p.view.is_empty() {
                 None
             } else if !query.is_empty() || !p.entries.borrow().is_empty() {
-                Some("No matching files")
+                Some(matching.as_str())
             } else if !p.location.borrow().is_real() {
-                Some("No available items")
+                Some(unavailable.as_str())
             } else if p.mode == Mode::Open {
-                Some("No files here")
+                Some(empty.as_str())
             } else {
                 None
             });

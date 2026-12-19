@@ -17,6 +17,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr ""
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr ""
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr ""
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -139,6 +150,18 @@ msgstr ""
 msgid "Show in UFlinux Store"
 msgstr ""
 
+msgid "The file clipboard is not valid text."
+msgstr ""
+
+msgid "The clipboard has an unknown file operation."
+msgstr ""
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr ""
+
+msgid "The file clipboard is too large"
+msgstr ""
+
 msgid "Could not read clipboard files."
 msgstr ""
 
@@ -146,6 +169,10 @@ msgid "Cannot start a reader."
 msgstr ""
 
 msgid "Read-only"
+msgstr ""
+
+#, rust-format
+msgid "{free} free of {total}"
 msgstr ""
 
 msgid "Format…"
@@ -175,8 +202,57 @@ msgstr ""
 msgid "Forget"
 msgstr ""
 
+msgid "Already up to date"
+msgstr ""
+
+msgid "Replace this folder?"
+msgstr ""
+
+msgid "Replace this file?"
+msgstr ""
+
+msgid "Replace it with:"
+msgstr ""
+
+msgid "The one already there:"
+msgstr ""
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Skip"
+msgstr ""
+
+msgid "_Rename"
+msgstr ""
+
+msgid "_Replace"
+msgstr ""
+
+msgid "Overwrite if _newer"
+msgstr ""
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
+msgstr ""
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr ""
+
+msgid "A folder"
+msgstr ""
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr ""
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
 msgstr ""
 
 msgid "Server type"
@@ -189,9 +265,6 @@ msgid "Use a secure connection"
 msgstr ""
 
 msgid "Remember this password"
-msgstr ""
-
-msgid "Cancel"
 msgstr ""
 
 msgid "Connect"
@@ -209,7 +282,45 @@ msgstr ""
 msgid "The connection worker stopped. Try again."
 msgstr ""
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr ""
+
+msgid "Templates is disabled"
+msgstr ""
+
+msgid "The template is no longer available"
+msgstr ""
+
+msgid "No free name for this template"
+msgstr ""
+
 msgid "Format"
+msgstr ""
+
+msgid "Archive name"
+msgstr ""
+
+msgid "Enter a filename."
+msgstr ""
+
+msgid "The rar command is required to create RAR archives."
+msgstr ""
+
+msgid "An item with this name already exists."
+msgstr ""
+
+msgid "Compress"
+msgstr ""
+
+msgid "Creation cancelled."
+msgstr ""
+
+msgid "The selected items must share a folder"
+msgstr ""
+
+#, rust-format
+msgid "{tool} is required to create this archive."
 msgstr ""
 
 msgid "Show in Files"
@@ -231,6 +342,12 @@ msgstr ""
 msgid "{size} Volume"
 msgstr ""
 
+msgid "DVD Drive"
+msgstr ""
+
+msgid "No readable disc"
+msgstr ""
+
 msgid "Could not open GNOME Disks."
 msgstr ""
 
@@ -247,13 +364,155 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr ""
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr ""
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr ""
+
+msgid "Moving to trash"
+msgstr ""
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr ""
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr ""
+
 msgid "Open With"
 msgstr ""
 
 msgid "No application is registered for this file."
 msgstr ""
 
+#, rust-format
+msgid "Open with {name}"
+msgstr ""
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr ""
+
+msgid "Untitled folder"
+msgstr ""
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr ""
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr ""
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr ""
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr ""
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr ""
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr ""
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr ""
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr ""
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr ""
+
+msgid "Operation cancelled"
+msgstr ""
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr ""
+
+msgid "Cannot start a worker for this operation."
+msgstr ""
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr ""
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr ""
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr ""
+
 msgid "Nothing to paste."
+msgstr ""
+
+msgid "Multiple folders"
+msgstr ""
+
+msgid "Missing destination directory"
+msgstr ""
+
+msgid "Missing temporary file"
+msgstr ""
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr ""
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr ""
+
+msgid "Could not safely back up the existing file"
+msgstr ""
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr ""
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr ""
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr ""
+
+msgid "Folder name:"
+msgstr ""
+
+msgid "New Folder"
+msgstr ""
+
+msgid "New name:"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Name for the shortcut:"
+msgstr ""
+
+msgid "Rename Bookmark"
 msgstr ""
 
 msgid "A name is needed."
@@ -268,13 +527,59 @@ msgstr[1] ""
 msgid "Applications"
 msgstr ""
 
+#, rust-format
+msgid "{free} bytes free"
+msgstr ""
+
+msgid "Move Up"
+msgstr ""
+
+msgid "Move Down"
+msgstr ""
+
 msgid "Reconnect…"
+msgstr ""
+
+msgid "Do Not Connect at Login"
+msgstr ""
+
+msgid "Connect at Login"
 msgstr ""
 
 msgid "File name"
 msgstr ""
 
+msgid "Open Files"
+msgstr ""
+
+msgid "Select Folder"
+msgstr ""
+
+msgid "Save Files"
+msgstr ""
+
+msgid "UFlinux Files"
+msgstr ""
+
 msgid "_Cancel"
+msgstr ""
+
+msgid "_Open"
+msgstr ""
+
+msgid "_Select"
+msgstr ""
+
+msgid "_Save"
+msgstr ""
+
+msgid "Back (Alt+Left)"
+msgstr ""
+
+msgid "Forward (Alt+Right)"
+msgstr ""
+
+msgid "Toggle Sidebar (F9)"
 msgstr ""
 
 msgid "Folder location"
@@ -283,8 +588,53 @@ msgstr ""
 msgid "Search this folder"
 msgstr ""
 
+msgid "Parent Folder (Alt+Up)"
+msgstr ""
+
+msgid "Search (Ctrl+F)"
+msgstr ""
+
+msgid "Grid View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Sort by Name"
+msgstr ""
+
+msgid "Sort by Size"
+msgstr ""
+
+msgid "Sort by Type"
+msgstr ""
+
+msgid "Sort by Date"
+msgstr ""
+
+msgid "Automatic Preview"
+msgstr ""
+
+msgid "Show Hidden Files"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
 msgid "View and Sort"
 msgstr ""
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr ""
+
+msgid "Parent Folder"
+msgstr ""
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "File _name"
 msgstr ""
@@ -307,10 +657,19 @@ msgstr ""
 msgid "Could not create the folder"
 msgstr ""
 
+msgid "Replace existing file?"
+msgstr ""
+
+msgid "A file with this name already exists."
+msgstr ""
+
 msgid "Replace"
 msgstr ""
 
 msgid "Enter an absolute path or a local file URI"
+msgstr ""
+
+msgid "Open Folder"
 msgstr ""
 
 msgid "Choose a local folder or a connected drive"
@@ -322,7 +681,46 @@ msgstr ""
 msgid "Folder unavailable"
 msgstr ""
 
+msgid "No matching files"
+msgstr ""
+
+msgid "No available items"
+msgstr ""
+
+msgid "No files here"
+msgstr ""
+
+msgid "Bookmark This Folder"
+msgstr ""
+
+msgid "Remove Bookmark"
+msgstr ""
+
+msgid "Extract to Folder"
+msgstr ""
+
 msgid "Open in Terminal"
+msgstr ""
+
+msgid "Empty Trash…"
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "Open in New Tab"
+msgstr ""
+
+msgid "Open in Other Pane"
+msgstr ""
+
+msgid "Copy to Other Pane"
+msgstr ""
+
+msgid "Move to Other Pane"
+msgstr ""
+
+msgid "More Actions"
 msgstr ""
 
 msgid "(empty file)"
@@ -388,6 +786,9 @@ msgstr ""
 msgid "This media cannot be played here."
 msgstr ""
 
+msgid "Size unknown"
+msgstr ""
+
 msgid "Link Target"
 msgstr ""
 
@@ -400,7 +801,19 @@ msgstr ""
 msgid "Nothing could be read"
 msgstr ""
 
+msgid "The search answer is not one this program can read."
+msgstr ""
+
 msgid "Search files and apps"
+msgstr ""
+
+msgid "Folder and Subfolders"
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "Everywhere"
 msgstr ""
 
 msgid "Where to look"
@@ -418,7 +831,29 @@ msgstr ""
 msgid "That search is too long to send."
 msgstr ""
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr ""
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr ""
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr ""
+
 msgid "No matches"
+msgstr ""
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] ""
+msgstr[1] ""
+
+#, rust-format
+msgid "Search is not available: {reason}"
 msgstr ""
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
@@ -478,6 +913,10 @@ msgstr ""
 msgid "Measuring speed…"
 msgstr ""
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr ""
+
 msgid "100% complete"
 msgstr ""
 
@@ -515,6 +954,28 @@ msgstr ""
 msgid "{written} so far"
 msgstr ""
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr ""
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "File Operations"
 msgstr ""
 
@@ -524,13 +985,69 @@ msgstr ""
 msgid "Cancel All"
 msgstr ""
 
+msgid "In progress"
+msgstr ""
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr ""
+
+msgid "Resume All"
+msgstr ""
+
 msgid "Show transfer details"
+msgstr ""
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr ""
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr ""
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr ""
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
 msgstr ""
 
 msgid "Undoing stopped"
 msgstr ""
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr ""
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr ""
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Empty folder"
+msgstr ""
+
+msgid "No matches. Clear the search to show all items."
+msgstr ""
+
+msgid "Clear Search"
+msgstr ""
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr ""
+
+msgid "Retry"
 msgstr ""
 
 msgid "Columns"
@@ -539,13 +1056,18 @@ msgstr ""
 msgid "Restore Selected"
 msgstr ""
 
-msgid "Empty Trash…"
-msgstr ""
-
 msgid "Main Menu"
 msgstr ""
 
 msgid "Could not start loading this collection."
+msgstr ""
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr ""
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 
 msgid "Trash is empty"
@@ -561,19 +1083,17 @@ msgstr ""
 msgid "{available} · {unavailable} unavailable"
 msgstr ""
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr ""
-
 msgid "Enter Administrator Mode"
 msgstr ""
 
 msgid "Restore this item from Trash before opening it."
 msgstr ""
 
-msgid "Dismiss"
+#, rust-format
+msgid "Cannot open {name}: {error}"
 msgstr ""
 
-msgid "Toggle Sidebar (F9)"
+msgid "Dismiss"
 msgstr ""
 
 msgid "Show All Tabs"
@@ -600,7 +1120,10 @@ msgstr ""
 msgid "Filter names in this folder"
 msgstr ""
 
-msgid "No matches. Clear the search to show all items."
+msgid "New Tab"
+msgstr ""
+
+msgid "Split View"
 msgstr ""
 
 msgid "Keyboard Shortcuts"
@@ -610,12 +1133,6 @@ msgid "Undo"
 msgstr ""
 
 msgid "Sidebar"
-msgstr ""
-
-msgid "Automatic Preview"
-msgstr ""
-
-msgid "New Folder"
 msgstr ""
 
 msgid "Show hidden files"
@@ -642,6 +1159,10 @@ msgstr ""
 msgid "Sort By"
 msgstr ""
 
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr ""
+
 msgid "Drive ejected."
 msgstr ""
 
@@ -663,12 +1184,21 @@ msgstr ""
 msgid "Could not create link."
 msgstr ""
 
+msgid "Restoring from Trash"
+msgstr ""
+
 #, rust-format
 msgid "Bookmark removed for {name}"
 msgstr ""
 
 #, rust-format
 msgid "Bookmarked {name}"
+msgstr ""
+
+msgid "Bookmark renamed"
+msgstr ""
+
+msgid "That bookmark is no longer in the sidebar"
 msgstr ""
 
 #, rust-format
@@ -683,7 +1213,8 @@ msgstr ""
 msgid "Delete Permanently"
 msgstr ""
 
-msgid "The rar command is required to create RAR archives."
+#, rust-format
+msgid "Could not copy files: {error}"
 msgstr ""
 
 msgid "This folder is unavailable."
@@ -693,6 +1224,9 @@ msgid "Could not open Terminal."
 msgstr ""
 
 msgid "Send via Bluetooth…"
+msgstr ""
+
+msgid "New Document"
 msgstr ""
 
 msgid "Parent folders"
@@ -713,9 +1247,6 @@ msgstr ""
 msgid "Absolute path"
 msgstr ""
 
-msgid "Parent Folder"
-msgstr ""
-
 msgid "Reload"
 msgstr ""
 
@@ -726,9 +1257,6 @@ msgid "Copy To…"
 msgstr ""
 
 msgid "Move To…"
-msgstr ""
-
-msgid "Rename"
 msgstr ""
 
 msgid "Save"
@@ -774,6 +1302,12 @@ msgstr ""
 msgid "Display Settings"
 msgstr ""
 
+msgid "Delete"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
 msgid "Only local files and mounted shares can be dropped."
 msgstr ""
 
@@ -817,6 +1351,33 @@ msgid "New Tab (Ctrl+T)"
 msgstr ""
 
 msgid "Paired tab"
+msgstr ""
+
+msgid "Tabs and panes"
+msgstr ""
+
+msgid "Next tab"
+msgstr ""
+
+msgid "Previous tab"
+msgstr ""
+
+msgid "Grid"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "Restore Closed Tab"
+msgstr ""
+
+msgid "Move Tab to New Window"
+msgstr ""
+
+msgid "Close Other Tabs"
+msgstr ""
+
+msgid "Close Tab"
 msgstr ""
 
 msgid "Icon size"

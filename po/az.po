@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after saniyə sayı istəyir"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} rəqəm deyil"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "naməlum seçim {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,28 @@ msgstr ""
 "uflinux-files — faylları, arxivləri və şəbəkə paylaşımlarını gəzinti et\n"
 "\n"
 "İstifadə:\n"
-"  uflinux-files [PATH|URL ...]          bir pəncərə aç, hər yer üçün bir sekment\n"
-"  uflinux-files --sweep-mounts          işləməyən qoşulmaları və qalıq faylları təmizlə\n"
-"  uflinux-files --connect-at-login      giriş zamanı “connect” işarəsi olan paylaşımları qoş\n"
-"  uflinux-files --desktop-icons         əgər heç bir shell onu çəkmirsə, iş masasını çək\n"
+"  uflinux-files [PATH|URL ...]          bir pəncərə aç, hər yer üçün bir "
+"sekment\n"
+"  uflinux-files --sweep-mounts          işləməyən qoşulmaları və qalıq "
+"faylları təmizlə\n"
+"  uflinux-files --connect-at-login      giriş zamanı “connect” işarəsi olan "
+"paylaşımları qoş\n"
+"  uflinux-files --desktop-icons         əgər heç bir shell onu çəkmirsə, iş "
+"masasını çək\n"
 "  uflinux-files --version\n"
 "\n"
 "--sweep-mounts üçün seçimlər:\n"
-"  --idle-after SECONDS   həmçinin ən azı bu qədər müddət istifadə olunmayan paylaşımları ayır\n"
+"  --idle-after SECONDS   həmçinin ən azı bu qədər müddət istifadə olunmayan "
+"paylaşımları ayır\n"
 "  --json                 edilənləri bir JSON obyekti kimi hesabatlaşdır\n"
 "\n"
 "--connect-at-login üçün seçimlər:\n"
-"  --json                 nəyin sınaqdan keçirildiyini bir JSON obyekti kimi bildir\n"
+"  --json                 nəyin sınaqdan keçirildiyini bir JSON obyekti kimi "
+"bildir\n"
 "\n"
 "Digər seçimlər:\n"
-"  --new-window           açıq pəncərəni fokuslaşdırmaq əvəzinə yeni pəncərə aç\n"
+"  --new-window           açıq pəncərəni fokuslaşdırmaq əvəzinə yeni pəncərə "
+"aç\n"
 "  -h, --help             bu mətni göstər\n"
 "  --version              versiyanı çap et\n"
 
@@ -144,6 +162,33 @@ msgstr "Dəstəklənməyən autentifikasiya üsulu."
 msgid "{share} is connected."
 msgstr "{share} qoşulub."
 
+msgid "Applications could not be loaded"
+msgstr "Tətbiqlər yüklənə bilmədi"
+
+msgid "Application unavailable"
+msgstr "Tətbiq mövcud deyil"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store mövcud deyil"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Show in UFlinux Store"
+msgstr "UFlinux Store-da göstər"
+
+msgid "The file clipboard is not valid text."
+msgstr "Fayl klipboardu düzgün mətn deyil."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Klipboardda naməlum fayl əməliyyatı var."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Yalnız yerli faylları və qoşulmuş paylaşımları yapışdırmaq olar"
+
+msgid "The file clipboard is too large"
+msgstr "Fayl klipboardu həddindən artıq böyükdür"
+
 msgid "Could not read clipboard files."
 msgstr "Klipboard fayllarını oxuya bilmədim."
 
@@ -152,6 +197,10 @@ msgstr "Oxuyucunu başlada bilmirəm."
 
 msgid "Read-only"
 msgstr "Yalnız oxunan"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{total} içərisində {free} boş"
 
 msgid "Format…"
 msgstr "Formatla…"
@@ -183,10 +232,58 @@ msgstr "Yenidən bağlan"
 msgid "Forget"
 msgstr "Unut"
 
+msgid "Already up to date"
+msgstr "Artıq yenidir"
+
+msgid "Replace this folder?"
+msgstr "Bu qovluq əvəz edilsin?"
+
+msgid "Replace this file?"
+msgstr "Bu fayl əvəz edilsin?"
+
+msgid "Replace it with:"
+msgstr "Bununla əvəz et:"
+
+msgid "The one already there:"
+msgstr "Artıq mövcud olan:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Qalan {count} toqquşmaya tətbiq et"
+
+msgid "Cancel"
+msgstr "İmtina"
+
+msgid "Skip"
+msgstr "Keç"
+
+msgid "_Rename"
+msgstr "_Adını dəyiş"
+
+msgid "_Replace"
+msgstr "_Əvəz et"
+
+msgid "Overwrite if _newer"
+msgstr "Daha yenidirsə üzərinə _yaz"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
-"Qovluqdakı faylı yalnız köçürdüyünüz fayl daha yeni olduqda əvəz edin."
+msgstr "Qovluqdakı faylı yalnız köçürdüyünüz fayl daha yeni olduqda əvəz edin."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "{items} olan qovluq"
+
+msgid "A folder"
+msgstr "Bir qovluq"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, {when} dəyişdirilib"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{place} daxilində “{name}” adlı {kind} artıq mövcuddur."
 
 msgid "Server type"
 msgstr "Server növü"
@@ -200,9 +297,6 @@ msgstr "Təhlükəsiz əlaqədən istifadə edin"
 
 msgid "Remember this password"
 msgstr "Bu parolu yadda saxla"
-
-msgid "Cancel"
-msgstr "İmtina"
 
 msgid "Connect"
 msgstr "Bağlan"
@@ -220,8 +314,52 @@ msgstr "Bağlanır…"
 msgid "The connection worker stopped. Try again."
 msgstr "Əlaqə işçisi dayandı. Yenidən sınağ."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: qoşma başladıla bilmədi"
+
+msgid "Templates is disabled"
+msgstr "Şablonlar söndürülüb"
+
+msgid "The template is no longer available"
+msgstr "Şablon artıq mövcud deyil"
+
+msgid "No free name for this template"
+msgstr "Bu şablon üçün boş ad yoxdur"
+
 msgid "Format"
 msgstr "Formatla"
+
+msgid "Archive name"
+msgstr "Arxiv adı"
+
+msgid "Enter a filename."
+msgstr "Fayl adı daxil edin."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "RAR arxivləri yaratmaq üçün rar əmri tələb olunur."
+
+msgid "An item with this name already exists."
+msgstr "Bu adda element artıq mövcuddur."
+
+msgid "Compress"
+msgstr "Sıxışdır"
+
+msgid "Creation cancelled."
+msgstr "Yaratma imtina edildi."
+
+msgid "The selected items must share a folder"
+msgstr "Seçilmiş elementlər eyni qovluqda olmalıdır"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Bu arxivi yaratmaq üçün {tool} tələb olunur."
+
+msgid "Show in Files"
+msgstr "Fayllarda göstər"
+
+msgid "Move to Trash"
+msgstr "Zibilə daşı"
 
 msgid "Unmount"
 msgstr "Sök"
@@ -232,11 +370,24 @@ msgstr "Çıxart"
 msgid "Properties"
 msgstr "Xassələr"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Həcm"
+
+msgid "DVD Drive"
+msgstr "DVD sürücüsü"
+
+msgid "No readable disc"
+msgstr "Oxuna bilən disk tapılmadı"
+
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks açıla bilmədi."
 
 msgid "The drive changed or is no longer available."
 msgstr "Disk dəyişib və ya artıq əlçatan deyil."
+
+msgid "Could not unmount the volume."
+msgstr "Volume unmount edilə bilmədi."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -247,8 +398,28 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Bu disk çıxarıla bilməz. Onun volume-larını ayrıca unmount edin."
 
-msgid "Could not unmount the volume."
-msgstr "Volume unmount edilə bilmədi."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: çıxarmaq üçün arxiv faylı lazımdır."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: çıxarmaq üçün qovluq yoxdur."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "{label} arxivdən çıxarılması dayandırıldı."
+
+msgid "Moving to trash"
+msgstr "Zibil qutusuna köçürülür"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: yazılacaq heç nə yoxdur."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: yazmaq üçün proses başlatmaq olmur."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -257,8 +428,127 @@ msgstr "Fərqli Aç"
 msgid "No application is registered for this file."
 msgstr "Bu fayl üçün heç bir tətbiq qeydiyyatdan keçirilməyib."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "{name} ilə aç"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "{name} ilə açıla bilmir: {error}"
+
+msgid "Untitled folder"
+msgstr "Adsız qovluq"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: yerləşdirmək üçün diskdə qovluq lazımdır."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: diskdə fayl deyil."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: qovluğu öz içinə kopyalamaq olmur."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: artıq bu qovluqdadır."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: qovluğu öz içinə köçürmək olmur."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: ad kimi istifadə edilə bilməz."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: artıq yenidir."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: yerləşdirilmədi."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "{items} üçün {place} içinə yerləşdirmə ləğv edildi."
+
+msgid "Operation cancelled"
+msgstr "Əməliyyat imtina edildi"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Trash-ə köçürmək mümkün olmadı; element yerində qaldı: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Bu əməliyyat üçün proses başlatmaq olmur."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} dayandırıldı"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} zibilliyə köçürüldü"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} silindi"
+
 msgid "Nothing to paste."
 msgstr "Yapışdırılacaq heç nə yoxdur."
+
+msgid "Multiple folders"
+msgstr "Bir neçə qovluq"
+
+msgid "Missing destination directory"
+msgstr "Hədəf qovluğu yoxdur"
+
+msgid "Missing temporary file"
+msgstr "Müvəqqəti fayl yoxdur"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Köçürülən fayl {place} daxilində saxlanıldı"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: mənbə və təyinat eynidir"
+
+msgid "Could not safely back up the existing file"
+msgstr "Mövcud faylın təhlükəsiz ehtiyat nüsxəsini yaratmaq olmadı"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "{name} adlı fayl artıq mövcuddur."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: diskdə fayl deyil."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: diskdə qovluq deyil."
+
+msgid "Folder name:"
+msgstr "Qovluq adı:"
+
+msgid "New Folder"
+msgstr "Yeni qovluq"
+
+msgid "New name:"
+msgstr "Yeni ad:"
+
+msgid "Rename"
+msgstr "Yenidən adlandır"
+
+msgid "Name for the shortcut:"
+msgstr "Qısayol üçün ad:"
+
+msgid "Rename Bookmark"
+msgstr "Əlfəcinin adını dəyişdir"
 
 msgid "A name is needed."
 msgstr "Ad tələb olunur."
@@ -269,15 +559,66 @@ msgid_plural "{count} items"
 msgstr[0] "{count} element"
 msgstr[1] "{count} elementlər"
 
+msgid "Applications"
+msgstr "Tətbiqlər"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} bayt boş"
+
+msgid "Move Up"
+msgstr "Yuxarı köçür"
+
+msgid "Move Down"
+msgstr "Aşağı köçür"
+
 msgid "Reconnect…"
 msgstr "Yenidən birləşdir…"
+
+msgid "Do Not Connect at Login"
+msgstr "Girişdə qoşulma"
+
+msgid "Connect at Login"
+msgstr "Girişdə qoşul"
 
 msgid "File name"
 msgstr "Fayl adı"
 
 # Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Faylları aç"
+
+msgid "Select Folder"
+msgstr "Qovluq seç"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Faylları yadda saxla"
+
+msgid "UFlinux Files"
+msgstr "UFlinux Fayllar"
+
+# Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_İmtina"
+
+msgid "_Open"
+msgstr "_Aç"
+
+msgid "_Select"
+msgstr "_Seç"
+
+msgid "_Save"
+msgstr "_Yadda saxla"
+
+msgid "Back (Alt+Left)"
+msgstr "Geri (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "İrəli (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Yan paneli açıb bağla (F9)"
 
 msgid "Folder location"
 msgstr "Qovluq yerləşimi"
@@ -285,8 +626,53 @@ msgstr "Qovluq yerləşimi"
 msgid "Search this folder"
 msgstr "Bu qovluğu axtar"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Üst qovluq (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Axtar (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Şəbəkə görünüşü"
+
+msgid "List View"
+msgstr "Siyahı görünüşü"
+
+msgid "Sort by Name"
+msgstr "Ada görə sırala"
+
+msgid "Sort by Size"
+msgstr "Ölçüyə görə sırala"
+
+msgid "Sort by Type"
+msgstr "Növə görə sırala"
+
+msgid "Sort by Date"
+msgstr "Tarixə görə sırala"
+
+msgid "Automatic Preview"
+msgstr "Avtomatik önizləmə"
+
+msgid "Show Hidden Files"
+msgstr "Gizli faylları göstər"
+
+msgid "Refresh"
+msgstr "Yenilə"
+
 msgid "View and Sort"
 msgstr "Görüntülə və sortla"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Yeni qovluq (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Ata qovluq"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Cari qovluqda {count} fayl saxla"
+msgstr[1] "Cari qovluqda {count} fayl saxla"
 
 msgid "File _name"
 msgstr "Fayl _adı"
@@ -309,11 +695,20 @@ msgstr "Yarat"
 msgid "Could not create the folder"
 msgstr "Qovluq yaradıla bilmədi"
 
+msgid "Replace existing file?"
+msgstr "Mövcud fayl əvəz edilsin?"
+
+msgid "A file with this name already exists."
+msgstr "Bu adda fayl artıq mövcuddur."
+
 msgid "Replace"
 msgstr "Əvəz et"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Mütləq yol və ya lokal fayl URI-si daxil edin"
+
+msgid "Open Folder"
+msgstr "Qovluq aç"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Lokal qovluq və ya qoşulmuş sürücü seçin"
@@ -324,8 +719,63 @@ msgstr "Yüklənir…"
 msgid "Folder unavailable"
 msgstr "Qovluq əlçatmazdır"
 
+msgid "No matching files"
+msgstr "Uyğun fayl tapılmadı"
+
+msgid "No available items"
+msgstr "Mövcud element yoxdur"
+
+msgid "No files here"
+msgstr "Burada fayl yoxdur"
+
+msgid "Bookmark This Folder"
+msgstr "Bu qovluğu izləmə nişanlarına əlavə et"
+
+msgid "Remove Bookmark"
+msgstr "Əlfəcini yığışdır"
+
+msgid "Extract to Folder"
+msgstr "Qovluğa çıxart"
+
 msgid "Open in Terminal"
 msgstr "Terminalda aç"
+
+msgid "Empty Trash…"
+msgstr "Zibil qutusunu boşalt…"
+
+msgid "Restore"
+msgstr "Bərpa et"
+
+msgid "Open in New Tab"
+msgstr "Yeni sekmedə aç"
+
+msgid "Open in Other Pane"
+msgstr "Digər paneldə aç"
+
+msgid "Copy to Other Pane"
+msgstr "Digər panelə köçür"
+
+msgid "Move to Other Pane"
+msgstr "Digər panelə daşı"
+
+msgid "More Actions"
+msgstr "Əlavə əməliyyatlar"
+
+msgid "(empty file)"
+msgstr "(boş fayl)"
+
+msgid "(cannot be shown)"
+msgstr "(göstərilə bilmir)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Böyüklük"
+
+msgid "Date modified"
+msgstr "Dəyişdirilmiş tarix"
+
+msgid "Permissions"
+msgstr "Səlahiyyətlər"
 
 msgid "No visible items"
 msgstr "Görünən element yoxdur"
@@ -333,11 +783,43 @@ msgstr "Görünən element yoxdur"
 msgid "Preview"
 msgstr "Nümayiş"
 
+msgid "Next File"
+msgstr "Növbəti Fayl"
+
+msgid "Previous File"
+msgstr "Əvvəlki Fayl"
+
+msgid "Open With…"
+msgstr "Fərqli Aç…"
+
+msgid "Expand Preview"
+msgstr "Önizləməni Genişləndir"
+
+msgid "Close Preview"
+msgstr "Önizləməni bağla"
+
+msgid "Select a file to preview"
+msgstr "Önizləmə üçün fayl seçin"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} element seçildi · fayllarda {size}"
+msgstr[1] "{count} element seçildi · fayllarda {size}"
+
 msgid "Contents"
 msgstr "Məzmun"
 
 msgid "Reading…"
 msgstr "Oxunur…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Orijinal yer: {path}\n"
+"Silinmə tarixi: {date}"
 
 msgid "Play preview"
 msgstr "İzləməni oynat"
@@ -345,20 +827,35 @@ msgstr "İzləməni oynat"
 msgid "This media cannot be played here."
 msgstr "Bu media burada oynadıla bilməz."
 
+msgid "Size unknown"
+msgstr "Ölçü məlum deyil"
+
+msgid "Link Target"
+msgstr "Bağlantı Hədəfi"
+
 msgid "Copy Location"
 msgstr "Yeri köçür"
 
 msgid "Open Parent Folder"
 msgstr "Ana qovluğu aç"
 
-msgid "Permissions"
-msgstr "Səlahiyyətlər"
-
 msgid "Nothing could be read"
 msgstr "Heç nə oxuna bilmədi"
 
+msgid "The search answer is not one this program can read."
+msgstr "Axtarışın cavabı bu proqramın oxuya biləcəyi formada deyil."
+
 msgid "Search files and apps"
 msgstr "Faylları və tətbiqləri axtar"
+
+msgid "Folder and Subfolders"
+msgstr "Qovluq və alt qovluqlar"
+
+msgid "Home"
+msgstr "Ev"
+
+msgid "Everywhere"
+msgstr "Hər yerdə"
 
 msgid "Where to look"
 msgstr "Harada axtarmaq lazımdır"
@@ -375,8 +872,30 @@ msgstr "Axtarış…"
 msgid "That search is too long to send."
 msgstr "Bu axtarış göndərilmək üçün çox uzundur."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "{what} indekslənir — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "{what} indekslənir — {total} içərisində {done} tamamlandı"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "{total} uyğunluqdan {shown} göstərilir"
+
 msgid "No matches"
 msgstr "Uyğunluq tapılmadı"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} element"
+msgstr[1] "{count} elementlər"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Axtarış əlçatan deyil: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -443,6 +962,10 @@ msgstr "Ötürmə sürəti"
 msgid "Measuring speed…"
 msgstr "Ölçmə sürəti…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail}, {from} yerindən {to} yerinə"
+
 msgid "100% complete"
 msgstr "100% ctamam"
 
@@ -481,6 +1004,28 @@ msgstr "Dayandırıldı · {written} yazılmış"
 msgid "{written} so far"
 msgstr "{written} indiyədək"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "təxminən {count} saniyə"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} element"
+msgstr[1] "{count} elementlər"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "təxminən {count} saat"
+msgstr[1] "təxminən {count} saat"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "təxminən {count} gün"
+msgstr[1] "təxminən {count} gün"
+
 msgid "File Operations"
 msgstr "Fayl əməliyyatları"
 
@@ -490,14 +1035,73 @@ msgstr "Hamısını dayandır"
 msgid "Cancel All"
 msgstr "Hamısını ləğv et"
 
+msgid "In progress"
+msgstr "Aparılır"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Fayl əməliyyatları ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Hamısını davam etdir"
+
 msgid "Show transfer details"
 msgstr "Köçürmə detallarını göstər"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "{rows} zibillikdən geri qaytarıldı"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} geri qaytarıldı"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} çıxarıldı"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Bərpa olunmamış fayllar üçün {folder} qovluğunu yoxlayın."
 
 msgid "Undoing stopped"
 msgstr "Geri qaytarma dayandırıldı"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "{name} əvəz edildi və köhnə məzmun itdi."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "{name} əvəz edildi və saxlamaq mümkün olmadı."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"{name} bərpa edilə bilmədi ({error}). Orijinal {place} daxilində saxlanıldı"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} / {shown} element seçildi"
+msgstr[1] "{count} / {shown} element seçildi"
+
 msgid "Empty folder"
 msgstr "Boş qovluq"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Uyğun gələn yoxdur. Bütün elementləri göstərmək üçün axtarışı təmizlə."
+
+msgid "Clear Search"
+msgstr "Axtarışı təmizlə"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr ""
+"Bu yeri yükləmək mümkün olmadı. Təkrar cəhd etmək üçün F5 düyməsini basın."
+
+msgid "Retry"
+msgstr "Yenidən cəhd et"
 
 msgid "Columns"
 msgstr "Sütunlar"
@@ -505,15 +1109,21 @@ msgstr "Sütunlar"
 msgid "Restore Selected"
 msgstr "Seçilmişləri bərpa et"
 
-msgid "Empty Trash…"
-msgstr "Zibil qutusunu boşalt…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Əsas menyu"
 
 msgid "Could not start loading this collection."
 msgstr "Bu kolleksiyanın yüklənməsinə başlamaq mümkün olmadı."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: oxuyucu başlatmaq olmur."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: qovluq yenidən yüklənənədək buradakı dəyişikliklər görünməyəcək."
 
 msgid "Trash is empty"
 msgstr "Zibil qutusu boşdur"
@@ -528,15 +1138,18 @@ msgstr "Hələ heç nə ulduzla işarələnməyib"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} əlçatmazdır"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr ""
-"Bu yeri yükləmək mümkün olmadı. Təkrar cəhd etmək üçün F5 düyməsini basın."
+msgid "Enter Administrator Mode"
+msgstr "Administrator rejimə keçin"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Onu açmazdan əvvəl bu elementi Zibil qutusundan bərpa edin."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Yan paneli açıb bağla (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "{name} açıla bilmir: {error}"
+
+msgid "Dismiss"
+msgstr "Bağla"
 
 msgid "Show All Tabs"
 msgstr "Bütün sekmentləri göstər"
@@ -565,9 +1178,11 @@ msgstr "Ünvan"
 msgid "Filter names in this folder"
 msgstr "Bu qovluqdakı adları filtrlə"
 
-msgid "No matches. Clear the search to show all items."
-msgstr ""
-"Uyğun gələn yoxdur. Bütün elementləri göstərmək üçün axtarışı təmizlə."
+msgid "New Tab"
+msgstr "Yeni vərəq"
+
+msgid "Split View"
+msgstr "Bölünmüş görünüş"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -580,31 +1195,21 @@ msgstr "Geri al"
 msgid "Sidebar"
 msgstr "Yan panel"
 
-msgid "Automatic Preview"
-msgstr "Avtomatik önizləmə"
-
-msgid "New Folder"
-msgstr "Yeni qovluq"
-
 msgid "Show hidden files"
 msgstr "Gizli faylları göstər"
 
-msgid "Picture previews"
-msgstr "Şəkil önizləmələri"
+msgid "Show file extensions"
+msgstr "Fayl uzantılarını göstər"
+
+msgid "File previews"
+msgstr "Fayllara önbaxış"
 
 msgid "New window"
 msgstr "Yeni pəncərə"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Böyüklük"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Növ"
-
-msgid "Date modified"
-msgstr "Dəyişdirilmiş tarix"
 
 msgid "Reverse order"
 msgstr "Ters sıra"
@@ -615,8 +1220,9 @@ msgstr "Görünüş"
 msgid "Sort By"
 msgstr "Sortla"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Şəbəkə bağlantısı açıla bilmir: {error}"
 
 msgid "Drive ejected."
 msgstr "Sürücü çıxarıldı."
@@ -624,30 +1230,23 @@ msgstr "Sürücü çıxarıldı."
 msgid "Drive operation failed."
 msgstr "Sürücü əməliyyatı uğursuz oldu."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Həcm quraşdırılmışdır"
 
 msgid "Volume safe to remove"
 msgstr "Həcmi çıxarmaq üçün təhlükəsizdir"
 
-msgid "Could not change the volume mount"
-msgstr ""
-
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Yenidən birləşdirməzdən əvvəl köhnə paylaşımı ayırın."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
-"Giriş üstünlüyünü saxlamaq mümkün olmadı. Bir azdan yenidən cəhd edin."
+msgstr "Giriş üstünlüyünü saxlamaq mümkün olmadı. Bir azdan yenidən cəhd edin."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Yalnız lokal fayllar və quraşdırılmış paylaşımlar atıla bilər."
+msgid "Could not create link."
+msgstr "Bağlantı yaradıla bilmədi."
 
-msgid "Could not read the dropped files."
-msgstr "Atılan faylları oxumaq mümkün olmadı."
+msgid "Restoring from Trash"
+msgstr "Zibil qutusundan bərpa edilir"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -656,6 +1255,12 @@ msgstr "{name} üçün izləmə nişanı çıxarıldı"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} izləmə nişanına əlavə edildi"
+
+msgid "Bookmark renamed"
+msgstr "Əlfəcinin adı dəyişdirildi"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Həmin nişan artıq yan paneldə yoxdur"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -669,8 +1274,9 @@ msgstr "Bu elementləri Zibil qutusundan bərpa etmək mümkün deyil."
 msgid "Delete Permanently"
 msgstr "Daimi olaraq sil"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "RAR arxivləri yaratmaq üçün rar əmri tələb olunur."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Fayllar kopyalana bilmədi: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Bu qovluq əlçatan deyil."
@@ -681,14 +1287,171 @@ msgstr "Terminal açıla bilmədi."
 msgid "Send via Bluetooth…"
 msgstr "Bluetooth vasitəsilə göndər…"
 
+msgid "New Document"
+msgstr "Yeni sənəd"
+
 msgid "Parent folders"
 msgstr "Ata qovluqlar"
 
-msgid "Dismiss"
-msgstr "Bağla"
+msgid "Administrator Mode"
+msgstr "Administrator rejimi"
+
+msgid "Exit"
+msgstr "Çıx"
+
+msgid "Exit Administrator Mode"
+msgstr "Administrator rejimindən çıx"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Administrator autentifikasiyası ləğv edildi və ya uğursuz oldu."
+
+msgid "Absolute path"
+msgstr "Absolut yol"
+
+msgid "Reload"
+msgstr "Yenidən yüklə"
+
+msgid "New File"
+msgstr "Yeni fayl"
+
+msgid "Copy To…"
+msgstr "…-ə köçür"
+
+msgid "Move To…"
+msgstr "…-ə köçür"
+
+msgid "Save"
+msgstr "Yadda saxla"
+
+msgid "Save or cancel the current edit first."
+msgstr "Əvvəlcə cari düzəlişi saxla və ya ləğv et."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Administrator rejimi yalnız lokal qovluqları dəstəkləyir."
+
+msgid "Working…"
+msgstr "İşlənir…"
+
+msgid "Could not complete the operation"
+msgstr "Əməliyyatı tamamlaya bilmədim"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Administrator bağlantısı bağlandı. Çıx və yenidən sına."
+
+msgid "Select a file or folder first."
+msgstr "Əvvəlcə fayl və ya qovluq seç."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "{path}-i və onun bütün məzmununu daimi olaraq sil?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Yeni ad da daxil olmaqla tam təyinat yolu gir."
+
+msgid "Invalid name or path"
+msgstr "Qeyri-qanuni ad və ya yol"
+
+msgid "This folder is read-only."
+msgstr "Bu qovluq yalnız oxuma rejimindədir."
+
+msgid "Open Desktop in Files"
+msgstr "Masaüstünü Fayllarda aç"
+
+msgid "Change Wallpaper"
+msgstr "Fon Şəkilini Dəyiş"
+
+msgid "Display Settings"
+msgstr "Ekran Ayarları"
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Copy"
+msgstr "Kopyala"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Yalnız lokal fayllar və quraşdırılmış paylaşımlar atıla bilər."
+
+msgid "Could not read the dropped files."
+msgstr "Atılan faylları oxumaq mümkün olmadı."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Qovluq özünə buraxıla bilməz."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Bağlantı hədəfi mövcud deyil və ya etibarsızdır."
+
+msgid "New Shortcut"
+msgstr "Yeni qısayol"
+
+msgid "File, folder or web address"
+msgstr "Fayl, papka və ya veb ünvanı"
+
+msgid "Destination folder"
+msgstr "Təyinat qovluğu"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Desktop qovluğu əlçatan deyil."
+
+msgid "New Shortcut…"
+msgstr "Yeni qısayol…"
+
+msgid "Paste as Link"
+msgstr "Link kimi yapışdır"
+
+msgid "Open Target Location"
+msgstr "Açıq Hədəf Yeri"
+
+msgid "Create Symbolic Link"
+msgstr "Simvolik əlaqə yaradın"
+
+msgid "Create Desktop Shortcut"
+msgstr "Masaüstü qısayolu yarat"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Yeni sekme (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Cüt sekme"
+
+msgid "Tabs and panes"
+msgstr "Səkmələr və panellər"
+
+msgid "Next tab"
+msgstr "Növbəti vərəq"
+
+msgid "Previous tab"
+msgstr "Əvvəlki vərəq"
+
+msgid "Grid"
+msgstr "Şəbəkə"
+
+msgid "List"
+msgstr "Siyahı"
+
+msgid "Restore Closed Tab"
+msgstr "Bağlanmış səkməni bərpa et"
+
+msgid "Move Tab to New Window"
+msgstr "Səkməni yeni pəncərəyə daşı"
+
+msgid "Close Other Tabs"
+msgstr "Digər səkmələri bağla"
+
+msgid "Close Tab"
+msgstr "Vərəqi bağla"
+
+msgid "Icon size"
+msgstr "İkon ölçüsü"
+
+msgid "Zoom out"
+msgstr "Kiçilt"
+
+msgid "Zoom in"
+msgstr "Böyüt"
+
+msgid "Reset zoom"
+msgstr "Miqyası sıfırla"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Manager"
@@ -719,11 +1482,8 @@ msgstr "İdarə olunan şəbəkə paylaşımından ayrıl"
 msgid "Disconnect a managed network share."
 msgstr "İdarə olunan şəbəkə paylaşımından ayrıl."
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Bu sekimdə qorunan faylları idarə etmək üçün autentifikasiya edin."
 
 msgid "Safely unmount a local volume"
 msgstr "Yerli volymu təhlükəsiz şəkildə söndür"
@@ -731,213 +1491,5 @@ msgstr "Yerli volymu təhlükəsiz şəkildə söndür"
 msgid "Safely unmount a local volume."
 msgstr "Yerli volymu təhlükəsiz şəkildə söndür."
 
-
-msgid "Rename"
-msgstr "Yenidən adlandır"
-
-msgid "Save"
-msgstr "Yadda saxla"
-
-msgid "Enter Administrator Mode"
-msgstr "Administrator rejimə keçin"
-
-msgid "Administrator Mode"
-msgstr "Administrator rejimi"
-
-msgid "Exit"
-msgstr "Çıx"
-
-msgid "Exit Administrator Mode"
-msgstr "Administrator rejimindən çıx"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "Administrator autentifikasiyası ləğv edildi və ya uğursuz oldu."
-
-msgid "Absolute path"
-msgstr "Absolut yol"
-
-msgid "Parent Folder"
-msgstr "Ata qovluq"
-
-msgid "Reload"
-msgstr "Yenidən yüklə"
-
-msgid "New File"
-msgstr "Yeni fayl"
-
-msgid "Copy To…"
-msgstr "…-ə köçür"
-
-msgid "Move To…"
-msgstr "…-ə köçür"
-
-msgid "Save or cancel the current edit first."
-msgstr "Əvvəlcə cari düzəlişi saxla və ya ləğv et."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Administrator rejimi yalnız lokal qovluqları dəstəkləyir."
-
-msgid "Working…"
-msgstr "İşlənir…"
-
-msgid "Could not complete the operation"
-msgstr "Əməliyyatı tamamlaya bilmədim"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "Administrator bağlantısı bağlandı. Çıx və yenidən sına."
-
-msgid "Select a file or folder first."
-msgstr "Əvvəlcə fayl və ya qovluq seç."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "{path}-i və onun bütün məzmununu daimi olaraq sil?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Yeni ad da daxil olmaqla tam təyinat yolu gir."
-
-msgid "Invalid name or path"
-msgstr "Qeyri-qanuni ad və ya yol"
-
-msgid "Paired tab"
-msgstr "Cüt sekme"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Bu sekimdə qorunan faylları idarə etmək üçün autentifikasiya edin."
-
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Həcm"
-
-
-msgid "New Shortcut"
-msgstr "Yeni qısayol"
-
-msgid "New Shortcut…"
-msgstr "Yeni qısayol…"
-
-msgid "Paste as Link"
-msgstr "Link kimi yapışdır"
-
-msgid "Destination folder"
-msgstr "Təyinat qovluğu"
-
-msgid "Link Target"
-msgstr "Bağlantı Hədəfi"
-
-msgid "Open Target Location"
-msgstr "Açıq Hədəf Yeri"
-
-msgid "Create Symbolic Link"
-msgstr "Simvolik əlaqə yaradın"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Desktop qovluğu əlçatan deyil."
-
-msgid "Could not create link."
-msgstr "Bağlantı yaradıla bilmədi."
-
-msgid "File, folder or web address"
-msgstr "Fayl, papka və ya veb ünvanı"
-
-msgid "Create Desktop Shortcut"
-msgstr "Masaüstü qısayolu yarat"
-
-msgid "The link target is unavailable or invalid."
-msgstr "Bağlantı hədəfi mövcud deyil və ya etibarsızdır."
-
-msgid "Show file extensions"
-msgstr "Fayl uzantılarını göstər"
-
-msgid "File previews"
-msgstr "Fayllara önbaxış"
-
-msgid "Icon size"
-msgstr "İkon ölçüsü"
-
-msgid "Zoom out"
-msgstr "Kiçilt"
-
-msgid "Zoom in"
-msgstr "Böyüt"
-
-msgid "Reset zoom"
-msgstr "Miqyası sıfırla"
-
-msgid "Open"
-msgstr "Aç"
-
-msgid "Open With…"
-msgstr "Fərqli Aç…"
-
-msgid "Close Preview"
-msgstr "Önizləməni bağla"
-
-msgid "(empty file)"
-msgstr "(boş fayl)"
-
-msgid "(cannot be shown)"
-msgstr "(göstərilə bilmir)"
-
-msgid "Next File"
-msgstr "Növbəti Fayl"
-
-msgid "Previous File"
-msgstr "Əvvəlki Fayl"
-
-msgid "Expand Preview"
-msgstr "Önizləməni Genişləndir"
-
-msgid "Select a file to preview"
-msgstr "Önizləmə üçün fayl seçin"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} element seçildi · fayllarda {size}"
-msgstr[1] "{count} element seçildi · fayllarda {size}"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Orijinal yer: {path}\n"
-"Silinmə tarixi: {date}"
-
-msgid "Applications could not be loaded"
-msgstr "Tətbiqlər yüklənə bilmədi"
-
-msgid "Move to Trash"
-msgstr "Zibilə daşı"
-
-msgid "Applications"
-msgstr "Tətbiqlər"
-
-msgid "Application unavailable"
-msgstr "Tətbiq mövcud deyil"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store mövcud deyil"
-
-msgid "Show in UFlinux Store"
-msgstr "UFlinux Store-da göstər"
-
-msgid "Show in Files"
-msgstr "Fayllarda göstər"
-
-msgid "This folder is read-only."
-msgstr "Bu qovluq yalnız oxuma rejimindədir."
-
-msgid "Open Desktop in Files"
-msgstr "Masaüstünü Fayllarda aç"
-
-msgid "Change Wallpaper"
-msgstr "Fon Şəkilini Dəyiş"
-
-msgid "Display Settings"
-msgstr "Ekran Ayarları"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Qovluq özünə buraxıla bilməz."
+#~ msgid "Picture previews"
+#~ msgstr "Şəkil önizləmələri"

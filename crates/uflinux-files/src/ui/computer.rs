@@ -167,11 +167,11 @@ fn share_card(share: &Share) -> Card {
 fn capacity(hints: &FsHints) -> Option<String> {
     let total = hints.total?;
     let free = hints.free?.min(total);
-    Some(format!(
-        "{} free of {}",
-        human_size(free),
-        human_size(total)
-    ))
+    Some(
+        crate::tr("{free} free of {total}")
+            .replace("{free}", &human_size(free))
+            .replace("{total}", &human_size(total)),
+    )
 }
 
 /// What a card can ask the window to do. One `Rc` shared by the view and every
@@ -331,7 +331,11 @@ struct VolumeRow {
 
 impl Card {
     fn activatable(&self) -> bool {
-        self.can_open || self.volume.as_ref().is_some_and(|v| v.mount || (v.blank && v.format))
+        self.can_open
+            || self
+                .volume
+                .as_ref()
+                .is_some_and(|v| v.mount || (v.blank && v.format))
     }
 }
 

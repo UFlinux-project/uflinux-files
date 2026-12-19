@@ -311,6 +311,12 @@ pub fn human_size(bytes: u64) -> String {
         value /= 1_000.0;
         unit += 1;
     }
+    // A number that rounds up to a thousand is the next unit over: 999 950 bytes is a
+    // megabyte, and "1,000 MB" reads as a slip rather than as a rounded figure.
+    if value >= 999.5 && unit < UNITS.len() - 1 {
+        value /= 1_000.0;
+        unit += 1;
+    }
     // Below 10 the extra digit is worth having, above that it is noise.
     let text = if value < 10.0 {
         crate::regional::number(value, 1)
@@ -341,6 +347,12 @@ mod tests {
         assert_eq!(human_size(1_610_612_736), "1.6 GB");
         assert_eq!(human_size(16 * 1024 * 1024 * 1024), "17 GB");
         assert_eq!(human_size(u64::MAX), "18 EB");
+    }
+
+    #[test]
+    fn a_size_that_rounds_up_is_said_in_the_unit_above() {
+        assert_eq!(human_size(999_950), "1.0 MB");
+        assert_eq!(human_size(999_499), "999 kB");
     }
 
     #[test]

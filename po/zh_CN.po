@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after 需要秒数"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after：{value} 不是数字"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "未知选项 {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -139,6 +150,33 @@ msgstr "不支持的身份验证方法。"
 msgid "{share} is connected."
 msgstr "{share} 已连接。"
 
+msgid "Applications could not be loaded"
+msgstr "无法加载应用程序"
+
+msgid "Application unavailable"
+msgstr "应用程序不可用"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux 商店不可用"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Show in UFlinux Store"
+msgstr "在 UFlinux 商店中显示"
+
+msgid "The file clipboard is not valid text."
+msgstr "文件剪贴板的内容不是有效的文本。"
+
+msgid "The clipboard has an unknown file operation."
+msgstr "剪贴板中包含未知的文件操作。"
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "只能粘贴本地文件和已挂载的共享"
+
+msgid "The file clipboard is too large"
+msgstr "文件剪贴板过大"
+
 msgid "Could not read clipboard files."
 msgstr "无法读取剪贴板文件。"
 
@@ -147,6 +185,10 @@ msgstr "无法启动读取器。"
 
 msgid "Read-only"
 msgstr "只读"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{total} 中可用 {free}"
 
 msgid "Format…"
 msgstr "格式…"
@@ -176,9 +218,60 @@ msgstr "重新连接"
 msgid "Forget"
 msgstr "忘记"
 
+msgid "Already up to date"
+msgstr "已是最新"
+
+msgid "Replace this folder?"
+msgstr "替换此文件夹？"
+
+msgid "Replace this file?"
+msgstr "替换此文件？"
+
+msgid "Replace it with:"
+msgstr "替换为:"
+
+msgid "The one already there:"
+msgstr "已有的那个:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "应用于剩余 {count} 个冲突"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Skip"
+msgstr "跳过"
+
+msgid "_Rename"
+msgstr "_重命名"
+
+msgid "_Replace"
+msgstr "_替换"
+
+msgid "Overwrite if _newer"
+msgstr "_若较新则覆盖"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "仅当正在复制的文件较新时，才替换文件夹中的文件。"
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "包含 {items} 的文件夹"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "一个文件夹"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}，修改于 {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{place} 中已有一个名为“{name}”的{kind}。"
 
 msgid "Server type"
 msgstr "服务器类型"
@@ -192,10 +285,6 @@ msgstr "使用安全连接"
 
 msgid "Remember this password"
 msgstr "记住此密码"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "取消"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -214,9 +303,54 @@ msgstr "正在连接…"
 msgid "The connection worker stopped. Try again."
 msgstr "连接进程已停止。请重试。"
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}：无法启动挂载"
+
+msgid "Templates is disabled"
+msgstr "模板已禁用"
+
+msgid "The template is no longer available"
+msgstr "模板不再可用"
+
+msgid "No free name for this template"
+msgstr "此模板没有可用的名称"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "格式"
+
+msgid "Archive name"
+msgstr "压缩包名称"
+
+msgid "Enter a filename."
+msgstr "请输入文件名。"
+
+msgid "The rar command is required to create RAR archives."
+msgstr "创建 RAR 压缩包需要 rar 命令。"
+
+msgid "An item with this name already exists."
+msgstr "已存在同名项目。"
+
+msgid "Compress"
+msgstr "压缩"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "已取消创建."
+
+msgid "The selected items must share a folder"
+msgstr "所选项目必须位于同一个文件夹"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "创建此压缩包需要 {tool}。"
+
+msgid "Show in Files"
+msgstr "显示文件"
+
+msgid "Move to Trash"
+msgstr "移至回收站"
 
 msgid "Unmount"
 msgstr "卸载"
@@ -228,11 +362,24 @@ msgstr "弹出"
 msgid "Properties"
 msgstr "属性"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} 体积"
+
+msgid "DVD Drive"
+msgstr "DVD 驱动器"
+
+msgid "No readable disc"
+msgstr "没有可读的光盘"
+
 msgid "Could not open GNOME Disks."
 msgstr "无法打开 GNOME 磁盘。"
 
 msgid "The drive changed or is no longer available."
 msgstr "驱动器已更改或不再可用。"
+
+msgid "Could not unmount the volume."
+msgstr "无法卸载该卷。"
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -241,8 +388,28 @@ msgstr "此驱动器与其他驱动器共享电源。请单独卸载其卷。"
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "无法弹出此驱动器。请单独卸载其卷。"
 
-msgid "Could not unmount the volume."
-msgstr "无法卸载该卷。"
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}：解压需要一个压缩包文件。"
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}：没有可解压到的文件夹。"
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "{label} 的解压已停止。"
+
+msgid "Moving to trash"
+msgstr "正在移至回收站"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}：没有可写出的内容。"
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}：无法启动写出的后台任务。"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -251,8 +418,129 @@ msgstr "打开方式"
 msgid "No application is registered for this file."
 msgstr "没有为此文件注册任何应用程序。"
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "使用 {name} 打开"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "无法使用 {name} 打开：{error}"
+
+msgid "Untitled folder"
+msgstr "未命名文件夹"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}：粘贴需要磁盘上的一个文件夹。"
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}：不是磁盘上的文件。"
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}：不能将文件夹复制到自身内部。"
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}：已在此文件夹中。"
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}：不能将文件夹移动到自身内部。"
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}：不能用作名称。"
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}：已是最新。"
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}：未粘贴。"
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "已取消将 {items} 粘贴到 {place}。"
+
+msgid "Operation cancelled"
+msgstr "操作已取消"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "无法移动到 Trash；该项目已保留在原位置：{error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "无法为此操作启动工作进程。"
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb}已停止"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} 已移动到 Trash"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} 已删除"
+
 msgid "Nothing to paste."
 msgstr "没有可粘贴的内容。"
+
+msgid "Multiple folders"
+msgstr "多个文件夹"
+
+msgid "Missing destination directory"
+msgstr "缺少目标文件夹"
+
+msgid "Missing temporary file"
+msgstr "缺少临时文件"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}。已移动的文件保存在 {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}：源和目标相同"
+
+msgid "Could not safely back up the existing file"
+msgstr "无法安全备份现有文件"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "名为 {name} 的文件已存在。"
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}：不是磁盘上的文件。"
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}：不是磁盘上的文件夹。"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "文件夹名称:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "新建文件夹"
+
+msgid "New name:"
+msgstr "新名称:"
+
+msgid "Rename"
+msgstr "重命名"
+
+msgid "Name for the shortcut:"
+msgstr "快捷方式名称:"
+
+msgid "Rename Bookmark"
+msgstr "重命名书签"
 
 msgid "A name is needed."
 msgstr "需要一个名称。"
@@ -262,14 +550,66 @@ msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} 个项目"
 
+msgid "Applications"
+msgstr "应用程序"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "可用 {free} 字节"
+
+msgid "Move Up"
+msgstr "上移"
+
+msgid "Move Down"
+msgstr "下移"
+
 msgid "Reconnect…"
 msgstr "重新连接…"
+
+msgid "Do Not Connect at Login"
+msgstr "登录时不连接"
+
+msgid "Connect at Login"
+msgstr "登录时连接"
 
 msgid "File name"
 msgstr "文件名"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "打开文件"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "选择文件夹"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "保存文件"
+
+msgid "UFlinux Files"
+msgstr "UFlinux 文件管理器"
+
 msgid "_Cancel"
 msgstr "取消（_C）"
+
+msgid "_Open"
+msgstr "_打开"
+
+msgid "_Select"
+msgstr "_选择"
+
+msgid "_Save"
+msgstr "_保存"
+
+msgid "Back (Alt+Left)"
+msgstr "后退 (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "前进 (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "切换侧边栏 (F9)"
 
 msgid "Folder location"
 msgstr "文件夹位置"
@@ -277,8 +617,55 @@ msgstr "文件夹位置"
 msgid "Search this folder"
 msgstr "搜索此文件夹"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "上级文件夹 (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "搜索 (Ctrl+F)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid View"
+msgstr "网格视图"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List View"
+msgstr "列表视图"
+
+msgid "Sort by Name"
+msgstr "按名称排序"
+
+msgid "Sort by Size"
+msgstr "按大小排序"
+
+msgid "Sort by Type"
+msgstr "按类型排序"
+
+msgid "Sort by Date"
+msgstr "按日期排序"
+
+msgid "Automatic Preview"
+msgstr "自动预览"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "显示隐藏文件"
+
+msgid "Refresh"
+msgstr "刷新"
+
 msgid "View and Sort"
 msgstr "查看和排序"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "新建文件夹 (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "上级文件夹"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "在当前文件夹中保存 {count} 个文件"
 
 msgid "File _name"
 msgstr "文件_名称"
@@ -302,11 +689,21 @@ msgstr "创建(_R)"
 msgid "Could not create the folder"
 msgstr "无法创建文件夹"
 
+msgid "Replace existing file?"
+msgstr "替换现有文件？"
+
+msgid "A file with this name already exists."
+msgstr "已存在同名文件。"
+
 msgid "Replace"
 msgstr "替换"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Enter 绝对路径或本地文件 URI"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "打开文件夹"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "选择本地文件夹或已连接的驱动器"
@@ -317,8 +714,64 @@ msgstr "正在加载…"
 msgid "Folder unavailable"
 msgstr "文件夹不可用"
 
+msgid "No matching files"
+msgstr "没有匹配的文件"
+
+msgid "No available items"
+msgstr "没有可用项目"
+
+msgid "No files here"
+msgstr "此处没有文件"
+
+msgid "Bookmark This Folder"
+msgstr "为此文件夹添加书签"
+
+msgid "Remove Bookmark"
+msgstr "移除书签"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "解压到文件夹"
+
 msgid "Open in Terminal"
 msgstr "在终端中打开"
+
+msgid "Empty Trash…"
+msgstr "清空回收站…"
+
+msgid "Restore"
+msgstr "还原"
+
+msgid "Open in New Tab"
+msgstr "在新标签页中打开"
+
+msgid "Open in Other Pane"
+msgstr "在另一窗格打开"
+
+msgid "Copy to Other Pane"
+msgstr "复制到另一窗格"
+
+msgid "Move to Other Pane"
+msgstr "移至另一窗格"
+
+msgid "More Actions"
+msgstr "更多操作"
+
+msgid "(empty file)"
+msgstr "（空文件）"
+
+msgid "(cannot be shown)"
+msgstr "（无法显示）"
+
+msgid "Size"
+msgstr "容量"
+
+msgid "Date modified"
+msgstr "修改日期"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "权限"
 
 msgid "No visible items"
 msgstr "没有可见项目"
@@ -327,6 +780,29 @@ msgstr "没有可见项目"
 msgid "Preview"
 msgstr "预览"
 
+msgid "Next File"
+msgstr "下一个文件"
+
+msgid "Previous File"
+msgstr "上一个文件"
+
+msgid "Open With…"
+msgstr "打开方式…"
+
+msgid "Expand Preview"
+msgstr "展开预览"
+
+msgid "Close Preview"
+msgstr "关闭预览"
+
+msgid "Select a file to preview"
+msgstr "选择要预览的文件"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "已选择 {count} 项 · 文件共 {size}"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "内容"
@@ -334,11 +810,25 @@ msgstr "内容"
 msgid "Reading…"
 msgstr "正在读取…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"原始位置：{path}\n"
+"删除时间：{date}"
+
 msgid "Play preview"
 msgstr "播放预览"
 
 msgid "This media cannot be played here."
 msgstr "此媒体无法在此处播放。"
+
+msgid "Size unknown"
+msgstr "大小未知"
+
+msgid "Link Target"
+msgstr "链接目标"
 
 msgid "Copy Location"
 msgstr "复制位置"
@@ -347,15 +837,23 @@ msgstr "复制位置"
 msgid "Open Parent Folder"
 msgstr "打开上级文件夹"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "权限"
-
 msgid "Nothing could be read"
 msgstr "无法读取任何内容"
 
+msgid "The search answer is not one this program can read."
+msgstr "此程序无法读取搜索结果。"
+
 msgid "Search files and apps"
 msgstr "搜索文件和应用"
+
+msgid "Folder and Subfolders"
+msgstr "文件夹及子文件夹"
+
+msgid "Home"
+msgstr "主文件夹"
+
+msgid "Everywhere"
+msgstr "所有位置"
 
 msgid "Where to look"
 msgstr "搜索位置"
@@ -373,8 +871,29 @@ msgstr "正在搜索…"
 msgid "That search is too long to send."
 msgstr "该搜索内容过长，无法发送。"
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "正在索引 {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "正在索引 {what} — 已完成 {done}/{total}"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "显示 {total} 个匹配项中的 {shown} 个"
+
 msgid "No matches"
 msgstr "无匹配项"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} 个项目"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "搜索不可用：{reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr "搜索服务未运行。请启动 uflinux-searchd，或退出登录后重新登录。"
@@ -438,6 +957,10 @@ msgstr "传输速度"
 msgid "Measuring speed…"
 msgstr "正在测量速度…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "从 {from} {verb} {detail} 到 {to}"
+
 msgid "100% complete"
 msgstr "100% c完成"
 
@@ -477,6 +1000,25 @@ msgstr "已暂停 · 已写入 {written}"
 msgid "{written} so far"
 msgstr "目前 {written}"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "约 {count} 秒"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} 个项目"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "约 {count} 小时"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "约 {count} 天"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "文件操作"
@@ -487,15 +1029,71 @@ msgstr "全部暂停"
 msgid "Cancel All"
 msgstr "全部取消"
 
+msgid "In progress"
+msgstr "进行中"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "文件操作 ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "全部继续"
+
 msgid "Show transfer details"
 msgstr "显示传输详情"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "已从 Trash 移回 {rows}"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "已移回 {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "已移除 {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " 请检查 {folder} 中未还原的文件。"
 
 msgid "Undoing stopped"
 msgstr "撤销已停止"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "已替换 {name}，其旧内容已丢失。"
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "已替换 {name}，且无法保留原文件。"
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "无法还原 {name}（{error}）。原件已保存在 {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "已选中 {count} 项，共 {shown} 项"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "空文件夹"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "没有匹配项。清除搜索以显示所有项目。"
+
+msgid "Clear Search"
+msgstr "清除搜索"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "无法加载此位置。按 F5 重试。"
+
+msgid "Retry"
+msgstr "重试"
 
 msgid "Columns"
 msgstr "列"
@@ -503,15 +1101,20 @@ msgstr "列"
 msgid "Restore Selected"
 msgstr "恢复所选项目"
 
-msgid "Empty Trash…"
-msgstr "清空回收站…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "主菜单"
 
 msgid "Could not start loading this collection."
 msgstr "无法开始加载此集合。"
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}：无法启动读取器。"
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}：重新加载此文件夹之前，此处的更改不会显示。"
 
 msgid "Trash is empty"
 msgstr "回收站为空"
@@ -526,14 +1129,18 @@ msgstr "尚未添加任何星标"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} 不可用"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "无法加载此位置。按 F5 重试。"
+msgid "Enter Administrator Mode"
+msgstr "进入管理员模式"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "打开此项目前，请先从回收站中恢复它。"
 
-msgid "Toggle Sidebar (F9)"
-msgstr "切换侧边栏 (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "无法打开 {name}：{error}"
+
+msgid "Dismiss"
+msgstr "关闭"
 
 msgid "Show All Tabs"
 msgstr "显示所有标签页"
@@ -560,8 +1167,12 @@ msgstr "地址"
 msgid "Filter names in this folder"
 msgstr "筛选此文件夹中的名称"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "没有匹配项。清除搜索以显示所有项目。"
+msgid "New Tab"
+msgstr "新建标签页"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Split View"
+msgstr "拆分视图"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -575,31 +1186,21 @@ msgstr "撤消"
 msgid "Sidebar"
 msgstr "侧边栏"
 
-msgid "Automatic Preview"
-msgstr "自动预览"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "新建文件夹"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "显示隐藏文件"
 
-msgid "Picture previews"
-msgstr "图片预览"
+msgid "Show file extensions"
+msgstr "显示文件扩展名"
+
+msgid "File previews"
+msgstr "文件预览"
 
 msgid "New window"
 msgstr "新窗口"
 
-msgid "Size"
-msgstr "容量"
-
 msgid "Type"
 msgstr "类别"
-
-msgid "Date modified"
-msgstr "修改日期"
 
 msgid "Reverse order"
 msgstr "逆序"
@@ -611,8 +1212,9 @@ msgstr "视图"
 msgid "Sort By"
 msgstr "排序方式"
 
-msgid "This volume cannot be opened."
-msgstr "无法打开此卷。"
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "无法建立网络连接：{error}"
 
 msgid "Drive ejected."
 msgstr "驱动器已弹出。"
@@ -620,17 +1222,11 @@ msgstr "驱动器已弹出。"
 msgid "Drive operation failed."
 msgstr "驱动器操作失败。"
 
-msgid "The mount point is in use."
-msgstr "挂载点正在使用中。"
-
 msgid "Volume mounted"
 msgstr "卷已挂载"
 
 msgid "Volume safe to remove"
 msgstr "卷可安全移除"
-
-msgid "Could not change the volume mount"
-msgstr "无法更改卷挂载"
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "重新连接前，请先断开过期的共享。"
@@ -638,11 +1234,11 @@ msgstr "重新连接前，请先断开过期的共享。"
 msgid "Could not save the login preference. Try again shortly."
 msgstr "无法保存登录首选项。请稍后再试。"
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "只能拖放本地文件和已挂载的共享。"
+msgid "Could not create link."
+msgstr "无法创建链接。"
 
-msgid "Could not read the dropped files."
-msgstr "无法读取拖放的文件。"
+msgid "Restoring from Trash"
+msgstr "正在从回收站还原"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -651,6 +1247,12 @@ msgstr "已移除 {name} 的书签"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "已为 {name} 添加书签"
+
+msgid "Bookmark renamed"
+msgstr "书签已重命名"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "该书签已不在侧边栏中"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -663,8 +1265,9 @@ msgstr "这些项目无法从回收站恢复。"
 msgid "Delete Permanently"
 msgstr "永久删除"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "创建 RAR 压缩包需要 rar 命令。"
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "无法复制文件：{error}"
 
 msgid "This folder is unavailable."
 msgstr "此文件夹不可用。"
@@ -675,69 +1278,11 @@ msgstr "无法打开终端。"
 msgid "Send via Bluetooth…"
 msgstr "通过 Bluetooth 发送…"
 
+msgid "New Document"
+msgstr "新建文档"
+
 msgid "Parent folders"
 msgstr "上级文件夹"
-
-msgid "Dismiss"
-msgstr "关闭"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "新建标签页 (Ctrl+T)"
-
-msgid "File Manager"
-msgstr "文件管理器"
-
-msgid "Browse files, archives and network shares"
-msgstr "浏览文件、归档和网络共享"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "文件夹;管理器;浏览;磁盘;文档;压缩包;"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Window"
-msgstr "新建窗口"
-
-msgid "My Computer"
-msgstr "我的电脑"
-
-msgid "Connect to a network share"
-msgstr "连接到网络共享"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr "Enter 您的本地账户密码以连接到网络共享。"
-
-msgid "Disconnect a managed network share"
-msgstr "断开受管理的网络共享"
-
-msgid "Disconnect a managed network share."
-msgstr "断开受管理的网络共享。"
-
-msgid "Mount a local volume"
-msgstr "挂载本地卷"
-
-msgid "Mount a local volume."
-msgstr "挂载本地卷。"
-
-msgid "Safely unmount a local volume"
-msgstr "安全卸载本地卷"
-
-msgid "Safely unmount a local volume."
-msgstr "安全卸载本地卷。"
-
-
-msgid "Rename"
-msgstr "重命名"
-
-msgid "Save"
-msgstr "保存(_S)"
-
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} 体积"
-
-msgid "Enter Administrator Mode"
-msgstr "进入管理员模式"
 
 msgid "Administrator Mode"
 msgstr "管理员模式"
@@ -754,9 +1299,6 @@ msgstr "管理员身份验证已取消或失败。"
 msgid "Absolute path"
 msgstr "绝对路径"
 
-msgid "Parent Folder"
-msgstr "上级文件夹"
-
 msgid "Reload"
 msgstr "重新加载"
 
@@ -768,6 +1310,9 @@ msgstr "复制到…"
 
 msgid "Move To…"
 msgstr "移动到…"
+
+msgid "Save"
+msgstr "保存(_S)"
 
 msgid "Save or cancel the current edit first."
 msgstr "先保存或取消当前编辑。"
@@ -797,20 +1342,35 @@ msgstr "输入完整目标路径，包括新名称。"
 msgid "Invalid name or path"
 msgstr "名称或路径无效"
 
-msgid "Paired tab"
-msgstr "已配对的标签页"
+msgid "This folder is read-only."
+msgstr "此文件夹为只读。"
 
-msgid "Authenticate to manage protected files in this tab."
-msgstr "登录以管理此标签页中的受保护文件。"
+msgid "Open Desktop in Files"
+msgstr "在“文件”中打开桌面"
 
-msgid "Link Target"
-msgstr "链接目标"
+msgid "Change Wallpaper"
+msgstr "更换壁纸"
+
+msgid "Display Settings"
+msgstr "显示设置"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "只能拖放本地文件和已挂载的共享。"
+
+msgid "Could not read the dropped files."
+msgstr "无法读取拖放的文件。"
+
+msgid "A folder cannot be dropped into itself."
+msgstr "无法将文件夹拖放到其自身。"
 
 msgid "The link target is unavailable or invalid."
 msgstr "链接目标不可用或无效。"
-
-msgid "Could not create link."
-msgstr "无法创建链接。"
 
 msgid "New Shortcut"
 msgstr "新建快捷方式"
@@ -824,6 +1384,9 @@ msgstr "目标文件夹"
 msgid "The Desktop folder is unavailable."
 msgstr "桌面文件夹不可用。"
 
+msgid "New Shortcut…"
+msgstr "新建快捷方式…"
+
 msgid "Paste as Link"
 msgstr "粘贴为链接"
 
@@ -836,14 +1399,41 @@ msgstr "创建符号链接"
 msgid "Create Desktop Shortcut"
 msgstr "创建桌面快捷方式"
 
-msgid "New Shortcut…"
-msgstr "新建快捷方式…"
+msgid "New Tab (Ctrl+T)"
+msgstr "新建标签页 (Ctrl+T)"
 
-msgid "Show file extensions"
-msgstr "显示文件扩展名"
+msgid "Paired tab"
+msgstr "已配对的标签页"
 
-msgid "File previews"
-msgstr "文件预览"
+msgid "Tabs and panes"
+msgstr "标签页与窗格"
+
+msgid "Next tab"
+msgstr "下一标签页"
+
+msgid "Previous tab"
+msgstr "上一标签页"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid"
+msgstr "网格"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List"
+msgstr "列表"
+
+msgid "Restore Closed Tab"
+msgstr "还原已关闭的标签页"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "将标签页移至新窗口"
+
+msgid "Close Other Tabs"
+msgstr "关闭其他标签页"
+
+msgid "Close Tab"
+msgstr "关闭标签页"
 
 msgid "Icon size"
 msgstr "图标大小"
@@ -857,78 +1447,57 @@ msgstr "放大"
 msgid "Reset zoom"
 msgstr "重置缩放"
 
-msgid "Open"
-msgstr "打开"
+msgid "File Manager"
+msgstr "文件管理器"
 
-msgid "Open With…"
-msgstr "打开方式…"
+msgid "Browse files, archives and network shares"
+msgstr "浏览文件、归档和网络共享"
 
-msgid "Close Preview"
-msgstr "关闭预览"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "文件夹;管理器;浏览;磁盘;文档;压缩包;"
 
-msgid "(empty file)"
-msgstr "（空文件）"
+# Matched against installed GNOME translation catalogs.
+msgid "New Window"
+msgstr "新建窗口"
 
-msgid "(cannot be shown)"
-msgstr "（无法显示）"
+msgid "My Computer"
+msgstr "我的电脑"
 
-msgid "Next File"
-msgstr "下一个文件"
+msgid "Connect to a network share"
+msgstr "连接到网络共享"
 
-msgid "Previous File"
-msgstr "上一个文件"
+msgid "Enter your local account password to connect to the network share."
+msgstr "Enter 您的本地账户密码以连接到网络共享。"
 
-msgid "Expand Preview"
-msgstr "展开预览"
+msgid "Disconnect a managed network share"
+msgstr "断开受管理的网络共享"
 
-msgid "Select a file to preview"
-msgstr "选择要预览的文件"
+msgid "Disconnect a managed network share."
+msgstr "断开受管理的网络共享。"
 
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"原始位置：{path}\n"
-"删除时间：{date}"
+msgid "Authenticate to manage protected files in this tab."
+msgstr "登录以管理此标签页中的受保护文件。"
 
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "已选择 {count} 项 · 文件共 {size}"
+msgid "Safely unmount a local volume"
+msgstr "安全卸载本地卷"
 
-msgid "Applications could not be loaded"
-msgstr "无法加载应用程序"
+msgid "Safely unmount a local volume."
+msgstr "安全卸载本地卷。"
 
-msgid "Show in Files"
-msgstr "显示文件"
+#~ msgid "Picture previews"
+#~ msgstr "图片预览"
 
-msgid "Applications"
-msgstr "应用程序"
+#~ msgid "This volume cannot be opened."
+#~ msgstr "无法打开此卷。"
 
-msgid "Display Settings"
-msgstr "显示设置"
+#~ msgid "The mount point is in use."
+#~ msgstr "挂载点正在使用中。"
 
-msgid "Application unavailable"
-msgstr "应用程序不可用"
+#~ msgid "Could not change the volume mount"
+#~ msgstr "无法更改卷挂载"
 
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux 商店不可用"
+#~ msgid "Mount a local volume"
+#~ msgstr "挂载本地卷"
 
-msgid "Show in UFlinux Store"
-msgstr "在 UFlinux 商店中显示"
-
-msgid "Move to Trash"
-msgstr "移至回收站"
-
-msgid "This folder is read-only."
-msgstr "此文件夹为只读。"
-
-msgid "Open Desktop in Files"
-msgstr "在“文件”中打开桌面"
-
-msgid "Change Wallpaper"
-msgstr "更换壁纸"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "无法将文件夹拖放到其自身。"
+#~ msgid "Mount a local volume."
+#~ msgstr "挂载本地卷。"

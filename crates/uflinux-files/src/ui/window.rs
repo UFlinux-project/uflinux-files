@@ -1858,7 +1858,10 @@ fn spawn_read(ctx: &Ctx, location: Location, cancel: Cancel, view: &View) {
         ctx.shared.reading.set(false);
         ctx.shared.state.borrow_mut().read = None;
         view.set_entries(Vec::new());
-        show_banner(ctx, &format!("{display}: cannot start a reader."));
+        show_banner(
+            ctx,
+            &crate::tr("{path}: cannot start a reader.").replace("{path}", &display),
+        );
     }
 }
 
@@ -1866,15 +1869,33 @@ fn spawn_read(ctx: &Ctx, location: Location, cancel: Cancel, view: &View) {
 ///
 /// A window whose watcher could not be created skips this and behaves the way it
 /// did before live updates existed: the listing changes when the user asks.
+///
+/// A folder that could not be watched is reported rather than left quiet. It is
+/// the one failure of this function a person can see the effects of and not the
+/// cause: the rows stay exactly as they were, forever, however much the folder
+/// behind them changes.
 fn sync_watches(ctx: &Ctx) {
     let Some(live) = ctx.live.borrow().as_ref().and_then(Weak::upgrade) else {
         return;
     };
     let current = ctx.shared.state.borrow().current.clone();
-    if ctx.deck.upgrade().is_some_and(|d| d.visible(ctx)) {
-        live.sync(current.as_ref(), &ctx.columns.pane_locations());
+    let missing = if ctx.deck.upgrade().is_some_and(|d| d.visible(ctx)) {
+        live.sync(current.as_ref(), &ctx.columns.pane_locations())
     } else {
-        live.sync(None, &[]);
+        live.sync(None, &[])
+    };
+    // The folder in the title bar if it is one of them — a column beside it is a
+    // smaller thing to be told about than the folder being looked at.
+    let here = current.as_ref().and_then(Location::as_path);
+    let blamed = here
+        .filter(|path| missing.iter().any(|gone| gone == *path))
+        .or_else(|| missing.first().map(PathBuf::as_path));
+    if let Some(folder) = blamed {
+        show_banner(
+            ctx,
+            &crate::tr("{path}: changes here will not appear until this folder is reloaded.")
+                .replace("{path}", &folder.display().to_string()),
+        );
     }
 }
 
@@ -2620,7 +2641,12 @@ fn activate_entry(ctx: &Ctx, entry: &Entry) {
         |path| gio::File::for_path(path).uri(),
     );
     if let Err(error) = gio::AppInfo::launch_default_for_uri(&uri, None::<&gio::AppLaunchContext>) {
-        show_banner(ctx, &format!("Cannot open {}: {error}", entry.name));
+        show_banner(
+            ctx,
+            &crate::tr("Cannot open {name}: {error}")
+                .replace("{name}", &entry.name)
+                .replace("{error}", &error.to_string()),
+        );
     }
 }
 
@@ -2736,7 +2762,7 @@ fn place_for(bookmarks: &[Bookmark], mounts: &[Place], location: &Location) -> O
 fn show_banner(ctx: &Ctx, message: &str) {
     ctx.banner.set_action_name(None);
     ctx.banner.set_button_label(Some(&crate::tr("Dismiss")));
-    ctx.banner.set_title(message);
+    ctx.banner.set_title(&crate::tr(message));
     ctx.banner.set_revealed(true);
 }
 
@@ -3027,10 +3053,10 @@ fn menu() -> gio::Menu {
     let menu = gio::Menu::new();
     let window = gio::Menu::new();
     for (label, action) in [
-        ("New Tab", "win.new-tab"),
+        (mark("New Tab"), "win.new-tab"),
         ("Show All Tabs", "win.overview"),
         ("Restore Closed Tab", "win.restore-tab"),
-        ("Split View", "win.split"),
+        (mark("Split View"), "win.split"),
     ] {
         window.append(Some(label), Some(action));
     }
@@ -3303,7 +3329,11 @@ fn wire_handlers(panel: &Rc<Panel>, view: &Rc<View>, columns: &Rc<Columns>, ctx:
                 if let Err(error) =
                     gtk::prelude::WidgetExt::activate_action(&window, "win.connect", None)
                 {
-                    show_banner(&ctx, &format!("Cannot open network connection: {error}"));
+                    show_banner(
+                        &ctx,
+                        &crate::tr("Cannot open network connection: {error}")
+                            .replace("{error}", &error.to_string()),
+                    );
                 }
             }
         }
@@ -3902,7 +3932,11 @@ fn view_actions(app: &gtk::Application, ctx: &Ctx) -> Vec<Rc<gio::SimpleAction>>
             ops::spawn_transfer(
                 &handle,
                 &ctx.jobs,
-                transfer::Watch::bare(super::jobs::Kind::Undo, "Restoring from Trash", &ctx.jobs),
+                transfer::Watch::bare(
+                    super::jobs::Kind::Undo,
+                    mark("Restoring from Trash"),
+                    &ctx.jobs,
+                ),
                 Some(picked.len() as u64),
                 super::jobs::Unit::Rows,
                 move |brake, reporter| {
@@ -4719,10 +4753,10 @@ fn rename_bookmark_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
                 let renamed = edit_bookmarks(&worker.shared, |bookmarks| {
                     bookmarks
                         .rename(&location, Some(typed))
-                        .then_some("Bookmark renamed")
+                        .then_some(mark("Bookmark renamed"))
                 });
                 if renamed.is_none() {
-                    show_banner(&worker, "That bookmark is no longer in the sidebar");
+                    show_banner(&worker, mark("That bookmark is no longer in the sidebar"));
                 }
             });
         }
@@ -4975,7 +5009,11 @@ fn pickup_action(name: &'static str, transfer: ops::Transfer, ctx: &Ctx) -> Rc<g
             }
             if let Some(window) = ctx.window.upgrade() {
                 if let Err(error) = clipboard::publish(&window.clipboard(), &picked, transfer) {
-                    show_banner(&ctx, &format!("Could not copy files: {error}"));
+                    show_banner(
+                        &ctx,
+                        &crate::tr("Could not copy files: {error}")
+                            .replace("{error}", &error.to_string()),
+                    );
                 }
             }
             sync_paste(&ctx);

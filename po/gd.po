@@ -13,6 +13,17 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n == 1 || n == 11) ? 0 : (n == 2 || n == "
 "12) ? 1 : (n >= 3 && n <= 10 || n >= 13 && n <= 19) ? 2 : 3;\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "Tha --idle-after ag iarraidh àireamh dhiogannan"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: chan e àireamh a th' ann an {value}"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "roghainn neo-aithnichte {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -41,34 +52,39 @@ msgstr ""
 "uflinux-files — rannsaich faidhlichean, tasglainnean agus roinnean lìonra\n"
 "\n"
 "Cleachdadh:\n"
-"  uflinux-files [PATH|URL ...]          fosgail uinneag, aon taba airson gach àite\n"
-"  uflinux-files --sweep-mounts          glan suas mountaichean marbh agus faidhlichean a tha air fhàgail\n"
-"  uflinux-files --connect-at-login      mount na roinnean air an comharrachadh “ceangail aig logadh a-steach”\n"
-"  uflinux-files --desktop-icons         tarraing an deasg, mura h-eil slige ga tarraing\n"
+"  uflinux-files [PATH|URL ...]          fosgail uinneag, aon taba airson "
+"gach àite\n"
+"  uflinux-files --sweep-mounts          glan suas mountaichean marbh agus "
+"faidhlichean a tha air fhàgail\n"
+"  uflinux-files --connect-at-login      mount na roinnean air an "
+"comharrachadh “ceangail aig logadh a-steach”\n"
+"  uflinux-files --desktop-icons         tarraing an deasg, mura h-eil slige "
+"ga tarraing\n"
 "  uflinux-files --version\n"
 "\n"
 "Roghainnean airson --sweep-mounts:\n"
-"  --idle-after SECONDS   cuideachd dealaich roinnean nach eilear gan cleachdadh airson co-dhiù cho fada sin\n"
+"  --idle-after SECONDS   cuideachd dealaich roinnean nach eilear gan "
+"cleachdadh airson co-dhiù cho fada sin\n"
 "  --json                 aithris na chaidh a dhèanamh mar aon nì JSON\n"
 "\n"
 "Roghainnean airson --connect-at-login:\n"
 "  --json                 aithris air na chaidh fheuchainn mar aon nì JSON\n"
 "\n"
 "Roghainnean eile:\n"
-"  --new-window           uinneag ùr fhosgladh an àite fòcas a chur air uinneag a tha fosgailte\n"
+"  --new-window           uinneag ùr fhosgladh an àite fòcas a chur air "
+"uinneag a tha fosgailte\n"
 "  -h, --help             an teacsa seo a shealltainn\n"
 "  --version              an dreach a chlò-bhualadh\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
-"Chan eil bus seisean deasg ri fhaighinn. Soidhnich a-steach a-rithist."
+msgstr "Chan eil bus seisean deasg ri fhaighinn. Soidhnich a-steach a-rithist."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
-"Chan eil àidseant dearbhaidh deasg ri fhaighinn. Thoir sùil gu bheil UFlinux"
-" Deasg a' ruith agus feuch a-rithist."
+"Chan eil àidseant dearbhaidh deasg ri fhaighinn. Thoir sùil gu bheil UFlinux "
+"Deasg a' ruith agus feuch a-rithist."
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
@@ -124,8 +140,8 @@ msgstr "{share} chan eil e air a liostadh tuilleadh."
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
-"Chan urrainnear pasgan an fhrithealaiche a leughadh. Thoir sùil air an "
-"t-seòladh, an logadh a-steach agus na ceadan."
+"Chan urrainnear pasgan an fhrithealaiche a leughadh. Thoir sùil air an t-"
+"seòladh, an logadh a-steach agus na ceadan."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
@@ -148,6 +164,35 @@ msgstr "Dòigh dearbhaidh nach eil air a chumail taice."
 msgid "{share} is connected."
 msgstr "{share} tha e ceangailte."
 
+msgid "Applications could not be loaded"
+msgstr "Cha deach na tagraidhean a luchdachadh"
+
+msgid "Application unavailable"
+msgstr "Aplacaid nach eil ri fhaighinn"
+
+msgid "UFlinux Store is unavailable"
+msgstr "Chan eil UFlinux Store ri fhaighinn"
+
+msgid "Open"
+msgstr "Fosgail"
+
+msgid "Show in UFlinux Store"
+msgstr "Seall ann an UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Chan eil teacsa dligheach sa chlàr-chopaidh."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Tha gnìomh faidhle neo-aithnichte sa chlàr-chopaidh."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr ""
+"Chan fhaodar ach faidhlichean ionadail is roinnean air an cur suas a "
+"phasteadh"
+
+msgid "The file clipboard is too large"
+msgstr "Tha an clàr-chopaidh ro mhòr"
+
 msgid "Could not read clipboard files."
 msgstr "Cha b' urrainnear faidhlichean a' chlàir-chopaidh a leughadh."
 
@@ -156,6 +201,10 @@ msgstr "Chan urrainnear leughadair a thòiseachadh."
 
 msgid "Read-only"
 msgstr "Cead-leughaidh a-mhàin"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} saor à {total}"
 
 msgid "Format…"
 msgstr "Cruth…"
@@ -186,11 +235,62 @@ msgstr "Ath-cheangail"
 msgid "Forget"
 msgstr "Dìochuimhnich"
 
+msgid "Already up to date"
+msgstr "Air ùrachadh mu thràth"
+
+msgid "Replace this folder?"
+msgstr "Cuir am pasgan seo ’na àite?"
+
+msgid "Replace this file?"
+msgstr "Cuir am faidhle seo ’na àite?"
+
+msgid "Replace it with:"
+msgstr "Cuir na àite le:"
+
+msgid "The one already there:"
+msgstr "Am fear a tha ann mar-thà:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Cuir an sàs air na {count} còmhstri a tha air fhàgail"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Sguir dheth"
+
+msgid "Skip"
+msgstr "Leum thairis"
+
+msgid "_Rename"
+msgstr "Cuir _ainm ùr air"
+
+# Matched against installed GNOME translation catalogs.
+msgid "_Replace"
+msgstr "Cuir _an àite"
+
+msgid "Overwrite if _newer"
+msgstr "Sgrìobh thairis ma tha e nas _ùire"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Cuir an fhaidhle anns a' phasgan an àite an fheadhainn a th' ann a-mhàin ma "
 "tha am fear a tha thu a' copadh nas ùire."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Pasgan le {items}"
+
+msgid "A folder"
+msgstr "Pasgan"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, air a atharrachadh {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "Tha {kind} ris an canar “{name}” ann an {place} mu thràth."
 
 msgid "Server type"
 msgstr "Seòrsa frithealaiche"
@@ -203,10 +303,6 @@ msgstr "Cleachd ceangal tèarainte"
 
 msgid "Remember this password"
 msgstr "Cuimhnich air a' phasgan-faire seo"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Sguir dheth"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -227,9 +323,54 @@ msgstr "A' ceangal…"
 msgid "The connection worker stopped. Try again."
 msgstr "Stad an neach-obrach ceangail. Feuch a-rithist."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: cha ghabh mount a thòiseachadh"
+
+msgid "Templates is disabled"
+msgstr "Tha teamplaidean à comas"
+
+msgid "The template is no longer available"
+msgstr "Chan eil an teamplaid ri fhaighinn tuilleadh"
+
+msgid "No free name for this template"
+msgstr "Chan eil ainm saor ann don teamplaid seo"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Fòrmat"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Archive name"
+msgstr "Ainm na tasglainn"
+
+msgid "Enter a filename."
+msgstr "Cuir a-steach ainm faidhle."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Tha am bun-reachd rar riatanach gus tasglainnean RAR a chruthachadh."
+
+msgid "An item with this name already exists."
+msgstr "Tha nì leis an ainm seo ann mu thràth."
+
+msgid "Compress"
+msgstr "Dùmhail"
+
+msgid "Creation cancelled."
+msgstr "Chaidh an cruthachadh a chur dheth."
+
+msgid "The selected items must share a folder"
+msgstr "Feumaidh na nithean taghte a bhith san aon phasgan"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "Tha {tool} dhìth gus an tasglann seo a chruthachadh."
+
+msgid "Show in Files"
+msgstr "Seall ann an Faidhlichean"
+
+msgid "Move to Trash"
+msgstr "Gluais dhan sgudal"
 
 msgid "Unmount"
 msgstr "Dì-mhunntaich"
@@ -241,11 +382,24 @@ msgstr "Gluais a-mach"
 msgid "Properties"
 msgstr "Roghainnean"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Meud"
+
+msgid "DVD Drive"
+msgstr "Draibh DVD"
+
+msgid "No readable disc"
+msgstr "Chan eil diosga so-leughainn ann"
+
 msgid "Could not open GNOME Disks."
 msgstr "Cha b' urrainnear GNOME Disks fhosgladh."
 
 msgid "The drive changed or is no longer available."
 msgstr "Dh'atharraich an draibh no chan eil i ri fhaighinn tuilleadh."
+
+msgid "Could not unmount the volume."
+msgstr "Cha b' urrainnear am meud a dhì-cheangal."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -258,8 +412,28 @@ msgstr ""
 "Chan fhaodar an draibh seo a thoirt a-mach. Dì-cheangail na meudan aice air "
 "leth."
 
-msgid "Could not unmount the volume."
-msgstr "Cha b' urrainnear am meud a dhì-cheangal."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: feumaidh toirt-a-mach faidhle tasglainn."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: chan eil pasgan ann airson a thoirt a-mach."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Chur stad air toirt-a-mach {label}."
+
+msgid "Moving to trash"
+msgstr "Gluasad dhan sgudal"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: chan eil dad ri sgrìobhadh."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: cha ghabh neach-obrach a thòiseachadh gus a sgrìobhadh."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -268,8 +442,131 @@ msgstr "Fosgail le"
 msgid "No application is registered for this file."
 msgstr "Chan eil aplacaid sam bith clàraichte airson a' fhaidhle seo."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Fosgail le {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Cha ghabh fhosgladh le {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Pasgan gun tiotal"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: feumaidh maist pasgan air an diosga."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: chan e faidhle air an diosga a th' ann."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: cha ghabh pasgan a chopaigeadh na bhroinn fhèin."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: tha e san pasgan seo mu thràth."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: cha ghabh pasgan a ghluasad na bhroinn fhèin."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: cha ghabh a chleachdadh mar ainm."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: air ùrachadh mu thràth."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: cha deach a mhaisteachd."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Chaidh maist {items} gu {place} a chur dheth."
+
+msgid "Operation cancelled"
+msgstr "Chaidh an gnìomh a chur dheth"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Cha deach a ghluasad gu Trash; dh'fhàgadh an nì san àite aige: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Cha ghabh neach-obrach a thòiseachadh don ghnìomh seo."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} air a stad"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} air an gluasad don sgudal"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} air an sguabadh às"
+
 msgid "Nothing to paste."
 msgstr "Chan eil dad ri pasteadh."
+
+msgid "Multiple folders"
+msgstr "Iomadh pasgan"
+
+msgid "Missing destination directory"
+msgstr "Pasgan-uidhe a dhìth"
+
+msgid "Missing temporary file"
+msgstr "Faidhle sealach a dhìth"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr ""
+"{error}. Chaidh an faidhle a chaidh a ghluasad a shàbhaladh ann an {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: tha an tùs agus an ceann-uidhe co-ionann"
+
+msgid "Could not safely back up the existing file"
+msgstr "Cha do chinn cùl-taic sàbhailte a dhèanamh dhen fhaidhle a bh’ ann"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "tha faidhle ris an canar {name} ann mu thràth."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: chan e faidhle air an diosga a th' ann."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: chan e pasgan air an diosga a th' ann."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "Ainm a’ phasgain:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Pasgan ùr"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New name:"
+msgstr "Ainm ùr:"
+
+msgid "Rename"
+msgstr "Ath-ainmich"
+
+msgid "Name for the shortcut:"
+msgstr "Ainm an ath-ghoirid:"
+
+msgid "Rename Bookmark"
+msgstr "Cuir ainm ùr air leabharmharc"
 
 msgid "A name is needed."
 msgstr "Tha feum air ainm."
@@ -282,16 +579,68 @@ msgstr[1] "{count} nithean"
 msgstr[2] "{count} nithean"
 msgstr[3] "{count} nithean"
 
+msgid "Applications"
+msgstr "Aplacaidean"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} bytes saor"
+
+msgid "Move Up"
+msgstr "Gluais suas"
+
+msgid "Move Down"
+msgstr "Gluais sìos"
+
 msgid "Reconnect…"
 msgstr "Ceangail a-rithist…"
+
+msgid "Do Not Connect at Login"
+msgstr "Na ceangail aig a' chlàr-a-steach"
+
+msgid "Connect at Login"
+msgstr "Ceangail aig a' chlàr-a-steach"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File name"
 msgstr "Ainm an fhaidhle"
 
 # Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Fosgail faidhlichean"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "Tagh pasgan"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Sàbhail faidhlichean"
+
+msgid "UFlinux Files"
+msgstr "Faidhlichean UFlinux"
+
+# Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "_Sguir dheth"
+
+msgid "_Open"
+msgstr "_Fosgail"
+
+msgid "_Select"
+msgstr "_Tagh"
+
+msgid "_Save"
+msgstr "_Sàbhail"
+
+msgid "Back (Alt+Left)"
+msgstr "Air ais (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Air adhart (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Tionndaidh Taobh-chlàr (F9)"
 
 msgid "Folder location"
 msgstr "Àite a' phasgan"
@@ -299,8 +648,55 @@ msgstr "Àite a' phasgan"
 msgid "Search this folder"
 msgstr "Rannsaich am pasgan seo"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Pasgan pàrant (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Lorg (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Sealladh griod"
+
+msgid "List View"
+msgstr "Sealladh liosta"
+
+msgid "Sort by Name"
+msgstr "Seòrsaich a-rèir ainm"
+
+msgid "Sort by Size"
+msgstr "Seòrsaich a-rèir meud"
+
+msgid "Sort by Type"
+msgstr "Seòrsaich a-rèir seòrsa"
+
+msgid "Sort by Date"
+msgstr "Seòrsaich a-rèir cinn-là"
+
+msgid "Automatic Preview"
+msgstr "Ro-shealladh fèin-ghluasadach"
+
+msgid "Show Hidden Files"
+msgstr "Seall faidhlichean falaichte"
+
+msgid "Refresh"
+msgstr "Ath-nuadhaich"
+
 msgid "View and Sort"
 msgstr "Seall agus Sortaich"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Pasgan ùr (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Pasgan Phàrant"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Sàbhail {count} faidhle sa phasgan làithreach"
+msgstr[1] "Sàbhail {count} fhaidhle sa phasgan làithreach"
+msgstr[2] "Sàbhail {count} faidhlichean sa phasgan làithreach"
+msgstr[3] "Sàbhail {count} faidhle sa phasgan làithreach"
 
 msgid "File _name"
 msgstr "Faidhle _name"
@@ -325,12 +721,22 @@ msgstr "Cruthaich"
 msgid "Could not create the folder"
 msgstr "Cha deach am pasgan a chruthachadh"
 
+msgid "Replace existing file?"
+msgstr "Cuir am faidhle a-thoiseach ’na àite?"
+
+msgid "A file with this name already exists."
+msgstr "Tha faidhle leis an ainm seo ann mu thràth."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "Cuir ’na àite"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Cuir a-steach slighe iomlan no URI faidhle ionadail"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "Fosgail pasgan"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Tagh pasgan ionadail no draibh ceangailte"
@@ -342,8 +748,65 @@ msgstr "’Ga luchdadh…"
 msgid "Folder unavailable"
 msgstr "Chan eil am pasgan ri fhaighinn"
 
+msgid "No matching files"
+msgstr "Chan eil faidhle co-fhreagarrach ann"
+
+msgid "No available items"
+msgstr "Chan eil nì sam bith ri fhaighinn"
+
+msgid "No files here"
+msgstr "Chan eil faidhle sam bith an-seo"
+
+msgid "Bookmark This Folder"
+msgstr "Cuir am pasgan seo ’na chlàr-leabhair"
+
+msgid "Remove Bookmark"
+msgstr "Thoir air falbh leabharmharc"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "Thoir a-mach do phasgan"
+
 msgid "Open in Terminal"
 msgstr "Fosgail ann an Terminal"
+
+msgid "Empty Trash…"
+msgstr "Falamhach Sgudal…"
+
+msgid "Restore"
+msgstr "Aisig"
+
+msgid "Open in New Tab"
+msgstr "Fosgail ann an taba ùr"
+
+msgid "Open in Other Pane"
+msgstr "Fosgail san phana eile"
+
+msgid "Copy to Other Pane"
+msgstr "Copaidh dhan phana eile"
+
+msgid "Move to Other Pane"
+msgstr "Gluais dhan phana eile"
+
+msgid "More Actions"
+msgstr "Barrachd ghnìomhan"
+
+msgid "(empty file)"
+msgstr "(faidhle falamh)"
+
+msgid "(cannot be shown)"
+msgstr "(chan urrainn a shealltainn)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Meud"
+
+msgid "Date modified"
+msgstr "Ceann-latha atharraichte"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Ceadan"
 
 msgid "No visible items"
 msgstr "Chan eil nithean ri fhaicinn"
@@ -352,6 +815,32 @@ msgstr "Chan eil nithean ri fhaicinn"
 msgid "Preview"
 msgstr "Ro-shealladh"
 
+msgid "Next File"
+msgstr "An ath-fhidhle"
+
+msgid "Previous File"
+msgstr "An fhaidhle roimhe"
+
+msgid "Open With…"
+msgstr "Fosgail le…"
+
+msgid "Expand Preview"
+msgstr "Leudaich am ro-shealladh"
+
+msgid "Close Preview"
+msgstr "Dùin am ro-shealladh"
+
+msgid "Select a file to preview"
+msgstr "Tagh faidhle airson ro-shealladh"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} nì air a thaghadh · {size} ann am faidhlichean"
+msgstr[1] "{count} nì air an taghadh · {size} ann am faidhlichean"
+msgstr[2] "{count} nì air an taghadh · {size} ann am faidhlichean"
+msgstr[3] "{count} nì air an taghadh · {size} ann am faidhlichean"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Susbaint"
@@ -359,11 +848,25 @@ msgstr "Susbaint"
 msgid "Reading…"
 msgstr "A' leughadh…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Àite tùsail: {path}\n"
+"Air a dhiùltadh: {date}"
+
 msgid "Play preview"
 msgstr "Cluich ro-shealladh"
 
 msgid "This media cannot be played here."
 msgstr "Chan urrainnear a' mheadhan seo a chluich an seo."
+
+msgid "Size unknown"
+msgstr "Meud neo-aithnichte"
+
+msgid "Link Target"
+msgstr "Targaide Ceangail"
 
 msgid "Copy Location"
 msgstr "Copaidh an t-àite"
@@ -371,15 +874,23 @@ msgstr "Copaidh an t-àite"
 msgid "Open Parent Folder"
 msgstr "Fosgail Pasgan Pàrant"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Ceadan"
-
 msgid "Nothing could be read"
 msgstr "Cha b' urrainnear dad a leughadh"
 
+msgid "The search answer is not one this program can read."
+msgstr "Chan urrainn don phrògram seo freagra an lorg a leughadh."
+
 msgid "Search files and apps"
 msgstr "Lorg faidhlichean agus aplacaidean"
+
+msgid "Folder and Subfolders"
+msgstr "Pasgan agus fo-phasganan"
+
+msgid "Home"
+msgstr "Dhachaigh"
+
+msgid "Everywhere"
+msgstr "Gach àite"
 
 msgid "Where to look"
 msgstr "Càite am bu chòir coimhead"
@@ -397,13 +908,37 @@ msgstr "’Ga lorg…"
 msgid "That search is too long to send."
 msgstr "Tha an lorg sin ro fhada airson a chur."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "A' clàr-amais {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "A' clàr-amais {what} — {done} à {total} deiseil"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "A' sealltainn {shown} à {total} maids"
+
 msgid "No matches"
 msgstr "Chan eil freagairtean sam bith"
 
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} nithean"
+msgstr[1] "{count} nithean"
+msgstr[2] "{count} nithean"
+msgstr[3] "{count} nithean"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Chan eil an lorg ri fhaighinn: {reason}"
+
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
-"Chan eil an lorg a' ruith. Tòisich uflinux-searchd, no log a-mach agus "
-"a-steach a-rithist."
+"Chan eil an lorg a' ruith. Tòisich uflinux-searchd, no log a-mach agus a-"
+"steach a-rithist."
 
 msgid "Search took too long to answer. Try again."
 msgstr "Thug an lorg cus ùine gus freagairt. Feuch a-rithist."
@@ -466,6 +1001,10 @@ msgstr "Luaths gluasaid"
 msgid "Measuring speed…"
 msgstr "A' tomhas luaths…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} o {from} gu {to}"
+
 msgid "100% complete"
 msgstr "100% cdeiseil"
 
@@ -504,6 +1043,34 @@ msgstr "Air stad · {written} sgrìobhte"
 msgid "{written} so far"
 msgstr "{written} gu ruige seo"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "mu {count} diog"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} nithean"
+msgstr[1] "{count} nithean"
+msgstr[2] "{count} nithean"
+msgstr[3] "{count} nithean"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "mu {count} uair a thìde"
+msgstr[1] "mu {count} uair a thìde"
+msgstr[2] "mu {count} uairean a thìde"
+msgstr[3] "mu {count} uair a thìde"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "mu {count} latha"
+msgstr[1] "mu {count} latha"
+msgstr[2] "mu {count} làithean"
+msgstr[3] "mu {count} latha"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Obrachaidhean fhaidhlichean"
@@ -514,14 +1081,80 @@ msgstr "Stad a h-uile càil"
 msgid "Cancel All"
 msgstr "Cuir dheth a h-uile càil"
 
+msgid "In progress"
+msgstr "Ann an adhartas"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Gnìomhan faidhle ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Lean air adhart le gach nì"
+
 msgid "Show transfer details"
 msgstr "Seall mion-fhiosrachadh gluasaid"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Chaidh {rows} a ghluasad air ais às an sgudal"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Chaidh {rows} a ghluasad air ais"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Chaidh {rows} a thoirt air falbh"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr ""
+" Thoir sùil air {folder} airson faidhlichean nach deach ath-nuadhachadh."
 
 msgid "Undoing stopped"
 msgstr "Tha dì-thionndadh air stad"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "air {name} a chur an àite, is an seata-susbaint aige caillte."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "air {name} a chur an àite, agus cha do ghabh a ghleidheadh."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"Cha b' urrainn {name} a ath-nuadhachadh ({error}). Chaidh an t-orignal a "
+"shàbhaladh aig {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} de {shown} nì air a thaghadh"
+msgstr[1] "{count} de {shown} nì air a thaghadh"
+msgstr[2] "{count} de {shown} nithe air an taghadh"
+msgstr[3] "{count} de {shown} nithe air an taghadh"
+
 msgid "Empty folder"
 msgstr "Pasgan falamh"
+
+msgid "No matches. Clear the search to show all items."
+msgstr ""
+"Chan eil freagairtean sam bith. Glan an rannsachadh gus na nithean uile a "
+"shealltainn."
+
+msgid "Clear Search"
+msgstr "Falamhaich an sgrùdadh"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr ""
+"Cha b' urrainnear an t-àite seo a luchdachadh. Brùth F5 gus feuchainn a-"
+"rithist."
+
+msgid "Retry"
+msgstr "Feuch a-rithist"
 
 msgid "Columns"
 msgstr "Colbhan"
@@ -529,14 +1162,21 @@ msgstr "Colbhan"
 msgid "Restore Selected"
 msgstr "Ath-stàlaich an Taghte"
 
-msgid "Empty Trash…"
-msgstr "Falamhach Sgudal…"
-
 msgid "Main Menu"
 msgstr "Prìomh Chlàr"
 
 msgid "Could not start loading this collection."
 msgstr "Cha b' urrainnear tòiseachadh air luchdachadh a' chruinneachaidh seo."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: cha ghabh leughadair a thòiseachadh."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: cha d’fhaicear na h-atharrachaidhean an-seo gus an tèid am pasgan "
+"seo a luchdadh a-rithist."
 
 msgid "Trash is empty"
 msgstr "Tha an sgudal falamh"
@@ -551,16 +1191,18 @@ msgstr "Chan eil dad air a chomharrachadh le rionnag fhathast"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} do-ruigsinneach"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr ""
-"Cha b' urrainnear an t-àite seo a luchdachadh. Brùth F5 gus feuchainn "
-"a-rithist."
+msgid "Enter Administrator Mode"
+msgstr "Tèid a-steach do Mhodh Rianadair"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Ath-stàlaich an nì seo bhon sgudal mus fosgail thu e."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Tionndaidh Taobh-chlàr (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Cha ghabh {name} fhosgladh: {error}"
+
+msgid "Dismiss"
+msgstr "Dùin"
 
 msgid "Show All Tabs"
 msgstr "Seall a h-uile tab"
@@ -590,10 +1232,11 @@ msgstr "Seòladh"
 msgid "Filter names in this folder"
 msgstr "Sìolaich ainmean anns a' phasgan seo"
 
-msgid "No matches. Clear the search to show all items."
-msgstr ""
-"Chan eil freagairtean sam bith. Glan an rannsachadh gus na nithean uile a "
-"shealltainn."
+msgid "New Tab"
+msgstr "Taba ùr"
+
+msgid "Split View"
+msgstr "Sealladh air a sgoilt"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -607,32 +1250,21 @@ msgstr "Neo-dhèan"
 msgid "Sidebar"
 msgstr "Bàr-taoibh"
 
-msgid "Automatic Preview"
-msgstr "Ro-shealladh fèin-ghluasadach"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "Pasgan ùr"
-
 msgid "Show hidden files"
 msgstr "Seall faidhlichean falaichte"
 
-msgid "Picture previews"
-msgstr "Ro-sheallaidhean dhealbhan"
+msgid "Show file extensions"
+msgstr "Seall leudachain nam faidhlichean"
+
+msgid "File previews"
+msgstr "Ro-sheallaidhean nam faidhlichean"
 
 msgid "New window"
 msgstr "Uinneag ùr"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Meud"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Seòrsa"
-
-msgid "Date modified"
-msgstr "Ceann-latha atharraichte"
 
 msgid "Reverse order"
 msgstr "Òrdugh cùil"
@@ -643,8 +1275,9 @@ msgstr "Sealladh"
 msgid "Sort By"
 msgstr "Sortaich a rèir"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Cha ghabh ceangal-lìonra fhosgladh: {error}"
 
 msgid "Drive ejected."
 msgstr "Draibh air a chur a-mach."
@@ -652,17 +1285,11 @@ msgstr "Draibh air a chur a-mach."
 msgid "Drive operation failed."
 msgstr "Dh'fhàillig obrachadh an draibh."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Tomhas-lìonaidh air a chur suas"
 
 msgid "Volume safe to remove"
 msgstr "Tha an tomhas-lìonaidh sàbhailte airson a thoirt air falbh"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Dì-cheangail an roinn sheann mus ceangail thu a-rithist."
@@ -672,13 +1299,11 @@ msgstr ""
 "Cha deach roghainn logadh a-steach a shàbhaladh. Feuch a-rithist a "
 "dh'aithghearr."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"Chan fhaodar ach faidhlichean ionadail agus roinnean air an cur suas a "
-"thilgeil."
+msgid "Could not create link."
+msgstr "Cha deach ceangal a chruthachadh."
 
-msgid "Could not read the dropped files."
-msgstr "Cha deach na faidhlichean a chaidh an tilgeil a leughadh."
+msgid "Restoring from Trash"
+msgstr "A' aisig bhon Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -687,6 +1312,12 @@ msgstr "Chaidh a' chlàr-leabhair a thoirt air falbh airson {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Air a chlàradh mar chlàr-leabhair {name}"
+
+msgid "Bookmark renamed"
+msgstr "Chaidh ainm an leabhairmhairc atharrachadh"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Chan eil an clàr-leabhair sin sa bhàr-taoibh tuilleadh"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -702,8 +1333,9 @@ msgstr "Chan urrainnear na nithean seo fhaighinn air ais bhon Sgudal."
 msgid "Delete Permanently"
 msgstr "Sguab às gu maireannach"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Tha am bun-reachd rar riatanach gus tasglainnean RAR a chruthachadh."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Cha b' urrainn na faidhlichean a chopaigeadh: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Chan eil am pasgan seo ri fhaighinn."
@@ -714,73 +1346,11 @@ msgstr "Cha deach Terminal fhosgladh."
 msgid "Send via Bluetooth…"
 msgstr "Cuir tro Bluetooth…"
 
+msgid "New Document"
+msgstr "Sgrìobhainn ùr"
+
 msgid "Parent folders"
 msgstr "Pasganan pàrant"
-
-msgid "Dismiss"
-msgstr "Dùin"
-
-msgid "New Tab (Ctrl+T)"
-msgstr "Tab Ùr (Ctrl+T)"
-
-msgid "File Manager"
-msgstr "Manaidsear Faidhlichean"
-
-msgid "Browse files, archives and network shares"
-msgstr "Rannsaich faidhlichean, tasglainnean agus roinnean lìonra"
-
-msgid "folder;manager;explore;disk;document;archive;"
-msgstr "pasgan;manaidsear;rannsachadh;diosg;sgrìobhainn;tasglann;"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Window"
-msgstr "Uinneag ùr"
-
-msgid "My Computer"
-msgstr "Mo Choimpiutair"
-
-msgid "Connect to a network share"
-msgstr "Ceangail ri roinn lìonra"
-
-msgid "Enter your local account password to connect to the network share."
-msgstr ""
-"Cuir a-steach facal-faire do chunntas ionadail gus ceangal ris an roinn "
-"lìonra."
-
-msgid "Disconnect a managed network share"
-msgstr "Dì-cheangail roinn lìonra air a stiùireadh"
-
-msgid "Disconnect a managed network share."
-msgstr "Dì-cheangail roinn lìonra air a stiùireadh."
-
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
-
-msgid "Safely unmount a local volume"
-msgstr "Dì-cheangail tomhas-lìonaidh ionadail gu sàbhailte"
-
-msgid "Safely unmount a local volume."
-msgstr "Dì-cheangail tomhas-lìonaidh ionadail gu sàbhailte."
-
-
-msgid "Rename"
-msgstr "Ath-ainmich"
-
-msgid "Save"
-msgstr "Sàbhail"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Meud"
-
-msgid "Enter Administrator Mode"
-msgstr "Tèid a-steach do Mhodh Rianadair"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Dearbhaich gus faidhlichean dìonta a riaghladh san taba seo."
 
 msgid "Administrator Mode"
 msgstr "Modh Rianadair"
@@ -797,9 +1367,6 @@ msgstr "Chaidh dearbhadh neach-rianadair a chur dheth no dh'fhàillig e."
 msgid "Absolute path"
 msgstr "Slighe iomlan"
 
-msgid "Parent Folder"
-msgstr "Pasgan Phàrant"
-
 msgid "Reload"
 msgstr "Luchdaich a-rithist"
 
@@ -811,6 +1378,9 @@ msgstr "Copaidh gu…"
 
 msgid "Move To…"
 msgstr "Gluais gu…"
+
+msgid "Save"
+msgstr "Sàbhail"
 
 msgid "Save or cancel the current edit first."
 msgstr "Sàbhail no cuir dheth an deasachadh làithreach an toiseach."
@@ -842,51 +1412,98 @@ msgstr ""
 msgid "Invalid name or path"
 msgstr "Ainm no slighe mì-dhligheach"
 
-msgid "Paired tab"
-msgstr "Tab càraichte"
+msgid "This folder is read-only."
+msgstr "Tha am pasgan seo a-mhàin airson leughadh."
 
+msgid "Open Desktop in Files"
+msgstr "Fosgail an Deasg ann an Faidhlichean"
 
-msgid "Paste as Link"
-msgstr "Paste mar Cheangal"
+msgid "Change Wallpaper"
+msgstr "Atharraich Pàipear-balla"
 
-msgid "Link Target"
-msgstr "Targaide Ceangail"
+msgid "Display Settings"
+msgstr "Roghainnean an t-seallaidh"
 
-msgid "Destination folder"
-msgstr "Pasgan cinn-uidhe"
+msgid "Delete"
+msgstr "Sguab às"
 
-msgid "New Shortcut"
-msgstr "Giorrachadh Ùr"
+msgid "Copy"
+msgstr "Dèan lethbhreac"
 
-msgid "Open Target Location"
-msgstr "Àite Targaide Fosgailte"
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+"Chan fhaodar ach faidhlichean ionadail agus roinnean air an cur suas a "
+"thilgeil."
 
-msgid "New Shortcut…"
-msgstr "Giorrachadh Ùr…"
+msgid "Could not read the dropped files."
+msgstr "Cha deach na faidhlichean a chaidh an tilgeil a leughadh."
 
-msgid "Create Symbolic Link"
-msgstr "Ceangal Samhlachail a Chruthachadh"
-
-msgid "Could not create link."
-msgstr "Cha deach ceangal a chruthachadh."
-
-msgid "The Desktop folder is unavailable."
-msgstr "Chan eil pasgan an Deasg ri fhaighinn."
-
-msgid "File, folder or web address"
-msgstr "Faidhle, pasgan no seòladh-lìn"
-
-msgid "Create Desktop Shortcut"
-msgstr "Giorrachadh Deasg a chruthachadh"
+msgid "A folder cannot be dropped into itself."
+msgstr "Chan urrainn pasgan a leigeil sìos fhèin."
 
 msgid "The link target is unavailable or invalid."
 msgstr "Chan eil an t-amas ceangail ri fhaighinn no tha e mì-dhligheach."
 
-msgid "Show file extensions"
-msgstr "Seall leudachain nam faidhlichean"
+msgid "New Shortcut"
+msgstr "Giorrachadh Ùr"
 
-msgid "File previews"
-msgstr "Ro-sheallaidhean nam faidhlichean"
+msgid "File, folder or web address"
+msgstr "Faidhle, pasgan no seòladh-lìn"
+
+msgid "Destination folder"
+msgstr "Pasgan cinn-uidhe"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Chan eil pasgan an Deasg ri fhaighinn."
+
+msgid "New Shortcut…"
+msgstr "Giorrachadh Ùr…"
+
+msgid "Paste as Link"
+msgstr "Paste mar Cheangal"
+
+msgid "Open Target Location"
+msgstr "Àite Targaide Fosgailte"
+
+msgid "Create Symbolic Link"
+msgstr "Ceangal Samhlachail a Chruthachadh"
+
+msgid "Create Desktop Shortcut"
+msgstr "Giorrachadh Deasg a chruthachadh"
+
+msgid "New Tab (Ctrl+T)"
+msgstr "Tab Ùr (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Tab càraichte"
+
+msgid "Tabs and panes"
+msgstr "Tabaichean is panaichean"
+
+msgid "Next tab"
+msgstr "An ath-taba"
+
+msgid "Previous tab"
+msgstr "Taba roimhe"
+
+msgid "Grid"
+msgstr "Griod"
+
+msgid "List"
+msgstr "Liosta"
+
+msgid "Restore Closed Tab"
+msgstr "Ath-stàlaich taba dùinte"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Gluais taba gu uinneag ùr"
+
+msgid "Close Other Tabs"
+msgstr "Dùin na tabaichean eile"
+
+msgid "Close Tab"
+msgstr "Dùin taba"
 
 msgid "Icon size"
 msgstr "Meud nan ìomhaigheagan"
@@ -900,81 +1517,44 @@ msgstr "Sùm a-steach"
 msgid "Reset zoom"
 msgstr "Ath-shuidhich an sùm"
 
-msgid "Open"
-msgstr "Fosgail"
+msgid "File Manager"
+msgstr "Manaidsear Faidhlichean"
 
-msgid "Open With…"
-msgstr "Fosgail le…"
+msgid "Browse files, archives and network shares"
+msgstr "Rannsaich faidhlichean, tasglainnean agus roinnean lìonra"
 
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} nì air a thaghadh · {size} ann am faidhlichean"
-msgstr[1] "{count} nì air an taghadh · {size} ann am faidhlichean"
-msgstr[2] "{count} nì air an taghadh · {size} ann am faidhlichean"
-msgstr[3] "{count} nì air an taghadh · {size} ann am faidhlichean"
+msgid "folder;manager;explore;disk;document;archive;"
+msgstr "pasgan;manaidsear;rannsachadh;diosg;sgrìobhainn;tasglann;"
 
-msgid "(empty file)"
-msgstr "(faidhle falamh)"
+# Matched against installed GNOME translation catalogs.
+msgid "New Window"
+msgstr "Uinneag ùr"
 
-msgid "(cannot be shown)"
-msgstr "(chan urrainn a shealltainn)"
+msgid "My Computer"
+msgstr "Mo Choimpiutair"
 
-msgid "Next File"
-msgstr "An ath-fhidhle"
+msgid "Connect to a network share"
+msgstr "Ceangail ri roinn lìonra"
 
-msgid "Previous File"
-msgstr "An fhaidhle roimhe"
-
-msgid "Expand Preview"
-msgstr "Leudaich am ro-shealladh"
-
-msgid "Close Preview"
-msgstr "Dùin am ro-shealladh"
-
-msgid "Select a file to preview"
-msgstr "Tagh faidhle airson ro-shealladh"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
+msgid "Enter your local account password to connect to the network share."
 msgstr ""
-"Àite tùsail: {path}\n"
-"Air a dhiùltadh: {date}"
+"Cuir a-steach facal-faire do chunntas ionadail gus ceangal ris an roinn "
+"lìonra."
 
-msgid "Applications could not be loaded"
-msgstr "Cha deach na tagraidhean a luchdachadh"
+msgid "Disconnect a managed network share"
+msgstr "Dì-cheangail roinn lìonra air a stiùireadh"
 
-msgid "Applications"
-msgstr "Aplacaidean"
+msgid "Disconnect a managed network share."
+msgstr "Dì-cheangail roinn lìonra air a stiùireadh."
 
-msgid "Display Settings"
-msgstr "Roghainnean an t-seallaidh"
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Dearbhaich gus faidhlichean dìonta a riaghladh san taba seo."
 
-msgid "Move to Trash"
-msgstr "Gluais dhan sgudal"
+msgid "Safely unmount a local volume"
+msgstr "Dì-cheangail tomhas-lìonaidh ionadail gu sàbhailte"
 
-msgid "Application unavailable"
-msgstr "Aplacaid nach eil ri fhaighinn"
+msgid "Safely unmount a local volume."
+msgstr "Dì-cheangail tomhas-lìonaidh ionadail gu sàbhailte."
 
-msgid "UFlinux Store is unavailable"
-msgstr "Chan eil UFlinux Store ri fhaighinn"
-
-msgid "Show in UFlinux Store"
-msgstr "Seall ann an UFlinux Store"
-
-msgid "Show in Files"
-msgstr "Seall ann an Faidhlichean"
-
-msgid "This folder is read-only."
-msgstr "Tha am pasgan seo a-mhàin airson leughadh."
-
-msgid "Open Desktop in Files"
-msgstr "Fosgail an Deasg ann an Faidhlichean"
-
-msgid "Change Wallpaper"
-msgstr "Atharraich Pàipear-balla"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Chan urrainn pasgan a leigeil sìos fhèin."
+#~ msgid "Picture previews"
+#~ msgstr "Ro-sheallaidhean dhealbhan"

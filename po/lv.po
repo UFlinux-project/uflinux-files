@@ -13,6 +13,17 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19 ? 0 : n % 10 == 1 && n % 100 != 11 ? 1 : 2);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after vajadzīgs sekunžu skaitlis"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} nav skaitlis"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "nezināma opcija {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -42,13 +53,17 @@ msgstr ""
 "\n"
 "Lietošana:\n"
 "  uflinux-files [PATH|URL ...]          atvērt logu, vienu tabulu uz vietas\n"
-"  uflinux-files --sweep-mounts          notīrīt neaktīvos montāžus un atlikušos failus\n"
-"  uflinux-files --connect-at-login      montēt koplietojumus, kas marķēti kā “savienot pie ieejas”\n"
-"  uflinux-files --desktop-icons         attēlot darbvirsmu, ja to neattēlo neviena shell\n"
+"  uflinux-files --sweep-mounts          notīrīt neaktīvos montāžus un "
+"atlikušos failus\n"
+"  uflinux-files --connect-at-login      montēt koplietojumus, kas marķēti kā "
+"“savienot pie ieejas”\n"
+"  uflinux-files --desktop-icons         attēlot darbvirsmu, ja to neattēlo "
+"neviena shell\n"
 "  uflinux-files --version\n"
 "\n"
 "Parametri --sweep-mounts:\n"
-"  --idle-after SECONDS   arī atvienot koplietojumus, kas vismaz tik ilgi nav izmantoti\n"
+"  --idle-after SECONDS   arī atvienot koplietojumus, kas vismaz tik ilgi nav "
+"izmantoti\n"
 "  --json                 ziņot par veikto kā vienu JSON objektu\n"
 "\n"
 "Parametri --connect-at-login:\n"
@@ -145,6 +160,33 @@ msgstr "Nepārbaudīta autentifikācijas metode."
 msgid "{share} is connected."
 msgstr "{share} ir savienots."
 
+msgid "Applications could not be loaded"
+msgstr "Lietotnes nevarēja ielādēt"
+
+msgid "Application unavailable"
+msgstr "Lietotne nav pieejama"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux veikals nav pieejams"
+
+msgid "Open"
+msgstr "Atvērt"
+
+msgid "Show in UFlinux Store"
+msgstr "Rādīt UFlinux veikalā"
+
+msgid "The file clipboard is not valid text."
+msgstr "Failu starpliktuves dati nav derīgs teksts."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Starpliktuvē norādīta nezināma faila darbība."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Ielīmēt var tikai lokālus failus un pievienotas koplietotnes"
+
+msgid "The file clipboard is too large"
+msgstr "Failu starpliktuves dati ir pārāk lieli"
+
 msgid "Could not read clipboard files."
 msgstr "Neizdevās nolasīt klipbordas failus."
 
@@ -153,6 +195,10 @@ msgstr "Nevar sākt lasītāju."
 
 msgid "Read-only"
 msgstr "Tikai lasāms"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} brīvs no {total}"
 
 msgid "Format…"
 msgstr "Formatēt…"
@@ -184,9 +230,60 @@ msgstr "Atjaunot savienojumu"
 msgid "Forget"
 msgstr "Aizmirst"
 
+msgid "Already up to date"
+msgstr "Jau atjaunināts"
+
+msgid "Replace this folder?"
+msgstr "Aizstāt šo mapi?"
+
+msgid "Replace this file?"
+msgstr "Aizstāt šo failu?"
+
+msgid "Replace it with:"
+msgstr "Aizstāt ar:"
+
+msgid "The one already there:"
+msgstr "Šobrīd esošais:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Attiecināt uz atlikušajām {count} sadursmēm"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Atcelt"
+
+msgid "Skip"
+msgstr "Izlaist"
+
+msgid "_Rename"
+msgstr "_Pārdēvēt"
+
+msgid "_Replace"
+msgstr "_Aizstāt"
+
+msgid "Overwrite if _newer"
+msgstr "Pārrakstīt, ja _jaunāks"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Aizstāt failu mapē tikai tad, ja fails, ko kopējat, ir jaunāks."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Mape ar {items}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "A folder"
+msgstr "Mape"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, mainīts {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "{place} jau ir {kind} ar nosaukumu „{name}“."
 
 msgid "Server type"
 msgstr "Servera tips"
@@ -200,10 +297,6 @@ msgstr "Izmantot drošu savienojumu"
 
 msgid "Remember this password"
 msgstr "Atcerēties šo paroli"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Atcelt"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -222,9 +315,54 @@ msgstr "Notiek savienojums…"
 msgid "The connection worker stopped. Try again."
 msgstr "Savienojuma darbinieks ir apturējies. Mēģiniet vēlreiz."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: nevar sākt montēšanu"
+
+msgid "Templates is disabled"
+msgstr "Veidnes ir atspējotas"
+
+msgid "The template is no longer available"
+msgstr "Veidne vairs nav pieejama"
+
+msgid "No free name for this template"
+msgstr "Šai veidnei nav pieejama brīva nosaukuma"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Format"
 msgstr "Formatēt"
+
+msgid "Archive name"
+msgstr "Arhīva nosaukums"
+
+msgid "Enter a filename."
+msgstr "Ievadiet faila nosaukumu."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Lai izveidotu RAR arhīvus, ir nepieciešams rar komands."
+
+msgid "An item with this name already exists."
+msgstr "Ieraksts ar šādu nosaukumu jau eksistē."
+
+msgid "Compress"
+msgstr "Saspiest"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Creation cancelled."
+msgstr "Izveide atcelta."
+
+msgid "The selected items must share a folder"
+msgstr "Atlasītajiem vienumiem jāatrodas vienā mapē"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "{tool} ir vajadzīgs, lai izveidotu šo arhīvu."
+
+msgid "Show in Files"
+msgstr "Rādīt Datņu lietotnē"
+
+msgid "Move to Trash"
+msgstr "Pārvietot uz miskasti"
 
 msgid "Unmount"
 msgstr "Atmontēt"
@@ -236,11 +374,24 @@ msgstr "Izgrūst"
 msgid "Properties"
 msgstr "Īpašības"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Apjoms"
+
+msgid "DVD Drive"
+msgstr "DVD diskdzinis"
+
+msgid "No readable disc"
+msgstr "Nav nolasāma diska"
+
 msgid "Could not open GNOME Disks."
 msgstr "Neizdevās atvērt GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Disks ir mainīts vai vairs nav pieejams."
+
+msgid "Could not unmount the volume."
+msgstr "Nepieciešams atvienot apjomu."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -251,8 +402,28 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Šo disku nevar izvilkt. Atvienojiet tā apjomus atsevišķi."
 
-msgid "Could not unmount the volume."
-msgstr "Nepieciešams atvienot apjomu."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: atpakošanai vajadzīgs arhīva fails."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: nav mapes, uz kuru atpaket."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "{label} atpakošana tika pārtraukta."
+
+msgid "Moving to trash"
+msgstr "Pārvieto uz miskasti"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: nav ko rakstīt."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: nevar palaist procesu, lai to ierakstītu."
 
 msgid "Open With"
 msgstr "Atvērt ar"
@@ -260,8 +431,128 @@ msgstr "Atvērt ar"
 msgid "No application is registered for this file."
 msgstr "Šim failam nav reģistrēta neviena lietotne."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Atvērt ar {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Nevar atvērt ar {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Mape bez nosaukuma"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: ielīmēšanai vajadzīga mape diskā."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: nav fails diskā."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: nevar kopēt mapi tās pašas iekšienē."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: jau šajā mapē."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: nevar pārvietot mapi tās pašas iekšienē."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: nevar izmantot kā nosaukumu."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: jau atjaunināts."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: nav ielīmēts."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "{items} ielīmēšana uz {place} tika atcelta."
+
+msgid "Operation cancelled"
+msgstr "Darbība atcelta"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Nevarēja pārvietot uz Trash; vienums tika atstāts uz vietas: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Nevar palaist darbnieku šai operācijai."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} apturēts"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} pārvietots uz Trash"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} dzēsts"
+
 msgid "Nothing to paste."
 msgstr "Nav ko ielīmēt."
+
+msgid "Multiple folders"
+msgstr "Vairākas mapes"
+
+msgid "Missing destination directory"
+msgstr "Nav norādīta mērķa mape"
+
+msgid "Missing temporary file"
+msgstr "Trūkst pagaidu faila"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Pārvietotais fails saglabāts {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: avots un mērķis ir viens un tas pats"
+
+msgid "Could not safely back up the existing file"
+msgstr "Neizdevās droši izveidot eksistējošā faila rezerves kopiju"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "fails ar nosaukumu {name} jau eksistē."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: nav fails diskā."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: nav mape diskā."
+
+msgid "Folder name:"
+msgstr "Mapes nosaukums:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Jauna mape"
+
+msgid "New name:"
+msgstr "Jaunais nosaukums:"
+
+msgid "Rename"
+msgstr "Pārsaukt"
+
+msgid "Name for the shortcut:"
+msgstr "Saīsnes nosaukums:"
+
+msgid "Rename Bookmark"
+msgstr "Pārdēvēt grāmatzīmi"
 
 msgid "A name is needed."
 msgstr "Ir nepieciešams nosaukums."
@@ -273,15 +564,67 @@ msgstr[0] "{count} priekšmeti"
 msgstr[1] "{count} priekšmeti"
 msgstr[2] "{count} priekšmeti"
 
+msgid "Applications"
+msgstr "Lietotnes"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} baiti brīvi"
+
+msgid "Move Up"
+msgstr "Pārvietot augšup"
+
+msgid "Move Down"
+msgstr "Pārvietot lejup"
+
 msgid "Reconnect…"
 msgstr "Pārvienot atkal…"
+
+msgid "Do Not Connect at Login"
+msgstr "Neizveidot savienojumu pieteikšanās laikā"
+
+msgid "Connect at Login"
+msgstr "Izveidot savienojumu pieteikšanās laikā"
 
 msgid "File name"
 msgstr "Faila nosaukums"
 
 # Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Atvērt failus"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "Izvēlēties mapi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Saglabāt failus"
+
+msgid "UFlinux Files"
+msgstr "UFlinux faili"
+
+# Matched against installed GNOME translation catalogs.
 msgid "_Cancel"
 msgstr "At_celt"
+
+msgid "_Open"
+msgstr "_Atvērt"
+
+msgid "_Select"
+msgstr "_Izvēlēties"
+
+msgid "_Save"
+msgstr "_Saglabāt"
+
+msgid "Back (Alt+Left)"
+msgstr "Atpakaļ (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Uz priekšu (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Pārslēgt sānu paneli (F9)"
 
 msgid "Folder location"
 msgstr "Mapes atrašanās vieta"
@@ -289,8 +632,57 @@ msgstr "Mapes atrašanās vieta"
 msgid "Search this folder"
 msgstr "Meklēt šajā mapē"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Vecākdirektorijs (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Meklēt (Ctrl+F)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid View"
+msgstr "Režģa skats"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List View"
+msgstr "Saraksta skats"
+
+msgid "Sort by Name"
+msgstr "Kārtot pēc nosaukuma"
+
+msgid "Sort by Size"
+msgstr "Kārtot pēc izmēra"
+
+msgid "Sort by Type"
+msgstr "Kārtot pēc tipa"
+
+msgid "Sort by Date"
+msgstr "Kārtot pēc datuma"
+
+msgid "Automatic Preview"
+msgstr "Automātiska priekšskatīšana"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "Rādīt slēptos failus"
+
+msgid "Refresh"
+msgstr "Atsvaidzināt"
+
 msgid "View and Sort"
 msgstr "Skatīt un sakārtot"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Jauna mape (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Vecākā mapa"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Saglabāt {count} failus pašreizējā mapē"
+msgstr[1] "Saglabāt {count} failu pašreizējā mapē"
+msgstr[2] "Saglabāt {count} failus pašreizējā mapē"
 
 msgid "File _name"
 msgstr "Faila _name"
@@ -313,11 +705,21 @@ msgstr "Izveidot"
 msgid "Could not create the folder"
 msgstr "Neizdevās izveidot mapi"
 
+msgid "Replace existing file?"
+msgstr "Aizstāt esošo failu?"
+
+msgid "A file with this name already exists."
+msgstr "Fails ar šādu nosaukumu jau eksistē."
+
 msgid "Replace"
 msgstr "Aizstāt"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Ievadiet absolūto ceļu vai lokālu faila URI"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "Atvērt mapi"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Izvēlieties lokālu mapi vai pievienotu disku"
@@ -329,8 +731,65 @@ msgstr "Ielādē…"
 msgid "Folder unavailable"
 msgstr "Mape nav pieejama"
 
+msgid "No matching files"
+msgstr "Nav atbilstošu failu"
+
+msgid "No available items"
+msgstr "Nav pieejamu ierakstu"
+
+msgid "No files here"
+msgstr "Šeit nav failu"
+
+msgid "Bookmark This Folder"
+msgstr "Pievienot šo mapi grāmatzīmēm"
+
+msgid "Remove Bookmark"
+msgstr "Izņemt grāmatzīmi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "Izņemt mapē"
+
 msgid "Open in Terminal"
 msgstr "Atvērt terminālī"
+
+msgid "Empty Trash…"
+msgstr "Iztukšot atkritumus…"
+
+msgid "Restore"
+msgstr "Atjaunot"
+
+msgid "Open in New Tab"
+msgstr "Atvērt jaunā cilnē"
+
+msgid "Open in Other Pane"
+msgstr "Atvērt otrajā rūtī"
+
+msgid "Copy to Other Pane"
+msgstr "Kopēt uz otru rūti"
+
+msgid "Move to Other Pane"
+msgstr "Pārvietot uz otru rūti"
+
+msgid "More Actions"
+msgstr "Vairāk darbību"
+
+msgid "(empty file)"
+msgstr "(tukšs fails)"
+
+msgid "(cannot be shown)"
+msgstr "(nevar parādīt)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Izmērs"
+
+msgid "Date modified"
+msgstr "Mainīšanas datums"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Atļaujas"
 
 msgid "No visible items"
 msgstr "Nav redzamu vienumu"
@@ -339,6 +798,31 @@ msgstr "Nav redzamu vienumu"
 msgid "Preview"
 msgstr "Priekšskatījums"
 
+msgid "Next File"
+msgstr "Nākamā datne"
+
+msgid "Previous File"
+msgstr "Iepriekšējā datne"
+
+msgid "Open With…"
+msgstr "Atvērt ar…"
+
+msgid "Expand Preview"
+msgstr "Izvērst priekšskatījumu"
+
+msgid "Close Preview"
+msgstr "Aizvērt priekšskatījumu"
+
+msgid "Select a file to preview"
+msgstr "Izvēlieties datni priekšskatīšanai"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "Izvēlēti {count} elementi · {size} datnēs"
+msgstr[1] "Izvēlēts {count} elements · {size} datnēs"
+msgstr[2] "Izvēlēti {count} elementi · {size} datnēs"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Saturs"
@@ -346,11 +830,25 @@ msgstr "Saturs"
 msgid "Reading…"
 msgstr "Lasīšana…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Oriģinālā atrašanās vieta: {path}\n"
+"Dzēsts: {date}"
+
 msgid "Play preview"
 msgstr "Atpūtas režīma priekšskatījums"
 
 msgid "This media cannot be played here."
 msgstr "Šo mediju šeit nevar atskaņot."
+
+msgid "Size unknown"
+msgstr "Izmērs nav zināms"
+
+msgid "Link Target"
+msgstr "Saites mērķis"
 
 msgid "Copy Location"
 msgstr "Kopēt atrašanās vietu"
@@ -359,15 +857,23 @@ msgstr "Kopēt atrašanās vietu"
 msgid "Open Parent Folder"
 msgstr "Atvērt vecāka mapi"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Atļaujas"
-
 msgid "Nothing could be read"
 msgstr "Nekas netika nolasīts"
 
+msgid "The search answer is not one this program can read."
+msgstr "Programma nevar nolasīt meklēšanas atbildi."
+
 msgid "Search files and apps"
 msgstr "Meklēt failus un lietotnes"
+
+msgid "Folder and Subfolders"
+msgstr "Mape un apakšmapes"
+
+msgid "Home"
+msgstr "Mājas mape"
+
+msgid "Everywhere"
+msgstr "Visur"
 
 msgid "Where to look"
 msgstr "Kur meklēt"
@@ -385,8 +891,31 @@ msgstr "Meklē…"
 msgid "That search is too long to send."
 msgstr "Šī meklēšana ir pārāk gara, lai to nosūtītu."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Indeksē {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Indeksē {what} — {done} no {total} pabeigts"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Rāda {shown} no {total} atbilstībām"
+
 msgid "No matches"
 msgstr "Nav atbilstību"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} priekšmeti"
+msgstr[1] "{count} priekšmeti"
+msgstr[2] "{count} priekšmeti"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Meklēšana nav pieejama: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -453,6 +982,10 @@ msgstr "Pārneses ātrums"
 msgid "Measuring speed…"
 msgstr "Mēra ātrumu…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} no {from} uz {to}"
+
 msgid "100% complete"
 msgstr "100% cpabeigts"
 
@@ -492,6 +1025,31 @@ msgstr "Pārtraukts · {written} rakstīts"
 msgid "{written} so far"
 msgstr "{written} līdz šim"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "aptuveni {count} sekundes"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} priekšmeti"
+msgstr[1] "{count} priekšmeti"
+msgstr[2] "{count} priekšmeti"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "aptuveni {count} stundas"
+msgstr[1] "aptuveni {count} stunda"
+msgstr[2] "aptuveni {count} stundas"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "aptuveni {count} dienas"
+msgstr[1] "aptuveni {count} diena"
+msgstr[2] "aptuveni {count} dienas"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Darbības ar datnēm"
@@ -502,15 +1060,74 @@ msgstr "Pārtraukt visus"
 msgid "Cancel All"
 msgstr "Atcelt visus"
 
+msgid "In progress"
+msgstr "Notiek"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Failu operācijas ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Turpināt visus"
+
 msgid "Show transfer details"
 msgstr "Parādīt pārnesuma detaļas"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Atgriezts {rows} no Trash"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Atgriezts {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Noņemts {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Pārbaudiet {folder}, vai nav neatgūtu failu."
 
 msgid "Undoing stopped"
 msgstr "Atcelšana apturēta"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "aizstāts {name}, vecais saturs ir pazudis."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "aizstāts {name}, un to nevarēja saglabāt."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Nevarēja atjaunot {name} ({error}). Oriģināls saglabāts {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "izvēlēti {count} no {shown} vienumiem"
+msgstr[1] "izvēlēts {count} no {shown} vienumiem"
+msgstr[2] "izvēlēti {count} no {shown} vienumiem"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
 msgstr "Tukša mape"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Nav atbilstību. Tukšot meklēšanu, lai parādītu visus elementus."
+
+msgid "Clear Search"
+msgstr "Notīrīt meklēšanu"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr ""
+"Neizdevās lejupielādēt šo vietu. Nospiediet F5, lai mēģinātu atkārtoti."
+
+msgid "Retry"
+msgstr "Mēģināt vēlreiz"
 
 msgid "Columns"
 msgstr "Kolonnas"
@@ -518,15 +1135,21 @@ msgstr "Kolonnas"
 msgid "Restore Selected"
 msgstr "Atjaunot izvēlēto"
 
-msgid "Empty Trash…"
-msgstr "Iztukšot atkritumus…"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Main Menu"
 msgstr "Galvenā izvēlne"
 
 msgid "Could not start loading this collection."
 msgstr "Neizdevās sākt šīs kolekcijas lejupielādi."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: nevar palaist lasītāju."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: šeit veiktās izmaiņas neparādīsies, līdz šī mape netiks pārlādēta."
 
 msgid "Trash is empty"
 msgstr "Atkritumi ir tukši"
@@ -541,15 +1164,19 @@ msgstr "Vēl nav nekas atzīmēts ar zvaigzni"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} nav pieejams"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr ""
-"Neizdevās lejupielādēt šo vietu. Nospiediet F5, lai mēģinātu atkārtoti."
+msgid "Enter Administrator Mode"
+msgstr "Ieejiet administratora režīmā"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Atjauniet šo elementu no atkritumiem pirms tā atvēršanas."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Pārslēgt sānu paneli (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Nevar atvērt {name}: {error}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Dismiss"
+msgstr "Atmest"
 
 msgid "Show All Tabs"
 msgstr "Parādīt visus tabus"
@@ -578,8 +1205,12 @@ msgstr "Adrese"
 msgid "Filter names in this folder"
 msgstr "Filtrēt nosaukumus šajā mapē"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Nav atbilstību. Tukšot meklēšanu, lai parādītu visus elementus."
+msgid "New Tab"
+msgstr "Jauna cilne"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Split View"
+msgstr "Sadalīts skats"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -593,33 +1224,22 @@ msgstr "Atsaukt"
 msgid "Sidebar"
 msgstr "Sānu josla"
 
-msgid "Automatic Preview"
-msgstr "Automātiska priekšskatīšana"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "Jauna mape"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "Rādīt slēptās datnes"
 
-msgid "Picture previews"
-msgstr "Attēlu priekšskati"
+msgid "Show file extensions"
+msgstr "Rādīt datņu paplašinājumus"
+
+msgid "File previews"
+msgstr "Datņu priekšskatījumi"
 
 msgid "New window"
 msgstr "Jauns logs"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Izmērs"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Tips"
-
-msgid "Date modified"
-msgstr "Mainīšanas datums"
 
 msgid "Reverse order"
 msgstr "Otrādi secībā"
@@ -631,8 +1251,9 @@ msgstr "Skats"
 msgid "Sort By"
 msgstr "Sortēt pēc"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Nevar atvērt tīkla savienojumu: {error}"
 
 msgid "Drive ejected."
 msgstr "Drives izvadīts."
@@ -640,17 +1261,11 @@ msgstr "Drives izvadīts."
 msgid "Drive operation failed."
 msgstr "Drives darbība neizdevās."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Volumes montēts"
 
 msgid "Volume safe to remove"
 msgstr "Volumes droši noņemams"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Atvieno veco koplietojumu, pirms atkārtoti pievieno."
@@ -658,11 +1273,11 @@ msgstr "Atvieno veco koplietojumu, pirms atkārtoti pievieno."
 msgid "Could not save the login preference. Try again shortly."
 msgstr "Neizdevās saglabāt ieejas preferences. Pēc brīža mēģini vēlreiz."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Var izmest tikai lokālos failus un montētos koplietojumus."
+msgid "Could not create link."
+msgstr "Nespēja izveidot saiti."
 
-msgid "Could not read the dropped files."
-msgstr "Neizdevās nolasīt izmestos failus."
+msgid "Restoring from Trash"
+msgstr "Atjauno no Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -671,6 +1286,12 @@ msgstr "Zīmogs noņemts par {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Piezīmēts zīmolam {name}"
+
+msgid "Bookmark renamed"
+msgstr "Grāmatzīme pārdēvēta"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Šīs grāmatzīmes sānu panelī vairs nav"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -685,8 +1306,9 @@ msgstr "Šos elementus nevar atgūt no Atkritumu tvertnes."
 msgid "Delete Permanently"
 msgstr "Permanenti dzēst"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Lai izveidotu RAR arhīvus, ir nepieciešams rar komands."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Nevarēja kopēt failus: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Šī mapē nav pieejama."
@@ -697,15 +1319,174 @@ msgstr "Neizdevās atvērt termināli."
 msgid "Send via Bluetooth…"
 msgstr "Nosūtīt pa Bluetooth…"
 
+msgid "New Document"
+msgstr "Jauns dokuments"
+
 msgid "Parent folders"
 msgstr "Vecākās mapes"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Dismiss"
-msgstr "Atmest"
+msgid "Administrator Mode"
+msgstr "Administratora režīms"
+
+msgid "Exit"
+msgstr "Iziet"
+
+msgid "Exit Administrator Mode"
+msgstr "Iziet no administratora režīma"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Administratora autentifikācija tika atcelta vai neizdevās."
+
+msgid "Absolute path"
+msgstr "Absolūtais ceļš"
+
+msgid "Reload"
+msgstr "Pārlādēt"
+
+msgid "New File"
+msgstr "Jauns fails"
+
+msgid "Copy To…"
+msgstr "Kopēt uz…"
+
+msgid "Move To…"
+msgstr "Pārvietot uz…"
+
+msgid "Save"
+msgstr "Saglabāt"
+
+msgid "Save or cancel the current edit first."
+msgstr "Vispirms saglabājiet vai atceliet pašreizējo rediģēšanu."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Administratora režīms atbalsta tikai lokālās mapes."
+
+msgid "Working…"
+msgstr "Darbojas…"
+
+msgid "Could not complete the operation"
+msgstr "Operāciju neizdevās pabeigt"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Administratora savienojums ir aizvērts. Iziet un mēģiniet vēlreiz."
+
+msgid "Select a file or folder first."
+msgstr "Vispirms izvēlieties failu vai mapi."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Pastāvīgi dzēst {path} un visu tā saturu?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Ievadiet pilnu galamērķa ceļu, ieskaitot jauno nosaukumu."
+
+msgid "Invalid name or path"
+msgstr "Nepareizs nosaukums vai ceļš"
+
+msgid "This folder is read-only."
+msgstr "Šī mape ir tikai lasāma."
+
+msgid "Open Desktop in Files"
+msgstr "Atvērt Darbvirsma Datnēs"
+
+msgid "Change Wallpaper"
+msgstr "Mainīt fona attēlu"
+
+msgid "Display Settings"
+msgstr "Displeja iestatījumi"
+
+msgid "Delete"
+msgstr "Dzēst"
+
+msgid "Copy"
+msgstr "Kopēt"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Var izmest tikai lokālos failus un montētos koplietojumus."
+
+msgid "Could not read the dropped files."
+msgstr "Neizdevās nolasīt izmestos failus."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Mapi nevar ievietot pašā sevī."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Saites mērķis nav pieejams vai ir nekorekts."
+
+msgid "New Shortcut"
+msgstr "Jauns taustiņu saīsinājums"
+
+msgid "File, folder or web address"
+msgstr "Faila, mapes vai tīmekļa adrese"
+
+msgid "Destination folder"
+msgstr "Galamērķa mapē"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Darbstacijas mapē nav pieejama."
+
+msgid "New Shortcut…"
+msgstr "Jauns taustiņu kombinācijas saīsinājums…"
+
+msgid "Paste as Link"
+msgstr "Līmēt kā saiti"
+
+msgid "Open Target Location"
+msgstr "Atvērt mērķa atrašanās vietu"
+
+msgid "Create Symbolic Link"
+msgstr "Izveidot simbolisku saiti"
+
+msgid "Create Desktop Shortcut"
+msgstr "Izveidot darbvirsmas saīsinājumu"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Jauna tabula (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Pāra tabula"
+
+msgid "Tabs and panes"
+msgstr "Cilnes un rūtis"
+
+msgid "Next tab"
+msgstr "Nākamā cilne"
+
+msgid "Previous tab"
+msgstr "Iepriekšējā cilne"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Grid"
+msgstr "Režģis"
+
+# Matched against installed GNOME translation catalogs.
+msgid "List"
+msgstr "Saraksts"
+
+msgid "Restore Closed Tab"
+msgstr "Atjaunot aizvērto cilni"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Pārvietot cilni uz jaunu logu"
+
+msgid "Close Other Tabs"
+msgstr "Aizvērt pārējās cilnes"
+
+msgid "Close Tab"
+msgstr "Aizvērt cilni"
+
+msgid "Icon size"
+msgstr "Ikonu izmērs"
+
+msgid "Zoom out"
+msgstr "Tālināt"
+
+msgid "Zoom in"
+msgstr "Tuvināt"
+
+msgid "Reset zoom"
+msgstr "Atiestatīt mērogu"
 
 msgid "File Manager"
 msgstr "Failu pārvaldnis"
@@ -736,11 +1517,8 @@ msgstr "Atvienot pārvaldītu tīkla koplietojumu"
 msgid "Disconnect a managed network share."
 msgstr "Atvienot pārvaldītu tīkla koplietojumu."
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Autentificēties, lai pārvaldītu aizsargātus failus šajā tabulā."
 
 msgid "Safely unmount a local volume"
 msgstr "Droši demontējiet lokālu telpu"
@@ -748,213 +1526,5 @@ msgstr "Droši demontējiet lokālu telpu"
 msgid "Safely unmount a local volume."
 msgstr "Droši demontējiet lokālu telpu."
 
-
-msgid "Rename"
-msgstr "Pārsaukt"
-
-msgid "Save"
-msgstr "Saglabāt"
-
-msgid "Administrator Mode"
-msgstr "Administratora režīms"
-
-msgid "Exit"
-msgstr "Iziet"
-
-msgid "Exit Administrator Mode"
-msgstr "Iziet no administratora režīma"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "Administratora autentifikācija tika atcelta vai neizdevās."
-
-msgid "Absolute path"
-msgstr "Absolūtais ceļš"
-
-msgid "Parent Folder"
-msgstr "Vecākā mapa"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Apjoms"
-
-msgid "Reload"
-msgstr "Pārlādēt"
-
-msgid "New File"
-msgstr "Jauns fails"
-
-msgid "Copy To…"
-msgstr "Kopēt uz…"
-
-msgid "Move To…"
-msgstr "Pārvietot uz…"
-
-msgid "Save or cancel the current edit first."
-msgstr "Vispirms saglabājiet vai atceliet pašreizējo rediģēšanu."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Administratora režīms atbalsta tikai lokālās mapes."
-
-msgid "Working…"
-msgstr "Darbojas…"
-
-msgid "Could not complete the operation"
-msgstr "Operāciju neizdevās pabeigt"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "Administratora savienojums ir aizvērts. Iziet un mēģiniet vēlreiz."
-
-msgid "Select a file or folder first."
-msgstr "Vispirms izvēlieties failu vai mapi."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "Pastāvīgi dzēst {path} un visu tā saturu?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Ievadiet pilnu galamērķa ceļu, ieskaitot jauno nosaukumu."
-
-msgid "Enter Administrator Mode"
-msgstr "Ieejiet administratora režīmā"
-
-msgid "Invalid name or path"
-msgstr "Nepareizs nosaukums vai ceļš"
-
-msgid "Paired tab"
-msgstr "Pāra tabula"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Autentificēties, lai pārvaldītu aizsargātus failus šajā tabulā."
-
-
-msgid "Link Target"
-msgstr "Saites mērķis"
-
-msgid "Destination folder"
-msgstr "Galamērķa mapē"
-
-msgid "Paste as Link"
-msgstr "Līmēt kā saiti"
-
-msgid "Could not create link."
-msgstr "Nespēja izveidot saiti."
-
-msgid "Create Symbolic Link"
-msgstr "Izveidot simbolisku saiti"
-
-msgid "The Desktop folder is unavailable."
-msgstr "Darbstacijas mapē nav pieejama."
-
-msgid "File, folder or web address"
-msgstr "Faila, mapes vai tīmekļa adrese"
-
-msgid "New Shortcut"
-msgstr "Jauns taustiņu saīsinājums"
-
-msgid "Create Desktop Shortcut"
-msgstr "Izveidot darbvirsmas saīsinājumu"
-
-msgid "Open Target Location"
-msgstr "Atvērt mērķa atrašanās vietu"
-
-msgid "The link target is unavailable or invalid."
-msgstr "Saites mērķis nav pieejams vai ir nekorekts."
-
-msgid "New Shortcut…"
-msgstr "Jauns taustiņu kombinācijas saīsinājums…"
-
-msgid "Show file extensions"
-msgstr "Rādīt datņu paplašinājumus"
-
-msgid "File previews"
-msgstr "Datņu priekšskatījumi"
-
-msgid "Icon size"
-msgstr "Ikonu izmērs"
-
-msgid "Zoom out"
-msgstr "Tālināt"
-
-msgid "Zoom in"
-msgstr "Tuvināt"
-
-msgid "Reset zoom"
-msgstr "Atiestatīt mērogu"
-
-msgid "Open"
-msgstr "Atvērt"
-
-msgid "Open With…"
-msgstr "Atvērt ar…"
-
-msgid "(empty file)"
-msgstr "(tukšs fails)"
-
-msgid "(cannot be shown)"
-msgstr "(nevar parādīt)"
-
-msgid "Next File"
-msgstr "Nākamā datne"
-
-msgid "Previous File"
-msgstr "Iepriekšējā datne"
-
-msgid "Expand Preview"
-msgstr "Izvērst priekšskatījumu"
-
-msgid "Close Preview"
-msgstr "Aizvērt priekšskatījumu"
-
-msgid "Select a file to preview"
-msgstr "Izvēlieties datni priekšskatīšanai"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Oriģinālā atrašanās vieta: {path}\n"
-"Dzēsts: {date}"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "Izvēlēti {count} elementi · {size} datnēs"
-msgstr[1] "Izvēlēts {count} elements · {size} datnēs"
-msgstr[2] "Izvēlēti {count} elementi · {size} datnēs"
-
-msgid "Applications could not be loaded"
-msgstr "Lietotnes nevarēja ielādēt"
-
-msgid "Show in Files"
-msgstr "Rādīt Datņu lietotnē"
-
-msgid "Applications"
-msgstr "Lietotnes"
-
-msgid "Display Settings"
-msgstr "Displeja iestatījumi"
-
-msgid "Move to Trash"
-msgstr "Pārvietot uz miskasti"
-
-msgid "Application unavailable"
-msgstr "Lietotne nav pieejama"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux veikals nav pieejams"
-
-msgid "Show in UFlinux Store"
-msgstr "Rādīt UFlinux veikalā"
-
-msgid "This folder is read-only."
-msgstr "Šī mape ir tikai lasāma."
-
-msgid "Open Desktop in Files"
-msgstr "Atvērt Darbvirsma Datnēs"
-
-msgid "Change Wallpaper"
-msgstr "Mainīt fona attēlu"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Mapi nevar ievietot pašā sevī."
+#~ msgid "Picture previews"
+#~ msgstr "Attēlu priekšskati"

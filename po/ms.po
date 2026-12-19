@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after perlukan bilangan detik"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} bukan nombor"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "pilihan tidak diketahui {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,29 @@ msgstr ""
 "uflinux-files — tatal fail, arkib dan perkongsian rangkaian\n"
 "\n"
 "Penggunaan:\n"
-"  uflinux-files [PATH|URL ...]          buka tetingkap, satu tab bagi setiap lokasi\n"
-"  uflinux-files --sweep-mounts          bersihkan pemasangan mati dan fail sisa\n"
-"  uflinux-files --connect-at-login      pasang perkongsian yang ditandakan sambung semasa log masuk\n"
-"  uflinux-files --desktop-icons         lukis desktop, jika tiada shell yang melukisnya\n"
+"  uflinux-files [PATH|URL ...]          buka tetingkap, satu tab bagi setiap "
+"lokasi\n"
+"  uflinux-files --sweep-mounts          bersihkan pemasangan mati dan fail "
+"sisa\n"
+"  uflinux-files --connect-at-login      pasang perkongsian yang ditandakan "
+"sambung semasa log masuk\n"
+"  uflinux-files --desktop-icons         lukis desktop, jika tiada shell yang "
+"melukisnya\n"
 "  uflinux-files --version\n"
 "\n"
 "Pilihan untuk --sweep-mounts:\n"
-"  --idle-after SECONDS   juga pisahkan perkongsian yang tidak digunakan sekurang-kurangnya untuk tempoh ini\n"
-"  --json                 laporkan apa yang telah dilakukan sebagai satu objek JSON\n"
+"  --idle-after SECONDS   juga pisahkan perkongsian yang tidak digunakan "
+"sekurang-kurangnya untuk tempoh ini\n"
+"  --json                 laporkan apa yang telah dilakukan sebagai satu "
+"objek JSON\n"
 "\n"
 "Pilihan untuk --connect-at-login:\n"
-"  --json                 laporkan apa yang telah dicuba sebagai satu objek JSON\n"
+"  --json                 laporkan apa yang telah dicuba sebagai satu objek "
+"JSON\n"
 "\n"
 "Pilihan lain:\n"
-"  --new-window           buka tetingkap baharu dan bukannya fokuskan tetingkap yang sudah terbuka\n"
+"  --new-window           buka tetingkap baharu dan bukannya fokuskan "
+"tetingkap yang sudah terbuka\n"
 "  -h, --help             paparkan teks ini\n"
 "  --version              cetak versi\n"
 
@@ -145,6 +164,33 @@ msgstr "Kaedah pengesahan tidak disokong."
 msgid "{share} is connected."
 msgstr "{share} sedang disambungkan."
 
+msgid "Applications could not be loaded"
+msgstr "Aplikasi tidak dapat dimuatkan"
+
+msgid "Application unavailable"
+msgstr "Aplikasi tidak tersedia"
+
+msgid "UFlinux Store is unavailable"
+msgstr "Kedai UFlinux tidak tersedia"
+
+msgid "Open"
+msgstr "Buka"
+
+msgid "Show in UFlinux Store"
+msgstr "Tunjuk dalam Kedai UFlinux"
+
+msgid "The file clipboard is not valid text."
+msgstr "Kandungan papan keratan fail bukan teks yang sah."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "Papan keratan mengandungi operasi fail yang tidak diketahui."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Hanya fail setempat dan perkongsian yang dilekapkan boleh ditampal"
+
+msgid "The file clipboard is too large"
+msgstr "Kandungan papan keratan fail terlalu besar"
+
 msgid "Could not read clipboard files."
 msgstr "Tidak dapat membaca fail papan keratan."
 
@@ -153,6 +199,10 @@ msgstr "Tidak dapat memulakan pembaca."
 
 msgid "Read-only"
 msgstr "Baca-sahaja"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} kosong daripada {total}"
 
 msgid "Format…"
 msgstr "Format…"
@@ -184,10 +234,61 @@ msgstr "Sambung semula"
 msgid "Forget"
 msgstr "Lupakan"
 
+msgid "Already up to date"
+msgstr "Sudah terkini"
+
+msgid "Replace this folder?"
+msgstr "Gantikan folder ini?"
+
+msgid "Replace this file?"
+msgstr "Gantikan fail ini?"
+
+msgid "Replace it with:"
+msgstr "Ganti dengan:"
+
+msgid "The one already there:"
+msgstr "Yang sudah ada:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Guna pada {count} pertembungan yang tinggal"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Skip"
+msgstr "Langkau"
+
+msgid "_Rename"
+msgstr "_Namakan Semula"
+
+# Matched against installed GNOME translation catalogs.
+msgid "_Replace"
+msgstr "_Gantikan"
+
+msgid "Overwrite if _newer"
+msgstr "Tulis ganti jika lebih _baharu"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
 "Gantikan fail dalam folder hanya jika fail yang anda salin lebih baharu."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "Folder dengan {items}"
+
+msgid "A folder"
+msgstr "Folder"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, diubah suai {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "Suatu {kind} bernama “{name}” sudah ada dalam {place}."
 
 msgid "Server type"
 msgstr "Jenis pelayan"
@@ -200,10 +301,6 @@ msgstr "Gunakan sambungan selamat"
 
 msgid "Remember this password"
 msgstr "Ingat kata laluan ini"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Batal"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -223,8 +320,53 @@ msgstr "Menyambung…"
 msgid "The connection worker stopped. Try again."
 msgstr "Pekerja sambungan telah berhenti. Cuba lagi."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: tidak dapat memulakan lekatan"
+
+msgid "Templates is disabled"
+msgstr "Templat dilumpuhkan"
+
+msgid "The template is no longer available"
+msgstr "Templat tidak lagi tersedia"
+
+msgid "No free name for this template"
+msgstr "Tiada nama yang tersedia untuk templat ini"
+
 msgid "Format"
 msgstr "Format"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Archive name"
+msgstr "Nama arkib"
+
+msgid "Enter a filename."
+msgstr "Masukkan nama fail."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Arahan rar diperlukan untuk mencipta arkib RAR."
+
+msgid "An item with this name already exists."
+msgstr "Butir dengan nama ini sudah wujud."
+
+msgid "Compress"
+msgstr "Mampat"
+
+msgid "Creation cancelled."
+msgstr "Penciptaan dibatalkan."
+
+msgid "The selected items must share a folder"
+msgstr "Item yang dipilih mesti berada dalam folder yang sama"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "{tool} diperlukan untuk mencipta arkib ini."
+
+msgid "Show in Files"
+msgstr "Tunjuk dalam Fail"
+
+msgid "Move to Trash"
+msgstr "Alih ke Tong Sampah"
 
 msgid "Unmount"
 msgstr "Tanggal"
@@ -235,11 +377,24 @@ msgstr "Lenting"
 msgid "Properties"
 msgstr "Sifat"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Isipadu"
+
+msgid "DVD Drive"
+msgstr "Pemacu DVD"
+
+msgid "No readable disc"
+msgstr "Tiada cakera yang boleh dibaca"
+
 msgid "Could not open GNOME Disks."
 msgstr "Tidak dapat membuka GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Pemacu telah berubah atau tidak lagi tersedia."
+
+msgid "Could not unmount the volume."
+msgstr "Tidak dapat melupuskan muat isipadu."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -252,8 +407,28 @@ msgstr ""
 "Pemacu ini tidak boleh dikeluarkan. Lupuskan muat isipadunya secara "
 "berasingan."
 
-msgid "Could not unmount the volume."
-msgstr "Tidak dapat melupuskan muat isipadu."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: ekstrak memerlukan fail arkib."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: tiada folder untuk diekstrak."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "Mengekstrak {label} dihentikan."
+
+msgid "Moving to trash"
+msgstr "Memindahkan ke tong sampah"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: tiada apa untuk ditulis."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: tidak dapat memulakan pekerja untuk menulisnya."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open With"
@@ -262,8 +437,131 @@ msgstr "Buka Dengan"
 msgid "No application is registered for this file."
 msgstr "Tiada aplikasi didaftarkan untuk fail ini."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Buka dengan {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Tidak dapat membuka dengan {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Folder tanpa tajuk"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: tampal memerlukan folder pada cakera."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: bukan fail pada cakera."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: tidak dapat menyalin folder ke dalam dirinya sendiri."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: sudah ada dalam folder ini."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: tidak dapat memindahkan folder ke dalam dirinya sendiri."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: tidak dapat digunakan sebagai nama."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: sudah pun terkini."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: tidak ditampal."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Tampal {items} ke {place} dibatalkan."
+
+msgid "Operation cancelled"
+msgstr "Operasi dibatalkan"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr ""
+"Tidak dapat memindahkan ke Trash; item ditinggalkan di tempat asal: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "Tidak dapat memulakan pekerja untuk operasi ini."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} dihentikan"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} dipindahkan ke Trash"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} dipadamkan"
+
 msgid "Nothing to paste."
 msgstr "Tiada apa-apa untuk ditampal."
+
+msgid "Multiple folders"
+msgstr "Berbilang folder"
+
+msgid "Missing destination directory"
+msgstr "Folder destinasi tiada"
+
+msgid "Missing temporary file"
+msgstr "Fail sementara tiada"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Fail yang dipindahkan disimpan dalam {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: sumber dan destinasi sama"
+
+msgid "Could not safely back up the existing file"
+msgstr "Tidak dapat membuat sandaran selamat fail sedia ada"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "satu fail bernama {name} sudah wujud."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: bukan fail pada cakera."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: bukan folder pada cakera."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Folder name:"
+msgstr "Nama folder:"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New Folder"
+msgstr "Folder Baharu"
+
+# Matched against installed GNOME translation catalogs.
+msgid "New name:"
+msgstr "Nama baharu:"
+
+msgid "Rename"
+msgstr "Namakan Semula"
+
+msgid "Name for the shortcut:"
+msgstr "Nama untuk pintasan:"
+
+msgid "Rename Bookmark"
+msgstr "Ubah Nama Penanda"
 
 msgid "A name is needed."
 msgstr "Nama diperlukan."
@@ -273,15 +571,67 @@ msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "item {count}"
 
+msgid "Applications"
+msgstr "Aplikasi"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} bait kosong"
+
+msgid "Move Up"
+msgstr "Alih ke Atas"
+
+msgid "Move Down"
+msgstr "Alih ke Bawah"
+
 msgid "Reconnect…"
 msgstr "Sambung semula…"
+
+msgid "Do Not Connect at Login"
+msgstr "Jangan Sambung Semasa Log Masuk"
+
+msgid "Connect at Login"
+msgstr "Sambung Semasa Log Masuk"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File name"
 msgstr "Nama fail"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Buka Fail"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Select Folder"
+msgstr "Pilih Folder"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Simpan Fail"
+
+msgid "UFlinux Files"
+msgstr "Fail UFlinux"
+
 msgid "_Cancel"
 msgstr "_Batal"
+
+msgid "_Open"
+msgstr "_Buka"
+
+msgid "_Select"
+msgstr "_Pilih"
+
+msgid "_Save"
+msgstr "_Simpan"
+
+msgid "Back (Alt+Left)"
+msgstr "Undur (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Maju (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Tukar Sisi Bar (F9)"
 
 msgid "Folder location"
 msgstr "Lokasi folder"
@@ -289,8 +639,53 @@ msgstr "Lokasi folder"
 msgid "Search this folder"
 msgstr "Cari dalam folder ini"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Folder Induk (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Cari (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Paparan Grid"
+
+msgid "List View"
+msgstr "Paparan Senarai"
+
+msgid "Sort by Name"
+msgstr "Isih mengikut Nama"
+
+msgid "Sort by Size"
+msgstr "Isih mengikut Saiz"
+
+msgid "Sort by Type"
+msgstr "Isih mengikut Jenis"
+
+msgid "Sort by Date"
+msgstr "Isih mengikut Tarikh"
+
+msgid "Automatic Preview"
+msgstr "Pratonton Automatik"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Show Hidden Files"
+msgstr "Papar Fail Tersembunyi"
+
+msgid "Refresh"
+msgstr "Muat Semula"
+
 msgid "View and Sort"
 msgstr "Lihat dan Susun"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Folder Baharu (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Folder induk"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Simpan {count} fail dalam folder semasa"
 
 msgid "File _name"
 msgstr "Nama fail _name"
@@ -315,12 +710,22 @@ msgstr "Cipta"
 msgid "Could not create the folder"
 msgstr "Tidak dapat mencipta folder"
 
+msgid "Replace existing file?"
+msgstr "Gantikan fail sedia ada?"
+
+msgid "A file with this name already exists."
+msgstr "Fail dengan nama ini sudah wujud."
+
 # Matched against installed GNOME translation catalogs.
 msgid "Replace"
 msgstr "Ganti"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Masukkan laluan mutlak atau URI fail setempat"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Open Folder"
+msgstr "Buka Folder"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Pilih folder setempat atau pemacu yang disambungkan"
@@ -332,8 +737,65 @@ msgstr "Memuatkan…"
 msgid "Folder unavailable"
 msgstr "Folder tidak tersedia"
 
+msgid "No matching files"
+msgstr "Tiada fail yang sepadan"
+
+msgid "No available items"
+msgstr "Tiada butir tersedia"
+
+msgid "No files here"
+msgstr "Tiada fail di sini"
+
+msgid "Bookmark This Folder"
+msgstr "Tambah Folder Ini ke Penanda"
+
+msgid "Remove Bookmark"
+msgstr "Buang Tandabuku"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Extract to Folder"
+msgstr "Ekstrak ke Folder"
+
 msgid "Open in Terminal"
 msgstr "Buka dalam Terminal"
+
+msgid "Empty Trash…"
+msgstr "Kosongkan Sampah…"
+
+msgid "Restore"
+msgstr "Pulihkan"
+
+msgid "Open in New Tab"
+msgstr "Buka dalam Tab Baharu"
+
+msgid "Open in Other Pane"
+msgstr "Buka dalam Panel Lain"
+
+msgid "Copy to Other Pane"
+msgstr "Salin ke Panel Lain"
+
+msgid "Move to Other Pane"
+msgstr "Alih ke Panel Lain"
+
+msgid "More Actions"
+msgstr "Lagi Tindakan"
+
+msgid "(empty file)"
+msgstr "(fail kosong)"
+
+msgid "(cannot be shown)"
+msgstr "(tidak boleh dipaparkan)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Saiz"
+
+msgid "Date modified"
+msgstr "Tarikh diubah suai"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Permissions"
+msgstr "Keizinan"
 
 msgid "No visible items"
 msgstr "Tiada item yang kelihatan"
@@ -342,6 +804,29 @@ msgstr "Tiada item yang kelihatan"
 msgid "Preview"
 msgstr "Pratonton"
 
+msgid "Next File"
+msgstr "Fail Seterusnya"
+
+msgid "Previous File"
+msgstr "Fail Sebelumnya"
+
+msgid "Open With…"
+msgstr "Buka Dengan…"
+
+msgid "Expand Preview"
+msgstr "Kembangkan Pratonton"
+
+msgid "Close Preview"
+msgstr "Tutup Pratonton"
+
+msgid "Select a file to preview"
+msgstr "Pilih fail untuk pratonton"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} item dipilih · {size} dalam fail"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Contents"
 msgstr "Kandungan"
@@ -349,11 +834,25 @@ msgstr "Kandungan"
 msgid "Reading…"
 msgstr "Sedang membaca…"
 
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Lokasi asal: {path}\n"
+"Dipadam: {date}"
+
 msgid "Play preview"
 msgstr "Main pratonton"
 
 msgid "This media cannot be played here."
 msgstr "Media ini tidak boleh dimainkan di sini."
+
+msgid "Size unknown"
+msgstr "Saiz tidak diketahui"
+
+msgid "Link Target"
+msgstr "Pautan Sasaran"
 
 msgid "Copy Location"
 msgstr "Salin Lokasi"
@@ -361,15 +860,23 @@ msgstr "Salin Lokasi"
 msgid "Open Parent Folder"
 msgstr "Buka Folder Induk"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Permissions"
-msgstr "Keizinan"
-
 msgid "Nothing could be read"
 msgstr "Tiada apa yang dapat dibaca"
 
+msgid "The search answer is not one this program can read."
+msgstr "Program ini tidak dapat membaca jawapan carian."
+
 msgid "Search files and apps"
 msgstr "Cari fail dan aplikasi"
+
+msgid "Folder and Subfolders"
+msgstr "Folder dan Subfolder"
+
+msgid "Home"
+msgstr "Folder Rumah"
+
+msgid "Everywhere"
+msgstr "Di mana-mana"
 
 msgid "Where to look"
 msgstr "Tempat untuk dicari"
@@ -387,8 +894,29 @@ msgstr "Menggelintar…"
 msgid "That search is too long to send."
 msgstr "Carian itu terlalu panjang untuk dihantar."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Mengindeks {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Mengindeks {what} — {done} daripada {total} selesai"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Memaparkan {shown} daripada {total} padanan"
+
 msgid "No matches"
 msgstr "Tiada padanan"
+
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "item {count}"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Carian tidak tersedia: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
@@ -458,6 +986,10 @@ msgstr "Kelajuan pemindahan"
 msgid "Measuring speed…"
 msgstr "Mengukur kelajuan…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} dari {from} ke {to}"
+
 msgid "100% complete"
 msgstr "100% cselesai"
 
@@ -496,6 +1028,25 @@ msgstr "Dihentikan · {written} ditulis"
 msgid "{written} so far"
 msgstr "{written} setakat ini"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "lebih kurang {count} saat"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "item {count}"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "lebih kurang {count} jam"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "lebih kurang {count} hari"
+
 # Matched against installed GNOME translation catalogs.
 msgid "File Operations"
 msgstr "Operasi Fail"
@@ -506,14 +1057,70 @@ msgstr "Hentikan Semua"
 msgid "Cancel All"
 msgstr "Batal Semua"
 
+msgid "In progress"
+msgstr "Sedang berjalan"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Operasi fail ({count}) · {status}"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume All"
+msgstr "Sambung Semula Semua"
+
 msgid "Show transfer details"
 msgstr "Paparkan butiran pemindahan"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "{rows} dikembalikan daripada Trash"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "{rows} dikembalikan"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "{rows} dibuang"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Periksa {folder} untuk fail yang tidak dipulihkan."
 
 msgid "Undoing stopped"
 msgstr "Pembatalan dihentikan"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "menggantikan {name}, kandungan lamanya hilang."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "menggantikan {name}, dan tidak dapat mengekalkannya."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr "Tidak dapat memulihkan {name} ({error}). Asal disimpan di {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} daripada {shown} item dipilih"
+
 msgid "Empty folder"
 msgstr "Folder kosong"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "Tiada padanan. Kosongkan carian untuk memaparkan semua item."
+
+msgid "Clear Search"
+msgstr "Kosongkan carian"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Tidak dapat memuat naik lokasi ini. Tekan F5 untuk mencuba semula."
+
+msgid "Retry"
+msgstr "Cuba semula"
 
 msgid "Columns"
 msgstr "Lajur"
@@ -521,14 +1128,21 @@ msgstr "Lajur"
 msgid "Restore Selected"
 msgstr "Pulihkan Pilihan"
 
-msgid "Empty Trash…"
-msgstr "Kosongkan Sampah…"
-
 msgid "Main Menu"
 msgstr "Menu Utama"
 
 msgid "Could not start loading this collection."
 msgstr "Tidak dapat memulakan muat naik koleksi ini."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: tidak dapat memulakan pembaca."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: perubahan di sini tidak akan dipaparkan sehingga folder ini dimuat "
+"semula."
 
 msgid "Trash is empty"
 msgstr "Sampah kosong"
@@ -543,14 +1157,18 @@ msgstr "Tiada yang ditandakan bintang setakat ini"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} tidak tersedia"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Tidak dapat memuat naik lokasi ini. Tekan F5 untuk mencuba semula."
+msgid "Enter Administrator Mode"
+msgstr "Masuk ke Mod Pentadbir"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Pulihkan item ini daripada Sampah sebelum membukanya."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Tukar Sisi Bar (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Tidak dapat membuka {name}: {error}"
+
+msgid "Dismiss"
+msgstr "Tutup"
 
 msgid "Show All Tabs"
 msgstr "Paparkan Semua Tab"
@@ -579,8 +1197,11 @@ msgstr "Alamat"
 msgid "Filter names in this folder"
 msgstr "Tapis nama dalam folder ini"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "Tiada padanan. Kosongkan carian untuk memaparkan semua item."
+msgid "New Tab"
+msgstr "Tab Baharu"
+
+msgid "Split View"
+msgstr "Paparan Bahagi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -592,33 +1213,22 @@ msgstr "Buat Asal"
 msgid "Sidebar"
 msgstr "Sisi Bar"
 
-msgid "Automatic Preview"
-msgstr "Pratonton Automatik"
-
-# Matched against installed GNOME translation catalogs.
-msgid "New Folder"
-msgstr "Folder Baharu"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Show hidden files"
 msgstr "Tunjuk fail tersembunyi"
 
-msgid "Picture previews"
-msgstr "Pratonton gambar"
+msgid "Show file extensions"
+msgstr "Tunjukkan sambungan fail"
+
+msgid "File previews"
+msgstr "Pratonton fail"
 
 msgid "New window"
 msgstr "Tetingkap Baharu"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Saiz"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Jenis"
-
-msgid "Date modified"
-msgstr "Tarikh diubah suai"
 
 msgid "Reverse order"
 msgstr "Urutan terbalik"
@@ -629,8 +1239,9 @@ msgstr "Lihat"
 msgid "Sort By"
 msgstr "Susun Mengikut"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Tidak dapat membuka sambungan rangkaian: {error}"
 
 msgid "Drive ejected."
 msgstr "Pemacu dikeluarkan."
@@ -638,17 +1249,11 @@ msgstr "Pemacu dikeluarkan."
 msgid "Drive operation failed."
 msgstr "Operasi pemacu gagal."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Volume dipasang"
 
 msgid "Volume safe to remove"
 msgstr "Volume selamat untuk dikeluarkan"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Putuskan sambungan perkongsian lapuk sebelum menyambung semula."
@@ -656,11 +1261,11 @@ msgstr "Putuskan sambungan perkongsian lapuk sebelum menyambung semula."
 msgid "Could not save the login preference. Try again shortly."
 msgstr "Tidak dapat menyimpan keutamaan log masuk. Cuba lagi tidak lama lagi."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "Hanya fail tempatan dan perkongsian yang dipasang boleh dibuang."
+msgid "Could not create link."
+msgstr "Tidak dapat mencipta pautan."
 
-msgid "Could not read the dropped files."
-msgstr "Tidak dapat membaca fail yang dibuang."
+msgid "Restoring from Trash"
+msgstr "Memulihkan daripada Trash"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -669,6 +1274,12 @@ msgstr "Penanda buku telah dialih keluar untuk {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Telah ditandakan sebagai buku untuk {name}"
+
+msgid "Bookmark renamed"
+msgstr "Tandabuku ditukar nama"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "Penanda itu tidak ada di bar sisi lagi"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -681,8 +1292,9 @@ msgstr "Item-item ini tidak boleh dipulihkan daripada Sampah."
 msgid "Delete Permanently"
 msgstr "Padam Secara Kekal"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Arahan rar diperlukan untuk mencipta arkib RAR."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Tidak dapat menyalin fail: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Folder ini tidak tersedia."
@@ -693,14 +1305,172 @@ msgstr "Tidak dapat membuka Terminal."
 msgid "Send via Bluetooth…"
 msgstr "Hantar melalui Bluetooth…"
 
+msgid "New Document"
+msgstr "Dokumen Baharu"
+
 msgid "Parent folders"
 msgstr "Folder induk"
 
-msgid "Dismiss"
-msgstr "Tutup"
+msgid "Administrator Mode"
+msgstr "Mod Pentadbir"
+
+msgid "Exit"
+msgstr "Keluar"
+
+msgid "Exit Administrator Mode"
+msgstr "Keluar daripada Mod Pentadbir"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "Pengesahan pentadbir telah dibatalkan atau gagal."
+
+msgid "Absolute path"
+msgstr "Laluan mutlak"
+
+msgid "Reload"
+msgstr "Muat Semula"
+
+msgid "New File"
+msgstr "Fail Baharu"
+
+msgid "Copy To…"
+msgstr "Salin Ke…"
+
+msgid "Move To…"
+msgstr "Pindahkan Ke…"
+
+msgid "Save"
+msgstr "Simpan"
+
+msgid "Save or cancel the current edit first."
+msgstr "Simpan atau batalkan suntingan semasa terlebih dahulu."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Mod Pentadbir hanya menyokong folder tempatan."
+
+msgid "Working…"
+msgstr "Sedang Berjalan…"
+
+msgid "Could not complete the operation"
+msgstr "Tidak dapat melengkapkan operasi"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "Sambungan Pentadbir ditutup. Keluar dan cuba lagi."
+
+msgid "Select a file or folder first."
+msgstr "Pilih fail atau folder terlebih dahulu."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Padam {path} dan semua kandungannya secara kekal?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Masukkan laluan destinasi penuh, termasuk nama baharu."
+
+msgid "Invalid name or path"
+msgstr "Nama atau laluan tidak sah"
+
+msgid "This folder is read-only."
+msgstr "Folder ini hanya boleh dibaca."
+
+msgid "Open Desktop in Files"
+msgstr "Buka Atas Meja dalam Fail"
+
+msgid "Change Wallpaper"
+msgstr "Tukar Tapak Meja"
+
+msgid "Display Settings"
+msgstr "Tetapan Paparan"
+
+msgid "Delete"
+msgstr "Padam"
+
+msgid "Copy"
+msgstr "Salin"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "Hanya fail tempatan dan perkongsian yang dipasang boleh dibuang."
+
+msgid "Could not read the dropped files."
+msgstr "Tidak dapat membaca fail yang dibuang."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "Folder tidak boleh dijatuhkan ke dalam dirinya sendiri."
+
+msgid "The link target is unavailable or invalid."
+msgstr "Sasaran pautan tidak tersedia atau tidak sah."
+
+msgid "New Shortcut"
+msgstr "Pintasan Baharu"
+
+msgid "File, folder or web address"
+msgstr "Fail, folder atau alamat web"
+
+msgid "Destination folder"
+msgstr "L folder destinasi"
+
+msgid "The Desktop folder is unavailable."
+msgstr "L folder Desktop tidak tersedia."
+
+msgid "New Shortcut…"
+msgstr "Pintasan Baharu…"
+
+msgid "Paste as Link"
+msgstr "Tampal sebagai Pautan"
+
+msgid "Open Target Location"
+msgstr "Buka Lokasi Sasaran"
+
+msgid "Create Symbolic Link"
+msgstr "Cipta Pautan Simbolik"
+
+msgid "Create Desktop Shortcut"
+msgstr "Cipta Pintasan Desktop"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Tab Baharu (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Tab berpasangan"
+
+msgid "Tabs and panes"
+msgstr "Tab dan panel"
+
+msgid "Next tab"
+msgstr "Tab seterusnya"
+
+msgid "Previous tab"
+msgstr "Tab sebelumnya"
+
+msgid "Grid"
+msgstr "Kisi"
+
+msgid "List"
+msgstr "Senarai"
+
+msgid "Restore Closed Tab"
+msgstr "Pulihkan Tab Ditutup"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Move Tab to New Window"
+msgstr "Alih Tab ke Tetingkap Baru"
+
+msgid "Close Other Tabs"
+msgstr "Tutup Tab Lain"
+
+msgid "Close Tab"
+msgstr "Tutup Tab"
+
+msgid "Icon size"
+msgstr "Saiz ikon"
+
+msgid "Zoom out"
+msgstr "Zum keluar"
+
+msgid "Zoom in"
+msgstr "Zum masuk"
+
+msgid "Reset zoom"
+msgstr "Tetapkan semula zum"
 
 msgid "File Manager"
 msgstr "Pengurus Fail"
@@ -732,11 +1502,8 @@ msgstr "Putuskan sambungan perkongsian rangkaian terurus"
 msgid "Disconnect a managed network share."
 msgstr "Putuskan sambungan perkongsian rangkaian terurus."
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+msgid "Authenticate to manage protected files in this tab."
+msgstr "Sahkan diri untuk mengurus fail dilindungi dalam tab ini."
 
 msgid "Safely unmount a local volume"
 msgstr "Lepaskan muat volum tempatan dengan selamat"
@@ -744,212 +1511,5 @@ msgstr "Lepaskan muat volum tempatan dengan selamat"
 msgid "Safely unmount a local volume."
 msgstr "Lepaskan muat volum tempatan dengan selamat."
 
-
-msgid "Rename"
-msgstr "Namakan Semula"
-
-msgid "Save"
-msgstr "Simpan"
-
-msgid "Enter Administrator Mode"
-msgstr "Masuk ke Mod Pentadbir"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Isipadu"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "Sahkan diri untuk mengurus fail dilindungi dalam tab ini."
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "Pengesahan pentadbir telah dibatalkan atau gagal."
-
-msgid "Absolute path"
-msgstr "Laluan mutlak"
-
-msgid "Parent Folder"
-msgstr "Folder induk"
-
-msgid "Administrator Mode"
-msgstr "Mod Pentadbir"
-
-msgid "Exit"
-msgstr "Keluar"
-
-msgid "Exit Administrator Mode"
-msgstr "Keluar daripada Mod Pentadbir"
-
-msgid "Select a file or folder first."
-msgstr "Pilih fail atau folder terlebih dahulu."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "Padam {path} dan semua kandungannya secara kekal?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Masukkan laluan destinasi penuh, termasuk nama baharu."
-
-msgid "Invalid name or path"
-msgstr "Nama atau laluan tidak sah"
-
-msgid "Paired tab"
-msgstr "Tab berpasangan"
-
-
-msgid "Reload"
-msgstr "Muat Semula"
-
-msgid "New File"
-msgstr "Fail Baharu"
-
-msgid "Copy To…"
-msgstr "Salin Ke…"
-
-msgid "Move To…"
-msgstr "Pindahkan Ke…"
-
-msgid "Save or cancel the current edit first."
-msgstr "Simpan atau batalkan suntingan semasa terlebih dahulu."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Mod Pentadbir hanya menyokong folder tempatan."
-
-msgid "Working…"
-msgstr "Sedang Berjalan…"
-
-msgid "Could not complete the operation"
-msgstr "Tidak dapat melengkapkan operasi"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "Sambungan Pentadbir ditutup. Keluar dan cuba lagi."
-
-
-msgid "Destination folder"
-msgstr "L folder destinasi"
-
-msgid "New Shortcut"
-msgstr "Pintasan Baharu"
-
-msgid "Link Target"
-msgstr "Pautan Sasaran"
-
-msgid "New Shortcut…"
-msgstr "Pintasan Baharu…"
-
-msgid "File, folder or web address"
-msgstr "Fail, folder atau alamat web"
-
-msgid "The Desktop folder is unavailable."
-msgstr "L folder Desktop tidak tersedia."
-
-msgid "Paste as Link"
-msgstr "Tampal sebagai Pautan"
-
-msgid "Open Target Location"
-msgstr "Buka Lokasi Sasaran"
-
-msgid "Could not create link."
-msgstr "Tidak dapat mencipta pautan."
-
-msgid "Create Desktop Shortcut"
-msgstr "Cipta Pintasan Desktop"
-
-msgid "Create Symbolic Link"
-msgstr "Cipta Pautan Simbolik"
-
-msgid "The link target is unavailable or invalid."
-msgstr "Sasaran pautan tidak tersedia atau tidak sah."
-
-msgid "Show file extensions"
-msgstr "Tunjukkan sambungan fail"
-
-msgid "File previews"
-msgstr "Pratonton fail"
-
-msgid "Icon size"
-msgstr "Saiz ikon"
-
-msgid "Zoom out"
-msgstr "Zum keluar"
-
-msgid "Zoom in"
-msgstr "Zum masuk"
-
-msgid "Reset zoom"
-msgstr "Tetapkan semula zum"
-
-msgid "Open"
-msgstr "Buka"
-
-msgid "Open With…"
-msgstr "Buka Dengan…"
-
-msgid "(empty file)"
-msgstr "(fail kosong)"
-
-msgid "(cannot be shown)"
-msgstr "(tidak boleh dipaparkan)"
-
-msgid "Next File"
-msgstr "Fail Seterusnya"
-
-msgid "Previous File"
-msgstr "Fail Sebelumnya"
-
-msgid "Expand Preview"
-msgstr "Kembangkan Pratonton"
-
-msgid "Close Preview"
-msgstr "Tutup Pratonton"
-
-msgid "Select a file to preview"
-msgstr "Pilih fail untuk pratonton"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} item dipilih · {size} dalam fail"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Lokasi asal: {path}\n"
-"Dipadam: {date}"
-
-msgid "Applications could not be loaded"
-msgstr "Aplikasi tidak dapat dimuatkan"
-
-msgid "Applications"
-msgstr "Aplikasi"
-
-msgid "Display Settings"
-msgstr "Tetapan Paparan"
-
-msgid "Move to Trash"
-msgstr "Alih ke Tong Sampah"
-
-msgid "Application unavailable"
-msgstr "Aplikasi tidak tersedia"
-
-msgid "UFlinux Store is unavailable"
-msgstr "Kedai UFlinux tidak tersedia"
-
-msgid "Show in UFlinux Store"
-msgstr "Tunjuk dalam Kedai UFlinux"
-
-msgid "Show in Files"
-msgstr "Tunjuk dalam Fail"
-
-msgid "This folder is read-only."
-msgstr "Folder ini hanya boleh dibaca."
-
-msgid "Open Desktop in Files"
-msgstr "Buka Atas Meja dalam Fail"
-
-msgid "Change Wallpaper"
-msgstr "Tukar Tapak Meja"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "Folder tidak boleh dijatuhkan ke dalam dirinya sendiri."
+#~ msgid "Picture previews"
+#~ msgstr "Pratonton gambar"

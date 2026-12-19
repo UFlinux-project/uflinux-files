@@ -56,7 +56,8 @@ const APPS: &str = "application/x-desktop";
 /// The daemon said it had to drop hits from the end of the page.
 const TRUNCATED_PAGE: &str = ufm_search::Truncated::Page.as_str();
 /// A reply that arrived but is not a page of results.
-const UNFORMATTED: &str = "The search answer is not one this program can read.";
+const UNFORMATTED: &str =
+    super::window::mark("The search answer is not one this program can read.");
 /// The names the bus itself answers with when nothing owns the name.
 const SERVICE_UNKNOWN: &str = "org.freedesktop.DBus.Error.ServiceUnknown";
 const NAME_HAS_NO_OWNER: &str = "org.freedesktop.DBus.Error.NameHasNoOwner";
@@ -193,14 +194,17 @@ impl Search {
         // drop-down in a popover: the row brings its own label, so the choice
         // says what it is for once the popup is open, and Adwaita draws the
         // popup's rows, the tick and the radius.
+        let scopes = [
+            crate::tr("Folder and Subfolders"),
+            crate::tr("Home"),
+            crate::tr("Everywhere"),
+            crate::tr("Applications"),
+        ];
         let target = adw::ComboRow::builder()
             .title(crate::tr("Where to look"))
-            .model(&gtk::StringList::new(&[
-                "Folder and Subfolders",
-                "Home",
-                "Everywhere",
-                "Applications",
-            ]))
+            .model(&gtk::StringList::new(
+                &scopes.iter().map(String::as_str).collect::<Vec<_>>(),
+            ))
             .build();
         // A `GtkStringObject` holds the option's text, and the row needs an
         // expression to reach it, having no custom factory here.
@@ -608,12 +612,14 @@ fn on_progress(inner: &Rc<Inner>, signal: &gio::DBusSignalRef) {
 
 fn progress_line(progress: &Progress) -> String {
     if progress.total == 0 {
-        return format!("Indexing {} — {}", progress.kind, progress.phase);
+        return crate::tr("Indexing {what} — {phase}")
+            .replace("{what}", &progress.kind)
+            .replace("{phase}", &progress.phase);
     }
-    format!(
-        "Indexing {} — {} of {} done",
-        progress.kind, progress.done, progress.total
-    )
+    crate::tr("Indexing {what} — {done} of {total} done")
+        .replace("{what}", &progress.kind)
+        .replace("{done}", &progress.done.to_string())
+        .replace("{total}", &progress.total.to_string())
 }
 
 /// The JSON body of a signal, or `None` when it is not one this client knows.
@@ -650,7 +656,9 @@ fn deliver(inner: &Rc<Inner>, generation: u64, mut outcome: Outcome) {
             .more
             .set_visible(page_nonempty && found.entries.len() < found.total);
         if inner.page.get() > 0 {
-            found.status = format!("Showing {} of {} matches", found.entries.len(), found.total);
+            found.status = crate::tr("Showing {shown} of {total} matches")
+                .replace("{shown}", &found.entries.len().to_string())
+                .replace("{total}", &found.total.to_string());
         }
     } else if matches!(outcome, Outcome::Failed(_)) && inner.page.get() > 0 {
         inner.page.set(inner.page.get() - 1);
@@ -746,9 +754,11 @@ fn status_for(reply: &SearchReply) -> String {
     let mut text = if reply.total == 0 {
         crate::tr("No matches")
     } else if reply.total > shown {
-        format!("Showing {shown} of {} matches", reply.total)
+        crate::tr("Showing {shown} of {total} matches")
+            .replace("{shown}", &shown.to_string())
+            .replace("{total}", &reply.total.to_string())
     } else {
-        format!("{} matches", reply.total)
+        crate::trn("{count} match", "{count} matches", reply.total as usize)
     };
     if reply.truncated.as_deref() == Some(TRUNCATED_PAGE) {
         text.push_str(" — older matches are not shown");
@@ -884,7 +894,7 @@ fn escape(out: &mut String, piece: &str) {
 /// for whoever wrote the daemon.
 fn message_for(error: &glib::Error) -> String {
     let Some(name) = gio::DBusError::remote_error(error) else {
-        return format!("Search is not available: {}", error.message());
+        return crate::tr("Search is not available: {reason}").replace("{reason}", error.message());
     };
     match name.as_str() {
         SERVICE_UNKNOWN | NAME_HAS_NO_OWNER => {
@@ -898,7 +908,7 @@ fn message_for(error: &glib::Error) -> String {
             crate::tr("There are too many matches to show at once. Narrow the search.")
         }
         other if other == errors::INVALID => crate::tr("The search index rejected this query."),
-        other => format!("Search is not available: {other}"),
+        other => crate::tr("Search is not available: {reason}").replace("{reason}", other),
     }
 }
 

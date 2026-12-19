@@ -276,8 +276,9 @@ pub(super) fn document(handle: &Handle, jobs: &Jobs, source: PathBuf, folder: Pa
         Unit::Rows,
         move |brake, _| {
             let result = (|| -> io::Result<PathBuf> {
-                let root =
-                    templates_root().ok_or_else(|| io::Error::other("Templates is disabled"))?;
+                let root = templates_root().ok_or_else(|| {
+                    io::Error::other(super::window::mark("Templates is disabled"))
+                })?;
                 if !source.starts_with(&root)
                     || !source
                         .parent()
@@ -286,7 +287,9 @@ pub(super) fn document(handle: &Handle, jobs: &Jobs, source: PathBuf, folder: Pa
                         .starts_with(root.canonicalize()?)
                     || !fs::symlink_metadata(&source)?.is_file()
                 {
-                    return Err(io::Error::other("The template is no longer available"));
+                    return Err(io::Error::other(super::window::mark(
+                        "The template is no longer available",
+                    )));
                 }
                 let temp = scratch(&folder)?;
                 let staged = temp.path().join("document");
@@ -300,7 +303,7 @@ pub(super) fn document(handle: &Handle, jobs: &Jobs, source: PathBuf, folder: Pa
                     if previous.as_ref() == Some(&target) {
                         return Err(io::Error::new(
                             io::ErrorKind::AlreadyExists,
-                            "No free name for this template",
+                            super::window::mark("No free name for this template"),
                         ));
                     }
                     match publish(&staged, &target, brake) {
@@ -373,7 +376,7 @@ pub(super) fn ask_archive(
     ops::ask_checked_with_row(
         window,
         "Compress",
-        "Archive name",
+        super::window::mark("Archive name"),
         name,
         "_Create",
         Some((0, -1)),
@@ -381,15 +384,18 @@ pub(super) fn ask_archive(
         move |name| {
             let format = &FORMATS[picked.get()];
             if matches!(name, "." | "..") || name.contains('/') {
-                Some("Enter a filename.".into())
+                Some(super::window::mark("Enter a filename.").into())
             } else if format.extension == ".rar" && glib::find_program_in_path("rar").is_none() {
-                Some("The rar command is required to create RAR archives.".into())
+                Some(
+                    super::window::mark("The rar command is required to create RAR archives.")
+                        .into(),
+                )
             } else if check_folder
                 .join(format!("{name}{}", format.extension))
                 .symlink_metadata()
                 .is_ok()
             {
-                Some("An item with this name already exists.".into())
+                Some(super::window::mark("An item with this name already exists.").into())
             } else {
                 None
             }
@@ -432,7 +438,7 @@ fn completed(result: io::Result<PathBuf>, folder: &Path, brake: &Brake) -> Outco
             outcome.undo = Some(Record::created(Location::file(path)));
             outcome
         }
-        Err(_) if brake.pulled() => Outcome::failed("Creation cancelled."),
+        Err(_) if brake.pulled() => Outcome::failed(super::window::mark("Creation cancelled.")),
         Err(error) => Outcome::failed(error.to_string()),
     }
 }
@@ -504,7 +510,9 @@ fn archive(
         .map(|source| {
             let name = source.strip_prefix(folder).map_err(io::Error::other)?;
             if name.file_name().is_none() || name.components().count() != 1 {
-                return Err(io::Error::other("The selected items must share a folder"));
+                return Err(io::Error::other(super::window::mark(
+                    "The selected items must share a folder",
+                )));
             }
             Ok(Path::new(".").join(name))
         })
@@ -577,10 +585,10 @@ fn run(command: &mut Command, log: &Path, brake: &Brake) -> io::Result<()> {
         .spawn()
         .map_err(|error| {
             if error.kind() == io::ErrorKind::NotFound {
-                io::Error::other(format!(
-                    "{} is required to create this archive.",
-                    tool.to_string_lossy()
-                ))
+                io::Error::other(
+                    crate::tr("{tool} is required to create this archive.")
+                        .replace("{tool}", &tool.to_string_lossy()),
+                )
             } else {
                 error
             }

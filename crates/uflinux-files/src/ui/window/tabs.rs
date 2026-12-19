@@ -527,7 +527,7 @@ impl Deck {
                 if let Some(app) = w.application() {
                     for (title, actions) in [
                         (
-                            "Tabs and panes",
+                            super::mark("Tabs and panes"),
                             "new-tab restore-tab close previous-tab next-tab overview split focus-other",
                         ),
                         (
@@ -539,7 +539,7 @@ impl Deck {
                             "new-folder rename copy cut paste star bookmark trash delete properties undo extract connect hidden new-window",
                         ),
                     ] {
-                        let section = adw::ShortcutsSection::new(Some(title));
+                        let section = adw::ShortcutsSection::new(Some(&crate::tr(title)));
                         for name in actions.split_whitespace() {
                             if let Some(key) = app.accels_for_action(&format!("win.{name}")).first()
                             {
@@ -551,13 +551,13 @@ impl Deck {
                 }
                 let more = adw::ShortcutsSection::new(Some("Switch views"));
                 for (name, key) in [
-                    ("Next tab", "<Control>Tab"),
-                    ("Previous tab", "<Control><Shift>Tab"),
-                    ("Grid", "<Control>1"),
-                    ("List", "<Control>2"),
-                    ("Columns", "<Control>3"),
+                    (super::mark("Next tab"), "<Control>Tab"),
+                    (super::mark("Previous tab"), "<Control><Shift>Tab"),
+                    (super::mark("Grid"), "<Control>1"),
+                    (super::mark("List"), "<Control>2"),
+                    (super::mark("Columns"), "<Control>3"),
                 ] {
-                    more.add(adw::ShortcutsItem::new(name, key));
+                    more.add(adw::ShortcutsItem::new(&crate::tr(name), key));
                 }
                 dialog.add(more);
                 dialog.present(Some(&w));
@@ -587,14 +587,14 @@ impl Deck {
         drops::install_window(self, &window);
         let menu = gio::Menu::new();
         for (label, action) in [
-            ("New Tab", "new-tab"),
+            (super::mark("New Tab"), "new-tab"),
             ("Show Beside Current Tab", "pair-tab"),
-            ("Restore Closed Tab", "restore-tab"),
-            ("Move Tab to New Window", "detach"),
-            ("Close Other Tabs", "close-others"),
-            ("Close Tab", "close"),
+            (super::mark("Restore Closed Tab"), "restore-tab"),
+            (super::mark("Move Tab to New Window"), "detach"),
+            (super::mark("Close Other Tabs"), "close-others"),
+            (super::mark("Close Tab"), "close"),
         ] {
-            menu.append(Some(label), Some(&format!("win.{action}")));
+            menu.append(Some(&crate::tr(label)), Some(&format!("win.{action}")));
         }
         self.tabs.set_menu_model(Some(&menu));
         let weak = Rc::downgrade(self);

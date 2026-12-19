@@ -132,7 +132,7 @@ pub fn deliver(path: &Path, tally: &Tally) {
 const COUNTING: &str = "Counting\u{2026}";
 
 /// What it says when the walk could not be started at all.
-const SIZE_UNKNOWN: &str = "Size unknown";
+const SIZE_UNKNOWN: &str = super::window::mark("Size unknown");
 
 /// Start a walk. `false` means no thread could be started, which the caller
 /// reports in the row rather than leaving as `Counting…` forever.

@@ -126,7 +126,12 @@ impl Status {
             let shown = self.shown.get();
             let selected = self.selected.get();
             if selected > 0 {
-                format!("{selected} of {shown} selected")
+                crate::trn(
+                    "{count} of {shown} item selected",
+                    "{count} of {shown} items selected",
+                    selected,
+                )
+                .replace("{shown}", &ufm_core::regional::number(shown as f64, 0))
             } else if shown == 0 {
                 crate::tr("Empty folder")
             } else {
@@ -140,17 +145,21 @@ impl Status {
             page.set_title(&text);
             // The empty illustration passes pointer events to the underlying
             // folder. Actionable error/search pages still handle button clicks.
-            let action = if text.starts_with("No matches") {
-                Some(("Clear Search", "win.clear-search"))
-            } else if text.starts_with("Could not load") {
-                Some(("Retry", "win.refresh"))
+            // Which button the page carries is decided by what the line says, and the
+            // comparison has to be in the language the line was written in: a
+            // translated status text never starts with the English words, and a search
+            // page that lost its way out is worse in every language but this one.
+            let action = if text == crate::tr("No matches. Clear the search to show all items.") {
+                Some((crate::tr("Clear Search"), "win.clear-search"))
+            } else if text == crate::tr("Could not load this location. Press F5 to retry.") {
+                Some((crate::tr("Retry"), "win.refresh"))
             } else {
                 None
             };
             page.set_can_target(action.is_some());
             button.set_visible(action.is_some());
             if let Some((label, action)) = action {
-                button.set_label(label);
+                button.set_label(label.as_str());
                 button.set_action_name(Some(action));
             }
         }

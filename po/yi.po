@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after וויל אַ צאָל סעקונדעס"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} איז נישט אַ נומער"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "אומבאַקאַנטע אָפּציע {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,29 @@ msgstr ""
 "uflinux-files — דורכקוקן טעקעס, אַרכיוון און נעצווערק־שערס\n"
 "\n"
 "באַניץ:\n"
-"  uflinux-files [PATH|URL ...]          עפענען אַ פֿענצטער, איין טאַב פּער לאָקאַציע\n"
-"  uflinux-files --sweep-mounts          אויסמעקן טויטע מאַונטן און איבערגעבליבענע טעקעס\n"
-"  uflinux-files --connect-at-login      מאַונטן די שערס וואָס זענען מאַרקירט „פֿאַרבינדן ביים אַרייַנגאַנג“\n"
-"  uflinux-files --desktop-icons         צייכן דעם דעסקטאָפּ, אויב קיין שעל צייכנט אים נישט\n"
+"  uflinux-files [PATH|URL ...]          עפענען אַ פֿענצטער, איין טאַב פּער "
+"לאָקאַציע\n"
+"  uflinux-files --sweep-mounts          אויסמעקן טויטע מאַונטן און "
+"איבערגעבליבענע טעקעס\n"
+"  uflinux-files --connect-at-login      מאַונטן די שערס וואָס זענען מאַרקירט "
+"„פֿאַרבינדן ביים אַרייַנגאַנג“\n"
+"  uflinux-files --desktop-icons         צייכן דעם דעסקטאָפּ, אויב קיין שעל "
+"צייכנט אים נישט\n"
 "  uflinux-files --version\n"
 "\n"
 "אָפּציעס פֿאַר --sweep-mounts:\n"
-"  --idle-after SECONDS   אויך אָפּטיילן שערס וואָס ווערן נישט גענוצט לפּחות אַזוי לאַנג\n"
-"  --json                 באַריכטן וואָס איז געטאָן געוואָרן ווי איין JSON־אָביעקט\n"
+"  --idle-after SECONDS   אויך אָפּטיילן שערס וואָס ווערן נישט גענוצט לפּחות אַזוי "
+"לאַנג\n"
+"  --json                 באַריכטן וואָס איז געטאָן געוואָרן ווי איין JSON־"
+"אָביעקט\n"
 "\n"
 "אָפּציעס פֿאַר --connect-at-login:\n"
-"  --json                 באַריכטן וואָס איז פּרוּווט געוואָרן ווי איין JSON־אָביעקט\n"
+"  --json                 באַריכטן וואָס איז פּרוּווט געוואָרן ווי איין JSON־"
+"אָביעקט\n"
 "\n"
 "אַנדערע אָפּציעס:\n"
-"  --new-window           עפענען אַ נײַעם פֿענצטער אַנשטאָט זיך פֿאָקוסירן אויף אַן עפענטלעכן\n"
+"  --new-window           עפענען אַ נײַעם פֿענצטער אַנשטאָט זיך פֿאָקוסירן אויף אַן "
+"עפענטלעכן\n"
 "  -h, --help             ווײַזן דעם טעקסט\n"
 "  --version              דרוקן די ווערסיע\n"
 
@@ -65,8 +84,8 @@ msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
-"דער דעסקטאָפּ־אויטענטיפֿיקאַציע־אַגענט איז נישט פֿאַראַן. קוק אָפּ אַז "
-"UFlinux דעסקטאָפּ לויפֿט און פּרוּוו ווידער."
+"דער דעסקטאָפּ־אויטענטיפֿיקאַציע־אַגענט איז נישט פֿאַראַן. קוק אָפּ אַז UFlinux דעסקטאָפּ "
+"לויפֿט און פּרוּוו ווידער."
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "אַן אַנדער נעצווערק־אָפּעראַציע איז אין גאַנג. פּרוּוו ווידער באַלד."
@@ -96,8 +115,8 @@ msgstr "{share} איז שוין פֿאַרבונדן געווען."
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
-"{share} איז מאָונטירט, אָבער עפּעס ענטפֿערט דאָרט נישט; דעריבער רייניק עס "
-"ערשט אויס."
+"{share} איז מאָונטירט, אָבער עפּעס ענטפֿערט דאָרט נישט; דעריבער רייניק עס ערשט "
+"אויס."
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
@@ -105,9 +124,7 @@ msgstr "{share} דאַרף א"
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
-"{share} דאַרף דעסקטאָפּ־אויטענטיפֿיקאַציע. פֿאַרבינד זיך ווידער פֿון "
-"נעצווערק."
+msgstr "{share} דאַרף דעסקטאָפּ־אויטענטיפֿיקאַציע. פֿאַרבינד זיך ווידער פֿון נעצווערק."
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
@@ -122,8 +139,7 @@ msgstr "{share} ווערט מער נישט אויסגערעכנט."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
-"קען נישט לייענען דעם סערווער־אָרדער. פּרוביר די אַדרעס, לאָגין און רעכט."
+msgstr "קען נישט לייענען דעם סערווער־אָרדער. פּרוביר די אַדרעס, לאָגין און רעכט."
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
@@ -146,6 +162,33 @@ msgstr "אומגעשטיצטער אויטענטיפֿיקאַציע־מעטאָ�
 msgid "{share} is connected."
 msgstr "{share} איז פֿאַרבונדן."
 
+msgid "Applications could not be loaded"
+msgstr "די אַפּליקאַציעס האָבן זיך נישט געקענט לאָדן"
+
+msgid "Application unavailable"
+msgstr "אַפּליקאַציע איז נישט פֿאַראַן"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux סטאָר איז נישט פֿאָראַן"
+
+msgid "Open"
+msgstr "אָפּענען"
+
+msgid "Show in UFlinux Store"
+msgstr "ווייזן אין UFlinux סטאָר"
+
+msgid "The file clipboard is not valid text."
+msgstr "דער טעקע־קליפּבאָרד האָט אומגילטיקן טעקסט."
+
+msgid "The clipboard has an unknown file operation."
+msgstr "דער קליפּבאָרד האָט אַ אומבאַקאַנטע טעקע־אָפּראַציע."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "נאָר לאָקאַלע טעקעס און מאָנטירטע שאַרן קען מען פּאַסטן"
+
+msgid "The file clipboard is too large"
+msgstr "דער טעקע־קליפּבאָרד איז צו גרויס"
+
 msgid "Could not read clipboard files."
 msgstr "האָב נישט געקענט לייענען די קליפּבאָרד־"
 
@@ -154,6 +197,10 @@ msgstr "מען קען נישט אָנהייבן אַ לייער."
 
 msgid "Read-only"
 msgstr "נאָר לייענען"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} פֿריי פֿון {total}"
 
 msgid "Format…"
 msgstr "פֿאָרמאַט…"
@@ -182,11 +229,60 @@ msgstr "זיך ווידער פֿאַרבינדן"
 msgid "Forget"
 msgstr "פֿאַרגעסן"
 
+msgid "Already up to date"
+msgstr "איז שוין פֿריש"
+
+msgid "Replace this folder?"
+msgstr "אַרויסטוישן דעם דאָזיקן פֿאָלדער?"
+
+msgid "Replace this file?"
+msgstr "אַרויסטוישן די דאָזיקע טעקע?"
+
+msgid "Replace it with:"
+msgstr "איבערשרײַבן מיט:"
+
+msgid "The one already there:"
+msgstr "דער וואָס איז שוין דאָרט:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "אָנווענדן אויף די איבעריקע {count} צוזאמענשטויסן"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "רוף אָפּ"
+
+msgid "Skip"
+msgstr "איבערשפּרינגען"
+
+msgid "_Rename"
+msgstr "ענדער _נאָמען"
+
+msgid "_Replace"
+msgstr "_דערזעץ"
+
+msgid "Overwrite if _newer"
+msgstr "איבערשרײַב ווען _נײַער"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
-"פֿאַרבייַטן דעם טעקע אין דעם פֿאָלדער נאָר אויב דער וואָס מען קאָפּירט איז "
-"נײַער."
+"פֿאַרבייַטן דעם טעקע אין דעם פֿאָלדער נאָר אויב דער וואָס מען קאָפּירט איז נײַער."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "אַ פּאַפּקע מיט {items}"
+
+msgid "A folder"
+msgstr "אַ פֿאָלדער"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, געענדערט {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "אַ {kind} מיטן נאָמען “{name}” איז שוין אין {place}."
 
 msgid "Server type"
 msgstr "סערווער־טיפּ"
@@ -200,10 +296,6 @@ msgstr "ניצן אַ זיכערע פֿאַרבינדונג"
 msgid "Remember this password"
 msgstr "געדענקען דעם פּאַראָל"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "רוף אָפּ"
-
 msgid "Connect"
 msgstr "פֿאַרבינדן"
 
@@ -211,9 +303,7 @@ msgid "Connect to Server"
 msgstr "פֿאַרבינדן זיך מי"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
-"פֿאַרבינדן… אַרייַנגעבן דיין לאָקאַלע אַקאַונט־פּאַראָל ווען מען בעט "
-"דערפֿאַר."
+msgstr "פֿאַרבינדן… אַרייַנגעבן דיין לאָקאַלע אַקאַונט־פּאַראָל ווען מען בעט דערפֿאַר."
 
 msgid "Connecting…"
 msgstr "פֿאַרבינדן…"
@@ -221,8 +311,52 @@ msgstr "פֿאַרבינדן…"
 msgid "The connection worker stopped. Try again."
 msgstr "דער פֿאַרבינדונגס־אַרבעטער האָט זיך אָפּגעשטעלט. פּרוּווט ווידער."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: קען נישט אָנהייבן אַן אָנהאַנג"
+
+msgid "Templates is disabled"
+msgstr "די מוסטערן זענען נישט אַקטיוו"
+
+msgid "The template is no longer available"
+msgstr "דער מוסטער איז מער נישט פֿאַראַן"
+
+msgid "No free name for this template"
+msgstr "נישטאָ קיין פּאָיער נאָמען פֿאַרן דאָזיקן מוסטער"
+
 msgid "Format"
 msgstr "פֿאָרמאַט"
+
+msgid "Archive name"
+msgstr "אַרכיוו נאָמען"
+
+msgid "Enter a filename."
+msgstr "מען דאַרף אַ טעקע־נאָמען אַרײַנשרײַבן."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "דער rar באַפֿעל איז נייטיק צו שאַפֿן RAR אַרכיוון."
+
+msgid "An item with this name already exists."
+msgstr "אַן עלעמענט מיט דעם נאָמען עקזיסטירט שוין."
+
+msgid "Compress"
+msgstr "קאָמפּרעסיר"
+
+msgid "Creation cancelled."
+msgstr "שאַפֿן אַנולירט."
+
+msgid "The selected items must share a folder"
+msgstr "די אויסגעקליבענע עלעמענטן מוזן זײַן אין איין פֿאָלדער"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "מען דאַרף {tool} צו שאַפֿן דעם אַרכיוו."
+
+msgid "Show in Files"
+msgstr "ווייזן אין טעקעס"
+
+msgid "Move to Trash"
+msgstr "בויגן צום קאַп"
 
 msgid "Unmount"
 msgstr "אוממאָנטירן"
@@ -233,11 +367,24 @@ msgstr "אויסשטופּן"
 msgid "Properties"
 msgstr "אייגנשאַפֿטן"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} וואָליום"
+
+msgid "DVD Drive"
+msgstr "DVD־טרייב"
+
+msgid "No readable disc"
+msgstr "קיין דיסק צו לייענען נישט"
+
 msgid "Could not open GNOME Disks."
 msgstr "האָב נישט געקענט עפֿענען GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "דער דרייוו האָט זיך געענדערט אָדער איז מער נישט פֿאַראַן."
+
+msgid "Could not unmount the volume."
+msgstr "האָב נישט געקענט אוממאָנטירן דעם וואָליום."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
@@ -246,8 +393,28 @@ msgstr "דער דרייוו טיילט זיך די שטראָם מיט אַנד�
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "דער דרייוו קען נישט אַרויסגעצויגן ווערן. מאָנטיר אָפּ זײַנע וואָליו"
 
-msgid "Could not unmount the volume."
-msgstr "האָב נישט געקענט אוממאָנטירן דעם וואָליום."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: אויספּאַקן דאַרף אַן אַרכיוו־טעקע."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: קיין פּאַפּקע צו אויספּאַקן אַרײַן."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "{label} אויספּאַקן האָט זיך אָנגעהאָלטן."
+
+msgid "Moving to trash"
+msgstr "איבערפֿירן אין אָפּפֿאַל"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: גאָרנישט צו שרייבן."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: קען נישט אָנהייבן אַרבעטער צו שרייבן."
 
 msgid "Open With"
 msgstr "עפֿענען מיט"
@@ -255,8 +422,127 @@ msgstr "עפֿענען מיט"
 msgid "No application is registered for this file."
 msgstr "קיין אַפּליקאַציע איז נישט רעגיסטרירט פֿאַר דעם טעקע."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "עפֿן מיט {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "קען נישט עפֿן מיט {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "פֿאָלדער אָן אַ נאָמען"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: אָפּקלייבן דאַרף אַ פּאַפּקע אויף דיסק."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: נישט קיין טעקע אויף דיסק."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: קען נישט קאָפּירן אַ פּאַפּקע אין זיך אַליין."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: איז שוין אין דער פּאַפּקע."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: קען נישט איבערפֿירן אַ פּאַפּקע אין זיך אַליין."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: קען נישט דינען ווי אַ נאָמען."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: איז שוין פֿריש."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: נישט אָנגעקלייבט."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "אָפּקלייבן {items} אין {place} איז אַנולירט געוואָרן."
+
+msgid "Operation cancelled"
+msgstr "אַקציע אַנולירט"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "קען נישט איבערפֿירן קין Trash; דאָס אָביעקט איז געבליבן אײַנערום: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "מען קען נישט אָנהייבן אַרבעטער פֿאַר דער אַקציע."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} אָנגעהאָלטן"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} איבערגעפֿירט קין Trash"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} אויסגעמעקט"
+
 msgid "Nothing to paste."
 msgstr "עס איז נישטאָ קיין עפּעס צו פּאַסטן."
+
+msgid "Multiple folders"
+msgstr "מער פֿאָלדערס"
+
+msgid "Missing destination directory"
+msgstr "ציל־אָרדער פעלט"
+
+msgid "Missing temporary file"
+msgstr "טעמפּאָרער טעקע פעלט"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. די איבערגעפֿירטע טעקע איז געראטעוועט אין {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: קוואַל און ציל זענען איינס"
+
+msgid "Could not safely back up the existing file"
+msgstr "האָב נישט געקענט סטאַנעוודיק באַוואָרענען די פֿאַראַנע טעקע"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "אַ טעקע מיטן נאָמען {name} עקזיסטירט שוין."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: נישט קיין טעקע אויף דיסק."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: נישט קיין פּאַפּקע אויף דיסק."
+
+msgid "Folder name:"
+msgstr "פֿאָלדער נאָמען:"
+
+msgid "New Folder"
+msgstr "נײַער פֿאָלדער"
+
+msgid "New name:"
+msgstr "נײַער נאָמען:"
+
+msgid "Rename"
+msgstr "פֿאַרװאַנדל"
+
+msgid "Name for the shortcut:"
+msgstr "נאָמען פֿאַר דער אָפּקירצונג:"
+
+msgid "Rename Bookmark"
+msgstr "ענדערן דעם בוכצייכן־נאָמען"
 
 msgid "A name is needed."
 msgstr "מען דאַרף אַ נאָמען."
@@ -267,14 +553,65 @@ msgid_plural "{count} items"
 msgstr[0] "{count} זאַך"
 msgstr[1] "{count} זאַכן"
 
+msgid "Applications"
+msgstr "אַפּליקאַציעס"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} בײַט פֿריי"
+
+msgid "Move Up"
+msgstr "שלעפּן אַרויף"
+
+msgid "Move Down"
+msgstr "שלעפּן אַראָפּ"
+
 msgid "Reconnect…"
 msgstr "זיך ווידער פֿאַרבינדן…"
+
+msgid "Do Not Connect at Login"
+msgstr "פֿאַרבינד נישט בײַם אײַנלאָגירן"
+
+msgid "Connect at Login"
+msgstr "פֿאַרבינד בײַם אײַנלאָגירן"
 
 msgid "File name"
 msgstr "טעקע־נאָמען"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "עפֿענען די טעקעס"
+
+msgid "Select Folder"
+msgstr "אויסקלײַבן אַ פֿאָלדער"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "אָפּהיטן די טעקעס"
+
+msgid "UFlinux Files"
+msgstr "UFlinux טעקעס"
+
 msgid "_Cancel"
 msgstr "_אָפּמאַכן"
+
+msgid "_Open"
+msgstr "_עפֿענען"
+
+msgid "_Select"
+msgstr "_אויסקלײַבן"
+
+msgid "_Save"
+msgstr "_אָפּהיטן"
+
+msgid "Back (Alt+Left)"
+msgstr "צוריק (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "פאָרויס (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "אַרומשאַלטן זייטבאַר (F"
 
 msgid "Folder location"
 msgstr "אָרט פֿון דער פֿאָלדער"
@@ -282,8 +619,53 @@ msgstr "אָרט פֿון דער פֿאָלדער"
 msgid "Search this folder"
 msgstr "זוכן אין דער דאָזיקער פֿאָלדער"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "עַלטער௾פֿאֹלדער (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "זוכן (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "גריט־אנזיכט"
+
+msgid "List View"
+msgstr "ליסט־אנזיכט"
+
+msgid "Sort by Name"
+msgstr "סאָרטירן לויט נאָמען"
+
+msgid "Sort by Size"
+msgstr "סאָרטירן לויט גרייס"
+
+msgid "Sort by Type"
+msgstr "סאָרטירן לויט טיפּ"
+
+msgid "Sort by Date"
+msgstr "סאָרטירן לויט דאַטע"
+
+msgid "Automatic Preview"
+msgstr "אויטאָמאַטישע פּרעוויו"
+
+msgid "Show Hidden Files"
+msgstr "װײַזן די באַהעלטע טעקעס"
+
+msgid "Refresh"
+msgstr "דערנײַען"
+
 msgid "View and Sort"
 msgstr "אָנזען און סאָרטירן"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "נײַער פֿאָלדער (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "עלטערער פֿאָלדער"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "היט {count} טעקע אין דער געגנווערטיקער פּאַפּקע"
+msgstr[1] "היט {count} טעקעס אין דער געגנווערטיקער פּאַפּקע"
 
 msgid "File _name"
 msgstr "טעקע _נא"
@@ -306,11 +688,20 @@ msgstr "שאַפֿן"
 msgid "Could not create the folder"
 msgstr "האָב נישט געקענט שאַפֿן דעם אָרדער"
 
+msgid "Replace existing file?"
+msgstr "אַרויסטוישן די פֿאַראַנע טעקע?"
+
+msgid "A file with this name already exists."
+msgstr "אַ טעקע מיט דעם נאָמען עקזיסטירט שוין."
+
 msgid "Replace"
 msgstr "פֿאַרבייַטן"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "אַרייַנגעבן אַן אַבסאָלוטן וועג אָדער אַ לאָקאַלן טעקע־URI"
+
+msgid "Open Folder"
+msgstr "עפֿן פֿאָלדער"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "קלייב אויס אַ לאָקאַלן אָרדער אָדער אַ פֿאַרבונדענע שפּינדל"
@@ -321,8 +712,63 @@ msgstr "לאָדן…"
 msgid "Folder unavailable"
 msgstr "אָרדער איז נישט צוגענגלעך"
 
+msgid "No matching files"
+msgstr "קיין טעקעס וואָס פּאַסן"
+
+msgid "No available items"
+msgstr "קיין פֿאַראַנע עלעמענטן"
+
+msgid "No files here"
+msgstr "דאָ זענען נישט קיין טעקעס"
+
+msgid "Bookmark This Folder"
+msgstr "בוקמאַרק דעם פֿאָלדער"
+
+msgid "Remove Bookmark"
+msgstr "אַראָפּנעמען בוכמאַרק"
+
+msgid "Extract to Folder"
+msgstr "אויספּאַקן אין אַ פֿאָלדער"
+
 msgid "Open in Terminal"
 msgstr "עפֿענען אין טערמינאַל"
+
+msgid "Empty Trash…"
+msgstr "ליידיק מאַכן דעם אָפּפֿאַל…"
+
+msgid "Restore"
+msgstr "אַרומקערן"
+
+msgid "Open in New Tab"
+msgstr "עפֿענען אין אַ נײַעם טאַב"
+
+msgid "Open in Other Pane"
+msgstr "עפֿענען אין דער צווייטער פּאַנעל"
+
+msgid "Copy to Other Pane"
+msgstr "קאָפּירן אין דער צווייטער פּאַנעל"
+
+msgid "Move to Other Pane"
+msgstr "בויגן אין דער צווייטער פּאַנעל"
+
+msgid "More Actions"
+msgstr "מער אַקציעס"
+
+msgid "(empty file)"
+msgstr "(ליידיקע טעקע)"
+
+msgid "(cannot be shown)"
+msgstr "(קען נישט געוויזן ווערן)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "גרײס"
+
+msgid "Date modified"
+msgstr "דאַטע פון ענדערונג"
+
+msgid "Permissions"
+msgstr "דערלויבנישן"
 
 msgid "No visible items"
 msgstr "קיין זעבאַרע עלעמענטן"
@@ -331,11 +777,43 @@ msgstr "קיין זעבאַרע עלעמענטן"
 msgid "Preview"
 msgstr "פֿאָרױסװײַז"
 
+msgid "Next File"
+msgstr "קומענדיקע טעקע"
+
+msgid "Previous File"
+msgstr "פֿריִערדיקע טעקע"
+
+msgid "Open With…"
+msgstr "עפֿענען מיט…"
+
+msgid "Expand Preview"
+msgstr "פֿאַרגרעסערן פֿאָרויסווײַז"
+
+msgid "Close Preview"
+msgstr "שליסן פֿאָרויסווײַז"
+
+msgid "Select a file to preview"
+msgstr "קלײַבט אַ טעקע פֿאַר אַ פֿאָרויסווײַז"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} זאַך אויסגעקליבן · {size} אין טעקעס"
+msgstr[1] "{count} זאַכן אויסגעקליבן · {size} אין טעקעס"
+
 msgid "Contents"
 msgstr "אינהאַלט"
 
 msgid "Reading…"
 msgstr "לייענ"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"אָריגינעלער אָרט: {path}\n"
+"אויסגעמעקט: {date}"
 
 msgid "Play preview"
 msgstr "שפּיל פֿאָרויסבליק"
@@ -343,20 +821,35 @@ msgstr "שפּיל פֿאָרויסבליק"
 msgid "This media cannot be played here."
 msgstr "די מעדיע קען דאָ נישט אָפּגעשפּילט ווערן."
 
+msgid "Size unknown"
+msgstr "גרייס אומבאַקאַנט"
+
+msgid "Link Target"
+msgstr "לינק־ציל"
+
 msgid "Copy Location"
 msgstr "קאָפּירן אָרט"
 
 msgid "Open Parent Folder"
 msgstr "עפֿענען עלטער־אָרדער"
 
-msgid "Permissions"
-msgstr "דערלויבנישן"
-
 msgid "Nothing could be read"
 msgstr "גאָרנישט האָט זיך נישט געקענט לייענען"
 
+msgid "The search answer is not one this program can read."
+msgstr "די פּראָגראַם קען נישט לייענען דעם ענטפֿער פֿון דער זוכעניש."
+
 msgid "Search files and apps"
 msgstr "זוכן טעקעס און אַפּס"
+
+msgid "Folder and Subfolders"
+msgstr "פֿאָלדער און אונטערפֿאָלדערס"
+
+msgid "Home"
+msgstr "היים"
+
+msgid "Everywhere"
+msgstr "איבעראַל"
 
 msgid "Where to look"
 msgstr "וווּ צו זוכן"
@@ -373,13 +866,35 @@ msgstr "זוכט…"
 msgid "That search is too long to send."
 msgstr "יענע זוך איז צו לאַנג צו שיקן."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "אינדעקסירט {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "אינדעקסירט {what} — {done} פֿון {total} פֿאַרטיק"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "וויזט {shown} פֿון {total} טרעפֿער"
+
 msgid "No matches"
 msgstr "קיין פּאַסונגען"
 
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} זאַך"
+msgstr[1] "{count} זאַכן"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "זוכן איז נישט פֿאַראַן: {reason}"
+
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
-"די זוך לויפֿט נישט. הייב אָן uflinux-searchd, אָדער מאַך זיך אַרויס און "
-"אַרײַן ווידער."
+"די זוך לויפֿט נישט. הייב אָן uflinux-searchd, אָדער מאַך זיך אַרויס און אַרײַן "
+"ווידער."
 
 msgid "Search took too long to answer. Try again."
 msgstr "די זוכעניש האָט צו לאַנג געדויערט צו ענטפֿערן. פּרוּוו נאָך אַ מאָל."
@@ -388,8 +903,7 @@ msgid "The index is being rebuilt. Try again in a moment."
 msgstr "דער אינדעקס ווערט איבערגעבויט. פּרוּוו נאָך אַ מאָל אין אַ וויילע."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
-"עס זענען צו פֿיל געפֿינענישן צו ווײַזן אויף אַ מאָל. באַגרענעץ די זוכעניש."
+msgstr "עס זענען צו פֿיל געפֿינענישן צו ווײַזן אויף אַ מאָל. באַגרענעץ די זוכעניש."
 
 msgid "The search index rejected this query."
 msgstr "דער זוכעניש־אינדעקס האָט אָפּגעוואָרפֿן די דאָזיקע פֿראַגע."
@@ -438,6 +952,10 @@ msgstr "איבערפֿירונג־גיכקייט"
 msgid "Measuring speed…"
 msgstr "מעסטן־גיכקייט…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} פֿון {from} ביז {to}"
+
 msgid "100% complete"
 msgstr "100% cפֿאַרענדיקט"
 
@@ -475,6 +993,28 @@ msgstr "אָפּגעשטעלט · {written} געשריבן"
 msgid "{written} so far"
 msgstr "{written} ביז אַצינד"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "בערך {count} סעקונדעס"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} זאַך"
+msgstr[1] "{count} זאַכן"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "בערך {count} שטונדע"
+msgstr[1] "בערך {count} שונדעס"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "בערך {count} טאָג"
+msgstr[1] "בערך {count} טעג"
+
 msgid "File Operations"
 msgstr "טעקע־אָפּעראַציעס"
 
@@ -484,14 +1024,71 @@ msgstr "פּויזירן אַלץ"
 msgid "Cancel All"
 msgstr "אָפּמאַכן אַלץ"
 
+msgid "In progress"
+msgstr "אין גאַנג"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "טעקע־אָפּעראַציעס ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "פֿאָרזעץ אלע"
+
 msgid "Show transfer details"
 msgstr "ווײַזן איבערפֿירונג־דעטאַלן"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "צוריקגעפֿירט {rows} פֿון Trash"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "צוריקגעפֿירט {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "אַראָפּגענומען {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " קוקט אין {folder} נאָך ניט צוריקגעגעבענע טעקעס."
 
 msgid "Undoing stopped"
 msgstr "אומקערן איז אָפּגעשטעלט געוואָרן"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "איבערגעשריבן {name}, דער אַלטער אינהאַלט איז פֿאַרלוירן."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "איבערגעשריבן {name}, און מען קען אים נישט האַלטן."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"קען נישט צוריקגעבן {name} ({error}). דער אָריגינאַל איז געראטעוועט אין {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} פון {shown} זאך אויסגעקליבן"
+msgstr[1] "{count} פון {shown} זאכן אויסגעקליבן"
+
 msgid "Empty folder"
 msgstr "ליידיקער פֿאָלדער"
+
+msgid "No matches. Clear the search to show all items."
+msgstr "קיין פּאַסונגען. לייקענען די זוך צו ווייזן אַלע עלעמענטן."
+
+msgid "Clear Search"
+msgstr "מעקן די זוכן"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "האָב נישט געקענט לאָדן דעם אָרט. דרוק F5 צו פּרוּוון ווידער."
+
+msgid "Retry"
+msgstr "פֿרוביר נאך א מאָל"
 
 msgid "Columns"
 msgstr "זיילן"
@@ -499,14 +1096,19 @@ msgstr "זיילן"
 msgid "Restore Selected"
 msgstr "צוריקשטעלן אויסגעקליבענע"
 
-msgid "Empty Trash…"
-msgstr "ליידיק מאַכן דעם אָפּפֿאַל…"
-
 msgid "Main Menu"
 msgstr "הויפּט־מעניו"
 
 msgid "Could not start loading this collection."
 msgstr "האָט נישט געקענט אָנהייבן לאָדן די"
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: קען נישט אָנהייבן אַ לעזער."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr "{path}: ענדערונגען דאָ וועט מען נישט זען ביז מען איבערלאָדט דעם פֿאָלדער."
 
 msgid "Trash is empty"
 msgstr "דער אָפּפֿאַל איז ליידיק"
@@ -521,14 +1123,18 @@ msgstr "גאָרנישט איז נאָך מיט אַ שטערן באַצייכנ
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} נישט פֿאַראַן"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "האָב נישט געקענט לאָדן דעם אָרט. דרוק F5 צו פּרוּוון ווידער."
+msgid "Enter Administrator Mode"
+msgstr "אַרייַן אין אַדמיניסטראַטאָר־מאָדוס"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "צוריקשטעלן דעם פּראָיעקט פֿון אָפּפֿאַל איידער מען עס עפֿנט."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "אַרומשאַלטן זייטבאַר (F"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "קען נישט עפֿן {name}: {error}"
+
+msgid "Dismiss"
+msgstr "פֿאַרמאַכן"
 
 msgid "Show All Tabs"
 msgstr "ווייזן אַלע טאַבס"
@@ -554,8 +1160,11 @@ msgstr "אַדרעס"
 msgid "Filter names in this folder"
 msgstr "פֿילטערן נעמען אין דעם פֿאָלדער"
 
-msgid "No matches. Clear the search to show all items."
-msgstr "קיין פּאַסונגען. לייקענען די זוך צו ווייזן אַלע עלעמענטן."
+msgid "New Tab"
+msgstr "נײַער טאַב"
+
+msgid "Split View"
+msgstr "צעטיילטער בליק"
 
 msgid "Keyboard Shortcuts"
 msgstr "קלאַוויאַטור־שאָרטקאַץ"
@@ -566,31 +1175,21 @@ msgstr "אומטאָן"
 msgid "Sidebar"
 msgstr "זייטבאַר"
 
-msgid "Automatic Preview"
-msgstr "אויטאָמאַטישע פּרעוויו"
-
-msgid "New Folder"
-msgstr "נײַער פֿאָלדער"
-
 msgid "Show hidden files"
 msgstr "ווייזן באַהאַלטענע טעקעס"
 
-msgid "Picture previews"
-msgstr "בילד־פּרעוויוס"
+msgid "Show file extensions"
+msgstr "ווײַזן טעקע־עקסטענסיעס"
+
+msgid "File previews"
+msgstr "טעקע־פֿאָרויסווײַזונגען"
 
 msgid "New window"
 msgstr "נײַע פֿענצטער"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "גרײס"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "טיפּ"
-
-msgid "Date modified"
-msgstr "דאַטע פון ענדערונג"
 
 msgid "Reverse order"
 msgstr "פֿאַרקערטער סדר"
@@ -601,8 +1200,9 @@ msgstr "אָנזען"
 msgid "Sort By"
 msgstr "סאָרטירן לויט"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "קען נישט עפֿן אַ נעצווערק־פֿאַרבינדונג: {error}"
 
 msgid "Drive ejected."
 msgstr "דרייוו אַרויסגעשטופּט."
@@ -610,30 +1210,23 @@ msgstr "דרייוו אַרויסגעשטופּט."
 msgid "Drive operation failed."
 msgstr "דרייוו־אָפּעראַציע איז דורכגעפֿאַלן."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "וואָליום מאָנטירט"
 
 msgid "Volume safe to remove"
 msgstr "וואָליום איז זיכער צו אַוועקנעמען"
 
-msgid "Could not change the volume mount"
-msgstr ""
-
 msgid "Disconnect the stale share before reconnecting."
 msgstr "טrenn אָפּ דעם אַלטן שאַר פֿאַר ווידער־פֿאַרבינדן."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
-"האָב נישט געקענט אויפֿהיטן די לאָגין־פּרעפֿערענץ. פּרוּוו ווידער באַלד."
+msgstr "האָב נישט געקענט אויפֿהיטן די לאָגין־פּרעפֿערענץ. פּרוּוו ווידער באַלד."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr "נאָר לאָקאַלע טעקעס און מאָנטירטע שאַרן קענע"
+msgid "Could not create link."
+msgstr "האָט נישט געקענט שאַפֿן אַ לינק."
 
-msgid "Could not read the dropped files."
-msgstr "האָט נישט געקענט לייענען די אַראָפּגעלאָזטע טעקעס."
+msgid "Restoring from Trash"
+msgstr "צוריקשטעלן פֿון אָפּפֿאַל"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -642,6 +1235,12 @@ msgstr "בוקמאַרק אַוועקגענומען פֿאַר {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "בוקמאַרקט {name}"
+
+msgid "Bookmark renamed"
+msgstr "בוכמאַרק־נאָמען געענדערט"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "דער בוקמאַרק איז מער נישט אין דער זייטבאַר"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -655,8 +1254,9 @@ msgstr "די דאָזיקע אייטעמס קענען נישט ווידערגע�
 msgid "Delete Permanently"
 msgstr "פֿאַרשטערן פּערמאַנענט"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "דער rar באַפֿעל איז נייטיק צו שאַפֿן RAR אַרכיוון."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "קען נישט קאָפּירן די טעקעס: {error}"
 
 msgid "This folder is unavailable."
 msgstr "דער דאָזיקער פֿאָלדער איז נישט פֿאַראַן."
@@ -667,14 +1267,174 @@ msgstr "האָב נישט געקענט עפֿענען טערמינאַל."
 msgid "Send via Bluetooth…"
 msgstr "שיקן דורך Bluetooth…"
 
+msgid "New Document"
+msgstr "נײַער דאָקומענט"
+
 msgid "Parent folders"
 msgstr "עלטערע פֿאָלדערס"
 
-msgid "Dismiss"
-msgstr "פֿאַרמאַכן"
+msgid "Administrator Mode"
+msgstr "אַדמיניסטראַטאָר מאָדוס"
+
+msgid "Exit"
+msgstr "אַרויסגיין"
+
+msgid "Exit Administrator Mode"
+msgstr "אַרויס"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr ""
+"די אַדמיניסטראַטאָר־אויטענטיפֿיקאַציע איז אָפּגעזאָגט געוואָרן אָדער איז דורכגעפֿאַלן."
+
+msgid "Absolute path"
+msgstr "אַבסאָלוטער וועג"
+
+msgid "Reload"
+msgstr "איבערלאָדן"
+
+msgid "New File"
+msgstr "נײַער טעקע"
+
+msgid "Copy To…"
+msgstr "קאָפּירן צו…"
+
+msgid "Move To…"
+msgstr "אַריבערפֿירן צו…"
+
+msgid "Save"
+msgstr "שפּאַרן"
+
+msgid "Save or cancel the current edit first."
+msgstr "שפּאַר ערשט די איצטיקע רעדאַקציע אָדער זאָג זי אָפּ."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "אַדמיניסטראַטאָר־מאָדוס שטיצט נאָר לאָקאַלע פֿאָלדערס."
+
+msgid "Working…"
+msgstr "אַרבעט…"
+
+msgid "Could not complete the operation"
+msgstr "האָב נישט געקענט פֿאַרענדיקן די אָפּ"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr ""
+"די פֿאַרבינדונג פֿון אַדמיניסטראַטאָר איז פֿאַרמאַכט געוואָרן. פֿאַרלאָזן און פּרוּוון "
+"ווידער."
+
+msgid "Select a file or folder first."
+msgstr "קלייב ערשט אויס אַ טעקע אָדער אַ פֿאָלדער."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "פֿאַרמיטלעך אויסמעקן {path} און אַלע איר אינהאַלט?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "אַרייַנגעבן דעם פֿולן צילוועג, אַרייַנגערעכנט דעם נײַעם נאָמען."
+
+msgid "Invalid name or path"
+msgstr "אומגילטיקער נאָמען אָדער וועג"
+
+msgid "This folder is read-only."
+msgstr "דעם פֿאָלדער איז נאָר־לעזן."
+
+msgid "Open Desktop in Files"
+msgstr "עפֿענען דעסקטאָפּ אין טעקעס"
+
+msgid "Change Wallpaper"
+msgstr "ענדערן טאַפּעט"
+
+msgid "Display Settings"
+msgstr "דיספּליי סעטטינגס"
+
+msgid "Delete"
+msgstr "אויסמעקן"
+
+msgid "Copy"
+msgstr "קאָפּירן"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr "נאָר לאָקאַלע טעקעס און מאָנטירטע שאַרן קענע"
+
+msgid "Could not read the dropped files."
+msgstr "האָט נישט געקענט לייענען די אַראָפּגעלאָזטע טעקעס."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "אַ פֿאָלדער קען נישט ווערן געלאָזט אין זיך."
+
+msgid "The link target is unavailable or invalid."
+msgstr "דער לינק־ציל איז נישט פֿאַראַן אָדער אומגילטיק."
+
+msgid "New Shortcut"
+msgstr "נײַער שאָרטקאַט"
+
+msgid "File, folder or web address"
+msgstr "טעקע, אָרדער אָדער וועב־אַדרעס"
+
+msgid "Destination folder"
+msgstr "ציל־אָרדער"
+
+msgid "The Desktop folder is unavailable."
+msgstr "דער דעסקטאָפּ־אָרדער איז נישט צוגענגלעך."
+
+msgid "New Shortcut…"
+msgstr "נײַער שאָרטקאַט…"
+
+msgid "Paste as Link"
+msgstr "אַריינשטעלן ווי לינק"
+
+msgid "Open Target Location"
+msgstr "עפֿענען ציל־אָרט"
+
+msgid "Create Symbolic Link"
+msgstr "שאַפֿן סימבאָלישן לינק"
+
+msgid "Create Desktop Shortcut"
+msgstr "שאַפֿן דעסקטאָפּ־שאָרטקאַט"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "נײַער טאַב (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "פּאָרירטער טאַב"
+
+msgid "Tabs and panes"
+msgstr "טאַבס און פּאַנעלן"
+
+msgid "Next tab"
+msgstr "קומענדיקער טאַב"
+
+msgid "Previous tab"
+msgstr "פֿריערדיקער טאַב"
+
+msgid "Grid"
+msgstr "גיטער"
+
+msgid "List"
+msgstr "רשימה"
+
+msgid "Restore Closed Tab"
+msgstr "אַרומקערן דעם פֿאַרמאַכטן טאַב"
+
+msgid "Move Tab to New Window"
+msgstr "בויגן דעם טאַב אין אַ נײַעם פֿענצטער"
+
+msgid "Close Other Tabs"
+msgstr "פֿאַרמאַכן די אַנדערע טאַבס"
+
+msgid "Close Tab"
+msgstr "פֿאַרמאַכן טאַב"
+
+msgid "Icon size"
+msgstr "סימבאָל־גרייס"
+
+msgid "Zoom out"
+msgstr "פֿאַרקלענערן"
+
+msgid "Zoom in"
+msgstr "פֿאַרגרעסערן"
+
+msgid "Reset zoom"
+msgstr "צוריקשטעלן דעם פֿאַרגרעסערונג"
 
 msgid "File Manager"
 msgstr "טעקע־מאַנאַדזשער"
@@ -696,8 +1456,7 @@ msgstr "פֿאַרבינדן זיך מיט אַ נעצווערק־שאַר"
 
 msgid "Enter your local account password to connect to the network share."
 msgstr ""
-"אַרייַנגעבן דיין לאָקאַלע אַקאַונט־פּאַראָל כּדי זיך צו פֿאַרבינדן מיט דעם "
-"נעצווערק־שאַר."
+"אַרייַנגעבן דיין לאָקאַלע אַקאַונט־פּאַראָל כּדי זיך צו פֿאַרבינדן מיט דעם נעצווערק־שאַר."
 
 msgid "Disconnect a managed network share"
 msgstr "אָפּשטעלן אַ געפֿירטן נעצווערק־שאַר"
@@ -705,11 +1464,8 @@ msgstr "אָפּשטעלן אַ געפֿירטן נעצווערק־שאַר"
 msgid "Disconnect a managed network share."
 msgstr "אָפּשטעלן אַ געפֿירטן נעצווערק־שאַר."
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+msgid "Authenticate to manage protected files in this tab."
+msgstr "אויטענטיפֿיצירן זיך כּדי צו פֿירן באַשיצטע טעקעס אויף דעם טאַב."
 
 msgid "Safely unmount a local volume"
 msgstr "זיכער אומ"
@@ -717,218 +1473,5 @@ msgstr "זיכער אומ"
 msgid "Safely unmount a local volume."
 msgstr "אָפּמאָנטיר זיכער אַ לאָקאַלן וואָליום."
 
-
-msgid "Rename"
-msgstr "פֿאַרװאַנדל"
-
-
-msgid "Save"
-msgstr "שפּאַרן"
-
-msgid "Enter Administrator Mode"
-msgstr "אַרייַן אין אַדמיניסטראַטאָר־מאָדוס"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} וואָליום"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "אויטענטיפֿיצירן זיך כּדי צו פֿירן באַשיצטע טעקעס אויף דעם טאַב."
-
-msgid "Administrator Mode"
-msgstr "אַדמיניסטראַטאָר מאָדוס"
-
-msgid "Exit"
-msgstr "אַרויסגיין"
-
-msgid "Exit Administrator Mode"
-msgstr "אַרויס"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr ""
-"די אַדמיניסטראַטאָר־אויטענטיפֿיקאַציע איז אָפּגעזאָגט געוואָרן אָדער איז "
-"דורכגעפֿאַלן."
-
-msgid "Absolute path"
-msgstr "אַבסאָלוטער וועג"
-
-msgid "Parent Folder"
-msgstr "עלטערער פֿאָלדער"
-
-msgid "Reload"
-msgstr "איבערלאָדן"
-
-msgid "New File"
-msgstr "נײַער טעקע"
-
-msgid "Copy To…"
-msgstr "קאָפּירן צו…"
-
-msgid "Move To…"
-msgstr "אַריבערפֿירן צו…"
-
-msgid "Save or cancel the current edit first."
-msgstr "שפּאַר ערשט די איצטיקע רעדאַקציע אָדער זאָג זי אָפּ."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "אַדמיניסטראַטאָר־מאָדוס שטיצט נאָר לאָקאַלע פֿאָלדערס."
-
-msgid "Working…"
-msgstr "אַרבעט…"
-
-msgid "Could not complete the operation"
-msgstr "האָב נישט געקענט פֿאַרענדיקן די אָפּ"
-
-msgid "Select a file or folder first."
-msgstr "קלייב ערשט אויס אַ טעקע אָדער אַ פֿאָלדער."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "פֿאַרמיטלעך אויסמעקן {path} און אַלע איר אינהאַלט?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "אַרייַנגעבן דעם פֿולן צילוועג, אַרייַנגערעכנט דעם נײַעם נאָמען."
-
-msgid "Invalid name or path"
-msgstr "אומגילטיקער נאָמען אָדער וועג"
-
-msgid "Paired tab"
-msgstr "פּאָרירטער טאַב"
-
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr ""
-"די פֿאַרבינדונג פֿון אַדמיניסטראַטאָר איז פֿאַרמאַכט געוואָרן. פֿאַרלאָזן "
-"און פּרוּוון ווידער."
-
-
-msgid "Link Target"
-msgstr "לינק־ציל"
-
-msgid "Destination folder"
-msgstr "ציל־אָרדער"
-
-msgid "New Shortcut"
-msgstr "נײַער שאָרטקאַט"
-
-msgid "New Shortcut…"
-msgstr "נײַער שאָרטקאַט…"
-
-msgid "Paste as Link"
-msgstr "אַריינשטעלן ווי לינק"
-
-msgid "File, folder or web address"
-msgstr "טעקע, אָרדער אָדער וועב־אַדרעס"
-
-msgid "Open Target Location"
-msgstr "עפֿענען ציל־אָרט"
-
-msgid "Could not create link."
-msgstr "האָט נישט געקענט שאַפֿן אַ לינק."
-
-msgid "Create Symbolic Link"
-msgstr "שאַפֿן סימבאָלישן לינק"
-
-msgid "The Desktop folder is unavailable."
-msgstr "דער דעסקטאָפּ־אָרדער איז נישט צוגענגלעך."
-
-msgid "The link target is unavailable or invalid."
-msgstr "דער לינק־ציל איז נישט פֿאַראַן אָדער אומגילטיק."
-
-msgid "Create Desktop Shortcut"
-msgstr "שאַפֿן דעסקטאָפּ־שאָרטקאַט"
-
-msgid "Show file extensions"
-msgstr "ווײַזן טעקע־עקסטענסיעס"
-
-msgid "File previews"
-msgstr "טעקע־פֿאָרויסווײַזונגען"
-
-msgid "Icon size"
-msgstr "סימבאָל־גרייס"
-
-msgid "Zoom out"
-msgstr "פֿאַרקלענערן"
-
-msgid "Zoom in"
-msgstr "פֿאַרגרעסערן"
-
-msgid "Reset zoom"
-msgstr "צוריקשטעלן דעם פֿאַרגרעסערונג"
-
-msgid "Open"
-msgstr "אָפּענען"
-
-msgid "Open With…"
-msgstr "עפֿענען מיט…"
-
-msgid "(empty file)"
-msgstr "(ליידיקע טעקע)"
-
-msgid "(cannot be shown)"
-msgstr "(קען נישט געוויזן ווערן)"
-
-msgid "Next File"
-msgstr "קומענדיקע טעקע"
-
-msgid "Previous File"
-msgstr "פֿריִערדיקע טעקע"
-
-msgid "Expand Preview"
-msgstr "פֿאַרגרעסערן פֿאָרויסווײַז"
-
-msgid "Close Preview"
-msgstr "שליסן פֿאָרויסווײַז"
-
-msgid "Select a file to preview"
-msgstr "קלײַבט אַ טעקע פֿאַר אַ פֿאָרויסווײַז"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"אָריגינעלער אָרט: {path}\n"
-"אויסגעמעקט: {date}"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} זאַך אויסגעקליבן · {size} אין טעקעס"
-msgstr[1] "{count} זאַכן אויסגעקליבן · {size} אין טעקעס"
-
-msgid "Applications could not be loaded"
-msgstr "די אַפּליקאַציעס האָבן זיך נישט געקענט לאָדן"
-
-msgid "Applications"
-msgstr "אַפּליקאַציעס"
-
-msgid "Application unavailable"
-msgstr "אַפּליקאַציע איז נישט פֿאַראַן"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux סטאָר איז נישט פֿאָראַן"
-
-msgid "Show in UFlinux Store"
-msgstr "ווייזן אין UFlinux סטאָר"
-
-msgid "Show in Files"
-msgstr "ווייזן אין טעקעס"
-
-msgid "Move to Trash"
-msgstr "בויגן צום קאַп"
-
-msgid "This folder is read-only."
-msgstr "דעם פֿאָלדער איז נאָר־לעזן."
-
-msgid "Open Desktop in Files"
-msgstr "עפֿענען דעסקטאָפּ אין טעקעס"
-
-msgid "Change Wallpaper"
-msgstr "ענדערן טאַפּעט"
-
-msgid "Display Settings"
-msgstr "דיספּליי סעטטינגס"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "אַ פֿאָלדער קען נישט ווערן געלאָזט אין זיך."
+#~ msgid "Picture previews"
+#~ msgstr "בילד־פּרעוויוס"

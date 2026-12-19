@@ -12,6 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "--idle-after wants a number of seconds"
+msgstr "--idle-after a dandjî d' on nombe di segondes"
+
+#, rust-format
+msgid "--idle-after: {value} is not a number"
+msgstr "--idle-after: {value} n' est nén on nombe"
+
+#, rust-format
+msgid "unknown option {option}"
+msgstr "tchoix nén cnoxhou {option}"
+
 msgid ""
 "uflinux-files — browse files, archives and network shares\n"
 "\n"
@@ -40,21 +51,28 @@ msgstr ""
 "uflinux-files — navigéiert dossiers, archivs an partages de réseaux\n"
 "\n"
 "Utilisation:\n"
-"  uflinux-files [PATH|URL ...]          ouvrez une fenêtre, une onglet par emplacement\n"
-"  uflinux-files --sweep-mounts          nettoyez les montages inactifs et les fichiers restants\n"
-"  uflinux-files --connect-at-login      montez les partages marqués connecter à la connexion\n"
-"  uflinux-files --desktop-icons         dessine l'ecran de bureau, s'il n'y a pas de shell qui le dessine\n"
+"  uflinux-files [PATH|URL ...]          ouvrez une fenêtre, une onglet par "
+"emplacement\n"
+"  uflinux-files --sweep-mounts          nettoyez les montages inactifs et "
+"les fichiers restants\n"
+"  uflinux-files --connect-at-login      montez les partages marqués "
+"connecter à la connexion\n"
+"  uflinux-files --desktop-icons         dessine l'ecran de bureau, s'il n'y "
+"a pas de shell qui le dessine\n"
 "  uflinux-files --version\n"
 "\n"
 "Options pour --sweep-mounts:\n"
-"  --idle-after SECONDS   détache aussi les partages qui ne sont pas utilisés depuis au moins autant de temps\n"
-"  --json                 rapporte ce qui a été fait sous forme d'un seul objet JSON\n"
+"  --idle-after SECONDS   détache aussi les partages qui ne sont pas utilisés "
+"depuis au moins autant de temps\n"
+"  --json                 rapporte ce qui a été fait sous forme d'un seul "
+"objet JSON\n"
 "\n"
 "Options pour --connect-at-login:\n"
 "  --json                 raportez ce qui a été tenté soum kòm un objet JSON\n"
 "\n"
 "Autres options:\n"
-"  --new-window           ouvrez une nouvo fénêtre au lieu de cibler une fénêtre ouverte\n"
+"  --new-window           ouvrez une nouvo fénêtre au lieu de cibler une "
+"fénêtre ouverte\n"
 "  -h, --help             affichez ce texte\n"
 "  --version              imprimez la version\n"
 
@@ -146,6 +164,34 @@ msgstr "Méthode d'authentification non supportée."
 msgid "{share} is connected."
 msgstr "{share} est connecté."
 
+msgid "Applications could not be loaded"
+msgstr "Les programes n' ont nén pô s' tchårjî"
+
+msgid "Application unavailable"
+msgstr "Programme nén disponibe"
+
+msgid "UFlinux Store is unavailable"
+msgstr "UFlinux Store est nén disponibe"
+
+msgid "Open"
+msgstr "Louvir"
+
+msgid "Show in UFlinux Store"
+msgstr "Mostrer dins UFlinux Store"
+
+msgid "The file clipboard is not valid text."
+msgstr "Li zone di copier-coller des fitchîs n' est nén on tecse valide."
+
+msgid "The clipboard has an unknown file operation."
+msgstr ""
+"Li zone di copier-coller des fitchîs a ene operåcion di fitchî nén cnoxhowe."
+
+msgid "Only local files and mounted shares can be pasted"
+msgstr "Seuls les fitchîs locås et les partaedjes montés polèt esse collés"
+
+msgid "The file clipboard is too large"
+msgstr "Li zone di copier-coller des fitchîs est trop grande"
+
 msgid "Could not read clipboard files."
 msgstr "Impossible de lire les fichiers de la zone de copier-coller."
 
@@ -154,6 +200,10 @@ msgstr "Impossible de lancer un lecteur."
 
 msgid "Read-only"
 msgstr "Lektiounseul"
+
+#, rust-format
+msgid "{free} free of {total}"
+msgstr "{free} naire so {total}"
 
 msgid "Format…"
 msgstr "Format…"
@@ -182,11 +232,61 @@ msgstr "Reconnecter"
 msgid "Forget"
 msgstr "Oubli"
 
+msgid "Already up to date"
+msgstr "Dedja a djoû"
+
+msgid "Replace this folder?"
+msgstr "Rimplacî ci dossier ci ?"
+
+msgid "Replace this file?"
+msgstr "Rimplacî ci fitchî ci ?"
+
+msgid "Replace it with:"
+msgstr "Rimplacî pa:"
+
+msgid "The one already there:"
+msgstr "Ci k' est ddå la:"
+
+#, rust-format
+msgid "Apply to the {count} remaining collisions"
+msgstr "Aplicî ås {count} conflits ki restèt"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Rinoncî"
+
+msgid "Skip"
+msgstr "Passer houte"
+
+msgid "_Rename"
+msgstr "_Rilomer"
+
+msgid "_Replace"
+msgstr "_Remplacer"
+
+msgid "Overwrite if _newer"
+msgstr "Sicriber si c' est _pus novea"
+
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr ""
-"Remplacer le fichier dans le dossier uniquement si celui que vous copiez est"
-" plus récent."
+"Remplacer le fichier dans le dossier uniquement si celui que vous copiez est "
+"plus récent."
+
+#, rust-format
+msgid "A folder of {items}"
+msgstr "On ridant di {items}"
+
+msgid "A folder"
+msgstr "On ridant"
+
+#, rust-format
+msgid "{what}, modified {when}"
+msgstr "{what}, candjî {when}"
+
+#, rust-format
+msgid "A {kind} named “{name}” is already in {place}."
+msgstr "On {kind} lomé “{name}” est ddja dins {place}."
 
 msgid "Server type"
 msgstr "Type de serveur"
@@ -199,10 +299,6 @@ msgstr "Utiliser une connexion sécurisée"
 
 msgid "Remember this password"
 msgstr "Mémoriser ce mot de passe"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Rinoncî"
 
 msgid "Connect"
 msgstr "Connecter"
@@ -221,8 +317,52 @@ msgstr "A cnoxhî…"
 msgid "The connection worker stopped. Try again."
 msgstr "L'ouvrier de connexion s'est arrêté. Réessayez."
 
+#, rust-format
+msgid "{label}: cannot start a mount"
+msgstr "{label}: on n' pout nén comincî on montaedje"
+
+msgid "Templates is disabled"
+msgstr "Les modeles sont disactivés"
+
+msgid "The template is no longer available"
+msgstr "Li modele n' est pus disponåve"
+
+msgid "No free name for this template"
+msgstr "I n' a pont d' no libe po ç' modele ci"
+
 msgid "Format"
 msgstr "Format"
+
+msgid "Archive name"
+msgstr "No di l' årtchive"
+
+msgid "Enter a filename."
+msgstr "Etchîve on no d' fitchî."
+
+msgid "The rar command is required to create RAR archives."
+msgstr "Le commande rar est obligatoire pour créer des archives RAR."
+
+msgid "An item with this name already exists."
+msgstr "Ind a ddja on elemint avou ç' no la."
+
+msgid "Compress"
+msgstr "Comprimer"
+
+msgid "Creation cancelled."
+msgstr "Creyåcion anulêye."
+
+msgid "The selected items must share a folder"
+msgstr "Les éléments tchoezis divèt esse e minme dossier"
+
+#, rust-format
+msgid "{tool} is required to create this archive."
+msgstr "I fåt {tool} po fé ciste årtchive la."
+
+msgid "Show in Files"
+msgstr "Mostrer dins Fitchîs"
+
+msgid "Move to Trash"
+msgstr "Mouwer dins l' poubelle"
 
 msgid "Unmount"
 msgstr "Démonter"
@@ -234,23 +374,56 @@ msgstr "Ejecter"
 msgid "Properties"
 msgstr "Prôpietés"
 
+#, rust-format
+msgid "{size} Volume"
+msgstr "{size} Volume"
+
+msgid "DVD Drive"
+msgstr "Leyijrece DVD"
+
+msgid "No readable disc"
+msgstr "Aucun diske lisible"
+
 msgid "Could not open GNOME Disks."
 msgstr "Impossible d'ouvrir GNOME Disks."
 
 msgid "The drive changed or is no longer available."
 msgstr "Le disque s'est modifié ou n'est plus disponible."
 
+msgid "Could not unmount the volume."
+msgstr "Impossible de démonter le volume."
+
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
-"Ce disque partage l'alimentation avec d'autres disques. Démontez ses volumes"
-" séparément."
+"Ce disque partage l'alimentation avec d'autres disques. Démontez ses volumes "
+"séparément."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Ce disque ne peut pas être éjecté. Démontez ses volumes séparément."
 
-msgid "Could not unmount the volume."
-msgstr "Impossible de démonter le volume."
+#, rust-format
+msgid "{path}: extract needs an archive file."
+msgstr "{path}: po-z etrifler, i fåt on fitchî d' årtchive."
+
+#, rust-format
+msgid "{path}: no folder to extract into."
+msgstr "{path}: pont di ridant po-z etrifler."
+
+#, rust-format
+msgid "Extracting {label} stopped."
+msgstr "L' etriflaedje di {label} a sté aresté."
+
+msgid "Moving to trash"
+msgstr "Bodje e l' poubelle"
+
+#, rust-format
+msgid "{path}: nothing to write out."
+msgstr "{path}: pont d' çou k' i fåt scrire."
+
+#, rust-format
+msgid "{name}: cannot start a worker to write it out."
+msgstr "{name}: on n' pout nén comincî on ouvrî po l' scrire."
 
 msgid "Open With"
 msgstr "Ouvrir avec"
@@ -258,8 +431,127 @@ msgstr "Ouvrir avec"
 msgid "No application is registered for this file."
 msgstr "Aucune application n'est enregistrée pour ce fichier."
 
+#, rust-format
+msgid "Open with {name}"
+msgstr "Drovi avou {name}"
+
+#, rust-format
+msgid "Cannot open with {name}: {error}"
+msgstr "Nén possibe di drovi avou {name}: {error}"
+
+msgid "Untitled folder"
+msgstr "Ridant sins no"
+
+#, rust-format
+msgid "{path}: paste needs a folder on disk."
+msgstr "{path}: po cloller, i fåt on ridant so l' deke."
+
+#, rust-format
+msgid "{name}: not a file on disk."
+msgstr "{name}: ni est nén on fitchî so l' deke."
+
+#, rust-format
+msgid "{name}: cannot copy a folder into itself."
+msgstr "{name}: on n' pout nén copî on ridant e lu-minme."
+
+#, rust-format
+msgid "{name}: already in this folder."
+msgstr "{name}: est ddja dins ç' ridant ci."
+
+#, rust-format
+msgid "{name}: cannot move a folder into itself."
+msgstr "{name}: on n' pout nén bodjî on ridant e lu-minme."
+
+#, rust-format
+msgid "{name}: cannot be used as a name."
+msgstr "{name}: ni pout siervi d' no."
+
+#, rust-format
+msgid "{name}: already up to date."
+msgstr "{name}: est ddja a djour."
+
+#, rust-format
+msgid "{name}: not pasted."
+msgstr "{name}: n' a nén stî clolé."
+
+#, rust-format
+msgid "Paste of {items} into {place} cancelled."
+msgstr "Clolaedje di {items} e {place} abolé."
+
+msgid "Operation cancelled"
+msgstr "Operåcion anulêye"
+
+#, rust-format
+msgid "Could not move to Trash; the item was left in place: {error}"
+msgstr "Nén possibe di bodjî e Trash; l' elemint a dmoré e s' plaece: {error}"
+
+msgid "Cannot start a worker for this operation."
+msgstr "On n' pout enonder on ouvrî po ciste operåcion ci."
+
+#, rust-format
+msgid "{verb} stopped"
+msgstr "{verb} aresté"
+
+#, rust-format
+msgid "{rows} moved to trash"
+msgstr "{rows} bodjî e Trash"
+
+#, rust-format
+msgid "{rows} deleted"
+msgstr "{rows} dismetou"
+
 msgid "Nothing to paste."
 msgstr "Rien à coller."
+
+msgid "Multiple folders"
+msgstr "Sacwants ridants"
+
+msgid "Missing destination directory"
+msgstr "Dossier di destinatión manquant"
+
+msgid "Missing temporary file"
+msgstr "Fitchî passadjhî manquant"
+
+#, rust-format
+msgid "{error}. Moved file saved in {place}"
+msgstr "{error}. Li fitchî bodjî a stî waidî dins {place}"
+
+#, rust-format
+msgid "{name}: source and destination are the same"
+msgstr "{name}: l' origine ey l' destinåcion sont pareys"
+
+msgid "Could not safely back up the existing file"
+msgstr "N a yeu moyén di mete a waerante li fitchî ecistant"
+
+#, rust-format
+msgid "a file named {name} already exists."
+msgstr "on fitchî lomé {name} existe ddja."
+
+#, rust-format
+msgid "{label}: not a file on disk."
+msgstr "{label}: ni est nén on fitchî so l' deke."
+
+#, rust-format
+msgid "{label}: not a folder on disk."
+msgstr "{label}: ni est nén on ridant so l' deke."
+
+msgid "Folder name:"
+msgstr "No do ridant:"
+
+msgid "New Folder"
+msgstr "Nouveau dossier"
+
+msgid "New name:"
+msgstr "Novea no:"
+
+msgid "Rename"
+msgstr "Rilomer..."
+
+msgid "Name for the shortcut:"
+msgstr "No po l' racourci:"
+
+msgid "Rename Bookmark"
+msgstr "Rinomer l' marque-pae"
 
 msgid "A name is needed."
 msgstr "Un non est nécésaire."
@@ -270,14 +562,65 @@ msgid_plural "{count} items"
 msgstr[0] "{count} éléments"
 msgstr[1] "{count} éléments"
 
+msgid "Applications"
+msgstr "Programes"
+
+#, rust-format
+msgid "{free} bytes free"
+msgstr "{free} bets naire"
+
+msgid "Move Up"
+msgstr "Bougter e hôt"
+
+msgid "Move Down"
+msgstr "Bougter e bas"
+
 msgid "Reconnect…"
 msgstr "Reconnecter…"
+
+msgid "Do Not Connect at Login"
+msgstr "Ni nén si raloyî al coneccion"
+
+msgid "Connect at Login"
+msgstr "Si raloyî al coneccion"
 
 msgid "File name"
 msgstr "Non du fichier"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Open Files"
+msgstr "Drovi des fitchîs"
+
+msgid "Select Folder"
+msgstr "Tchoezi on dossi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Save Files"
+msgstr "Schåver les fitchîs"
+
+msgid "UFlinux Files"
+msgstr "UFlinux Fitchîs"
+
 msgid "_Cancel"
 msgstr "_Annuler"
+
+msgid "_Open"
+msgstr "_Drovi"
+
+msgid "_Select"
+msgstr "_Tchoezi"
+
+msgid "_Save"
+msgstr "_Schåver"
+
+msgid "Back (Alt+Left)"
+msgstr "En erî (Alt+Left)"
+
+msgid "Forward (Alt+Right)"
+msgstr "En avant (Alt+Right)"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Activer/désactiver la barre latérale (F9)"
 
 msgid "Folder location"
 msgstr "Emplacement du dossier"
@@ -285,8 +628,53 @@ msgstr "Emplacement du dossier"
 msgid "Search this folder"
 msgstr "Chercher dans ce dossier"
 
+msgid "Parent Folder (Alt+Up)"
+msgstr "Dossi parint (Alt+Up)"
+
+msgid "Search (Ctrl+F)"
+msgstr "Cweri (Ctrl+F)"
+
+msgid "Grid View"
+msgstr "Veyowe e grile"
+
+msgid "List View"
+msgstr "Veyowe e liste"
+
+msgid "Sort by Name"
+msgstr "Reler pa no"
+
+msgid "Sort by Size"
+msgstr "Reler pa grandor"
+
+msgid "Sort by Type"
+msgstr "Reler pa sôre"
+
+msgid "Sort by Date"
+msgstr "Reler pa date"
+
+msgid "Automatic Preview"
+msgstr "Aperçu automatique"
+
+msgid "Show Hidden Files"
+msgstr "Mostrî les fitchîs catchîs"
+
+msgid "Refresh"
+msgstr "Rafrichessi"
+
 msgid "View and Sort"
 msgstr "Afficher et trier"
+
+msgid "New Folder (Ctrl+Shift+N)"
+msgstr "Novea dossi (Ctrl+Shift+N)"
+
+msgid "Parent Folder"
+msgstr "Dossier parent"
+
+#, rust-format
+msgid "Save {count} file in the current folder"
+msgid_plural "Save {count} files in the current folder"
+msgstr[0] "Waidî {count} fitchî e ridant curent"
+msgstr[1] "Waidî {count} fitchîs e ridant curent"
 
 msgid "File _name"
 msgstr "_non du fichier"
@@ -309,11 +697,20 @@ msgstr "Creyer"
 msgid "Could not create the folder"
 msgstr "Échec de la création du dossier"
 
+msgid "Replace existing file?"
+msgstr "Rimplacî l' fitchî ecistant ?"
+
+msgid "A file with this name already exists."
+msgstr "Ind a ddja on fitchî avou ç' no la."
+
 msgid "Replace"
 msgstr "Remplacer"
 
 msgid "Enter an absolute path or a local file URI"
 msgstr "Saisissez un chemin absolu ou une URI de fichier local"
+
+msgid "Open Folder"
+msgstr "Drovi l' ridant"
 
 msgid "Choose a local folder or a connected drive"
 msgstr "Choisissez un dossier local ou un disque connecté"
@@ -324,8 +721,63 @@ msgstr "Cåre…"
 msgid "Folder unavailable"
 msgstr "Dossier indisponible"
 
+msgid "No matching files"
+msgstr "Nou fitchî k' responne"
+
+msgid "No available items"
+msgstr "Nou elemint disponåve"
+
+msgid "No files here"
+msgstr "Pupont d' fitchî chal"
+
+msgid "Bookmark This Folder"
+msgstr "Risservi ç' dossier ci e favoris"
+
+msgid "Remove Bookmark"
+msgstr "Oster l' markieu"
+
+msgid "Extract to Folder"
+msgstr "Etrifler e dossier"
+
 msgid "Open in Terminal"
 msgstr "Ouvrir dans le Terminal"
+
+msgid "Empty Trash…"
+msgstr "Vidanger la corbeille…"
+
+msgid "Restore"
+msgstr "Ristaurer"
+
+msgid "Open in New Tab"
+msgstr "Drovi e-n on novea longlet"
+
+msgid "Open in Other Pane"
+msgstr "Drovi e l' ôte panele"
+
+msgid "Copy to Other Pane"
+msgstr "Copî e l' ôte panele"
+
+msgid "Move to Other Pane"
+msgstr "Bodjî e l' ôte panele"
+
+msgid "More Actions"
+msgstr "D' ôtes accions"
+
+msgid "(empty file)"
+msgstr "(fitchî vude)"
+
+msgid "(cannot be shown)"
+msgstr "(ni pout nén esse håyné)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Size"
+msgstr "Grandeu"
+
+msgid "Date modified"
+msgstr "Date de modification"
+
+msgid "Permissions"
+msgstr "Autorisations"
 
 msgid "No visible items"
 msgstr "Aucun élément visible"
@@ -334,11 +786,43 @@ msgstr "Aucun élément visible"
 msgid "Preview"
 msgstr "Vey divant"
 
+msgid "Next File"
+msgstr "Fitchî shuvant"
+
+msgid "Previous File"
+msgstr "Fitchî di dvant"
+
+msgid "Open With…"
+msgstr "Ouvrir avec…"
+
+msgid "Expand Preview"
+msgstr "Ragrandi l’ prévoeyaedje"
+
+msgid "Close Preview"
+msgstr "Clôre li prévoeyaedje"
+
+msgid "Select a file to preview"
+msgstr "Tchoezixhoz on fitchî po l’ prévey"
+
+#, rust-format
+msgid "{count} item selected · {size} in files"
+msgid_plural "{count} items selected · {size} in files"
+msgstr[0] "{count} cayet tchoezi · {size} di fitchîs"
+msgstr[1] "{count} cayets tchoezis · {size} di fitchîs"
+
 msgid "Contents"
 msgstr "Contenu"
 
 msgid "Reading…"
 msgstr "Lecture…"
+
+#, rust-format
+msgid ""
+"Original location: {path}\n"
+"Deleted: {date}"
+msgstr ""
+"Eplaeçmint d’ oridjinne: {path}\n"
+"Disfacé: {date}"
 
 msgid "Play preview"
 msgstr "Lancer l'avant-visualisation"
@@ -346,20 +830,35 @@ msgstr "Lancer l'avant-visualisation"
 msgid "This media cannot be played here."
 msgstr "Ce média ne peut pas être lu ici."
 
+msgid "Size unknown"
+msgstr "Grandeu nén cnoxhowe"
+
+msgid "Link Target"
+msgstr "Cible du lien"
+
 msgid "Copy Location"
 msgstr "Copier l'emplacement"
 
 msgid "Open Parent Folder"
 msgstr "Ouvrir le dossier parent"
 
-msgid "Permissions"
-msgstr "Autorisations"
-
 msgid "Nothing could be read"
 msgstr "Rien n'aurait pu être lu"
 
+msgid "The search answer is not one this program can read."
+msgstr "Li programe n' pout nén liire li réponse do cwerwa."
+
 msgid "Search files and apps"
 msgstr "Chercher dans les fichiers et les apps"
+
+msgid "Folder and Subfolders"
+msgstr "Dossier et sous-dossiers"
+
+msgid "Home"
+msgstr "Domicile"
+
+msgid "Everywhere"
+msgstr "Totavins"
 
 msgid "Where to look"
 msgstr "Où chercher"
@@ -376,13 +875,35 @@ msgstr "Recherche en cours…"
 msgid "That search is too long to send."
 msgstr "Cette recherche est trop longue pour être envoyée."
 
+#, rust-format
+msgid "Indexing {what} — {phase}"
+msgstr "Fijhaedje di l' indece di {what} — {phase}"
+
+#, rust-format
+msgid "Indexing {what} — {done} of {total} done"
+msgstr "Fijhaedje di l' indece di {what} — {done} so {total} fwaits"
+
+#, rust-format
+msgid "Showing {shown} of {total} matches"
+msgstr "Mostrés {shown} di {total} corespondaedjes"
+
 msgid "No matches"
 msgstr "Aucun résultat"
 
+#, rust-format
+msgid "{count} match"
+msgid_plural "{count} matches"
+msgstr[0] "{count} éléments"
+msgstr[1] "{count} éléments"
+
+#, rust-format
+msgid "Search is not available: {reason}"
+msgstr "Li cwerwa n' est nén disponibe: {reason}"
+
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
-"La recherche n'est pas en cours. Lancez uflinux-searchd, ou déconnectez-vous"
-" puis reconnectez-vous."
+"La recherche n'est pas en cours. Lancez uflinux-searchd, ou déconnectez-vous "
+"puis reconnectez-vous."
 
 msgid "Search took too long to answer. Try again."
 msgstr "La recherche a mis trop de temps à répondre. Réessayez."
@@ -442,6 +963,10 @@ msgstr "Vitesse de transfert"
 msgid "Measuring speed…"
 msgstr "Mesure de la vitesse…"
 
+#, rust-format
+msgid "{verb} {detail} from {from} to {to}"
+msgstr "{verb} {detail} di {from} a {to}"
+
 msgid "100% complete"
 msgstr "100% ccomplet"
 
@@ -480,6 +1005,28 @@ msgstr "En pause · {written} écrit"
 msgid "{written} so far"
 msgstr "{written} pour l'instant"
 
+#, rust-format
+msgid "about {count} seconds"
+msgstr "a pô près {count} segondes"
+
+#, rust-format
+msgid "about {count} minute"
+msgid_plural "about {count} minutes"
+msgstr[0] "{count} éléments"
+msgstr[1] "{count} éléments"
+
+#, rust-format
+msgid "about {count} hour"
+msgid_plural "about {count} hours"
+msgstr[0] "a pô près {count} eure"
+msgstr[1] "a pô près {count} eures"
+
+#, rust-format
+msgid "about {count} day"
+msgid_plural "about {count} days"
+msgstr[0] "a pô près {count} djoû"
+msgstr[1] "a pô près {count} djoûs"
+
 msgid "File Operations"
 msgstr "Opérations sur fichiers"
 
@@ -489,14 +1036,73 @@ msgstr "Mettre tout en pause"
 msgid "Cancel All"
 msgstr "Annuler tout"
 
+msgid "In progress"
+msgstr "En alaedje"
+
+#, rust-format
+msgid "File operations ({count}) · {status}"
+msgstr "Operåcions so les fitchîs ({count}) · {status}"
+
+msgid "Resume All"
+msgstr "Rprinde tot"
+
 msgid "Show transfer details"
 msgstr "Affiche les détails du transfert"
+
+#, rust-format
+msgid "Moved back {rows} from the trash"
+msgstr "Rametou {rows} foû do Trash"
+
+#, rust-format
+msgid "Moved back {rows}"
+msgstr "Rametou {rows}"
+
+#, rust-format
+msgid "Removed {rows}"
+msgstr "Oisté {rows}"
+
+#, rust-format
+msgid " Check {folder} for unrestored files."
+msgstr " Loukîz e {folder} po les fitchîs nén rivnou."
 
 msgid "Undoing stopped"
 msgstr "Annulation arrêtée"
 
+#, rust-format
+msgid "replaced {name}, whose old contents are gone."
+msgstr "rplacyî {name}, k' l' ancyin contnou a stî pierdou."
+
+#, rust-format
+msgid "replaced {name}, and could not keep it."
+msgstr "rplacyî {name}, et on n' a nén poleu l' waidî."
+
+#, rust-format
+msgid "Could not restore {name} ({error}). Original saved at {place}"
+msgstr ""
+"Nén possibe di rimete {name} e plaece ({error}). Li fitchî d' origine a stî "
+"waidî a {place}"
+
+#, rust-format
+msgid "{count} of {shown} item selected"
+msgid_plural "{count} of {shown} items selected"
+msgstr[0] "{count} di {shown} elemint tchoezi"
+msgstr[1] "{count} di {shown} elemints tchoezis"
+
 msgid "Empty folder"
 msgstr "Dossier vide"
+
+msgid "No matches. Clear the search to show all items."
+msgstr ""
+"Aucune correspondance. Efface la recherche pour afficher tous les éléments."
+
+msgid "Clear Search"
+msgstr "Netyî l' cwerwa"
+
+msgid "Could not load this location. Press F5 to retry."
+msgstr "Ce lieu n'a pu être chargé. Appuyez sur F5 pour réessayer."
+
+msgid "Retry"
+msgstr "Rissayî"
 
 msgid "Columns"
 msgstr "Colonnes"
@@ -504,14 +1110,21 @@ msgstr "Colonnes"
 msgid "Restore Selected"
 msgstr "Restaurer ce qui est sélectionné"
 
-msgid "Empty Trash…"
-msgstr "Vidanger la corbeille…"
-
 msgid "Main Menu"
 msgstr "Menu principal"
 
 msgid "Could not start loading this collection."
 msgstr "Échec du lancement du chargement de cette collection."
+
+#, rust-format
+msgid "{path}: cannot start a reader."
+msgstr "{path}: on n' pout nén comincî on lijheu."
+
+#, rust-format
+msgid "{path}: changes here will not appear until this folder is reloaded."
+msgstr ""
+"{path}: les candjmints ci n' aparexhront nén disk' a tant ki ç' dossier ci "
+"ni seaxhe rechargî."
 
 msgid "Trash is empty"
 msgstr "La corbeille est vide"
@@ -526,14 +1139,18 @@ msgstr "Rien n'a encore été marqué d'une étoile"
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} indisponibles"
 
-msgid "Could not load this location. Press F5 to retry."
-msgstr "Ce lieu n'a pu être chargé. Appuyez sur F5 pour réessayer."
+msgid "Enter Administrator Mode"
+msgstr "Entrer dans le mode Administrateur"
 
 msgid "Restore this item from Trash before opening it."
 msgstr "Restaurer cet élément du Panier avant de l'ouvrir."
 
-msgid "Toggle Sidebar (F9)"
-msgstr "Activer/désactiver la barre latérale (F9)"
+#, rust-format
+msgid "Cannot open {name}: {error}"
+msgstr "Nén possibe di drovi {name}: {error}"
+
+msgid "Dismiss"
+msgstr "Fermer"
 
 msgid "Show All Tabs"
 msgstr "Afficher tous les onglets"
@@ -559,9 +1176,11 @@ msgstr "Adress"
 msgid "Filter names in this folder"
 msgstr "Filtrer les noms dans ce dossier"
 
-msgid "No matches. Clear the search to show all items."
-msgstr ""
-"Aucune correspondance. Efface la recherche pour afficher tous les éléments."
+msgid "New Tab"
+msgstr "Novele lingalette"
+
+msgid "Split View"
+msgstr "Vuwe divizêye"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keyboard Shortcuts"
@@ -573,31 +1192,21 @@ msgstr "Rivocî"
 msgid "Sidebar"
 msgstr "Barre latérale"
 
-msgid "Automatic Preview"
-msgstr "Aperçu automatique"
-
-msgid "New Folder"
-msgstr "Nouveau dossier"
-
 msgid "Show hidden files"
 msgstr "Afficher les fichiers cachés"
 
-msgid "Picture previews"
-msgstr "Aperçus d'images"
+msgid "Show file extensions"
+msgstr "Mostrer les cawetes des fitchîs"
+
+msgid "File previews"
+msgstr "Prévoeyaedjes des fitchîs"
 
 msgid "New window"
 msgstr "Nouvelle fenêtre"
 
 # Matched against installed GNOME translation catalogs.
-msgid "Size"
-msgstr "Grandeu"
-
-# Matched against installed GNOME translation catalogs.
 msgid "Type"
 msgstr "Sôre"
-
-msgid "Date modified"
-msgstr "Date de modification"
 
 msgid "Reverse order"
 msgstr "Ordre inversé"
@@ -608,8 +1217,9 @@ msgstr "Afficher"
 msgid "Sort By"
 msgstr "Trier par"
 
-msgid "This volume cannot be opened."
-msgstr ""
+#, rust-format
+msgid "Cannot open network connection: {error}"
+msgstr "Nén possibe di drovi l' raloyaedje do rweyå: {error}"
 
 msgid "Drive ejected."
 msgstr "Drive ejecté."
@@ -617,17 +1227,11 @@ msgstr "Drive ejecté."
 msgid "Drive operation failed."
 msgstr "L'opération du drive a échoué."
 
-msgid "The mount point is in use."
-msgstr ""
-
 msgid "Volume mounted"
 msgstr "Volume monté"
 
 msgid "Volume safe to remove"
 msgstr "Volume sécur pou être retiré"
-
-msgid "Could not change the volume mount"
-msgstr ""
 
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Débranchez le partage obsolète avant de le reconnecter."
@@ -636,12 +1240,11 @@ msgid "Could not save the login preference. Try again shortly."
 msgstr ""
 "Échec de l'enregistrement de la préférence de connexion. Réessayez bientôt."
 
-msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"Seuls les fichiers locaux et les partages montés peuvent être supprimés."
+msgid "Could not create link."
+msgstr "N'aa pu créer de lien."
 
-msgid "Could not read the dropped files."
-msgstr "Échec de la lecture des fichiers supprimés."
+msgid "Restoring from Trash"
+msgstr "Ristauraedje foû del poubelle"
 
 #, rust-format
 msgid "Bookmark removed for {name}"
@@ -650,6 +1253,12 @@ msgstr "L'élément favori a été retiré pour {name}"
 #, rust-format
 msgid "Bookmarked {name}"
 msgstr "Favorisé {name}"
+
+msgid "Bookmark renamed"
+msgstr "Markieu rinomé"
+
+msgid "That bookmark is no longer in the sidebar"
+msgstr "C' elemint favori n' est pus el barre latérale"
 
 #, rust-format
 msgid "Permanently delete {count} item?"
@@ -663,8 +1272,9 @@ msgstr "Ces éléments ne peuvent pas être récupérés du Corbeil."
 msgid "Delete Permanently"
 msgstr "Supprimer définitivement"
 
-msgid "The rar command is required to create RAR archives."
-msgstr "Le commande rar est obligatoire pour créer des archives RAR."
+#, rust-format
+msgid "Could not copy files: {error}"
+msgstr "Nén possibe di copî les fitchîs: {error}"
 
 msgid "This folder is unavailable."
 msgstr "Ce dossier n'est pas disponible."
@@ -675,14 +1285,172 @@ msgstr "Impossible d'ouvrir le Terminal."
 msgid "Send via Bluetooth…"
 msgstr "Envoyer via Bluetooth…"
 
+msgid "New Document"
+msgstr "Novea documint"
+
 msgid "Parent folders"
 msgstr "Dossiers parents"
 
-msgid "Dismiss"
-msgstr "Fermer"
+msgid "Administrator Mode"
+msgstr "Mode administrateur"
+
+msgid "Exit"
+msgstr "Sortir"
+
+msgid "Exit Administrator Mode"
+msgstr "Sortir du mode administrateur"
+
+msgid "Administrator authentication was cancelled or failed."
+msgstr "L'authentification de l'administrateur a été annulée ou a échoué."
+
+msgid "Absolute path"
+msgstr "Chemin absolu"
+
+msgid "Reload"
+msgstr "Recharger"
+
+msgid "New File"
+msgstr "Noufichier"
+
+msgid "Copy To…"
+msgstr "Copier vers…"
+
+msgid "Move To…"
+msgstr "Déplacer vers…"
+
+msgid "Save"
+msgstr "Saver"
+
+msgid "Save or cancel the current edit first."
+msgstr "Sauvegarde d'abord l'édition actuelle ou annule-la."
+
+msgid "Administrator Mode only supports local folders."
+msgstr "Le mode Administrateur n'accepte que les dossiers locaux."
+
+msgid "Working…"
+msgstr "Travail en cours…"
+
+msgid "Could not complete the operation"
+msgstr "L'opération n'a pu être finalisée"
+
+msgid "Administrator connection closed. Exit and try again."
+msgstr "La connexion de l'administrateur a été fermée. Quitte et réessaie."
+
+msgid "Select a file or folder first."
+msgstr "Sélectionne d'abord un fichier ou un dossier."
+
+#, rust-format
+msgid "Permanently delete {path} and all its contents?"
+msgstr "Supprimer définitivement {path} et tout son contenu ?"
+
+msgid "Enter the full destination path, including the new name."
+msgstr "Saisis le chemin de destination complet, y compris le nouvel nom."
+
+msgid "Invalid name or path"
+msgstr "Nom ou chemin invalide"
+
+msgid "This folder is read-only."
+msgstr "Ci dossier ci est nénk' liyåve."
+
+msgid "Open Desktop in Files"
+msgstr "Ouvrir l' sicribanne dins Fitchîs"
+
+msgid "Change Wallpaper"
+msgstr "Tchandjî l' papîr peint"
+
+msgid "Display Settings"
+msgstr "Rangumints d' afichåve"
+
+msgid "Delete"
+msgstr "Disfacer"
+
+msgid "Copy"
+msgstr "Copî"
+
+msgid "Only local files and mounted shares can be dropped."
+msgstr ""
+"Seuls les fichiers locaux et les partages montés peuvent être supprimés."
+
+msgid "Could not read the dropped files."
+msgstr "Échec de la lecture des fichiers supprimés."
+
+msgid "A folder cannot be dropped into itself."
+msgstr "On n' pout nén drover on dossier dins lu-minme."
+
+msgid "The link target is unavailable or invalid."
+msgstr "L’objectif du lien n’est pas disponibl ou n’est pas valable."
+
+msgid "New Shortcut"
+msgstr "Nouvelle raccourci"
+
+msgid "File, folder or web address"
+msgstr "Fichier, dossier ou adresse web"
+
+msgid "Destination folder"
+msgstr "Dossier de destinatión"
+
+msgid "The Desktop folder is unavailable."
+msgstr "Le dossier Desktop n'est pas disponibl."
+
+msgid "New Shortcut…"
+msgstr "Nouvelle raccourci…"
+
+msgid "Paste as Link"
+msgstr "Coller comme lien"
+
+msgid "Open Target Location"
+msgstr "Locatioun vum Zil opmaachen"
+
+msgid "Create Symbolic Link"
+msgstr "Créer un lien symbolique"
+
+msgid "Create Desktop Shortcut"
+msgstr "Créer un raccourci bureau"
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Nouvelle onglet (Ctrl+T)"
+
+msgid "Paired tab"
+msgstr "Onglet apparié"
+
+msgid "Tabs and panes"
+msgstr "Onglets et panelès"
+
+msgid "Next tab"
+msgstr "Lingalette shuvante"
+
+msgid "Previous tab"
+msgstr "Lingalette di dvant"
+
+msgid "Grid"
+msgstr "Grile"
+
+msgid "List"
+msgstr "Djivêye"
+
+msgid "Restore Closed Tab"
+msgstr "Ristaurer l' onglet clôs"
+
+msgid "Move Tab to New Window"
+msgstr "Bodjî l' onglet e novele fénêtre"
+
+msgid "Close Other Tabs"
+msgstr "Clôre les ôtes onglets"
+
+msgid "Close Tab"
+msgstr "Clôre l' lingalette"
+
+msgid "Icon size"
+msgstr "Grandeu des imådjetes"
+
+msgid "Zoom out"
+msgstr "Raptitixhî"
+
+msgid "Zoom in"
+msgstr "Ragrandixhî"
+
+msgid "Reset zoom"
+msgstr "Rimete li grandeu"
 
 # Matched against installed GNOME translation catalogs.
 msgid "File Manager"
@@ -714,11 +1482,8 @@ msgstr "Déconnecter un partage de rseau géré"
 msgid "Disconnect a managed network share."
 msgstr "Déconnecter un partage de rseau géré."
 
-msgid "Mount a local volume"
-msgstr ""
-
-msgid "Mount a local volume."
-msgstr ""
+msgid "Authenticate to manage protected files in this tab."
+msgstr "S'authentifier pour gérer les fichiers protégés dans cette onglet."
 
 msgid "Safely unmount a local volume"
 msgstr "Démonter en toute sécurité un volume local"
@@ -726,213 +1491,5 @@ msgstr "Démonter en toute sécurité un volume local"
 msgid "Safely unmount a local volume."
 msgstr "Démontez en sécurité un volume local."
 
-
-msgid "Rename"
-msgstr "Rilomer..."
-
-msgid "Save"
-msgstr "Saver"
-
-
-msgid "Enter Administrator Mode"
-msgstr "Entrer dans le mode Administrateur"
-
-msgid "Administrator Mode"
-msgstr "Mode administrateur"
-
-msgid "Exit"
-msgstr "Sortir"
-
-msgid "Exit Administrator Mode"
-msgstr "Sortir du mode administrateur"
-
-msgid "Administrator authentication was cancelled or failed."
-msgstr "L'authentification de l'administrateur a été annulée ou a échoué."
-
-msgid "Absolute path"
-msgstr "Chemin absolu"
-
-msgid "Parent Folder"
-msgstr "Dossier parent"
-
-msgid "Reload"
-msgstr "Recharger"
-
-msgid "New File"
-msgstr "Noufichier"
-
-msgid "Copy To…"
-msgstr "Copier vers…"
-
-msgid "Move To…"
-msgstr "Déplacer vers…"
-
-msgid "Save or cancel the current edit first."
-msgstr "Sauvegarde d'abord l'édition actuelle ou annule-la."
-
-msgid "Administrator Mode only supports local folders."
-msgstr "Le mode Administrateur n'accepte que les dossiers locaux."
-
-msgid "Working…"
-msgstr "Travail en cours…"
-
-msgid "Could not complete the operation"
-msgstr "L'opération n'a pu être finalisée"
-
-msgid "Administrator connection closed. Exit and try again."
-msgstr "La connexion de l'administrateur a été fermée. Quitte et réessaie."
-
-msgid "Select a file or folder first."
-msgstr "Sélectionne d'abord un fichier ou un dossier."
-
-#, rust-format
-msgid "Permanently delete {path} and all its contents?"
-msgstr "Supprimer définitivement {path} et tout son contenu ?"
-
-msgid "Enter the full destination path, including the new name."
-msgstr "Saisis le chemin de destination complet, y compris le nouvel nom."
-
-msgid "Invalid name or path"
-msgstr "Nom ou chemin invalide"
-
-msgid "Paired tab"
-msgstr "Onglet apparié"
-
-msgid "Authenticate to manage protected files in this tab."
-msgstr "S'authentifier pour gérer les fichiers protégés dans cette onglet."
-
-
-msgid "Link Target"
-msgstr "Cible du lien"
-
-msgid "Destination folder"
-msgstr "Dossier de destinatión"
-
-#, rust-format
-msgid "{size} Volume"
-msgstr "{size} Volume"
-
-msgid "New Shortcut"
-msgstr "Nouvelle raccourci"
-
-msgid "File, folder or web address"
-msgstr "Fichier, dossier ou adresse web"
-
-msgid "New Shortcut…"
-msgstr "Nouvelle raccourci…"
-
-msgid "Paste as Link"
-msgstr "Coller comme lien"
-
-msgid "Could not create link."
-msgstr "N'aa pu créer de lien."
-
-msgid "The Desktop folder is unavailable."
-msgstr "Le dossier Desktop n'est pas disponibl."
-
-msgid "Create Symbolic Link"
-msgstr "Créer un lien symbolique"
-
-msgid "Open Target Location"
-msgstr "Locatioun vum Zil opmaachen"
-
-msgid "Create Desktop Shortcut"
-msgstr "Créer un raccourci bureau"
-
-msgid "The link target is unavailable or invalid."
-msgstr "L’objectif du lien n’est pas disponibl ou n’est pas valable."
-
-msgid "Show file extensions"
-msgstr "Mostrer les cawetes des fitchîs"
-
-msgid "File previews"
-msgstr "Prévoeyaedjes des fitchîs"
-
-msgid "Icon size"
-msgstr "Grandeu des imådjetes"
-
-msgid "Zoom out"
-msgstr "Raptitixhî"
-
-msgid "Zoom in"
-msgstr "Ragrandixhî"
-
-msgid "Reset zoom"
-msgstr "Rimete li grandeu"
-
-msgid "Open"
-msgstr "Louvir"
-
-msgid "Open With…"
-msgstr "Ouvrir avec…"
-
-msgid "(empty file)"
-msgstr "(fitchî vude)"
-
-msgid "(cannot be shown)"
-msgstr "(ni pout nén esse håyné)"
-
-msgid "Next File"
-msgstr "Fitchî shuvant"
-
-msgid "Previous File"
-msgstr "Fitchî di dvant"
-
-msgid "Expand Preview"
-msgstr "Ragrandi l’ prévoeyaedje"
-
-msgid "Close Preview"
-msgstr "Clôre li prévoeyaedje"
-
-msgid "Select a file to preview"
-msgstr "Tchoezixhoz on fitchî po l’ prévey"
-
-#, rust-format
-msgid ""
-"Original location: {path}\n"
-"Deleted: {date}"
-msgstr ""
-"Eplaeçmint d’ oridjinne: {path}\n"
-"Disfacé: {date}"
-
-#, rust-format
-msgid "{count} item selected · {size} in files"
-msgid_plural "{count} items selected · {size} in files"
-msgstr[0] "{count} cayet tchoezi · {size} di fitchîs"
-msgstr[1] "{count} cayets tchoezis · {size} di fitchîs"
-
-msgid "Applications could not be loaded"
-msgstr "Les programes n' ont nén pô s' tchårjî"
-
-msgid "Applications"
-msgstr "Programes"
-
-msgid "Application unavailable"
-msgstr "Programme nén disponibe"
-
-msgid "UFlinux Store is unavailable"
-msgstr "UFlinux Store est nén disponibe"
-
-msgid "Show in UFlinux Store"
-msgstr "Mostrer dins UFlinux Store"
-
-msgid "Show in Files"
-msgstr "Mostrer dins Fitchîs"
-
-msgid "Move to Trash"
-msgstr "Mouwer dins l' poubelle"
-
-msgid "This folder is read-only."
-msgstr "Ci dossier ci est nénk' liyåve."
-
-msgid "Open Desktop in Files"
-msgstr "Ouvrir l' sicribanne dins Fitchîs"
-
-msgid "Change Wallpaper"
-msgstr "Tchandjî l' papîr peint"
-
-msgid "Display Settings"
-msgstr "Rangumints d' afichåve"
-
-msgid "A folder cannot be dropped into itself."
-msgstr "On n' pout nén drover on dossier dins lu-minme."
+#~ msgid "Picture previews"
+#~ msgstr "Aperçus d'images"

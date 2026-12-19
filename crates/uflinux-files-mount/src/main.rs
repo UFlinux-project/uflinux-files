@@ -179,7 +179,6 @@ fn device_dispatch(argv: &[String]) -> Result<u8, String> {
     if argv.len() != 5 || argv[1] != "--device" || argv[3] != "--target" {
         return Err("device request expects device-unmount --device /dev/NAME --target DIR".into());
     }
-    let owner = owner()?;
     let source = PathBuf::from(&argv[2]);
     let device =
         std::fs::canonicalize(&source).map_err(|e| format!("{}: {e}", source.display()))?;
@@ -191,6 +190,11 @@ fn device_dispatch(argv: &[String]) -> Result<u8, String> {
     {
         return Err("the source is not a block device under /dev".into());
     }
+    // Only after the request is well formed: whose session this is has nothing to
+    // do with a caller that named a plain directory as its device, and answering
+    // the shape question first keeps the message the same for a test, a terminal
+    // and pkexec alike.
+    let owner = owner()?;
     let target = PathBuf::from(&argv[4]);
     let allowed = PathBuf::from(format!("/run/user/{owner}/ufm/devices"));
     if target.parent() != Some(allowed.as_path()) || target.file_name().is_none() {

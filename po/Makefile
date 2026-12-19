@@ -4,7 +4,7 @@ POS := $(sort $(wildcard *.po))
 .PHONY: pot update check check-complete install $(DOMAIN).pot
 pot: $(DOMAIN).pot
 $(DOMAIN).pot:
-	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -L Rust -ktr -kmark -ktranslate -ktrn:1,2 -kdngettext:2,3 -ktrc:1c,2 -o $@ $$(find ../crates/uflinux-files/src -name "*.rs" | LC_ALL=C sort)
+	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -L Rust -ktr -kmark -ktranslate -ktrn:1,2 -kdngettext:2,3 -ktrc:1c,2 -kask:2 -kask_checked:2 -kask_checked_with_row:2 -kbutton:1 -krow:1 -kmenu_item:1 -ksubmenu:1 -o $@ $$(find ../crates/uflinux-files/src -name "*.rs" | LC_ALL=C sort)
 	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -j -L Desktop -o $@ ../data/org.uflinux.Files.desktop
 	xgettext --its=its/metadata.its --from-code=UTF-8 --no-location -j -o $@ ../data/org.uflinux.files.mount.policy
 	sed -i '/^"POT-Creation-Date:/d' $@
