@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after trenger et antall sekunder"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} er ikke et tall"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "ukjent valg {option}"
 
@@ -86,39 +88,48 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "En annen nettverksoperasjon pågår. Prøv igjen om et par minutter."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} er allerede montert. Koble fra det først."
 
 msgid "That share is not connected."
 msgstr "Den delen er ikke koblet til."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} er koblet fra."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} er fortsatt montert fordi den er i bruk."
 
 msgid "That share is no longer listed."
 msgstr "Den delen er ikke lenger listet opp."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} var allerede koblet til."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} er montert, men ingenting svarer der, så rengjør det først."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} trenger et passord som aldri ble husket."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} trenger desktop-autentisering. Koble igjen fra Nettverk."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} er fortsatt tilkoblet. Koble den fra først."
 
 msgid "The share is still mounted."
 msgstr "Delen er fortsatt montert."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} er ikke lenger listet opp."
 
@@ -128,9 +139,11 @@ msgstr ""
 "Ikke kan lese servermappen. Kontroller adressen, innloggingen og "
 "rettighetene."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} er montert men ikke responsiv."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} ble ikke montert."
 
@@ -143,6 +156,7 @@ msgstr "Det kreves et passord."
 msgid "Unsupported authentication method."
 msgstr "Ikke støttet autentiseringsmetode."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} er tilkoblet."
 
@@ -193,6 +207,7 @@ msgstr "Ikke tilkoblet"
 msgid "Read-only"
 msgstr "Skrivebeskyttet"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} ledig av {total}"
 
@@ -244,6 +259,7 @@ msgstr "Erstatt med:"
 msgid "The one already there:"
 msgstr "Den som allerede er der:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Bruk på de {count} gjenværende konfliktene"
 
@@ -267,6 +283,7 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Erstatte filen i mappen bare hvis den du kopierer er nyere."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "En mappe med {items}"
 
@@ -274,9 +291,11 @@ msgstr "En mappe med {items}"
 msgid "A folder"
 msgstr "En mappe"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, endret {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "En {kind} med navnet «{name}» finnes allerede i {place}."
 
@@ -330,6 +349,7 @@ msgstr "Sti"
 msgid "path, optional"
 msgstr "sti, valgfritt"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: kan ikke starte en montering"
 
@@ -368,6 +388,7 @@ msgstr "Opprettelsen avbrutt."
 msgid "The selected items must share a folder"
 msgstr "De valgte elementene må ligge i samme mappe"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} kreves for å opprette dette arkivet."
 
@@ -387,6 +408,7 @@ msgstr "Løs ut"
 msgid "Properties"
 msgstr "Egenskaper"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Volum"
 
@@ -401,6 +423,9 @@ msgstr "Ingen lesbar plate"
 
 msgid "Unformatted"
 msgstr "Uformatert"
+
+msgid "Filesystem unknown"
+msgstr "Ukjent filsystem"
 
 msgid "Locked"
 msgstr "Låst"
@@ -432,21 +457,45 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Denne enheten kan ikke tømmes ut. Munt den aktuelle volumene separat."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: utpakking krever en arkivfil."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: ingen mappe å pakke ut til."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Utpakking av {label} ble stoppet."
+
+msgid "Copying"
+msgstr "Kopierer"
+
+msgid "Moving"
+msgstr "Flytter"
 
 msgid "Moving to trash"
 msgstr "Flytter til papirkurven"
 
+msgid "Deleting"
+msgstr "Sletter"
+
+msgid "Extracting"
+msgstr "Pakker ut"
+
+msgid "Compressing"
+msgstr "Komprimerer"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "Angrer"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: ingenting å skrive ut."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: kan ikke starte en prosess for å skrive det ut."
 
@@ -457,57 +506,78 @@ msgstr "Åpne med"
 msgid "No application is registered for this file."
 msgstr "Ingen applikasjon er registrert for denne filen."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Åpne med {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Kan ikke åpne med {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Mappe uten navn"
 
+msgid "Copied"
+msgstr "Kopiert"
+
+msgid "Moved"
+msgstr "Flyttet"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: innliming krever en mappe på disk."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ikke en fil på disk."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: kan ikke kopiere en mappe inn i seg selv."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: er allerede i denne mappen."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: kan ikke flytte en mappe inn i seg selv."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: kan ikke brukes som navn."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: er allerede oppdatert."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: ikke limt inn."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Innliming av {items} i {place} avbrutt."
 
 msgid "Operation cancelled"
 msgstr "Handlingen avbrutt"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Kunne ikke flytte til Trash; elementet ble værende på plass: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Kan ikke starte en prosess for denne operasjonen."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} stoppet"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} flyttet til Trash"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} slettet"
 
@@ -526,21 +596,26 @@ msgstr "Målmappen mangler"
 msgid "Missing temporary file"
 msgstr "Den midlertidige filen mangler"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Flyttet fil lagret i {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: kilde og mål er det samme"
 
 msgid "Could not safely back up the existing file"
 msgstr "Kunne ikke sikkerhetskopiere den eksisterende fila trygt"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "en fil med navnet {name} finnes fra før."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ikke en fil på disk."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ikke en mappe på disk."
 
@@ -567,6 +642,7 @@ msgstr "Gi bokmerke nytt navn"
 msgid "A name is needed."
 msgstr "Det trengs en navn."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "(antall 1) {count} element"
@@ -575,6 +651,7 @@ msgstr[1] "(antall 0, 2, 3, 4, 5, 6, 7, 8) {count} elementer"
 msgid "Applications"
 msgstr "Programmer"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} byte ledig"
 
@@ -683,6 +760,7 @@ msgstr "Ny mappe (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Overordnet mappe"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Lagre {count} fil i gjeldende mappe"
@@ -745,11 +823,23 @@ msgstr "Ingen tilgjengelige oppføringer"
 msgid "No files here"
 msgstr "Ingen filer her"
 
+msgid "Star"
+msgstr "Stjernemerk"
+
+msgid "Unstar"
+msgstr "Fjern stjernemerking"
+
 msgid "Bookmark This Folder"
 msgstr "Legg til denne mappa som bokmerke"
 
 msgid "Remove Bookmark"
 msgstr "Fjern bokmerke"
+
+msgid "Cut"
+msgstr "Klipp ut"
+
+msgid "Paste"
+msgstr "Lim inn"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -821,6 +911,7 @@ msgstr "Lukk forhåndsvisning"
 msgid "Select a file to preview"
 msgstr "Velg en fil for forhåndsvisning"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} element valgt · {size} i filer"
@@ -833,6 +924,10 @@ msgstr "Innhold"
 msgid "Reading…"
 msgstr "Lesing…"
 
+msgid "(Reading…)"
+msgstr "(Lesing…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -896,23 +991,28 @@ msgstr "Søker…"
 msgid "That search is too long to send."
 msgstr "Denne søketiden er for lang til å sende."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Indekserer {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Indekserer {what} — {done} av {total} fullført"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Viser {shown} av {total} treff"
 
 msgid "No matches"
 msgstr "Ingen treff"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "(antall 1) {count} element"
 msgstr[1] "(antall 0, 2, 3, 4, 5, 6, 7, 8) {count} elementer"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Søk er ikke tilgjengelig: {reason}"
 
@@ -981,6 +1081,7 @@ msgstr "Overføringshastighet"
 msgid "Measuring speed…"
 msgstr "Mål hastigheten…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} fra {from} til {to}"
 
@@ -1007,31 +1108,39 @@ msgstr "Pause"
 msgid "Preparing…"
 msgstr "Forberedelse…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Avbrutt · {percent}% cfullført"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cfullført"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Avbrutt · {written} skrevet"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} så langt"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "omtrent {count} sekunder"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "(antall 1) {count} element"
 msgstr[1] "(antall 0, 2, 3, 4, 5, 6, 7, 8) {count} elementer"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "omtrent {count} time"
 msgstr[1] "omtrent {count} timer"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "omtrent {count} dag"
@@ -1050,6 +1159,7 @@ msgstr "Avlytt Alle"
 msgid "In progress"
 msgstr "Pågår"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Filoperasjoner ({count}) · {status}"
 
@@ -1060,31 +1170,39 @@ msgstr "Fortsett alle"
 msgid "Show transfer details"
 msgstr "Vis overføringsdetaljer"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Flyttet tilbake {rows} fra Trash"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "Flyttet tilbake {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "Fjernet {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Sjekk {folder} etter filer som ikke ble gjenopprettet."
 
 msgid "Undoing stopped"
 msgstr "Gjør om stoppet"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "byttet ut {name}, det gamle innholdet er borte."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "byttet ut {name}, og kunne ikke beholde den."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Kunne ikke gjenopprette {name} ({error}). Originalen er lagret i {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} av {shown} element er valgt"
@@ -1119,9 +1237,11 @@ msgstr "Hovedmeny"
 msgid "Could not start loading this collection."
 msgstr "Ikke kunne starte lasting av denne samlingen."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: kan ikke starte en leser."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: endringer her vises ikke før mappa lastes inn på nytt."
 
@@ -1134,6 +1254,7 @@ msgstr "Ingen nylige filer"
 msgid "Nothing starred yet"
 msgstr "Ingenting er stjålet ennå"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} ikke tilgjengelig"
 
@@ -1143,6 +1264,7 @@ msgstr "Gå inn i administratormodus"
 msgid "Restore this item from Trash before opening it."
 msgstr "Gjenopprett dette elementet fra søpla før du åpner det."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Kan ikke åpne {name}: {error}"
 
@@ -1218,6 +1340,7 @@ msgstr "Visning"
 msgid "Sort By"
 msgstr "Sorter etter"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Kan ikke åpne nettverkstilkobling: {error}"
 
@@ -1245,9 +1368,11 @@ msgstr "Kunne ikke opprette lenke."
 msgid "Restoring from Trash"
 msgstr "Gjenoppretter fra Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Merknaden fjernet for {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Merket {name}"
 
@@ -1257,6 +1382,7 @@ msgstr "Bokmerket omdøpt"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Det bokmerket er ikke i sidefeltet lenger"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "(antall 1) Fjern {count} element permanentt?"
@@ -1268,6 +1394,7 @@ msgstr "Disse elementene kan ikke gjenopprettes fra søpla."
 msgid "Delete Permanently"
 msgstr "Slett permanent"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Kunne ikke kopiere filer: {error}"
 
@@ -1334,6 +1461,7 @@ msgstr "Administratorkoblingen er lukket. Avslutt og prøv igjen."
 msgid "Select a file or folder first."
 msgstr "Velg først en fil eller mappe."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Slette {path} permanent og alt innholdet dets?"
 

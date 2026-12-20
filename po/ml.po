@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after-ന് സെക്കൻഡുകളുടെ എണ്ണം വേണം"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} ഒരു സംഖ്യയല്ല"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "അറിയാത്ത ഓപ്ഷൻ {option}"
 
@@ -86,42 +88,51 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "മറ്റൊരു നെറ്റ്വർക്ക് പ്രവർത്തനം നടക്കുകയാണ്. അൽപ്പസമയത്തിനുള്ളിൽ വീണ്ടും ശ്രമിക്കുക."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} ഇതിനകം മൗണ്ട് ചെയ്തിരിക്കുന്നു. ആദ്യം അത് ഡിസ്കണക്ട് ചെയ്യുക."
 
 msgid "That share is not connected."
 msgstr "ആ ഷേര് ബന്ധിപ്പിച്ചിട്ടില്ല."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} ഡിസ്കണക്ട് ചെയ്തിരിക്കുന്നു."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} ഇപ്പോഴും മൗണ്ട് ചെയ്തിരിക്കുന്നു, കാരണം അത്"
 
 msgid "That share is no longer listed."
 msgstr "ആ ഷേര്‍ ഇനി ലിസ്റ്റ് ചെയ്തിട്ടില്ല."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} ഇതിനകം ബന്ധിപ്പിച്ചിരുന്നു."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} മൗണ്ട് ചെയ്തിരിക്കുന്നു, പക്ഷേ അവിടെ ഒന്നും മറുപടി നൽകുന്നില്ല; അതിനാൽ ആദ്യം അത് "
 "ശുദ്ധമാക്കുക."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share}-ന്"
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share}-ന് ഡെസ്ക്ടോപ്പ് പ്രാമാണീകരണം ആവശ്യമാണ്. നെറ്റ്വർക്കിൽ നിന്ന് വീണ്ടും ബന്ധിപ്പിക്കുക."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} ഇപ്പോഴും ബന്ധിപ്പിച്ചിരിക്കുന്നു. ആദ്യം അത് വിച്ഛേദിക്കുക."
 
 msgid "The share is still mounted."
 msgstr "ഷേര് ഇപ്പോഴും മൗണ്ട് ചെയ്തിരിക്കുന്നു."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} ഇനി ലിസ്റ്റ് ചെയ്യപ്പെടുന്നില്ല."
 
@@ -129,9 +140,11 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "സർവർ ഫോൾഡറ് വായിക്കാൻ കഴിയില്ല. വിലാസം, ലോഗിൻ, അനുമതികൾ പരിശോധിക്കുക."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} മൗണ്ട് ചെയ്തിരിക്കുന്നു, പക്ഷേ പ്രതികരിക്കുന്നില്ല."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} മൗണ്ട് ചെയ്തില്ല."
 
@@ -144,6 +157,7 @@ msgstr "ഒരു പാസ്വേഡ് ആവശ്യമാണ്."
 msgid "Unsupported authentication method."
 msgstr "പിന്തുണയില്ലാത്ത പ്രമാണീകരണ രീതി."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} ബന്ധിപ്പിച്ചിരിക്കുന്നു."
 
@@ -194,6 +208,7 @@ msgstr "ബന്ധിച്ചിട്ടില്ല"
 msgid "Read-only"
 msgstr "വായിക്കാന്‍ മാത്രം"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total}-ൽ {free} ഒഴിവ്"
 
@@ -244,6 +259,7 @@ msgstr "ഇത് കൊണ്ട് മാറ്റുക:"
 msgid "The one already there:"
 msgstr "ഇപ്പോൾ ഉള്ളത്:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "ബാക്കിയുള്ള {count} സംഘടനകൾക്ക് ബാധകമാക്കുക"
 
@@ -267,15 +283,18 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "നിങ്ങൾ പകർത്തുന്നത് പുതിയതാണെങ്കിൽ മാത്രം ഫോൾഡറിലെ ഫയൽ മാറ്റിസ്ഥാപിക്കുക."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "{items} അടങ്ങിയ ഫോൾഡർ"
 
 msgid "A folder"
 msgstr "ഒരു ഫോൾഡർ"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, {when}-ൽ മാറ്റിയത്"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{place}-ൽ “{name}” എന്ന {kind} ഇതിനകം ഉണ്ട്."
 
@@ -328,6 +347,7 @@ msgstr "വഴി"
 msgid "path, optional"
 msgstr "വഴി, ഓപ്ഷണൽ"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: മാൗണ്ടിംഗ് തുടങ്ങാനാവില്ല"
 
@@ -366,6 +386,7 @@ msgstr "നിർമ്മാണം റദ്ദാക്കി."
 msgid "The selected items must share a folder"
 msgstr "തിരഞ്ഞെടുത്ത ഇനങ്ങളെല്ലാം ഒരേ ഫോൾഡറിലായിരിക്കണം"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "ഈ ആർക്കൈവ് നിർമ്മിക്കാൻ {tool} ആവശ്യമാണ്."
 
@@ -384,6 +405,7 @@ msgstr "പുറന്തള്ളുക"
 msgid "Properties"
 msgstr "ഗുണഗണങ്ങള്‍"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} വോള്യം"
 
@@ -398,6 +420,9 @@ msgstr "വായിക്കാനാകുന്ന ഡിസ്കില്�
 
 msgid "Unformatted"
 msgstr "ഫോർമാറ്റ് ചെയ്തിട്ടില്ല"
+
+msgid "Filesystem unknown"
+msgstr "ഫയൽസിസ്റ്റം അറിയില്ല"
 
 msgid "Locked"
 msgstr "പൂട്ടിയിരിക്കുന്നു"
@@ -427,21 +452,44 @@ msgstr "ഈ ഡ്രൈവ് മറ്റ് ഡ്രൈവുകളുമാ
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "ഈ ഡ്രൈവ് എജക്ട് ചെയ്യാൻ കഴിയില്ല. അതിന്റെ വോള്യൂമുകൾ വേറിട്ട് അൺമൗണ്ട് ചെയ്യുക."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: എക്സ്ട്രാക്റ്റ് ചെയ്യാൻ ഒരു ആർക്കൈവ് ഫയൽ വേണം."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: എക്സ്ട്രാക്റ്റ് ചെയ്യാൻ ഫോൾഡറില്ല."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} എക്സ്ട്രാക്റ്റ് ചെയ്യുന്നത് നിർത്തി."
+
+msgid "Copying"
+msgstr "പകർത്തുന്നു"
+
+msgid "Moving"
+msgstr "മാറ്റുന്നു"
 
 msgid "Moving to trash"
 msgstr "ചവറ്റുകുട്ടയിലേക്ക് നീക്കുന്നു"
 
+msgid "Deleting"
+msgstr "ഇല്ലാതാക്കുന്നു"
+
+msgid "Extracting"
+msgstr "പുറത്തെടുക്കുന്നു"
+
+msgid "Compressing"
+msgstr "അമർത്തുന്നു"
+
+msgid "Undoing"
+msgstr "പൂർവാവസ്ഥയിലാക്കുന്നു"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: എഴുതാൻ ഒന്നുമില്ല."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: എഴുതുന്നതിന് വർക്കർ തുടങ്ങാനാവില്ല."
 
@@ -452,57 +500,78 @@ msgstr "തുറക്കുവാന്‍ ഉപയോഗിക്കുന�
 msgid "No application is registered for this file."
 msgstr "ഈ ഫയലിന് യാതൊരു ആപ്ലിക്കേഷനും റജിസ്റ്റർ ചെയ്തിട്ടില്ല."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "{name} ഉപയോഗിച്ച് തുറക്കുക"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "{name} ഉപയോഗിച്ച് തുറക്കാനാവില്ല: {error}"
 
 msgid "Untitled folder"
 msgstr "പേരില്ലാത്ത ഫോൾഡർ"
 
+msgid "Copied"
+msgstr "പകർത്തി"
+
+msgid "Moved"
+msgstr "മാറ്റി"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: പേസ്റ്റ് ചെയ്യാൻ ഡിസ്കിൽ ഒരു ഫോൾഡർ വേണം."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ഡിസ്കിലെ ഫയലല്ല."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ഒരു ഫോൾഡറിനെ അതിലേക്ക് തന്നെ പകർത്താനാവില്ല."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: ഇതിനകം ഈ ഫോൾഡറിലുണ്ട്."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ഒരു ഫോൾഡറിനെ അതിലേക്ക് തന്നെ നീക്കാനാവില്ല."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: പേരായി ഉപയോഗിക്കാനാവില്ല."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: ഇതിനകം പുതുക്കിയതാണ്."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: പേസ്റ്റ് ചെയ്തില്ല."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} {place}-ലേക്ക് പേസ്റ്റ് ചെയ്യുന്നത് റദ്ദാക്കി."
 
 msgid "Operation cancelled"
 msgstr "പ്രവർത്തനം റദ്ദാക്കി"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trash-ലേക്ക് നീക്കാനായില്ല; ഇനം അവിടെത്തന്നെ ഉണ്ട്: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "ഈ പ്രവർത്തനത്തിനായി വർക്കർ ആരംഭിക്കാനായില്ല."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} നിർത്തി"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} Trash-ലേക്ക് നീക്കി"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} ഇല്ലാതാക്കി"
 
@@ -521,21 +590,26 @@ msgstr "ലക്ഷ്യ ഫോൾഡർ നൽകിയിട്ടില്�
 msgid "Missing temporary file"
 msgstr "താൽക്കാലിക ഫയൽ ലഭ്യമല്ല"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. നീക്കിയ ഫയൽ {place}-ൽ സൂക്ഷിച്ചു"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: സ്രോതസ്സും ലക്ഷ്യസ്ഥാനവും ഒന്നുതന്നെ"
 
 msgid "Could not safely back up the existing file"
 msgstr "നിലവിലുള്ള ഫയൽ സുരക്ഷിതമായി ബാക്കപ്പ് ചെയ്യാനായില്ല"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} എന്ന പേരിലുള്ള ഫയൽ ഇതിനകം ഉണ്ട്."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ഡിസ്കിലെ ഫയലല്ല."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ഡിസ്കിലെ ഫോൾഡറല്ല."
 
@@ -563,6 +637,7 @@ msgstr "ബുമാർക്കിന്റെ പേര് മാറ്റു�
 msgid "A name is needed."
 msgstr "ഒരു പേര് ആവശ്യമാണ്."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} ഐറ്റം"
@@ -571,6 +646,7 @@ msgstr[1] "{count} ഐറ്റങ്ങൾ"
 msgid "Applications"
 msgstr "പ്രയോഗങ്ങള്‍"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} ബൈറ്റ് ഒഴിവ്"
 
@@ -677,6 +753,7 @@ msgstr "പുതിയ ഫോൾഡർ (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "പേറന്റ് ഫോൾഡർ"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "{count} ഫയൽ നിലവിലെ ഫോൾഡറിൽ സൂക്ഷിക്കുക"
@@ -739,11 +816,23 @@ msgstr "ലഭ്യമായ ഇനങ്ങളില്ല"
 msgid "No files here"
 msgstr "ഇവിടെ ഫയലുകളില്ല"
 
+msgid "Star"
+msgstr "സ്റ്റാർ ചെയ്യുക"
+
+msgid "Unstar"
+msgstr "സ്റ്റാർ നീക്കം ചെയ്യുക"
+
 msgid "Bookmark This Folder"
 msgstr "ഈ ഫോള്‍ഡര്‍ ബുമാർക്കിൽ ചേർക്കുക"
 
 msgid "Remove Bookmark"
 msgstr "ബുക്ക്‌മാർക്ക് നീക്കം ചെയ്യുക"
+
+msgid "Cut"
+msgstr "മുറിക്കുക"
+
+msgid "Paste"
+msgstr "ഒട്ടിക്കുക"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -814,6 +903,7 @@ msgstr "പ്രിവ്യൂ അടയ്ക്കുക"
 msgid "Select a file to preview"
 msgstr "പ്രിവ്യൂ കാണാൻ ഒരു ഫയൽ തിരഞ്ഞെടുക്കുക"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} ഐറ്റം തിരഞ്ഞെടുത്തു · ഫയലുകളിൽ {size}"
@@ -826,6 +916,10 @@ msgstr "ഉള്ളടക്കം"
 msgid "Reading…"
 msgstr "വായന…"
 
+msgid "(Reading…)"
+msgstr "(വായന…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -888,23 +982,28 @@ msgstr "തെരയുന്നു…"
 msgid "That search is too long to send."
 msgstr "ആ തിരച്ചിൽ അയയ്ക്കാൻ വളരെ നീളമുള്ളതാണ്."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} സൂചികയിടുന്നു — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} സൂചികയിടുന്നു — {total}-ൽ {done} പൂർത്തിയായി"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "{total} കണ്ടെത്തലുകളിൽ {shown} കാണിക്കുന്നു"
 
 msgid "No matches"
 msgstr "യോജിക്കുന്നതൊന്നുമില്ല"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} ഐറ്റം"
 msgstr[1] "{count} ഐറ്റങ്ങൾ"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "തിരയൽ ലഭ്യമല്ല: {reason}"
 
@@ -971,6 +1070,7 @@ msgstr "ട്രാൻസ്ഫർ വേഗത"
 msgid "Measuring speed…"
 msgstr "വേഗത അളക്കുന്നു…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} {from}-ൽ നിന്ന് {to}-ലേക്ക്"
 
@@ -996,31 +1096,39 @@ msgstr "തല്‍ക്കാലികമായി നിറ്‍ത്ത�
 msgid "Preparing…"
 msgstr "തയ്യാറാക്കുന്നു…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "ഇടവേളയിൽ · {percent}% cപൂർത്തി"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cപൂർത്തി"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "ഇടവേളയിൽ · {written} എഴുതി"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} ഇതുവരെ"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "ഏകദേശം {count} സെക്കൻഡ്"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} ഐറ്റം"
 msgstr[1] "{count} ഐറ്റങ്ങൾ"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "ഏകദേശം {count} മണിക്കൂർ"
 msgstr[1] "ഏകദേശം {count} മണിക്കൂർ"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "ഏകദേശം {count} ദിവസം"
@@ -1039,6 +1147,7 @@ msgstr "എല്ലാം റദ്ദാക്കുക"
 msgid "In progress"
 msgstr "നടന്നുകൊണ്ടിരിക്കുന്നു"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "ഫയൽ പ്രവർത്തനങ്ങൾ ({count}) · {status}"
 
@@ -1049,30 +1158,38 @@ msgstr "എല്ലാം തുടരുക"
 msgid "Show transfer details"
 msgstr "ട്രാൻസ്ഫർ വിശദാംശങ്ങൾ കാണിക്കുക"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Trash-ൽ നിന്ന് {rows} തിരിച്ചുനീക്കി"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} തിരിച്ചുനീക്കി"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} നീക്കംചെയ്തു"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " തിരിച്ചുകിട്ടാത്ത ഫയലുകൾക്ക് {folder} പരിശോധിക്കുക."
 
 msgid "Undoing stopped"
 msgstr "അൺഡൂ നിർത്തി"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name}-ന് പകരം വെച്ചു, പഴയ ഉള്ളടക്കം നഷ്ടപ്പെട്ടു."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name}-ന് പകരം വെച്ചു, അത് സംരക്ഷിക്കാനായില്ല."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "{name} പുനഃസ്ഥാപിക്കാനായില്ല ({error}). യഥാർത്ഥം {place}-ൽ സൂക്ഷിച്ചു"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} ഇനം തിരഞ്ഞെടുത്തു"
@@ -1105,9 +1222,11 @@ msgstr "പ്രധാന മെനു"
 msgid "Could not start loading this collection."
 msgstr "ഈ ശേഖരം ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: റീഡർ തുടങ്ങാനാവില്ല."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: ഈ ഫോള്‍ഡര്‍ വീണ്ടും ലോഡ് ചെയ്യുന്നത് വരെ ഇവിടുത്തെ മാറ്റങ്ങൾ കാണില്ല."
 
@@ -1120,6 +1239,7 @@ msgstr "സമീപകാല ഫയലുകളില്ല"
 msgid "Nothing starred yet"
 msgstr "ഇതുവരെ ഒന്നും സ്റ്റാർ ചെയ്തിട്ടില്ല"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} ലഭ്യമല്ല"
 
@@ -1129,6 +1249,7 @@ msgstr "അഡ്മിനിസ്ട്രേറ്റർ മോഡിൽ പ�
 msgid "Restore this item from Trash before opening it."
 msgstr "ഇത് തുറക്കുന്നതിന് മുമ്പ് ട്രാഷിൽ നിന്ന് ഈ ഐറ്റം പുനഃസ്ഥാ"
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} തുറക്കാനാവില്ല: {error}"
 
@@ -1200,6 +1321,7 @@ msgstr "കാണുക"
 msgid "Sort By"
 msgstr "അനുസരിച്ച് ക്രമീകരിക്കുക"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "നെറ്റ്‌വർക്ക് ബന്ധം തുറക്കാനാവില്ല: {error}"
 
@@ -1227,9 +1349,11 @@ msgstr "ലിങ്ക് സൃഷ്ടിക്കാൻ കഴിഞ്ഞ�
 msgid "Restoring from Trash"
 msgstr "Trash-ൽ നിന്ന് വീണ്ടെടുക്കുന്നു"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "{name} എന്നതിനുള്ള ബുക്മാർക്ക് നീക്കം ചെയ്തു"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "ബുക്മാർക്ക് ചെയ്ത {name}"
 
@@ -1239,6 +1363,7 @@ msgstr "ബുക്ക്‌മാർക്ക് പേര് മാറി"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "ആ ബുമാർക്ക് ഇനി സൈഡ്ബാറിൽ ഇല്ല"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "{count} ഐറ്റം സ്ഥിരമായി ഇല്ലാതാക്കാം?"
@@ -1250,6 +1375,7 @@ msgstr "ഈ ഐറ്റങ്ങൾ ട്രാഷിൽ നിന്ന് �
 msgid "Delete Permanently"
 msgstr "സ്ഥിരമായി ഇല്ലാതാക്കുക"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "ഫയലുകൾ പകർത്താനായില്ല: {error}"
 
@@ -1316,6 +1442,7 @@ msgstr "അഡ്മിനി"
 msgid "Select a file or folder first."
 msgstr "ആദ്യം ഒരു ഫയൽ അല്ലെങ്കിൽ ഫോൾഡർ തിരഞ്ഞെടുക്കുക."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path}-ഉം അതിന്റെ എല്ലാ ഉള്ളടക്കവും സ്ഥിരമായി ഇല്ലാതാക്കാം?"
 

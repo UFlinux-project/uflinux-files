@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after cần một số giây"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} không phải là số"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "tùy chọn không xác định {option}"
 
@@ -87,41 +89,50 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Có một hoạt động mạng khác đang diễn ra. Hãy thử lại trong chốc lát."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} đã được gắn cài. Hãy ngắt kết nối trước."
 
 msgid "That share is not connected."
 msgstr "Giao dịch đó không được kết nối."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} đã bị ngắt kết nối."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} vẫn đang được gắn cài vì đang được sử dụng."
 
 msgid "That share is no longer listed."
 msgstr "Giao dịch đó không còn được liệt kê."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} đã từng được kết nối."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} đã được gắn cài nhưng không có gì phản hồi ở đó, vì vậy hãy làm sạch "
 "trước."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} cần một mật khẩu mà chưa bao giờ được nhớ ra."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} cần xác thực màn hình. Kết nối lại từ Mạng."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} vẫn còn kết nối. Hãy ngắt kết nối trước tiên."
 
 msgid "The share is still mounted."
 msgstr "Thư mục chia sẻ vẫn đang được gắn."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} không còn được liệt kê."
 
@@ -130,9 +141,11 @@ msgid ""
 msgstr ""
 "Không thể đọc thư mục máy chủ. Hãy kiểm tra địa chỉ, đăng nhập và quyền hạn."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} đã được gắn nhưng không phản hồi."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} chưa được gắn."
 
@@ -145,6 +158,7 @@ msgstr "Cần có mật khẩu."
 msgid "Unsupported authentication method."
 msgstr "Phương thức xác thực không được hỗ trợ."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} đang kết nối."
 
@@ -194,6 +208,7 @@ msgstr "Chưa kết nối"
 msgid "Read-only"
 msgstr "Chỉ đọc"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} còn trống trong {total}"
 
@@ -244,6 +259,7 @@ msgstr "Thay thế bằng:"
 msgid "The one already there:"
 msgstr "Cái đã có ở đó:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Áp dụng cho {count} mục xung đột còn lại"
 
@@ -266,6 +282,7 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Thay thế tệp trong thư mục chỉ khi tệp bạn đang sao chép mới hơn."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Một thư mục gồm {items}"
 
@@ -273,9 +290,11 @@ msgstr "Một thư mục gồm {items}"
 msgid "A folder"
 msgstr "Một thư mục"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, sửa đổi {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Một {kind} có tên “{name}” đã có trong {place}."
 
@@ -328,6 +347,7 @@ msgstr "Đường dẫn"
 msgid "path, optional"
 msgstr "đường dẫn, tùy chọn"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: không thể bắt đầu gắn kết"
 
@@ -366,6 +386,7 @@ msgstr "Đã hủy tạo."
 msgid "The selected items must share a folder"
 msgstr "Các mục đã chọn phải nằm trong cùng một thư mục"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Cần có {tool} để tạo tệp lưu trữ này."
 
@@ -385,6 +406,7 @@ msgstr "Tháo"
 msgid "Properties"
 msgstr "Thuộc tính"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Thể tích"
 
@@ -399,6 +421,9 @@ msgstr "Không có đĩa nào đọc được"
 
 msgid "Unformatted"
 msgstr "Chưa định dạng"
+
+msgid "Filesystem unknown"
+msgstr "Không rõ hệ thống tệp"
 
 msgid "Locked"
 msgstr "Đã khóa"
@@ -432,21 +457,44 @@ msgstr ""
 "Đĩa này không thể được tháo ra. Tháo khỏi mount các phân vùng của nó riêng "
 "biệt."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: trích xuất cần một tệp lưu trữ."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: không có thư mục để trích xuất vào."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Đã dừng trích xuất {label}."
+
+msgid "Copying"
+msgstr "Đang sao chép"
+
+msgid "Moving"
+msgstr "Đang di chuyển"
 
 msgid "Moving to trash"
 msgstr "Đang chuyển vào thùng rác"
 
+msgid "Deleting"
+msgstr "Đang xóa"
+
+msgid "Extracting"
+msgstr "Đang giải nén"
+
+msgid "Compressing"
+msgstr "Đang nén"
+
+msgid "Undoing"
+msgstr "Đang hoàn tác"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: không có gì để ghi ra."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: không thể khởi chạy tiến trình để ghi ra."
 
@@ -456,57 +504,78 @@ msgstr "Mở bằng"
 msgid "No application is registered for this file."
 msgstr "Không có ứng dụng nào được đăng ký cho tệp này."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Mở bằng {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Không thể mở bằng {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Thư mục không tên"
 
+msgid "Copied"
+msgstr "Đã sao chép"
+
+msgid "Moved"
+msgstr "Đã di chuyển"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: dán cần một thư mục trên đĩa."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: không phải tệp trên đĩa."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: không thể sao chép một thư mục vào chính nó."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: đã ở trong thư mục này."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: không thể di chuyển một thư mục vào chính nó."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: không thể dùng làm tên."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: đã mới nhất."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: chưa được dán."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Đã hủy việc dán {items} vào {place}."
 
 msgid "Operation cancelled"
 msgstr "Đã hủy thao tác"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Không thể chuyển vào Trash; mục vẫn còn ở nguyên chỗ: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Không thể khởi động tiến trình cho thao tác này."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} đã dừng"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} đã chuyển vào Trash"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} đã xóa"
 
@@ -525,21 +594,26 @@ msgstr "Thiếu thư mục đích"
 msgid "Missing temporary file"
 msgstr "Thiếu tệp tạm"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Tệp đã chuyển được lưu trong {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: nguồn và đích giống nhau"
 
 msgid "Could not safely back up the existing file"
 msgstr "Không thể sao lưu an toàn cho tệp đã tồn tại"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "một tệp có tên {name} đã tồn tại."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: không phải tệp trên đĩa."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: không phải thư mục trên đĩa."
 
@@ -565,6 +639,7 @@ msgstr "Đổi tên bookmark"
 msgid "A name is needed."
 msgstr "Cần tên."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "(số lượng: 0, 1, 2, 3, 4, 5, 6, 7) {count} món hàng"
@@ -572,6 +647,7 @@ msgstr[0] "(số lượng: 0, 1, 2, 3, 4, 5, 6, 7) {count} món hàng"
 msgid "Applications"
 msgstr "Ứng dụng"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} byte còn trống"
 
@@ -677,6 +753,7 @@ msgstr "Thư mục mới (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Thư mục cha"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Lưu {count} tệp trong thư mục hiện tại"
@@ -737,11 +814,23 @@ msgstr "Không có mục khả dụng"
 msgid "No files here"
 msgstr "Không có tệp ở đây"
 
+msgid "Star"
+msgstr "Đánh dấu sao"
+
+msgid "Unstar"
+msgstr "Bỏ đánh dấu sao"
+
 msgid "Bookmark This Folder"
 msgstr "Đánh dấu thư mục này"
 
 msgid "Remove Bookmark"
 msgstr "Gỡ đánh dấu"
+
+msgid "Cut"
+msgstr "Cắt"
+
+msgid "Paste"
+msgstr "Dán"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -811,6 +900,7 @@ msgstr "Đóng bản xem trước"
 msgid "Select a file to preview"
 msgstr "Chọn một tệp để xem trước"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "Đã chọn {count} mục · tổng dung lượng tệp {size}"
@@ -822,6 +912,10 @@ msgstr "Nội dung"
 msgid "Reading…"
 msgstr "Đang đọc…"
 
+msgid "(Reading…)"
+msgstr "(Đang đọc…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -885,22 +979,27 @@ msgstr "Tìm kiếm…"
 msgid "That search is too long to send."
 msgstr "Cuộc tìm kiếm đó quá dài để gửi."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Đang lập chỉ mục {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Đang lập chỉ mục {what} — hoàn tất {done} trong {total}"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Hiển thị {shown} trong {total} kết quả khớp"
 
 msgid "No matches"
 msgstr "Không có kết quả phù hợp"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "(số lượng: 0, 1, 2, 3, 4, 5, 6, 7) {count} món hàng"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Không dùng được tìm kiếm: {reason}"
 
@@ -969,6 +1068,7 @@ msgstr "Tốc độ chuyển"
 msgid "Measuring speed…"
 msgstr "Đo tốc độ…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} từ {from} đến {to}"
 
@@ -995,29 +1095,37 @@ msgstr "Tạm ngừng"
 msgid "Preparing…"
 msgstr "Chuẩn bị…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Tạm dừng · {percent}% choàn tất"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% choàn tất"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Tạm dừng · {written}đã được viết"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} đến nay"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "khoảng {count} giây"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "(số lượng: 0, 1, 2, 3, 4, 5, 6, 7) {count} món hàng"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "khoảng {count} giờ"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "khoảng {count} ngày"
@@ -1035,6 +1143,7 @@ msgstr "Hủy tất cả"
 msgid "In progress"
 msgstr "Đang tiến hành"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Thao tác với tệp ({count}) · {status}"
 
@@ -1045,30 +1154,38 @@ msgstr "Tiếp tục tất cả"
 msgid "Show transfer details"
 msgstr "Hiển thị chi tiết chuyển đổi"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Đã chuyển lại {rows} từ Trash"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "Đã chuyển lại {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "Đã loại bỏ {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Hãy kiểm tra {folder} để tìm các tệp chưa được khôi phục."
 
 msgid "Undoing stopped"
 msgstr "Làm lại đã dừng"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "đã thay thế {name}, nội dung cũ đã mất."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "đã thay thế {name}, và không thể giữ lại."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Không thể khôi phục {name} ({error}). Bản gốc được lưu tại {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "Đã chọn {count} trong số {shown} mục"
@@ -1101,9 +1218,11 @@ msgstr "Menu chính"
 msgid "Could not start loading this collection."
 msgstr "Không thể bắt đầu tải tập tin này."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: không thể khởi chạy bộ đọc."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: các thay đổi ở đây sẽ không xuất hiện cho tới khi thư mục này được "
@@ -1118,6 +1237,7 @@ msgstr "Không có tập tin gần đây"
 msgid "Nothing starred yet"
 msgstr "Vẫn chưa có gì được đánh dấu"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} không khả dụng"
 
@@ -1127,6 +1247,7 @@ msgstr "Vào Chế độ Quản trị viên"
 msgid "Restore this item from Trash before opening it."
 msgstr "Khôi phục mục này từ Thùng rác trước khi mở nó."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Không thể mở {name}: {error}"
 
@@ -1197,6 +1318,7 @@ msgstr "Xem"
 msgid "Sort By"
 msgstr "Sắp xếp theo"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Không thể mở kết nối mạng: {error}"
 
@@ -1224,9 +1346,11 @@ msgstr "Không thể tạo liên kết."
 msgid "Restoring from Trash"
 msgstr "Đang khôi phục từ Thùng rác"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Đặt lưu trữ {name} đã bị xóa"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Đã lưu {name}"
 
@@ -1236,6 +1360,7 @@ msgstr "Đã đổi tên đánh dấu"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Đánh dấu đó không còn ở trong khung bên"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] ""
@@ -1247,6 +1372,7 @@ msgstr "Các mục này không thể khôi phục từ Thùng rác."
 msgid "Delete Permanently"
 msgstr "Xóa vĩnh viễn"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Không thể sao chép các tệp: {error}"
 
@@ -1313,6 +1439,7 @@ msgstr "Kết nối Quản trị viên đã đóng.Thoát và thử lại."
 msgid "Select a file or folder first."
 msgstr "Hãy chọn một tệp hoặc thư mục trước."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Xóa vĩnh viễn {path} cùng toàn bộ nội dung của nó?"
 

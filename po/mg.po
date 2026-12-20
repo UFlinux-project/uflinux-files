@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after: ilaina ny isa amin’ny segondra"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: tsy isa ny {value}"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "Safidy tsy fantatra {option}"
 
@@ -87,41 +89,50 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "Misy asa tambajotra hafa eo am-panatanterahana. Andramo indray tsy ho ela."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "Efa mifatotra ny {share}. Esory aloha ny fifandraisana aminy."
 
 msgid "That share is not connected."
 msgstr "Tsy mifandray io share io."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "Efa tapaka ny fifandraisana amin'ny {share}."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "Mbola mifatotra ny {share} satria ampiasaina izy."
 
 msgid "That share is no longer listed."
 msgstr "Tsy hita intsony ao amin'ny lisitra io share io."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "Efa mifandray ny {share}."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "Mifatotra ny {share} saingy tsy misy mamaly ao, ka manadio azy aloha."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "Mila tenimiafina izay tsy mbola tadidina mihitsy ny {share}."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "Mila fanamarinana desktop ny {share}. Ampifandraiso indray avy amin'ny "
 "Tambajotra."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} mbola mifandray. Esory aloha izy."
 
 msgid "The share is still mounted."
 msgstr "Mbola mifatotra ny share."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} tsy hita intsony ao amin'ny lisitra."
 
@@ -131,9 +142,11 @@ msgstr ""
 "Tsy azo vakiana ny lahatahiry server. Jereo ny adiresy, ny fidirana ary ny "
 "fahazoan-dalana."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} mifatotra fa tsy mamaly."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} tsy nifatotra."
 
@@ -146,6 +159,7 @@ msgstr "Mila tenimiafina."
 msgid "Unsupported authentication method."
 msgstr "Fomba fanamarinana tsy tohanana."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} mifandray."
 
@@ -194,6 +208,7 @@ msgstr "Tsy mifandray"
 msgid "Read-only"
 msgstr "Mamaky fotsiny"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} toerana banga amin’ny {total}"
 
@@ -243,6 +258,7 @@ msgstr "Ovay amin'ny:"
 msgid "The one already there:"
 msgstr "Ny efa eo:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Ampiharina amin'ny fifandonana {count} sisa"
 
@@ -268,15 +284,18 @@ msgstr ""
 "Soloy ao amin'ny lahara ny rakitra raha toa ka vaovao kokoa noho ilay "
 "dikaozinao."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Folder feno {items}"
 
 msgid "A folder"
 msgstr "Laharana iray"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, novaina {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Efa ao anatin’ny {place} ny {kind} antsoina hoe “{name}”."
 
@@ -329,6 +348,7 @@ msgstr "Lalana"
 msgid "path, optional"
 msgstr "lalana, tsy voatery"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: tsy azo manomboka ny fametahana"
 
@@ -365,6 +385,7 @@ msgstr "Voafana ny famoronana."
 msgid "The selected items must share a folder"
 msgstr "Tsy maintsy ao anaty lahatahiry iray ihany ireo singa voafantina"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Ilaina ny {tool} hamoronana ity archive ity."
 
@@ -384,6 +405,7 @@ msgstr "Tsoahy"
 msgid "Properties"
 msgstr "Toetoetra"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Habetsahan'ny boky"
 
@@ -398,6 +420,9 @@ msgstr "Tsy misy kapila azo vakina"
 
 msgid "Unformatted"
 msgstr "Tsy misy endrika"
+
+msgid "Filesystem unknown"
+msgstr "Tsy fantatra ny rafitra rakitra"
 
 msgid "Locked"
 msgstr "Voafatotra"
@@ -431,21 +456,44 @@ msgstr ""
 "Tsy azo esorina amin'ny slot ity kapila ity.amoaha amin'ny mount misaraka ny "
 "volume-ny."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: mila rakitra archive ny fanesorana."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: tsy misy folder hamoahana."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Ajanona ny fanesorana an’i {label}."
+
+msgid "Copying"
+msgstr "Kapoka"
+
+msgid "Moving"
+msgstr "Afindra"
 
 msgid "Moving to trash"
 msgstr "Alefa any anaty daba"
 
+msgid "Deleting"
+msgstr "Fafao"
+
+msgid "Extracting"
+msgstr "Famoahana"
+
+msgid "Compressing"
+msgstr "Fanerena"
+
+msgid "Undoing"
+msgstr "Afovoa"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: tsy misy ho soratana."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: tsy azo manomboka asa hanoratan’izany."
 
@@ -456,57 +504,78 @@ msgstr "Sokafy amin'ny alalan'ny"
 msgid "No application is registered for this file."
 msgstr "Tsy misy fampiharana voasoratra ho an'ity rakitra ity."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Hanokatra amin’ny {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Tsy azo novokafana amin’ny {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Laharana tsy misy lohateny"
 
+msgid "Copied"
+msgstr "Voakapoka"
+
+msgid "Moved"
+msgstr "Nafindra"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: mila folder eo amin’ny diska ny paste."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: tsy rakitra eo amin’ny diska."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: tsy azo hakona ao anaty tenany ny folder."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: efa ao anatin’ity folder ity."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: tsy azo entina ao anaty tenany ny folder."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: tsy azo ampiasaina ho anarana."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: efa vaovao."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: tsy napetaka."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Nohamaivanina ny paste {items} ho any anatin’ny {place}."
 
 msgid "Operation cancelled"
 msgstr "Voafana ny fiasana"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Tsy azo entina any Trash; navela tao amin’ny toerany ny singa: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Tsy azo hanomboka mpiasa ho an'ity fiasa ity."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "Ajanona ny {verb}"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "Nentina any Trash ny {rows}"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "Voafo ny {rows}"
 
@@ -525,21 +594,26 @@ msgstr "Tsy voafaritra ny lahatahiry haleha"
 msgid "Missing temporary file"
 msgstr "Tsy hita ny rakitra vonjimaika"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Voatahiry tao amin’ny {place} ny rakitra nalaina"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: mitovy ny loharano sy ny toeram-pandrasana"
 
 msgid "Could not safely back up the existing file"
 msgstr "Tsy nahomby ny fitahirizana ny rakitra efa misy"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "Efa misy ny rakitra antsoina hoe {name}."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: tsy rakitra eo amin’ny diska."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: tsy folder eo amin’ny diska."
 
@@ -564,6 +638,7 @@ msgstr "Ovay ny anaran'ny rohy"
 msgid "A name is needed."
 msgstr "Mila anarana."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} zavatra"
@@ -572,6 +647,7 @@ msgstr[1] "{count} zavatra"
 msgid "Applications"
 msgstr "Rindranasa"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} okleta banga"
 
@@ -674,6 +750,7 @@ msgstr "aho vaovao (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Laharana rehetra"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Atahiry ao amin’ny folder ankehitriny ny rakitra {count}"
@@ -734,11 +811,23 @@ msgstr "Tsy misy singa azo ampiasaina"
 msgid "No files here"
 msgstr "Tsy misy rakitra eto"
 
+msgid "Star"
+msgstr "Ampidiro ny kintana"
+
+msgid "Unstar"
+msgstr "Esory ny kintana"
+
 msgid "Bookmark This Folder"
 msgstr "Apetaka amin'ny rohy ity laharana ity"
 
 msgid "Remove Bookmark"
 msgstr "Esory ny marika pejy"
+
+msgid "Cut"
+msgstr "Tapaho"
+
+msgid "Paste"
+msgstr "Afangaro"
 
 msgid "Extract to Folder"
 msgstr "Alao any amin'ny laharana"
@@ -809,6 +898,7 @@ msgstr "Akatona ny fanehoana"
 msgid "Select a file to preview"
 msgstr "Misafidy rakitra hampiseho"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} rakitra voafidy · {size} ao amin'ny rakitra"
@@ -820,6 +910,10 @@ msgstr "Votoaty"
 msgid "Reading…"
 msgstr "Mamaky…"
 
+msgid "(Reading…)"
+msgstr "(Mamaky…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -881,23 +975,28 @@ msgstr "Mikaroka…"
 msgid "That search is too long to send."
 msgstr "lava loatra io fikarohana io ka tsy azo alefa."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Atao index an’i {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Atao index an’i {what} — vita {done} amin’ny {total}"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Mampiseho {shown} amin’ny {total} mifanaraka"
 
 msgid "No matches"
 msgstr "Tsy misy mifanaraka"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} zavatra"
 msgstr[1] "{count} zavatra"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Tsy misy ny fikarohana: {reason}"
 
@@ -966,6 +1065,7 @@ msgstr "Hafainganam-pandefasana"
 msgid "Measuring speed…"
 msgstr "Fandrefesana hafainganam-pandeha…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} avy amin’ny {from} ka any amin’ny {to}"
 
@@ -990,31 +1090,39 @@ msgstr "Nijanona"
 msgid "Preparing…"
 msgstr "Miomana…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Nijanona · {percent}% c vita"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% c vita"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Nijanona · {written} voasoratra"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} hatreto"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "manodidina ny {count} segondra"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} zavatra"
 msgstr[1] "{count} zavatra"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "manodidina ny {count} ora"
 msgstr[1] "manodidina ny {count} ora"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "manodidina ny {count} andro"
@@ -1032,6 +1140,7 @@ msgstr "Afafazo avokoa"
 msgid "In progress"
 msgstr "Mandeha"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Asa rakitra ({count}) · {status}"
 
@@ -1041,32 +1150,40 @@ msgstr "Tohizo daholo"
 msgid "Show transfer details"
 msgstr "Aseho ny antsipirian'ny famindrana"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Naverina avy any Trash ny {rows}"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "Naverina ny {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "Nesorina ny {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Jereo ny {folder} raha misy rakitra tsy naverina."
 
 msgid "Undoing stopped"
 msgstr "Nijanona ny fanesorana"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "novaina {name}, very ny votoaty taloha."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "novaina {name}, ary tsy azo tazonina."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Tsy azo averina {name} ({error}). Voatahiry any amin’ny {place} ny rakitra "
 "tany am-boalohany"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "Voafidy {count} amin'ny {shown}"
@@ -1101,9 +1218,11 @@ msgstr "Menio lehibe"
 msgid "Could not start loading this collection."
 msgstr "Tsy afaka nanomboka nampiditra ity fanangonana ity."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: tsy azo manomboka mpamaky."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: tsy haseho ny fanovana atao eto raha tsy averina mampiditra ny "
@@ -1118,6 +1237,7 @@ msgstr "Tsy misy rakitra vao haingana"
 msgid "Nothing starred yet"
 msgstr "Tsy mbola nisy zavatra nasiana kintana"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} tsy azo ampiasaina"
 
@@ -1127,6 +1247,7 @@ msgstr "Idiro ny Mode Mpitantana"
 msgid "Restore this item from Trash before opening it."
 msgstr "Avereno ity zavatra ity avy ao amin'ny Fako alohan'ny hanokafana azy."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Tsy azo sokafana ny {name}: {error}"
 
@@ -1195,6 +1316,7 @@ msgstr "Jereo"
 msgid "Sort By"
 msgstr "Alamina araka"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Tsy azo sokafana ny fifandraisana tambajotra: {error}"
 
@@ -1222,9 +1344,11 @@ msgstr "Tsy afaka namorona rohy."
 msgid "Restoring from Trash"
 msgstr "Averina avy ao amin'ny Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Nesorina ny bookmark ho an'ny {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Voasoratra ao amin'ny bookmark ny {name}"
 
@@ -1234,6 +1358,7 @@ msgstr "Ovaina anarana ny marika pejy"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Tsy ao amin'ny tabilao sisiny intsony ny rohy"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Manala mandrakizay {count} zavatra ve?"
@@ -1245,6 +1370,7 @@ msgstr "Tsy azo averina avy ao amin'ny Trash ireo zavatra ireo."
 msgid "Delete Permanently"
 msgstr "Fafoa mandrakizay"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Tsy azo nakona ny rakitra: {error}"
 
@@ -1312,6 +1438,7 @@ msgstr ""
 msgid "Select a file or folder first."
 msgstr "Safidio aloha ny rakitra na lahatahiry iray."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Esory mandrakizay {path} sy ny votoatiny rehetra?"
 

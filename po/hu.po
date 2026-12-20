@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "A --idle-after másodpercek számát kéri"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} nem szám"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "ismeretlen kapcsoló: {option}"
 
@@ -87,42 +89,51 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "Egy másik hálózati művelet folyamatban van. Kicsit később próbálja meg újra."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "A {share} már behelyezett. Először válassza le azt."
 
 msgid "That share is not connected."
 msgstr "Azon partíció nem csatlakoztatva."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "A {share} leválasztva."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "A {share} továbbra is behelyezve van, mert használják."
 
 msgid "That share is no longer listed."
 msgstr "Azon partíció már nem szerepel."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "A {share} már csatlakoztatva volt."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "A {share} behelyezett, de ott semmi nem válaszol, ezért először tisztítsa "
 "meg."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "A {share} egy olyan jelszót igényel, amelyet soha nem említettek fel."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "A {share} asztali hitelesítést igényel. Ismét csatlakoztassa a Hálózatról."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} még csatlakoztatva van. Először válassza le."
 
 msgid "The share is still mounted."
 msgstr "A közös mappa még beállítva van."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} már nem szerepel a listán."
 
@@ -132,9 +143,11 @@ msgstr ""
 "Nem lehet olvasni a szervermappát. Ellenőrizze az adatot, belépési adatokat "
 "és engedélyeket."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} beállítva van, de nem válaszol."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} nem lett beállítva."
 
@@ -147,6 +160,7 @@ msgstr "Jelszó szükséges."
 msgid "Unsupported authentication method."
 msgstr "Támogatatlan hitelesítési módszer."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} csatlakoztatva van."
 
@@ -196,6 +210,7 @@ msgstr "Nincs csatlakozva"
 msgid "Read-only"
 msgstr "Csak olvasható"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} szabad, {total} összesen"
 
@@ -244,6 +259,7 @@ msgstr "Cserélje le ezzel:"
 msgid "The one already there:"
 msgstr "A már ott lévő:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Alkalmazza a maradék {count} ütközésre"
 
@@ -267,6 +283,7 @@ msgid ""
 msgstr ""
 "Cserélje ki a fájlt a mappában csak akkor, ha az átvételre kerülő fájl újabb."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Mappa {items} tartalommal"
 
@@ -274,9 +291,11 @@ msgstr "Mappa {items} tartalommal"
 msgid "A folder"
 msgstr "Mappa"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, módosítva: {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Már van “{name}” nevű {kind} itt: {place}."
 
@@ -329,6 +348,7 @@ msgstr "Útvonal"
 msgid "path, optional"
 msgstr "útvonal, nem kötelező"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: nem indítható el a csatolás"
 
@@ -367,6 +387,7 @@ msgstr "Létrehozás megszakítva."
 msgid "The selected items must share a folder"
 msgstr "A kijelölt elemeknek ugyanabban a mappában kell lenniük"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} szükséges az archívum létrehozásához."
 
@@ -386,6 +407,7 @@ msgstr "Kiadás"
 msgid "Properties"
 msgstr "Tulajdonságok"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Térfogat"
 
@@ -400,6 +422,9 @@ msgstr "Nincs olvasható lemez"
 
 msgid "Unformatted"
 msgstr "Nincs formázva"
+
+msgid "Filesystem unknown"
+msgstr "Ismeretlen fájlrendszer"
 
 msgid "Locked"
 msgstr "Zárolva"
@@ -431,21 +456,45 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Ez a tárhely nem tölthető ki. Külön lefoglalja a tárolói területeit."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: a kibontáshoz archívumfájl kell."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: nincs mappa, amelybe kibontható."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} kibontása leállt."
+
+msgid "Copying"
+msgstr "Másolás"
+
+msgid "Moving"
+msgstr "Áthelyezés"
 
 msgid "Moving to trash"
 msgstr "Áthelyezés a Lomtárba"
 
+msgid "Deleting"
+msgstr "Törlés"
+
+msgid "Extracting"
+msgstr "Kibontás"
+
+msgid "Compressing"
+msgstr "Tömörítés"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "Visszavonás"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: nincs mit kiírni."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: nem indítható folyamat a kiírásához."
 
@@ -456,57 +505,78 @@ msgstr "Megnyitás ezzel"
 msgid "No application is registered for this file."
 msgstr "Nincs regisztrált alkalmazás erre a fájlra."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Megnyitás ezzel: {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Nem nyitható meg ezzel: {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Névtelen mappa"
 
+msgid "Copied"
+msgstr "Másolva"
+
+msgid "Moved"
+msgstr "Áthelyezve"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: a beillesztéshez mappa kell a lemezen."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: nem fájl a lemezen."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: nem másolható egy mappa önmagába."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: már ebben a mappában van."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: nem helyezhető át egy mappa önmagába."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: nem használható névként."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: már naprakész."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: nincs beillesztve."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} beillesztése ide: {place} megszakítva."
 
 msgid "Operation cancelled"
 msgstr "A művelet megszakítva"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Nem helyezhető át a Trash-be; az elem a helyén maradt: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Ehhez a művelethez nem indítható munkafolyamat."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} leállítva"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} áthelyezve a Lomtárba"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} törölve"
 
@@ -525,21 +595,26 @@ msgstr "Hiányzik a célmappa"
 msgid "Missing temporary file"
 msgstr "Hiányzik az ideiglenes fájl"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Az áthelyezett fájl mentve ide: {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: a forrás és a cél megegyezik"
 
 msgid "Could not safely back up the existing file"
 msgstr "Nem sikerült biztonsági másolatot készíteni a meglévő fájlról"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "már létezik {name} nevű fájl."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: nem fájl a lemezen."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: nem mappa a lemezen."
 
@@ -566,6 +641,7 @@ msgstr "Könyvjelző átnevezése"
 msgid "A name is needed."
 msgstr "Nevezetűre van szükség."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "(számlálás: 1) {count} elem"
@@ -574,6 +650,7 @@ msgstr[1] "(számlálás: 0, 2, 3, 4, 5, 6, 7, 8) {count} elem"
 msgid "Applications"
 msgstr "Alkalmazások"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bájt szabad"
 
@@ -682,6 +759,7 @@ msgstr "Új mappa (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Szülőmappa"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Mentsen {count} fájlt a jelenlegi mappába"
@@ -744,11 +822,23 @@ msgstr "Nincs elérhető elem"
 msgid "No files here"
 msgstr "Itt nincsenek fájlok"
 
+msgid "Star"
+msgstr "Kedvencekhez adás"
+
+msgid "Unstar"
+msgstr "Eltávolítás a kedvencekből"
+
 msgid "Bookmark This Folder"
 msgstr "Mappa hozzáadása könyvjelzőkhöz"
 
 msgid "Remove Bookmark"
 msgstr "Könyvjelző eltávolítása"
+
+msgid "Cut"
+msgstr "Kivágás"
+
+msgid "Paste"
+msgstr "Beillesztés"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -819,6 +909,7 @@ msgstr "Előnézet bezárása"
 msgid "Select a file to preview"
 msgstr "Válasszon egy fájlt az előnézethez"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} elem kiválasztva · {size} fájlokban"
@@ -831,6 +922,10 @@ msgstr "Tartalom"
 msgid "Reading…"
 msgstr "Olvasás…"
 
+msgid "(Reading…)"
+msgstr "(Olvasás…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -895,23 +990,28 @@ msgstr "Keresés…"
 msgid "That search is too long to send."
 msgstr "A keresés túl hosszú ahhoz, hogy elküldjük."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} indexelése — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} indexelése — {done} / {total} kész"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "{shown} megjelenítése {total} találatból"
 
 msgid "No matches"
 msgstr "Nincs találat"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "(számlálás: 1) {count} elem"
 msgstr[1] "(számlálás: 0, 2, 3, 4, 5, 6, 7, 8) {count} elem"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "A keresés nem érhető el: {reason}"
 
@@ -981,6 +1081,7 @@ msgstr "Tranzfersebesség"
 msgid "Measuring speed…"
 msgstr "Mérési sebesség…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} innen: {from} ide: {to}"
 
@@ -1007,31 +1108,39 @@ msgstr "Szüneteltetve"
 msgid "Preparing…"
 msgstr "Előkészítés…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Leállítva · {percent}% cteljesítve"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cteljesítve"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Leállítva · {written} írva"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} eddig"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "kb. {count} másodperc"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "(számlálás: 1) {count} elem"
 msgstr[1] "(számlálás: 0, 2, 3, 4, 5, 6, 7, 8) {count} elem"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "kb. {count} óra"
 msgstr[1] "kb. {count} óra"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "kb. {count} nap"
@@ -1050,6 +1159,7 @@ msgstr "Elutasítás Mind"
 msgid "In progress"
 msgstr "Folyamatban"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Fájlműveletek ({count}) · {status}"
 
@@ -1060,30 +1170,38 @@ msgstr "Összes folytatása"
 msgid "Show transfer details"
 msgstr "Megjeleníti átadási részleteket"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} visszaállítva a Lomtárból"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} visszaállítva"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} eltávolítva"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Nézze meg a {folder} mappát a vissza nem állított fájlok miatt."
 
 msgid "Undoing stopped"
 msgstr "Visszavonás leállítva"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} felülírva, a régi tartalma elveszett."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} felülírva, és nem őrizhető meg."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Nem állítható vissza: {name} ({error}). Az eredeti mentve ide: {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} elem kijelölve"
@@ -1118,9 +1236,11 @@ msgstr "Főmenü"
 msgid "Could not start loading this collection."
 msgstr "Nem tudtam elkezdeni ezt a gyűjteményt betölteni."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: nem indítható olvasófolyamat."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: a módosítások itt csak a mappa újratöltése után jelennek meg."
 
@@ -1133,6 +1253,7 @@ msgstr "Nem voltak friss fájlok."
 msgid "Nothing starred yet"
 msgstr "Még semmi csillagozott elemet."
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} nem elérhető"
 
@@ -1143,6 +1264,7 @@ msgid "Restore this item from Trash before opening it."
 msgstr ""
 "Visszaállítsd ezt az elemet a múltból származó fájlokból, mielőtt megnyitod."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Nem nyitható meg {name}: {error}"
 
@@ -1217,6 +1339,7 @@ msgstr "Nézet"
 msgid "Sort By"
 msgstr "Sorsolás szerint"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Nem nyitható hálózati kapcsolat: {error}"
 
@@ -1247,9 +1370,11 @@ msgstr "Nem sikerült létrehozni a hivatkozást."
 msgid "Restoring from Trash"
 msgstr "Visszaállítás a Trashből"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "A {name} jegyzeteléshez hozzáadott könyvjelzőt törölték"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "A {name} jegyzetelték"
 
@@ -1259,6 +1384,7 @@ msgstr "Könyvjelző átnevezve"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Ez a könyvjelző már nincs az oldalsávban"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "(számlálás: 1) Véglegesen töröld {count} elemet?"
@@ -1271,6 +1397,7 @@ msgstr "Ezeket az elemeket nem lehet visszanyerni a múltból."
 msgid "Delete Permanently"
 msgstr "Tartós törlés"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Nem másolhatók a fájlok: {error}"
 
@@ -1338,6 +1465,7 @@ msgstr ""
 msgid "Select a file or folder first."
 msgstr "Válassz először egy fájlt vagy mappát."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Véglegesen törölni szeretnéd {path}-t és minden tartalmát?"
 

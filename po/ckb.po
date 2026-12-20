@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after ژمارەیەکی چرکەی دەوێت"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} ژمارە نییە"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "هەڵبژاردەی نەناسراو {option}"
 
@@ -86,41 +88,50 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "کردارێکی تری تۆڕ لە جێبەجێکردندایە. بەم زووانە دووبارە هەوڵبدە."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} پێشتر مۆنت کراوە. سەرەتا لێی جیابکەرەوە."
 
 msgid "That share is not connected."
 msgstr "ئەو شێردارە بەستراو نییە."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} جیابووەتەوە."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} هێشتا مۆنت کراوە چونکە بەکاردێت."
 
 msgid "That share is no longer listed."
 msgstr "ئەو شێردارە چیتر لیست نەکراوە."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} پێشتر بەسترابووەوە."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} مۆنت کراوە بەڵام هیچ شتێک لەوێ وەڵام نادات، بۆیە سەرەتا پاکی بکەرەوە."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} پێویستی بە وشەی نهێنییەکە هەیە کە هەرگیز لەبیر نەکراوەتەوە."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} پێویستی بە پشتڕاستکردنەوەی دێسکتۆپ هەیە. لە تۆڕەوە دووبارە ببەستەوە."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} هێشتا پەیوەستە. سەرەتا لێی جیابکەرەوە."
 
 msgid "The share is still mounted."
 msgstr "هاوبەشکردنەکە هێشتا مۆنت کراوە."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} چیتر لیست نەکراوە."
 
@@ -129,9 +140,11 @@ msgid ""
 msgstr ""
 "ناتوانرێت فۆلدەری سێرڤەر بخوێنرێتەوە. ناونیشان، تۆماربوون و مۆڵەتەکان بپشکنە."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} مۆنت کراوە بەڵام وەڵام ناداتەوە."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} مۆنت نەبوو."
 
@@ -144,6 +157,7 @@ msgstr "پێویست بە وشەی نهێنییە."
 msgid "Unsupported authentication method."
 msgstr "شێوازی پشتڕاستکردنەوەی ناسپێردراو."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} پەیوەستە."
 
@@ -193,6 +207,7 @@ msgstr "پەیوەندی نەکراوە"
 msgid "Read-only"
 msgstr "تەنها خوێندنەوە"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} بەردەست لە کۆی {total}"
 
@@ -243,6 +258,7 @@ msgstr "لەگەڵی بگۆڕە:"
 msgid "The one already there:"
 msgstr "ئەوەی پێشتر لەوێ بووە:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "جێبەری بەسەر {count} مۆڵەتی ماوەدا بکە"
 
@@ -267,15 +283,18 @@ msgid ""
 msgstr ""
 "فایلەکە لە فۆلدەرەکەدا جێگۆڕکێ بکە تەنها ئەگەر ئەوەی کۆپی دەکەیت نوێتر بێت."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "فۆڵدەرێک بە {items}"
 
 msgid "A folder"
 msgstr "بوخچەیەک"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}، {when} دەستکاری کراوە"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind}ێک بە ناوی “{name}” پێشتر لە {place} هەیە."
 
@@ -330,6 +349,7 @@ msgstr "ڕێڕەو"
 msgid "path, optional"
 msgstr "ڕێڕەو، ئارەزوومەندانە"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: ناتوانرێت مۆنتکردن دەست پێ بکات"
 
@@ -368,6 +388,7 @@ msgstr "دروستکردن هەڵوەشایەوە."
 msgid "The selected items must share a folder"
 msgstr "بڕگە هەڵبژێردراوەکان دەبێت لە یەک فۆڵدەردابن"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} بۆ دروستکردنی ئەم ئەرشیفە پێویستە."
 
@@ -387,6 +408,7 @@ msgstr "دەریبکە"
 msgid "Properties"
 msgstr "تایبەتمەندی"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} قەبارە"
 
@@ -401,6 +423,9 @@ msgstr "هیچ دیسکێکی خوێندنراو نییە"
 
 msgid "Unformatted"
 msgstr "فۆرمات نەکراوە"
+
+msgid "Filesystem unknown"
+msgstr "سیستەمی پەڕگە نەزانراوە"
 
 msgid "Locked"
 msgstr "قفڵ کراوە"
@@ -432,21 +457,45 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "ناتوانرێت ئەم درایڤە دەربهێنرێت. ڤۆلیومەکانی بە جیا ئەنماونت بکە."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: دەرهێنان پێویستی بە پەڕگەی ئەرشیفە."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: فۆڵدەرێک نییە بۆ دەرهێنانی بۆ."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "دەرهێنانی {label} ڕاگیرا."
+
+msgid "Copying"
+msgstr "لەبەرگرتنەوە"
+
+msgid "Moving"
+msgstr "گواستنەوە"
 
 msgid "Moving to trash"
 msgstr "گواستنەوە بۆ سەبەتە"
 
+msgid "Deleting"
+msgstr "سڕینەوە"
+
+msgid "Extracting"
+msgstr "دەرکردن"
+
+msgid "Compressing"
+msgstr "پەستکردن"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "گەڕاندنەوە"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: هیچ نییە بۆ نووسین."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: ناتوانرێت پرۆسەیەک بۆ نووسینی دەست پێ بکات."
 
@@ -457,57 +506,78 @@ msgstr "بیکەرەوە لەڕێگەی"
 msgid "No application is registered for this file."
 msgstr "هیچ ئەپلیکەیشنێک بۆ ئەم فایلە تۆمار نەکراوە."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "بیکەرەوە بە {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "ناتوانرێت بە {name} بکرێتەوە: {error}"
 
 msgid "Untitled folder"
 msgstr "بوخچەی بێ ناو"
 
+msgid "Copied"
+msgstr "لەبرگیراوە"
+
+msgid "Moved"
+msgstr "گواسترایەوە"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: پێوەکردن پێویستی بە فۆڵدەرێک لەسەر دیسکە."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: پەڕگەیەک نییە لەسەر دیسک."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ناتوانرێت فۆڵدەرێک بۆ ناخۆی لەبەر بگیرێتەوە."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: پێشتر لەم فۆڵدەرەدایە."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ناتوانرێت فۆڵدەرێک بۆ ناخۆی بگوێزرێتەوە."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: وەک ناو بەکار ناهێنرێت."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: پێشتر نوێیە."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: نەپێوەرا."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "پێوەکردنی {items} بۆ {place} پاشەکشێ کرا."
 
 msgid "Operation cancelled"
 msgstr "کردار هەڵوەشایەوە"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "نەتوانرا بۆ Trash بگوازرێتەوە؛ بڕگەکە لە شوێنی خۆی مایەوە: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "ناتوانرێت پرۆسەیەک بۆ ئەم کردارە دەست پێ بکات."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} ڕاگیرا"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} بۆ سبەلە گواسترایەوە"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} سڕایەوە"
 
@@ -526,21 +596,26 @@ msgstr "فۆڵدەری ئامانج نییە"
 msgid "Missing temporary file"
 msgstr "فایلی کاتیی نییە"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. پەڕگەی گواستراو لە {place} پاشەکەوت کرا"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: سەرچاوە و ئامانج یەکەن"
 
 msgid "Could not safely back up the existing file"
 msgstr "نەتوانرا پاشەکەوتێکی پارێزراو بۆ فایلەکە دروست بکرێت"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "پەڕگەیەک بە ناوی {name} پێشتر هەیە."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: پەڕگەیەک نییە لەسەر دیسک."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: فۆڵدەرێک نییە لەسەر دیسک."
 
@@ -568,6 +643,7 @@ msgstr "گۆڕینی ناوی نیشانکراو"
 msgid "A name is needed."
 msgstr "پێویست بە ناوێکە."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} توخم"
@@ -576,6 +652,7 @@ msgstr[1] "{count} توخمەکان"
 msgid "Applications"
 msgstr "نەرمەواڵەکان"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} بایت بەردەست"
 
@@ -683,6 +760,7 @@ msgstr "فۆڵدەری نوێ (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "فۆلدەری باوەڕ"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "{count} پەڕگە لە فۆڵدەری ئێستا پاشەکەوت بکە"
@@ -747,11 +825,23 @@ msgstr "هیچ توخمێک بەردەست نییە"
 msgid "No files here"
 msgstr "لێرە هیچ فایلێک نییە"
 
+msgid "Star"
+msgstr "ئەستێرەدارکردن"
+
+msgid "Unstar"
+msgstr "لابردنی ئەستێرە"
+
 msgid "Bookmark This Folder"
 msgstr "ئەم فۆلدەرە بوکمارک بکە"
 
 msgid "Remove Bookmark"
 msgstr "نیشانکراو بسڕەوە"
+
+msgid "Cut"
+msgstr "بڕین"
+
+msgid "Paste"
+msgstr "لکاندن"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -823,6 +913,7 @@ msgstr "پێشبینین داخستن"
 msgid "Select a file to preview"
 msgstr "فایلێک هەڵبژێرە بۆ پێشبینین"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} پەڕگە دیاریکراوە · {size} لە پەڕگەکان"
@@ -835,6 +926,10 @@ msgstr "ناوەڕۆک"
 msgid "Reading…"
 msgstr "خوێندنەوە…"
 
+msgid "(Reading…)"
+msgstr "(خوێندنەوە…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -898,23 +993,28 @@ msgstr "گەڕان..."
 msgid "That search is too long to send."
 msgstr "ئەو گەڕانە زۆر درێژە بۆ ناردن."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "پێڕستکردنی {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "پێڕستکردنی {what} — {done} لە {total} تەواو بوو"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "{shown} لە {total} هاوتاکران پیشان دەدرێت"
 
 msgid "No matches"
 msgstr "هیچ هاوکێشەیەک نییە"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} توخم"
 msgstr[1] "{count} توخمەکان"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "گەڕان بەردەست نییە: {reason}"
 
@@ -983,6 +1083,7 @@ msgstr "خێرایی گواستنەوە"
 msgid "Measuring speed…"
 msgstr "پێوانەکردنی خێرایی…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} لە {from} بۆ {to}"
 
@@ -1008,31 +1109,39 @@ msgstr "ڕاگیرا"
 msgid "Preparing…"
 msgstr "ئامادەکردن…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "وەستاو · {percent}% cتەواو"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cتەواو"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "وەستاو · {written} نووسراو"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} تا ئێستا"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "نزیکەی {count} چرکە"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} توخم"
 msgstr[1] "{count} توخمەکان"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "نزیکەی {count} کاتژمێر"
 msgstr[1] "نزیکەی {count} کاتژمێر"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "نزیکەی {count} ڕۆژ"
@@ -1050,6 +1159,7 @@ msgstr "هەمووی هەڵوەشێنەوە"
 msgid "In progress"
 msgstr "لە بەڕێوەدایە"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "کردارەکانی پەڕگە ({count}) · {status}"
 
@@ -1060,31 +1170,39 @@ msgstr "بەردەوامبوونی هەموو"
 msgid "Show transfer details"
 msgstr "وردەکارییەکانی گواستنەوە پیشان بدە"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} لە سبەلەوە گەڕێندرایەوە"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} گەڕێندرایەوە"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} سڕایەوە"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " {folder} بپشکنە بۆ پەڕگە نەگەڕاوەکان."
 
 msgid "Undoing stopped"
 msgstr "پاشگەزبوونەوە وەستاوە"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} جێگە گیرایەوە، ناوەڕۆک کۆنەکەی ون بوو."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} جێگە گیرایەوە، و نەتوانرا ڕابگیرێت."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "نەتوانرا {name} بگەڕێندرێتەوە ({error}). ڕەسەنەکە لە {place} پاشەکەوت کراوە"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} لە {shown} باب دیاریکراوە"
@@ -1119,9 +1237,11 @@ msgstr "مێنیوی سەرەکی"
 msgid "Could not start loading this collection."
 msgstr "نەتوانرا ئەم کۆکراوەیە باربکرێت."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: ناتوانرێت خوێنەرێک دەست پێ بکات."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: گۆڕانکارییەکان تا دووبارە بارکردنەوەی ئەم فۆلدەرە نادیار دەبن."
 
@@ -1134,6 +1254,7 @@ msgstr "هیچ فایلێکی نوێ نییە"
 msgid "Nothing starred yet"
 msgstr "هێشتا هیچ شتێک بە ئەستێرە نیشانە نەکراوە"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} بەردەست نییە"
 
@@ -1143,6 +1264,7 @@ msgstr "بچە ناو دۆخی بەڕێوەبەر"
 msgid "Restore this item from Trash before opening it."
 msgstr "ئەم توخمە لە سەبەتەوە گەڕێنەوە پێش کردنەوەی."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "ناتوانرێت {name} بکرێتەوە: {error}"
 
@@ -1214,6 +1336,7 @@ msgstr "بینین"
 msgid "Sort By"
 msgstr "پۆلێنکردن بەپێی"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "ناتوانرێت پەیوەندی تۆڕ بکرێتەوە: {error}"
 
@@ -1242,9 +1365,11 @@ msgstr "نەتوانرا بەستەر دروست بکرێت."
 msgid "Restoring from Trash"
 msgstr "گەڕانەوە لە سەبەتەکەوە"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "بوکمارک بۆ {name} لابرا."
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} وەک بوکمارک تۆمارکرا."
 
@@ -1254,6 +1379,7 @@ msgstr "ناوی نیشانکراو گۆڕدرا"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "ئەو بوکمارکە چیتر لە لایەنی لاتەنیشتدا نییە"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "بە شێوەی هەمیشەیی {count} تایبەتمەندی سڕە؟"
@@ -1265,6 +1391,7 @@ msgstr "ئەم توخمانە ناتوانرێن لە سەبەتەی فڕێدر�
 msgid "Delete Permanently"
 msgstr "بە شێوەی هەمیشەیی سڕە."
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "نەتوانرا پەڕگەکان لەبەر بگیرێنەوە: {error}"
 
@@ -1331,6 +1458,7 @@ msgstr "پەیوەندی بەڕێوەبەر داخرا. دەربچە و دووب
 msgid "Select a file or folder first."
 msgstr "سەرەتا فایل یان فۆلدەرێک هەڵبژێرە."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} و هەموو ناوەڕۆکەکەی بە شێوەی هەمیشەیی سڕینەوە؟"
 

@@ -37,17 +37,18 @@ pub enum Kind {
 }
 
 impl Kind {
-    /// The present-tense word for a running operation.
+    /// The present-tense word for a running operation. The page looks this one up,
+    /// so every arm carries the marker: a `match` arm is invisible to `xgettext`.
     #[must_use]
     pub fn gerund(self) -> String {
         crate::tr(match self {
-            Self::Copy => "Copying",
-            Self::Move => "Moving",
+            Self::Copy => super::window::mark("Copying"),
+            Self::Move => super::window::mark("Moving"),
             Self::Trash => super::window::mark("Moving to trash"),
-            Self::Delete => "Deleting",
-            Self::Extract => "Extracting",
-            Self::Compress => "Compressing",
-            Self::Undo => "Undoing",
+            Self::Delete => super::window::mark("Deleting"),
+            Self::Extract => super::window::mark("Extracting"),
+            Self::Compress => super::window::mark("Compressing"),
+            Self::Undo => super::window::mark("Undoing"),
         })
     }
 

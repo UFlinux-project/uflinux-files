@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after ត្រូវការចំនួនវិនាទី"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} មិនមែនជាចំនួនទេ"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "ជម្រើសមិនស្គាល់ {option}"
 
@@ -83,39 +85,48 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "ប្រតិបត្តិការបណ្តាញផ្សេងទៀតកំពុងដំណើរការ។ សូមសាកល្បងម្តងទៀតក្នុងពេលឆាប់ៗនេះ។"
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} ត្រូវបានភ្ជាប់រួចហើយ។ សូមផ្តាច់វាជាមុនសិន។"
 
 msgid "That share is not connected."
 msgstr "ការចែករំលែកនោះមិនបានភ្ជាប់ទេ។"
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} ត្រូវបានផ្តាច់។"
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} នៅតែត្រូវបានភ្ជាប់ ព្រោះវាកំពុងត្រូវបានប្រើ។"
 
 msgid "That share is no longer listed."
 msgstr "ការចែករំលែកនោះលែងមាន"
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} បានភ្ជាប់រួចហើយ។"
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} ត្រូវបានដំឡើង ប៉ុន្តែគ្មានអ្វីឆ្លើយតបនៅទីនោះទេ ដូច្នេះសូមសម្អាតវាជាមុនសិន។"
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} ត្រូវការពាក្យសម្ងាត់ដែលមិនដែលត្រូវបានចងចាំ។"
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} ត្រូវការការផ្ទ"
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} នៅតែភ្ជាប់។ សូមផ្តាច់វាជាមុនសិន។"
 
 msgid "The share is still mounted."
 msgstr "ការចែករំលែកនៅតែភ្ជាប់ប្រើ។"
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} លែងមានបង្ហាញក្នុងបញ្ជីហើយ។"
 
@@ -123,9 +134,11 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "មិនអាចអានថតម៉ាស៊ីនមេបានទេ។ សូមពិនិត្យអាសយដ្ឋាន ការចូលប្រើ និងសិទ្ធិ។"
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} ភ្ជាប់ប្រើហើយ ប៉ុន្តែមិនឆ្លើយតប។"
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} មិនបានភ្ជាប់ប្រើទេ។"
 
@@ -138,6 +151,7 @@ msgstr "ត្រូវការពាក្យសម្ងាត់។"
 msgid "Unsupported authentication method."
 msgstr "វិធីសាស្ត្រផ្ទៀងផ្ទាត់"
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} ត្រូវបានភ្ជាប់។"
 
@@ -186,6 +200,7 @@ msgstr "មិនទាន់តភ្ជាប់"
 msgid "Read-only"
 msgstr "អានតែ"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "ទទេ {free} ក្នុងចំណោម {total}"
 
@@ -234,6 +249,7 @@ msgstr "ជំនួសវាដោយ:"
 msgid "The one already there:"
 msgstr "អ្វីដែលមានស្រាប់:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "អនុវត្តជាមួយធាតុប៉ះទង្គិចដែលនៅសល់ {count}"
 
@@ -256,15 +272,18 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "ជំនួសឯកសារនៅក្នុងថត លុះត្រាតែឯកសារដែលអ្នកកំពុងចម្លង ថ្មីជាង។"
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "ថតមួយដែលមាន {items}"
 
 msgid "A folder"
 msgstr "ថតមួយ"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what} បានកែប្រែ {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} ដែលមានឈ្មោះ “{name}” មានស្រាប់នៅក្នុង {place}។"
 
@@ -313,6 +332,7 @@ msgstr "ផាធ"
 msgid "path, optional"
 msgstr "ផាធ មិនចាំបាច់"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: មិនអាចចាប់ផ្តើមការភ្ជាប់បានទេ"
 
@@ -349,6 +369,7 @@ msgstr "ការបង្កើតត្រូវបានបោះបង់។
 msgid "The selected items must share a folder"
 msgstr "ធាតុដែលបានជ្រើសត្រូវស្ថិតក្នុងថតតែមួយ"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "ត្រូវការ {tool} ដើម្បីបង្កើតសំណុំនេះ។"
 
@@ -367,6 +388,7 @@ msgstr "ច្រានចេញ"
 msgid "Properties"
 msgstr "លក"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} បរិមាណ"
 
@@ -381,6 +403,9 @@ msgstr "គ្មានឌីសដែលអាចអានបាន"
 
 msgid "Unformatted"
 msgstr "មិនទាន់មានទម្រង់"
+
+msgid "Filesystem unknown"
+msgstr "មិនស្គាល់ប្រព័ន្ធឯកសារ"
 
 msgid "Locked"
 msgstr "ចាក់សោ"
@@ -410,21 +435,44 @@ msgstr "ឌ្រាយនេះចែករំលែកថាមពលជាម
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "មិនអាចដកឌ្រាយនេះចេញបានទេ។ សូមដោះភ្ជាប់បរិមាណរបស់វាដោយឡែកពីគ្នា។"
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: ការបញ្ចេញត្រូវការឯកសារសំណុំ។"
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: គ្មានថតដើម្បីបញ្ចេញទៅក្នុង។"
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "ការបញ្ចេញ {label} ត្រូវបានបញ្ឈប់។"
+
+msgid "Copying"
+msgstr "កំពុងចម្លង"
+
+msgid "Moving"
+msgstr "កំពុងផ្លាស់ទី"
 
 msgid "Moving to trash"
 msgstr "កំពុងផ្លាស់ទៅកន្ត្រាក់"
 
+msgid "Deleting"
+msgstr "កំពុងលុប"
+
+msgid "Extracting"
+msgstr "កំពុងស្រង់ចេញ"
+
+msgid "Compressing"
+msgstr "កំពុងបង្ហាប់"
+
+msgid "Undoing"
+msgstr "កំពុងមិនធ្វើវិញ"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: គ្មានអ្វីត្រូវសរសេរ។"
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: មិនអាចចាប់ផ្តើមដំណើរការសរសេរបានទេ។"
 
@@ -434,57 +482,78 @@ msgstr "បើកជាមួយ"
 msgid "No application is registered for this file."
 msgstr "គ្មានកម្មវិធីណាមួយបានចុះឈ្ម"
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "បើកជាមួយ {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "មិនអាចបើកជាមួយ {name}បានទេ: {error}"
 
 msgid "Untitled folder"
 msgstr "ថតគ្មានចំណងជើង"
 
+msgid "Copied"
+msgstr "បានចម្លង"
+
+msgid "Moved"
+msgstr "បានផ្លាស់ទី"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: ការបិទភ្ជាប់ត្រូវការថតលើថាស។"
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: មិនមែនជាឯកសារលើថាសទេ។"
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: មិនអាចចម្លងថតចូលខ្លួនឯងបានទេ។"
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: មានស្រាប់នៅក្នុងថតនេះ។"
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: មិនអាចផ្លាស់ទីថតចូលខ្លួនឯងបានទេ។"
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: មិនអាចប្រើជាឈ្មោះបានទេ។"
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: ទាន់សម័យហើយ។"
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: មិនបានបិទភ្ជាប់ទេ។"
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "ការបិទភ្ជាប់ {items} ចូល {place} ត្រូវបានបោះបង់។"
 
 msgid "Operation cancelled"
 msgstr "ប្រតិបត្តិការត្រូវបានបោះបង់"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "មិនអាចផ្លាស់ទីទៅ Trash បានទេ ធាតុនៅតែនៅកន្លែងចាស់: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "មិនអាចដំណើរការកិច្ចការសម្រាប់ប្រតិបត្តិការនេះទេ។"
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} ត្រូវបានបញ្ឈប់"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} ត្រូវបានផ្លាស់ទីទៅទង្វិលសម្រាម"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "បានលុប {rows}"
 
@@ -503,21 +572,26 @@ msgstr "បាត់ថតគោលដៅ"
 msgid "Missing temporary file"
 msgstr "បាត់ឯកសារបណ្ដោះអាសន្ន"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. ឯកសារដែលបានផ្លាស់ទី ត្រូវបានរក្សាទុកក្នុង {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: ប្រភព និងគោលដៅដូចគ្នា"
 
 msgid "Could not safely back up the existing file"
 msgstr "មិនអាចបម្រុងទុកឯកសារដែលមានស្រាប់ដោយសុវត្ថិភាពទេ"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "ឯកសារឈ្មោះ {name} មានស្រាប់។"
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: មិនមែនជាឯកសារលើថាសទេ។"
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: មិនមែនជាថតលើថាសទេ។"
 
@@ -542,6 +616,7 @@ msgstr "ប្តូរឈ្មោះចំណាំ"
 msgid "A name is needed."
 msgstr "ត្រូវការឈ្មោះ។"
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} ធាតុ"
@@ -549,6 +624,7 @@ msgstr[0] "{count} ធាតុ"
 msgid "Applications"
 msgstr "កម្មវិធី"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "ទទេ {free} បៃ"
 
@@ -651,6 +727,7 @@ msgstr "ថតថ្មី (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "ថតឪពុក"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "រក្សាទុកឯកសារ {count} ក្នុងថតបច្ចុប្បន្ន"
@@ -709,11 +786,23 @@ msgstr "គ្មានធាតុដែលអាចប្រើបាន"
 msgid "No files here"
 msgstr "គ្មានឯកសារនៅទីនេះ"
 
+msgid "Star"
+msgstr "ដាក់ផ្កាយ"
+
+msgid "Unstar"
+msgstr "ដកផ្កាយចេញ"
+
 msgid "Bookmark This Folder"
 msgstr "ដាក់ថតនេះក្នុងចំណាំ"
 
 msgid "Remove Bookmark"
 msgstr "យកចំណាំចេញ"
+
+msgid "Cut"
+msgstr "កាត់"
+
+msgid "Paste"
+msgstr "បិទភ្ជាប់"
 
 msgid "Extract to Folder"
 msgstr "ដោះចេញទៅថត"
@@ -781,6 +870,7 @@ msgstr "បិទការមើលមុន"
 msgid "Select a file to preview"
 msgstr "ជ្រើសរើសឯកសារដើម្បីមើលមុន"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "បានជ្រើសរើស {count} ឯកសារ · {size} នៅក្នុងឯកសារ"
@@ -791,6 +881,10 @@ msgstr "មាតិកា"
 msgid "Reading…"
 msgstr "កំពុងអាន…"
 
+msgid "(Reading…)"
+msgstr "(កំពុងអាន…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -852,22 +946,27 @@ msgstr "កំពុងស្វែងរក…"
 msgid "That search is too long to send."
 msgstr "ការស្វែងរកនោះវែងពេកមិនអាចផ្ញើបានទេ។"
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "កំពុងសន្ទស្សន៍ {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "កំពុងសន្ទស្សន៍ {what} — បានបញ្ចប់ {done} ក្នុងចំណោម {total}"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "បង្ហាញ {shown} ក្នុងចំណោមការត្រូវគ្នា {total}"
 
 msgid "No matches"
 msgstr "គ្មានលទ្ធផលត្រូវគ្នា"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} ធាតុ"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "ការស្វែងរកមិនអាចប្រើបានទេ: {reason}"
 
@@ -928,6 +1027,7 @@ msgstr "ល្បឿនផ្ទេរ"
 msgid "Measuring speed…"
 msgstr "កំពុងវាស់ល្បឿន…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} ពី {from} ទៅ {to}"
 
@@ -952,29 +1052,37 @@ msgstr "បាន​ផ្អាក"
 msgid "Preparing…"
 msgstr "កំពុងរៀបចំ…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "ផ្អាក · {percent}% cបញ្ចប់"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cបញ្ចប់"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "ផ្អាក · {written} បានសរសេរ"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} រហូតមកដល់ពេលនេះ"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "ប្រហែល {count} វិនាទី"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} ធាតុ"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "ប្រហែល {count} ម៉ោង"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "ប្រហែល {count} ថ្ងៃ"
@@ -991,6 +1099,7 @@ msgstr "លុបចោលទាំងអស់"
 msgid "In progress"
 msgstr "កំពុងប្រព្រឹត្ត"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "ប្រតិបត្តិការឯកសារ ({count}) · {status}"
 
@@ -1000,30 +1109,38 @@ msgstr "បន្តទាំងអស់"
 msgid "Show transfer details"
 msgstr "បង្ហាញព័ត៌មានលម្អិតនៃការផ្ទេរ"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "បានផ្លាស់ទី {rows} ត្រឡប់មកវិញពីទង្វិលសម្រាម"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "បានផ្លាស់ទី {rows} ត្រឡប់មកវិញ"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "បានដកហូត {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " ពិនិត្យ {folder} រកឯកសារដែលមិនបានស្តារ។"
 
 msgid "Undoing stopped"
 msgstr "ការដកការ"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "បានជំនួស {name} ដែលមាតិកាចាស់បាត់បង់។"
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "បានជំនួស {name} ហើយមិនអាចរក្សាទុកវាបានទេ។"
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "មិនអាចស្តារ {name} បានទេ ({error})។ ដើមត្រូវបានរក្សាទុកនៅ {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} ក្នុងចំណោម {shown} ត្រូវបានជ្រើសរើស"
@@ -1055,9 +1172,11 @@ msgstr "ម៉ឺនុយមេ"
 msgid "Could not start loading this collection."
 msgstr "មិនអាចចាប់ផ្ដើមផ្ទុកបណ្ដុំនេះបានទេ។"
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: មិនអាចចាប់ផ្តើមម៉ាស៊ីនអានបានទេ។"
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: ការផ្លាស់ប្តូរនៅទីនេះនឹងមិនបង្ហាញទេ រហូតដល់ថតនេះត្រូវបានផ្ទុកឡើងវិញ។"
 
@@ -1070,6 +1189,7 @@ msgstr "គ្មានឯកសារថ្មីៗ"
 msgid "Nothing starred yet"
 msgstr "មិនទាន់មានអ្វីត្រូវដាក់សញ្ញាផ្កាយនៅឡើយទេ"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} មិនអាចប្រើបាន"
 
@@ -1079,6 +1199,7 @@ msgstr "ចូលទៅកាន់របៀបអ្នកគ្រប់គ្
 msgid "Restore this item from Trash before opening it."
 msgstr "ស្ដារធាតុនេះពីធុងសំរាមឡើងវិញ មុនពេលបើកវា។"
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "មិនអាចបើក {name}បានទេ: {error}"
 
@@ -1145,6 +1266,7 @@ msgstr "មើល"
 msgid "Sort By"
 msgstr "តម្រៀបតាម"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "មិនអាចបើកការតភ្ជាប់បណ្តាញបានទេ: {error}"
 
@@ -1172,9 +1294,11 @@ msgstr "មិនអាចបង្កើតតំណភ្ជាប់បាន
 msgid "Restoring from Trash"
 msgstr "កំពុងស្ដារពី Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "ប៊ុកម៉ាកត្រូវបានដកចេញសម្រាប់ {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "ដាក់ជាសញ្ញា{name}"
 
@@ -1184,6 +1308,7 @@ msgstr "ចំណាំត្រូវបានប្ដូរឈ្មោះ"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "ចំណាំនោះលែងមាននៅក្នុងផ្នែកចំហៀងទៀតហើយ"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "លុប {count} ធាតុជាអចិន្ត្រៃយ៍ឬ?"
@@ -1194,6 +1319,7 @@ msgstr "ធាតុទាំងនេះមិនអាចយកមកវិញ
 msgid "Delete Permanently"
 msgstr "លុបជាអចិន្ត្រៃយ៍"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "មិនអាចចម្លងឯកសារបានទេ: {error}"
 
@@ -1260,6 +1386,7 @@ msgstr "ការតភ្ជាប់អ្នកគ្រប់គ្រងត
 msgid "Select a file or folder first."
 msgstr "សូមជ្រើសរើសឯកសារ ឬថតជាមុនសិន។"
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "លុប {path} និងខ្លឹមសារទាំងអស់របស់វាជាអចិន្"
 

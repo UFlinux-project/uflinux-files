@@ -16,9 +16,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after necesită un număr de secunde"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} nu este un număr"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "opțiune necunoscută {option}"
 
@@ -89,40 +91,49 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "O altă operațiune de rețea este în curs. Încearcă din nou după ceva timp."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} este deja montat. Deconectează-l mai întâi."
 
 msgid "That share is not connected."
 msgstr "Acea resursă partajată nu este conectată."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} este deconectat."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} este încă montat deoarece este în uz."
 
 msgid "That share is no longer listed."
 msgstr "Acea resursă partajată nu mai apare în listă."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} era deja conectat."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} este montat, dar nimic nu răspunde acolo, așa că curăță-l mai întâi."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} necesită o parolă care nu a fost niciodată memorată."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} necesită autentificare la birou. Reconectează-te din Rețea."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} este încă conectat. Deconectează-l mai întâi."
 
 msgid "The share is still mounted."
 msgstr "Partajarea este încă montată."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} nu mai apare în listă."
 
@@ -132,9 +143,11 @@ msgstr ""
 "Nu se poate citi folderul serverului. Verifică adresa, autentificarea și "
 "permisiunile."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} este montat, dar nu răspunde."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} nu s-a montat."
 
@@ -147,6 +160,7 @@ msgstr "Este necesară o parolă."
 msgid "Unsupported authentication method."
 msgstr "Metoda de autentificare nu este suportată."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} este conectat."
 
@@ -197,6 +211,7 @@ msgstr "Neconectat"
 msgid "Read-only"
 msgstr "Doar citire"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} liberi din {total}"
 
@@ -248,6 +263,7 @@ msgstr "Înlocuiește cu:"
 msgid "The one already there:"
 msgstr "Cel deja prezent:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Aplică pentru cele {count} coliziuni rămase"
 
@@ -272,6 +288,7 @@ msgstr ""
 "Înlocuiește fișierul din folder doar dacă cel pe care îl copiezi este mai "
 "recent."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Un folder cu {items}"
 
@@ -279,9 +296,11 @@ msgstr "Un folder cu {items}"
 msgid "A folder"
 msgstr "Un dosar"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, modificat {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Un {kind} numit „{name}” se află deja în {place}."
 
@@ -334,6 +353,7 @@ msgstr "Cale"
 msgid "path, optional"
 msgstr "cale, opțional"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: montarea nu poate fi pornită"
 
@@ -371,6 +391,7 @@ msgstr "Creare anulată."
 msgid "The selected items must share a folder"
 msgstr "Elementele selectate trebuie să fie în același folder"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Este necesar {tool} pentru a crea această arhivă."
 
@@ -390,6 +411,7 @@ msgstr "Scoate"
 msgid "Properties"
 msgstr "Proprietăți"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Volum"
 
@@ -404,6 +426,9 @@ msgstr "Niciun disc care poate fi citit"
 
 msgid "Unformatted"
 msgstr "Neformatat"
+
+msgid "Filesystem unknown"
+msgstr "Sistem de fișiere necunoscut"
 
 msgid "Locked"
 msgstr "Blocat"
@@ -436,21 +461,45 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "Această unitate nu poate fi ejectată. Dezmontați volumele sale separat."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: pentru extragere este necesar un fișier arhivă."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: nu există un folder în care să se extragă."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Extragerea {label} s-a oprit."
+
+msgid "Copying"
+msgstr "Se copiază"
+
+msgid "Moving"
+msgstr "Se mută"
 
 msgid "Moving to trash"
 msgstr "Se mută în coșul de gunoi"
 
+msgid "Deleting"
+msgstr "Se șterge"
+
+msgid "Extracting"
+msgstr "Se extrage"
+
+msgid "Compressing"
+msgstr "Se comprimă"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "Se anulează"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: nu este nimic de scris."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: nu se poate porni un proces pentru scriere."
 
@@ -461,57 +510,78 @@ msgstr "Deschide cu"
 msgid "No application is registered for this file."
 msgstr "Nu este înregistrată nicio aplicație pentru acest fișier."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Deschide cu {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Nu se poate deschide cu {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Dosar fără titlu"
 
+msgid "Copied"
+msgstr "Copiat"
+
+msgid "Moved"
+msgstr "Mutat"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: lipirea necesită un folder pe disc."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: nu este un fișier de pe disc."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: folderul nu poate fi copiat în el însuși."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: se află deja în acest folder."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: folderul nu poate fi mutat în el însuși."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: nu poate fi folosit ca nume."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: este deja actualizat."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: nu a fost lipit."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Lipirea {items} în {place} a fost anulată."
 
 msgid "Operation cancelled"
 msgstr "Operație anulată"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Elementul nu a putut fi mutat în Trash și a rămas pe loc: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Nu se poate porni un proces pentru această operație."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} oprită"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} mutate în coșul de gunoi"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} șterse"
 
@@ -530,9 +600,11 @@ msgstr "Lipsește folderul de destinație"
 msgid "Missing temporary file"
 msgstr "Lipsește fișierul temporar"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Fișierul mutat a fost salvat în {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: sursa și destinația sunt identice"
 
@@ -540,12 +612,15 @@ msgid "Could not safely back up the existing file"
 msgstr ""
 "Nu s-a putut crea în siguranță o copie de rezervă a fișierului existent"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "există deja un fișier numit {name}."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: nu este un fișier de pe disc."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: nu este un folder de pe disc."
 
@@ -572,6 +647,7 @@ msgstr "Redenumește marcajul"
 msgid "A name is needed."
 msgstr "Este necesar un nume."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} element"
@@ -581,6 +657,7 @@ msgstr[2] "{count} elemente"
 msgid "Applications"
 msgstr "Aplicații"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} octeți liberi"
 
@@ -689,6 +766,7 @@ msgstr "Dosar nou (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Folder părinte"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Salvează {count} fișier în folderul curent"
@@ -752,11 +830,23 @@ msgstr "Niciun element disponibil"
 msgid "No files here"
 msgstr "Niciun fișier aici"
 
+msgid "Star"
+msgstr "Marchează"
+
+msgid "Unstar"
+msgstr "Demarchează"
+
 msgid "Bookmark This Folder"
 msgstr "Adaugă acest dosar la marcatoare"
 
 msgid "Remove Bookmark"
 msgstr "Elimină marcajul"
+
+msgid "Cut"
+msgstr "Decupează"
+
+msgid "Paste"
+msgstr "Lipește"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -827,6 +917,7 @@ msgstr "Închide previzualizarea"
 msgid "Select a file to preview"
 msgstr "Selectați un fișier pentru previzualizare"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} fișier selectat · {size} în fișiere"
@@ -840,6 +931,10 @@ msgstr "Conținut"
 msgid "Reading…"
 msgstr "Se citește…"
 
+msgid "(Reading…)"
+msgstr "(Se citește…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -905,24 +1000,29 @@ msgstr "Se caută…"
 msgid "That search is too long to send."
 msgstr "Această căutare este prea lungă pentru a fi trimisă."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Se indexează {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Se indexează {what} — {done} din {total} finalizate"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Se afișează {shown} din {total} rezultate"
 
 msgid "No matches"
 msgstr "Niciun rezultat"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} element"
 msgstr[1] "{count} elemente"
 msgstr[2] "{count} elemente"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Căutarea nu este disponibilă: {reason}"
 
@@ -991,6 +1091,7 @@ msgstr "Viteza transferului"
 msgid "Measuring speed…"
 msgstr "Măsoară viteza…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} din {from} în {to}"
 
@@ -1016,33 +1117,41 @@ msgstr "Pauză"
 msgid "Preparing…"
 msgstr "Pregătire…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Oprit · {percent}% ccompletare"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% ccompletare"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Oprit · {written} scris"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} până acum"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "aproximativ {count} secunde"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} element"
 msgstr[1] "{count} elemente"
 msgstr[2] "{count} elemente"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "aproximativ {count} oră"
 msgstr[1] "aproximativ {count} ore"
 msgstr[2] "aproximativ {count} de ore"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "aproximativ {count} zi"
@@ -1062,6 +1171,7 @@ msgstr "Anulare tot"
 msgid "In progress"
 msgstr "În desfășurare"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Operațiuni cu fișiere ({count}) · {status}"
 
@@ -1072,31 +1182,39 @@ msgstr "Reia tot"
 msgid "Show transfer details"
 msgstr "Afișează detaliile transferului"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Restaurate din coșul de gunoi: {rows}"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "Mutate înapoi: {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "Eliminate: {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Verificați {folder} pentru fișiere care nu au fost restaurate."
 
 msgid "Undoing stopped"
 msgstr "Anularea a fost oprită"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "a înlocuit {name}, al cărui conținut vechi s-a pierdut."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "a înlocuit {name} și nu l-a putut păstra."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Nu s-a putut restaura {name} ({error}). Originalul a fost salvat în {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} element selectat din {shown}"
@@ -1132,9 +1250,11 @@ msgstr "Meniu principal"
 msgid "Could not start loading this collection."
 msgstr "Nu s-a putut începe încărcarea acestei colecții."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: nu se poate porni un cititor."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: modificările de aici nu vor apărea până când acest dosar nu este "
@@ -1149,6 +1269,7 @@ msgstr "Fără fișiere recente"
 msgid "Nothing starred yet"
 msgstr "Nimic marcat încă"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} indisponibil"
 
@@ -1158,6 +1279,7 @@ msgstr "Intră în modul Administrator"
 msgid "Restore this item from Trash before opening it."
 msgstr "Restaură acest element din coș înainte de a-l deschide."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Nu se poate deschide {name}: {error}"
 
@@ -1234,6 +1356,7 @@ msgstr "Vizualizare"
 msgid "Sort By"
 msgstr "Sortare după"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Nu se poate deschide conexiunea la rețea: {error}"
 
@@ -1262,9 +1385,11 @@ msgstr "Nu s-a putut crea legătura."
 msgid "Restoring from Trash"
 msgstr "Restaurare din Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Marcatorul de pagină a fost eliminat pentru {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Marcat ca marcator de pagină {name}"
 
@@ -1274,6 +1399,7 @@ msgstr "Marcaj redenumit"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Marcatorul de pagină nu mai este în panoul lateral"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Șterge permanent {count} element?"
@@ -1286,6 +1412,7 @@ msgstr "Aceste elemente nu pot fi recuperate din Coș."
 msgid "Delete Permanently"
 msgstr "Șterge permanent"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Fișierele nu au putut fi copiate: {error}"
 
@@ -1352,6 +1479,7 @@ msgstr "Conexiunea administratorului a fost închisă. Ieși și încearcă din 
 msgid "Select a file or folder first."
 msgstr "Selectează mai întâi un fișier sau un folder."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Șterge permanent {path} și toate conținuturile sale?"
 

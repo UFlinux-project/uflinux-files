@@ -16,9 +16,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after necesita un número de segundos"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} no es un número"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "opción desconocida {option}"
 
@@ -52,8 +54,8 @@ msgstr ""
 "Uso:\n"
 "  uflinux-files [RUTA|URL ...]          abrir una ventana, una pestaña por "
 "ubicación\n"
-"  uflinux-files --sweep-mounts          limpiar montajes muertos y archivos "
-"residuales\n"
+"  uflinux-files --sweep-mounts          limpiar montajes muertos y "
+"archivos residuales\n"
 "  uflinux-files --connect-at-login      montar las unidades marcadas para "
 "conectar al inicio de sesión\n"
 "  uflinux-files --desktop-icons         dibujar el escritorio, si el shell "
@@ -75,66 +77,70 @@ msgstr ""
 "  --version              imprimir la versión\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr ""
-"El bus de sesión del escritorio no está disponible. Inicie sesión de nuevo."
+msgstr "El bus de sesión del escritorio no está disponible. Inicie sesión de nuevo."
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
-msgstr ""
-"El agente de autenticación del escritorio no está disponible. Compruebe que "
-"UFlinux Desktop está en ejecución e inténtelo de nuevo."
+msgstr "El agente de autenticación del escritorio no está disponible. Compruebe que UFlinux Desktop está en ejecución e inténtelo de nuevo."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr ""
-"Hay otra operación de red en curso. Inténtelo de nuevo en unos momentos."
+msgstr "Hay otra operación de red en curso. Inténtelo de nuevo en unos momentos."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} ya está montado. Desconéctelo primero."
 
 msgid "That share is not connected."
 msgstr "Esa unidad no está conectada."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} está desconectado."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} sigue montado porque está en uso."
 
 msgid "That share is no longer listed."
 msgstr "Esa unidad ya no está en la lista."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} ya estaba conectado."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
-"{share} está montado pero no hay respuesta allí, así que límpielo primero."
+msgstr "{share} está montado pero no hay respuesta allí, así que límpielo primero."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} necesita una contraseña que nunca se guardó."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} necesita autenticación del escritorio. Reconéctelo desde Red."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} sigue conectado. Desconéctelo primero."
 
 msgid "The share is still mounted."
 msgstr "La unidad sigue montada."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} ya no está en la lista."
 
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
-"No se puede leer la carpeta del servidor. Compruebe la dirección, el inicio "
-"de sesión y los permisos."
+msgstr "No se puede leer la carpeta del servidor. Compruebe la dirección, el inicio de sesión y los permisos."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} está montado pero no responde."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} no se montó."
 
@@ -147,6 +153,7 @@ msgstr "Se requiere una contraseña."
 msgid "Unsupported authentication method."
 msgstr "Método de autenticación no compatible."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} está conectado."
 
@@ -197,6 +204,7 @@ msgstr "No conectado"
 msgid "Read-only"
 msgstr "Solo lectura"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} libres de {total}"
 
@@ -247,6 +255,7 @@ msgstr "Reemplazar por:"
 msgid "The one already there:"
 msgstr "El que ya está:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Aplicar a los {count} conflictos restantes"
 
@@ -267,10 +276,9 @@ msgstr "Sobrescribir si es _más reciente"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr ""
-"Reemplace el archivo en la carpeta solo si el que está copiando es más "
-"reciente."
+msgstr "Reemplace el archivo en la carpeta solo si el que está copiando es más reciente."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Una carpeta con {items}"
 
@@ -278,9 +286,11 @@ msgstr "Una carpeta con {items}"
 msgid "A folder"
 msgstr "Una carpeta"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, modificado {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Ya existe un {kind} llamado “{name}” en {place}."
 
@@ -332,6 +342,7 @@ msgstr "Ruta"
 msgid "path, optional"
 msgstr "ruta, opcional"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: no se puede iniciar un montaje"
 
@@ -370,6 +381,7 @@ msgstr "Creación cancelada."
 msgid "The selected items must share a folder"
 msgstr "Los elementos seleccionados deben estar en la misma carpeta"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Se necesita {tool} para crear este archivo comprimido."
 
@@ -389,6 +401,7 @@ msgstr "Expulsar"
 msgid "Properties"
 msgstr "Propiedades"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "Volumen de {size}"
 
@@ -403,6 +416,9 @@ msgstr "No hay ningún disco legible"
 
 msgid "Unformatted"
 msgstr "Sin formatear"
+
+msgid "Filesystem unknown"
+msgstr "Sistema de archivos desconocido"
 
 msgid "Locked"
 msgstr "Bloqueado"
@@ -427,28 +443,50 @@ msgstr "No se pudo desmontar el volumen."
 
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
-msgstr ""
-"Esta unidad comparte energía con otras unidades. Desmonte sus volúmenes por "
-"separado."
+msgstr "Esta unidad comparte energía con otras unidades. Desmonte sus volúmenes por separado."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Esta unidad no se puede expulsar. Desmonte sus volúmenes por separado."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: extraer necesita un archivo comprimido."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: no hay carpeta donde extraer."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "La extracción de {label} se detuvo."
+
+msgid "Copying"
+msgstr "Copiando"
+
+msgid "Moving"
+msgstr "Moviendo"
 
 msgid "Moving to trash"
 msgstr "Moviendo a la papelera"
 
+msgid "Deleting"
+msgstr "Eliminando"
+
+msgid "Extracting"
+msgstr "Extrayendo"
+
+msgid "Compressing"
+msgstr "Comprimiendo"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "Deshaciendo"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: no hay nada que escribir."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: no se puede iniciar un proceso para escribirlo."
 
@@ -459,57 +497,78 @@ msgstr "Abrir con"
 msgid "No application is registered for this file."
 msgstr "No hay ninguna aplicación registrada para este archivo."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Abrir con {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "No se puede abrir con {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Carpeta sin título"
 
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Moved"
+msgstr "Movido"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: pegar necesita una carpeta en el disco."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: no es un archivo en el disco."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: no se puede copiar una carpeta dentro de sí misma."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: ya está en esta carpeta."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: no se puede mover una carpeta dentro de sí misma."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: no se puede usar como nombre."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: ya está actualizado."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: no se pegó."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Pegado de {items} en {place} cancelado."
 
 msgid "Operation cancelled"
 msgstr "Operación cancelada"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "No se pudo mover a Trash; el elemento se quedó donde estaba: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "No se puede iniciar un proceso para esta operación."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} detenido"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} movidos a la papelera"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} eliminados"
 
@@ -528,21 +587,26 @@ msgstr "Falta el directorio de destino"
 msgid "Missing temporary file"
 msgstr "Falta el archivo temporal"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. El archivo movido se guardó en {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: el origen y el destino son el mismo"
 
 msgid "Could not safely back up the existing file"
 msgstr "No se pudo hacer una copia de seguridad segura del archivo existente"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "ya existe un archivo llamado {name}."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: no es un archivo en el disco."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: no es una carpeta en el disco."
 
@@ -569,6 +633,7 @@ msgstr "Renombrar marcador"
 msgid "A name is needed."
 msgstr "Se necesita un nombre."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} elemento"
@@ -578,6 +643,7 @@ msgstr[2] "{count} elementos"
 msgid "Applications"
 msgstr "Aplicaciones"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bytes libres"
 
@@ -687,6 +753,7 @@ msgstr "Carpeta nueva (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Carpeta superior"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Guardar {count} archivo en la carpeta actual"
@@ -751,11 +818,23 @@ msgstr "No hay elementos disponibles"
 msgid "No files here"
 msgstr "No hay archivos aquí"
 
+msgid "Star"
+msgstr "Marcar"
+
+msgid "Unstar"
+msgstr "Desmarcar"
+
 msgid "Bookmark This Folder"
 msgstr "Añadir esta carpeta a marcadores"
 
 msgid "Remove Bookmark"
 msgstr "Quitar marcador"
+
+msgid "Cut"
+msgstr "Cortar"
+
+msgid "Paste"
+msgstr "Pegar"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -826,6 +905,7 @@ msgstr "Cerrar la vista previa"
 msgid "Select a file to preview"
 msgstr "Selecciona un archivo para ver su vista previa"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} elemento seleccionado · {size} en archivos"
@@ -839,12 +919,14 @@ msgstr "Contenido"
 msgid "Reading…"
 msgstr "Leyendo…"
 
+msgid "(Reading…)"
+msgstr "(Leyendo…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
-msgstr ""
-"Ubicación original: {path}\n"
-"Eliminado: {date}"
+msgstr "Ubicación original: {path}\nEliminado: {date}"
 
 msgid "Play preview"
 msgstr "Reproducir vista previa"
@@ -902,31 +984,34 @@ msgstr "Buscando…"
 msgid "That search is too long to send."
 msgstr "La búsqueda es demasiado larga para enviarse."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Indexando {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Indexando {what} — {done} de {total} completados"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Mostrando {shown} de {total} coincidencias"
 
 msgid "No matches"
 msgstr "Sin coincidencias"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} elemento"
 msgstr[1] "{count} elementos"
 msgstr[2] "{count} elementos"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "La búsqueda no está disponible: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
-"La búsqueda no está en ejecución. Inicie uflinux-searchd o cierre la sesión "
-"y vuelva a iniciarla."
+msgstr "La búsqueda no está en ejecución. Inicie uflinux-searchd o cierre la sesión y vuelva a iniciarla."
 
 msgid "Search took too long to answer. Try again."
 msgstr "La búsqueda tardó demasiado en responder. Inténtelo de nuevo."
@@ -935,8 +1020,7 @@ msgid "The index is being rebuilt. Try again in a moment."
 msgstr "Se está reconstruyendo el índice. Vuelve a intentarlo en un momento."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
-"Hay demasiadas coincidencias para mostrarlas a la vez. Acota la búsqueda."
+msgstr "Hay demasiadas coincidencias para mostrarlas a la vez. Acota la búsqueda."
 
 msgid "The search index rejected this query."
 msgstr "El índice de búsqueda rechazó esta consulta."
@@ -949,9 +1033,7 @@ msgid "Cancel transfer"
 msgstr "Cancelar la transferencia"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr ""
-"Velocidad de transferencia en el tiempo, con los datos más recientes a la "
-"derecha"
+msgstr "Velocidad de transferencia en el tiempo, con los datos más recientes a la derecha"
 
 msgid "Name"
 msgstr "Nombre"
@@ -990,6 +1072,7 @@ msgstr "Velocidad de transferencia"
 msgid "Measuring speed…"
 msgstr "Midiendo la velocidad…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} de {from} a {to}"
 
@@ -1016,33 +1099,41 @@ msgstr "Pausada"
 msgid "Preparing…"
 msgstr "Preparando…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Pausado · {percent}% completado"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% completado"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Pausado · {written} escrito"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} hasta ahora"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "unos {count} segundos"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} elemento"
 msgstr[1] "{count} elementos"
 msgstr[2] "{count} elementos"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "aproximadamente {count} hora"
 msgstr[1] "aproximadamente {count} horas"
 msgstr[2] "aproximadamente {count} horas"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "aproximadamente {count} día"
@@ -1062,6 +1153,7 @@ msgstr "Cancelar todo"
 msgid "In progress"
 msgstr "En curso"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Operaciones con archivos ({count}) · {status}"
 
@@ -1072,30 +1164,38 @@ msgstr "Reanudar todo"
 msgid "Show transfer details"
 msgstr "Mostrar detalles de la transferencia"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} devueltos de la papelera"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} devueltos"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} quitados"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Revise {folder} por si hay archivos sin restaurar."
 
 msgid "Undoing stopped"
 msgstr "Deshacer detenido"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "reemplazó {name}, cuyo contenido anterior se ha perdido."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "reemplazó {name} y no se pudo conservar."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "No se pudo restaurar {name} ({error}). Original guardado en {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} de {shown} elemento seleccionado"
@@ -1107,8 +1207,7 @@ msgid "Empty folder"
 msgstr "Carpeta vacía"
 
 msgid "No matches. Clear the search to show all items."
-msgstr ""
-"No hay coincidencias. Borra la búsqueda para mostrar todos los elementos."
+msgstr "No hay coincidencias. Borra la búsqueda para mostrar todos los elementos."
 
 msgid "Clear Search"
 msgstr "Borrar la búsqueda"
@@ -1132,9 +1231,11 @@ msgstr "Menú principal"
 msgid "Could not start loading this collection."
 msgstr "No se pudo iniciar la carga de esta colección."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: no se puede iniciar un lector."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: los cambios no aparecerán hasta que se recargue esta carpeta."
 
@@ -1147,6 +1248,7 @@ msgstr "No hay archivos recientes"
 msgid "Nothing starred yet"
 msgstr "Aún no hay nada marcado"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} no disponible"
 
@@ -1156,6 +1258,7 @@ msgstr "Entrar en modo administrador"
 msgid "Restore this item from Trash before opening it."
 msgstr "Restaure este elemento de la papelera antes de abrirlo."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "No se puede abrir {name}: {error}"
 
@@ -1230,6 +1333,7 @@ msgstr "Ver"
 msgid "Sort By"
 msgstr "Ordenar por"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "No se puede abrir la conexión de red: {error}"
 
@@ -1249,9 +1353,7 @@ msgid "Disconnect the stale share before reconnecting."
 msgstr "Desconecta la unidad compartida obsoleta antes de reconectar."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr ""
-"No se pudo guardar la preferencia de inicio de sesión. Inténtalo de nuevo en "
-"unos momentos."
+msgstr "No se pudo guardar la preferencia de inicio de sesión. Inténtalo de nuevo en unos momentos."
 
 msgid "Could not create link."
 msgstr "No se pudo crear el enlace."
@@ -1259,9 +1361,11 @@ msgstr "No se pudo crear el enlace."
 msgid "Restoring from Trash"
 msgstr "Restaurando desde Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Se eliminó el marcador de {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Se añadió un marcador para {name}"
 
@@ -1271,6 +1375,7 @@ msgstr "Marcador renombrado"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Ese marcador ya no está en la barra lateral"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "¿Eliminar {count} elemento de forma permanente?"
@@ -1283,6 +1388,7 @@ msgstr "Estos elementos no se pueden recuperar desde la papelera."
 msgid "Delete Permanently"
 msgstr "Eliminar permanentemente"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "No se pudieron copiar los archivos: {error}"
 
@@ -1344,12 +1450,12 @@ msgid "Could not complete the operation"
 msgstr "No se pudo completar la operación"
 
 msgid "Administrator connection closed. Exit and try again."
-msgstr ""
-"Se cerró la conexión de administrador. Salga del modo y vuelva a intentarlo."
+msgstr "Se cerró la conexión de administrador. Salga del modo y vuelva a intentarlo."
 
 msgid "Select a file or folder first."
 msgstr "Seleccione primero un archivo o una carpeta."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "¿Eliminar permanentemente {path} y todo su contenido?"
 
@@ -1378,8 +1484,7 @@ msgid "Copy"
 msgstr "Copiar"
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr ""
-"Solo se pueden soltar archivos locales y unidades compartidas montadas."
+msgstr "Solo se pueden soltar archivos locales y unidades compartidas montadas."
 
 msgid "Could not read the dropped files."
 msgstr "No se pudieron leer los archivos soltados."
@@ -1493,8 +1598,7 @@ msgid "Connect to a network share"
 msgstr "Conectar a un recurso de red"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
-"Enter la contraseña de su cuenta local para conectar al recurso de red."
+msgstr "Enter la contraseña de su cuenta local para conectar al recurso de red."
 
 msgid "Disconnect a managed network share"
 msgstr "Desconectar un recurso de red administrado"

@@ -76,12 +76,13 @@ pub enum Transfer {
 }
 
 impl Transfer {
-    /// The past tense of this operation, for the message it reports with.
+    /// The past tense of this operation, for the message it reports with. The
+    /// banner looks the word up (`ops.rs`), so both arms carry the marker.
     #[must_use]
     pub fn past(self) -> &'static str {
         match self {
-            Self::Copy => "Copied",
-            Self::Move => "Moved",
+            Self::Copy => super::window::mark("Copied"),
+            Self::Move => super::window::mark("Moved"),
         }
     }
 }
@@ -1658,7 +1659,7 @@ fn paste_all(
         parts.push(crate::tr("{verb} stopped").replace("{verb}", &kind.gerund()));
     }
     if done > 0 {
-        parts.push(format!("{} {}", transfer.past(), count(done)));
+        parts.push(format!("{} {}", crate::tr(transfer.past()), count(done)));
     }
     outcome.ok = failures.is_empty();
     outcome.message = report(&parts, &failures);

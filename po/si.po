@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after සඳහා තත්පර ගණනක් අවශ්‍යයි"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} සංඛ්‍යාවක් නොවේ"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "නොදන්නා විකල්පය {option}"
 
@@ -83,39 +85,48 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "තවත් ජාල ක්‍රියාවක් සිදුවෙමින් පවතී. ඉක්මනින් නැවත උත්සාහ කරන්න."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} දැනටමත් මවන්ට් කර ඇත. පළමුව එය විසන්ධි කරන්න."
 
 msgid "That share is not connected."
 msgstr "එම ෂෙයර් සම්බන්ධ නොවී ඇත."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} විසන්ධි වී ඇත."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} තවමත් මවන්ට් කර ඇත, මන්ද එය භාවිතයේ පවතී."
 
 msgid "That share is no longer listed."
 msgstr "එම ෂෙයර්"
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} දැනටමත් සම්බන්ධ වී තිබුණි."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} සවි කර ඇති නමුත් එහි කිසිවක් පිළිතුරු නොදෙයි; එබැවින් මුලින් එය පිරිසිදු කරන්න."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} සඳහා කිසිදා මතක නොතබා ගත් මුරපදයක් අව"
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} ටෙම්ප්ලේට් සත්‍යාපනය අවශ්‍ය වේ. ජාලයෙන් නැවත සම්බන්ධ වන්න."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} තවමත් සම්බන්ධ වී ඇත. මුලින් එය විසන්ධි කරන්න."
 
 msgid "The share is still mounted."
 msgstr "ශේර් තවමත් මවන්ට් වී ඇත."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} තවදුරටත් ලැයිස්තුගත නොවේ."
 
@@ -123,9 +134,11 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "සර්වර් ෆෝල්ඩරය කියවිය නොහැක. ලිපිනය, ලොගින් සහ අවසරයන් පරීක්ෂා කරන්න."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} මවන්ට් වී ඇති නමුත් ප්‍රතිචාර නොදක්වයි."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} මවන්ට් වී නැත."
 
@@ -138,6 +151,7 @@ msgstr "මුරපදයක් අවශ්‍ය"
 msgid "Unsupported authentication method."
 msgstr "සහාය නොදක්වන සත්‍යාපන ක්‍රමය."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} සම්බන්ධ වී ඇත."
 
@@ -187,6 +201,7 @@ msgstr "සම්බන්ධ වී නැත"
 msgid "Read-only"
 msgstr "කියවීම පමණයි"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total} න් {free} ක් නිදහස්"
 
@@ -236,6 +251,7 @@ msgstr "මෙයින් ප්‍රතිස්ථාපනය කරන්�
 msgid "The one already there:"
 msgstr "දැනට පවතින්නේ:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "ඉතිරි ගැටුම් {count} කට යොදන්න"
 
@@ -258,15 +274,18 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "ඔබ පිටපත් කරන ලද ගොනුව නවතමය නම් පමණක් ෆෝල්ඩරයේ ඇති ගොනුව ප්‍රතිස්ථාපනය කරන්න."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "{items} අඩංගු ෆෝල්ඩරයක්"
 
 msgid "A folder"
 msgstr "ෆෝල්ඩරයක්"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, වෙනස් කළේ {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "“{name}” නමැති {kind} දැනටමත් {place} තුළ ඇත."
 
@@ -318,6 +337,7 @@ msgstr "මාර්ගය"
 msgid "path, optional"
 msgstr "මාර්ගය, වෛකල්පිතයි"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: සවි කිරීම ආරම්භ කළ නොහැක"
 
@@ -354,6 +374,7 @@ msgstr "නිර්මාණය අවලංගු කෙරිණි."
 msgid "The selected items must share a folder"
 msgstr "තෝරාගත් අයිතම එකම ෆෝල්ඩරයක තිබිය යුතුය"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "මෙම සංරක්ෂිතය සෑදීමට {tool} අවශ්‍යයි."
 
@@ -373,6 +394,7 @@ msgstr "ඉවත් කරන්න"
 msgid "Properties"
 msgstr "වත්කම්"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} පරිමාව"
 
@@ -387,6 +409,9 @@ msgstr "කියවිය හැකි තැටියක් නැත"
 
 msgid "Unformatted"
 msgstr "ෆෝමැට් කර නැත"
+
+msgid "Filesystem unknown"
+msgstr "ගොනු පද්ධතිය නොදනී"
 
 msgid "Locked"
 msgstr "අගුළු දමා ඇත"
@@ -416,21 +441,44 @@ msgstr "මෙම ධාවකය වෙනත් ධාවක සමඟ බල�
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "මෙම ධාවකය ඉවත් කළ නොහැක. එහි වොලියම් වෙන වෙනම අන්මවන්ට් කරන්න."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: උපුටා ගැනීමට සංරක්ෂිත ගොනුවක් අවශ්‍යයි."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: උපුටා ගැනීමට ෆෝල්ඩරයක් නැත."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} උපුටා ගැනීම නතර විය."
+
+msgid "Copying"
+msgstr "පිටපත් කරමින්"
+
+msgid "Moving"
+msgstr "ගෙන යමින්"
 
 msgid "Moving to trash"
 msgstr "කුණු කූඩයට ගෙන යමින්"
 
+msgid "Deleting"
+msgstr "මකමින්"
+
+msgid "Extracting"
+msgstr "උපුටා ගනිමින්"
+
+msgid "Compressing"
+msgstr "සම්පීඩනය කරමින්"
+
+msgid "Undoing"
+msgstr "අවලංගු කරමින්"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: ලිවීමට කිසිවක් නැත."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: ලිවීම සඳහා ක්‍රියාවලියක් ආරම්භ කළ නොහැක."
 
@@ -441,57 +489,78 @@ msgstr "සමඟ විවෘත කරන්න"
 msgid "No application is registered for this file."
 msgstr "මෙම ගොනුව සඳහා කිසිදු යෙදුමක් ලිය"
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "{name} සමඟ විවෘත කරන්න"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "{name} සමඟ විවෘත කළ නොහැක: {error}"
 
 msgid "Untitled folder"
 msgstr "නිර්නාම ෆෝල්ඩරය"
 
+msgid "Copied"
+msgstr "පිටපත් කරන ලදී"
+
+msgid "Moved"
+msgstr "ගෙන යන ලදී"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: ඇලවීමට තැටියේ ෆෝල්ඩරයක් අවශ්‍යයි."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: තැටියේ ගොනුවක් නොවේ."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ෆෝල්ඩරයක් එය තුළටම පිටපත් කළ නොහැක."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: දැනටමත් මෙම ෆෝල්ඩරයේ ඇත."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ෆෝල්ඩරයක් එය තුළටම ගෙන යා නොහැක."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: නමක් ලෙස භාවිත කළ නොහැක."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: දැනටමත් යාවත්කාලීනයි."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: අලවා නැත."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} {place} වෙත ඇලවීම අවලංගු කරන ලදී."
 
 msgid "Operation cancelled"
 msgstr "මෙහෙයුම අවලංගු කෙරිණි"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trash වෙත ගෙන යා නොහැකි විය; අයිතමය එම ස්ථානයේම තැබීය: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "මෙම මෙහෙයුම සඳහා කාරකයක් ආරම්භ කළ නොහැක."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} නතර විය"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} කුණු කූඩයට ගෙන යන ලදී"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} මකා දමන ලදී"
 
@@ -510,21 +579,26 @@ msgstr "ගමනාන්ත ෆෝල්ඩරය නොමැත"
 msgid "Missing temporary file"
 msgstr "තාවකාලික ගොනුව නොමැත"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. ගෙන ගිය ගොනුව {place} හි සුරැකිණි"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: මූලාශ්‍රය සහ ගමනාන්තය එකමයි"
 
 msgid "Could not safely back up the existing file"
 msgstr "පවතින ගොනුවේ සුරක්ෂිත උපස්ථයක් සැකසිය නොහැකි විය"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} නමින් ගොනුවක් දැනටමත් ඇත."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: තැටියේ ගොනුවක් නොවේ."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: තැටියේ ෆෝල්ඩරයක් නොවේ."
 
@@ -549,6 +623,7 @@ msgstr "පිටුසලකුණේ නම වෙනස් කරන්න"
 msgid "A name is needed."
 msgstr "නමක් අවශ්‍යයි."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} අයිතම"
@@ -557,6 +632,7 @@ msgstr[1] "{count} අයිතම"
 msgid "Applications"
 msgstr "යෙදුම්"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "නිදහස් බයිට් {free}ක්"
 
@@ -661,6 +737,7 @@ msgstr "නව ෆෝල්ඩරය (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "මව පෝල්ඩරය"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "වත්මන් ෆෝල්ඩරයේ ගොනු {count}ක් සුරකින්න"
@@ -721,11 +798,23 @@ msgstr "ලබාගත හැකි අයිතම නොමැත"
 msgid "No files here"
 msgstr "මෙහි ගොනු නැත"
 
+msgid "Star"
+msgstr "තාරකා කරන්න"
+
+msgid "Unstar"
+msgstr "තාරකා ඉවත් කරන්න"
+
 msgid "Bookmark This Folder"
 msgstr "මෙම ෆෝල්ඩරය බුක්මාර්ක් කරන්න"
 
 msgid "Remove Bookmark"
 msgstr "පිටුසලකුණ ඉවත් කරන්න"
+
+msgid "Cut"
+msgstr "කපන්න"
+
+msgid "Paste"
+msgstr "අලවන්න"
 
 msgid "Extract to Folder"
 msgstr "ෆෝල්ඩරයකට උපුටා ගන්න"
@@ -795,6 +884,7 @@ msgstr "පෙරදසුන වසන්න"
 msgid "Select a file to preview"
 msgstr "පෙරදසුනක් සඳහා ගොනුවක් තෝරන්න"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "ගොනු වල {size} · {count} අයිතමය තෝරාගෙන ඇත"
@@ -806,6 +896,10 @@ msgstr "අන්තර්ගතය"
 msgid "Reading…"
 msgstr "කියවමින්…"
 
+msgid "(Reading…)"
+msgstr "(කියවමින්…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -867,23 +961,28 @@ msgstr "සොයමින්…"
 msgid "That search is too long to send."
 msgstr "එම සෙවුම යැවීමට ඉතා දිගුය."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} සුචිගත කරමින් — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} සුචිගත කරමින් — {total}න් {done}ක් අවසන්"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "ගැළපීම් {total}න් {shown}ක් පෙන්වයි"
 
 msgid "No matches"
 msgstr "ගැළපීම් නොමැත"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} අයිතම"
 msgstr[1] "{count} අයිතම"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "සෙවීම ලබාගත නොහැක: {reason}"
 
@@ -947,6 +1046,7 @@ msgstr "මාරු කිරීමේ වේගය"
 msgid "Measuring speed…"
 msgstr "මැනීමේ වේගය…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{from} සිට {to} වෙත {verb} {detail}"
 
@@ -972,31 +1072,39 @@ msgstr "නවතා ඇත"
 msgid "Preparing…"
 msgstr "සකස් කරමින්…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "විරාමය · {percent}% cඅවසන් කරන්න"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cඅවසන් කරන්න"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "විරාමය · {written} ලියා ඇත"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} මේ වන විට"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "තත්පර {count}ක් පමණ"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} අයිතම"
 msgstr[1] "{count} අයිතම"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "පැය {count}ක් පමණ"
 msgstr[1] "පැය {count}ක් පමණ"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "දින {count}ක් පමණ"
@@ -1014,6 +1122,7 @@ msgstr "සියල්ල අවලංගු කරන්න"
 msgid "In progress"
 msgstr "සිදුවෙමින් පවතී"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "ගොනු මෙහෙයුම් ({count}) · {status}"
 
@@ -1023,30 +1132,38 @@ msgstr "සියල්ල දිගටම කරන්න"
 msgid "Show transfer details"
 msgstr "මාරු කිරීමේ විස්තර පෙන්වන්න"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "කුණු කූඩයෙන් {rows}ක් ආපසු ගෙන එන ලදී"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows}ක් ආපසු ගෙන යන ලදී"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows}ක් ඉවත් කරන ලදී"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " ප්‍රතිසාධනය නොකළ ගොනු සඳහා {folder} පරීක්ෂා කරන්න."
 
 msgid "Undoing stopped"
 msgstr "අවලංගු කිරීම නතර කර ඇ"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "පැරණි අන්තර්ගතය නැති වූ {name} ප්‍රතිස්ථාපනය විය."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} ප්‍රතිස්ථාපනය වූ අතර එය තබාගත නොහැකි විය."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "{name} ({error}) ප්‍රතිසාධනය කළ නොහැකි විය. මුල් පිටපත {place} හි සුරැකිණි"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} අයිතමය තෝරාගෙන ඇත"
@@ -1079,9 +1196,11 @@ msgstr "ප්‍රධාන මෙනුව"
 msgid "Could not start loading this collection."
 msgstr "මෙම එකතුව පැටවීම ආරම්භ කළ නොහැක."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: කියවනය ආරම්භ කළ නොහැක."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: මෙම ෆෝල්ඩරය නැවත පැටවන තුරු මෙහි වෙනස්කම් පෙන්වන්නේ නැත."
 
@@ -1094,6 +1213,7 @@ msgstr "මෑතකාලීන ගොනු නොමැත"
 msgid "Nothing starred yet"
 msgstr "තවම කිසිවක් තාරකා සලකුණු කර නැත"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} ලබාගත නොහැක"
 
@@ -1103,6 +1223,7 @@ msgstr "පරිපාලක මාදිලියට ඇතු"
 msgid "Restore this item from Trash before opening it."
 msgstr "එය විවෘත කිරීමට පෙර මෙම අයිතමය කුණුකූඩයෙන් ප්‍රතිසා"
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} විවෘත කළ නොහැක: {error}"
 
@@ -1171,6 +1292,7 @@ msgstr "බලන්න"
 msgid "Sort By"
 msgstr "වර්ග කරන්න"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "ජාල සම්බන්ධතාව විවෘත කළ නොහැක: {error}"
 
@@ -1198,9 +1320,11 @@ msgstr "සබැඳිය නිර්මාණය කළ නොහැක."
 msgid "Restoring from Trash"
 msgstr "Trash වෙතින් ප්‍රතිස්ථාපනය කිරීම"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "{name} සඳහා බුක්මාර්කය ඉවත් කරන ලදී."
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} බුක්මාර්ක් කරන ලදී."
 
@@ -1210,6 +1334,7 @@ msgstr "පිටුසලකුණේ නම වෙනස් කෙරිණි
 msgid "That bookmark is no longer in the sidebar"
 msgstr "එම බුක්මාර්කය තවදුරටත් පැති පුවරේ නැත"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "{count} අයිතම ස්ථිරවම මකා දැමීමටද?"
@@ -1221,6 +1346,7 @@ msgstr "මෙම අයිතම කසළ පෙට්ටියෙන් ප�
 msgid "Delete Permanently"
 msgstr "ස්ථිරව මකන්න"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "ගොනු පිටපත් කළ නොහැකි විය: {error}"
 
@@ -1287,6 +1413,7 @@ msgstr "පරිපාලක සම්බන්ධතාවය වසා දම
 msgid "Select a file or folder first."
 msgstr "මුලින් ගොනුවක් හෝ පෝල්ඩයක් තෝරන්න."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} සහ එහි අන්තර්ගතය සියල්ල ස්ථිරව මකා දැමීමටද?"
 

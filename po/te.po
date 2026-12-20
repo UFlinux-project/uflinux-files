@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after కు సెకన్ల సంఖ్య అవసరం"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} సంఖ్య కాదు"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "తెలియని ఎంపిక {option}"
 
@@ -82,39 +84,48 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "మరో నెట్‌వర్క్ ఆపరేషన్ జరుగుతోంది. కొద్దిసేపట్లో మళ్లీ ప్రయత్నించండి."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} ఇప్పటికే మౌంట్ అయింది. మొదట దాన్ని డిస్‌కనెక్ట్ చేయండి."
 
 msgid "That share is not connected."
 msgstr "ఆ షేర్ కనెక్ట్ చేయబడలేదు."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} డిస్‌కనెక్ట్ అయింది."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} ఇంకా మౌంట్ అయి ఉంది, ఎందుకంటే అద"
 
 msgid "That share is no longer listed."
 msgstr "ఆ షేర్ ఇక జాబితాలో లేదు."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} ఇప్పటికే కనెక్ట్ చేయబడింది."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} మౌంట్ అయింది కానీ అక్కడ ఏదీ స్పందించడం లేదు, కాబట్టి మొదట దాన్ని శుభ్రం చేయండి."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share}కి ఎప్పుడూ గుర్తుం"
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share}కు డెస్క్‌టాప్ ధృవీకరణ అవసరం. నెట్‌వర్క్ నుండి తిరిగి కనెక్ట్ అవ్వండి."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} ఇంకా కనెక్ట్ చేయబడి ఉంది. మొదట దాన్ని డిస్‌కనెక్ట్ చేయండి."
 
 msgid "The share is still mounted."
 msgstr "షేర్ ఇంకా మౌంట్ చేయబడి ఉంది."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} ఇకపై జాబితాలో లేదు."
 
@@ -122,9 +133,11 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "సర్వర్ ఫోల్డర్‌ను చదవలేము. చిరునామా, లాగిన్ మరియు అనుమతులను తనిఖీ చేయండి."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} మౌంట్ చేయబడింది కానీ ప్రతిస్పందన ఇవ్వడం లేదు."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} మౌంట్ కాలేదు."
 
@@ -137,6 +150,7 @@ msgstr "పాస్‌వర్డ్ అవసరం."
 msgid "Unsupported authentication method."
 msgstr "మద్దతు లేని ప్రామాణీకరణ పద్ధతి."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} కనెక్ట్ చేయబడింది."
 
@@ -186,6 +200,7 @@ msgstr "కనెక్ట్ కాలేదు"
 msgid "Read-only"
 msgstr "చదువుటకు-మాత్రమే"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total} లో {free} ఖాళీ"
 
@@ -235,6 +250,7 @@ msgstr "దీనితో ప్రతిక్షేపించండి:"
 msgid "The one already there:"
 msgstr "ఇప్పటికే ఉన్నది:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "మిగిలిన {count} ఘర్షణలపై వర్దింపచేయి"
 
@@ -259,15 +275,18 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "మీరు కాపీ చేస్తున్న ఫైల్ కొత్తదైతే మాత్రమే ఫోల్డర్‌లోని ఫైల్‌ను భర్తీ చేయండి."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "{items} ఉన్న ఫోల్డర్"
 
 msgid "A folder"
 msgstr "ఒక ఫోల్డర్"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, సవరించిన సమయం {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "“{name}” పేరుతో ఉన్న {kind} ఇప్పటికే {place} లో ఉంది."
 
@@ -320,6 +339,7 @@ msgstr "పాత్"
 msgid "path, optional"
 msgstr "పాత్, ఐచ్ఛికం"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: మౌంట్‌ను ప్రారంభించలేరు"
 
@@ -356,6 +376,7 @@ msgstr "సృష్టి రద్దు చేయబడింది."
 msgid "The selected items must share a folder"
 msgstr "ఎంచుకున్న అంశాలు ఒకే ఫోల్డర్‌లో ఉండాలి"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "ఈ ఆర్కైవ్‌ను సృష్టించడానికి {tool} అవసరం."
 
@@ -375,6 +396,7 @@ msgstr "బయటకునెట్టు"
 msgid "Properties"
 msgstr "లక్షణాలు"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} వాల్యూమ్"
 
@@ -389,6 +411,9 @@ msgstr "చదవగలిగే డిస్క్ లేదు"
 
 msgid "Unformatted"
 msgstr "ఫార్మాట్ చేయబడలేదు"
+
+msgid "Filesystem unknown"
+msgstr "ఫైల్ వ్యవస్థ తెలియదు"
 
 msgid "Locked"
 msgstr "లాక్ చేయబడింది"
@@ -418,21 +443,45 @@ msgstr "ఈ డ్రైవ్ ఇతర డ్రైవ్‌లతో పవ�
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "ఈ డ్రైవ్‌ను ఎజెక్ట్ చేయలేము. దాని వాల్యూమ్‌లను విడిగా అన్‌మౌంట్ చేయండి."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: వెలికితీయడానికి ఆర్కైవ్ ఫైల్ అవసరం."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: వెలికితీయడానికి ఫోల్డర్ లేదు."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} వెలికితీత ఆగిపోయింది."
+
+msgid "Copying"
+msgstr "ప్రతి చేస్తోంది"
+
+msgid "Moving"
+msgstr "తరలిస్తోంది"
 
 msgid "Moving to trash"
 msgstr "చెత్తకు తరలించబడుతోంది"
 
+msgid "Deleting"
+msgstr "మకేస్తోంది"
+
+msgid "Extracting"
+msgstr "వెలికితీస్తోంది"
+
+msgid "Compressing"
+msgstr "సంపీడిస్తోంది"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "రద్దు చేస్తోంది"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: రాయడానికి ఏమీ లేదు."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: రాయడానికి ప్రక్రియను ప్రారంభించలేరు."
 
@@ -443,57 +492,78 @@ msgstr "దీనితో తెరువు"
 msgid "No application is registered for this file."
 msgstr "ఈ ఫైల్ కోసం ఏ అప్లికేషన్ రిజిస్టర్"
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "{name} తో తెరువు"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "{name} తో తెరవలేరు: {error}"
 
 msgid "Untitled folder"
 msgstr "శీర్షిక లేని ఫోల్డర్"
 
+msgid "Copied"
+msgstr "ప్రతి చేయబడింది"
+
+msgid "Moved"
+msgstr "తరలించబడింది"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: అతికించడానికి డిస్క్‌లో ఫోల్డర్ అవసరం."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: డిస్క్‌లోని ఫైల్ కాదు."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ఫోల్డర్‌ను దానిలోకే కాపీ చేయలేరు."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: ఇప్పటికే ఈ ఫోల్డర్‌లో ఉంది."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ఫోల్డర్‌ను దానిలోకే తరలించలేరు."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: పేరుగా ఉపయోగించలేరు."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: ఇప్పటికే తాజాగానే ఉంది."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: అతికించబడలేదు."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} ను {place} లో అతికించడం రద్దయింది."
 
 msgid "Operation cancelled"
 msgstr "కార్యకలాపం రద్దు చేయబడింది"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trash కు తరలించలేకపోయాం; అంశం ఉన్నచోటే ఉంది: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "ఈ ఆపరేషన్ కోసం వర్కర్‌ను ప్రారంభించలేము."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} ఆగిపోయింది"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} చెత్తబుట్టకు తరలించబడ్డాయి"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} తొలగించబడ్డాయి"
 
@@ -512,21 +582,26 @@ msgstr "గమ్య ఫోల్డర్ లేదు"
 msgid "Missing temporary file"
 msgstr "తాత్కాలిక ఫైల్ లేదు"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. తరలించిన ఫైల్ {place} లో సేవ్ చేయబడింది"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: మూలం, గమ్యస్థానం ఒకటే"
 
 msgid "Could not safely back up the existing file"
 msgstr "ఉన్న ఫైల్‌ను సురక్షితంగా బ్యాకప్ చేయలేము"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} పేరుతో ఫైల్ ఇప్పటికే ఉంది."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: డిస్క్‌లోని ఫైల్ కాదు."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: డిస్క్‌లోని ఫోల్డర్ కాదు."
 
@@ -551,6 +626,7 @@ msgstr "పుస్తక గుర్తు పేరు మార్చు"
 msgid "A name is needed."
 msgstr "ఒక పేరు అవసరం."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} వస్తువు"
@@ -559,6 +635,7 @@ msgstr[1] "{count} వస్తువులు"
 msgid "Applications"
 msgstr "అనువర్తనాలు"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} బైట్లు ఖాళీ"
 
@@ -662,6 +739,7 @@ msgstr "కొత్త ఫోల్డర్ (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "పేరెంట్ ఫోల్డర్"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "ప్రస్తుత ఫోల్డర్‌లో {count} ఫైల్‌ను సేవ్ చేయి"
@@ -724,11 +802,23 @@ msgstr "అందుబాటులో అంశాలు లేవు"
 msgid "No files here"
 msgstr "ఇక్కడ ఫైళ్లు లేవు"
 
+msgid "Star"
+msgstr "స్టార్ చేయి"
+
+msgid "Unstar"
+msgstr "స్టార్ తీసివేయి"
+
 msgid "Bookmark This Folder"
 msgstr "ఈ ఫోల్డర్‌ను బుక్‌మార్క్ చేయండి"
 
 msgid "Remove Bookmark"
 msgstr "పుస్తక గుర్తును తీసివేయండి"
+
+msgid "Cut"
+msgstr "కత్తిరించు"
+
+msgid "Paste"
+msgstr "అతికించు"
 
 msgid "Extract to Folder"
 msgstr "ఫోల్డర్‌కు వెలికితీయండి"
@@ -798,6 +888,7 @@ msgstr "మునుజూపును మూసివేయి"
 msgid "Select a file to preview"
 msgstr "మునుజూపు చూడటానికి ఒక ఫైలును ఎంచుకోండి"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} దస్త్రం ఎంపిక చేయబడింది · దస్త్రాల్లో {size}"
@@ -810,6 +901,10 @@ msgstr "విషయములు"
 msgid "Reading…"
 msgstr "చదువుతోంది…"
 
+msgid "(Reading…)"
+msgstr "(చదువుతోంది…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -872,23 +967,28 @@ msgstr "వెతుకుతోంది..."
 msgid "That search is too long to send."
 msgstr "ఆ శోధనను పంపడానికి చాలా పొడవుగా ఉంది."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} సూచిక రూపొందుతోంది — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} సూచిక రూపొందుతోంది — {total} లో {done} పూర్తయ్యాయి"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "{total} సరిపోలికల్లో {shown} చూపిస్తోంది"
 
 msgid "No matches"
 msgstr "సరిపోలికలు లేవు"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} వస్తువు"
 msgstr[1] "{count} వస్తువులు"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "శోధన అందుబాటులో లేదు: {reason}"
 
@@ -951,6 +1051,7 @@ msgstr "బదిలీ వేగం"
 msgid "Measuring speed…"
 msgstr "వేగాన్ని కొలుస్తోంది…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{from} నుండి {to} కు {verb} {detail}"
 
@@ -976,31 +1077,39 @@ msgstr "నిలుపబడింది"
 msgid "Preparing…"
 msgstr "సిద్ధం చేస్తోంది…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "నిలిపివేయబడింది · {percent}% cపూర్తయింది"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cపూర్తయింది"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "నిలిపివేయబడింది · {written} రాయబడింది"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} ఇప్పటివరకు"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "సుమారు {count} సెకన్లు"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} వస్తువు"
 msgstr[1] "{count} వస్తువులు"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "సుమారు {count} గంట"
 msgstr[1] "సుమారు {count} గంటలు"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "సుమారు {count} రోజు"
@@ -1019,6 +1128,7 @@ msgstr "అన్నింటినీ రద్దు చేయి"
 msgid "In progress"
 msgstr "జరుగుతోంది"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "ఫైల్ చర్యలు ({count}) · {status}"
 
@@ -1029,30 +1139,38 @@ msgstr "అన్నీ కొనసాగించండి"
 msgid "Show transfer details"
 msgstr "బదిలీ వివరాలు చూపించు"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "చెత్తబుట్ట నుంచి తిరిగి తీసుకొచ్చినవి: {rows}"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "తిరిగి తరలించినవి: {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "తొలగించినవి: {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " పునరుద్ధరించని ఫైళ్లు ఉన్నాయేమో {folder} లో చూడండి."
 
 msgid "Undoing stopped"
 msgstr "రద్దు ఆపబడింది"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "పాత విషయాలు పోయిన {name} భర్తీ చేయబడింది."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} భర్తీ చేయబడింది, దాన్ని ఉంచలేకపోయాం."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "{name} ను పునరుద్ధరించలేకపోయాం ({error}). అసలు ఫైల్ {place} లో సేవ్ చేయబడింది"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} అంశం ఎంపిక చేయబడింది"
@@ -1085,9 +1203,11 @@ msgstr "ప్రధాన మెనూ"
 msgid "Could not start loading this collection."
 msgstr "ఈ సేకరణను లోడ్ చేయడం ప్రారంభించలేకపోయాము."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: రీడర్‌ను ప్రారంభించలేరు."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: ఈ ఫోల్డర్‌ను రీలోడ్ చేసే వరకు ఇక్కడి మార్పులు కనిపించవు."
 
@@ -1100,6 +1220,7 @@ msgstr "ఇటీ"
 msgid "Nothing starred yet"
 msgstr "ఇంకా ఏదీ స్టార్ చేయబడలేదు"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} అందుబాటులో లేదు"
 
@@ -1109,6 +1230,7 @@ msgstr "అడ్మినిస్ట్రేటర్ మోడ్‌లో�
 msgid "Restore this item from Trash before opening it."
 msgstr "దీన్ని తెరవడానికి ముందు ట్రాష్ నుండి ఈ అంశాన్ని పునరుద్ధరించండి."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} ను తెరవలేరు: {error}"
 
@@ -1180,6 +1302,7 @@ msgstr "వీక్షించు"
 msgid "Sort By"
 msgstr "ద్వారా అమర్చు"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "నెట్‌వర్క్ కనెక్షన్‌ను తెరవలేరు: {error}"
 
@@ -1207,9 +1330,11 @@ msgstr "లింక్‌ను సృష్టించలేకపోయా�
 msgid "Restoring from Trash"
 msgstr "Trash నుండి పునరుద్ధరించబడుతోంది"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "{name} కోసం బుక్‌మార్క్ తొలగి"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "బుక్‌మార్క్ చేయబడింది {name}"
 
@@ -1219,6 +1344,7 @@ msgstr "పుస్తక గుర్తు పేరు మార్చబడ
 msgid "That bookmark is no longer in the sidebar"
 msgstr "ఆ బుక్‌మార్క్ ఇకపై సైడ్‌బార్‌లో లేదు"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "{count} ఐటమ్‌ను శాశ్వతంగా తొలగించాలా?"
@@ -1230,6 +1356,7 @@ msgstr "ఈ అంశాలను చెత్త నుండి తిరి�
 msgid "Delete Permanently"
 msgstr "శాశ్వతంగా తొలగించు"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "ఫైళ్లను కాపీ చేయలేకపోయాం: {error}"
 
@@ -1296,6 +1423,7 @@ msgstr "అడ్మినిస్ట్రేటర్ కనెక్షన�
 msgid "Select a file or folder first."
 msgstr "మొదట ఒక ఫైల్ లేదా ఫోల్డర"
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} మరియు దానిలోని అన్ని విషయాలను శాశ్వతంగా తొలగించాలా?"
 

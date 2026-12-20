@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after וויל אַ צאָל סעקונדעס"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} איז נישט אַ נומער"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "אומבאַקאַנטע אָפּציע {option}"
 
@@ -88,41 +90,50 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "אַן אַנדער נעצווערק־אָפּעראַציע איז אין גאַנג. פּרוּוו ווידער באַלד."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} איז שוין מאָונטירט. טrenn עס ערשט אָפּ."
 
 msgid "That share is not connected."
 msgstr "יענער שער איז נישט פֿאַרבונדן."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} איז אָפּגעשטעלט."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} איז נאָך מאָונטירט, ווייַל עס ווערט גענוצט."
 
 msgid "That share is no longer listed."
 msgstr "יענער שער ווערט מער נישט אויסגערעכנט."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} איז שוין פֿאַרבונדן געווען."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} איז מאָונטירט, אָבער עפּעס ענטפֿערט דאָרט נישט; דעריבער רייניק עס ערשט "
 "אויס."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} דאַרף א"
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} דאַרף דעסקטאָפּ־אויטענטיפֿיקאַציע. פֿאַרבינד זיך ווידער פֿון נעצווערק."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} איז נאָך פֿאַרבונדן. טrenn עס ערשט אָפּ."
 
 msgid "The share is still mounted."
 msgstr "דער שאַרע איז נאָך מאָונטירט."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} ווערט מער נישט אויסגערעכנט."
 
@@ -130,9 +141,11 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "קען נישט לייענען דעם סערווער־אָרדער. פּרוביר די אַדרעס, לאָגין און רעכט."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} איז מאָונטירט, אָבער ענטפֿערט נישט."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} האָט זיך נישט מאָונטירט."
 
@@ -145,6 +158,7 @@ msgstr "מען דאַרף אַ פּאַראָל."
 msgid "Unsupported authentication method."
 msgstr "אומגעשטיצטער אויטענטיפֿיקאַציע־מעטאָד."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} איז פֿאַרבונדן."
 
@@ -193,6 +207,7 @@ msgstr "נישט פֿאַרבונדן"
 msgid "Read-only"
 msgstr "נאָר לייענען"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} פֿריי פֿון {total}"
 
@@ -241,6 +256,7 @@ msgstr "איבערשרײַבן מיט:"
 msgid "The one already there:"
 msgstr "דער וואָס איז שוין דאָרט:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "אָנווענדן אויף די איבעריקע {count} צוזאמענשטויסן"
 
@@ -265,15 +281,18 @@ msgid ""
 msgstr ""
 "פֿאַרבייַטן דעם טעקע אין דעם פֿאָלדער נאָר אויב דער וואָס מען קאָפּירט איז נײַער."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "אַ פּאַפּקע מיט {items}"
 
 msgid "A folder"
 msgstr "אַ פֿאָלדער"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, געענדערט {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "אַ {kind} מיטן נאָמען “{name}” איז שוין אין {place}."
 
@@ -322,6 +341,7 @@ msgstr "וועג"
 msgid "path, optional"
 msgstr "וועג, אָפּציאָנעל"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: קען נישט אָנהייבן אַן אָנהאַנג"
 
@@ -358,6 +378,7 @@ msgstr "שאַפֿן אַנולירט."
 msgid "The selected items must share a folder"
 msgstr "די אויסגעקליבענע עלעמענטן מוזן זײַן אין איין פֿאָלדער"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "מען דאַרף {tool} צו שאַפֿן דעם אַרכיוו."
 
@@ -376,6 +397,7 @@ msgstr "אויסשטופּן"
 msgid "Properties"
 msgstr "אייגנשאַפֿטן"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} וואָליום"
 
@@ -390,6 +412,9 @@ msgstr "קיין דיסק צו לייענען נישט"
 
 msgid "Unformatted"
 msgstr "נישט פֿאָרמאַטירט"
+
+msgid "Filesystem unknown"
+msgstr "אומבאַקאַנטער טעקע־סיסטעם"
 
 msgid "Locked"
 msgstr "פֿאַרשלאָסן"
@@ -419,21 +444,44 @@ msgstr "דער דרייוו טיילט זיך די שטראָם מיט אַנד�
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "דער דרייוו קען נישט אַרויסגעצויגן ווערן. מאָנטיר אָפּ זײַנע וואָליו"
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: אויספּאַקן דאַרף אַן אַרכיוו־טעקע."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: קיין פּאַפּקע צו אויספּאַקן אַרײַן."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} אויספּאַקן האָט זיך אָנגעהאָלטן."
+
+msgid "Copying"
+msgstr "קאָפּירן"
+
+msgid "Moving"
+msgstr "באַוועגן"
 
 msgid "Moving to trash"
 msgstr "איבערפֿירן אין אָפּפֿאַל"
 
+msgid "Deleting"
+msgstr "אויסמעקן"
+
+msgid "Extracting"
+msgstr "אַרויסנעמען"
+
+msgid "Compressing"
+msgstr "קאָמפּרעסירן"
+
+msgid "Undoing"
+msgstr "אומטאָן"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: גאָרנישט צו שרייבן."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: קען נישט אָנהייבן אַרבעטער צו שרייבן."
 
@@ -443,57 +491,78 @@ msgstr "עפֿענען מיט"
 msgid "No application is registered for this file."
 msgstr "קיין אַפּליקאַציע איז נישט רעגיסטרירט פֿאַר דעם טעקע."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "עפֿן מיט {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "קען נישט עפֿן מיט {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "פֿאָלדער אָן אַ נאָמען"
 
+msgid "Copied"
+msgstr "קאָפּירט"
+
+msgid "Moved"
+msgstr "באַוועגט"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: אָפּקלייבן דאַרף אַ פּאַפּקע אויף דיסק."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: נישט קיין טעקע אויף דיסק."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: קען נישט קאָפּירן אַ פּאַפּקע אין זיך אַליין."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: איז שוין אין דער פּאַפּקע."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: קען נישט איבערפֿירן אַ פּאַפּקע אין זיך אַליין."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: קען נישט דינען ווי אַ נאָמען."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: איז שוין פֿריש."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: נישט אָנגעקלייבט."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "אָפּקלייבן {items} אין {place} איז אַנולירט געוואָרן."
 
 msgid "Operation cancelled"
 msgstr "אַקציע אַנולירט"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "קען נישט איבערפֿירן קין Trash; דאָס אָביעקט איז געבליבן אײַנערום: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "מען קען נישט אָנהייבן אַרבעטער פֿאַר דער אַקציע."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} אָנגעהאָלטן"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} איבערגעפֿירט קין Trash"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} אויסגעמעקט"
 
@@ -512,21 +581,26 @@ msgstr "ציל־אָרדער פעלט"
 msgid "Missing temporary file"
 msgstr "טעמפּאָרער טעקע פעלט"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. די איבערגעפֿירטע טעקע איז געראטעוועט אין {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: קוואַל און ציל זענען איינס"
 
 msgid "Could not safely back up the existing file"
 msgstr "האָב נישט געקענט סטאַנעוודיק באַוואָרענען די פֿאַראַנע טעקע"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "אַ טעקע מיטן נאָמען {name} עקזיסטירט שוין."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: נישט קיין טעקע אויף דיסק."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: נישט קיין פּאַפּקע אויף דיסק."
 
@@ -551,6 +625,7 @@ msgstr "ענדערן דעם בוכצייכן־נאָמען"
 msgid "A name is needed."
 msgstr "מען דאַרף אַ נאָמען."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} זאַך"
@@ -559,6 +634,7 @@ msgstr[1] "{count} זאַכן"
 msgid "Applications"
 msgstr "אַפּליקאַציעס"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} בײַט פֿריי"
 
@@ -663,6 +739,7 @@ msgstr "נײַער פֿאָלדער (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "עלטערער פֿאָלדער"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "היט {count} טעקע אין דער געגנווערטיקער פּאַפּקע"
@@ -722,11 +799,23 @@ msgstr "קיין פֿאַראַנע עלעמענטן"
 msgid "No files here"
 msgstr "דאָ זענען נישט קיין טעקעס"
 
+msgid "Star"
+msgstr "צולייגן אַ שטערן"
+
+msgid "Unstar"
+msgstr "אַראָפּנעמען דעם שטערן"
+
 msgid "Bookmark This Folder"
 msgstr "בוקמאַרק דעם פֿאָלדער"
 
 msgid "Remove Bookmark"
 msgstr "אַראָפּנעמען בוכמאַרק"
+
+msgid "Cut"
+msgstr "שניידן"
+
+msgid "Paste"
+msgstr "אײַנפּאַסטן"
 
 msgid "Extract to Folder"
 msgstr "אויספּאַקן אין אַ פֿאָלדער"
@@ -796,6 +885,7 @@ msgstr "שליסן פֿאָרויסווײַז"
 msgid "Select a file to preview"
 msgstr "קלײַבט אַ טעקע פֿאַר אַ פֿאָרויסווײַז"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} זאַך אויסגעקליבן · {size} אין טעקעס"
@@ -807,6 +897,10 @@ msgstr "אינהאַלט"
 msgid "Reading…"
 msgstr "לייענ"
 
+msgid "(Reading…)"
+msgstr "(לייענ)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -868,23 +962,28 @@ msgstr "זוכט…"
 msgid "That search is too long to send."
 msgstr "יענע זוך איז צו לאַנג צו שיקן."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "אינדעקסירט {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "אינדעקסירט {what} — {done} פֿון {total} פֿאַרטיק"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "וויזט {shown} פֿון {total} טרעפֿער"
 
 msgid "No matches"
 msgstr "קיין פּאַסונגען"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} זאַך"
 msgstr[1] "{count} זאַכן"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "זוכן איז נישט פֿאַראַן: {reason}"
 
@@ -949,6 +1048,7 @@ msgstr "איבערפֿירונג־גיכקייט"
 msgid "Measuring speed…"
 msgstr "מעסטן־גיכקייט…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} פֿון {from} ביז {to}"
 
@@ -973,31 +1073,39 @@ msgstr "אָפּגעשטעלט"
 msgid "Preparing…"
 msgstr "צוגרייטן…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "אָפּגעשטעלט · {percent}% cפֿאַרענדיקט"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cפֿאַרענדיקט"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "אָפּגעשטעלט · {written} געשריבן"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} ביז אַצינד"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "בערך {count} סעקונדעס"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} זאַך"
 msgstr[1] "{count} זאַכן"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "בערך {count} שטונדע"
 msgstr[1] "בערך {count} שונדעס"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "בערך {count} טאָג"
@@ -1015,6 +1123,7 @@ msgstr "אָפּמאַכן אַלץ"
 msgid "In progress"
 msgstr "אין גאַנג"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "טעקע־אָפּעראַציעס ({count}) · {status}"
 
@@ -1024,31 +1133,39 @@ msgstr "פֿאָרזעץ אלע"
 msgid "Show transfer details"
 msgstr "ווײַזן איבערפֿירונג־דעטאַלן"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "צוריקגעפֿירט {rows} פֿון Trash"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "צוריקגעפֿירט {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "אַראָפּגענומען {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " קוקט אין {folder} נאָך ניט צוריקגעגעבענע טעקעס."
 
 msgid "Undoing stopped"
 msgstr "אומקערן איז אָפּגעשטעלט געוואָרן"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "איבערגעשריבן {name}, דער אַלטער אינהאַלט איז פֿאַרלוירן."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "איבערגעשריבן {name}, און מען קען אים נישט האַלטן."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "קען נישט צוריקגעבן {name} ({error}). דער אָריגינאַל איז געראטעוועט אין {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} פון {shown} זאך אויסגעקליבן"
@@ -1081,9 +1198,11 @@ msgstr "הויפּט־מעניו"
 msgid "Could not start loading this collection."
 msgstr "האָט נישט געקענט אָנהייבן לאָדן די"
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: קען נישט אָנהייבן אַ לעזער."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: ענדערונגען דאָ וועט מען נישט זען ביז מען איבערלאָדט דעם פֿאָלדער."
 
@@ -1096,6 +1215,7 @@ msgstr "קיין לעצטנסיקע טעקעס נישט"
 msgid "Nothing starred yet"
 msgstr "גאָרנישט איז נאָך מיט אַ שטערן באַצייכנט געוואָרן"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} נישט פֿאַראַן"
 
@@ -1105,6 +1225,7 @@ msgstr "אַרייַן אין אַדמיניסטראַטאָר־מאָדוס"
 msgid "Restore this item from Trash before opening it."
 msgstr "צוריקשטעלן דעם פּראָיעקט פֿון אָפּפֿאַל איידער מען עס עפֿנט."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "קען נישט עפֿן {name}: {error}"
 
@@ -1172,6 +1293,7 @@ msgstr "אָנזען"
 msgid "Sort By"
 msgstr "סאָרטירן לויט"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "קען נישט עפֿן אַ נעצווערק־פֿאַרבינדונג: {error}"
 
@@ -1199,9 +1321,11 @@ msgstr "האָט נישט געקענט שאַפֿן אַ לינק."
 msgid "Restoring from Trash"
 msgstr "צוריקשטעלן פֿון אָפּפֿאַל"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "בוקמאַרק אַוועקגענומען פֿאַר {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "בוקמאַרקט {name}"
 
@@ -1211,6 +1335,7 @@ msgstr "בוכמאַרק־נאָמען געענדערט"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "דער בוקמאַרק איז מער נישט אין דער זייטבאַר"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "פֿאַרעמיגן אויף אייביק {count} אייטעם?"
@@ -1222,6 +1347,7 @@ msgstr "די דאָזיקע אייטעמס קענען נישט ווידערגע�
 msgid "Delete Permanently"
 msgstr "פֿאַרשטערן פּערמאַנענט"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "קען נישט קאָפּירן די טעקעס: {error}"
 
@@ -1291,6 +1417,7 @@ msgstr ""
 msgid "Select a file or folder first."
 msgstr "קלייב ערשט אויס אַ טעקע אָדער אַ פֿאָלדער."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "פֿאַרמיטלעך אויסמעקן {path} און אַלע איר אינהאַלט?"
 

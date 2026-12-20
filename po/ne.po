@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after लाई सेकेन्डको संख्या चाहिए"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} संख्या होइन"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "अज्ञात विकल्प {option}"
 
@@ -85,41 +87,50 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "अर्को नेटवर्क कार्य चलिरहेको छ। थोरै समयपछि पुनः प्रयास गर्नुहोस्।"
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} पहिले नै माउन्ट भइसकेको छ। पहिले यसलाई डिस्कनेक्ट गर्नुहोस्।"
 
 msgid "That share is not connected."
 msgstr "त्यो शेयर जोडिएको छैन।"
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} डिस्कनेक्ट भइसकेको छ।"
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} अझै माउन्ट छ किनकि यो प्रयोगमा छ।"
 
 msgid "That share is no longer listed."
 msgstr "त्यो शेयर अब सूचीमा छैन।"
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} पहिले नै जोडिएको थियो।"
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} माउन्ट भइसकेको छ, तर त्यहाँ केही पनि जवाफ दिँदैन, त्यसैले पहिले यसलाई सफा "
 "गर्नुहोस्।"
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} को लागि एउटा पासवर्ड चाहिन्छ जुन कहिल्यै सम्झिएको थिएन।"
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} को लागि डेस्क"
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} अझै जोडिएको छ। पहिले यसलाई विच्छेद गर्नुहोस्।"
 
 msgid "The share is still mounted."
 msgstr "शेयर अझै माउन्ट भइरहेको छ।"
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} अब सूचीमा देखिँदैन।"
 
@@ -127,9 +138,11 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "सर्भर फोल्डर पढ्न सकिँदैन। ठेगाना, लगइन र अनुमतिहरू जाँच्नुहोस्।"
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} माउन्ट भएको छ तर प्रतिक्रिया दिँदैन।"
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} माउन्ट भएन।"
 
@@ -142,6 +155,7 @@ msgstr "पासवर्ड आवश्यक छ।"
 msgid "Unsupported authentication method."
 msgstr "समर्थित नभएको प्रमाणीकरण विधि।"
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} जोडिएको छ।"
 
@@ -191,6 +205,7 @@ msgstr "जडान गरिएको छैन"
 msgid "Read-only"
 msgstr "पढ्न-मात्र"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total} मध्ये {free} खाली"
 
@@ -241,6 +256,7 @@ msgstr "यसले प्रतिस्थापन गर्नुहोस�
 msgid "The one already there:"
 msgstr "अहिले रहेको:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "बाँकी रहेका {count} टक्करहरूमा लागू गर्नुहोस्"
 
@@ -263,6 +279,7 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "तपाईंले कपी गर्दै गरेको फाइल नयाँ भएमा मात्र फोल्डरमा फाइल प्रतिस्थापन गर्नुहोस्।"
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "{items} भएको फोल्डर"
 
@@ -270,9 +287,11 @@ msgstr "{items} भएको फोल्डर"
 msgid "A folder"
 msgstr "एउटा फोल्डर"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, {when} परिमार्जन गरिएको"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{place} मा “{name}” नामको {kind} पहिले नै छ।"
 
@@ -324,6 +343,7 @@ msgstr "पाथ"
 msgid "path, optional"
 msgstr "पाथ, वैकल्पिक"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: माउन्ट सुरु गर्न सकिएन"
 
@@ -362,6 +382,7 @@ msgstr "सिर्जना रद्द भयो।"
 msgid "The selected items must share a folder"
 msgstr "चयन गरिएका वस्तुहरू एउटै फोल्डरमा हुनुपर्छ"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "यो संग्रह बनाउन {tool} आवश्यक छ।"
 
@@ -380,6 +401,7 @@ msgstr "निकाल"
 msgid "Properties"
 msgstr "गुणहरू"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} भोल्युम"
 
@@ -394,6 +416,9 @@ msgstr "पढ्न मिल्ने डिस्क छैन"
 
 msgid "Unformatted"
 msgstr "ढाँचा नगरिएको"
+
+msgid "Filesystem unknown"
+msgstr "फाइल प्रणाली थाहा भएन"
 
 msgid "Locked"
 msgstr "ताल्चा लागेको"
@@ -424,21 +449,45 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "यो ड्राइभ निकाल्न सकिँदैन। यसका भोल्युमहरू अलग-अलग अनमाउन्ट गर्नुहोस्।"
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: निकाल्न संग्रह फाइल चाहिन्छ।"
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: निकाल्ने फोल्डर छैन।"
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} निकाल्ने काम रोकियो।"
+
+msgid "Copying"
+msgstr "कपी हुँदैछ"
+
+msgid "Moving"
+msgstr "सार्दैछ"
 
 msgid "Moving to trash"
 msgstr "रद्दि टोकरीमा सारिँदैछ"
 
+msgid "Deleting"
+msgstr "मेटिँदैछ"
+
+msgid "Extracting"
+msgstr "निकालिँदैछ"
+
+msgid "Compressing"
+msgstr "संकुचित हुँदैछ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "पूर्वस्थितिमा फर्काउँदै"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: लेख्ने केही छैन।"
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: लेख्न worker सुरु गर्न सकिएन।"
 
@@ -448,57 +497,78 @@ msgstr "यसले खोल्नुहोस्"
 msgid "No application is registered for this file."
 msgstr "यस फाइलका लागि कुनै एप्लिकेसन पंजीकृत छैन।"
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "{name} बाट खोल्नुहोस्"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "{name} बाट खोल्न सकिएन: {error}"
 
 msgid "Untitled folder"
 msgstr "शीर्षकविहीन फोल्डर"
 
+msgid "Copied"
+msgstr "कपी गरियो"
+
+msgid "Moved"
+msgstr "सारियो"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: पेस्ट गर्न डिस्कमा फोल्डर चाहिन्छ।"
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: डिस्कमा रहेको फाइल होइन।"
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: फोल्डरको नक्कल आफैँभित्र गर्न सकिँदैन।"
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: पहिले नै यो फोल्डरमा छ।"
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: फोल्डर आफैँभित्र सार्न सकिँदैन।"
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: नामको रूपमा प्रयोग गर्न सकिँदैन।"
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: पहिले नै नयाँ छ।"
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: पेस्ट गरिएन।"
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} लाई {place} मा पेस्ट गर्ने रद्द गरियो।"
 
 msgid "Operation cancelled"
 msgstr "सञ्चालन रद्द भयो"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trash मा सार्न सकिएन; वस्तु त्यहीँ राखियो: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "यो सञ्चालनका लागि कार्यकर्ता सुरु गर्न सकिएन।"
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} रोकियो"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} Trash मा सारियो"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} मेटाइयो"
 
@@ -517,21 +587,26 @@ msgstr "गन्तव्य फोल्डर दिइएको छैन"
 msgid "Missing temporary file"
 msgstr "अस्थायी फाइल छैन"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. सारिएको फाइल {place} मा सुरक्षित गरियो"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: स्रोत र गन्तव्य एउटै हो"
 
 msgid "Could not safely back up the existing file"
 msgstr "विद्यमान फाइलको सुरक्षित ब्याकअप बनाउन सकिएन"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} नामको फाइल पहिले नै अवस्थित छ।"
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: डिस्कमा रहेको फाइल होइन।"
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: डिस्कमा रहेको फोल्डर होइन।"
 
@@ -557,6 +632,7 @@ msgstr "पुस्तकचिनोको नाम बदल्नुहो�
 msgid "A name is needed."
 msgstr "नाम आवश्यक छ।"
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} वस्तु"
@@ -565,6 +641,7 @@ msgstr[1] "{count} वस्तुहरू"
 msgid "Applications"
 msgstr "अनुप्रयोगहरू"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} बाइट खाली"
 
@@ -673,6 +750,7 @@ msgstr "नयाँ फोल्डर (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "मातृ फोल्डर"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "{count} फाइल हालको फोल्डरमा सुरक्षित गर्नुहोस्"
@@ -734,11 +812,23 @@ msgstr "उपलब्ध वस्तुहरू छैनन्"
 msgid "No files here"
 msgstr "यहाँ फाइलहरू छैनन्"
 
+msgid "Star"
+msgstr "स्टार गर्नुहोस्"
+
+msgid "Unstar"
+msgstr "स्टार हटाउनुहोस्"
+
 msgid "Bookmark This Folder"
 msgstr "यो फोल्डर पुस्तकचिनोमा थप्नुहोस्"
 
 msgid "Remove Bookmark"
 msgstr "पुस्तकचिनो हटाउनुहोस्"
+
+msgid "Cut"
+msgstr "काट्नुहोस्"
+
+msgid "Paste"
+msgstr "पेस्ट गर्नुहोस्"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -810,6 +900,7 @@ msgstr "पूर्वावलोकन बन्द गर्नुहोस�
 msgid "Select a file to preview"
 msgstr "पूर्वावलोकन गर्न फाइल छान्नुहोस्"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} वटा फाइल छनोट गरिएको · फाइलहरूमा {size}"
@@ -822,6 +913,10 @@ msgstr "सामाग्रीहरू"
 msgid "Reading…"
 msgstr "पढ्दै…"
 
+msgid "(Reading…)"
+msgstr "(पढ्दै…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -885,23 +980,28 @@ msgstr "खोजी गर्दै…"
 msgid "That search is too long to send."
 msgstr "त्यो खोज पठाउन धेरै लामो छ।"
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} अनुक्रमणिका गर्दै — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} अनुक्रमणिका गर्दै — {total} मध्ये {done} पूरा"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "{total} मिल्ने मध्ये {shown} देखाइँदै"
 
 msgid "No matches"
 msgstr "कुनै मेल नभएको"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} वस्तु"
 msgstr[1] "{count} वस्तुहरू"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "खोज उपलब्ध छैन: {reason}"
 
@@ -969,6 +1069,7 @@ msgstr "स्थानान्तरण गति"
 msgid "Measuring speed…"
 msgstr "गति मापन भइरहेको छ…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} {from} बाट {to} मा"
 
@@ -994,31 +1095,39 @@ msgstr "पज गरिएको"
 msgid "Preparing…"
 msgstr "तयारी गर्दै…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "रोकिएको · {percent}% cपूरा"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cपूरा"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "रोकिएको · {written} लेखिएको"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} अहिलेसम्म"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "करिब {count} सेकेन्ड"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} वस्तु"
 msgstr[1] "{count} वस्तुहरू"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "करिब {count} घण्टा"
 msgstr[1] "करिब {count} घण्टा"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "करिब {count} दिन"
@@ -1037,6 +1146,7 @@ msgstr "सबै रद्द गर्नु"
 msgid "In progress"
 msgstr "बन्दैछ"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "फाइल सञ्चालन ({count}) · {status}"
 
@@ -1047,30 +1157,38 @@ msgstr "सबै जारी राख्नुहोस्"
 msgid "Show transfer details"
 msgstr "स्थानान्तरण विवरण देखाउनु"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Trash बाट {rows} फिर्ता सारियो"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} फिर्ता सारियो"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} हटाइयो"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " फिर्ता नआएका फाइलका लागि {folder} जाँच्नुहोस्।"
 
 msgid "Undoing stopped"
 msgstr "अनडु गर्ने कार्य रोकिएको छ"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} प्रतिस्थापन गरियो, पुरानो विषयवस्तु हराएको छ।"
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} प्रतिस्थापन गरियो, र जोगाउन सकिएन।"
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "{name} फिर्ता ल्याउन सकिएन ({error})। मूल {place} मा सुरक्षित छ"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} वस्तु चयन गरिएको"
@@ -1105,9 +1223,11 @@ msgstr "मुख्य मेनु"
 msgid "Could not start loading this collection."
 msgstr "यो संग्रह लोड गर्न सुरु गर्न सकिएन।"
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: reader सुरु गर्न सकिएन।"
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: यो फोल्डर पुनःलोड नभएसम्म यहाँका परिवर्तन देखिँदैन।"
 
@@ -1120,6 +1240,7 @@ msgstr "हालैका फाइलहरू छैनन्"
 msgid "Nothing starred yet"
 msgstr "अझै केही पनि स्टार गरिएको छैन"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} उपलब्ध छैन"
 
@@ -1129,6 +1250,7 @@ msgstr "प्रशासक मोडमा प्रवेश गर्नु
 msgid "Restore this item from Trash before opening it."
 msgstr "यो वस्तु खोल्नुअघि कचराकोठाबाट पुनःस्थापना गर्नुहोस्।"
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} खोल्न सकिएन: {error}"
 
@@ -1203,6 +1325,7 @@ msgstr "दृश्य"
 msgid "Sort By"
 msgstr "क्रमबद्ध गर्नुहोस्"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "सञ्जाल जडान खोल्न सकिएन: {error}"
 
@@ -1230,9 +1353,11 @@ msgstr "लिङ्क बनाउन सकिएन।"
 msgid "Restoring from Trash"
 msgstr "Trash बाट पुनर्स्थापना गर्दै"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "{name} का लागि बुकमार्क हटाइयो"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} बुकमार्क गरिएको"
 
@@ -1242,6 +1367,7 @@ msgstr "पुस्तकचिनोको नाम परिवर्तन 
 msgid "That bookmark is no longer in the sidebar"
 msgstr "त्यो पुस्तकचिनो अब साइडबारमा छैन"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "{count} वस्तु स्थायी रूपमा हटाउनुहुन्छ?"
@@ -1253,6 +1379,7 @@ msgstr "यी वस्तुहरू कचराबाट पुनः प�
 msgid "Delete Permanently"
 msgstr "स्थायी रूपमा हटाउनुहोस्"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "फाइलहरू कपी गर्न सकिएन: {error}"
 
@@ -1319,6 +1446,7 @@ msgstr "एडमिनिस्ट्रेटर कनेक्शन बन�
 msgid "Select a file or folder first."
 msgstr "पहिले एउटा फाइल वा फोल्डर छान्नुहोस्।"
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} र यसको सम्पूर्ण सामग्री स्थायी रूपमा हटाउनुहुन्छ?"
 

@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after memerlukan jumlah detik"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} bukan angka"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "opsi tidak dikenal {option}"
 
@@ -89,41 +91,50 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "Ada operasi jaringan lain yang sedang berlangsung. Coba lagi sebentar lagi."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} sudah terpasang. Putuskan dulu koneksinya."
 
 msgid "That share is not connected."
 msgstr "Share tersebut tidak terhubung."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} telah terputus."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} masih terpasang karena sedang digunakan."
 
 msgid "That share is no longer listed."
 msgstr "Share tersebut tidak lagi tercantum."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} sudah terkoneksi."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} terpasang tetapi tidak ada respons di sana, jadi bersihkan dulu."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} membutuhkan kata sandi yang tidak pernah diingat."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} memerlukan autentikasi desktop. Koneksikan kembali dari Jaringan."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} masih terhubung. Putuskan dulu koneksinya."
 
 msgid "The share is still mounted."
 msgstr "Share masih terpasang."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} tidak lagi tercantum."
 
@@ -131,9 +142,11 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "Tidak dapat membaca folder server. Periksa alamat, login, dan izin."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} terpasang tetapi tidak responsif."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} tidak terpasang."
 
@@ -146,6 +159,7 @@ msgstr "Diperlukan kata sandi."
 msgid "Unsupported authentication method."
 msgstr "Metode autentikasi yang tidak didukung."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} terhubung."
 
@@ -196,6 +210,7 @@ msgstr "Tidak tersambung"
 msgid "Read-only"
 msgstr "Hanya-baca"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} bebas dari {total}"
 
@@ -247,6 +262,7 @@ msgstr "Ganti dengan:"
 msgid "The one already there:"
 msgstr "Yang sudah ada:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Terapkan ke {count} tabrakan yang tersisa"
 
@@ -269,6 +285,7 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Ganti file di folder hanya jika file yang kamu salin lebih baru."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Folder dengan {items}"
 
@@ -276,9 +293,11 @@ msgstr "Folder dengan {items}"
 msgid "A folder"
 msgstr "Folder"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, diubah {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} bernama “{name}” sudah ada di {place}."
 
@@ -332,6 +351,7 @@ msgstr "Jalur"
 msgid "path, optional"
 msgstr "jalur, opsional"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: tidak dapat memulai mount"
 
@@ -369,6 +389,7 @@ msgstr "Pembuatan dibatalkan."
 msgid "The selected items must share a folder"
 msgstr "Item yang dipilih harus berada dalam satu folder"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} diperlukan untuk membuat arsip ini."
 
@@ -388,6 +409,7 @@ msgstr "Keluarkan"
 msgid "Properties"
 msgstr "Properti"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Volume"
 
@@ -402,6 +424,9 @@ msgstr "Tidak ada disk yang dapat dibaca"
 
 msgid "Unformatted"
 msgstr "Belum diformat"
+
+msgid "Filesystem unknown"
+msgstr "Sistem berkas tidak dikenal"
 
 msgid "Locked"
 msgstr "Terkunci"
@@ -434,21 +459,44 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "Drive ini tidak dapat dikeluarkan. Lepaskan volume-nya secara terpisah."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: ekstraksi memerlukan berkas arsip."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: tidak ada folder untuk mengekstrak."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Ekstraksi {label} dihentikan."
+
+msgid "Copying"
+msgstr "Menyalin"
+
+msgid "Moving"
+msgstr "Memindahkan"
 
 msgid "Moving to trash"
 msgstr "Memindahkan ke tempat sampah"
 
+msgid "Deleting"
+msgstr "Menghapus"
+
+msgid "Extracting"
+msgstr "Mengekstrak"
+
+msgid "Compressing"
+msgstr "Mengompres"
+
+msgid "Undoing"
+msgstr "Mengurungkan"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: tidak ada yang ditulis."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: tidak dapat memulai proses penulisan."
 
@@ -458,57 +506,78 @@ msgstr "Buka dengan"
 msgid "No application is registered for this file."
 msgstr "Tidak ada aplikasi yang terdaftar untuk file ini."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Buka dengan {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Tidak dapat dibuka dengan {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Folder tanpa judul"
 
+msgid "Copied"
+msgstr "Tersalin"
+
+msgid "Moved"
+msgstr "Terpindah"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: tempel memerlukan folder di disk."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: bukan berkas di disk."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: tidak dapat menyalin folder ke dalamnya sendiri."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: sudah ada di folder ini."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: tidak dapat memindahkan folder ke dalamnya sendiri."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: tidak dapat dipakai sebagai nama."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: sudah terbaru."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: tidak ditempel."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Penempelan {items} ke {place} dibatalkan."
 
 msgid "Operation cancelled"
 msgstr "Operasi dibatalkan"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Tidak dapat dipindahkan ke Trash; item dibiarkan di tempatnya: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Tidak dapat memulai proses pekerja untuk operasi ini."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} dihentikan"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} dipindahkan ke Tempat Sampah"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} dihapus"
 
@@ -527,21 +596,26 @@ msgstr "Direktori tujuan tidak ada"
 msgid "Missing temporary file"
 msgstr "File sementara tidak ada"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Berkas yang dipindahkan disimpan di {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: sumber dan tujuan sama"
 
 msgid "Could not safely back up the existing file"
 msgstr "Tidak dapat mencadangkan file yang ada dengan aman"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "berkas bernama {name} sudah ada."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: bukan berkas di disk."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: bukan folder di disk."
 
@@ -568,6 +642,7 @@ msgstr "Ubah Nama Markah"
 msgid "A name is needed."
 msgstr "Diperlukan nama."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "(jumlah 0, 1, 2, 3, 4, 5, 6, 7) {count} item"
@@ -575,6 +650,7 @@ msgstr[0] "(jumlah 0, 1, 2, 3, 4, 5, 6, 7) {count} item"
 msgid "Applications"
 msgstr "Aplikasi"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bita bebas"
 
@@ -683,6 +759,7 @@ msgstr "Folder baru (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Folder Induk"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Simpan {count} berkas di folder saat ini"
@@ -744,11 +821,23 @@ msgstr "Tidak ada butir yang tersedia"
 msgid "No files here"
 msgstr "Tidak ada file di sini"
 
+msgid "Star"
+msgstr "Beri bintang"
+
+msgid "Unstar"
+msgstr "Hapus bintang"
+
 msgid "Bookmark This Folder"
 msgstr "Tambahkan Folder Ini ke Markah"
 
 msgid "Remove Bookmark"
 msgstr "Hapus Markah"
+
+msgid "Cut"
+msgstr "Potong"
+
+msgid "Paste"
+msgstr "Tempel"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -819,6 +908,7 @@ msgstr "Tutup Pratinjau"
 msgid "Select a file to preview"
 msgstr "Pilih berkas untuk pratinjau"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} berkas dipilih · {size} di berkas"
@@ -830,6 +920,10 @@ msgstr "Isi"
 msgid "Reading…"
 msgstr "Membaca…"
 
+msgid "(Reading…)"
+msgstr "(Membaca…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -893,22 +987,27 @@ msgstr "Mencari…"
 msgid "That search is too long to send."
 msgstr "Pencarian itu terlalu panjang untuk dikirim."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Mengindeks {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Mengindeks {what} — {done} dari {total} selesai"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Menampilkan {shown} dari {total} hasil"
 
 msgid "No matches"
 msgstr "Tidak ada kecocokan"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "(jumlah 0, 1, 2, 3, 4, 5, 6, 7) {count} item"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Pencarian tidak tersedia: {reason}"
 
@@ -978,6 +1077,7 @@ msgstr "Kecepatan transfer"
 msgid "Measuring speed…"
 msgstr "Mengukur kecepatan…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} dari {from} ke {to}"
 
@@ -1004,29 +1104,37 @@ msgstr "Ditahan"
 msgid "Preparing…"
 msgstr "Menyiapkan…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Dihentikan · {percent}% cselesai"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cselesai"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Dihentikan · {written} telah ditulis"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} hingga saat ini"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "sekitar {count} detik"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "(jumlah 0, 1, 2, 3, 4, 5, 6, 7) {count} item"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "sekitar {count} jam"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "sekitar {count} hari"
@@ -1044,6 +1152,7 @@ msgstr "Batalkan Semua"
 msgid "In progress"
 msgstr "Sedang berjalan"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Operasi berkas ({count}) · {status}"
 
@@ -1054,30 +1163,38 @@ msgstr "Lanjutkan Semua"
 msgid "Show transfer details"
 msgstr "Tampilkan detail transfer"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} dikembalikan dari Tempat Sampah"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} dikembalikan"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} dikeluarkan"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Periksa {folder} untuk berkas yang tidak dipulihkan."
 
 msgid "Undoing stopped"
 msgstr "Membatalkan yang telah dihentikan"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "menggantikan {name}, isi lamanya hilang."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "menggantikan {name}, dan tidak dapat menyimpannya."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Tidak dapat memulihkan {name} ({error}). Asli disimpan di {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} dari {shown} butir dipilih"
@@ -1111,9 +1228,11 @@ msgstr "Menu Utama"
 msgid "Could not start loading this collection."
 msgstr "Tidak dapat memulai pengunduhan koleksi ini."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: tidak dapat memulai pembaca."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: perubahan di sini tidak akan muncul hingga folder ini dimuat ulang."
@@ -1127,6 +1246,7 @@ msgstr "Tidak ada file terbaru"
 msgid "Nothing starred yet"
 msgstr "Belum ada yang dilingkari tanda ★"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} tidak tersedia"
 
@@ -1136,6 +1256,7 @@ msgstr "Masuk ke Mode Administrator"
 msgid "Restore this item from Trash before opening it."
 msgstr "Restore item ini dari Sampah sebelum membukanya."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Tidak dapat membuka {name}: {error}"
 
@@ -1208,6 +1329,7 @@ msgstr "Tampilan"
 msgid "Sort By"
 msgstr "Sortir Berdasarkan"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Tidak dapat membuka koneksi jaringan: {error}"
 
@@ -1236,9 +1358,11 @@ msgstr "Gagal membuat tautan."
 msgid "Restoring from Trash"
 msgstr "Memulihkan dari Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Bookmark dihapus untuk {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Bookmark {name}"
 
@@ -1248,6 +1372,7 @@ msgstr "Markah diganti nama"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Markah itu tidak ada di bilah sisi lagi"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "(jumlah 0, 1, 2, 3, 4, 5, 6, 7) Hapus permanen {count} item?"
@@ -1258,6 +1383,7 @@ msgstr "Item-item ini tidak dapat dipulihkan dari Trash."
 msgid "Delete Permanently"
 msgstr "Hapus Secara Permanen"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Tidak dapat menyalin berkas: {error}"
 
@@ -1324,6 +1450,7 @@ msgstr "Koneksi Administrator ditutup. Keluar dan coba lagi."
 msgid "Select a file or folder first."
 msgstr "Pilih berkas atau folder terlebih dahulu."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Hapus secara permanen {path} dan seluruh isinya?"
 

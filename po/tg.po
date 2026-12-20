@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after шумораи сонияҳоро талаб мекунад"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} адад нест"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "параметри номаълум {option}"
 
@@ -88,44 +90,53 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Амалиёти дигари шабакавӣ ҷараён дорад. Ба зудӣ боз кӯшиш кунед."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} аллакай маунт шудааст. Аввал онро ҷудо кунед."
 
 msgid "That share is not connected."
 msgstr "Он шеринг пайваст нашудааст."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} ҷудо шудааст."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} ҳанӯз маунт аст, зеро истифода мешавад."
 
 msgid "That share is no longer listed."
 msgstr "Он шеринг дигар дар рӯйхат нест."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} аллакай пайваст буд."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} маунт аст, вале дар он ҷо ҳеҷ чиз ҷавоб намедиҳад, бинобар ин аввал "
 "онро тоза кунед."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr ""
 "{share} ба рамзи пардоз, ки ҳеҷ гоҳ ба ёд гирифта нашудааст, ниёз дорад."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} ба аутентификатсияи десктоп ниёз дорад. Аз Шабака аз нав пайваст "
 "шавед."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} ҳанӯз пайваст аст. Аввал онро ҷудо кунед."
 
 msgid "The share is still mounted."
 msgstr "Маҳалли муштарак ҳанӯз монтаж шудааст."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} дигар дар рӯйхат намеояд."
 
@@ -134,9 +145,11 @@ msgid ""
 msgstr ""
 "Наметавонам папкаи серверро хонам. Суроға, воридшавӣ ва иҷозатҳоро санҷед."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} монтаж шудааст, аммо ҷавоб намедиҳад."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} монтаж нашуд."
 
@@ -149,6 +162,7 @@ msgstr "Рамзи гузарворӣ лозим аст."
 msgid "Unsupported authentication method."
 msgstr "Усули аутентификатсияи дастгирӣнашаванда."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} пайваст аст."
 
@@ -198,6 +212,7 @@ msgstr "Пайваст нашудааст"
 msgid "Read-only"
 msgstr "Танҳо барои хондан"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "аз {total} {free} холӣ"
 
@@ -247,6 +262,7 @@ msgstr "Иваз кардан бо:"
 msgid "The one already there:"
 msgstr "Он ки аллакай ҳаст:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Ба {count} бархӯрди боқимонда татбиқ кунед"
 
@@ -273,15 +289,18 @@ msgstr ""
 "Файлро дар папка танҳо дар сурате иваз кунед, ки файлие, ки шумо "
 "нусхабардорӣ мекунед, навтар бошад."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Ҷузвдон бо {items}"
 
 msgid "A folder"
 msgstr "Як папка"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, тағйирёфта {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} бо номи «{name}» аллакай дар {place} мавҷуд аст."
 
@@ -334,6 +353,7 @@ msgstr "Масир"
 msgid "path, optional"
 msgstr "масир, ихтиёрӣ"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: васлкуниро оғоз кардан имкон надорад"
 
@@ -370,6 +390,7 @@ msgstr "Эҷод бекор карда шуд."
 msgid "The selected items must share a folder"
 msgstr "Элементҳои интихобшуда бояд дар як папка бошанд"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Барои сохтани ин бойгонӣ {tool} лозим аст."
 
@@ -389,6 +410,7 @@ msgstr "Баровардан"
 msgid "Properties"
 msgstr "Хусусиятҳо"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Объекти нигаҳдорӣ"
 
@@ -403,6 +425,9 @@ msgstr "Диски хондашаванда нест"
 
 msgid "Unformatted"
 msgstr "Форматнашуда"
+
+msgid "Filesystem unknown"
+msgstr "Системаи файлҳо номаълум"
 
 msgid "Locked"
 msgstr "Қулфшуда"
@@ -436,21 +461,45 @@ msgstr ""
 "Ин дискро берун кашидан мумкин нест. Объектҳои нигаҳдории онро алоҳида аз "
 "пайванд ҷудо кунед."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: барои кушодан файли бойгонӣ лозим аст."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: ҷузвдоне барои кушодан нест."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Кушодани {label} қатъ шуд."
+
+msgid "Copying"
+msgstr "Нусха бардоштан"
+
+msgid "Moving"
+msgstr "Кӯчондан"
 
 msgid "Moving to trash"
 msgstr "Кӯчонидан ба сабад"
 
+msgid "Deleting"
+msgstr "Нест кардан"
+
+msgid "Extracting"
+msgstr "Баровардан"
+
+msgid "Compressing"
+msgstr "Фишурдадан"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "Ботил сохтан"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: чизе барои навиштан нест."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: раванди навиштанро оғоз кардан имкон надорад."
 
@@ -461,57 +510,78 @@ msgstr "Кушодан бо"
 msgid "No application is registered for this file."
 msgstr "Барои ин файл ҳеҷ барнома ба қайд гирифта нашудааст."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Бо {name} кушоед"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Бо {name} кушодан имкон надорад: {error}"
 
 msgid "Untitled folder"
 msgstr "Папка бе ном"
 
+msgid "Copied"
+msgstr "Нусхабардорӣ шуд"
+
+msgid "Moved"
+msgstr "Кӯчонида шуд"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: барои часпондан ҷузвдони диск лозим аст."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: файли диск нест."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ҷузвдонро ба дохили худаш нусха бардоштан мумкин нест."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: аллакай дар ин ҷузвдон аст."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ҷузвдонро ба дохили худаш кӯчондан мумкин нест."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: ҳамчун ном истифода намешавад."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: аллакай нав аст."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: часпонда нашуд."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Часпондани {items} ба {place} бекор карда шуд."
 
 msgid "Operation cancelled"
 msgstr "Амалиёт бекор карда шуд"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Ба Trash кӯчондан имкон надошт; объект дар ҷояш монд: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Барои ин амалиёт равандаро оғоз кардан ғайриимкон аст."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} қатъ шуд"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "Ба сабад кӯчонда шуд: {rows}"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "Нест карда шуд: {rows}"
 
@@ -530,21 +600,26 @@ msgstr "Папкаи мақсад мавҷуд нест"
 msgid "Missing temporary file"
 msgstr "Файли муваққатӣ мавҷуд нест"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Файли кӯчондашуда дар {place} нигоҳ дошта шуд"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: манбаъ ва таъинот яканд"
 
 msgid "Could not safely back up the existing file"
 msgstr "Натавонистам аз файли мавҷуда нусхаи ҳифозатии бехатар гирам"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "файл бо номи {name} аллакай мавҷуд аст."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: файли диск нест."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ҷузвдони диск нест."
 
@@ -569,6 +644,7 @@ msgstr "Тағйири номи хатчӯб"
 msgid "A name is needed."
 msgstr "Ном лозим аст."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} ашё"
@@ -577,6 +653,7 @@ msgstr[1] "{count} ашё"
 msgid "Applications"
 msgstr "Барномаҳо"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} байт холӣ"
 
@@ -682,6 +759,7 @@ msgstr "Ҷузвдони нав (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Папкаи волид"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "{count} файлро дар ҷузвдони ҷорӣ нигоҳ доред"
@@ -742,11 +820,23 @@ msgstr "Элементи дастрас нест"
 msgid "No files here"
 msgstr "Дар ин ҷо файл нест"
 
+msgid "Star"
+msgstr "Ситора гузоштан"
+
+msgid "Unstar"
+msgstr "Ситора бардоштан"
+
 msgid "Bookmark This Folder"
 msgstr "Ин папкаро ба қайдгузории китобҳо илова кунед"
 
 msgid "Remove Bookmark"
 msgstr "Тоза кардани хатчӯб"
+
+msgid "Cut"
+msgstr "Буридан"
+
+msgid "Paste"
+msgstr "Гузоштан"
 
 msgid "Extract to Folder"
 msgstr "Ба папка кушодан"
@@ -817,6 +907,7 @@ msgstr "Пешнамоишро пӯшидан"
 msgid "Select a file to preview"
 msgstr "Барои пешнамоиш файлро интихоб кунед"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} файл интихоб шуд · {size} дар файлҳо"
@@ -829,6 +920,10 @@ msgstr "Мӯҳтаво"
 msgid "Reading…"
 msgstr "Хондан…"
 
+msgid "(Reading…)"
+msgstr "(Хондан…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -891,23 +986,28 @@ msgstr "Дар ҳоли ҷустуҷӯ…"
 msgid "That search is too long to send."
 msgstr "Ин ҷустуҷӯ барои фиристодан хеле дароз аст."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Номбаркунии {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Номбаркунии {what} — {done} аз {total} анҷом ёфт"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Аз {total} натиҷа {shown} нишон дода мешавад"
 
 msgid "No matches"
 msgstr "Ҳеҷ мувофиқат нест"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} ашё"
 msgstr[1] "{count} ашё"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Ҷустуҷӯ дастрас нест: {reason}"
 
@@ -974,6 +1074,7 @@ msgstr "Суръати интиқол"
 msgid "Measuring speed…"
 msgstr "Суръати ченкунӣ…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} аз {from} ба {to}"
 
@@ -999,31 +1100,39 @@ msgstr "Таваққуфшуда"
 msgid "Preparing…"
 msgstr "Омодасозӣ…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Боздошта шуд · {percent}% cпурра"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cпурра кунед"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Боздошта шуд · {written} навишта шуд"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} то ҳол"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "тақрибан {count} сония"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} ашё"
 msgstr[1] "{count} ашё"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "тақрибан {count} соат"
 msgstr[1] "тақрибан {count} соат"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "тақрибан {count} рӯз"
@@ -1042,6 +1151,7 @@ msgstr "Ҳамаашро бекун"
 msgid "In progress"
 msgstr "Дар ҳоли иҷро"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Амалиётҳои файлӣ ({count}) · {status}"
 
@@ -1051,32 +1161,40 @@ msgstr "Идома додани ҳама"
 msgid "Show transfer details"
 msgstr "Тафсилоти интиқолро нишон деҳ"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Аз сабад баргардонда шуд: {rows}"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "Ба қафо кӯчонда шуд: {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "Хориҷ карда шуд: {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Дар {folder} файлҳои барқарорнашударо санҷед."
 
 msgid "Undoing stopped"
 msgstr "Бозгардонидан қатъ шуд"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} иваз шуд ва муҳтавои пешинааш гум шуд."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} иваз шуд ва нигоҳ доштани он имкон надошт."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Барқарор кардани {name} имкон надошт ({error}). Нусхаи аслӣ дар {place} "
 "нигоҳ дошта шуд"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} аз {shown} интихобшуда"
@@ -1111,9 +1229,11 @@ msgstr "Менюи асосӣ"
 msgid "Could not start loading this collection."
 msgstr "Натавонистам боркунии ин маҷмӯаро оғоз кунам."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: хонандаро оғоз кардан имкон надорад."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: тағйироти ин ҷо то аз нав бори ин папка зоҳир намешаванд."
 
@@ -1126,6 +1246,7 @@ msgstr "Файлҳои охирин нестанд"
 msgid "Nothing starred yet"
 msgstr "Ҳанӯз чизе бо ситорача қайд нашудааст"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} дастрас нест"
 
@@ -1135,6 +1256,7 @@ msgstr "Ба режими мудир ворид шавед"
 msgid "Restore this item from Trash before opening it."
 msgstr "Ин элементро пеш аз кушодан аз Сабад барқарор кунед."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Кушодани {name} имкон надорад: {error}"
 
@@ -1205,6 +1327,7 @@ msgstr "Намоиш"
 msgid "Sort By"
 msgstr "Тартиб додан бо"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Пайвасти шабакаро кушодан имкон надорад: {error}"
 
@@ -1233,9 +1356,11 @@ msgstr "Имкони сохтани пайванд фароҳам наомад."
 msgid "Restoring from Trash"
 msgstr "Барқарорсозӣ аз Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Букмарк барои {name} хориҷ карда шуд"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} ба қайдгузории китобҳо илова шуд"
 
@@ -1245,6 +1370,7 @@ msgstr "Номи хатчӯб тағйир ёфт"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Он букмарк дигар дар панели паҳлӯӣ нест"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "{count} ашёро ба таври доимӣ нест кардан?"
@@ -1256,6 +1382,7 @@ msgstr "Ин ашёро аз Партов барқарор кардан мумк
 msgid "Delete Permanently"
 msgstr "Ба таври доимӣ нест кун"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Нусхабардории файлҳо имкон надошт: {error}"
 
@@ -1322,6 +1449,7 @@ msgstr "Пайвасти мудири система қатъ шуд. Берун
 msgid "Select a file or folder first."
 msgstr "Аввал файл ё папкаро интихоб кунед."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} ва тамоми мундариҷаи онро ба таври доимӣ нест кунед?"
 

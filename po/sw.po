@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after inahitaji idadi ya sekunde"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} si nambari"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "chaguo lisilojulikana {option}"
 
@@ -89,42 +91,51 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "Operesheni nyingine ya mtandao inaendelea. Jaribu tena baada ya muda mfupi."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} tayari imeunganishwa. Ondoa muunganisho wake kwanza."
 
 msgid "That share is not connected."
 msgstr "Sehemu hiyo ya kushiriki haijaunganishwa."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} imekatwa muunganisho wake."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} bado imeunganishwa kwa sababu inatumika."
 
 msgid "That share is no longer listed."
 msgstr "Sehemu hiyo ya kushiriki haijaorodheshwa tena."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} tayari ilikuwa imeunganishwa."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} imeunganishwa lakini hakuna kinachojibu hapo, kwa hivyo safisha "
 "kwanza."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} inahitaji nenosiri ambalo halikukumbukwa kamwe."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} inahitaji uthibitishaji wa desktop. Unganisha upya kutoka Mtandao."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} bado imeunganishwa. Tenganisha kwanza."
 
 msgid "The share is still mounted."
 msgstr "Sehemu ya kushiriki bado imewekwa."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} haitojiorodheshwa tena."
 
@@ -132,9 +143,11 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "Haiwezi kusoma folda ya server. Angalia anwani, kuingia na ruhusa."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} imewekwa lakini haijibu."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} haikawekwa."
 
@@ -147,6 +160,7 @@ msgstr "Nenosiri linahitajika."
 msgid "Unsupported authentication method."
 msgstr "Mbinu ya uthibitishaji isiyoungwa mkono."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} imeunganishwa."
 
@@ -197,6 +211,7 @@ msgstr "Haijaunganishwa"
 msgid "Read-only"
 msgstr "Kusoma tu"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} huru kati ya {total}"
 
@@ -246,6 +261,7 @@ msgstr "Ubadilishe kwa:"
 msgid "The one already there:"
 msgstr "Iliyopo hapo:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Tumia kwa migongano {count} iliyobaki"
 
@@ -269,15 +285,18 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Badilisha faili katika folda tu ikiwa ile unayoikopi ni mpya zaidi."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Folda yenye {items}"
 
 msgid "A folder"
 msgstr "Folda"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, ilibadilishwa {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} inayoitwa “{name}” tayari imo katika {place}."
 
@@ -329,6 +348,7 @@ msgstr "Njia"
 msgid "path, optional"
 msgstr "njia, si lazima"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: haiwezi kuanza kupachika"
 
@@ -365,6 +385,7 @@ msgstr "Uumbaji umeghairiwa."
 msgid "The selected items must share a folder"
 msgstr "Vitu vilivyochaguliwa lazima viwe katika folda moja"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} inahitajika kuunda hifadhi hii ya kumbukumbu."
 
@@ -383,6 +404,7 @@ msgstr "Toa"
 msgid "Properties"
 msgstr "Sifa"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Upeo wa Hifadhi"
 
@@ -397,6 +419,9 @@ msgstr "Hakuna diski isomekayo"
 
 msgid "Unformatted"
 msgstr "Haijaformatiwa"
+
+msgid "Filesystem unknown"
+msgstr "Mfumo wa faili haujulikani"
 
 msgid "Locked"
 msgstr "Imefungwa"
@@ -430,21 +455,45 @@ msgstr ""
 "Kihifadhi hiki hakiwezi kutolewa. Ondoa kuunganishwa kwa vipimo vyake "
 "kivyake."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: kutoa kunahitaji faili ya kumbukumbu."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: hakuna folda ya kutolea faili."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Utoaji wa {label} umesimamishwa."
+
+msgid "Copying"
+msgstr "Inanakili"
+
+msgid "Moving"
+msgstr "Inahamisha"
 
 msgid "Moving to trash"
 msgstr "Inahamishiwa kwenye taka"
 
+msgid "Deleting"
+msgstr "Inafuta"
+
+msgid "Extracting"
+msgstr "Inapasua"
+
+msgid "Compressing"
+msgstr "Inagandamisha"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "Inatendua"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: hakuna cha kuandika."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: haiwezi kuanzisha mchakato wa kuiandika."
 
@@ -454,45 +503,63 @@ msgstr "Fungua Kwa"
 msgid "No application is registered for this file."
 msgstr "Hakuna programu iliyosajiliwa kwa faili hii."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Fungua kwa kutumia {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Haiwezi kufunguliwa kwa {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Folda isiyo na jina"
 
+msgid "Copied"
+msgstr "Vimenakiliwa"
+
+msgid "Moved"
+msgstr "Vimehamishwa"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: kubandika kunahitaji folda kwenye diski."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: si faili kwenye diski."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: folda haiwezi kunakiliwa ndani yake yenyewe."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: tayari imo katika folda hii."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: folda haiwezi kuhamishwa ndani yake yenyewe."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: haiwezi kutumiwa kama jina."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: tayari imesasishwa."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: haikubandikwa."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Kubandika {items} ndani ya {place} kumefutwa."
 
 msgid "Operation cancelled"
 msgstr "Utendakazi umeghairiwa"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr ""
 "Imeshindwa kuhamisha hadi Trash; kipengee kimeachwa mahali pake: {error}"
@@ -500,12 +567,15 @@ msgstr ""
 msgid "Cannot start a worker for this operation."
 msgstr "Haiwezi kuanzisha kiendeshaji cha operesheni hii."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} imesimamishwa"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} zimehamishwa hadi kwenye tupio"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} zimefutwa"
 
@@ -524,21 +594,26 @@ msgstr "Folda ya marudio inakosekana"
 msgid "Missing temporary file"
 msgstr "Faili ya muda inakosekana"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Faili iliyohamishwa imehifadhiwa katika {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: chanzo na lengwa ni sawa"
 
 msgid "Could not safely back up the existing file"
 msgstr "Haikuwezekana kuhifadhi nakala salama ya faili iliyopo"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "faili lenye jina {name} tayari lipo."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: si faili kwenye diski."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: si folda kwenye diski."
 
@@ -564,6 +639,7 @@ msgstr "Badilisha Jina la Alkama"
 msgid "A name is needed."
 msgstr "Jina linahitajika."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} kipengele"
@@ -572,6 +648,7 @@ msgstr[1] "{count} vipengele"
 msgid "Applications"
 msgstr "Programu"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} baiti huru"
 
@@ -674,6 +751,7 @@ msgstr "Folda Mpya (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Folda ya Mama"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Hifadhi faili {count} katika folda ya sasa"
@@ -735,11 +813,23 @@ msgstr "Hakuna vitu vinavyopatikana"
 msgid "No files here"
 msgstr "Hakuna faili hapa"
 
+msgid "Star"
+msgstr "Weka nyota"
+
+msgid "Unstar"
+msgstr "Ondoa nyota"
+
 msgid "Bookmark This Folder"
 msgstr "Weka Alama ya Vitabu kwa Folda Hii"
 
 msgid "Remove Bookmark"
 msgstr "Ondoa Alkama"
+
+msgid "Cut"
+msgstr "Kata"
+
+msgid "Paste"
+msgstr "Bandika"
 
 msgid "Extract to Folder"
 msgstr "Toa kwenye Folda"
@@ -807,6 +897,7 @@ msgstr "Funga onyesho la awali"
 msgid "Select a file to preview"
 msgstr "Chagua faili ili kulihakiki"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "Faili {count} imechaguliwa · {size} katika faili"
@@ -818,6 +909,10 @@ msgstr "Yaliyomo"
 msgid "Reading…"
 msgstr "Inasoma…"
 
+msgid "(Reading…)"
+msgstr "(Inasoma…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -879,23 +974,28 @@ msgstr "Inatafuta…"
 msgid "That search is too long to send."
 msgstr "Utafutaji huo ni mrefu mno kusambazwa."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Inaweka faharasa ya {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Inaweka faharasa ya {what} — {done} kati ya {total} zimekamilika"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Inaonyesha {shown} kati ya {total} zinazolingana"
 
 msgid "No matches"
 msgstr "Hakuna matokeo yanayolingana"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} kipengele"
 msgstr[1] "{count} vipengele"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Utafutaji haupatikani: {reason}"
 
@@ -961,6 +1061,7 @@ msgstr "Kasi ya uhamishaji"
 msgid "Measuring speed…"
 msgstr "Kasi ya upimaji…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} kutoka {from} hadi {to}"
 
@@ -985,31 +1086,39 @@ msgstr "Imesimamishwa"
 msgid "Preparing…"
 msgstr "Inatayarishwa…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Imesimamishwa · {percent}% cimewekwa kamilifu"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cimewekwa kamilifu"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Imesimamishwa · {written} imeandikwa"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} hadi sasa"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "takriban sekunde {count}"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} kipengele"
 msgstr[1] "{count} vipengele"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "takriban saa {count}"
 msgstr[1] "takriban saa {count}"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "takriban siku {count}"
@@ -1027,6 +1136,7 @@ msgstr "Futa Yote"
 msgid "In progress"
 msgstr "Inaendelea"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Shughuli za faili ({count}) · {status}"
 
@@ -1036,32 +1146,40 @@ msgstr "Endelea Zote"
 msgid "Show transfer details"
 msgstr "Onyesha maelezo ya uhamishaji"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Zimerudishwa kutoka kwenye tupio: {rows}"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "Zimerudishwa: {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "Zimeondolewa: {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Angalia {folder} kuona faili ambazo hazikurejeshwa."
 
 msgid "Undoing stopped"
 msgstr "Kufuta nyuma kimezimwa"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "imechukua nafasi ya {name}, ambayo maudhui yake ya awali yamepotea."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "imechukua nafasi ya {name}, na haikuweza kuihifadhi."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Imeshindwa kurejesha {name} ({error}). Nakala ya awali imehifadhiwa katika "
 "{place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} kati ya {shown} kimechaguliwa"
@@ -1094,9 +1212,11 @@ msgstr "Menyu Kuu"
 msgid "Could not start loading this collection."
 msgstr "Haikuwezekana kuanza kupakia mkusanyiko huu."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: haiwezi kuanzisha kisomaji."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: mabadiliko hapa hayotaonekana hadi folda hii ipakiwe upya."
 
@@ -1109,6 +1229,7 @@ msgstr "Hakuna faili za hivi karibuni"
 msgid "Nothing starred yet"
 msgstr "Bado hakuna kitu kilichowekewa nyota"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} haijawapatikana"
 
@@ -1118,6 +1239,7 @@ msgstr "Ingia katika Hali ya Msimamizi"
 msgid "Restore this item from Trash before opening it."
 msgstr "Rejesha kipengele hiki kutoka Taka kabla ya kukifungua."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Haiwezi kufungua {name}: {error}"
 
@@ -1187,6 +1309,7 @@ msgstr "Ona"
 msgid "Sort By"
 msgstr "Panga Kwa"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Haiwezi kufungua muunganisho wa mtandao: {error}"
 
@@ -1215,9 +1338,11 @@ msgstr "Haliwezi kuunda kiungo."
 msgid "Restoring from Trash"
 msgstr "Kurudisha kutoka Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Alama ya vitabu imeondolewa kwa {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Imewekwa alama ya vitabu {name}"
 
@@ -1227,6 +1352,7 @@ msgstr "Alkama ibadilishwa jina"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Alama ya vitabu hiyo haiko tena kando"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Futa kwa kudumu {count} kipengele?"
@@ -1238,6 +1364,7 @@ msgstr "Vitu hivi havijaweza kurudishwa kutoka Kichujio cha Taka."
 msgid "Delete Permanently"
 msgstr "Futa kwa Kudumu"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Imeshindwa kunakili faili: {error}"
 
@@ -1304,6 +1431,7 @@ msgstr "Muunganisho wa Msimamizi umefungwa. Toka nje na jaribu tena."
 msgid "Select a file or folder first."
 msgstr "Chagua faili au folda kwanza."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Futa kwa kudumu {path} pamoja na yaliyomo yake yote?"
 

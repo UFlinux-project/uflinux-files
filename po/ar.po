@@ -16,9 +16,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after يطلب عددًا من الثواني"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} ليس رقمًا"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "خيار غير معروف {option}"
 
@@ -85,39 +87,48 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "هناك عملية شبكة أخرى قيد التنفيذ. حاول مرة أخرى بعد قليل."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} مُركَّب بالفعل. اقطع الاتصال به أولاً."
 
 msgid "That share is not connected."
 msgstr "هذه المشاركة غير متصلة."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} غير متصل."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} ما زال مُركَّبًا لأنه قيد الاستخدام."
 
 msgid "That share is no longer listed."
 msgstr "لم تعد هذه المشاركة مدرجة."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} كان متصلاً بالفعل."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} مُركَّب لكن لا يوجد رد هناك، لذا نظّفه أولاً."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} يحتاج إلى كلمة سر لم يتم تذكرها قط."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} يحتاج إلى مصادقة سطح المكتب. أعد الاتصال من الشبكة."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} ما زال متصلاً. اقطع الاتصال به أولاً."
 
 msgid "The share is still mounted."
 msgstr "المشاركة ما زالت مُركَّبة."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} لم يعد مدرجًا."
 
@@ -125,9 +136,11 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "تعذر قراءة مجلد الخادوم. تحقق من العنوان وتسجيل الدخول والصلاحيات."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} مُركَّب لكنه غير مستجيب."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "لم يتم تركيب {share}."
 
@@ -140,6 +153,7 @@ msgstr "تُطلب كلمة سر."
 msgid "Unsupported authentication method."
 msgstr "طريقة المصادقة غير مدعومة."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} متصل."
 
@@ -190,6 +204,7 @@ msgstr "غير متصل"
 msgid "Read-only"
 msgstr "قراءة فقط"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} متاحة من {total}"
 
@@ -241,6 +256,7 @@ msgstr "استبدله بـ:"
 msgid "The one already there:"
 msgstr "الموجود مسبقًا:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "تطبيق على {count} من حالات التعارض المتبقية"
 
@@ -265,6 +281,7 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "استبدل الملف في المجلد فقط إذا كان الملف الذي تنسخه أحدث."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "مجلد يحوي {items}"
 
@@ -272,9 +289,11 @@ msgstr "مجلد يحوي {items}"
 msgid "A folder"
 msgstr "مجلد"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}، عُدّل في {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "يوجد بالفعل {kind} باسم “{name}” في {place}."
 
@@ -326,6 +345,7 @@ msgstr "المسار"
 msgid "path, optional"
 msgstr "مسار، اختياري"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: تعذّر بدء التحميل"
 
@@ -364,6 +384,7 @@ msgstr "أُلغى الإنشاء."
 msgid "The selected items must share a folder"
 msgstr "يجب أن تكون العناصر المحددة في المجلد نفسه"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "يلزم {tool} لإنشاء هذا الأرشيف."
 
@@ -383,6 +404,7 @@ msgstr "إخراج"
 msgid "Properties"
 msgstr "الخصائص"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} الحجم"
 
@@ -397,6 +419,9 @@ msgstr "لا يوجد قرص قابل للقراءة"
 
 msgid "Unformatted"
 msgstr "غير مهيّأ"
+
+msgid "Filesystem unknown"
+msgstr "نظام الملفات غير معروف"
 
 msgid "Locked"
 msgstr "مقفل"
@@ -426,21 +451,45 @@ msgstr "يشارك هذا القرص الطاقة مع أقراص أخرى. اف
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "لا يمكن إخراج هذا القرص. افصل أحجامه بشكل منفصل."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: الاستخراج يحتاج ملف أرشيف."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: لا يوجد مجلد للاستخراج إليه."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "توقف استخراج {label}."
+
+msgid "Copying"
+msgstr "جارٍ النسخ"
+
+msgid "Moving"
+msgstr "جارٍ النقل"
 
 msgid "Moving to trash"
 msgstr "جارٍ النقل إلى المهملات"
 
+msgid "Deleting"
+msgstr "جارٍ الحذف"
+
+msgid "Extracting"
+msgstr "جارٍ الاستخراج"
+
+msgid "Compressing"
+msgstr "جارٍ الضغط"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "جارٍ التراجع"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: لا شيء للكتابة."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: تعذّر بدء عملية للكتابة."
 
@@ -450,57 +499,78 @@ msgstr "افتح بـ"
 msgid "No application is registered for this file."
 msgstr "لا يوجد تطبيق مسجّل لهذا الملف."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "افتح بـ {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "تعذّر الفتح بـ {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "مجلد بلا عنوان"
 
+msgid "Copied"
+msgstr "نُسخ"
+
+msgid "Moved"
+msgstr "نُقلت"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: اللصق يحتاج مجلدًا على القرص."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ليس ملفًا على القرص."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: لا يمكن نسخ مجلد إلى داخله."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: موجود بالفعل في هذا المجلد."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: لا يمكن نقل مجلد إلى داخله."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: لا يمكن استخدامه اسمًا."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: محدَّث بالفعل."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: لم تلصق."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "أُلغي لصق {items} في {place}."
 
 msgid "Operation cancelled"
 msgstr "أُلغيت العملية"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "تعذّر النقل إلى Trash؛ تُرك العنصر في مكانه: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "تعذّر بدء عملية لتنفيذ هذا الإجراء."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "توقف {verb}"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "نُقل {rows} إلى المهملات"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "حُذف {rows}"
 
@@ -519,21 +589,26 @@ msgstr "مجلد الوجهة غير موجود"
 msgid "Missing temporary file"
 msgstr "الملف المؤقت غير موجود"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. حُفظ الملف المنقول في {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: المصدر والوجهة متطابقان"
 
 msgid "Could not safely back up the existing file"
 msgstr "تعذّر إنشاء نسخة احتياطية آمنة من الملف الموجود"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "ملف باسم {name} موجود مسبقًا."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ليس ملفًا على القرص."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ليس مجلدًا على القرص."
 
@@ -559,6 +634,7 @@ msgstr "إعادة تسمية الإشارة المرجعية"
 msgid "A name is needed."
 msgstr "يُطلب اسم."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "عنصر {count}"
@@ -571,6 +647,7 @@ msgstr[5] "عنصرًا {count}"
 msgid "Applications"
 msgstr "التطبيقات"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} بايت متاحة"
 
@@ -675,6 +752,7 @@ msgstr "مجلد جديد (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "المجلد الأب"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "احفظ {count} ملف في المجلد الحالي"
@@ -740,11 +818,23 @@ msgstr "لا توجد عناصر متاحة"
 msgid "No files here"
 msgstr "لا توجد ملفات هنا"
 
+msgid "Star"
+msgstr "أضف إلى المميّزات"
+
+msgid "Unstar"
+msgstr "إزالة من المميّزات"
+
 msgid "Bookmark This Folder"
 msgstr "أضف إشارة مرجعية لهذا المجلد"
 
 msgid "Remove Bookmark"
 msgstr "إزالة الإشارة المرجعية"
+
+msgid "Cut"
+msgstr "قصّ"
+
+msgid "Paste"
+msgstr "لصق"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -816,6 +906,7 @@ msgstr "إغلاق المعاينة"
 msgid "Select a file to preview"
 msgstr "حدد ملفًا للمعاينة"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "لم يُحدَّد أي عنصر ({count}) · {size} في الملفات"
@@ -832,6 +923,10 @@ msgstr "المحتويات"
 msgid "Reading…"
 msgstr "جارٍ القراءة…"
 
+msgid "(Reading…)"
+msgstr "(جارٍ القراءة…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -895,18 +990,22 @@ msgstr "يبحث…"
 msgid "That search is too long to send."
 msgstr "هذا البحث طويل جدًا بحيث لا يمكن إرساله."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "الفهرسة {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "الفهرسة {what} — أُنجز {done} من {total}"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "يعرض {shown} من {total} مطابقة"
 
 msgid "No matches"
 msgstr "لا توجد تطابقات"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "عنصر {count}"
@@ -916,6 +1015,7 @@ msgstr[3] "عنصرًا {count}"
 msgstr[4] "عنصرًا {count}"
 msgstr[5] "عنصرًا {count}"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "البحث غير متاح: {reason}"
 
@@ -980,6 +1080,7 @@ msgstr "سرعة النقل"
 msgid "Measuring speed…"
 msgstr "جارٍ قياس السرعة…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} من {from} إلى {to}"
 
@@ -1006,21 +1107,27 @@ msgstr "أُلبِث"
 msgid "Preparing…"
 msgstr "جارٍ التحضير…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "متوقف مؤقتًا · {percent}% c مكتمل"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% c مكتمل"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "متوقف مؤقتًا · تم كتابة {written}"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} حتى الآن"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "نحو {count} ثانية"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "عنصر {count}"
@@ -1030,6 +1137,7 @@ msgstr[3] "عنصرًا {count}"
 msgstr[4] "عنصرًا {count}"
 msgstr[5] "عنصرًا {count}"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "نحو {count} ساعة"
@@ -1039,6 +1147,7 @@ msgstr[3] "نحو {count} ساعات"
 msgstr[4] "نحو {count} ساعة"
 msgstr[5] "نحو {count} ساعة"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "نحو {count} يوم"
@@ -1061,6 +1170,7 @@ msgstr "إلغاء الكل"
 msgid "In progress"
 msgstr "قيد التنفيذ"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "عمليات الملفات ({count}) · {status}"
 
@@ -1071,30 +1181,38 @@ msgstr "استئناف الكل"
 msgid "Show transfer details"
 msgstr "إظهار تفاصيل النقل"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "أُعيد {rows} من المهملات"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "أُعيد {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "أُزيل {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " تحقق من {folder} عن الملفات التي لم تُستعد."
 
 msgid "Undoing stopped"
 msgstr "تم إيقاف التراجع"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "استُبدل {name}، وذهب محتواه السابق."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "استُبدل {name}، وتعذّر الاحتفاظ به."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "تعذّر استعادة {name} ({error}). حُفظ الأصل في {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} من {shown} عنصرًا محددًا"
@@ -1133,9 +1251,11 @@ msgstr "القائمة الرئيسية"
 msgid "Could not start loading this collection."
 msgstr "تعذر بدء تحميل هذا المجموعة."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: تعذّر بدء قارئ."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: لن تظهر التغييرات هنا حتى يعاد تحميل هذا المجلد."
 
@@ -1148,6 +1268,7 @@ msgstr "لا توجد ملفات حديثة"
 msgid "Nothing starred yet"
 msgstr "لا توجد عناصر مميزة بعد"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} غير متاح"
 
@@ -1157,6 +1278,7 @@ msgstr "الدخول إلى وضع المسؤول"
 msgid "Restore this item from Trash before opening it."
 msgstr "استعد هذا العنصر من سلة المهملات قبل فتحه."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "تعذّر فتح {name}: {error}"
 
@@ -1229,6 +1351,7 @@ msgstr "عرض"
 msgid "Sort By"
 msgstr "فرز حسب"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "تعذّر فتح اتصال شبكة: {error}"
 
@@ -1256,9 +1379,11 @@ msgstr "تعذّر إنشاء الرابط."
 msgid "Restoring from Trash"
 msgstr "جارٍ الاستعادة من سلة المهملات"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "أُزيلت العلامة المرجعية لـ {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "أُضيفت علامة مرجعية إلى {name}"
 
@@ -1268,6 +1393,7 @@ msgstr "أُعيد تسمية الإشارة المرجعية"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "لم تعد تلك الإشارة المرجعية في الشريط الجانبي"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "هل تريد حذف {count} عنصر نهائيًا؟"
@@ -1283,6 +1409,7 @@ msgstr "لا يمكن استعادة هذه العناصر من سلة المه�
 msgid "Delete Permanently"
 msgstr "حذف نهائي"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "تعذّر نسخ الملفات: {error}"
 
@@ -1349,6 +1476,7 @@ msgstr "اتصال المسؤول قد أُغلق. اخرج وحاول مرة أ
 msgid "Select a file or folder first."
 msgstr "حدد ملفًا أو مجلدًا أولاً."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "هل تريد حذف {path} نهائيًا وكل محتوياته؟"
 

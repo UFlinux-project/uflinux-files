@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after wuxuu u baahan yahay tiro ilbiriqsiyo ah"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} tiro ma aha"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "ikhtiyaar aan la aqoon {option}"
 
@@ -87,43 +89,52 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "Hawl kale oo shabakadeed ayaa socota. Wax yar ka dib mar kale isku day."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} horey ayaa loo rakibay. Marka hore ka gooy."
 
 msgid "That share is not connected."
 msgstr "Qaybtaas la wadaago lama xirin."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} waa go'an."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} wali waa la rakibay sababtoo ah waxaa la isticmaalayaa."
 
 msgid "That share is no longer listed."
 msgstr "Qaybtaas la wadaago hadda lama liis geliyo."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} horey ayaa loo xiray."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} waa la rakibay laakiin waxba kuma jawaabo halkaas, sidaas darteed "
 "marka hore nadiifi."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} waxay u baahan tahay eray sirta ah oo marnaba aan la xusuusan."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} waxay u baahan tahay xaqiijinta desktop-ka. Mar kale ku xir "
 "Shabakadda."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} wali waa ku xiran. Marka hore ka gooy."
 
 msgid "The share is still mounted."
 msgstr "Qaybta la wadaago wali waa la rakibay."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} mar dambe lama liis geliyo."
 
@@ -132,9 +143,11 @@ msgid ""
 msgstr ""
 "Lama akhriyi karo faylalka server-ka. Hubi cinwaanka, gelitaanka iyo fasaxa."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} waa la rakibay laakiin ma jawaabo."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} ma rakiban."
 
@@ -147,6 +160,7 @@ msgstr "Waxaa loo baahan yahay eray sirta ah."
 msgid "Unsupported authentication method."
 msgstr "Habka xaqiijinta la taageerayo maaha."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} waa ku xiran."
 
@@ -196,6 +210,7 @@ msgstr "Aan ku xirneyn"
 msgid "Read-only"
 msgstr "Akhris oo keliya"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} ayaa ka bannaan {total}"
 
@@ -244,6 +259,7 @@ msgstr "Ku beddel:"
 msgid "The one already there:"
 msgstr "Kii horey u joogay:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Ku dabaq {count} isku dhac ee haray"
 
@@ -268,15 +284,18 @@ msgstr ""
 "Beddel faylka ku jira folder-ka kaliya haddii kii aad nuqulaysid uu ka cusub "
 "yahay."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Faylgal ay ku jiraan {items}"
 
 msgid "A folder"
 msgstr "Gal"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, wax laga beddelay {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} la yiraahdo “{name}” ayaa hore ugu jira {place}."
 
@@ -326,6 +345,7 @@ msgstr "Waddada"
 msgid "path, optional"
 msgstr "waddada, ikhtiyaari"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: lama bilaabi karo ku-xiridda"
 
@@ -362,6 +382,7 @@ msgstr "Abuurista waa la joojiyay."
 msgid "The selected items must share a folder"
 msgstr "Waxyaabaha la doortay waa inay ku wada jiraan hal folder"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} ayaa loo baahan yahay si kaydkan loo abuuro."
 
@@ -380,6 +401,7 @@ msgstr "Ka soo bixi"
 msgid "Properties"
 msgstr "Sifooyinka"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Mugga"
 
@@ -394,6 +416,9 @@ msgstr "Disk la akhrin karo ma jiro"
 
 msgid "Unformatted"
 msgstr "Aan la qaabayn"
+
+msgid "Filesystem unknown"
+msgstr "Nidaamka faylka aan la aqoon"
 
 msgid "Locked"
 msgstr "Xidhan"
@@ -426,21 +451,44 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "Drive-kan lama soo bixin karo. Si gooni ah uga-saar rakibidda muggihiisa."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: soo saaristu waxay u baahan tahay fayl kayd ah."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: ma jiro faylgal wax lagu soo saaro."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Soo saarista {label} waa la joojiyey."
+
+msgid "Copying"
+msgstr "Nuqul"
+
+msgid "Moving"
+msgstr "Dhaqid"
 
 msgid "Moving to trash"
 msgstr "Waxaa loo gudbinayaa qashinka"
 
+msgid "Deleting"
+msgstr "Tirtir"
+
+msgid "Extracting"
+msgstr "Ka soo saarid"
+
+msgid "Compressing"
+msgstr "Cufid"
+
+msgid "Undoing"
+msgstr "Dib u celin"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: ma jiraan wax la qoro."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: lama bilaabi karo hawl-wadeen wax qora."
 
@@ -450,57 +498,78 @@ msgstr "Ku fur"
 msgid "No application is registered for this file."
 msgstr "Ma jiro barnaamij la diiwaangeliyay faylkan."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Ku fur {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Lama furi karo {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Gal aan magac lahayn"
 
+msgid "Copied"
+msgstr "La nuqulay"
+
+msgid "Moved"
+msgstr "La dhaqiyay"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: dhejintu waxay u baahan tahay faylgal ku jira diskka."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ma aha fayl ku jira diskka."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: faylgal laguma koobiyeeyn karo dhexdiisa."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: hore ayuu ugu jiraa faylgalka."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: faylgal looma wareejin karo dhexdiisa."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: magac ahaan looma adeegsan karo."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: hore ayuu u cusboon yahay."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: lama dhejin."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Dhejinta {items} ee {place} waa la joojiyey."
 
 msgid "Operation cancelled"
 msgstr "Hawlgalka waa la joojiyay"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Lama rari karin Trash; shaygu meeshiisii ayuu ku haray: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Lama bilaabi karo hawlgalaha hawlgalkan."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} waa la joojiyey"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} waxaa loo raray qashinka"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} waa la tirtiray"
 
@@ -519,21 +588,26 @@ msgstr "Folderka loo jeedo ma jiro"
 msgid "Missing temporary file"
 msgstr "Faylka ku-meel-gaarka ah ma jiro"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Faylkii la raray waxaa lagu kaydiyey {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: halka laga rarayo iyo halka loo rarayo waa isku mid"
 
 msgid "Could not safely back up the existing file"
 msgstr "Lama suurtagelin in si ammaan ah loo keydiyo faylka hore u jiray"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "fayl la yiraahdo {name} hore ayuu u jiraa."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ma aha fayl ku jira diskka."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ma aha faylgal ku jira diskka."
 
@@ -558,6 +632,7 @@ msgstr "Beddel Magaca Calaamadda"
 msgid "A name is needed."
 msgstr "Magac ayaa loo baahan yahay."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} shay"
@@ -566,6 +641,7 @@ msgstr[1] "{count} shayyo"
 msgid "Applications"
 msgstr "Barnaamijyada"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bayt ayaa bannaan"
 
@@ -668,6 +744,7 @@ msgstr "Galka Cusub (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Folder-ka Waalidka"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Ku kaydi {count} fayl faylgalka hadda jira"
@@ -727,11 +804,23 @@ msgstr "Ma jiraan waxyaabo la heli karo"
 msgid "No files here"
 msgstr "Halkan faylal ma jiraan"
 
+msgid "Star"
+msgstr "Xiddig saar"
+
+msgid "Unstar"
+msgstr "Ka qaad xiddigta"
+
 msgid "Bookmark This Folder"
 msgstr "Calaamadee Folderkan"
 
 msgid "Remove Bookmark"
 msgstr "Ka saar Calaamadda"
+
+msgid "Cut"
+msgstr "Gooyo"
+
+msgid "Paste"
+msgstr "Ku dhaji"
 
 msgid "Extract to Folder"
 msgstr "Ku soo saar Folder"
@@ -799,6 +888,7 @@ msgstr "Xir Muuqaalka"
 msgid "Select a file to preview"
 msgstr "Dooro fayl si aad u aragto"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} fayl la doortay · {size} faylal"
@@ -810,6 +900,10 @@ msgstr "Waxa ku jira"
 msgid "Reading…"
 msgstr "Akhrinaya…"
 
+msgid "(Reading…)"
+msgstr "(Akhrinaya…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -871,23 +965,28 @@ msgstr "Raadinaysa…"
 msgid "That search is too long to send."
 msgstr "Raadintaa aad bay u dheer tahay in la diro."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} waa la tusmaynayaa — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} waa la tusmaynayaa — {done} ka mid ah {total} waa dhammaadeen"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Waxaa la muujinayaa {shown} ka mid ah {total} is-waafajin"
 
 msgid "No matches"
 msgstr "Ma jiraan natiijooyin iswaafaqsan"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} shay"
 msgstr[1] "{count} shayyo"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Raadintu ma shaqaynayso: {reason}"
 
@@ -952,6 +1051,7 @@ msgstr "Xawaaraha wareejinta"
 msgid "Measuring speed…"
 msgstr "Xawaaraha cabbirka…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} laga soo bilaabo {from} ilaa {to}"
 
@@ -976,31 +1076,39 @@ msgstr "Waa la hakaday"
 msgid "Preparing…"
 msgstr "Diyaarinayo…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Waa la hakaday · {percent}% cdhamaystiran"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cdhamaystiran"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Waa la hakaday · {written} la qoray"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} ilaa hadda"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "qiyaastii {count} ilbiriqsi"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} shay"
 msgstr[1] "{count} shayyo"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "qiyaastii {count} saacad"
 msgstr[1] "qiyaastii {count} saacadood"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "qiyaastii {count} maalin"
@@ -1018,6 +1126,7 @@ msgstr "Jooji Dhammaan"
 msgid "In progress"
 msgstr "Socda"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Hawlaha faylasha ({count}) · {status}"
 
@@ -1027,32 +1136,40 @@ msgstr "Sii Wad Dhammaantood"
 msgid "Show transfer details"
 msgstr "Muuji faahfaahinta wareejinta"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Waxaa dib looga soo celiyey qashinka: {rows}"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "Dib ayaa loo raray: {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "Waa laga saaray: {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Ka eeg {folder} faylasha aan dib loo soo celin."
 
 msgid "Undoing stopped"
 msgstr "Joojinta dib-u-noqodka waa la joojiyay"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "waxaa lagu beddelay {name}, nuxurkiisii horena waa lumay."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "waxaa lagu beddelay {name}, mana suurtagelin in la hayo."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Lama soo celin karin {name} ({error}). Nuqulkii asalka ahaa waxaa lagu "
 "kaydiyey {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} qayb waa la doortay"
@@ -1086,9 +1203,11 @@ msgstr "Menu-ga Ugu Muhiimsan"
 msgid "Could not start loading this collection."
 msgstr "Ma aanan bilaabin rarista ururintan."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: lama bilaabi karo akhriye."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: isbeddellada halkan ah ma muuqdaan ilaa folderkan dib loo soo dejiyo."
@@ -1102,6 +1221,7 @@ msgstr "Faylal dhawaanahan ma jiraan"
 msgid "Nothing starred yet"
 msgstr "Weli waxba lagama calaamadeeyin xiddig"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} lama heli karo"
 
@@ -1111,6 +1231,7 @@ msgstr "Gal Habka Maamulaha"
 msgid "Restore this item from Trash before opening it."
 msgstr "Soo celi shaygan Qashinka ka hor intaadan furin."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Lama furi karo {name}: {error}"
 
@@ -1177,6 +1298,7 @@ msgstr "Arag"
 msgid "Sort By"
 msgstr "Kala-sooc"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Lama furi karo isku-xirka shabakadda: {error}"
 
@@ -1205,9 +1327,11 @@ msgstr "Lama abuuri karin xiriirka."
 msgid "Restoring from Trash"
 msgstr "Dib u soo celinta Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Buugga calaamadaha waa la tirtiray {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Waxaa lagu calaamadeeyay buugga calaamadaha {name}"
 
@@ -1217,6 +1341,7 @@ msgstr "Calaamadda magaceeda waa la beddelay"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Calaamaddaas mar dambe kuma jirto darbiga dhinaca"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Si joogto ah u tirtir {count} shay?"
@@ -1228,6 +1353,7 @@ msgstr "Shayyadan lama soo kaban karo Qashinka."
 msgid "Delete Permanently"
 msgstr "Si joogto ah u tirtir"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Lama koobiyeeyn karin faylasha: {error}"
 
@@ -1294,6 +1420,7 @@ msgstr "Xiriirka maamulaha waa la xidhay. Bax oo dib isku day."
 msgid "Select a file or folder first."
 msgstr "Marka hore dooro fayl ama folder."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Si joogto ah u tirtir {path} iyo dhammaan waxa ku jira?"
 

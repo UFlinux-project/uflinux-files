@@ -17,9 +17,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after reikia sekundžių skaičiaus"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} nėra skaičius"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "nežinota parinktis {option}"
 
@@ -90,41 +92,50 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Vyksta kitas tinklo operacija. Bandykite vėl po akimirkos."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} jau prijungtas. Pirmiausia jį atjunkite."
 
 msgid "That share is not connected."
 msgstr "Tas dalijimasis neprijungtas."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} atjungtas."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} vis dar prijungtas, nes jis naudojamas."
 
 msgid "That share is no longer listed."
 msgstr "Tas dalijimasis nebefiksuotas."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} jau buvo prijungtas."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} prijungtas, bet ten niekas neatsako, tad pirmiausia jį išvalykite."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} reikalauja slaptažodžio, kurio niekada nebuvo prisimintas."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} reikalauja darbalaukio autentifikavimo. Vėl prijunkite iš Tinklo."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} vis dar prijungtas. Pirmiausia jį atjunkite."
 
 msgid "The share is still mounted."
 msgstr "Dalijimasis vis dar yra įrengtas."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} nebeegzistuoja sąraše."
 
@@ -134,9 +145,11 @@ msgstr ""
 "Negalima skaityti serverio aplanko. Patikrinkite adresą, prisijungimą ir "
 "teises."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} yra įrengtas, bet nereaguoja."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} nebuvo įrengtas."
 
@@ -149,6 +162,7 @@ msgstr "Reikalingas slaptažodis."
 msgid "Unsupported authentication method."
 msgstr "Nepriimtinas autentifikavimo metodas."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} yra prijungtas."
 
@@ -198,6 +212,7 @@ msgstr "Neprisijungta"
 msgid "Read-only"
 msgstr "Tik skaitymui"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} laisva iš {total}"
 
@@ -248,6 +263,7 @@ msgstr "Pakeisti šiuo:"
 msgid "The one already there:"
 msgstr "Dabar esantis:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Taikyti likusiems {count} konfliktams"
 
@@ -271,6 +287,7 @@ msgid ""
 msgstr ""
 "Pakeiskite failą aplanke tik jei failas, kurį kopijuojate, yra naujesnis."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Aplankas, kuriame {items}"
 
@@ -278,9 +295,11 @@ msgstr "Aplankas, kuriame {items}"
 msgid "A folder"
 msgstr "Aplankas"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, pakeistas {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{place} jau yra {kind} pavadinimu „{name}“."
 
@@ -335,6 +354,7 @@ msgstr "Kelias"
 msgid "path, optional"
 msgstr "kelias, nebūtina"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: nepavyksta pradėti prijungimo"
 
@@ -373,6 +393,7 @@ msgstr "Kūrimas atšauktas."
 msgid "The selected items must share a folder"
 msgstr "Pasirinkti elementai turi būti tame pačiame aplanke"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} būtinas kuriant šį archyvą."
 
@@ -392,6 +413,7 @@ msgstr "Išstumti"
 msgid "Properties"
 msgstr "Savybės"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Tūris"
 
@@ -406,6 +428,9 @@ msgstr "Nėra skaitomo disko"
 
 msgid "Unformatted"
 msgstr "Neformatuota"
+
+msgid "Filesystem unknown"
+msgstr "Nežinoma failų sistema"
 
 msgid "Locked"
 msgstr "Užrakinta"
@@ -437,21 +462,45 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Ši disketa negali būti ištraukta. Atkraukite jos voliumus atskirai."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: išpakuoti reikia archyvo failo."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: nėra aplanko, į kurį išpakuoti."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} išpakavimas sustabdytas."
+
+msgid "Copying"
+msgstr "Kopijuojama"
+
+msgid "Moving"
+msgstr "Perkeliama"
 
 msgid "Moving to trash"
 msgstr "Perkeliama į šiukšlinę"
 
+msgid "Deleting"
+msgstr "Trinama"
+
+msgid "Extracting"
+msgstr "Išskleidžiama"
+
+msgid "Compressing"
+msgstr "Glaudiama"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "Atšaukiama"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: nėra ką įrašyti."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: nepavyksta paleisti proceso įrašymui."
 
@@ -462,57 +511,78 @@ msgstr "Atverti naudojant"
 msgid "No application is registered for this file."
 msgstr "Šiam failui nėra registruota jokia programa."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Atverti su {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Nepavyksta atverti su {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Aplankas be pavadinimo"
 
+msgid "Copied"
+msgstr "Nukopijuota"
+
+msgid "Moved"
+msgstr "Perkelta"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: įklijuoti reikia aplanko diske."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ne failas diske."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: aplanko negalima kopijuoti į jį patį."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: jau šiame aplanke."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: aplanko negalima perkelti į jį patį."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: negalima naudoti kaip pavadinimo."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: jau atnaujinta."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: neįklijuota."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} įklijuojimas į {place} atšauktas."
 
 msgid "Operation cancelled"
 msgstr "Veiksmas atšauktas"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Nepavyko perkelti į Trash; elementas paliktas vietoje: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Nepavyksta paleisti darbuotojo šiai operacijai."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} sustabdyta"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} perkelta į Trash"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} ištrinta"
 
@@ -531,21 +601,26 @@ msgstr "Nenurodytas paskirties aplankas"
 msgid "Missing temporary file"
 msgstr "Trūksta laikinojo failo"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Perkeltas failas išsaugotas {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: šaltinis ir paskirties vieta sutampa"
 
 msgid "Could not safely back up the existing file"
 msgstr "Nepavyko saugiai atsargoti esamo failo"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "failas pavadinimu {name} jau egzistuoja."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ne failas diske."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ne aplankas diske."
 
@@ -572,6 +647,7 @@ msgstr "Pervardinti žymenį"
 msgid "A name is needed."
 msgstr "Reikalingas pavadinimas."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "(skaičiuojama 1, 21, 31, 41, 51, 61, 71, 81) {count} elementai"
@@ -581,6 +657,7 @@ msgstr[2] "(skaičiuojama 0, 10, 11, 12, 13, 14, 15, 16) {count} elementai"
 msgid "Applications"
 msgstr "Programos"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} baitų laisva"
 
@@ -690,6 +767,7 @@ msgstr "Naujas aplankas (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Tėvinis aplankas"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Įrašyti {count} failą dabartiniame aplanke"
@@ -753,11 +831,23 @@ msgstr "Nėra galimų įrašų"
 msgid "No files here"
 msgstr "Čia nėra failų"
 
+msgid "Star"
+msgstr "Pažymėti žvaigždute"
+
+msgid "Unstar"
+msgstr "Pašalinti žvaigždutę"
+
 msgid "Bookmark This Folder"
 msgstr "Įtraukti šį aplanką į žymes"
 
 msgid "Remove Bookmark"
 msgstr "Pašalinti žymelę"
+
+msgid "Cut"
+msgstr "Iškirpti"
+
+msgid "Paste"
+msgstr "Įklijuoti"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -829,6 +919,7 @@ msgstr "Užverti peržiūra"
 msgid "Select a file to preview"
 msgstr "Pasirinkite failą peržiūrėti"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "Pasirinktas {count} elementas · {size} failuose"
@@ -842,6 +933,10 @@ msgstr "Turinys"
 msgid "Reading…"
 msgstr "Skaitoma…"
 
+msgid "(Reading…)"
+msgstr "(Skaitoma…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -905,24 +1000,29 @@ msgstr "Ieškoma…"
 msgid "That search is too long to send."
 msgstr "Ši paieška per ilga, kad būtų išsiųsta."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Indeksuojama {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Indeksuojama {what} — {done} iš {total} atlikta"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Rodoma {shown} iš {total} atitikmenų"
 
 msgid "No matches"
 msgstr "Nėra sutapimų"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "(skaičiuojama 1, 21, 31, 41, 51, 61, 71, 81) {count} elementai"
 msgstr[1] "(skaičiuojama 2, 3, 4, 5, 6, 7, 8, 9) {count} elementai"
 msgstr[2] "(skaičiuojama 0, 10, 11, 12, 13, 14, 15, 16) {count} elementai"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Paieška negalima: {reason}"
 
@@ -991,6 +1091,7 @@ msgstr "Pervedimo greitis"
 msgid "Measuring speed…"
 msgstr "Matuojamas greitis…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} iš {from} į {to}"
 
@@ -1017,33 +1118,41 @@ msgstr "Pauzė"
 msgid "Preparing…"
 msgstr "Paruojimas…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Susilaikyta · {percent}% cbaigta"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cbaigta"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Susilaikyta · {written} parašyta"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} kol kas"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "apie {count} sekundes"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "(skaičiuojama 1, 21, 31, 41, 51, 61, 71, 81) {count} elementai"
 msgstr[1] "(skaičiuojama 2, 3, 4, 5, 6, 7, 8, 9) {count} elementai"
 msgstr[2] "(skaičiuojama 0, 10, 11, 12, 13, 14, 15, 16) {count} elementai"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "apie {count} valandą"
 msgstr[1] "apie {count} valandas"
 msgstr[2] "apie {count} valandos"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "apie {count} dieną"
@@ -1063,6 +1172,7 @@ msgstr "Atšaukite viską"
 msgid "In progress"
 msgstr "Vykdoma"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Failų operacijos ({count}) · {status}"
 
@@ -1073,30 +1183,38 @@ msgstr "Tęsti viską"
 msgid "Show transfer details"
 msgstr "Parodyti pervedimo detales"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Grąžinta {rows} iš Trash"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "Grąžinta {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "Pašalinta {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Patikrinkite {folder}, ar nėra negrąžintų failų."
 
 msgid "Undoing stopped"
 msgstr "Atšaukimas sustabdytas"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "perrašytas {name}, senasis turinys dingo."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "perrašytas {name}, ir nepavyko jo išsaugoti."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Nepavyko atkurti {name} ({error}). Originalas išsaugotas {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "Pasirinktas {count} iš {shown} elementų"
@@ -1133,9 +1251,11 @@ msgstr "Pagrindinis meniu"
 msgid "Could not start loading this collection."
 msgstr "Nepavyko pradėti įkelti šį rinkinį."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: nepavyksta paleisti skaitymo proceso."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: čia pakeitimai matomi nebus, kol šis aplankas nebus įkeltas iš naujo."
@@ -1149,6 +1269,7 @@ msgstr "Nėra naujų failų"
 msgid "Nothing starred yet"
 msgstr "Kol kas nieko žymintas"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} nepasiekiamas"
 
@@ -1158,6 +1279,7 @@ msgstr "Patekti į administratoriaus režimą"
 msgid "Restore this item from Trash before opening it."
 msgstr "Atkurkite šį elementą iš šiukšlių prieš jį atidarydami."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Nepavyksta atverti {name}: {error}"
 
@@ -1232,6 +1354,7 @@ msgstr "Rodinys"
 msgid "Sort By"
 msgstr "Sortuoti pagal"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Nepavyksta atverti tinklo ryšio: {error}"
 
@@ -1260,9 +1383,11 @@ msgstr "Negalėta sukurti nuorodos."
 msgid "Restoring from Trash"
 msgstr "Atkuriama iš Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Švarkelis pašalintas dėl {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Švarkeliu pažymėtas {name}"
 
@@ -1272,6 +1397,7 @@ msgstr "Žymelė pervadinta"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Tos žymės šoninėje juostoje nebėra"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] ""
@@ -1289,6 +1415,7 @@ msgstr "Šie elementai negali būti išgauti iš šiukšliadėžės."
 msgid "Delete Permanently"
 msgstr "Ištrinti nuolat"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Nepavyko nukopijuoti failų: {error}"
 
@@ -1356,6 +1483,7 @@ msgstr ""
 msgid "Select a file or folder first."
 msgstr "Pirmiausia pasirinkite failą ar aplanką."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Amžinai ištrinti {path} ir visą jo turinį?"
 

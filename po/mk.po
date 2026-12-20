@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after бара број на секунди"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} не е број"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "непозната опција {option}"
 
@@ -88,42 +90,51 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Друга мрежна операција е во тек. Обидете се повторно по некое време."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} веќе е монтирано. Прво одключете го."
 
 msgid "That share is not connected."
 msgstr "Таа споделена директорија не е поврзана."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} е одключено."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} сè уште е монтирано бидејќи се користи."
 
 msgid "That share is no longer listed."
 msgstr "Таа споделена директорија веќе не е наведена."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} веќе беше поврзано."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} е монтирано, но таму ништо не одговара, затоа прво го очистете."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} бара лозинка што никогаш не е запаметена."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} бара автентикација на работната површина. Повторно се поврзете од "
 "Мрежата."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} сè уште е поврзан. Прво исклучи го."
 
 msgid "The share is still mounted."
 msgstr "Фолдерот за споделување сè уште е монтиран."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} веќе не се прикажува во списокот."
 
@@ -133,9 +144,11 @@ msgstr ""
 "Не може да се прочита фолдерот на серверот. Провери ја адресата, "
 "корисничкото име и лозинката и дозволите."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} е монтиран, но не одговара."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} не се монтираше."
 
@@ -148,6 +161,7 @@ msgstr "Потребна е лозинка."
 msgid "Unsupported authentication method."
 msgstr "Неподдржан метод на автентикација."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} е поврзан."
 
@@ -198,6 +212,7 @@ msgstr "Не е поврзано"
 msgid "Read-only"
 msgstr "Замо за читање"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} слободно од {total}"
 
@@ -248,6 +263,7 @@ msgstr "Замени со:"
 msgid "The one already there:"
 msgstr "Она што веќе е тука:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Примени ги на преостанатите {count} судири"
 
@@ -273,15 +289,18 @@ msgid ""
 msgstr ""
 "Замени ја датотеката во фолдерот само ако онаа што ја копираш е понова."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Папка со {items}"
 
 msgid "A folder"
 msgstr "Папка"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, изменето {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} со име „{name}“ веќе постои во {place}."
 
@@ -333,6 +352,7 @@ msgstr "Пат"
 msgid "path, optional"
 msgstr "пат, опционално"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: не може да започне монтирање"
 
@@ -370,6 +390,7 @@ msgstr "Создавањето е откажано."
 msgid "The selected items must share a folder"
 msgstr "Избраните ставки мора да бидат во иста папка"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} е потребен за создавање на оваа архива."
 
@@ -389,6 +410,7 @@ msgstr "Извади"
 msgid "Properties"
 msgstr "Својства"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Волумен"
 
@@ -403,6 +425,9 @@ msgstr "Нема читлив диск"
 
 msgid "Unformatted"
 msgstr "Неформатирано"
+
+msgid "Filesystem unknown"
+msgstr "Непознат датотечен систем"
 
 msgid "Locked"
 msgstr "Заклучено"
@@ -435,21 +460,45 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "Овој уред не може да се извади. Демонтирај ги неговите волуми поединечно."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: за распакување е потребна архивска датотека."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: нема папка за распакување."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Распакувањето на {label} е запрено."
+
+msgid "Copying"
+msgstr "Копирање"
+
+msgid "Moving"
+msgstr "Преместување"
 
 msgid "Moving to trash"
 msgstr "Преместување во кошот"
 
+msgid "Deleting"
+msgstr "Бришење"
+
+msgid "Extracting"
+msgstr "Отпакување"
+
+msgid "Compressing"
+msgstr "Компресирање"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "Враќање"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: нема што да се запише."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: не може да се стартува процес за запишување."
 
@@ -460,57 +509,78 @@ msgstr "Отвори со"
 msgid "No application is registered for this file."
 msgstr "Нема апликација регистрирана за овој фајл."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Отвори со {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Не може да се отвори со {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Папка без име"
 
+msgid "Copied"
+msgstr "Копирано"
+
+msgid "Moved"
+msgstr "Преместено"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: за лепење е потребна папка на диск."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: не е датотека на диск."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: не може да се копира папка во сама себе."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: веќе е во оваа папка."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: не може да се премести папка во сама себе."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: не може да се користи како име."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: веќе е ажурирано."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: не е залепено."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Лепењето на {items} во {place} е откажано."
 
 msgid "Operation cancelled"
 msgstr "Дејството е откажано"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Не може да се премести во Trash; предметот остана на место: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Не може да се стартува процес за оваа операција."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} е запрено"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} е преместено во Trash"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} е избришано"
 
@@ -529,9 +599,11 @@ msgstr "Недостасува одредишна папка"
 msgid "Missing temporary file"
 msgstr "Недостасува привремена датотека"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Преместената датотека е зачувана во {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: изворот и одредиштето се исти"
 
@@ -539,12 +611,15 @@ msgid "Could not safely back up the existing file"
 msgstr ""
 "Не можеше безбедно да се направи резервна копија на постоечката датотека"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "датотека со име {name} веќе постои."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: не е датотека на диск."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: не е папка на диск."
 
@@ -569,6 +644,7 @@ msgstr "Преименувај го обележувачот"
 msgid "A name is needed."
 msgstr "Потребно е име."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} предмети"
@@ -577,6 +653,7 @@ msgstr[1] "{count} предмети"
 msgid "Applications"
 msgstr "Апликации"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} бајти слободно"
 
@@ -682,6 +759,7 @@ msgstr "Нова папка (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Родителска фолдера"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Зачувај {count} датотека во тековната папка"
@@ -742,11 +820,23 @@ msgstr "Нема достапни ставки"
 msgid "No files here"
 msgstr "Тука нема датотеки"
 
+msgid "Star"
+msgstr "Додај во омилени"
+
+msgid "Unstar"
+msgstr "Отстрани од омилени"
+
 msgid "Bookmark This Folder"
 msgstr "Додај ја оваа папка во обележувачи"
 
 msgid "Remove Bookmark"
 msgstr "Отстрани обележувач"
+
+msgid "Cut"
+msgstr "Исечи"
+
+msgid "Paste"
+msgstr "Залепи"
 
 msgid "Extract to Folder"
 msgstr "Распакуј во папка"
@@ -817,6 +907,7 @@ msgstr "Затвори преглед"
 msgid "Select a file to preview"
 msgstr "Изберете датотека за преглед"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} избрана датотека · {size} во датотеки"
@@ -828,6 +919,10 @@ msgstr "Содржина"
 msgid "Reading…"
 msgstr "Читање…"
 
+msgid "(Reading…)"
+msgstr "(Читање…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -889,23 +984,28 @@ msgstr "Пребарување…"
 msgid "That search is too long to send."
 msgstr "Тоа пребарување е премногу долго за испраќање."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Индексирање на {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Индексирање на {what} — {done} од {total} готово"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Прикажани се {shown} од {total} совпаѓања"
 
 msgid "No matches"
 msgstr "Нема совпаѓања"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} предмети"
 msgstr[1] "{count} предмети"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Пребарувањето не е достапно: {reason}"
 
@@ -971,6 +1071,7 @@ msgstr "Брзина на пренос"
 msgid "Measuring speed…"
 msgstr "Брзина на мерење…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} од {from} во {to}"
 
@@ -997,31 +1098,39 @@ msgstr "Паузирано"
 msgid "Preparing…"
 msgstr "Подготовка…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Паузирано · {percent}% cзавршено"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cзавршено"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Паузирано · {written} напишано"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} досега"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "околу {count} секунди"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} предмети"
 msgstr[1] "{count} предмети"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "околу {count} час"
 msgstr[1] "околу {count} часа"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "околу {count} ден"
@@ -1040,6 +1149,7 @@ msgstr "Откажи сè"
 msgid "In progress"
 msgstr "Во тек"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Операции со датотеки ({count}) · {status}"
 
@@ -1049,30 +1159,38 @@ msgstr "Продолжи сите"
 msgid "Show transfer details"
 msgstr "Покажи детали за преносот"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Вратени се {rows} од Trash"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "Вратени се {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "Отстранети се {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Проверете во {folder} за невратени датотеки."
 
 msgid "Undoing stopped"
 msgstr "Откажувањето е запрено"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "замени {name}, старата содржина е изгубена."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "замени {name}, и не можеше да се зачува."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Не може да се врати {name} ({error}). Оригиналот е зачуван во {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "избран {count} од {shown} ставки"
@@ -1106,9 +1224,11 @@ msgstr "Главен мени"
 msgid "Could not start loading this collection."
 msgstr "Не можеше да се започне со полнењето на оваа збирка."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: не може да се стартува читач."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: промените овде нема да се појават додека папкава не се превчита."
@@ -1122,6 +1242,7 @@ msgstr "Нема неодамнешни датотеки"
 msgid "Nothing starred yet"
 msgstr "Сè уште ништо не е означено со ѕвезда"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} недостапно"
 
@@ -1131,6 +1252,7 @@ msgstr "Влез во режим на администратор"
 msgid "Restore this item from Trash before opening it."
 msgstr "Врати го овој елемент од кошчето пред да го отвориш."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Не може да се отвори {name}: {error}"
 
@@ -1202,6 +1324,7 @@ msgstr "Прикажи"
 msgid "Sort By"
 msgstr "Сортирај по"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Не може да се отвори мрежна врска: {error}"
 
@@ -1232,9 +1355,11 @@ msgstr "Не можеше да се создаде врска."
 msgid "Restoring from Trash"
 msgstr "Се обновува од Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Забелешката е отстранета за {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Забележано како забелешка {name}"
 
@@ -1244,6 +1369,7 @@ msgstr "Обележувачот е преименуван"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Тој обележувач повеќе не е во страничната лента"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Постојано да се избришат {count} ставки?"
@@ -1255,6 +1381,7 @@ msgstr "Овие елементи не можат да се обноват од 
 msgid "Delete Permanently"
 msgstr "Трајно избриши"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Не може да се копираат датотеките: {error}"
 
@@ -1321,6 +1448,7 @@ msgstr "Врската на администраторот е затворена
 msgid "Select a file or folder first."
 msgstr "Прво избери датотека или фолдер."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Да се избрише трајно {path} и сите негови содржини?"
 

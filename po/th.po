@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after ต้องการจำนวนวินาที"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} ไม่ใช่ตัวเลข"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "ไม่รู้จักตัวเลือก {option}"
 
@@ -81,39 +83,48 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "มีการดำเนินการเครือข่ายอื่นอยู่ โปรดลองอีกครั้งในไม่ช้า"
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} ถูกเมานต์อยู่แล้ว โปรดถอนการเชื่อมต่อก่อน"
 
 msgid "That share is not connected."
 msgstr "แชร์นั้นยังไม่ได้เชื่อมต่อ"
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} ถูกถอนการเชื่อมต่อ"
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} ยังคงถูกเมานต์อยู่เนื่องจากกำลังถูกใช้งานอยู่"
 
 msgid "That share is no longer listed."
 msgstr "แชร์นั้นไม่ปรากฏในรายการอีกต่อไป"
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} เคยเชื่อมต่ออยู่แล้ว"
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} ถูกเมานต์อยู่ แต่ไม่มีอะไรตอบกลับที่นั่น ดังนั้นโปรดทำความสะอาดก่อน"
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} ต้องการรหัสผ่านที่ไม่เคยถูกจดจำไว้"
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} ต้องการการยืนยันตัวตนเดสก์ท็อป โปรดเชื่อมต่อใหม่จากเครือข่าย"
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} ยังเชื่อมต่ออยู่ ให้ถอนการเชื่อมต่อก่อน"
 
 msgid "The share is still mounted."
 msgstr "แชร์ยังเมานต์อยู่"
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} ไม่ปรากฏในรายการอีกต่อไป"
 
@@ -121,9 +132,11 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "อ่านโฟลเดอร์เซิร์ฟเวอร์ไม่ได้ ตรวจสอบที่อยู่ การเข้าสู่ระบบ และสิทธิ์"
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} เมานต์อยู่แต่ไม่ตอบสนอง"
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} ไม่ได้เมานต์"
 
@@ -136,6 +149,7 @@ msgstr "จำเป็นต้องใช้รหัสผ่าน"
 msgid "Unsupported authentication method."
 msgstr "วิธีการยืนยันตัวตนไม่รองรับ"
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} เชื่อมต่ออยู่"
 
@@ -186,6 +200,7 @@ msgstr "ยังไม่ได้เชื่อมต่อ"
 msgid "Read-only"
 msgstr "อ่านอย่างเดียว"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "ว่าง {free} จาก {total}"
 
@@ -237,6 +252,7 @@ msgstr "แทนที่ด้วย:"
 msgid "The one already there:"
 msgstr "สิ่งที่อยู่แล้วที่นั่น:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "ใช้กับรายการที่ขัดแย้งที่เหลืออีก {count} รายการ"
 
@@ -260,6 +276,7 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "แทนที่ไฟล์ในโฟลเดอร์ก็ต่อเมื่อไฟล์ที่คุณกำลังคัดลอกมีเวอร์ชันใหม่กว่าเท่านั้น"
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "โฟลเดอร์ที่มี {items}"
 
@@ -267,9 +284,11 @@ msgstr "โฟลเดอร์ที่มี {items}"
 msgid "A folder"
 msgstr "โฟลเดอร์หนึ่งรายการ"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what} แก้ไขเมื่อ {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} ชื่อ “{name}” อยู่ใน {place} แล้ว"
 
@@ -321,6 +340,7 @@ msgstr "พาธ"
 msgid "path, optional"
 msgstr "พาธ, ไม่บังคับ"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: เริ่มเมานต์ไม่ได้"
 
@@ -359,6 +379,7 @@ msgstr "ยกเลิกการสร้างแล้ว."
 msgid "The selected items must share a folder"
 msgstr "รายการที่เลือกต้องอยู่ในโฟลเดอร์เดียวกัน"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "ต้องใช้ {tool} เพื่อสร้างไฟล์เก็บถาวรนี้"
 
@@ -378,6 +399,7 @@ msgstr "เ_อาสื่อออก"
 msgid "Properties"
 msgstr "คุณสมบัติ"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} ระดับเสียง"
 
@@ -392,6 +414,9 @@ msgstr "ไม่มีดิสก์ที่อ่านได้"
 
 msgid "Unformatted"
 msgstr "ยังไม่ฟอร์แมต"
+
+msgid "Filesystem unknown"
+msgstr "ไม่ทราบระบบไฟล์"
 
 msgid "Locked"
 msgstr "ถูกล็อก"
@@ -421,21 +446,44 @@ msgstr "ไดรฟ์นี้แบ่งปันพลังงานกั
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "ไม่สามารถดึงไดรฟ์นี้ออกได้ ให้ถอดเมานต์โวลุ่มของไดรฟ์นี้แยกกัน"
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: ต้องใช้ไฟล์เก็บถาวรเพื่อแตกไฟล์"
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: ไม่มีโฟลเดอร์สำหรับแตกไฟล์"
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "หยุดแตกไฟล์ {label} แล้ว"
+
+msgid "Copying"
+msgstr "กำลังคัดลอก"
+
+msgid "Moving"
+msgstr "กำลังย้าย"
 
 msgid "Moving to trash"
 msgstr "กำลังย้ายไปถังขยะ"
 
+msgid "Deleting"
+msgstr "กำลังลบ"
+
+msgid "Extracting"
+msgstr "กำลังแตกไฟล์"
+
+msgid "Compressing"
+msgstr "กำลังบีบอัด"
+
+msgid "Undoing"
+msgstr "กำลังเรียกคืน"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: ไม่มีอะไรให้เขียนออก"
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: เริ่มกระบวนการเขียนไม่ได้"
 
@@ -446,57 +494,78 @@ msgstr "เปิดด้วย"
 msgid "No application is registered for this file."
 msgstr "ไม่มีแอปพลิเคชันที่ลงทะเบียนสำหรับไฟล์นี้"
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "เปิดด้วย {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "เปิดด้วย {name} ไม่ได้: {error}"
 
 msgid "Untitled folder"
 msgstr "โฟลเดอร์ไม่มีชื่อ"
 
+msgid "Copied"
+msgstr "คัดลอกแล้ว"
+
+msgid "Moved"
+msgstr "ย้ายแล้ว"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: การวางต้องใช้โฟลเดอร์บนดิสก์"
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ไม่ใช่ไฟล์บนดิสก์"
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: คัดลอกโฟลเดอร์เข้าไปในตัวเองไม่ได้"
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: อยู่ในโฟลเดอร์นี้แล้ว"
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ย้ายโฟลเดอร์เข้าไปในตัวเองไม่ได้"
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "ใช้ {name} เป็นชื่อไม่ได้"
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: เป็นข้อมูลล่าสุดแล้ว"
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "ไม่ได้วาง {name}"
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "ยกเลิกการวาง {items} ลงใน {place} แล้ว"
 
 msgid "Operation cancelled"
 msgstr "ยกเลิกการดำเนินการแล้ว"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "ย้ายไป Trash ไม่ได้ โดยปล่อยรายการไว้ที่เดิม: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "เริ่มโปรแกรมทำงานสำหรับปฏิบัติการนี้ไม่ได้"
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "หยุด{verb}แล้ว"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "ย้ายไปถังขยะแล้ว {rows} รายการ"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "ลบแล้ว {rows} รายการ"
 
@@ -515,21 +584,26 @@ msgstr "ไม่มีโฟลเดอร์ปลายทาง"
 msgid "Missing temporary file"
 msgstr "ไม่มีไฟล์ชั่วคราว"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error} บันทึกไฟล์ที่ย้ายไว้ใน {place} แล้ว"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: ต้นทางและปลายทางเป็นที่เดียวกัน"
 
 msgid "Could not safely back up the existing file"
 msgstr "ไม่สามารถสำรองไฟล์ที่มีอยู่ได้อย่างปลอดภัย"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "มีไฟล์ชื่อ {name} อยู่แล้ว"
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ไม่ใช่ไฟล์บนดิสก์"
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ไม่ใช่โฟลเดอร์บนดิสก์"
 
@@ -555,6 +629,7 @@ msgstr "เปลี่ยนชื่อที่คั่นหน้า"
 msgid "A name is needed."
 msgstr "ต้องมีชื่อ"
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} รายการ"
@@ -562,6 +637,7 @@ msgstr[0] "{count} รายการ"
 msgid "Applications"
 msgstr "แอปพลิเคชัน"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "ว่าง {free} ไบต์"
 
@@ -667,6 +743,7 @@ msgstr "โฟลเดอร์ใหม่ (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "โฟลเดอร์แม่"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "บันทึก {count} ไฟล์ในโฟลเดอร์ปัจจุบัน"
@@ -727,11 +804,23 @@ msgstr "ไม่มีรายการที่พร้อมใช้งา
 msgid "No files here"
 msgstr "ไม่มีไฟล์ที่นี่"
 
+msgid "Star"
+msgstr "ติดดาว"
+
+msgid "Unstar"
+msgstr "ถอดดาวออก"
+
 msgid "Bookmark This Folder"
 msgstr "บุ๊กมาร์กโฟลเดอร์นี้"
 
 msgid "Remove Bookmark"
 msgstr "ลบที่คั่นหน้า"
+
+msgid "Cut"
+msgstr "ตัด"
+
+msgid "Paste"
+msgstr "วาง"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -802,6 +891,7 @@ msgstr "ปิดตัวอย่าง"
 msgid "Select a file to preview"
 msgstr "เลือกไฟล์เพื่อดูตัวอย่าง"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "เลือก {count} ไฟล์ · {size} ในไฟล์"
@@ -813,6 +903,10 @@ msgstr "เนื้อหา"
 msgid "Reading…"
 msgstr "การอ่าน…"
 
+msgid "(Reading…)"
+msgstr "(การอ่าน…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -876,22 +970,27 @@ msgstr "กำลังค้นหา…"
 msgid "That search is too long to send."
 msgstr "การค้นหานั้นยาวเกินไปสำหรับการส่ง"
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "กำลังทำดัชนี {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "กำลังทำดัชนี {what} — เสร็จแล้ว {done} จาก {total}"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "แสดง {shown} จาก {total} รายการที่ตรงกัน"
 
 msgid "No matches"
 msgstr "ไม่พบผลลัพธ์ที่ตรงกัน"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} รายการ"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "ไม่สามารถค้นหาได้: {reason}"
 
@@ -957,6 +1056,7 @@ msgstr "ความเร็วในการถ่ายโอน"
 msgid "Measuring speed…"
 msgstr "กำลังวัดความเร็ว…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} จาก {from} ไปยัง {to}"
 
@@ -983,29 +1083,37 @@ msgstr "หยุดพัก"
 msgid "Preparing…"
 msgstr "กำลังเตรียม…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "หยุดชั่วคราว · {percent}% cเสร็จสมบูรณ์"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cเสร็จสมบูรณ์"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "หยุดชั่วคราว · {written} เขียนแล้ว"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} จนถึงตอนนี้"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "ประมาณ {count} วินาที"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} รายการ"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "ประมาณ {count} ชั่วโมง"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "ประมาณ {count} วัน"
@@ -1023,6 +1131,7 @@ msgstr "ยกเลิกทั้งหมด"
 msgid "In progress"
 msgstr "กำลังดำเนินการ"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "การดำเนินการกับไฟล์ ({count}) · {status}"
 
@@ -1033,30 +1142,38 @@ msgstr "ดำเนินการต่อทั้งหมด"
 msgid "Show transfer details"
 msgstr "แสดงรายละเอียดการโอน"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "ย้าย {rows} รายการกลับจากถังขยะแล้ว"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "ย้าย {rows} รายการกลับแล้ว"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "นำ {rows} รายการออกแล้ว"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " ตรวจดูไฟล์ที่ยังไม่ได้กู้คืนใน {folder}"
 
 msgid "Undoing stopped"
 msgstr "การยกเลิกหยุดแล้ว"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "แทนที่ {name} ซึ่งเนื้อหาเดิมสูญหายแล้ว"
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "แทนที่ {name} และไม่สามารถเก็บไว้ได้"
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "กู้คืน {name} ไม่ได้ ({error}) บันทึกต้นฉบับไว้ที่ {place} แล้ว"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "เลือก {count} จาก {shown} รายการ"
@@ -1090,9 +1207,11 @@ msgstr "เมนูหลัก"
 msgid "Could not start loading this collection."
 msgstr "ไม่สามารถเริ่มโหลดคอลเลกชันนี้ได้"
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: เริ่มตัวอ่านไม่ได้"
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: การเปลี่ยนแปลงที่นี่จะไม่แสดงจนกว่าจะโหลดโฟลเดอร์นี้ใหม่"
 
@@ -1105,6 +1224,7 @@ msgstr "ไม่มีไฟล์ล่าสุด"
 msgid "Nothing starred yet"
 msgstr "ยังไม่มีรายการใดถูกทำเครื่องหมายดาว"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} ใช้งานไม่ได้"
 
@@ -1114,6 +1234,7 @@ msgstr "เข้าสู่โหมดผู้ดูแลระบบ"
 msgid "Restore this item from Trash before opening it."
 msgstr "คืนรายการนี้จากถังขยะก่อนเปิด"
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "เปิด {name} ไม่ได้: {error}"
 
@@ -1183,6 +1304,7 @@ msgstr "ดู"
 msgid "Sort By"
 msgstr "เรียงตาม"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "เปิดการเชื่อมต่อเครือข่ายไม่ได้: {error}"
 
@@ -1210,9 +1332,11 @@ msgstr "ไม่สามารถสร้างลิงก์ได้"
 msgid "Restoring from Trash"
 msgstr "กำลังคืนค่าจาก Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "บุ๊กมาร์กถูกลบสำหรับ {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "บุ๊กมาร์ก {name}"
 
@@ -1222,6 +1346,7 @@ msgstr "เปลี่ยนชื่อที่คั่นหน้าแล
 msgid "That bookmark is no longer in the sidebar"
 msgstr "บุ๊กมาร์กนั้นไม่อยู่ในแถบด้านข้างแล้ว"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "ลบ {count} รายการอย่างถาวรหรือไม่?"
@@ -1232,6 +1357,7 @@ msgstr "รายการเหล่านี้ไม่สามารถก
 msgid "Delete Permanently"
 msgstr "ลบอย่างถาวร"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "คัดลอกไฟล์ไม่ได้: {error}"
 
@@ -1298,6 +1424,7 @@ msgstr "การเชื่อมต่อของผู้ดูแลระ
 msgid "Select a file or folder first."
 msgstr "เลือกไฟล์หรือโฟลเดอร์ก่อน"
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "ลบ {path} และเนื้อหาทั้งหมดอย่างถาวรหรือไม่?"
 

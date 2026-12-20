@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after အတွက် စက္ကန့်အရေအတွက် လိုအပ်သည်"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} သည် ကိန်းဂဏန်းမဟုတ်ပါ"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "မသိရှိရသော ရွေးချယ်မှု {option}"
 
@@ -83,40 +85,49 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "အခြားကွန်ရက်လုပ်ဆောင်ချက်တစ်ခု လုပ်ဆောင်နေပါသည်။ မကြာမီ ထပ်မံကြိုးစားပါ။"
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} ကို တပ်ဆင်ထားပြီးဖြစ်ပါသည်။ ဦးစွာ ၎င်းကို ချိတ်ဆက်မှုဖြုတ်ပါ။"
 
 msgid "That share is not connected."
 msgstr "ထိုမျှဝေမှုသည် ချိတ်ဆက်မထားပါ။"
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} သည် ချိတ်ဆက်မှု ပြတ်တောက်နေသည်။"
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} သည် အသုံးပြုနေဆဲဖြစ်သောကြောင့် မောင့်ထားဆဲဖြစ်သည်။"
 
 msgid "That share is no longer listed."
 msgstr "ထို share ကို စာရင်းတွင် မပြထားတော့ပါ။"
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} သည် ယခင်ကတည်းက ချိတ်ဆက်ပြီးဖြစ်သည်။"
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} ကို တပ်ဆင်ထားပေမယ့် အဲဒီမှာ ဘာမှ တုံ့ပြန်မှုမရှိဘူး၊ ဒါကြောင့် အရင်ဆုံး သန့်ရှင်းရေးလုပ်လိုက်ပါ။"
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} သည် တစ်ခါမျှ မမှတ်မိဖူးသော စကားဝှက်တစ်ခု လိုအပ်သည်။"
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} သည် ဒက်စ်တော့ အတည်ပြုခြင်း လိုအပ်သည်။ Network မှ ပြန်လည်ချိတ်ဆက်ပါ။"
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} သည် ချိတ်ဆက်ထားဆဲဖြစ်သည်။ ၎င်းကို ဦးစွာ ချိတ်ဆက်မှုဖြတ်ပါ။"
 
 msgid "The share is still mounted."
 msgstr "share သည် mount လုပ်ထားဆဲဖြစ်သည်။"
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} ကို စာရင်းတွင် မပြထားတော့ပါ။"
 
@@ -124,9 +135,11 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "server folder ကို ဖတ်၍မရပါ။ address၊ login နှင့် permissions တို့ကို စစ်ဆေးပါ။"
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} သည် mount လုပ်ထားသော်လည်း တုံ့ပြန်မှုမရှိပါ။"
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} သည် mount မဖြစ်ခဲ့ပါ။"
 
@@ -139,6 +152,7 @@ msgstr "password တစ်ခု လိုအပ်"
 msgid "Unsupported authentication method."
 msgstr "ပံ့ပ"
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} သည် ချိတ်ဆက်ထားသည်။"
 
@@ -188,6 +202,7 @@ msgstr "ချိတ်ဆက်ထားခြင်း မရှိပါ"
 msgid "Read-only"
 msgstr "ဖတ်၍သာရ"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total} ၌ {free} နေရာလွတ်ရှိသည်"
 
@@ -239,6 +254,7 @@ msgstr "ယခုဖြင့် အစားထိုးမည်:"
 msgid "The one already there:"
 msgstr "အရင်က ရှိပြီးသား:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "នៅសល់ការត្រួតគ្នា {count} ခုပေါ်တွင် အသုံးပြုမည်"
 
@@ -262,6 +278,7 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "သင်ကူးယူနေသည့် ဖိုင်က ပိုမိုနောက်ကျနေမှသာ ဖိုလ်ဒါအတွင်းရှိ ဖိုင်ကို အစားထိုးပါ။"
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "{items} ပါသော ဖိုင်တွဲ"
 
@@ -269,9 +286,11 @@ msgstr "{items} ပါသော ဖိုင်တွဲ"
 msgid "A folder"
 msgstr "ဖိုင်တွဲတစ်ခု"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, {when} တွင် ပြင်ဆင်ထားသည်"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{place} တွင် “{name}” ဟုအမည်ရသော {kind} ရှိပြီးဖြစ်သည်။"
 
@@ -322,6 +341,7 @@ msgstr "လမ်းကြောင်း"
 msgid "path, optional"
 msgstr "လမ်းကြောင်း၊ လိုအပ်ပါက"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: mount စတင်၍မရပါ"
 
@@ -360,6 +380,7 @@ msgstr "ဖန်တီးမှုကို ပယ်ဖျက်ပြီး�
 msgid "The selected items must share a folder"
 msgstr "ရွေးထားသော အရာများသည် ဖိုင်တွဲတစ်ခုတည်းတွင် ရှိရပါမည်"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "ဤ archive ကို ဖန်တီးရန် {tool} လိုအပ်သည်။"
 
@@ -379,6 +400,7 @@ msgstr "စွန့်ထုတ်"
 msgid "Properties"
 msgstr "အချက်အလက်များ"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} ထုထည်"
 
@@ -393,6 +415,9 @@ msgstr "ဖတ်၍ရသော ဒစ်မရှိပါ"
 
 msgid "Unformatted"
 msgstr "ဖော်မက် မသွင်းရသေး"
+
+msgid "Filesystem unknown"
+msgstr "ဖိုင်စနစ်ကို မသိပါ"
 
 msgid "Locked"
 msgstr "သော့ခတ်ထားသည်"
@@ -424,21 +449,45 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "ဤဒရိုက်ကို ထုတ"
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: ထုတ်ယူရန် archive ဖိုင် လိုအပ်သည်။"
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: ထုတ်ယူရန် ဖိုင်တွဲမရှိပါ။"
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} ထုတ်ယူခြင်းကို ရပ်တန့်ပြီး။"
+
+msgid "Copying"
+msgstr "ကူးယူနေသည်"
+
+msgid "Moving"
+msgstr "ရွှေ့နေသည်"
 
 msgid "Moving to trash"
 msgstr "အမှိုက်ပုံးသို့ ရွှေ့နေသည်"
 
+msgid "Deleting"
+msgstr "ဖျက်နေသည်"
+
+msgid "Extracting"
+msgstr "ဖြည်ထုတ်နေသည်"
+
+msgid "Compressing"
+msgstr "ဖိသိပ်နေသည်"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "ပြန်လုပ်နေသည်"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: ရေးသားရန် မရှိပါ။"
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: ရေးသားရန် worker စတင်၍မရပါ။"
 
@@ -448,57 +497,78 @@ msgstr "ဖွင့်ရန်"
 msgid "No application is registered for this file."
 msgstr "ဤဖိုင်အတွက် မှတ်ပုံတင်ထားသော အပလီကေးရှင်း မရှိပါ။"
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "{name} ဖြင့် ဖွင့်ရန်"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "{name} ဖြင့် ဖွင့်၍မရပါ: {error}"
 
 msgid "Untitled folder"
 msgstr "အခေါင်းမဲ့ ဖိုင်တွဲ"
 
+msgid "Copied"
+msgstr "ကူးယူပြီး"
+
+msgid "Moved"
+msgstr "ရွှေ့ပြီး"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: ကူးထည့်ရန် ဒစ်ပေါ်ရှိ ဖိုင်တွဲ လိုအပ်သည်။"
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ဒစ်ပေါ်ရှိ ဖိုင်မဟုတ်ပါ။"
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ဖိုင်တွဲကို ၎င်း၏အတွင်းသို့ ကူး၍မရပါ။"
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: ဤဖိုင်တွဲထဲမှာပင် ရှိပြီးဖြစ်သည်။"
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ဖိုင်တွဲကို ၎င်း၏အတွင်းသို့ ရွှေ့၍မရပါ။"
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: အမည်အဖြစ် အသုံးပြု၍မရပါ။"
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: အသစ်အဖြစ် ရှိပြီးဖြစ်သည်။"
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: ကူးထည့်ခြင်းမပြုပါ။"
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} ကို {place} သို့ ကူးထည့်ခြင်းကို ပယ်ဖျက်ပြီး။"
 
 msgid "Operation cancelled"
 msgstr "လုပ်ဆောင်ချက် ပယ်ဖျက်ပြီး"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trash သို့ ရွှေ့၍မရပါ; ပစ္စည်းကို နေရာတွင်ပင် ထားရှိသည်: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "ဤလုပ်ဆောင်ချက်အတွက် ဝန်ဆောင်လုပ်ငန်းကို မစတင်နိုင်ပါ။"
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} ရပ်တန့်သွားသည်"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} ကို Trash သို့ ရွှေ့ပြီး"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} ကို ဖျက်ပြီး"
 
@@ -517,21 +587,26 @@ msgstr "ဦးတည်ရာ ဖိုင်တွဲ မရှိပါ"
 msgid "Missing temporary file"
 msgstr "ယာယီဖိုင် မရှိပါ"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}။ ရွှေ့ထားသော ဖိုင်ကို {place} တွင် သိမ်းဆည်းပြီး"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: မူလနေရာနှင့် ပစ်မှတ်တူညီနေသည်"
 
 msgid "Could not safely back up the existing file"
 msgstr "ရှိပြီးသား ဖိုင်ကို လုံခြုံစွာ အရန်သိမ်း၍ မရပါ"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} ဟုအမည်ရသော ဖိုင် ရှိပြီးဖြစ်သည်။"
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ဒစ်ပေါ်ရှိ ဖိုင်မဟုတ်ပါ။"
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ဒစ်ပေါ်ရှိ ဖိုင်တွဲမဟုတ်ပါ။"
 
@@ -557,6 +632,7 @@ msgstr "စာမှတ်ကို အမည်ပြောင်းရန်"
 msgid "A name is needed."
 msgstr "အမည်တစ်ခု လိုအပ်သည်။"
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} ပစ္စည်းများ"
@@ -564,6 +640,7 @@ msgstr[0] "{count} ပစ္စည်းများ"
 msgid "Applications"
 msgstr "အက်ပ်များ"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} ဘိုက် နေရာလွတ်ရှိသည်"
 
@@ -668,6 +745,7 @@ msgstr "ဖိုင်တွဲအသစ် (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "မိဘဖိုလ်ဒါ"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "ဖိုင် {count} ခုကို လက်ရှိဖိုင်တွဲထဲတွင် သိမ်းရန်"
@@ -729,11 +807,23 @@ msgstr "အသုံးပြုနိုင်သော အရာများ�
 msgid "No files here"
 msgstr "ဤနေရာတွင် ဖိုင်မရှိပါ"
 
+msgid "Star"
+msgstr "ကြယ်မှတ်ထားရန်"
+
+msgid "Unstar"
+msgstr "ကြယ်မှတ်ထားမှုကို ဖယ်ရှားရန်"
+
 msgid "Bookmark This Folder"
 msgstr "ဤဖိုင်တွဲကို စာမှတ်ထဲ ထည့်ရန်"
 
 msgid "Remove Bookmark"
 msgstr "ဘုတ်မတ်ကို ဖယ်ရှားမည်"
+
+msgid "Cut"
+msgstr "ဖြတ်ရန်"
+
+msgid "Paste"
+msgstr "ကူးထည့်ရန်"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -805,6 +895,7 @@ msgstr "ပုံရိပ်ကြည့်ရှုမှု ပိတ်ပ�
 msgid "Select a file to preview"
 msgstr "ပုံရိပ်ကြည့်ရှုရန် ဖိုင်တစ်ခု ရွေးပါ"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "ဖိုင် {count} ခု ရွေးထားသည် · ဖိုင်များတွင် {size}"
@@ -815,6 +906,10 @@ msgstr "မာတိကာ"
 msgid "Reading…"
 msgstr "ဖတ်နေသည်…"
 
+msgid "(Reading…)"
+msgstr "(ဖတ်နေသည်…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -878,22 +973,27 @@ msgstr "ရှာနေသည်…"
 msgid "That search is too long to send."
 msgstr "ထိုရှာဖွေမှုသည် ပို့ရန် အလွန်ရှည်လွန်းပါသည်။"
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} ကို index တင်နေသည် — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} ကို index တင်နေသည် — {total} ခုအနက် {done} ခု ပြီးစီး"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "{total} ခုအနက် {shown} ခုကို ပြသနေသည်"
 
 msgid "No matches"
 msgstr "ကိုက်ညီမှု မတွေ့ပါ"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} ပစ္စည်းများ"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "ရှာဖွေမှု မရရှိနိုင်ပါ: {reason}"
 
@@ -959,6 +1059,7 @@ msgstr "လွှဲပြောင်းနှုန်း"
 msgid "Measuring speed…"
 msgstr "တိုင်းတာနှုန်း…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} ကို {from} မှ {to} သို့"
 
@@ -985,29 +1086,37 @@ msgstr "ခေတ္တရပ်နားတယ်"
 msgid "Preparing…"
 msgstr "ပြင်ဆင်နေသည်…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "ရပ်ဆိုင်းထားသည် · {percent}% cပြီးစီးရန်"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cပြီးစီးပြီ"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "ရပ်ဆိုင်းထားသည် · {written} ရေးသားပြီးပြီ"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} ယခုအချိန်အထ"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "ခန့်မှန်း {count} စက္ကန့်"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} ပစ္စည်းများ"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "ခန့်မှန်း {count} နာရီ"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "ခန့်မှန်း {count} ရက်"
@@ -1025,6 +1134,7 @@ msgstr "အားလုံးကို ပယ်ဖျက်ရန်"
 msgid "In progress"
 msgstr "လုပ်ဆောင်နေသည်"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "ဖိုင်လုပ်ဆောင်ချက်များ ({count}) · {status}"
 
@@ -1035,30 +1145,38 @@ msgstr "အားလုံး ပြန်လည်စတင်"
 msgid "Show transfer details"
 msgstr "လွှဲပြောင်းမှုအသေးစိတ်ကို ပြပါ"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Trash မှ {rows} ကို ပြန်ရွှေ့ပြီး"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} ကို ပြန်ရွှေ့ပြီး"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} ကို ဖယ်ရှားပြီး"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " ပြန်မရရှိသော ဖိုင်များအတွက် {folder} ကို စစ်ဆေးပါ။"
 
 msgid "Undoing stopped"
 msgstr "ပြန်ရုပ်သိမ်းခြင်းကို ရပ်တန့်ထားပါသည်"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} ကို အစားထိုးပြီး၊ ယခင်ပါဝင်မှုများ ပျောက်သွားပြီ။"
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} ကို အစားထိုးပြီး၊ ၎င်းကို မထိန်းသိမ်းနိုင်ပါ။"
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "{name} ကို ပြန်လည်ရယူ၍မရပါ ({error})။ မူရင်းကို {place} တွင် သိမ်းဆည်းထားသည်"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} ခု ရွေးထားပြီး"
@@ -1091,9 +1209,11 @@ msgstr "ပင်မမီနူး"
 msgid "Could not start loading this collection."
 msgstr "ဤစုစည်းမှုကို ဖွင့်တင်ရန် မစတင်နိုင်ခဲ့ပါ။"
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: reader စတင်၍မရပါ။"
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: ဤဖိုင်တွဲကို ပြန်လည်တင်သည်အထိ ဤနေရာရှိ ပြောင်းလဲမှုများ မပြသပါ။"
 
@@ -1106,6 +1226,7 @@ msgstr "မကြာသေးမီက ဖိုင်များ မရှိ�
 msgid "Nothing starred yet"
 msgstr "မည်သည့်အရာကိုမျှ ကြယ်အမှတ်အသား မပြုရသေး"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} မရနိုင်ပါ"
 
@@ -1115,6 +1236,7 @@ msgstr "အက်ဒမင်နီတရေတာ မုဒ်သို့ ဝ�
 msgid "Restore this item from Trash before opening it."
 msgstr "၎င်းကို မဖွင့်မီ ဤအရာကို အမှိုက်ပုံးမှ ပြန်လည်ရယူပါ။"
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} ကို ဖွင့်၍မရပါ: {error}"
 
@@ -1185,6 +1307,7 @@ msgstr "ကြည့်ရှုရန်"
 msgid "Sort By"
 msgstr "အလိုက်စီရန်"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "ကွန်ရက်ချိတ်ဆက်မှု ဖွင့်၍မရပါ: {error}"
 
@@ -1212,9 +1335,11 @@ msgstr "လင့်ခ် မဖန်တီးနိုင်ခဲ့ပါ�
 msgid "Restoring from Trash"
 msgstr "Trash မှ ပြန်လည်ရယူနေသည်"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "{name} အတွက် ဘွတ်မာ့ခ်ကို"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "စာအုပ်မှတ်သားထားသည် {name}"
 
@@ -1224,6 +1349,7 @@ msgstr "ဘုတ်မတ် အမည်ပြောင်းပြီး"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "ထိုစာမှတ်သည် ဘေးဘားထဲတွင် တော့မရှိပါ"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "{count} ပစ္စည်းများကို အပြီးအပိုင် ဖျက်ပါမည်လား?"
@@ -1234,6 +1360,7 @@ msgstr "ဤအရာများကို အမှိုက်ပုံးမ�
 msgid "Delete Permanently"
 msgstr "အပြီးတိုင်ဖျက်ရန်"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "ဖိုင်များ ကူး၍မရပါ: {error}"
 
@@ -1300,6 +1427,7 @@ msgstr "အက်ဒမင်နီထရေတာ ချိတ်ဆက်မ�
 msgid "Select a file or folder first."
 msgstr "ပထမဦးစွာ ဖိုင် သို့မဟုတ် ဖိုလ်ဒါတစ်ခုကို ရွေးချယ်ပါ။"
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} နှင့် ၎င်း၏ အကြောင်းအရာအားလုံးကို အပြီးအပိုင် ဖျက်ပါမည်လား။"
 

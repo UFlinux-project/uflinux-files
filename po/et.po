@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after eeldab sekundite arvu"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} ei ole arv"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "tundmatu valik {option}"
 
@@ -86,40 +88,49 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Mõni teine võrgutoiming on pooleli. Proovi varsti uuesti."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} on juba monteeritud. Eemalda see esmalt ühendusest."
 
 msgid "That share is not connected."
 msgstr "See jagatud ressurss pole ühendatud."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} on ühendusest lahutatud."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} on endiselt monteeritud, sest seda kasutatakse."
 
 msgid "That share is no longer listed."
 msgstr "Seda jagatud ressurssi ei ole enam loetletud."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} oli juba ühendatud."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} on monteeritud, kuid seal ei vasta keegi, seega puhasta see esmalt."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} vajab parooli, mida pole kunagi meeles peetud."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} vajab töölaua autentimist. Ühenda uuesti võrgu kaudu."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} on endiselt ühendatud. Eralda see kõigepealt."
 
 msgid "The share is still mounted."
 msgstr "Jagatud kaust on endiselt monteeritud."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} ei ole enam loetletud."
 
@@ -128,9 +139,11 @@ msgid ""
 msgstr ""
 "Serveri kausta ei saa lugeda. Kontrolli aadressi, sisselogimist ja õigusi."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} on monteeritud, kuid ei reageeri."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} ei monteerunud."
 
@@ -143,6 +156,7 @@ msgstr "Parool on nõutav."
 msgid "Unsupported authentication method."
 msgstr "Mitte toetatud autentimismeetod."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} on ühendatud."
 
@@ -192,6 +206,7 @@ msgstr "Pole ühendatud"
 msgid "Read-only"
 msgstr "Ainult lugemine"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} vabu kogumahust {total}"
 
@@ -241,6 +256,7 @@ msgstr "Asenda sellega:"
 msgid "The one already there:"
 msgstr "See, mis juba seal on:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Rakenda ülejäänud {count} konfliktile"
 
@@ -264,15 +280,18 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Asenda kaustas olev fail ainult siis, kui kopeeritav fail on uuem."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Kaust, milles on {items}"
 
 msgid "A folder"
 msgstr "Kaust"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, muudetud {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Kohas {place} on juba olemas {kind} nimega “{name}”."
 
@@ -325,6 +344,7 @@ msgstr "Tee"
 msgid "path, optional"
 msgstr "tee, valikuline"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: monteerimist ei saa alustada"
 
@@ -361,6 +381,7 @@ msgstr "Loomine tühistatud."
 msgid "The selected items must share a folder"
 msgstr "Valitud üksised peavad asuma samas kaustas"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Selle arhiivi loomiseks on vaja {tool}."
 
@@ -380,6 +401,7 @@ msgstr "Väljasta"
 msgid "Properties"
 msgstr "Omadused"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Ketas"
 
@@ -394,6 +416,9 @@ msgstr "Loetav ketas puudub"
 
 msgid "Unformatted"
 msgstr "Vormindamata"
+
+msgid "Filesystem unknown"
+msgstr "Tundmatu failisüsteem"
 
 msgid "Locked"
 msgstr "Lukustatud"
@@ -426,21 +451,45 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "Seda ketta ei saa välja tõmmata. Mahamonteeri selle ketta ketad eraldi."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: lahtipakkimiseks on vaja arhiivifaili."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: pole kausta, kuhu lahti pakkida."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Arhiivi {label} lahtipakkimine katkestati."
+
+msgid "Copying"
+msgstr "Kopeerimine"
+
+msgid "Moving"
+msgstr "Liigutamine"
 
 msgid "Moving to trash"
 msgstr "Liigutamine prügikasti"
 
+msgid "Deleting"
+msgstr "Kustutamine"
+
+msgid "Extracting"
+msgstr "Lahtipakkimine"
+
+msgid "Compressing"
+msgstr "Tihendamine"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "Tagasi võtmine"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: pole midagi kirjutada."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: selle kirjutamiseks ei saa taustatööd alustada."
 
@@ -451,57 +500,78 @@ msgstr "Avamine rakendusega"
 msgid "No application is registered for this file."
 msgstr "Selle faili jaoks pole rakendust registreeritud."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Ava rakendusega {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Ei saa avada rakendusega {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Nimetu kaust"
 
+msgid "Copied"
+msgstr "Kopeeritud"
+
+msgid "Moved"
+msgstr "Liigutatud"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: kleebimiseks on vaja ketast asuvat kausta."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ei ole fail kettal."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: kausta ei saa iseendasse kopeerida."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: on juba selles kaustas."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: kausta ei saa iseendasse liigutada."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: ei saa kasutada nimeks."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: on juba ajakohane."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: ei kleebitud."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} kleebimine kohta {place} katkestati."
 
 msgid "Operation cancelled"
 msgstr "Toiming tühistatud"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Ei saanud liigutada kohta Trash; ese jäi oma kohale: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Selle toingu jaoks ei saa taustatööd alustada."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} peatatud"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} liigutatud prügikasti"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} kustutatud"
 
@@ -520,21 +590,26 @@ msgstr "Sihtkataloog puudub"
 msgid "Missing temporary file"
 msgstr "Ajutine fail puudub"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Liigutatud fail salvestati kohta {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: algallikas ja sihtkoht on sama"
 
 msgid "Could not safely back up the existing file"
 msgstr "Olemasolevast failist ei õnnestunud ohutut varukoopia teha"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "fail nimega {name} on juba olemas."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ei ole fail kettal."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ei ole kaust kettal."
 
@@ -559,6 +634,7 @@ msgstr "Muuda järjehoidja nime"
 msgid "A name is needed."
 msgstr "Nimi on vajalik."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} üksus"
@@ -567,6 +643,7 @@ msgstr[1] "{count} üksused"
 msgid "Applications"
 msgstr "Rakendused"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} baiti vabu"
 
@@ -672,6 +749,7 @@ msgstr "Uus kaust (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Ülemkaust"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Salvesta {count} fail praegusesse kausta"
@@ -734,11 +812,23 @@ msgstr "Saadaolevaid elemente pole"
 msgid "No files here"
 msgstr "Siin pole faile"
 
+msgid "Star"
+msgstr "Lisa lemmikutesse"
+
+msgid "Unstar"
+msgstr "Eemalda lemmikutest"
+
 msgid "Bookmark This Folder"
 msgstr "Lisa see kaust järjehoidjatesse"
 
 msgid "Remove Bookmark"
 msgstr "Eemalda järjehoidja"
+
+msgid "Cut"
+msgstr "Lõika"
+
+msgid "Paste"
+msgstr "Kleebista"
 
 msgid "Extract to Folder"
 msgstr "Paki lahti kausta"
@@ -808,6 +898,7 @@ msgstr "Sulge eelvaade"
 msgid "Select a file to preview"
 msgstr "Valige eelvaateks fail"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} fail valitud · {size} failides"
@@ -820,6 +911,10 @@ msgstr "Sisu"
 msgid "Reading…"
 msgstr "Loen…"
 
+msgid "(Reading…)"
+msgstr "(Loen…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -881,23 +976,28 @@ msgstr "Otsimine…"
 msgid "That search is too long to send."
 msgstr "See otsing on liiga pikk, et seda saata."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Indekseeritakse {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Indekseeritakse {what} — valmis {done} / {total}"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Kuvatakse {shown} {total} vastest"
 
 msgid "No matches"
 msgstr "Vastuseid ei leitud"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} üksus"
 msgstr[1] "{count} üksused"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Otsing pole saadaval: {reason}"
 
@@ -962,6 +1062,7 @@ msgstr "Ülekandekiirus"
 msgid "Measuring speed…"
 msgstr "Mõõtmiskiirus…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} allikast {from} sihtkohta {to}"
 
@@ -987,31 +1088,39 @@ msgstr "Pausitud"
 msgid "Preparing…"
 msgstr "Valmistub…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Pausis · {percent}% clõpetatud"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% clõpetatud"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Pausitud · {written} kirjutatud"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} seni"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "umbes {count} sekundit"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} üksus"
 msgstr[1] "{count} üksused"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "umbes {count} tund"
 msgstr[1] "umbes {count} tundi"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "umbes {count} päev"
@@ -1030,6 +1139,7 @@ msgstr "Kõik tühistada"
 msgid "In progress"
 msgstr "Pooleli"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Failitoimingud ({count}) · {status}"
 
@@ -1040,31 +1150,39 @@ msgstr "Jätka kõiki"
 msgid "Show transfer details"
 msgstr "Näita ülekande üksikasju"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} toodud tagasi prügikastist"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} toodud tagasi"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} eemaldatud"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Kontrollige kausta {folder} taastamata failide suhtes."
 
 msgid "Undoing stopped"
 msgstr "Tagasivõtmine peatatud"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "asendas faili {name}, mille vana sisu on kadunud."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "asendas faili {name} ja seda ei saanud alles hoida."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Ei saanud taastada faili {name} ({error}). Originaal salvestati kohta {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} üksus valitud"
@@ -1097,9 +1215,11 @@ msgstr "Peamenüü"
 msgid "Could not start loading this collection."
 msgstr "Selle kogumi laadimine ei alustunud."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: lugurit ei saa alustada."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: muudatused ei ilmu enne, kui selle kausta uuesti laadid."
 
@@ -1112,6 +1232,7 @@ msgstr "Hiljutisi faile pole"
 msgid "Nothing starred yet"
 msgstr "Midagi pole veel tähega märgitud"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} pole saadaval"
 
@@ -1121,6 +1242,7 @@ msgstr "Sisesta administraatori režiim"
 msgid "Restore this item from Trash before opening it."
 msgstr "Taasta see üksus prügikastist enne selle avamist."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Ei saa avada {name}: {error}"
 
@@ -1192,6 +1314,7 @@ msgstr "Vaata"
 msgid "Sort By"
 msgstr "Sorteeri järgi"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Ei saa avada võrguühendust: {error}"
 
@@ -1220,9 +1343,11 @@ msgstr "Linki ei õnnestunud luua."
 msgid "Restoring from Trash"
 msgstr "Taastamine Trashist"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Järjehoidja eemaldatud {name} jaoks"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Järjehoidjasse lisatud {name}"
 
@@ -1232,6 +1357,7 @@ msgstr "Järjehoidja ümber nimetatud"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Seda järjehoidjat külgribas enam pole"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Kustuta {count} üksus püsivalt?"
@@ -1243,6 +1369,7 @@ msgstr "Neid üksusi ei saa prügikastist taastada."
 msgid "Delete Permanently"
 msgstr "Kustuta püsivalt"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Faile ei saanud kopeerida: {error}"
 
@@ -1309,6 +1436,7 @@ msgstr "Administraatori ühendus on suletud. Välju ja proovi uuesti."
 msgid "Select a file or folder first."
 msgstr "Vali esmalt fail või kaust."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Kustuta {path} ja kogu selle sisu püsivalt?"
 

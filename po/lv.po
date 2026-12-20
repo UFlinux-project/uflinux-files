@@ -16,9 +16,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after vajadzīgs sekunžu skaitlis"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} nav skaitlis"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "nezināma opcija {option}"
 
@@ -85,42 +87,51 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Notiek cita tīkla operācija. Pēc brīža mēģiniet atkal."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} jau ir montēts. Vispirms noņemiet savienojumu ar to."
 
 msgid "That share is not connected."
 msgstr "Tas koplietojums nav pievienots."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} ir atvienots."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} joprojām ir montēts, jo tas tiek izmantots."
 
 msgid "That share is no longer listed."
 msgstr "Tas koplietojums vairs nav uzskaitīts."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} jau bija pievienots."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} ir montēts, bet tur nekas neatbild, tāpēc vispirms notīriet to."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} nepieciešams parols, kas nekad nav tika atcerēts."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} nepieciešama darbstacijas autentifikācija. No tīkla atkal "
 "pievienojieties."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} joprojām ir savienots. Vispirms atvieno to."
 
 msgid "The share is still mounted."
 msgstr "Koplietojums joprojām ir montēts."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} vairs nav uzskaitīts."
 
@@ -128,9 +139,11 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "Nevar nolasīt servera mapi. Pārbaudi adresi, piekļuvi un atļaujas."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} ir montēts, bet neatsaucas."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} netika montēts."
 
@@ -143,6 +156,7 @@ msgstr "Ir nepieciešama parole."
 msgid "Unsupported authentication method."
 msgstr "Nepārbaudīta autentifikācijas metode."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} ir savienots."
 
@@ -193,6 +207,7 @@ msgstr "Nav savienots"
 msgid "Read-only"
 msgstr "Tikai lasāms"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} brīvs no {total}"
 
@@ -244,6 +259,7 @@ msgstr "Aizstāt ar:"
 msgid "The one already there:"
 msgstr "Šobrīd esošais:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Attiecināt uz atlikušajām {count} sadursmēm"
 
@@ -267,6 +283,7 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Aizstāt failu mapē tikai tad, ja fails, ko kopējat, ir jaunāks."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Mape ar {items}"
 
@@ -274,9 +291,11 @@ msgstr "Mape ar {items}"
 msgid "A folder"
 msgstr "Mape"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, mainīts {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{place} jau ir {kind} ar nosaukumu „{name}“."
 
@@ -329,6 +348,7 @@ msgstr "Ceļš"
 msgid "path, optional"
 msgstr "ceļš, nav obligāts"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: nevar sākt montēšanu"
 
@@ -367,6 +387,7 @@ msgstr "Izveide atcelta."
 msgid "The selected items must share a folder"
 msgstr "Atlasītajiem vienumiem jāatrodas vienā mapē"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} ir vajadzīgs, lai izveidotu šo arhīvu."
 
@@ -386,6 +407,7 @@ msgstr "Izgrūst"
 msgid "Properties"
 msgstr "Īpašības"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Apjoms"
 
@@ -400,6 +422,9 @@ msgstr "Nav nolasāma diska"
 
 msgid "Unformatted"
 msgstr "Neformatēts"
+
+msgid "Filesystem unknown"
+msgstr "Nezināma failu sistēma"
 
 msgid "Locked"
 msgstr "Noslēgts"
@@ -431,21 +456,45 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Šo disku nevar izvilkt. Atvienojiet tā apjomus atsevišķi."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: atpakošanai vajadzīgs arhīva fails."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: nav mapes, uz kuru atpaket."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} atpakošana tika pārtraukta."
+
+msgid "Copying"
+msgstr "Kopē"
+
+msgid "Moving"
+msgstr "Pārvieto"
 
 msgid "Moving to trash"
 msgstr "Pārvieto uz miskasti"
 
+msgid "Deleting"
+msgstr "Dzēš"
+
+msgid "Extracting"
+msgstr "Ekstrahē"
+
+msgid "Compressing"
+msgstr "Saspiež"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "Atsauc"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: nav ko rakstīt."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: nevar palaist procesu, lai to ierakstītu."
 
@@ -455,57 +504,78 @@ msgstr "Atvērt ar"
 msgid "No application is registered for this file."
 msgstr "Šim failam nav reģistrēta neviena lietotne."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Atvērt ar {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Nevar atvērt ar {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Mape bez nosaukuma"
 
+msgid "Copied"
+msgstr "Kopēts"
+
+msgid "Moved"
+msgstr "Pārvietots"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: ielīmēšanai vajadzīga mape diskā."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: nav fails diskā."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: nevar kopēt mapi tās pašas iekšienē."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: jau šajā mapē."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: nevar pārvietot mapi tās pašas iekšienē."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: nevar izmantot kā nosaukumu."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: jau atjaunināts."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: nav ielīmēts."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} ielīmēšana uz {place} tika atcelta."
 
 msgid "Operation cancelled"
 msgstr "Darbība atcelta"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Nevarēja pārvietot uz Trash; vienums tika atstāts uz vietas: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Nevar palaist darbnieku šai operācijai."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} apturēts"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} pārvietots uz Trash"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} dzēsts"
 
@@ -524,21 +594,26 @@ msgstr "Nav norādīta mērķa mape"
 msgid "Missing temporary file"
 msgstr "Trūkst pagaidu faila"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Pārvietotais fails saglabāts {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: avots un mērķis ir viens un tas pats"
 
 msgid "Could not safely back up the existing file"
 msgstr "Neizdevās droši izveidot eksistējošā faila rezerves kopiju"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "fails ar nosaukumu {name} jau eksistē."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: nav fails diskā."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: nav mape diskā."
 
@@ -564,6 +639,7 @@ msgstr "Pārdēvēt grāmatzīmi"
 msgid "A name is needed."
 msgstr "Ir nepieciešams nosaukums."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} priekšmeti"
@@ -573,6 +649,7 @@ msgstr[2] "{count} priekšmeti"
 msgid "Applications"
 msgstr "Lietotnes"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} baiti brīvi"
 
@@ -682,6 +759,7 @@ msgstr "Jauna mape (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Vecākā mapa"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Saglabāt {count} failus pašreizējā mapē"
@@ -744,11 +822,23 @@ msgstr "Nav pieejamu ierakstu"
 msgid "No files here"
 msgstr "Šeit nav failu"
 
+msgid "Star"
+msgstr "Pievienot zvaigznītēm"
+
+msgid "Unstar"
+msgstr "Noņemt no zvaigznītēm"
+
 msgid "Bookmark This Folder"
 msgstr "Pievienot šo mapi grāmatzīmēm"
 
 msgid "Remove Bookmark"
 msgstr "Izņemt grāmatzīmi"
+
+msgid "Cut"
+msgstr "Izgriezt"
+
+msgid "Paste"
+msgstr "Ielīmēt"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -820,6 +910,7 @@ msgstr "Aizvērt priekšskatījumu"
 msgid "Select a file to preview"
 msgstr "Izvēlieties datni priekšskatīšanai"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "Izvēlēti {count} elementi · {size} datnēs"
@@ -833,6 +924,10 @@ msgstr "Saturs"
 msgid "Reading…"
 msgstr "Lasīšana…"
 
+msgid "(Reading…)"
+msgstr "(Lasīšana…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -896,24 +991,29 @@ msgstr "Meklē…"
 msgid "That search is too long to send."
 msgstr "Šī meklēšana ir pārāk gara, lai to nosūtītu."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Indeksē {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Indeksē {what} — {done} no {total} pabeigts"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Rāda {shown} no {total} atbilstībām"
 
 msgid "No matches"
 msgstr "Nav atbilstību"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} priekšmeti"
 msgstr[1] "{count} priekšmeti"
 msgstr[2] "{count} priekšmeti"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Meklēšana nav pieejama: {reason}"
 
@@ -982,6 +1082,7 @@ msgstr "Pārneses ātrums"
 msgid "Measuring speed…"
 msgstr "Mēra ātrumu…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} no {from} uz {to}"
 
@@ -1008,33 +1109,41 @@ msgstr "Pauzēts"
 msgid "Preparing…"
 msgstr "Sagatavošana…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Pārtraukts · {percent}% cpabeigts"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cpabeigts"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Pārtraukts · {written} rakstīts"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} līdz šim"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "aptuveni {count} sekundes"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} priekšmeti"
 msgstr[1] "{count} priekšmeti"
 msgstr[2] "{count} priekšmeti"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "aptuveni {count} stundas"
 msgstr[1] "aptuveni {count} stunda"
 msgstr[2] "aptuveni {count} stundas"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "aptuveni {count} dienas"
@@ -1054,6 +1163,7 @@ msgstr "Atcelt visus"
 msgid "In progress"
 msgstr "Notiek"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Failu operācijas ({count}) · {status}"
 
@@ -1064,30 +1174,38 @@ msgstr "Turpināt visus"
 msgid "Show transfer details"
 msgstr "Parādīt pārnesuma detaļas"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Atgriezts {rows} no Trash"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "Atgriezts {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "Noņemts {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Pārbaudiet {folder}, vai nav neatgūtu failu."
 
 msgid "Undoing stopped"
 msgstr "Atcelšana apturēta"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "aizstāts {name}, vecais saturs ir pazudis."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "aizstāts {name}, un to nevarēja saglabāt."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Nevarēja atjaunot {name} ({error}). Oriģināls saglabāts {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "izvēlēti {count} no {shown} vienumiem"
@@ -1124,9 +1242,11 @@ msgstr "Galvenā izvēlne"
 msgid "Could not start loading this collection."
 msgstr "Neizdevās sākt šīs kolekcijas lejupielādi."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: nevar palaist lasītāju."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: šeit veiktās izmaiņas neparādīsies, līdz šī mape netiks pārlādēta."
@@ -1140,6 +1260,7 @@ msgstr "Nav nesen pievienotu failu"
 msgid "Nothing starred yet"
 msgstr "Vēl nav nekas atzīmēts ar zvaigzni"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} nav pieejams"
 
@@ -1149,6 +1270,7 @@ msgstr "Ieejiet administratora režīmā"
 msgid "Restore this item from Trash before opening it."
 msgstr "Atjauniet šo elementu no atkritumiem pirms tā atvēršanas."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Nevar atvērt {name}: {error}"
 
@@ -1225,6 +1347,7 @@ msgstr "Skats"
 msgid "Sort By"
 msgstr "Sortēt pēc"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Nevar atvērt tīkla savienojumu: {error}"
 
@@ -1252,9 +1375,11 @@ msgstr "Nespēja izveidot saiti."
 msgid "Restoring from Trash"
 msgstr "Atjauno no Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Zīmogs noņemts par {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Piezīmēts zīmolam {name}"
 
@@ -1264,6 +1389,7 @@ msgstr "Grāmatzīme pārdēvēta"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Šīs grāmatzīmes sānu panelī vairs nav"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Pastāvīgi dzēst {count} vienumus?"
@@ -1276,6 +1402,7 @@ msgstr "Šos elementus nevar atgūt no Atkritumu tvertnes."
 msgid "Delete Permanently"
 msgstr "Permanenti dzēst"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Nevarēja kopēt failus: {error}"
 
@@ -1342,6 +1469,7 @@ msgstr "Administratora savienojums ir aizvērts. Iziet un mēģiniet vēlreiz."
 msgid "Select a file or folder first."
 msgstr "Vispirms izvēlieties failu vai mapi."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Pastāvīgi dzēst {path} un visu tā saturu?"
 

@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after yesra amḍan n tsinin"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} ur d-amḍan ara"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "Asefag ur yettwassinen {option}"
 
@@ -87,41 +89,50 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Operazzjoni oħra tan-netwerk għaddejja. Erġa' ipprova wara ftit."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} diġà huwa mmuntat. Qattagħhu l-ewwel."
 
 msgid "That share is not connected."
 msgstr "Dak is-share mhuwiex konness."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} huwa skonness."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} għadu mmuntat għax qed jintuża."
 
 msgid "That share is no longer listed."
 msgstr "Dak is-share m'għadux elenkat."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} kien diġà konness."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} huwa mmuntat imma xejn ma jwieġeb hemmhekk, għalhekk naddafu l-ewwel."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} jeħtieġ password li qatt ma ġiet f'memorja."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} jeħtieġ awtentifikazzjoni tad-desktop. Erġa' konnett min-Network."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} lassay dmergħen. Qattagħhu l-ewwel."
 
 msgid "The share is still mounted."
 msgstr "Is-share lassay immontat."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} m'għadux elenkat."
 
@@ -131,9 +142,11 @@ msgstr ""
 "Ma nistax naqra l-folder tas-server. Iċċekkja l-indirizz, id-dħul u l-"
 "permessi."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} immontat iżda ma jwieġebx."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} ma immontax."
 
@@ -146,6 +159,7 @@ msgstr "Hemm bżonn password."
 msgid "Unsupported authentication method."
 msgstr "Metodu ta' awtentikazzjoni mhux appoġġjat."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} dmergħen."
 
@@ -195,6 +209,7 @@ msgstr "Ur iqqin ara"
 msgid "Read-only"
 msgstr "Tɣuri kan"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} ilelli seg {total}"
 
@@ -244,6 +259,7 @@ msgstr "Beddel s:"
 msgid "The one already there:"
 msgstr "Aya yellan din:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Snes ɣef {count} n umennuɣ i d-yegran"
 
@@ -266,6 +282,7 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Sbadil il-fayl fi d-dossier biss si dak li qed tikkopja hu aħjar."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Akaram n {items}"
 
@@ -273,9 +290,11 @@ msgstr "Akaram n {items}"
 msgid "A folder"
 msgstr "Akaram"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, yettwabeddel {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} ism-is “{name}” ha-t-an yagi di {place}."
 
@@ -330,6 +349,7 @@ msgstr "Abrid"
 msgid "path, optional"
 msgstr "abrid, ur ilzima ara"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: ur nezmir ad nebdu askeccu"
 
@@ -368,6 +388,7 @@ msgstr "Asnulfu yettwafuli."
 msgid "The selected items must share a folder"
 msgstr "Tiɣawsiwin ittwafren ilaq ad tilint deg yiwen n ukaram"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} ilaq i useddu n uṣunag-a."
 
@@ -386,6 +407,7 @@ msgstr "Ḍeqqer"
 msgid "Properties"
 msgstr "Iraten"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Volum"
 
@@ -400,6 +422,9 @@ msgstr "Ulac disk i yettwaɣaran"
 
 msgid "Unformatted"
 msgstr "War amasal"
+
+msgid "Filesystem unknown"
+msgstr "Anagraw n yifuyla ur nettwassin ara"
 
 msgid "Locked"
 msgstr "Yettwasekkeṛ"
@@ -433,21 +458,44 @@ msgstr ""
 "Dan id-drive ma jistax jiġi ejektat. Ntwarrit il-volumes tiegħu b'mod "
 "separat."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: asuffeg yesra afaylu n uṣunag."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: ulac akaram i useffeg."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Asuffeg n {label} yeḥbes."
+
+msgid "Copying"
+msgstr "Asenglu"
+
+msgid "Moving"
+msgstr "Asenkle"
 
 msgid "Moving to trash"
 msgstr "Ittarru ɣer tqecwalt"
 
+msgid "Deleting"
+msgstr "Tukkes"
+
+msgid "Extracting"
+msgstr "Asuffeɣ"
+
+msgid "Compressing"
+msgstr "Aseḍfer"
+
+msgid "Undoing"
+msgstr "Arru-d"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: ulac ayen i ttwarun."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: ur nezmir ad nebdu amahil n tirra."
 
@@ -457,57 +505,78 @@ msgstr "Ftaħ bil-"
 msgid "No application is registered for this file."
 msgstr "M'hemm l-ebda applikazzjoni rreġistrata għal dan il-fajl."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Ldi s {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Ur nezmir ad ldin s {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Akaram war isem"
 
+msgid "Copied"
+msgstr "Yettwaseglen"
+
+msgid "Moved"
+msgstr "Yettwasenkle"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: asebded yesra akaram ɣef uḍlis."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ur d-afaylu ara ɣef uḍlis."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ur nezmir ad nesx akaram ɣer yiman-is."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: ha-t-an yagi deg wakaram-a."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ur nezmir ad nemjel akaram ɣer yiman-is."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: ur yettwaqbel ara d isem."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: yella d aneggaru yagi."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: ur yettusebded ara."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Asebded n {items} ɣer {place} yettwasefsex."
 
 msgid "Operation cancelled"
 msgstr "Tigawt tettwafuli"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Ur nezmir ad nemjel ɣer Trash; afaylu yeqqim deg umkan-is: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Ur izmir ara ad isenker amahhal i tmahilt-a."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} yeḥbes"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} yettwanqel ɣer teqsit"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} yettwakkes"
 
@@ -526,21 +595,26 @@ msgstr "Ixuṣ ukaram n tuzna"
 msgid "Missing temporary file"
 msgstr "Ixuṣ ufayl n wakud"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Afaylu yettwanqen yettwakles deg {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: aɣbalu d uḥric n tuzna d yiwen"
 
 msgid "Could not safely back up the existing file"
 msgstr "Ur izmir ara yeg aṛekmu n tɛemmda n ufaylu illan"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "ifaylu isem-is {name} yella yagi."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ur d-afaylu ara ɣef uḍlis."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ur d-akaram ara ɣef uḍlis."
 
@@ -566,6 +640,7 @@ msgstr "Snifel isem n uɛraḍ"
 msgid "A name is needed."
 msgstr "Hemm bżonn isem."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} ḥaṭṭa"
@@ -574,6 +649,7 @@ msgstr[1] "{count} ḥaṭṭa"
 msgid "Applications"
 msgstr "Isnasen"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} n itwaten ilelli"
 
@@ -682,6 +758,7 @@ msgstr "Akaram amaynut (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Folder Omm"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Sekles {count} n ufaylu deg wakaram amiran"
@@ -742,11 +819,23 @@ msgstr "Ulac aferdis ineyyan"
 msgid "No files here"
 msgstr "Ulac ifuyla da"
 
+msgid "Star"
+msgstr "Rnu ɣer yitran"
+
+msgid "Unstar"
+msgstr "Kkes seg yitran"
+
 msgid "Bookmark This Folder"
 msgstr "Rnu akaram-a ɣer yiznan"
 
 msgid "Remove Bookmark"
 msgstr "Kkes ticreḍt"
+
+msgid "Cut"
+msgstr "Gzem"
+
+msgid "Paste"
+msgstr "Sers"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -817,6 +906,7 @@ msgstr "Mdel timeẓriwt"
 msgid "Select a file to preview"
 msgstr "Fren afaylu ad isken preview"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "Yettwafren {count} uferdis · {size} deg yifuyla"
@@ -829,6 +919,10 @@ msgstr "Igburen"
 msgid "Reading…"
 msgstr "Nqara…"
 
+msgid "(Reading…)"
+msgstr "(Nqara…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -892,23 +986,28 @@ msgstr "Yettnadi…"
 msgid "That search is too long to send."
 msgstr "Chfif hna twal wis mba t'ibgassen."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Asidev n {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Asidev n {what} — {done} seg {total} kmel"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Skaned {shown} seg {total} n yigmaǧen"
 
 msgid "No matches"
 msgstr "M'hemmx qbil"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} ḥaṭṭa"
 msgstr[1] "{count} ḥaṭṭa"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Tifti ulac-tt: {reason}"
 
@@ -976,6 +1075,7 @@ msgstr "Velocità tat-trasferiment"
 msgid "Measuring speed…"
 msgstr "Qed nkejjel il-velocità…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} seg {from} ɣer {to}"
 
@@ -1001,31 +1101,39 @@ msgstr "Teḥbes"
 msgid "Preparing…"
 msgstr "Nnayyar…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Mwaqaf · {percent}% complete"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% ckomplet"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Mwaqaf · {written} kittab"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} llum"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "qrib {count} n tsinin"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} ḥaṭṭa"
 msgstr[1] "{count} ḥaṭṭa"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "qrib {count} n tsaɛt"
 msgstr[1] "qrib {count} n tsaɛin"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "qrib {count} n wass"
@@ -1044,6 +1152,7 @@ msgstr "Nekkan kollo"
 msgid "In progress"
 msgstr "Itteddu"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Tigawin n yifuyla ({count}) · {status}"
 
@@ -1054,32 +1163,40 @@ msgstr "Kemmel kullec"
 msgid "Show transfer details"
 msgstr "Werr d-tafsilal itttrasferiment"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} uɣalen-d seg teqsit"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} uɣalen-d"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} ttwakksen"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Wali {folder} i yifuyla ur d-nuɣalen."
 
 msgid "Undoing stopped"
 msgstr "Iddawwar mwaqaf"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "twabeddel {name}, ayen yellan deg-s uqbel ur yelli-ida."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "twabeddel {name}, ur nezmir ara ad t-nekles."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Ur nezmir ad d-nuɣal {name} ({error}). Ayen yellan uqbel yettwakles deg "
 "{place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} yettwafren seg {shown}"
@@ -1115,9 +1232,11 @@ msgstr "Umuɣ agejdan"
 msgid "Could not start loading this collection."
 msgstr "Ma daret nbdew l-ġbid ta' din il-kollezzjoni."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: ur nezmir ad nebdu amɣari."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: ibeddilen-a ur banin ara arma akaram-a yettwacaḍ vud."
 
@@ -1130,6 +1249,7 @@ msgstr "M'hemmx fajls reċenti"
 msgid "Nothing starred yet"
 msgstr "M'hemmx xejn immarkat b'kawżal għad"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} mhux disponibbli"
 
@@ -1139,6 +1259,7 @@ msgstr "Daħal fil-Modalità Amministratur"
 msgid "Restore this item from Trash before opening it."
 msgstr "Irkaw dan l-oġġett minn Ṭarṛaḥ qabel ma tiftħu."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Ur nezmir ad d-ldiɣ {name}: {error}"
 
@@ -1212,6 +1333,7 @@ msgstr "Timeẓri"
 msgid "Sort By"
 msgstr "Tordit skont"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Ur nezmir ad d-ldiɣ tuqqna n uẓeṭṭa: {error}"
 
@@ -1239,9 +1361,11 @@ msgstr "Ma tistax in nakhli l-lik."
 msgid "Restoring from Trash"
 msgstr "Asuɣel-d seg Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Il-bookmark ġie mħassar għal {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Ġie bookmarked {name}"
 
@@ -1251,6 +1375,7 @@ msgstr "Ticreḍt tettwasellem"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Aɛraḍ-a ulac-it vud deg yibar n yidis"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Ḥass ṭililin b'ḍayem {count} wuḥud?"
@@ -1262,6 +1387,7 @@ msgstr "Dawn l-oġġetti ma jistgħux jerġgħu jinkisbu mill-Trash."
 msgid "Delete Permanently"
 msgstr "Ħassar b'mod permanenti"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Ur nezmir ad nesx ifuyla: {error}"
 
@@ -1328,6 +1454,7 @@ msgstr "Konnessjoni tal-Administrateur għalqet. Ħruġ u erġa' pprova."
 msgid "Select a file or folder first."
 msgstr "Agħżel fajl jew dossier lẓarba."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Tħassar b'mod permanenti {path} u kull kontenut tiegħu?"
 

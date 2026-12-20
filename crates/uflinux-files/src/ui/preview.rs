@@ -307,7 +307,7 @@ fn picture(thumbs: &Pipeline, entry: &Entry) -> Option<gtk::Image> {
 /// an attempt that might read a megabyte of a database file.
 fn text(window: &gtk::ApplicationWindow, handle: &Handle, entry: &Entry) -> Option<gtk::Widget> {
     let path = text_source(entry)?;
-    let label = gtk::Label::new(Some("(reading\u{2026})"));
+    let label = gtk::Label::new(Some(&crate::tr("(Reading…)")));
     label.set_widget_name("ufm-preview-text");
     label.set_xalign(0.0);
     label.set_yalign(0.0);

@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after үчүн секунданын саны керек"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} — сан эмес"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "белгисиз параметр {option}"
 
@@ -87,43 +89,52 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Башка тармактык операция уланууда. Жакында кайра аракет кылыңыз."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} алдыңырак туташтырылган. Аны адегенде ажыратыңыз."
 
 msgid "That share is not connected."
 msgstr "Ошол бөлүштүрүлгөн ресурс туташтырылган эмес."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} ажыратылган."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} дагы эле туташтырылган, анткени ал колдонулуп жатат."
 
 msgid "That share is no longer listed."
 msgstr "Ошол бөлүштүрүлгөн ресурс эми тизмеде көрсөтүлбөйт."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} алдыңырак туташтырылган."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} туташтырылган, бирок ал жерде эч нерсе жооп бербейт, ошондуктан аны "
 "адегенде тазалаңыз."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} эч качан эстелип калбаган сырсөздү талап кылат."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} рабочий столдун аутентификациясын талап кылат. Тармак аркылуу кайра "
 "туташыңыз."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} дагы эле туташкан. Аны адегенде ажыратыңыз."
 
 msgid "The share is still mounted."
 msgstr "Бөлүштүрүү дагы эле тиркелген."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} эми тизмеде көрсөтүлбөйт."
 
@@ -133,9 +144,11 @@ msgstr ""
 "Сервердин каталогун окуу мүмкүн эмес. Даректи, киришти жана уруксаттарды "
 "текшериңиз."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} тиркелген, бирок жооп бербейт."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} тиркелген эмес."
 
@@ -148,6 +161,7 @@ msgstr "Сырсөз талап кылынат."
 msgid "Unsupported authentication method."
 msgstr "Колдоого алынбаган аутентификация ыкмасы."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "{share} туташкан."
 
@@ -199,6 +213,7 @@ msgstr "Туташкан эмес"
 msgid "Read-only"
 msgstr "Окуу гана"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total} ичинен {free} бош"
 
@@ -250,6 +265,7 @@ msgstr "Муну менен алмаштыруу:"
 msgid "The one already there:"
 msgstr "Азыр бары:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Калган {count} кагылышка колдонуу"
 
@@ -274,15 +290,18 @@ msgid ""
 msgstr ""
 "Каталогдогу файлды көчүрүп жаткан файл жаңыраак болсо гана алмаштырыңыз."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "{items} элементтен турган папка"
 
 msgid "A folder"
 msgstr "Каталог"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, {when} өзгөртүлгөн"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{place} ичинде “{name}” аттуу {kind} мурунтан эле бар."
 
@@ -334,6 +353,7 @@ msgstr "Жол"
 msgid "path, optional"
 msgstr "жол, милдеттүү эмес"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: туташтырууну баштоо мүмкүн эмес"
 
@@ -370,6 +390,7 @@ msgstr "Түзүү токтотулду."
 msgid "The selected items must share a folder"
 msgstr "Тандалган элементтер бир папкада болушу керек"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Бул архивди түзүү үчүн {tool} керек."
 
@@ -389,6 +410,7 @@ msgstr "Чыгаруу"
 msgid "Properties"
 msgstr "Өзгөчөлүктөр"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Объект"
 
@@ -403,6 +425,9 @@ msgstr "Окула турган диск жок"
 
 msgid "Unformatted"
 msgstr "Форматталган эмес"
+
+msgid "Filesystem unknown"
+msgstr "Файлдык тутуму белгисиз"
 
 msgid "Locked"
 msgstr "Кулпуланган"
@@ -434,21 +459,45 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Бул дискти чыгарууга болбойт. Анын томдорун өз-өзүнчө ажыратыңыз."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: чыгаруу үчүн архив файлы керек."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: чыгарууга папка жок."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} чыгаруу токтотулду."
+
+msgid "Copying"
+msgstr "Көчүрүлүүдө"
+
+msgid "Moving"
+msgstr "Жылдырылууда"
 
 msgid "Moving to trash"
 msgstr "Көчөткөгө көчүрүлүүдө"
 
+msgid "Deleting"
+msgstr "Өчүрүлүүдө"
+
+msgid "Extracting"
+msgstr "Ачылууда"
+
+msgid "Compressing"
+msgstr "Кысылууда"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "Жокко чыгарылууда"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: жазууга эч нерсе жок."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: жазуу үчүн процессти баштоо мүмкүн эмес."
 
@@ -459,57 +508,78 @@ msgstr "Башка менен ачуу"
 msgid "No application is registered for this file."
 msgstr "Бул файл үчүн эч кандай колдонмо катталган жок."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "{name} менен ачуу"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "{name} менен ачылган жок: {error}"
 
 msgid "Untitled folder"
 msgstr "Аталбаган каталог"
 
+msgid "Copied"
+msgstr "Көчүрүлгөн"
+
+msgid "Moved"
+msgstr "Жылдырылган"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: чаптоо үчүн дисктеги папка керек."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: дисктеги файл эмес."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: папканы өзүнүн ичине көчүрүү мүмкүн эмес."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: бул папкада мурунтан эле бар."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: папканы өзүнүн ичине жылдыруу мүмкүн эмес."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: ат катары колдонсо болбойт."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: мурунтан эле жаңырылган."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: чапталган жок."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} элементин {place} папкасына чаптоо жокко чыгарылды."
 
 msgid "Operation cancelled"
 msgstr "Аракет токтотулду"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trash ичине жылдыруу мүмкүн болгон жок; элемент ордунда калды: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Бул амал үчүн процессти иштетүү мүмүн эмес."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} токтотулду"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} Trash ичине жылдырылды"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} өчүрүлдү"
 
@@ -528,21 +598,26 @@ msgstr "Бара турган каталог көрсөтүлгөн эмес"
 msgid "Missing temporary file"
 msgstr "Убактылуу файл жок"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Жылган файл {place} ичинде сакталды"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: булагы да, баруу жери да бир"
 
 msgid "Could not safely back up the existing file"
 msgstr "Бар файлдан коопсуз резервдик көчүрмө жасоо мүмүн болгон жок"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} аттуу файл мурунтан эле бар."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: дисктеги файл эмес."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: дисктеги папка эмес."
 
@@ -567,6 +642,7 @@ msgstr "Бет белгисинин атын өзгөртүү"
 msgid "A name is needed."
 msgstr "Аталыш керек."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} элемент"
@@ -575,6 +651,7 @@ msgstr[1] "{count} элементтер"
 msgid "Applications"
 msgstr "Иштемелер"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} байт бош"
 
@@ -680,6 +757,7 @@ msgstr "Жаңы папка (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Үстөм каталог"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "{count} файлды учурдагы папкага сактоо"
@@ -741,11 +819,23 @@ msgstr "Жеткиликтүү элементтер жок"
 msgid "No files here"
 msgstr "Бул жерде файлдар жок"
 
+msgid "Star"
+msgstr "Жылдызча коюу"
+
+msgid "Unstar"
+msgstr "Жылдызчаны өчүрүү"
+
 msgid "Bookmark This Folder"
 msgstr "Бул каталогду бет белгисине кошуу"
 
 msgid "Remove Bookmark"
 msgstr "Бет белгисин өчүрүү"
+
+msgid "Cut"
+msgstr "Кесүү"
+
+msgid "Paste"
+msgstr "Коюу"
 
 msgid "Extract to Folder"
 msgstr "Каталогго чечүү"
@@ -815,6 +905,7 @@ msgstr "Алдын ала көрүүнү жабуу"
 msgid "Select a file to preview"
 msgstr "Алдын ала көрүү үчүн файлды тандаңыз"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} файл тандалды · {size} файлдарда"
@@ -826,6 +917,10 @@ msgstr "Мазмуну"
 msgid "Reading…"
 msgstr "Окулууда…"
 
+msgid "(Reading…)"
+msgstr "(Окулууда…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -887,23 +982,28 @@ msgstr "Издөө уланууда…"
 msgid "That search is too long to send."
 msgstr "Бул издөө жөнөтүү үчүн өтө узун."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} индекстелүүдө — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} индекстелүүдө — {total} ичинен {done} аткарылды"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "{total} дал келүүдөн {shown} көрсөтүлдү"
 
 msgid "No matches"
 msgstr "Дал келүүлөр жок"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} элемент"
 msgstr[1] "{count} элементтер"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Издөө жеткиликтүү эмес: {reason}"
 
@@ -965,6 +1065,7 @@ msgstr "Өткөрүп берүү ылдамдыгы"
 msgid "Measuring speed…"
 msgstr "Өлчөө ылдамдыгы…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} {from} жеринен {to} жерине"
 
@@ -989,31 +1090,39 @@ msgstr "Токтотулду"
 msgid "Preparing…"
 msgstr "Даярдалууда…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Токтотулду · {percent}% cбүттү"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cбүттү"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Токтотулду · {written} жазылды"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} ушул убакка чейин"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "болжол менен {count} секунд"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} элемент"
 msgstr[1] "{count} элементтер"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "болжол менен {count} саат"
 msgstr[1] "болжол менен {count} саат"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "болжол менен {count} күн"
@@ -1031,6 +1140,7 @@ msgstr "Баарын жокко чыгаруу"
 msgid "In progress"
 msgstr "Аткарылууда"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Файл амалдары ({count}) · {status}"
 
@@ -1040,15 +1150,19 @@ msgstr "Баарын улантуу"
 msgid "Show transfer details"
 msgstr "Өткөрүп берүүнүн чоо-жайын көрсөтүү"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Trash ичинен {rows} кайтарылды"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} кайтарылды"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} алынды"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr ""
 " Калыбына келтирилбеген файлдарды көрүү үчүн {folder} папкасын караңыз."
@@ -1056,16 +1170,20 @@ msgstr ""
 msgid "Undoing stopped"
 msgstr "Кайтаруу токтотулду"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} алмаштырылды, эски мазмуну жоголду."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} алмаштырылды, бирок сакталган жок."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "{name} калыбына келтирилген жок ({error}). Түп нуска {place} ичинде сакталды"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} элемент тандалды"
@@ -1101,9 +1219,11 @@ msgstr "Негизги меню"
 msgid "Could not start loading this collection."
 msgstr "Бул коллекцияны жүктөөнү баштоого мүмкүн болгон жок."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: окуу процессин баштоо мүмкүн эмес."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: бул жердеги өзгөрүүлөр каталог кайта жүктөлгөнчө көрүнбөйт."
 
@@ -1116,6 +1236,7 @@ msgstr "Жакында жүктөлгөн файлдар жок"
 msgid "Nothing starred yet"
 msgstr "Азырынча эч нерсе жылдызча менен белгиленген эмес"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} жеткиликсиз"
 
@@ -1125,6 +1246,7 @@ msgstr "Администратор режимине кириңиз"
 msgid "Restore this item from Trash before opening it."
 msgstr "Бул элементти ачуудан мурун Таштанды кутусунан калыбына келтириңиз."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} ачылган жок: {error}"
 
@@ -1192,6 +1314,7 @@ msgstr "Көрүү"
 msgid "Sort By"
 msgstr "Сорттоо боюнча"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Тармак туташуусу ачылган жок: {error}"
 
@@ -1221,9 +1344,11 @@ msgstr "Шилтеме түзүү мүмкүн болгон жок."
 msgid "Restoring from Trash"
 msgstr "Trash'тан калыбына келтирүү"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "{name} үчүн бетбелги алынып салынды"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Белгиленген {name}"
 
@@ -1233,6 +1358,7 @@ msgstr "Бет белгисинин аты өзгөрдү"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Ал бет белгиси каптал панелде жок"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "{count} элементти туруктуу жок кылуу керекпи?"
@@ -1244,6 +1370,7 @@ msgstr "Бул элементтерди Таштандыдан калыбына 
 msgid "Delete Permanently"
 msgstr "Толугу менен жок кыл"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Файлдар көчүрүлгөн жок: {error}"
 
@@ -1311,6 +1438,7 @@ msgstr "Администратордун туташуусу жабылды. Чы
 msgid "Select a file or folder first."
 msgstr "Алгач файл же каталог тандаңыз."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} жана анын бардык мазмунун туруктуу жок кылуу?"
 

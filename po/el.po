@@ -15,9 +15,11 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after ζητάει αριθμό δευτερολέπτων"
 
+#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: το {value} δεν είναι αριθμός"
 
+#, rust-format
 msgid "unknown option {option}"
 msgstr "άγνωστη επιλογή {option}"
 
@@ -88,43 +90,52 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "Ένα άλλο δίκτυο εργασία βρίσκεται σε εξέλιξη. Προσπαθήστε ξανά σύντομα."
 
+#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "Η {share} έχει ήδη τοποθετηθεί. Αποσυνδέστε την πρώτα."
 
 msgid "That share is not connected."
 msgstr "Αυτό το διαμοιραζόμενο αρχείο δεν είναι συνδεδεμένο."
 
+#, rust-format
 msgid "{share} is disconnected."
 msgstr "Η {share} έχει αποσυνδεθεί."
 
+#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "Η {share} είναι ακόμα τοποθετημένη επειδή χρησιμοποιείται."
 
 msgid "That share is no longer listed."
 msgstr "Αυτό το διαμοιραζόμενο αρχείο δεν αναφέρεται πλέον."
 
+#, rust-format
 msgid "{share} was already connected."
 msgstr "Η {share} ήταν ήδη συνδεδεμένη."
 
+#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "Η {share} είναι τοποθετημένη, αλλά δεν υπάρχει απάντηση εκεί, οπότε "
 "καθαρίστε την πρώτα."
 
+#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "Η {share} χρειάζεται κωδικό πρόσβασης που δεν θυμήθηκε ποτέ."
 
+#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "Η {share} χρειάζεται αυθεντικοποίηση επιφάνειας εργασίας. Συνδεθείτε ξανά "
 "από το Δίκτυο."
 
+#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "Το {share} είναι ακόμα συνδεδεμένο. Αποσυνδέστε το πρώτα."
 
 msgid "The share is still mounted."
 msgstr "Η κοινή χρήση είναι ακόμα εγκατεστημένη."
 
+#, rust-format
 msgid "{share} is no longer listed."
 msgstr "Το {share} δεν αναφέρεται πλέον."
 
@@ -134,9 +145,11 @@ msgstr ""
 "Δεν μπορείτε να διαβάσετε το φάκελο του διακομιστή. Ελέγξτε τη διεύθυνση, "
 "τον λογαριασμό και τα δικαιώματα πρόσβασης."
 
+#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "Το {share} είναι εγκατεστημένο αλλά μη απάντησης."
 
+#, rust-format
 msgid "{share} did not mount."
 msgstr "Το {share} δεν εγκαταστάθηκε."
 
@@ -150,6 +163,7 @@ msgstr "Απαιτείται κωδικός πρόσβασης."
 msgid "Unsupported authentication method."
 msgstr "Μη υποστηριζόμενος τρόπος αυθεντικοποίησης."
 
+#, rust-format
 msgid "{share} is connected."
 msgstr "Το {share} είναι συνδεδεμένο."
 
@@ -201,6 +215,7 @@ msgstr "Μη συνδεδεμένο"
 msgid "Read-only"
 msgstr "Μόνο ανάγνωση"
 
+#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} ελεύθερα από {total}"
 
@@ -252,6 +267,7 @@ msgstr "Αντικατάσταση με:"
 msgid "The one already there:"
 msgstr "Αυτό που υπάρχει ήδη:"
 
+#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Εφαρμογή στις υπόλοιπες {count} συγκρούσεις"
 
@@ -277,6 +293,7 @@ msgstr ""
 "Αντικαταστήστε το αρχείο στην υποφάλη μόνο αν το αρχείο που κόπαξετε είναι "
 "νεότερο."
 
+#, rust-format
 msgid "A folder of {items}"
 msgstr "Φάκελος με {items}"
 
@@ -284,9 +301,11 @@ msgstr "Φάκελος με {items}"
 msgid "A folder"
 msgstr "Ένας φάκελος"
 
+#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, τροποποιήθηκε {when}"
 
+#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Υπάρχει ήδη {kind} με όνομα “{name}” στην τοποθεσία {place}."
 
@@ -341,6 +360,7 @@ msgstr "Διαδρομή"
 msgid "path, optional"
 msgstr "διαδρομή, προαιρετικά"
 
+#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: δεν είναι δυνατή η εκκίνηση προσάρτησης"
 
@@ -379,6 +399,7 @@ msgstr "Η δημιουργία ακυρώθηκε."
 msgid "The selected items must share a folder"
 msgstr "Τα επιλεγμένα στοιχεία πρέπει να βρίσκονται στον ίδιο φάκελο"
 
+#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Απαιτείται {tool} για τη δημιουργία αυτής της αρχειοθήκης."
 
@@ -398,6 +419,7 @@ msgstr "Εξαγωγή"
 msgid "Properties"
 msgstr "Ιδιότητες"
 
+#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Όγκος"
 
@@ -412,6 +434,9 @@ msgstr "Δεν υπάρχει αναγνώσιμος δίσκος"
 
 msgid "Unformatted"
 msgstr "Μη διαμορφωμένο"
+
+msgid "Filesystem unknown"
+msgstr "Άγνωστο σύστημα αρχείων"
 
 msgid "Locked"
 msgstr "Κλειδωμένο"
@@ -445,21 +470,45 @@ msgstr ""
 "Αυτός ο δίσκος δεν μπορεί να εξαγοραστεί. Αποσυμπλήρωσε τα αποθηκευτικά του "
 "ξεχωριστά."
 
+#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: η εξαγωγή χρειάζεται ένα αρχείο αρχειοθήκης."
 
+#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: δεν υπάρχει φάκελος προορισμού για την εξαγωγή."
 
+#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Η εξαγωγή {label} διακόπηκε."
+
+msgid "Copying"
+msgstr "Αντιγραφή"
+
+msgid "Moving"
+msgstr "Μετακίνηση"
 
 msgid "Moving to trash"
 msgstr "Μετακίνηση στα απορρίμματα"
 
+msgid "Deleting"
+msgstr "Διαγραφή"
+
+msgid "Extracting"
+msgstr "Εξαγωγή"
+
+msgid "Compressing"
+msgstr "Συμπίεση"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undoing"
+msgstr "Αναίρεση"
+
+#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: δεν υπάρχει τίποτα για εγγραφή."
 
+#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: δεν μπορεί να ξεκινήσει διεργασία για να το γράψει."
 
@@ -470,45 +519,63 @@ msgstr "Άνοιγμα με"
 msgid "No application is registered for this file."
 msgstr "Δεν έχει καταγραφεί καμία εφαρμογή για αυτό το αρχείο."
 
+#, rust-format
 msgid "Open with {name}"
 msgstr "Άνοιγμα με {name}"
 
+#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Δεν είναι δυνατό το άνοιγμα με {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Φάκελος χωρίς τίτλο"
 
+msgid "Copied"
+msgstr "Αντιγράφηκε"
+
+msgid "Moved"
+msgstr "Μεταφέρθηκε"
+
+#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: η επικόλληση χρειάζεται ένα φάκελο στο δίσκο."
 
+#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: δεν είναι αρχείο στο δίσκο."
 
+#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: δεν μπορεί να αντιγραφεί φάκελος στον εαυτό του."
 
+#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: βρίσκεται ήδη σε αυτόν τον φάκελο."
 
+#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: δεν μπορεί να μετακινηθεί φάκελος στον εαυτό του."
 
+#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: δεν μπορεί να χρησιμοποιηθεί ως όνομα."
 
+#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: είναι ήδη ενημερωμένο."
 
+#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: δεν έγινε επικόλληση."
 
+#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Η επικόλληση {items} στην τοποθεσία {place} ακυρώθηκε."
 
 msgid "Operation cancelled"
 msgstr "Η λειτουργία ακυρώθηκε"
 
+#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr ""
 "Δεν ήταν δυνατή η μετακίνηση στον Trash· το στοιχείο έμεινε στη θέση του: "
@@ -517,12 +584,15 @@ msgstr ""
 msgid "Cannot start a worker for this operation."
 msgstr "Δεν είναι δυνατή η εκκίνηση διεργασίας για αυτή τη λειτουργία."
 
+#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} διακόπηκε"
 
+#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} μεταφέρθηκαν στα απορρίμματα"
 
+#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} διαγράφηκαν"
 
@@ -541,21 +611,26 @@ msgstr "Λείπει ο κατάλογος προορισμού"
 msgid "Missing temporary file"
 msgstr "Λείπει το προσωρινό αρχείο"
 
+#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Το μεταφερόμενο αρχείο αποθηκεύτηκε στην τοποθεσία {place}"
 
+#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: η προέλευση και ο προορισμός είναι ίδιοι"
 
 msgid "Could not safely back up the existing file"
 msgstr "Δεν ήταν δυνατή η ασφαλής δημιουργία αντιγράφου του υπάρχοντος αρχείου"
 
+#, rust-format
 msgid "a file named {name} already exists."
 msgstr "υπάρχει ήδη αρχείο με όνομα {name}."
 
+#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: δεν είναι αρχείο στο δίσκο."
 
+#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: δεν είναι φάκελος στο δίσκο."
 
@@ -582,6 +657,7 @@ msgstr "Μετονομασία σελιδοδείκτη"
 msgid "A name is needed."
 msgstr "Απαιτείται όνομα."
 
+#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} στοιχείο"
@@ -590,6 +666,7 @@ msgstr[1] "{count} στοιχεία"
 msgid "Applications"
 msgstr "Εφαρμογές"
 
+#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} byte ελεύθερα"
 
@@ -698,6 +775,7 @@ msgstr "Νέος φάκελος (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Γονικός φάκελος"
 
+#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Αποθήκευση {count} αρχείου στον τρέχοντα φάκελο"
@@ -759,11 +837,23 @@ msgstr "Δεν υπάρχουν διαθέσιμα στοιχεία"
 msgid "No files here"
 msgstr "Κανένα αρχείο εδώ"
 
+msgid "Star"
+msgstr "Προσθήκη αστεριού"
+
+msgid "Unstar"
+msgstr "Αφαίρεση αστεριού"
+
 msgid "Bookmark This Folder"
 msgstr "Προσθήκη φακέλου στους σελιδοδείκτες"
 
 msgid "Remove Bookmark"
 msgstr "Αφαίρεση σελιδοδείκτη"
+
+msgid "Cut"
+msgstr "Αποκοπή"
+
+msgid "Paste"
+msgstr "Επικόλληση"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Extract to Folder"
@@ -835,6 +925,7 @@ msgstr "Κλείσιμο προεπισκόπησης"
 msgid "Select a file to preview"
 msgstr "Επιλέξτε ένα αρχείο για προεπισκόπηση"
 
+#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} στοιχείο επιλεγμένο · {size} σε αρχεία"
@@ -847,6 +938,10 @@ msgstr "Περιεχόμενα"
 msgid "Reading…"
 msgstr "Διαβάζω…"
 
+msgid "(Reading…)"
+msgstr "(Διαβάζω…)"
+
+#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -910,23 +1005,28 @@ msgstr "Αναζήτηση…"
 msgid "That search is too long to send."
 msgstr "Η αναζήτηση είναι πολύ μακριά για να σταλεί."
 
+#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Δεικτοδότηση {what} — {phase}"
 
+#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Δεικτοδότηση {what} — {done} από {total} έτοιμα"
 
+#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Εμφανίζονται {shown} από {total} ταιριάγματα"
 
 msgid "No matches"
 msgstr "Κανένας αντίστοιχος αποτέλεσμα"
 
+#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} στοιχείο"
 msgstr[1] "{count} στοιχεία"
 
+#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Η αναζήτηση δεν είναι διαθέσιμη: {reason}"
 
@@ -998,6 +1098,7 @@ msgstr "Ταχύτητα μεταφοράς"
 msgid "Measuring speed…"
 msgstr "Μέτρηση ταχύτητας…"
 
+#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} από {from} σε {to}"
 
@@ -1024,31 +1125,39 @@ msgstr "Σε παύση"
 msgid "Preparing…"
 msgstr "Προετοιμασία…"
 
+#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Σταμάτημένο · {percent}% c ολοκληρώστε"
 
+#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% c ολοκληρώστε"
 
+#, rust-format
 msgid "Paused · {written} written"
 msgstr "Σταμάτημένο · {written} γραμμένο"
 
+#, rust-format
 msgid "{written} so far"
 msgstr "{written} μέχρι τώρα"
 
+#, rust-format
 msgid "about {count} seconds"
 msgstr "περίπου {count} δευτερόλεπτα"
 
+#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} στοιχείο"
 msgstr[1] "{count} στοιχεία"
 
+#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "περίπου {count} ώρα"
 msgstr[1] "περίπου {count} ώρες"
 
+#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "περίπου {count} ημέρα"
@@ -1067,6 +1176,7 @@ msgstr "Ακύρωση Όλα"
 msgid "In progress"
 msgstr "Σε εξέλιξη"
 
+#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Εγχειρίσεις αρχείων ({count}) · {status}"
 
@@ -1077,32 +1187,40 @@ msgstr "Συνέχιση όλων"
 msgid "Show transfer details"
 msgstr "Εμφάνιση λεπτομερειών μεταφοράς"
 
+#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Επαναφέρθηκαν {rows} από τα απορρίμματα"
 
+#, rust-format
 msgid "Moved back {rows}"
 msgstr "Επαναφέρθηκαν {rows}"
 
+#, rust-format
 msgid "Removed {rows}"
 msgstr "Καταργήθηκαν {rows}"
 
+#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Ελέγξτε τον φάκελο {folder} για μη επαναφερθέντα αρχεία."
 
 msgid "Undoing stopped"
 msgstr "Αποτρέψιμο σταμάτημα"
 
+#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "αντικατέστησε το {name}· τα παλιά του περιεχόμενα χάθηκαν."
 
+#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "αντικατέστησε το {name} και δεν μπόρεσε να το διατηρήσει."
 
+#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Δεν ήταν δυνατή η επαναφορά του {name} ({error}). Το πρωτότυπο αποθηκεύτηκε "
 "σε {place}"
 
+#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} από {shown} αντικείμενο επιλεγμένο"
@@ -1137,9 +1255,11 @@ msgstr "Κύριο Μενού"
 msgid "Could not start loading this collection."
 msgstr "Δεν κατάφερα να ξεκινήσω φόρτωση αυτής της συλλογής."
 
+#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: δεν μπορεί να ξεκινήσει αναγνώστης."
 
+#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: οι αλλαγές εδώ δεν θα εμφανιστούν έως ότου φορτωθεί ξανά ο φάκελος."
@@ -1153,6 +1273,7 @@ msgstr "Χωρίς πρόσφατα αρχεία"
 msgid "Nothing starred yet"
 msgstr "Ακόμη τίποτα με σταυρό"
 
+#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} απρόσιτο"
 
@@ -1162,6 +1283,7 @@ msgstr "Είσοδος στη Λειτουργία Διαχειριστή"
 msgid "Restore this item from Trash before opening it."
 msgstr "Επαναφέρετε αυτό το στοιχείο από το ντεπόζιτο πριν το ανοίξετε."
 
+#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Δεν είναι δυνατό το άνοιγμα του {name}: {error}"
 
@@ -1235,6 +1357,7 @@ msgstr "Προβολή"
 msgid "Sort By"
 msgstr "Κατάταξη κατά"
 
+#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Δεν είναι δυνατή η σύνδεση δικτύου: {error}"
 
@@ -1264,9 +1387,11 @@ msgstr "Δεν μπόρεσε να δημιουργηθεί σύνδεσμος."
 msgid "Restoring from Trash"
 msgstr "Επαναφορά από το Trash"
 
+#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Κατάλογος βιβλιοθήκης αφαιρέθηκε για {name}"
 
+#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Κατάλογος βιβλιοθήκης {name}"
 
@@ -1276,6 +1401,7 @@ msgstr "Ο σελιδοδείκτης μετονομάστηκε"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Αυτός ο σελιδοδείκτης δεν βρίσκεται πλέον στην πλευρική στήλη"
 
+#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Διαγράψτε μόνιμα το {count} αντικείμενο?"
@@ -1287,6 +1413,7 @@ msgstr "Αυτά τα στοιχεία δεν μπορούν να ανακτηθ
 msgid "Delete Permanently"
 msgstr "Διαγραφή μόνιμα"
 
+#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Δεν ήταν δυνατή η αντιγραφή αρχείων: {error}"
 
@@ -1353,6 +1480,7 @@ msgstr "Η σύνδεση του Διαχειριστή έκλεισε. Εξέλ
 msgid "Select a file or folder first."
 msgstr "Επίλεξε πρώτα ένα αρχείο ή μια φωλιά."
 
+#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Να διαγραφεί μόνιμα το {path} και όλο το περιεχόμενό του;"
 
