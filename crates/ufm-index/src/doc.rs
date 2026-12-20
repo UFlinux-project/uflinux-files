@@ -153,8 +153,26 @@ impl Record {
         // The prefix field indexes the name without its extension too, so `notes`
         // finds `notes.odt`. One extra token per record, no extra tokenizer.
         doc.add_text(fields.name_prefix, &self.name);
-        if let Some(stem) = stem_of(&self.name) {
+        let stem = stem_of(&self.name);
+        if let Some(stem) = stem {
             doc.add_text(fields.name_prefix, stem);
+        }
+        use tantivy::tokenizer::{PreTokenizedString, Token};
+        for name in std::iter::once(self.name.as_str()).chain(stem) {
+            let text = format!("={}", name.to_lowercase());
+            doc.add_pre_tokenized_text(
+                fields.name_prefix,
+                PreTokenizedString {
+                    tokens: vec![Token {
+                        offset_from: 0,
+                        offset_to: text.len(),
+                        position: 0,
+                        text: text.clone(),
+                        position_length: 1,
+                    }],
+                    text,
+                },
+            );
         }
         if let Some(facet) = facet_for(&self.parent) {
             doc.add_facet(fields.parent, facet);

@@ -2149,9 +2149,9 @@ fn apply(ctx: &Ctx, mut event: Event) {
             for card in &cards {
                 if let CardId::Device { path, mountpoint } = &card.id
                     && let Some(volume) = &card.volume
-                    && ATTEMPTED.with_borrow_mut(|seen| seen.insert(volume.token.clone()))
                     && mountpoint.is_none()
                     && volume.automount
+                    && ATTEMPTED.with_borrow_mut(|seen| seen.insert(volume.token.clone()))
                 {
                     start_device_action(ctx, path.clone(), None, false, true);
                 }

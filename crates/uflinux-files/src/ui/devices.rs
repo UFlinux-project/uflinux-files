@@ -85,6 +85,7 @@ struct Inventory {
     dirty: Cell<bool>,
     pending: RefCell<Option<glib::SourceId>>,
     watch: RefCell<Option<gio::FileMonitor>>,
+    udisks: RefCell<Vec<gio::SignalSubscription>>,
 }
 thread_local! {static INVENTORY:Rc<Inventory>=Inventory::start();}
 impl Inventory {
@@ -117,6 +118,42 @@ impl Inventory {
             });
             inv.watch.replace(Some(dev));
         }
+        // A new block node can exist before UDisks has probed its filesystem.
+        // Refresh when its properties become available, even if /dev is unchanged.
+        let weak = Rc::downgrade(&inv);
+        glib::spawn_future_local(async move {
+            let Ok(bus) = gio::bus_get_future(gio::BusType::System).await else {
+                return;
+            };
+            let Some(inv) = weak.upgrade() else {
+                return;
+            };
+            let changed = move |_: gio::DBusSignalRef<'_>| {
+                if let Some(inv) = weak.upgrade() {
+                    inv.schedule();
+                }
+            };
+            inv.udisks.borrow_mut().extend([
+                bus.subscribe_to_signal(
+                    Some(SERVICE),
+                    Some("org.freedesktop.DBus.ObjectManager"),
+                    None,
+                    Some("/org/freedesktop/UDisks2"),
+                    None,
+                    gio::DBusSignalFlags::NONE,
+                    changed.clone(),
+                ),
+                bus.subscribe_to_signal(
+                    Some(SERVICE),
+                    Some("org.freedesktop.DBus.Properties"),
+                    Some("PropertiesChanged"),
+                    None,
+                    Some(BLOCK),
+                    gio::DBusSignalFlags::NONE,
+                    changed,
+                ),
+            ]);
+        });
         let weak = Rc::downgrade(&inv);
         glib::timeout_add_local(Duration::from_secs(30), move || {
             let Some(inv) = weak.upgrade() else {
@@ -216,9 +253,16 @@ fn local() -> Vec<Card> {
     if !output.status.success() {
         return Vec::new();
     }
-    let Ok(json) = serde_json::from_slice::<Value>(&output.stdout) else {
+    let Ok(mut json) = serde_json::from_slice::<Value>(&output.stdout) else {
         return Vec::new();
     };
+    if let Some(roots) = json.get_mut("blockdevices").and_then(Value::as_array_mut)
+        && let Ok((_, objects)) = inventory()
+    {
+        for root in roots {
+            enrich_filesystem(root, &objects);
+        }
+    }
     let fs = FsInfo::new();
     let mut cards = Vec::new();
     if let Some(roots) = json.get("blockdevices").and_then(Value::as_array) {
@@ -227,6 +271,34 @@ fn local() -> Vec<Card> {
         }
     }
     cards
+}
+
+fn enrich_filesystem(node: &mut Value, objects: &Objects) {
+    if let Some(block) = field(node, "path").and_then(|path| block_for(objects, path.as_ref())) {
+        let value = |key| block.get(key).and_then(glib::Variant::str);
+        for (field_name, property_name) in [
+            ("fstype", "IdType"),
+            ("label", "IdLabel"),
+            ("uuid", "IdUUID"),
+        ] {
+            if field(node, field_name).is_none()
+                && let Some(data) = value(property_name).filter(|data| !data.is_empty())
+            {
+                node[field_name] = data.into();
+            }
+        }
+        node["udisks-blank"] =
+            (value("IdType") == Some("") && value("IdUsage") == Some("")).into();
+        node["udisks-automount"] = (property(block, "HintAuto")
+            && !property(block, "HintSystem")
+            && !property(block, "HintIgnore"))
+        .into();
+    }
+    if let Some(children) = node.get_mut("children").and_then(Value::as_array_mut) {
+        for child in children {
+            enrich_filesystem(child, objects);
+        }
+    }
 }
 
 fn external_shares(cards: &mut Vec<Card>) {
@@ -432,7 +504,10 @@ fn visit_volume(
         Some(match fstype {
             "" if optical && size == 0 => super::window::mark("No disc"),
             "" if optical => super::window::mark("No readable disc"),
-            "" => super::window::mark("Unformatted"),
+            "" if node["udisks-blank"].as_bool() == Some(true) => {
+                super::window::mark("Unformatted")
+            }
+            "" => super::window::mark("Filesystem unknown"),
             "crypto_LUKS" => super::window::mark("Locked"),
             "ext2" | "ext3" | "ext4" | "btrfs" | "xfs" | "f2fs" | "vfat" | "exfat" | "ntfs"
             | "ntfs3" | "iso9660" | "udf" => super::window::mark("Not mounted"),
@@ -463,15 +538,16 @@ fn visit_volume(
             && leaf
             && !optical
             && (standalone_disk || kind == "part")
-            && (blank || removable)
-            && !matches!(state, Some("Locked" | "Unsupported"))
-            && !matches!(fstype, "crypto_LUKS" | "LVM2_member" | "linux_raid_member"),
+            && blank,
         eject: safe && (removable || optical),
         mount: state == Some("Not mounted"),
         managed: mountpoint.as_ref().is_some_and(|p| {
             private(p) || p.starts_with("/run/media") || p.starts_with("/media") && !system
         }),
-        automount: removable && !system && state == Some("Not mounted"),
+        automount: removable
+            && !system
+            && state == Some("Not mounted")
+            && node["udisks-automount"].as_bool() == Some(true),
     };
     cards.push(Card {
         id: CardId::Device {
@@ -909,6 +985,8 @@ mod tests {
     fn only_blank_internal_or_writable_removable_volumes_offer_format() {
         let mut disk = serde_json::json!({"path":"/dev/sdb","type":"disk","size":4096,
             "disk-seq":17,"ro":false,"maj:min":"8:16"});
+        assert!(!volumes(&disk)[0].format);
+        disk["udisks-blank"] = true.into();
         let blank = volumes(&disk).remove(0);
         assert!(blank.blank && blank.format && !blank.eject);
         assert_eq!(
@@ -927,7 +1005,7 @@ mod tests {
         assert!(!volumes(&disk)[0].format);
         disk["tran"] = "usb".into();
         let usb = volumes(&disk).remove(0);
-        assert!(usb.format && usb.eject && usb.mount && !usb.blank);
+        assert!(!usb.format && usb.eject && usb.mount && !usb.blank);
         disk["disk-seq"] = 18.into();
         assert_ne!(usb.token, volumes(&disk)[0].token);
         disk["ro"] = true.into();
@@ -943,7 +1021,7 @@ mod tests {
     fn a_system_mount_protects_the_entire_disk_including_blank_siblings() {
         let mut disk = serde_json::json!({"path":"/dev/sdb","type":"disk","size":4096,
             "disk-seq":17,"ro":false,"pttype":"gpt","children":[
-            {"type":"part","path":"/dev/sdb1","pttype":"gpt","ro":false,"size":2048},
+            {"type":"part","path":"/dev/sdb1","pttype":"gpt","ro":false,"size":2048,"udisks-blank":true},
             {"type":"part","path":"/dev/sdb2","fstype":"ext4","size":2048,"ro":false}]});
         let parts = volumes(&disk);
         assert_eq!(parts.len(), 2);
@@ -1003,7 +1081,41 @@ mod tests {
         assert_eq!(cards[0].detail, "Internal SSD · ext4 · /dev/sda1");
         assert_eq!(cards[1].detail, "External SSD · /dev/sdb");
         assert_eq!(cards[1].usage, "250 GB");
-        assert_eq!(cards[1].state, Some("Unformatted"));
+        assert_eq!(cards[1].state, Some("Filesystem unknown"));
+    }
+
+    #[test]
+    fn udisks_supplies_missing_fat_metadata_for_usb_disks_and_partitions() {
+        use glib::variant::ToVariant;
+
+        for path in ["/dev/sdb", "/dev/sdb1"] {
+            let block = Props::from([
+                ("Device".into(), [path.as_bytes(), &[0]].concat().to_variant()),
+                ("IdType".into(), "vfat".to_variant()),
+                ("IdLabel".into(), "QAUSB".to_variant()),
+                ("IdUUID".into(), "C001-FEED".to_variant()),
+                ("IdUsage".into(), "filesystem".to_variant()),
+                ("HintAuto".into(), true.to_variant()),
+            ]);
+            let objects = Objects::from([(
+                glib::variant::ObjectPath::try_from("/test/block").unwrap(),
+                [(BLOCK.to_string(), block)].into(),
+            )]);
+            let mut disk = serde_json::json!({"path":"/dev/sdb","type":"disk",
+                "size":4096,"disk-seq":17,"ro":false,"tran":"usb"});
+            if path != "/dev/sdb" {
+                disk["children"] = serde_json::json!([{"path":path,"type":"part",
+                    "size":2048,"ro":false}]);
+            }
+            enrich_filesystem(&mut disk, &objects);
+            let mut cards = Vec::new();
+            visit(&disk, &FsInfo::new(), &mut cards, false, None);
+            let card = cards.remove(0);
+            assert_eq!(card.label, "QAUSB");
+            assert_eq!(card.state, Some("Not mounted"));
+            let volume = card.volume.unwrap();
+            assert!(volume.mount && volume.automount && !volume.format);
+        }
     }
 
     #[test]

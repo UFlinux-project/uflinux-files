@@ -27,7 +27,7 @@ use std::collections::BTreeSet;
 use tantivy::collector::{Count, TopDocs};
 use tantivy::query::{
     AllQuery, BooleanQuery, BoostQuery, ConstScoreQuery, DisjunctionMaxQuery, EmptyQuery, Occur,
-    PhrasePrefixQuery, Query, TermQuery,
+    PhrasePrefixQuery, PhraseQuery, Query, TermQuery,
 };
 use tantivy::schema::{Facet, Field, IndexRecordOption, Value as _};
 use tantivy::snippet::SnippetGenerator;
@@ -356,7 +356,9 @@ pub fn build_query(handle: &IndexHandle, request: &Request) -> Result<Box<dyn Qu
         ));
         // The n-gram field only holds prefixes of length 2..=5, so within that
         // window a term query there is exact and costs one dictionary lookup.
-        if word.chars().count() >= PREFIX_MIN && word.chars().count() <= PREFIX_MAX {
+        if (apps || index + 1 == words.len())
+            && (PREFIX_MIN..=PREFIX_MAX).contains(&word.chars().count())
+        {
             clauses.push((
                 Occur::Should,
                 ranked(
@@ -374,52 +376,56 @@ pub fn build_query(handle: &IndexHandle, request: &Request) -> Result<Box<dyn Qu
                 ),
             ));
         }
-        if apps {
-            // A launcher query can mix name, description and keyword tokens.
-            // Every word must match, even when a label filter is also set.
-            if index + 1 == words.len() {
-                for field in std::iter::once(fields.name).chain(content) {
-                    let mut prefix =
-                        PhrasePrefixQuery::new(vec![Term::from_field_text(field, word)]);
-                    prefix.set_max_expansions(MAX_EXPANSIONS);
-                    clauses.push((
-                        Occur::Should,
-                        ranked(
-                            Box::new(prefix),
-                            if field == fields.name {
-                                PREFIX_BOOST
-                            } else {
-                                CONTENT_BOOST
-                            },
-                        ),
-                    ));
-                }
+        // All words must match. Only the last word can still be incomplete.
+        if index + 1 == words.len() {
+            for field in std::iter::once(fields.name).chain(content.filter(|_| apps)) {
+                let mut prefix =
+                    PhrasePrefixQuery::new(vec![Term::from_field_text(field, word)]);
+                prefix.set_max_expansions(MAX_EXPANSIONS);
+                clauses.push((
+                    Occur::Should,
+                    ranked(
+                        Box::new(prefix),
+                        if field == fields.name {
+                            PREFIX_BOOST
+                        } else {
+                            CONTENT_BOOST
+                        },
+                    ),
+                ));
             }
-            let alternatives = clauses.split_off(term_start);
-            clauses.push((Occur::Must, Box::new(BooleanQuery::new(alternatives))));
         }
+        let alternatives = clauses.split_off(term_start);
+        clauses.push((Occur::Must, Box::new(BooleanQuery::new(alternatives))));
     }
 
-    // The last word is also matched as a prefix, so `repo` finds `report.pdf`
-    // while the user is still typing - and keeps finding it after Enter, rather
-    // than having a result disappear between the last keystroke and the search.
-    if !apps && let Some(last) = words.last() {
-        let mut prefix = PhrasePrefixQuery::new(vec![Term::from_field_text(fields.name, last)]);
-        prefix.set_max_expansions(MAX_EXPANSIONS);
-        clauses.push((Occur::Should, ranked(Box::new(prefix), PREFIX_BOOST)));
+    if !apps && words.len() > 1 {
+        let terms = words
+            .iter()
+            .map(|word| Term::from_field_text(fields.name, word))
+            .collect();
+        clauses.push((
+            Occur::Should,
+            ranked(Box::new(PhraseQuery::new(terms)), NAME_BOOST),
+        ));
+    }
+    if !apps && !words.is_empty() {
+        clauses.push((
+            Occur::Should,
+            Box::new(ConstScoreQuery::new(
+                term_query(Term::from_field_text(
+                    fields.name_prefix,
+                    &format!("={}", text.trim().to_lowercase()),
+                )),
+                1000.0,
+            )),
+        ));
     }
 
     if clauses.is_empty() {
         return Ok(Box::new(AllQuery));
     }
-    let mut query = BooleanQuery::new(clauses);
-    if !apps && !words.is_empty() {
-        // Without this, the presence of any `Must` - the scope, a label - drops
-        // the requirement to zero and the text becomes decoration: every document
-        // in scope would match, ranked by nothing.
-        query.set_minimum_number_should_match(1);
-    }
-    Ok(Box::new(query))
+    Ok(Box::new(BooleanQuery::new(clauses)))
 }
 
 /// Collect one page and the total, in one pass. Each ordering is a different
@@ -684,6 +690,27 @@ mod tests {
             paths(&hits).contains(&"/home/u/Documents/summary.txt"),
             "a body match still belongs in the results: {hits:?}"
         );
+    }
+
+    #[test]
+    fn a_hyphenated_filename_requires_every_word_and_ranks_the_exact_name_first() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let handle = handle(dir.path());
+        index(&handle, [
+            folder("/home/u/9"),
+            file("/home/u/9/qa-scan-9-19999.txt"),
+            file("/home/u/9/qa-scan-9-199990.txt"),
+            file("/home/u/9/qa-scan-9-19998.txt"),
+            file("/home/u/9/qa-other-9-19999.txt"),
+        ]);
+        let hits = search(&handle, &Request {
+            text: "qa-scan-9-19999".into(),
+            ..Request::default()
+        }).expect("search");
+        assert_eq!(paths(&hits), [
+            "/home/u/9/qa-scan-9-19999.txt",
+            "/home/u/9/qa-scan-9-199990.txt",
+        ]);
     }
 
     #[test]
