@@ -893,6 +893,24 @@ impl IconCells {
         });
     }
 
+    fn watch(self: &Rc<Self>, item: &gtk::ListItem, image: &gtk::Image, thumbs: &Pipeline) {
+        let weak = item.downgrade();
+        let size = Rc::clone(self);
+        let pipeline = thumbs.clone();
+        image.connect_map(move |_| {
+            if let Some(item) = weak.upgrade()
+                && let Some(row) = item.item().and_downcast::<Row>()
+            {
+                size.paint(&item, &row, &pipeline);
+            }
+        });
+        let pipeline = thumbs.clone();
+        image.connect_unmap(move |image| {
+            pipeline.cancel(image);
+            image.clear();
+        });
+    }
+
     fn paint(&self, item: &gtk::ListItem, row: &Row, thumbs: &Pipeline) {
         let Some(cell) = item.child() else { return };
         let found = parts(Some(&cell));
@@ -906,10 +924,15 @@ impl IconCells {
                     .contains(EntryFlags::APPLICATION)
                     .then(|| e.icon_key.clone())
             }) {
+                thumbs.cancel(&image);
                 super::applications::icon(&image, &icon, size);
             } else {
                 regular_icon(&image, &row.icon_name(), size);
-                thumbs.request(&image, row, size);
+                if image.is_mapped() {
+                    thumbs.request(&image, row, size);
+                } else {
+                    thumbs.cancel(&image);
+                }
             }
         }
         if let Some(label) = found.label {
@@ -925,6 +948,19 @@ impl IconCells {
     }
 }
 
+fn cancel_on_unbind(factory: &gtk::SignalListItemFactory, thumbs: &Pipeline) {
+    let pending = thumbs.clone();
+    factory.connect_unbind(move |_, object| {
+        if let Some(item) = object.downcast_ref::<gtk::ListItem>()
+            && let Some(cell) = item.child()
+            && let Some(image) = parts(Some(&cell)).icon
+        {
+            pending.cancel(&image);
+            image.clear();
+        }
+    });
+}
+
 /// Grid and columns mode: icon above a wrapped name, centred.
 ///
 /// Shared with the column panes so that a folder looks the same in the grid and
@@ -937,6 +973,8 @@ pub(super) fn grid_factory(
     let factory = gtk::SignalListItemFactory::new();
     let size = Rc::clone(&icon_size);
     let on_press = Rc::clone(on_press);
+    let watch = thumbs.clone();
+    cancel_on_unbind(&factory, &thumbs);
     factory.connect_setup(move |_factory, object| {
         let Some(item) = object.downcast_ref::<gtk::ListItem>() else {
             return;
@@ -947,6 +985,7 @@ pub(super) fn grid_factory(
         cell.set_width_request(106);
         let image = gtk::Image::new();
         image.set_pixel_size(size.get());
+        size.watch(item, &image, &watch);
         image.set_halign(gtk::Align::Center);
         let icon = star_overlay(&image, size.get());
         let label = name_label();
@@ -1085,6 +1124,8 @@ fn list_factory(
     let factory = gtk::SignalListItemFactory::new();
     let size = Rc::clone(&icon_size);
     let on_press = Rc::clone(on_press);
+    let watch = thumbs.clone();
+    cancel_on_unbind(&factory, &thumbs);
     factory.connect_setup(move |_factory, object| {
         let Some(item) = object.downcast_ref::<gtk::ListItem>() else {
             return;
@@ -1109,6 +1150,7 @@ fn list_factory(
             row.add_css_class("ufm-row");
             let image = gtk::Image::new();
             image.set_pixel_size(size.get());
+            size.watch(item, &image, &watch);
             row.append(&star_overlay(&image, size.get()));
             row.append(&label);
             row.upcast()

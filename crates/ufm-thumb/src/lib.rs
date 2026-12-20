@@ -27,11 +27,9 @@
 //! safe direction: touching a picture regenerates its thumbnail, and a thumbnail
 //! that is merely too new is rebuilt rather than served wrong.
 //!
-//! Decoding is the expensive part, and it is bounded twice. The source is refused
-//! unless it is small enough to plausibly be an icon-sized picture
-//! ([`MAX_SOURCE_BYTES`]), and the decode asks `GdkPixbuf` for the requested size
-//! directly, so a 24-megapixel photo is downsampled while it is read rather than
-//! decoded at full size and shrunk afterwards.
+//! Check compressed size and charge estimated RGBA bytes across concurrent
+//! jobs. The decoder also receives the requested size for scaled decoding.
+//! A loader can still need additional working memory.
 //!
 //! Nothing here knows about the main loop or about widgets. [`bytes`] is a
 //! blocking call, and a caller that cannot afford to block calls it from a
@@ -39,7 +37,8 @@
 
 pub mod media;
 
-use std::io::Write;
+use std::io::{Read, Write};
+use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 
 use gdk_pixbuf::Pixbuf;
@@ -128,13 +127,17 @@ pub fn preview(job: &Job, cancel: impl Fn() -> bool) -> Option<Vec<u8>> {
     if cancel() {
         return None;
     }
-    if !media::supported(&job.path, 0) {
-        return bytes(job);
-    }
     if let Some(png) = cached(job) {
         return Some(png);
     }
-    let png = media::extract(job, &cancel)?;
+    if cancel() {
+        return None;
+    }
+    let png = if media::supported(&job.path, 0) {
+        media::extract(job, &cancel)?
+    } else {
+        make(job)?
+    };
     if cancel() {
         return None;
     }
@@ -146,7 +149,12 @@ pub fn preview(job: &Job, cancel: impl Fn() -> bool) -> Option<Vec<u8>> {
 #[must_use]
 pub fn cached(job: &Job) -> Option<Vec<u8>> {
     let path = cached_path(&job.path, job.size)?;
-    let cache = std::fs::metadata(&path).ok()?;
+    let file = std::fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NONBLOCK | libc::O_NOFOLLOW)
+        .open(&path)
+        .ok()?;
+    let cache = file.metadata().ok()?;
     if !cache.is_file() || cache.len() == 0 || cache.len() > MAX_SOURCE_BYTES {
         return None;
     }
@@ -160,10 +168,85 @@ pub fn cached(job: &Job) -> Option<Vec<u8>> {
     if !fresh {
         return None;
     }
-    let bytes = std::fs::read(&path).ok()?;
+    let mut bytes = Vec::with_capacity(cache.len() as usize);
+    file.take(cache.len()).read_to_end(&mut bytes).ok()?;
+    if bytes.len() as u64 != cache.len() {
+        return None;
+    }
     let (width, height) = png_size(&bytes)?;
     let edge = u32::from(width.max(height));
     (edge >= job.size && edge <= MAX_SIZE && width > 0 && height > 0).then_some(bytes)
+}
+
+// A compressed source cap alone does not bound the pixel allocation. Charge
+// the full RGBA dimensions even when a loader supports scaled decoding.
+static DECODING: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+struct Decode(usize);
+impl Decode {
+    fn reserve(width: i32, height: i32) -> Option<Self> {
+        use std::sync::atomic::Ordering::Relaxed;
+        static LIMIT: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+        let limit = *LIMIT.get_or_init(|| {
+            let small = std::fs::read_to_string("/proc/meminfo")
+                .ok()
+                .and_then(|text| {
+                    text.lines().find_map(|line| {
+                        line.strip_prefix("MemTotal:")?
+                            .split_whitespace()
+                            .next()?
+                            .parse::<u64>()
+                            .ok()
+                    })
+                })
+                .is_some_and(|kb| kb <= 2 * 1024 * 1024);
+            if small { 64 << 20 } else { 256 << 20 }
+        });
+        if !(8..=32768).contains(&width) || !(8..=32768).contains(&height) {
+            return None;
+        }
+        let size = (width as usize)
+            .checked_mul(height as usize)?
+            .checked_mul(4)?;
+        let mut used = DECODING.load(Relaxed);
+        // Keep small icon decodes off the procfs path.
+        let limit = if used.checked_add(size)? > 32 << 20
+            && std::fs::read_to_string("/proc/meminfo")
+                .ok()
+                .and_then(|text| {
+                    text.lines().find_map(|line| {
+                        line.strip_prefix("MemAvailable:")?
+                            .split_whitespace()
+                            .next()?
+                            .parse::<u64>()
+                            .ok()
+                    })
+                })
+                .is_some_and(|kb| kb < 160 * 1024)
+        {
+            32 << 20
+        } else {
+            limit
+        };
+        loop {
+            let next = used.checked_add(size).filter(|n| *n <= limit)?;
+            match DECODING.compare_exchange_weak(used, next, Relaxed, Relaxed) {
+                Ok(_) => break,
+                Err(now) => used = now,
+            }
+        }
+        Some(Self(size))
+    }
+}
+impl Drop for Decode {
+    fn drop(&mut self) {
+        DECODING.fetch_sub(self.0, std::sync::atomic::Ordering::Relaxed);
+    }
+}
+#[test]
+fn decode_budget_rejects_extreme_dimensions() {
+    assert!(Decode::reserve(32768, 32768).is_none());
+    assert!(Decode::reserve(i32::MAX, 10).is_none());
+    assert!(Decode::reserve(1024, 1024).is_some());
 }
 
 /// Decode and encode a thumbnail, without looking at the cache.
@@ -180,7 +263,8 @@ pub fn make(job: &Job) -> Option<Vec<u8>> {
     // before anything is allocated. An image too small to fill a cell is refused
     // the same way, and for the same reason as below.
     let (_format, width, height) = Pixbuf::file_info(&job.path)?;
-    if width < 8 || height < 8 || !available() {
+    let _reservation = Decode::reserve(width, height)?;
+    if !available() {
         return None;
     }
     let edge = i32::try_from(job.size).ok()?;
@@ -211,10 +295,21 @@ fn store(job: &Job, png: &[u8]) {
     let Some(dir) = path.parent() else {
         return;
     };
-    if std::fs::create_dir_all(dir).is_err() {
+    if std::fs::DirBuilder::new()
+        .recursive(true)
+        .mode(0o700)
+        .create(dir)
+        .is_err()
+    {
         return;
     }
-    let _ = std::fs::write(&path, png);
+    // Atomic visibility for the provider and all windows. A cache miss is
+    // cheap, so avoid a synchronous flush for every image in a directory.
+    if let Ok(mut temp) = tempfile::NamedTempFile::new_in(dir)
+        && temp.write_all(png).is_ok()
+    {
+        let _ = temp.persist(path);
+    }
 }
 
 /// Where a thumbnail of `size` for `source` lives:

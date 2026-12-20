@@ -1,4 +1,4 @@
-//! The bus surface: one object, five methods, two signals.
+//! The session bus interface for on-demand search.
 //!
 //! Everything here is translation. A D-Bus call arrives, [`ufm_search::Engine::dispatch`]
 //! decides what it means, and the answer goes back. The engine is deliberately
@@ -63,6 +63,10 @@ pub const XML: &str = r#"<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object
       <arg name="body" type="s" direction="in"/>
       <arg name="reply" type="s" direction="out"/>
     </method>
+    <method name="Indexing">
+      <arg name="body" type="s" direction="in"/>
+      <arg name="reply" type="s" direction="out"/>
+    </method>
     <method name="Status">
       <arg name="body" type="s" direction="in"/>
       <arg name="reply" type="s" direction="out"/>
@@ -105,6 +109,17 @@ struct Core {
     engine: Arc<Engine>,
     queue: Arc<Queue>,
     idle: Mutex<Idle>,
+}
+
+fn memory_kib(path: &str, key: &str) -> Option<u64> {
+    std::fs::read_to_string(path)
+        .ok()?
+        .lines()
+        .find_map(|line| {
+            let mut fields = line.strip_prefix(key)?.split_whitespace();
+            let kib = fields.next()?.parse().ok()?;
+            (fields.next()? == "kB").then_some(kib)
+        })
 }
 
 impl Core {
@@ -153,7 +168,13 @@ impl Core {
     fn expired_at(&self, now: Instant) -> bool {
         let mut idle = self.idle();
         idle.set_busy(self.engine.is_busy() || !self.queue.is_empty());
-        idle.expired(now)
+        // A dropped writer can leave more than the entire 24 MiB idle
+        // budget in anonymous pages. Reopening its warm reader is cheap.
+        let pressure = self.engine.searching(ufm_index::IndexKind::Files)
+            && idle.quiet_for() >= Duration::from_secs(20)
+            && (memory_kib("/proc/meminfo", "MemAvailable:").is_some_and(|kb| kb < 160 * 1024)
+                || memory_kib("/proc/self/status", "RssAnon:").is_some_and(|kb| kb > 24 * 1024));
+        idle.expired_under(now, pressure)
     }
 
     fn should_exit(&self) -> bool {
@@ -181,7 +202,9 @@ impl Core {
                 // it. Without this, a crawl longer than `idle_exit_secs` would be
                 // followed by an exit that throws away the warm searcher it just built.
                 self.touch();
-                self.emit(CHANGED, &changed);
+                if changed.generation != 0 {
+                    self.emit(CHANGED, &changed);
+                }
             }
             Event::Failed { kind, message } => {
                 self.touch();
@@ -432,8 +455,6 @@ impl Outcome {
 /// list — looks like a search that found nothing rather than as a call that was never
 /// understood.
 fn handle(core: &Core, method: &str, parameters: glib::Variant) -> Outcome {
-    core.touch();
-
     let refuse = |error: WireError| Outcome::Refuse {
         error,
         message: error.message().to_string(),
@@ -442,6 +463,15 @@ fn handle(core: &Core, method: &str, parameters: glib::Variant) -> Outcome {
     let Some((body,)) = parameters.get::<(String,)>() else {
         return refuse(WireError::Invalid);
     };
+    // A background scheduler can check a running daemon without keeping
+    // it alive, opening either index or requesting any work.
+    if method == "Indexing" {
+        if body != "{}" {
+            return refuse(WireError::Invalid);
+        }
+        return Outcome::Reply((core.engine.is_busy() || !core.queue.is_empty()).to_string());
+    }
+    core.touch();
     if method == "PrepareSearch" {
         if body.len() > 256 {
             return refuse(WireError::Invalid);
@@ -658,6 +688,17 @@ mod tests {
             Outcome::Reply(_)
         ));
         assert!(fixture.core.queue().is_empty());
+    }
+
+    #[test]
+    fn scheduler_probe_reports_work_without_touching_the_idle_clock() {
+        let f = core_over(3600);
+        let before = f.core.quiet_for();
+        assert_eq!(f.ask("Indexing", "{}"), Outcome::Reply("false".into()));
+        let _held = f.core.engine().acquire().unwrap();
+        assert_eq!(f.ask("Indexing", "{}"), Outcome::Reply("true".into()));
+        assert!(f.core.quiet_for() >= before);
+        assert!(f.core.queue().is_empty());
     }
 
     #[test]

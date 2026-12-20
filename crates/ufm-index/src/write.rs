@@ -361,8 +361,13 @@ impl<'a> Writer<'a> {
     /// is opened with, and a second document for the same path would show the same
     /// file twice in the results.
     pub fn upsert(&mut self, record: &Record) -> Result<()> {
-        let doc = record.to_doc(self.handle.fields());
         self.inner.delete_term(record.term(self.handle.fields()));
+        self.insert_after_clear(record)
+    }
+
+    /// Requires that this path has already been removed.
+    pub fn insert_after_clear(&mut self, record: &Record) -> Result<()> {
+        let doc = record.to_doc(self.handle.fields());
         self.inner
             .add_document(doc)
             .map_err(|e| Error::Search(format!("cannot index {}: {e}", record.path)))?;

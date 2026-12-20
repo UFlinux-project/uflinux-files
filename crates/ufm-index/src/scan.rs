@@ -187,6 +187,29 @@ impl<'p, E: Extractor> Scanner<'p, E> {
     /// [`CrawlStats::unreadable`], because an unmounted `~/Documents` is a normal
     /// state for a home directory to be in.
     pub fn crawl(&self, root: &Path, writer: &mut Writer<'_>) -> Result<CrawlStats> {
+        self.walk(root, writer, false)
+    }
+
+    fn walk(&self, root: &Path, writer: &mut Writer<'_>, cleared: bool) -> Result<CrawlStats> {
+        self.visit_names(root, &mut |mut record, stats| {
+            if record.kind != Kind::Directory && self.wants_content(&record) {
+                self.fill_content(&mut record, writer, stats)?;
+            }
+            if cleared {
+                writer.insert_after_clear(&record)
+            } else {
+                writer.upsert(&record)
+            }
+        })
+    }
+
+    /// The same filtering, metadata and cancellation checkpoints as a crawl,
+    /// without opening a writer or extracting body text.
+    pub fn visit_names(
+        &self,
+        root: &Path,
+        emit: &mut dyn FnMut(Record, &mut CrawlStats) -> Result<()>,
+    ) -> Result<CrawlStats> {
         let started = Instant::now();
         let mut stats = CrawlStats::default();
         let walk = WalkDir::new(root)
@@ -227,7 +250,7 @@ impl<'p, E: Extractor> Scanner<'p, E> {
             if pruned && !entry.file_type().is_dir() {
                 continue;
             }
-            self.record_for(&entry, self.base.unwrap_or(root), writer, &mut stats)?;
+            self.record_for(&entry, self.base.unwrap_or(root), &mut stats, emit)?;
             if pruned {
                 stats.pruned += 1;
                 iter.skip_current_dir();
@@ -282,7 +305,9 @@ impl<'p, E: Extractor> Scanner<'p, E> {
         writer.remove(dir_str)?;
         // Depth is measured from here, so a deep folder re-reads as deeply as a
         // crawl of it would.
-        self.crawl(dir, writer)
+        // The parent facet and exact root path have both been deleted.
+        // Re-add this walk without accumulating a delete per entry.
+        self.walk(dir, writer, true)
     }
 
     /// Build and write the record for one walked entry.
@@ -290,8 +315,8 @@ impl<'p, E: Extractor> Scanner<'p, E> {
         &self,
         entry: &walkdir::DirEntry,
         base: &Path,
-        writer: &mut Writer<'_>,
         stats: &mut CrawlStats,
+        emit: &mut dyn FnMut(Record, &mut CrawlStats) -> Result<()>,
     ) -> Result<()> {
         let path = entry.path();
         let Ok(metadata) = entry.metadata() else {
@@ -320,10 +345,8 @@ impl<'p, E: Extractor> Scanner<'p, E> {
         }
         if record.kind == Kind::Directory {
             stats.directories += 1;
-        } else if self.wants_content(&record) {
-            self.fill_content(&mut record, writer, stats)?;
         }
-        writer.upsert(&record)?;
+        emit(record, stats)?;
         stats.indexed += 1;
         Ok(())
     }
@@ -495,6 +518,41 @@ mod tests {
         // report.txt and todo.md are small text files. photo.bin has no text MIME,
         // big.txt is over the limit, and .bashrc has no extension to guess from.
         assert_eq!(stats.extracted, 2, "{stats:?}");
+    }
+
+    #[test]
+    fn overlapping_resyncs_and_ordinary_crawls_keep_one_record_per_path() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().join("root");
+        tree(&root);
+        let docs = root.join("Documents");
+        let index = handle(&dir.path().join("index"));
+        let policy = ScanPolicy::default();
+        let scanner = Scanner::<PlainText>::new(&policy, None);
+        let mut writer = index.writer(WritePolicy::default()).unwrap();
+        scanner.resync_dir(&root, &mut writer).unwrap();
+        scanner.resync_dir(&docs, &mut writer).unwrap();
+        let mut original = paths_of(&index, &mut writer);
+        original.sort();
+        assert_eq!(original.len(), 9);
+        assert!(original.windows(2).all(|pair| pair[0] != pair[1]));
+        scanner.resync_dir(&docs, &mut writer).unwrap();
+        scanner.resync_dir(&root, &mut writer).unwrap();
+        scanner.crawl(&docs, &mut writer).unwrap();
+        let mut after = paths_of(&index, &mut writer);
+        after.sort();
+        assert_eq!(after, original);
+        fs::rename(docs.join("report.txt"), docs.join("new.txt")).unwrap();
+        scanner.resync_dir(&root, &mut writer).unwrap();
+        let mut after = paths_of(&index, &mut writer);
+        after.sort();
+        for path in &mut original {
+            if path.ends_with("/report.txt") {
+                *path = docs.join("new.txt").display().to_string();
+            }
+        }
+        original.sort();
+        assert_eq!(after, original);
     }
 
     #[test]

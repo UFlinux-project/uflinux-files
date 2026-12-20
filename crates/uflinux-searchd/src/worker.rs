@@ -223,7 +223,15 @@ fn run(engine: Arc<Engine>, queue: Arc<Queue>, sink: Sink) {
             let sink = Arc::clone(&sink);
             move |progress: &Progress| sink(Event::Progress(progress.clone()))
         };
-        let result = engine.run_interruptible(
+        let bulk: &ufm_search::BulkWriter<'_> = &|config, roots, progress, checkpoint| {
+            crate::bulk::run(config, roots, progress, &|| {
+                if queue.lock().closed {
+                    return Err(ufm_search::Error::Cancelled);
+                }
+                checkpoint()
+            })
+        };
+        let result = engine.run_supervised(
             &task,
             &mut report,
             || {
@@ -245,7 +253,7 @@ fn run(engine: Arc<Engine>, queue: Arc<Queue>, sink: Sink) {
                         false
                     }
                 } {
-                    match engine.crawl_apps(&mut |_| {}) {
+                    match engine.supervised_apps(&mut |_| {}, Some(bulk)) {
                         Ok(changed) => sink(Event::Changed(changed)),
                         Err(e) => {
                             engine.retry(ufm_index::IndexKind::Apps);
@@ -257,6 +265,7 @@ fn run(engine: Arc<Engine>, queue: Arc<Queue>, sink: Sink) {
                     }
                 }
             },
+            Some(bulk),
         );
         if result.is_err() {
             engine.retry(task.kind());

@@ -21,7 +21,7 @@
 //!   under a running desktop.
 //!
 //! Startup is deliberately short: read the configuration, open the two indexes, take the
-//! bus name, queue the first crawl, enter the loop. Nothing walks a directory tree on the
+//! bus name and wait for requests. Nothing walks a directory tree on the
 //! way to taking the name, so a client that asks a question immediately gets an answer —
 //! possibly an empty one, with `busy` set and a generation to watch — instead of waiting
 //! on a crawl it did not ask for.
@@ -31,6 +31,7 @@
 // would make the comments harder to read, not easier.
 #![allow(clippy::doc_markdown)]
 
+mod bulk;
 mod idle;
 mod service;
 mod watch;
@@ -76,6 +77,9 @@ fn main() -> ExitCode {
 /// interesting things to do here: answer a call, and decide when to stop. Everything else
 /// is `ufm_search`'s job.
 fn run() -> Result<(), String> {
+    if std::env::args_os().nth(1).as_deref() == Some(OsStr::new("--index-worker")) {
+        return bulk::child().map_err(|e| e.to_string());
+    }
     // The session bus is the daemon's entire reason for existing, and a session bus
     // without a runtime directory is not a login session. Refusing here, rather than
     // failing later inside GIO with a message about a socket, is the same guard

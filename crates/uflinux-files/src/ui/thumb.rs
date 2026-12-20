@@ -160,6 +160,18 @@ impl Pipeline {
         }
     }
 
+    /// Recycled list items can outlive both their row and a hidden tab.
+    pub(super) fn cancel(&self, image: &gtk::Image) {
+        // SAFETY: both private keys use the same types at every access.
+        let token = unsafe {
+            image.steal_data::<Arc<()>>("ufm-thumb-lifetime");
+            image.steal_data::<u64>(TOKEN_KEY)
+        };
+        if let Some(token) = token {
+            self.inner.pending.borrow_mut().remove(&token);
+        }
+    }
+
     /// Ask for a picture of `row`, painted into `image` when it arrives.
     ///
     /// Returns whether a preview was asked for, which lets a caller leave the
@@ -167,12 +179,7 @@ impl Pipeline {
     /// Cheap enough to call from a bind handler: no I/O happens here, only a
     /// token and a push.
     pub fn request(&self, image: &gtk::Image, row: &Row, size: i32) -> bool {
-        // Invalidate even when this widget is recycled for a non-previewable row.
-        // SAFETY: both private keys use the same types at every access.
-        unsafe {
-            image.steal_data::<Arc<()>>("ufm-thumb-lifetime");
-            image.steal_data::<u64>(TOKEN_KEY);
-        }
+        self.cancel(image);
         let inner = &*self.inner;
         if !inner.loader || !inner.enabled.get() || inner.handle.borrow().is_none() {
             return false;

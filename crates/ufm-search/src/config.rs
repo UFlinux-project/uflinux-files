@@ -110,8 +110,8 @@ pub struct IndexConfig {
     /// Largest file whose text is read. Beyond this a file is still indexed by
     /// name; reading it costs more than it can add.
     pub max_content_size: u64,
-    /// How long the daemon stays resident after its last client. The bus unit owns
-    /// the real timeout; this is what the daemon tells the settings page.
+    /// Normal idle grace in seconds. A completed file search can exit sooner
+    /// under pressure or when the writer left excess anonymous memory behind.
     pub idle_exit_secs: u64,
 }
 

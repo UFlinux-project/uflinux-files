@@ -17,7 +17,7 @@
 
 use std::collections::{HashMap, VecDeque};
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use ufm_core::entry::Entry;
@@ -43,7 +43,7 @@ const MAX_AGE: Duration = Duration::from_secs(30);
 pub struct CachedListing {
     /// Filtered and sorted exactly as it was when first shown, so a repaint is
     /// byte-identical and no re-sort is needed on the way out.
-    pub entries: Vec<Entry>,
+    pub entries: Arc<Vec<Entry>>,
     /// The key this listing was produced for. A cache hit requires an exact
     /// match, because a listing sorted by size is not a listing sorted by name.
     pub key: SortKey,
@@ -163,7 +163,7 @@ impl DirCache {
         };
         let count = entries.len();
         let listing = CachedListing {
-            entries,
+            entries: Arc::new(entries),
             key,
             show_hidden,
             query: query.map(str::to_string),
@@ -344,6 +344,8 @@ mod tests {
         );
 
         let got = hit(&cache, &dir).expect("a hit");
+        let second = hit(&cache, &dir).unwrap();
+        assert!(Arc::ptr_eq(&got.entries, &second.entries));
         assert_eq!(got.len(), 2);
         assert_eq!(got.entries[0].name, "a");
         assert_eq!(cache.len(), 1);

@@ -37,9 +37,21 @@ use ufm_index::{
 
 use crate::config::{ContentMode, IndexConfig, Root};
 use crate::extract::{Chain, Limit};
+use crate::inventory::Inventory;
 use crate::wire::{
     self, Changed, Hit, MAX_REPLY, Progress, Reply, Request, SearchReply, StatusReply, WireError,
 };
+
+/// A supervisor may delegate a bulk write. The second argument is the
+/// requested file roots, or None for applications. Returning Ok(None)
+/// means no child started and the engine can use its local writer.
+pub type BulkWriter<'a> = dyn Fn(
+        &IndexConfig,
+        Option<&[Root]>,
+        &mut dyn FnMut(&Progress),
+        &dyn Fn() -> Result<()>,
+    ) -> Result<Option<CrawlStats>>
+    + 'a;
 
 /// The two open indexes, the configuration, and the flags that keep them coherent.
 pub struct Engine {
@@ -55,6 +67,8 @@ pub struct Engine {
     stamp: PathBuf,
     persist: bool,
     files_requested: AtomicBool,
+    checking: AtomicBool,
+    incomplete_until: Mutex<Option<std::time::Instant>>,
     apps_requested: AtomicBool,
     generation: AtomicU64,
     /// Where to look for `.desktop` files, and which session to filter them by.
@@ -98,6 +112,8 @@ pub enum Task {
     /// when it was queued rather than whatever the configuration says by the time a
     /// thread gets to it.
     Crawl { roots: Vec<Root> },
+    /// Validate a warm, names-only snapshot on demand.
+    Reconcile,
     /// Re-read one directory subtree, leaving the rest of the index alone. Driven by
     /// the file watcher, where a whole re-crawl for one saved file would be absurd.
     Resync { path: PathBuf, content: ContentMode },
@@ -134,7 +150,7 @@ impl Task {
     #[must_use]
     pub const fn kind(&self) -> IndexKind {
         match self {
-            Self::Crawl { .. } | Self::Resync { .. } => IndexKind::Files,
+            Self::Reconcile | Self::Crawl { .. } | Self::Resync { .. } => IndexKind::Files,
             Self::Apps => IndexKind::Apps,
         }
     }
@@ -184,6 +200,8 @@ impl Engine {
             note: Mutex::new(None),
             busy: AtomicBool::new(false),
             files_requested: AtomicBool::new(false),
+            checking: AtomicBool::new(false),
+            incomplete_until: Mutex::default(),
             apps_requested: AtomicBool::new(false),
             generation: AtomicU64::new(0),
             apps_dirs,
@@ -248,30 +266,42 @@ impl Engine {
     }
 
     pub fn request_search(&self, kind: IndexKind) -> Option<Task> {
-        if self.requested(kind).swap(true, Ordering::AcqRel) {
+        let requested = self.requested(kind).swap(true, Ordering::AcqRel);
+        if kind == IndexKind::Apps {
+            return (!requested && !self.ready(kind)).then_some(Task::Apps);
+        }
+        if !self.ready(kind) {
+            return (!requested).then(|| Task::all(&self.config()));
+        }
+        if !self.persist
+            || self.checking.load(Ordering::Acquire)
+            || self.incomplete_until.lock().is_ok_and(|deadline| {
+                deadline.is_some_and(|until| until > std::time::Instant::now())
+            })
+        {
             return None;
         }
-        if self.ready(kind) {
-            // Changes made while the service was idle have no inotify event.
-            // Keep a valid warm reader available during a background refresh.
-            if kind != IndexKind::Files
-                || !self.persist
-                || self
-                    .stamp
-                    .metadata()
-                    .and_then(|m| m.modified())
-                    .ok()
-                    .and_then(|t| t.elapsed().ok())
-                    .is_some_and(|age| age.as_secs() < self.config().idle_exit_secs)
-            {
-                return None;
-            }
+        let config = self.config();
+        let names = config.roots.iter().all(|r| r.content == ContentMode::Off);
+        let interval = if names { 15 * 60 } else { 120 };
+        if self
+            .stamp
+            .metadata()
+            .and_then(|m| m.modified())
+            .ok()
+            .and_then(|t| t.elapsed().ok())
+            .is_some_and(|age| age.as_secs() < interval)
+            || self.checking.swap(true, Ordering::AcqRel)
+        {
+            return None;
         }
-        Some(match kind {
-            IndexKind::Files => Task::all(&self.config()),
-            IndexKind::Apps => Task::Apps,
+        Some(if names {
+            Task::Reconcile
+        } else {
+            Task::all(&config)
         })
     }
+
     pub fn ready(&self, kind: IndexKind) -> bool {
         match kind {
             IndexKind::Files => &self.files_ready,
@@ -280,6 +310,9 @@ impl Engine {
         .load(Ordering::Acquire)
     }
     pub fn retry(&self, kind: IndexKind) {
+        if kind == IndexKind::Files {
+            self.checking.store(false, Ordering::Release);
+        }
         self.requested(kind).store(false, Ordering::Release);
     }
 
@@ -424,6 +457,7 @@ impl Engine {
                 .map_err(|_| WireError::Unavailable)?;
         }
         let _ = std::fs::remove_file(&self.stamp);
+        self.discard_inventory();
         self.files_ready.store(false, Ordering::Release);
         self.retry(IndexKind::Files);
         *slot = config;
@@ -468,6 +502,17 @@ impl Engine {
         cleanup: impl FnOnce(),
         priority: &dyn Fn(),
     ) -> Result<Changed> {
+        self.run_supervised(task, progress, cleanup, priority, None)
+    }
+
+    pub fn run_supervised(
+        &self,
+        task: &Task,
+        progress: &mut dyn FnMut(&Progress),
+        cleanup: impl FnOnce(),
+        priority: &dyn Fn(),
+        bulk: Option<&BulkWriter<'_>>,
+    ) -> Result<Changed> {
         let guard = self
             .acquire()
             .ok_or_else(|| Error::Search("a crawl is already running".to_string()))?;
@@ -480,28 +525,171 @@ impl Engine {
             Ok(())
         };
         let outcome = match task {
-            Task::Crawl { roots } => self.crawl(roots, progress, &checkpoint),
+            Task::Crawl { roots } => self.crawl(&config, roots, progress, &checkpoint, bulk),
             Task::Resync { path, content } => self.resync(path, *content, progress, &checkpoint),
-            Task::Apps => self.crawl_apps(progress),
+            Task::Apps => self.supervised_apps(progress, bulk),
+            Task::Reconcile => self.reconcile(&config, progress, &checkpoint, bulk),
         };
+        if matches!(task, Task::Reconcile | Task::Crawl { .. }) {
+            self.checking.store(false, Ordering::Release);
+        }
         cleanup();
         drop(guard);
         outcome
     }
 
+    fn discard_inventory(&self) {
+        for name in ["names-v1.state", "names-v1.rows"] {
+            let _ = std::fs::remove_file(self.stamp.with_file_name(name));
+        }
+    }
+
+    fn reconcile(
+        &self,
+        config: &IndexConfig,
+        progress: &mut dyn FnMut(&Progress),
+        checkpoint: &dyn Fn() -> Result<()>,
+        bulk: Option<&BulkWriter<'_>>,
+    ) -> Result<Changed> {
+        let compare = || -> Result<Option<Inventory>> {
+            if !self.ready(IndexKind::Files)
+                || config.roots.iter().any(|r| r.content != ContentMode::Off)
+            {
+                return Ok(None);
+            }
+            let mut inventory = Inventory::start(&self.stamp, config, Some(&self.files))?;
+            let policy = config.scan_policy(ContentMode::Off);
+            let scanner = Scanner::<Chain>::new(&policy, None).checkpoint(checkpoint);
+            for root in &config.roots {
+                let stats =
+                    scanner.visit_names(&root.path, &mut |record, _| inventory.push(record))?;
+                if stats.unreadable > 0 {
+                    return Ok(None);
+                }
+            }
+            Ok(inventory.finish_comparison(config)?.then_some(inventory))
+        };
+        let compared = compare();
+        checkpoint()?;
+        let Ok(Some(mut inventory)) = compared else {
+            return self.crawl(config, &config.roots, progress, checkpoint, bulk);
+        };
+        let changed = !inventory.updates.is_empty() || !inventory.removals.is_empty();
+        if changed {
+            let mut writer = self.files.writer(WritePolicy::default())?;
+            for path in inventory.removals.drain(..) {
+                writer.remove(&path)?;
+            }
+            for record in inventory.updates.values() {
+                writer.upsert(record)?;
+            }
+            checkpoint()?;
+            writer.finish()?;
+        }
+        checkpoint()?;
+        if let Ok(current) = self.config.lock()
+            && *current == *config
+        {
+            inventory.publish(config, &self.files)?;
+            ufm_core::atomic::write_json(&self.stamp, config)?;
+        }
+        if !changed {
+            // Reserve zero for a completed verification without a mutation.
+            return Ok(Changed {
+                kind: "files".into(),
+                generation: 0,
+                records: self.files.num_records(),
+            });
+        }
+        Ok(self.changed_after(CrawlStats::default(), IndexKind::Files))
+    }
+
     fn crawl(
         &self,
+        config: &IndexConfig,
         roots: &[Root],
         progress: &mut dyn FnMut(&Progress),
         checkpoint: &dyn Fn() -> Result<()>,
+        bulk: Option<&BulkWriter<'_>>,
     ) -> Result<Changed> {
-        let config = self.config();
-        let mut writer = self.files.writer(WritePolicy::default())?;
+        checkpoint()?;
         let full = roots == config.roots;
         if self.persist && !roots.iter().all(|r| config.roots.contains(r)) {
             return Err(Error::Search("obsolete roots".into()));
         }
-        if full && !self.ready(IndexKind::Files) {
+        // Only the supervisor can authorize a freshness stamp. A worker
+        // killed after an intermediate content commit must leave it absent.
+        if self.persist
+            && full
+            && let Err(e) = std::fs::remove_file(&self.stamp)
+            && e.kind() != std::io::ErrorKind::NotFound
+        {
+            return Err(e.into());
+        }
+        let delegated = if self.persist
+            && let Some(run) = bulk
+        {
+            run(config, Some(roots), progress, checkpoint)?
+        } else {
+            None
+        };
+        let total = if let Some(stats) = delegated {
+            checkpoint()?;
+            self.files.refresh()?;
+            stats
+        } else {
+            self.write_crawl(config, roots, progress, checkpoint)?
+        };
+        checkpoint()?;
+        if full {
+            let current = self.config.lock().map_err(|_| Error::Cancelled)?;
+            if *current != *config {
+                return Err(Error::Cancelled);
+            }
+            if let Ok(mut deadline) = self.incomplete_until.lock() {
+                *deadline = (total.unreadable > 0)
+                    .then(|| std::time::Instant::now() + std::time::Duration::from_secs(120));
+            }
+            if total.unreadable == 0 {
+                ufm_core::atomic::write_json(&self.stamp, config)?;
+            } else {
+                let _ = std::fs::remove_file(&self.stamp);
+            }
+            self.files_ready.store(true, Ordering::Release);
+        }
+        Ok(self.changed_after(total, IndexKind::Files))
+    }
+
+    /// The child owns all writer allocations, including the snapshot builder.
+    /// The parent reloads the committed reader and publishes freshness.
+    pub fn write_bulk(
+        &self,
+        roots: &[Root],
+        progress: &mut dyn FnMut(&Progress),
+    ) -> Result<CrawlStats> {
+        let config = self.config();
+        if !roots.iter().all(|r| config.roots.contains(r)) {
+            return Err(Error::Cancelled);
+        }
+        self.write_crawl(&config, roots, progress, &|| Ok(()))
+    }
+
+    fn write_crawl(
+        &self,
+        config: &IndexConfig,
+        roots: &[Root],
+        progress: &mut dyn FnMut(&Progress),
+        checkpoint: &dyn Fn() -> Result<()>,
+    ) -> Result<CrawlStats> {
+        let mut writer = self.files.writer(WritePolicy::default())?;
+        let full = roots == config.roots;
+        let names = full && self.persist && roots.iter().all(|r| r.content == ContentMode::Off);
+        let mut inventory = if names {
+            Inventory::start(&self.stamp, config, None).ok()
+        } else {
+            None
+        };
+        if full && (names || !self.ready(IndexKind::Files)) {
             writer.clear()?;
         }
         let mut total = CrawlStats::default();
@@ -511,7 +699,19 @@ impl Engine {
             let scanner = scanner_for(&policy, &chain).checkpoint(checkpoint);
             // Clear first, then read: see `Scanner::resync_dir`. A root that cannot
             // be read ends up with no records, which is the truth about it.
-            let stats = scanner.resync_dir(&root.path, &mut writer)?;
+            let stats = if names {
+                scanner.visit_names(&root.path, &mut |record, _| {
+                    writer.insert_after_clear(&record)?;
+                    if let Some(snapshot) = &mut inventory
+                        && snapshot.push(record).is_err()
+                    {
+                        inventory = None;
+                    }
+                    Ok(())
+                })?
+            } else {
+                scanner.resync_dir(&root.path, &mut writer)?
+            };
             total.indexed += stats.indexed;
             total.directories += stats.directories;
             total.skipped_encoding += stats.skipped_encoding;
@@ -520,15 +720,14 @@ impl Engine {
             total.extracted += stats.extracted;
             progress(&progress_after(&self.files, &root.display(), &total));
         }
+        checkpoint()?;
         writer.finish()?;
-        if full
-            && let Ok(current) = self.config.lock()
-            && *current == config
+        if total.unreadable > 0
+            || !inventory.is_some_and(|snapshot| snapshot.publish(config, &self.files).is_ok())
         {
-            ufm_core::atomic::write_json(&self.stamp, &config)?;
-            self.files_ready.store(true, Ordering::Release);
+            self.discard_inventory();
         }
-        Ok(self.changed_after(total, IndexKind::Files))
+        Ok(total)
     }
 
     fn resync(
@@ -553,6 +752,7 @@ impl Engine {
         let scanner = scanner.within(base.map_or(path, |r| r.path.as_path()));
         let stats = scanner.resync_dir(path, &mut writer)?;
         writer.finish()?;
+        self.discard_inventory();
         progress(&progress_after(
             &self.files,
             &path.display().to_string(),
@@ -563,6 +763,29 @@ impl Engine {
 
     // Called only by the single writer thread, also between file batches.
     pub fn crawl_apps(&self, progress: &mut dyn FnMut(&Progress)) -> Result<Changed> {
+        self.supervised_apps(progress, None)
+    }
+
+    pub fn supervised_apps(
+        &self,
+        progress: &mut dyn FnMut(&Progress),
+        bulk: Option<&BulkWriter<'_>>,
+    ) -> Result<Changed> {
+        let stats = if self.persist
+            && let Some(run) = bulk
+            && let Some(stats) = run(&self.config(), None, progress, &|| Ok(()))?
+        {
+            self.apps.refresh()?;
+            stats
+        } else {
+            self.write_apps()?
+        };
+        self.apps_ready.store(true, Ordering::Release);
+        progress(&progress_after(&self.apps, "applications", &stats));
+        Ok(self.changed_after(stats, IndexKind::Apps))
+    }
+
+    pub fn write_apps(&self) -> Result<CrawlStats> {
         let mut writer = self.apps.writer(WritePolicy::default())?;
         let mut crawler = AppCrawler::with_session(self.apps_dirs.clone(), self.session.clone());
         // Publish replacements and removals in a single commit.
@@ -580,9 +803,7 @@ impl Engine {
             unreadable: u64::try_from(crawler.stats().unreadable).unwrap_or(u64::MAX),
             ..CrawlStats::default()
         };
-        self.apps_ready.store(true, Ordering::Release);
-        progress(&progress_after(&self.apps, "applications", &stats));
-        Ok(self.changed_after(stats, IndexKind::Apps))
+        Ok(stats)
     }
 
     /// Fold a crawl's numbers into what the settings page will be shown, and build
@@ -770,6 +991,162 @@ mod tests {
                 label: None,
             }],
         }
+    }
+
+    #[test]
+    fn supervised_writer_reloads_and_only_certifies_success() {
+        let f = fixture(vec![]);
+        let dir = f.dir.path().join("supervised");
+        let config = IndexConfig {
+            roots: vec![Root::names(&f.root)],
+            ..Default::default()
+        };
+        let mut engine = Engine::at(config.clone(), &dir, vec![], None).unwrap();
+        engine.persist = true;
+        let task = Task::all(&config);
+        std::fs::write(f.root.join("first.txt"), "a").unwrap();
+        let change = engine
+            .run_supervised(
+                &task,
+                &mut |_| {},
+                || {},
+                &|| {},
+                Some(&|config, roots, progress, _| {
+                    assert!(!engine.stamp.exists());
+                    let mut child = Engine::at(config.clone(), &dir, vec![], None)?;
+                    child.persist = true;
+                    child.write_bulk(roots.unwrap(), progress).map(Some)
+                }),
+            )
+            .unwrap();
+        assert!(change.records > 0 && engine.stamp.exists());
+        let op = engine.files.status().opstamp;
+        engine
+            .run_supervised(
+                &Task::Reconcile,
+                &mut |_| {},
+                || {},
+                &|| {},
+                Some(&|_, _, _, _| panic!("unchanged inventory")),
+            )
+            .unwrap();
+        assert_eq!(op, engine.files.status().opstamp);
+        assert!(
+            engine
+                .run_supervised(
+                    &task,
+                    &mut |_| {},
+                    || {},
+                    &|| {},
+                    Some(&|_, _, _, _| Err(Error::Cancelled))
+                )
+                .is_err()
+        );
+        assert!(!engine.stamp.exists());
+        assert_eq!(op, engine.files.status().opstamp);
+        engine
+            .run_supervised(
+                &task,
+                &mut |_| {},
+                || {},
+                &|| {},
+                Some(&|_, _, _, _| Ok(None)),
+            )
+            .unwrap();
+        assert!(engine.stamp.exists());
+    }
+
+    #[test]
+    fn warm_checks_expire_on_subsequent_requests_and_only_commit_deltas() {
+        let f = fixture(vec![]);
+        let config = IndexConfig {
+            roots: vec![Root::names(&f.root)],
+            idle_exit_secs: 1,
+            ..Default::default()
+        };
+        let mut engine = Engine::at(
+            config.clone(),
+            &f.dir.path().join("persistent"),
+            vec![],
+            None,
+        )
+        .unwrap();
+        engine.persist = true;
+        engine.run(&Task::all(&config), &mut |_| {}).unwrap();
+        let initial = engine.files.status().opstamp;
+        let age = |seconds| {
+            std::fs::File::open(&engine.stamp)
+                .unwrap()
+                .set_modified(
+                    std::time::SystemTime::now() - std::time::Duration::from_secs(seconds),
+                )
+                .unwrap()
+        };
+        age(600);
+        assert!(engine.request_search(IndexKind::Files).is_none());
+        age(901);
+        assert_eq!(
+            engine.request_search(IndexKind::Files),
+            Some(Task::Reconcile)
+        );
+        assert!(engine.request_search(IndexKind::Files).is_none());
+        assert_eq!(
+            engine
+                .run(&Task::Reconcile, &mut |_| {})
+                .unwrap()
+                .generation,
+            0
+        );
+        assert_eq!(engine.files.status().opstamp, initial);
+        fs::rename(
+            f.root.join("Documents/notes.txt"),
+            f.root.join("Documents/renamed.txt"),
+        )
+        .unwrap();
+        fs::remove_file(f.root.join("todo.md")).unwrap();
+        let changed = engine.run(&Task::Reconcile, &mut |_| {}).unwrap();
+        assert_eq!(changed.records, 3);
+        let query = |text: &str| {
+            search_files(
+                &engine,
+                wire::Query {
+                    text: text.to_owned(),
+                    ..Default::default()
+                },
+            )
+            .total
+        };
+        assert_eq!(query("notes"), 0);
+        assert_eq!(query("renamed"), 1);
+        assert_eq!(query("todo"), 0);
+        let updated = engine.files.status().opstamp;
+        engine.run(&Task::Reconcile, &mut |_| {}).unwrap();
+        assert_eq!(engine.files.status().opstamp, updated);
+        fs::write(engine.stamp.with_file_name("names-v1.rows"), b"broken").unwrap();
+        assert_ne!(
+            engine
+                .run(&Task::Reconcile, &mut |_| {})
+                .unwrap()
+                .generation,
+            0
+        );
+        assert_eq!(query("renamed"), 1);
+
+        // A large new subtree exceeds the bounded comparison and requires
+        // a complete rebuild. Its next verification should again be quiet.
+        let bulk = f.root.join("batch");
+        fs::create_dir(&bulk).unwrap();
+        for n in 0..600 {
+            fs::write(bulk.join(format!("vacation{n}.txt")), b"").unwrap();
+        }
+        let check = || engine.run(&Task::Reconcile, &mut |_| {}).unwrap();
+        assert_eq!(check().records, 604);
+        assert_eq!(query("vacation599"), 1);
+        assert_eq!(check().generation, 0);
+        fs::remove_dir_all(&bulk).unwrap();
+        assert_eq!(check().records, 3);
+        assert_eq!(query("vacation"), 0);
+        assert_eq!(check().generation, 0);
     }
 
     #[test]

@@ -46,11 +46,12 @@
 pub mod config;
 pub mod engine;
 pub mod extract;
+mod inventory;
 pub mod launch;
 pub mod wire;
 
 pub use config::{ContentMode, IndexConfig, Root};
-pub use engine::{Busy, Dispatch, Engine, Task};
+pub use engine::{BulkWriter, Busy, Dispatch, Engine, Task};
 pub use extract::{Chain, CommandExtractor, Limit};
 pub use launch::{Context as LaunchContext, Exec, expand as expand_exec, launchable};
 pub use ufm_core::{Error, Result};

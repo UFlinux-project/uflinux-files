@@ -25,7 +25,7 @@ pub struct Idle {
     /// long it has been since a client asked for it: the crawl is the reason it
     /// exists.
     busy: bool,
-    /// Set once [`expired`](Self::expired) has said yes, so a source that keeps
+    /// Set once [`expired_under`](Self::expired_under) has said yes, so a source that keeps
     /// ticking does not decide twice. Not strictly needed — the daemon exits — but
     /// it makes the state machine total rather than relying on process death.
     fired: bool,
@@ -70,7 +70,12 @@ impl Idle {
     }
 
     /// Whether the daemon should exit now.
+    #[cfg(test)]
     pub fn expired(&mut self, now: Instant) -> bool {
+        self.expired_under(now, false)
+    }
+    /// After file activity, memory pressure can shorten the idle grace to 20 seconds.
+    pub fn expired_under(&mut self, now: Instant, pressure: bool) -> bool {
         if self.busy || self.fired {
             return false;
         }
@@ -80,7 +85,7 @@ impl Idle {
         let Some(quiet) = now.checked_duration_since(self.last) else {
             return false;
         };
-        if quiet >= self.timeout {
+        if quiet >= self.timeout || (pressure && quiet >= Duration::from_secs(20)) {
             self.fired = true;
             return true;
         }
@@ -91,6 +96,17 @@ impl Idle {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pressure_shortens_only_the_quiet_grace() {
+        let mut idle = Idle::new(120);
+        let now = Instant::now();
+        idle.set_busy(true);
+        assert!(!idle.expired_under(now + Duration::from_secs(30), true));
+        idle.set_busy(false);
+        assert!(!idle.expired_under(now + Duration::from_secs(19), true));
+        assert!(idle.expired_under(now + Duration::from_secs(21), true));
+    }
 
     #[test]
     fn a_fresh_timer_is_not_expired() {

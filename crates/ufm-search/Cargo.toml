@@ -13,8 +13,7 @@ ufm-core.workspace = true
 ufm-index.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-
-[dev-dependencies]
+sha2 = "0.11"
 tempfile.workspace = true
 
 [lints]
