@@ -137,9 +137,13 @@ fn compose() -> Form {
         .build();
     protocols.set_widget_name("ufm-connect-protocol");
 
-    let host = field("ufm-connect-host", "Address", "server.example");
-    let share = field("ufm-connect-share", "Share", "documents");
-    let user = field("ufm-connect-user", "User name", "");
+    let host = field("ufm-connect-host", &crate::tr("Address"), "server.example");
+    let share = field(
+        "ufm-connect-share",
+        &crate::tr("Share"),
+        &crate::tr("documents"),
+    );
+    let user = field("ufm-connect-user", &crate::tr("User name"), "");
     let password = adw::PasswordEntryRow::builder()
         .title(crate::tr("Password"))
         .build();
@@ -363,16 +367,13 @@ fn apply_protocol(
         return;
     };
     share.set_visible(true);
-    share.set_title(if protocol == Protocol::Smb {
-        "Share"
+    let (share_title, share_hint) = if protocol == Protocol::Smb {
+        (crate::tr("Share"), crate::tr("documents"))
     } else {
-        "Path"
-    });
-    share.set_tooltip_text(Some(if protocol == Protocol::Smb {
-        "documents"
-    } else {
-        "path, optional"
-    }));
+        (crate::tr("Path"), crate::tr("path, optional"))
+    };
+    share.set_title(share_title.as_str());
+    share.set_tooltip_text(Some(share_hint.as_str()));
     password.set_visible(protocol.uses_password());
     remember.set_visible(protocol.uses_password());
     tls.set_visible(protocol.supports_tls());

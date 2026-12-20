@@ -280,8 +280,12 @@ impl Row {
         } else {
             "media-playback-pause-symbolic"
         });
-        self.pause
-            .set_tooltip_text(Some(if paused { "Resume" } else { "Pause" }));
+        let tooltip = if paused {
+            crate::tr("Resume")
+        } else {
+            crate::tr("Pause")
+        };
+        self.pause.set_tooltip_text(Some(tooltip.as_str()));
         self.pause.set_sensitive(!j.brake.pulled());
         self.cancel.set_sensitive(!j.brake.pulled());
     }

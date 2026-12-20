@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after ལ་སྐར་ཆའི་གྲངས་ཀ་དགོས"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value}ནི་གྲངས་ཀ་མིན"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "མི་ཤེས་པའི་སྒྲིག་ཆ་ {option}"
 
@@ -47,31 +45,7 @@ msgid ""
 "  --new-window           open a new window instead of focusing an open one\n"
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
-msgstr ""
-"uflinux-files — ངོ་བརྒྱུད་ཡིག་ཆ། རྩིས་ཐོའི་གསོག་ཉར། ཨདྲ་རྒྱའི་མཉམ་སྤྱོད་བཅས\n"
-"\n"
-"འཛུལ་སྤྱོད།\n"
-"  uflinux-files [PATH|URL ...]          ໂຕ້ຖຽງ་ཞིག་ཕྱེ། ཡུལ་གནས་རེར ཐາດໜຶ່ງ\n"
-"  uflinux-files --sweep-mounts          མཁོ་མེད་པའི་མའོන්ට് ແລະ ���ົດີ རູ່ ཡིག་ཆ་བཅོས་"
-"སྒྲིག\n"
-"  uflinux-files --connect-at-login      གཙང་འཛུལ་སྐབས “connect” ແຕ້ມ་ཡོད་པའི ມິດເຊີ "
-"ມອນຕ്\n"
-"  uflinux-files --desktop-icons         ཡུལ་ངོས་འབྲི་རྒྱུ།གལ་ཏེ་ཧེལ་གྱིས་དེ་འབྲི་མི་བྱེད་ན།\n"
-"  uflinux-files --version\n"
-"\n"
-"--sweep-mounts་ཡི་གདམ་གསེས་རྣམ་གྲངས།\n"
-"  --idle-after SECONDS   དེ་བཞིན་མི་སྤྱོད་པའི་མ་རྐང་དེ་མ་མཐར་ཡང་དུས་ཚོད་འདི་འདྲའི་རིང་ལ་ཁ་"
-"བྲལ་བ་བཟོ།\n"
-"  --json                 བསྒྲུབས་པའི་དོན་དག་JSON་ཡོ་བྱད་གཅིག་ཏུ་སྙན་སེང་ཞུ།\n"
-"\n"
-"--connect-at-login་གྱི་གདམ་གསེས་རྣམས།\n"
-"  --json                 JSON object་གཅིག་ཏུ་ཇི་ཞིག་བརྩོན་ལེན་བྱས་པ་སྙན་སེང་འབུལ་དགོས།\n"
-"\n"
-"ཇམ་གཞན་པ་:\n"
-"  --new-window           ཤེལ་ཕྱེ་ཡོད་པ་ཞིག་ལ་focus་བྱེད་རྒྱུའི་ཆ་མེད་པར་སྟེགས་བུ་གསར་བ་ཞིག་ཕྱེ་"
-"དགོས།\n"
-"  -h, --help             ���་ཀ་འདི་མངོན་དུ་འཇུག་དགོས།\n"
-"  --version              version་པར་འདོན་དགོས།\n"
+msgstr "uflinux-files — ཡིག་ཆ་དང་ཡིག་འཇོག དྲ་བའི་མཉམ་སྤྱོད་ལ་ལྟ་བ\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
 msgstr "ཡུལ་ངོས་ཀྱི་སེའུ་ཧྲན་པัส་བེད་སྤྱོད་བྱེད་མི་ཐུབ། ཡང་བསྐྱར་ཞུགས་རོགས།"
@@ -86,48 +60,39 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "ཨུ་ཐུལ་གཞན་པ་ཞིག་འཁོར་བཞིན་ཡོད། ཅུང་ཙམ་ནང་ཡང་བསྐྱར་ཚོད་ལྟ་རོགས།"
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} ཇི་མ་གཏོགས་བཀལ་ཟིན། ཐོག་མར་དེ་ཁ་འབྲལ་རོགས།"
 
 msgid "That share is not connected."
 msgstr "ཁོངས་སྤྱོད་དེ་སྦྲེལ་མེད།"
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} ཁ་འབྲལ་ཡོད།"
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} འདི་དུང་བཀལ་ཡོད། འཁོར་སྤྱོད་བྱེད་བཞིན་པའི་རྐྱེན་གྱིས།"
 
 msgid "That share is no longer listed."
 msgstr "ཁོངས་སྤྱོད་དེ་ད་ནས་མི་འདུས།"
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} ཇི་མ་གཏོགས་སྦྲེལ་ཟིན་པ་རེད།"
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} བཀལ་ཡོད་འོན་ཀྱང་དེ་ནས་ཅི་ཡང་ལན་མི་འབུལ། དེའི་ཕྱིར་ཐོག་མར་དེ་གཙང་སྦྲ་རོགས།"
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} ཡི་དུ་ནམ་ཡང་ད"
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share}ལ་ཀོང་ཐོག་དཔང་རྟགས་བཅོས་བྱ་དགོས། ཨདྲ་འཕྲིན་ནས་བསྐྱར་སྦྲེལ་བྱོས།"
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} འདི་དུང་འབྲེལ་ཡོད་ཡོད། ཐོག་མར་དེ་ཁ་བྲལ་དུ་བཅུག"
 
 msgid "The share is still mounted."
 msgstr "སྤྱི་སྤྱོད་དེ་འདི་དུང་སྒྲིག་སྦྱོར་བྱས་ཡོད།"
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} ད་ནས་མི་འདུས་ཡོད།"
 
@@ -136,11 +101,9 @@ msgid ""
 msgstr ""
 "ཞབས་ཞུའི་ཆས་པར་གྱི་ཡོགས་པར་ཀློག་མི་ཐུབ། འཁོར་སྡོད་གནས་དང་། ཨུགས་འཇུག། ཆོག་མཆན་བཅས་ཞིབ་བཤེར་བྱོས"
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} སྒྲིག་སྦྱོར་བྱས་ཡོད་འོན་ཀྱང་ལན་མི་འབུལ།"
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} སྒྲིག་སྦྱོར་མ་བྱུང་།"
 
@@ -153,7 +116,6 @@ msgstr "གསང་སྤྱོད་ཅིག་དགོས།"
 msgid "Unsupported authentication method."
 msgstr "དེ་ལ་རྒྱབ་སྐྱོར་མི་བྱེད་པའི ངོས་འཛིན་བྱེད་ཐབས།"
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} མཉམ་འབྲེལ་ཡོད།"
 
@@ -202,7 +164,6 @@ msgstr "མཐུད་མེད།"
 msgid "Read-only"
 msgstr "ཀློག་འཇུག་ཁོ་ན"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total}ལས་{free} སྟོང་པ"
 
@@ -226,7 +187,7 @@ msgid "Network"
 msgstr "དྲ་བ"
 
 msgid "Storage"
-msgstr "���ཞིང་བཅོས།"
+msgstr "ཉར་སྟངས"
 
 msgid "Disconnect"
 msgstr "སྦྲེལ་མཚམས་བཅད།"
@@ -252,7 +213,6 @@ msgstr "འདིས་བརྗེ་བར་བྱོས:"
 msgid "The one already there:"
 msgstr "སྔོན་ནས་ཡོད་པ་དེ:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "ལྷག་མའི་འགལ་བ {count} ལ་སྤྱོད།"
 
@@ -277,23 +237,32 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "རང་གིས་རྒྱུན་བསྐྱར་བྱེད་བཞིན་པའི་ཡིག་ཆ་གསར་བ་ཡིན་ན་མ་གཏོགས ཡོག་སྒམ་ནང་གི་ཡིག་ཆ་བརྗེ་མི་དགོ།"
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "{items}ཡི་ཡིག་ཁུང་གཅིག"
 
 msgid "A folder"
 msgstr "ཡིག་སྣོད་ཅིག"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, {when}ལ་བཅོས་སྒྱུར་བྱས"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{place}ནང་“{name}”ཅེས་པའི་{kind}གཅིག་ཡོད་ཟིན།"
 
 msgid "Server type"
 msgstr "ཞབས་ཞུ་འདོན་སྤྲོད་ཆས་ཀྱི་རིགས།"
+
+msgid "Address"
+msgstr "འཁོར་སྡོད།"
+
+msgid "Share"
+msgstr "མཉམ་སྤྱོད།"
+
+msgid "documents"
+msgstr "ཡིག་ཆ"
+
+msgid "User name"
+msgstr "རྒྱུད་མིང་"
 
 msgid "Password"
 msgstr "སྒོ་ཀོད་ཚིག"
@@ -320,7 +289,12 @@ msgstr "མཐུད་བཞིན་ཡོད…"
 msgid "The connection worker stopped. Try again."
 msgstr "ཁོངས་སྦྲེལ་བྱ་བ་བྱེད་མཁན་བསྡད་སོང། ཡང་བསྐྱར་ཚོད་ལྟ་བྱོས།"
 
-#, rust-format
+msgid "Path"
+msgstr "ལམ"
+
+msgid "path, optional"
+msgstr "ལམ, རང་མོས"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: འཛུད་སྦྱོར་འགོ་འཛུགས་མི་ཐུབ"
 
@@ -357,7 +331,6 @@ msgstr "བཟོ་སྐྲུན་རྩིས་མེད་བཏང་ཟ
 msgid "The selected items must share a folder"
 msgstr "འདེམས་ཟིན་པའི་རྫས་རྣམས་བུག་མ་གཅིག་པོའི་ནང་ཡོད་དགོས"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "ཡིག་མཛོད་འདི་བཟོ་པར་{tool}དགོས།"
 
@@ -377,7 +350,6 @@ msgstr "ཕྱིར་འདོན་པ།"
 msgid "Properties"
 msgstr "ངོ་བོ"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} བོལྷམ།"
 
@@ -422,26 +394,21 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "ཊི་ཝ་འདི་བཏོན་མི་ཐུབ། བོལྷམ་དེ་དག་ཁེར་རྐྱང་དུ་འབེབས་མེད་པར་འཇོག"
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: དྲུག་པར་ཡིག་མཛོད་ཡིག་ཆ་དགོས།"
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: དྲུག་སའི་ཡིག་ཁུང་མེད།"
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label}དྲུག་པ་མཚམས་ཆད།"
 
 msgid "Moving to trash"
 msgstr "གད་སྙིགས་སྣོད་ནང་སྤོ་བཞིན།"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: འབྲི་རྒྱུ་ཅི་ཡང་མེད།"
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: འབྲི་བའི་བྱེད་སྒོ་འགོ་འཛུགས་མི་ཐུབ།"
 
@@ -452,72 +419,57 @@ msgstr "ཁ་ཕྱེ་བྱེད"
 msgid "No application is registered for this file."
 msgstr "ངར་ཡིག་འདིའི་ཆེད་དུ་ཨང་ཀི་ཞིག་ཐོ་འགོད་བྱས་མེ"
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "{name}ཡིས་ཁ་ཕྱེ"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "{name}ཡིས་ཁ་ཕྱེ་མི་ཐུབ: {error}"
 
 msgid "Untitled folder"
 msgstr "མིང་མེད་ཡིག་སྣོད"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: འཇུག་པར་སོ་སྤྱོད་སྟེང་ཡིག་ཁུང་དགོས།"
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: སོ་སྤྱོད་སྟེང་གི་ཡིག་ཆ་མིན།"
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ཡིག་ཁུང་རང་ནང་དུ་འདྲ་བཤུས་མི་ཐུབ།"
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: ཡིག་ཁུང་འདིའི་ནང་ཡོད་ཟིན།"
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ཡིག་ཁུང་རང་ནང་དུ་སྤོ་མི་ཐུབ།"
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: མིང་དུ་སྤྱོད་མི་རུང་།"
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: གསར་བཅོས་ཟིན་པ་རེད།"
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: མི་འཇུག"
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{place}ནང་{items}འཇུག་པ་ཕྱིར་འཐེན།"
 
 msgid "Operation cancelled"
 msgstr "བཀོལ་སྤྱོད་རྩིས་མེད་བཏང"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trashནང་སྤོ་མི་ཐུབ། རྫས་དེ་ས་མཚུངས་སུ་བཞག: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "བྱ་བ་འདིའི་ཆེད་ལས་རིམ་འགོ་འཛུགས་མི་ཐུབ།"
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} མཚམས་ཆད"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} སྙག་ཁུག་ཏུ་སྤོས"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} བསུབས"
 
@@ -536,26 +488,21 @@ msgstr "དམིགས་སའི་བུག་མ་མི་འདུག"
 msgid "Missing temporary file"
 msgstr "གནས་སྐབས་ཡིག་ཆ་མི་འདུག"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}། སྤོས་པའི་ཡིག་ཆ་{place}ནང་བཀོག"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: འབྱུང་ཁུངས་དང་དམིགས་ཡུལ་གཅིག"
 
 msgid "Could not safely back up the existing file"
 msgstr "ཡོད་པའི་ཡིག་ཆ་དེ་བདེ་འཇགས་ངང་ཉར་ཚགས་མ་ཐུབ།"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name}ཅེས་པའི་ཡིག་ཆ་གཅིག་ཡོད་ཟིན།"
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: སོ་སྤྱོད་སྟེང་གི་ཡིག་ཆ་མིན།"
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: སོ་སྤྱོད་སྟེང་གི་ཡིག་ཁུང་མིན།"
 
@@ -580,7 +527,6 @@ msgstr "དེབ་རྟགས་ཀྱི་མིང་བསྒྱུར་
 msgid "A name is needed."
 msgstr "བྱང་ཞིག་དགོས།"
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} སྒྲིག་ཆས།"
@@ -588,7 +534,6 @@ msgstr[0] "{count} སྒྲིག་ཆས།"
 msgid "Applications"
 msgstr "ཉེར་སྤྱོད་རྣམས"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} བྱེ་ཀ་སྟོང་པ"
 
@@ -641,7 +586,7 @@ msgid "Forward (Alt+Right)"
 msgstr "མདུན་དུ (Alt+Right)"
 
 msgid "Toggle Sidebar (F9)"
-msgstr "���གས་པང་བརྗེ་རེས་བྱེད་པ། (F9)"
+msgstr "ཟུར་ཐིག་བསྒྱུར (F9)"
 
 msgid "Folder location"
 msgstr "བུག་མའི་གནས།"
@@ -691,7 +636,6 @@ msgstr "ཡིག་སྣོད་གསར་པ། (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "මව ཡོངས་བསྒྲིགས"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "ཡིག་ཁུང་འདིའི་ནང་ཡིག་ཆ་ {count} བཀོག"
@@ -826,7 +770,6 @@ msgstr "མཐོང་སྟོན་བརྒྱབ་པ།"
 msgid "Select a file to preview"
 msgstr "མཐོང་སྟོན་བྱེད་པར་ངོ་མ་ཞིག་འདེམས་རོགས།"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "ངོ་མ་ {count} འདེམས་ཟིན་འདུག · ངོ་མའི་ནང་ {size}"
@@ -835,9 +778,8 @@ msgid "Contents"
 msgstr "འདྲི་གཞི།"
 
 msgid "Reading…"
-msgstr "���ንባብ་བྱེད་བཞིན་ཡོད…"
+msgstr "ཀློག་བཞིན་པ།…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -846,10 +788,10 @@ msgstr ""
 "སུབ་དུས། {date}"
 
 msgid "Play preview"
-msgstr "���ድመ་ལྟ་སྒྲ་སྒྲོག"
+msgstr "སྔོན་བལྟ་གཏོང"
 
 msgid "This media cannot be played here."
-msgstr "���ዲያ་འདི་འདིར་སྒྲ་སྒྲོག་བྱེད་མི་ཐུབ།"
+msgstr "བརྙན་ཉན་འདི་འདིར་གཏོང་མི་ཐུབ།"
 
 msgid "Size unknown"
 msgstr "ཆེ་ཆུང་མི་ཤེས"
@@ -857,14 +799,17 @@ msgstr "ཆེ་ཆུང་མི་ཤེས"
 msgid "Link Target"
 msgstr "ཟུང་འབྲེལ་དམིགས་ཡུལ།"
 
+msgid "Archive"
+msgstr "ཡིག་མཛོད།"
+
 msgid "Copy Location"
 msgstr "አቀማመጥ་ལེན་རོགས"
 
 msgid "Open Parent Folder"
-msgstr "���ባት་ཡིག་ཆའི་སྒམ་ཕྱེ་རོགས"
+msgstr "ཕ་ཡིག་སྣོད་ཁ་ཕྱེ"
 
 msgid "Nothing could be read"
-msgstr "���ገር་ཅི་ཡང་དུ་བཀོལ"
+msgstr "གང་ཡང་ཀློག་མ་ཐུབ"
 
 msgid "The search answer is not one this program can read."
 msgstr "འཚོལ་བའི་དྲིས་ལན་ནི་མཉེན་ཆས་འདིས་ཀློག་ཐུབ་པ་ཞིག་མིན།"
@@ -896,34 +841,27 @@ msgstr "འཚོལ་བཞིན་ཡོད…"
 msgid "That search is too long to send."
 msgstr "འཚོལ་བ་དེ་བསྐུར་བར་ཧ་ཅང་རིང་བ་རེད།"
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} ཟིན་ཐོ་བཟོ་བཞིན་པ — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} ཟིན་ཐོ་བཟོ་བཞིན་པ — {total}ལས་{done} ཚར་ཟིན"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "སྙོམས་འགྲིག་ {total}ལས་{shown} སྟོན་བཞིན་པ"
 
 msgid "No matches"
-msgstr "�འདྲ་མཐུན་མེད།"
+msgstr "མཚུངས་པ་གང་ཡང་མེད"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} སྒྲིག་ཆས།"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "འཚོལ་བཤེར་མི་རྙེད: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
-msgstr ""
-"ངེས་འཚོལ་འཁོར་སྐྱོད་མི་འགྲོ། uflinux-searchd འགོ་རྩོམ་དང་། �མིན་ན་ཕྱིར་ཕུད་ནས་ཡང་བསྐྱར་ནང་འཛུལ་"
-"བྱོས།"
+msgstr "འཚོལ་བཤེར་འཁོར་བཞིན་མེད། uflinux-searchd འགོ་འཛུགས། ཡང་ན་ཕྱིར་འབུད་ནས་ཡང་བསྐྱར་ཞུགས་རོགས།"
 
 msgid "Search took too long to answer. Try again."
 msgstr "འཚོལ་བར་དྲིས་ལན་འདེབས་པར་དུས་ཧ་ཅང་རིང་བ་རེད།ཡང་བསྐྱར་ཚོད་ལྟ་རོགས།"
@@ -954,7 +892,7 @@ msgid "Items left"
 msgstr "ལྷག་པའི་རྒྱུ་ཆ།"
 
 msgid "Time left"
-msgstr "���ོ་བའི་དུས་ཚོད།"
+msgstr "ཡུན་ལུས་དུས་ཚོད"
 
 msgid "From"
 msgstr "ནས།"
@@ -980,7 +918,6 @@ msgstr "བརྒྱུད་སྤྲོད་མྱུར་ཚད།"
 msgid "Measuring speed…"
 msgstr "ཚད་འཇལ་མྱུར་ཚད…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail}, {from}ནས་{to}བར"
 
@@ -1005,37 +942,29 @@ msgstr "བཀག་འདུག"
 msgid "Preparing…"
 msgstr "ཕြེལ་བཞིན་ཡོད…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "བཀག་འདུག · {percent}% cཚར་སོང་།"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cཚར་སོང་།"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "བཀག་འདུག · {written} ཟློས་བྲིས་བྱས་ཟིན།"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} ད་བར་"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "སྐར་ཆ་ {count} ཙམ"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} སྒྲིག་ཆས།"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "ཆུ་ཚོད་ {count} ཙམ"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "ཉིན་ {count} ཙམ"
@@ -1053,7 +982,6 @@ msgstr "ཡོད་ཚད་དོར"
 msgid "In progress"
 msgstr "བྱེད་བཞིན་པ"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "ཡིག་ཆའི་བྱེད་སྒོ་ ({count}) · {status}"
 
@@ -1063,38 +991,30 @@ msgstr "ཀུན་སྐྱར་འགོ"
 msgid "Show transfer details"
 msgstr "ཕྱིར་སྤོའི་ཞིབ་ཕྲའི་གནས་ཚུལ་སྟོན།"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "སྙག་ཁུག་ནས་{rows} ལོག་ཏུ་སྤོས"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} ལོག་ཏུ་སྤོས"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} ཕྱིར་བསུས"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " མ་ལོག་པའི་ཡིག་ཆར་{folder} ལ་བལྟས།"
 
 msgid "Undoing stopped"
 msgstr "ཕྱིར་འགྱུར་བཀག་པ་"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} བརྗེ་ཡོད་ཅིང་། སྔོན་གྱི་ནང་དོན་བྲལ།"
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} བརྗེ་ཡོད་ཅིང་། འཛིན་ཐུབ་མེད།"
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "{name} ལོག་ཏུ་ཐོབ་མི་འདུག་ ({error})། མ་དངོས་{place}ནང་བཀོག་ཡོད"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} བདམས་ཡོད"
@@ -1121,16 +1041,14 @@ msgid "Restore Selected"
 msgstr "དམིགས་འཛུགས་བྱས་པ་སླར་གསོ།"
 
 msgid "Main Menu"
-msgstr "���ོན་མིག་གཙོ་བོ།"
+msgstr "གཙོ་དཀར་ཆག"
 
 msgid "Could not start loading this collection."
 msgstr "ངོ་བསྡུ་འདི་བསྐུར་འགོ་ཚུགས་མ་ཐུབ།"
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: ཀློག་ཆས་འགོ་འཛུགས་མི་ཐུབ།"
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: ཡིག་སྣོད་འདི་བསྐྱར་དུ་མ་བཀོད་བར་འདིའི་འགྱུར་བ་མི་མཐོང་།"
 
@@ -1138,12 +1056,11 @@ msgid "Trash is empty"
 msgstr "བརྒྱབ་སྟོང་སྟོང་རེད།"
 
 msgid "No recent files"
-msgstr "���་ཕྱིན་གྱི་ཡིག་ཆ་མེད།"
+msgstr "ཉེ་ལམ་གྱི་ཡིག་ཆ་མེད"
 
 msgid "Nothing starred yet"
 msgstr "ད་དུང་ཅི་ཡང་སྐར་མ་བཀོད་མེད།"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} ཬེད་པ།"
 
@@ -1153,7 +1070,6 @@ msgstr "དོ་དམ་པའི་རྣམ་པར་ཞུགས།"
 msgid "Restore this item from Trash before opening it."
 msgstr "དེ་ཕྱེས་གོང་གད་སྙིགས་ནས་རྒྱུ་ཆ་འདི་སླར་གསོ་བྱོས།"
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} ཁ་ཕྱེ་མི་ཐུབ: {error}"
 
@@ -1170,16 +1086,13 @@ msgid "Forward"
 msgstr "འདི་མདུན་སྤེལ།"
 
 msgid "Main menu"
-msgstr "���ོགས་མི་གཙོ་བོ།"
+msgstr "གཙོ་དཀར་ཆག"
 
 msgid "View and sort"
 msgstr "ངོར་བ་དང་གྲས་བཀོད།"
 
 msgid "Search files"
 msgstr "ངོ་བ་ཡིག་ཆ་འཚོལ།"
-
-msgid "Address"
-msgstr "འཁོར་སྡོད།"
 
 msgid "Filter names in this folder"
 msgstr "ཡོག་སྒམ་འདིའི་མིང་གྲུབ་བཤེར།"
@@ -1224,7 +1137,6 @@ msgstr "ངོར་བལྟ་བ།"
 msgid "Sort By"
 msgstr "སྒྲིག་སྟངས།"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "དྲ་འབྲེལ་ཁ་ཕྱེ་མི་ཐུབ: {error}"
 
@@ -1252,11 +1164,9 @@ msgstr "སྦྲེལ་མཐུད་བཟོ་མི་ཐུབ།"
 msgid "Restoring from Trash"
 msgstr "གད་སྙིགས་སྣོད་ནས་སླར་གསོ་བཞིན་པ"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "{name}ལ་དམིགས་ནས bookmarkབཤུས་སོང་།"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name}ལ་bookmarkབཞག་ཡོད།"
 
@@ -1266,7 +1176,6 @@ msgstr "དེབ་རྟགས་ཀྱི་མིང་བསྒྱུར་
 msgid "That bookmark is no longer in the sidebar"
 msgstr "དཔེ་རྟགས་དེ་ད་ལྟ་འགྲམ་སྒྲོན་ནང་མེད།"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "{count}དངོས་པོ་རྒྱུན་མཐུད་ངང་བསུབ་རྒྱུ་ཡིན་ནམ།"
@@ -1277,7 +1186,6 @@ msgstr "སྒྲིག་ཆ་འདི་དག་Trashནས་སླར་�
 msgid "Delete Permanently"
 msgstr "ཡུན་རིང་བསུབ་རྒྱུ།"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "ཡིག་ཆ་འདྲ་བཤུས་མི་ཐུབ: {error}"
 
@@ -1300,10 +1208,10 @@ msgid "Administrator Mode"
 msgstr "ངོ་འཛིན་པའི་རྣམ་པ།"
 
 msgid "Exit"
-msgstr "���ጪ་འབུད"
+msgstr "ཕྱིར་འཐོན།"
 
 msgid "Exit Administrator Mode"
-msgstr "Administrator Mode ���ጪ་འབུད"
+msgstr "འཛིན་སྐྱོང་པའི་རྣམ་པ་ལས་ཕྱིར་འཐོན།"
 
 msgid "Administrator authentication was cancelled or failed."
 msgstr "Administrator ອະນຸມັດ་ཞིབ་བཤེར་མེད་པར་བཟོས་པའམ་ཕམ་ཁ་བྱུང་།"
@@ -1324,13 +1232,13 @@ msgid "Move To…"
 msgstr "…ལ་སྤོ།"
 
 msgid "Save"
-msgstr "���ས་པར་འཇོག"
+msgstr "ཉར་ཚགས།"
 
 msgid "Save or cancel the current edit first."
 msgstr "སྔོན་ལ་ད་ལྟའི་བཟོ་བཅོས་གསོག་པའམ་མེད་པར་བཟོ།"
 
 msgid "Administrator Mode only supports local folders."
-msgstr "���ධිකාරී ���්‍රිතය་སྥራው አካባቢያዊ ፎልደሮችን ብቻ ይደግፋል።"
+msgstr "འཛིན་སྐྱོང་པའི་རྣམ་པས་རང་སའི་ཡིག་སྣོད་ཁོ་ན་རྒྱབ་སྐྱོར་བྱེད།"
 
 msgid "Working…"
 msgstr "བྱ་བ་སྒྲུབ་བཞིན་ཡོད།"
@@ -1344,7 +1252,6 @@ msgstr "དོ་དམ་པའི་སྦྲེལ་མཐུད་བཅད
 msgid "Select a file or folder first."
 msgstr "ཐོག་མར་ཡིག་ཆ་ངམ་ཡིག་ཆའི་སྒྲོམ་པ་གཅིག་འདེམས་རོགས།"
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} ཡི་ནང་དོན་ཡོད་ཚད་རྒྱུན་མཐུད་ངང་བསུབ་རྒྱུ་ཡིན་ནམ།"
 
@@ -1493,10 +1400,10 @@ msgid "Authenticate to manage protected files in this tab."
 msgstr "⟦1⟧ དུམ་བུ་འདིའི་ནང་གི་སྲུང་སྐྱོབ་བྱས་པའི་ཡིག་ཆ་དོ་དམ་བྱེད་པར་ངོས་འཛིན་བྱ་རོགས།"
 
 msgid "Safely unmount a local volume"
-msgstr "⟦1⟧ ཡུལ་སྐོར་བོलিউම් ���ደገኛ አል"
+msgstr "གནས་ཡུལ་གྱི་ཉར་ཆ་ཞིབ་པར་ཁ་འབྲལ"
 
 msgid "Safely unmount a local volume."
-msgstr "ས་གནས་བོलি�ューム་བདེ་འཇགས་ངང་མུན་ཐར་གཏོང་རོགས།"
+msgstr "གནས་ཡུལ་གྱི་ཉར་ཆ་ཞིབ་པར་ཁ་འབྲལ།"
 
 #~ msgid "Picture previews"
 #~ msgstr "༁ྲི་པར་སྔོན་ལྟ།"

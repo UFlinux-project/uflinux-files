@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after-д секундын тоо хэрэгтэй"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} нь тоо биш"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "тодорхойгүй сонголт {option}"
 
@@ -86,52 +84,43 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Өөр сүлжээний үйлдэл явагдаж байна. Удахгүй дахин оролдоно уу."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} аль хэдийн маунтлагдсан байна. Эхлээд түүнийг салгана уу."
 
 msgid "That share is not connected."
 msgstr "Тэр хуваалцалт холбогдоогүй байна."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} салагдсан байна."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} ашиглагдаж байгаа тул одоо ч маунтлагдсан хэвээр байна."
 
 msgid "That share is no longer listed."
 msgstr "Тэр хуваалцалт цаашид жагсаалтад байхгүй."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} аль хэдийн холбогдсон байсан."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} маунтлагдсан боловч тэнд юу ч хариу өгөхгүй байна, тиймээс эхлээд "
 "цэвэрлэнэ үү."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share}-д хэзээ ч санаж байгаагүй нууц үг шаардлагатай."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share}-д десктопын баталгаажуулалт шаардлагатай. Сүлжээнээс дахин холбоно "
 "уу."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} одоо ч холбогдсон байна. Эхлээд түүнийг салга."
 
 msgid "The share is still mounted."
 msgstr "Хуваалцалт одоо ч монтилсон байна."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} цаашид жагсаалтад гарахгүй."
 
@@ -141,11 +130,9 @@ msgstr ""
 "Серверийн хавтасыг уншиж чадахгүй байна. Хаяг, нэвтрэлт болон эрхийг шалгана "
 "уу."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} монтилсон боловч хариу өгөхгүй байна."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} монтилсангүй."
 
@@ -158,7 +145,6 @@ msgstr "Нууц үг шаардлагатай."
 msgid "Unsupported authentication method."
 msgstr "Дэмжигдэхгүй баталгаажуулалтын арга."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} холбогдсон байна."
 
@@ -207,7 +193,6 @@ msgstr "Холбогдоогүй"
 msgid "Read-only"
 msgstr "Зөвхөн унших"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total}-аас {free} чөлөөтэй"
 
@@ -257,7 +242,6 @@ msgstr "Энэгээр солих:"
 msgid "The one already there:"
 msgstr "Одоо байгаа нь:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Үлдсэн {count} мөргөлдөөнд нь адилхан хэрэглэх"
 
@@ -281,23 +265,33 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Хавтас дахь файлыг зөвхөн та хуулж буй файл илүү шинэ байвал солино."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "{items} агуулсан фолдер"
 
 msgid "A folder"
 msgstr "Хавтас"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, {when} өөрчилсөн"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{place} дотор “{name}” нэртэй {kind} аль хэдийн байна."
 
 msgid "Server type"
 msgstr "Серверийн төрөл"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "Хаяг"
+
+msgid "Share"
+msgstr "Хуваалцсан хавтас"
+
+msgid "documents"
+msgstr "баримт бичиг"
+
+msgid "User name"
+msgstr "Хэрэглэгчийн нэр"
 
 msgid "Password"
 msgstr "Нууц үг"
@@ -324,7 +318,12 @@ msgstr "Холбож байна…"
 msgid "The connection worker stopped. Try again."
 msgstr "Холболтын ажиллагаа зогссон. Дахин оролдоно уу."
 
-#, rust-format
+msgid "Path"
+msgstr "Зам"
+
+msgid "path, optional"
+msgstr "зам, заавал биш"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: маунт эхлүүлэх боломжгүй"
 
@@ -361,7 +360,6 @@ msgstr "Үүсгэлт цуцлагдсан."
 msgid "The selected items must share a folder"
 msgstr "Сонгосон зүйлс нэг хавтаст байх ёстой"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Энэ архив үүсгэхэд {tool} шаардлагатай."
 
@@ -381,7 +379,6 @@ msgstr "Түлхэх"
 msgid "Properties"
 msgstr "Тодруулга"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Эзэлхүүн"
 
@@ -428,26 +425,21 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "Энэ драйвыг гаргаж болохгүй. Түүний эзэлхүүнүүдийг тус тусад нь унмаунт хий."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: задлахад архив файл хэрэгтэй."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: задлах фолдер алга."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} задлахыг зогсоов."
 
 msgid "Moving to trash"
 msgstr "Хогийн саванд хийж байна"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: бичих зүйл алга."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: бичих процессыг эхлүүлэх боломжгүй."
 
@@ -457,72 +449,57 @@ msgstr "Дараах програмаар нээ"
 msgid "No application is registered for this file."
 msgstr "Энэ файлд зориулсан програм бүртгэгдээгүй."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "{name}-аар нээх"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "{name}-аар нээх боломжгүй: {error}"
 
 msgid "Untitled folder"
 msgstr "Нэргүй хавтас"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: наахад диск дэх фолдер хэрэгтэй."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: диск дэх файл биш."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: фолдерыг өөрт нь хуулах боломжгүй."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: аль хэдийн энэ фолдерт байна."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: фолдерыг өөрт нь шилжүүлэх боломжгүй."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: нэр болгон ашиглах боломжгүй."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: аль хэдийн шинэчилсэн."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: наагаагүй."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items}-г {place} руу наахыг цуцаллаа."
 
 msgid "Operation cancelled"
 msgstr "Үйлдэл цуцлагдсан"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trash руу шилжүүлж чадсангүй; байрлалд нь үлдээв: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Энэ үйлдлийн ажилчин процессыг эхлүүлэх боломжгүй."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} зогсов"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} Trash руу шилжсэн"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} устгав"
 
@@ -541,26 +518,21 @@ msgstr "Очих хавтас заагаагүй байна"
 msgid "Missing temporary file"
 msgstr "Түр файл алга"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Шилжсэн файлыг {place}-д хадгалав"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: эх ба байршил ижил байна"
 
 msgid "Could not safely back up the existing file"
 msgstr "Одоо байгаа файлыг аюулгүй нөөцлөх болоогүй"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} нэртэй файл аль хэдийн байна."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: диск дэх файл биш."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: диск дэх фолдер биш."
 
@@ -585,7 +557,6 @@ msgstr "Тэмдэглэгээний нэр өөрчлөх"
 msgid "A name is needed."
 msgstr "Нэр шаардлагатай."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} зүйл"
@@ -594,7 +565,6 @@ msgstr[1] "{count} зүйлс"
 msgid "Applications"
 msgstr "Х. програмууд"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} байт чөлөөтэй"
 
@@ -699,7 +669,6 @@ msgstr "Шинэ авсага (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Эцэг хавтас"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "{count} файлыг одоогийн фолдерт хадгалах"
@@ -835,7 +804,6 @@ msgstr "Урьдчилсан харацыг хаах"
 msgid "Select a file to preview"
 msgstr "Урьдчилан харах файлуудыг сонгоно уу"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} файл сонгогдсон · {size} хэмжээтэй"
@@ -847,7 +815,6 @@ msgstr "Агуулга"
 msgid "Reading…"
 msgstr "Уншиж байна…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -866,6 +833,9 @@ msgstr "Хэмжээ тодорхойгүй"
 
 msgid "Link Target"
 msgstr "Холбоосын зорилт"
+
+msgid "Archive"
+msgstr "Архив"
 
 msgid "Copy Location"
 msgstr "Байршлыг хуулах"
@@ -906,28 +876,23 @@ msgstr "Хайж байна…"
 msgid "That search is too long to send."
 msgstr "Тэр хайлтыг илгээхэд хэт урт."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} индексчилж байна — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} индексчилж байна — {total}-аас {done} дууссан"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "{total} таарснаас {shown} үзүүлж байна"
 
 msgid "No matches"
 msgstr "Тохирох зүйл байхгүй"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} зүйл"
 msgstr[1] "{count} зүйлс"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Хайлт ашиглах боломжгүй: {reason}"
 
@@ -994,7 +959,6 @@ msgstr "Шилжүүлэх хурд"
 msgid "Measuring speed…"
 msgstr "Хэмжих хурд…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} {from}-аас {to} руу"
 
@@ -1019,39 +983,31 @@ msgstr "Зогсоосон"
 msgid "Preparing…"
 msgstr "Бэлтгэж байна…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Зогсоосон · {percent}% cдуусгах"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cдуусгах"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Зогсоосон · {written} бичсэн"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} одоогоор"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "ойролцоогоор {count} секунд"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} зүйл"
 msgstr[1] "{count} зүйлс"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "ойролцоогоор {count} цаг"
 msgstr[1] "ойролцоогоор {count} цаг"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "ойролцоогоор {count} өдөр"
@@ -1069,7 +1025,6 @@ msgstr "Бүгдийг цуцлах"
 msgid "In progress"
 msgstr "Явагдаж байна"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Файлын үйлдлүүд ({count}) · {status}"
 
@@ -1079,39 +1034,31 @@ msgstr "Бүхнийг үргэлжлүүлэх"
 msgid "Show transfer details"
 msgstr "Шилжүүлгийн дэлгэрэнгүй мэдээллийг харуулах"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Trash-аас {rows} буцаав"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} буцаав"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} хасав"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Сэргээгдээгүй файлуудыг {folder} дотроос шалгана уу."
 
 msgid "Undoing stopped"
 msgstr "Ухраах нь зогссон"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name}-г солив, хуучин агуулга алга болсон."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name}-г солив, хадгалж чадсангүй."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "{name}-г сэргээж чадсангүй ({error}). Анхны хувилбарыг {place}-д хадгалав"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} элемент сонгосон"
@@ -1145,11 +1092,9 @@ msgstr "Үндсэн цэс"
 msgid "Could not start loading this collection."
 msgstr "Энэ цуглуулгыг ачаалахыг эхлүүлж чадсангүй."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: уншигч эхлүүлэх боломжгүй."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: энэ хавтасыг дахин ачаалтал эндхүүхий өөрчлөлт харагдахгүй."
 
@@ -1162,7 +1107,6 @@ msgstr "Сүүлийн үеийн файл байхгүй"
 msgid "Nothing starred yet"
 msgstr "Одоогоор юу ч одтой тэмдэглэгдээгүй"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} хүртээмжгүй"
 
@@ -1172,7 +1116,6 @@ msgstr "Администраторын горимд орох"
 msgid "Restore this item from Trash before opening it."
 msgstr "Энэ зүйлийг нээхийн өмнө Хогийн саваас сэргээх."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name}-г нээх боломжгүй: {error}"
 
@@ -1196,10 +1139,6 @@ msgstr "Харах ба эрэмбэлэх"
 
 msgid "Search files"
 msgstr "Файлуудыг хайх"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "Хаяг"
 
 msgid "Filter names in this folder"
 msgstr "Энэ хавтас дахь нэрсийг шүүх"
@@ -1245,7 +1184,6 @@ msgstr "Харах"
 msgid "Sort By"
 msgstr "Аргаар эрэмбэлэх"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Сүлжээний холболт нээх боломжгүй: {error}"
 
@@ -1274,11 +1212,9 @@ msgstr "Холбоос үүсгэж чадсангүй."
 msgid "Restoring from Trash"
 msgstr "Trash-аас сэргээж байна"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "{name}-ийн төлөө тэмдэглэлийн хавтас арилгагдлаа."
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name}-ийг тэмдэглэлийн хавтасанд оруулав."
 
@@ -1288,7 +1224,6 @@ msgstr "Тэмдэглэлийн нэр өөрчлөгдсөн"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Тэр тэмдэглэгээ хажуугийн самбарт байхгүй"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "{count} зүйлийг байнгын устгах уу?"
@@ -1300,7 +1235,6 @@ msgstr "Эдгээр зүйлийг Хогны савнаас сэргээж ч�
 msgid "Delete Permanently"
 msgstr "Бүрмөсөн устгах"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Файлуудыг хуулах боломжгүй: {error}"
 
@@ -1367,7 +1301,6 @@ msgstr "Администраторын холболт хаагдлаа. Гарч
 msgid "Select a file or folder first."
 msgstr "Эхлээд файл эсвэл хавтас сонгоно уу."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} болон түүний бүх агуулгыг бүрмөсөн устгах уу?"
 

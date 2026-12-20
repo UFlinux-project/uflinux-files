@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after የሰከንዶች ቁጥር ይፈልጋል"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} ቁጥር አይደለም"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "ያልታወቀ አማራጭ {option}"
 
@@ -80,48 +78,39 @@ msgstr "የዴስክቶፕ ማረጋገጫ ኤጀንት አልተገኘም። UF
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "ሌላ የኔትወርክ ሥራ እየተካሄደ ነው። በቅርቡ እንደገና ይሞክሩ።"
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} አስቀድመው ተጭኗል። መጀመሪያ አግናኙን ያቋርጡ።"
 
 msgid "That share is not connected."
 msgstr "ያ ማጋራት አልተገናኘም።"
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} ከኔትወርክ ተለይቷል።"
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} አሁንም ተጭኗል ምክንያቱም ጥቅም ላይ ነው።"
 
 msgid "That share is no longer listed."
 msgstr "ያ ማጋራት ከእንግዲህ አልተዘረዘረም።"
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} አስቀድ"
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} ተጭኗል ግን በዚያ ምንም አይመልስም፣ ስለዚህ መጀመሪያ አጽድቅበት።"
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} በጭራሽ ያልተታወሰ የይለፍ ቃል ይፈልጋል።"
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} የዴስክቶፕ ማረጋገጫ ይፈልጋል። ከኔትወርክ እንደገ"
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} አሁንም ተገናኝቷል። መጀመሪያ አግናኙን ያቋርጡ።"
 
 msgid "The share is still mounted."
 msgstr "ማጋራቱ አሁንም ተጭኗል።"
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} ከእንግዲህ አልተዘረዘረም።"
 
@@ -129,11 +118,9 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "የአገልጋዩን ፎልደር ማንበብ አልተቻለም። አድራሻውን፣ መግቢያውን እና ፈቃዶቹን ያረጋግጡ።"
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} ተጭኗል ግን ምላሽ አይሰጥም።"
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} አልተጭነም።"
 
@@ -146,7 +133,6 @@ msgstr "የይለፍ ቃል ያስፈ"
 msgid "Unsupported authentication method."
 msgstr "የማይደገፍ የማረጋገጫ ዘዴ።"
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} ተገናኝቷል።"
 
@@ -195,7 +181,6 @@ msgstr "አልተገናኘም"
 msgid "Read-only"
 msgstr "ለንባብ ብቻ"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "ከ{total} ውስጥ {free} ነፃ"
 
@@ -244,7 +229,6 @@ msgstr "በዚህ ተካው:"
 msgid "The one already there:"
 msgstr "አስቀድሞ የነበረው:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "የቀሩትን {count} ግጭቶች ላይ ተግብር"
 
@@ -268,23 +252,32 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "በፎልደሩ ውስጥ ያለውን ፋይል ይተኩ፣ ነገር ግን እየተቀዳው ያለው አዲስ ከሆነ ብቻ።"
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "የ{items} አቃጺ"
 
 msgid "A folder"
 msgstr "አንድ ፎልደር"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, በ{when} ተሻሽሏል"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "“{name}” የተባለ {kind} በ{place} ውስጥ አስቀድሞ አለ።"
 
 msgid "Server type"
 msgstr "የአገልጋይ ዓይነት"
+
+msgid "Address"
+msgstr "አድራሻ"
+
+msgid "Share"
+msgstr "የጋራ"
+
+msgid "documents"
+msgstr "ሰነዶች"
+
+msgid "User name"
+msgstr "የተጠቃሚ ስም"
 
 msgid "Password"
 msgstr "የይለፍ ቃል"
@@ -310,7 +303,12 @@ msgstr "እየተገናኘ…"
 msgid "The connection worker stopped. Try again."
 msgstr "የግንኙነት ሠራተኛው ቆመ። እንደገና ይሞክሩ።"
 
-#, rust-format
+msgid "Path"
+msgstr "መንገድ"
+
+msgid "path, optional"
+msgstr "መንገድ፣ አማራጭ"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: ማተከል አልተቻለም"
 
@@ -347,7 +345,6 @@ msgstr "መፍጠር ተሰይሯል."
 msgid "The selected items must share a folder"
 msgstr "የተመረጡት ንጥሎች በአንድ ፎልደር ውስጥ መሆን አለባቸው"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "ይህን ማህደረ ለመፍጠር {tool} ያስፈልጋል።"
 
@@ -366,7 +363,6 @@ msgstr "ማውጣት"
 msgid "Properties"
 msgstr "ባህሪያት"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} መጠን"
 
@@ -410,26 +406,21 @@ msgstr "ይህ ድራይቭ ከሌሎች ድራይቮች ጋር ኃይልን"
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "ይህ ድራይቭ መውጣት አይ"
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: ለማውጣት የማህደረ ፋይል ይፈልጋል።"
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: ለማውጣት አቃጺ የለም።"
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} ማውጣት ቆሟል።"
 
 msgid "Moving to trash"
 msgstr "ወደ ቆሻሻ በማንቀሳቀስ ላይ"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: ለመጻፍ የለም።"
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: ለመጻፍ ሠራተኛ መጀመር አልተቻለም።"
 
@@ -439,72 +430,57 @@ msgstr "በዚህ ክፍት"
 msgid "No application is registered for this file."
 msgstr "ለዚህ ፋይል የተመዘገበ መተግበሪያ የለም።"
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "በ{name} ክፈት"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "በ{name} መክፈት አልተቻለም: {error}"
 
 msgid "Untitled folder"
 msgstr "ስም የሌለው ፎልደር"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: መለጠፍ በዲስክ ላይ ያለ አቃጺ ይፈልጋል።"
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: በዲስክ ላይ ያለ ፋይል አይደለም።"
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: አቃጺ ወደ ራሱ መቅዳት አልተቻለም።"
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: በዚህ አቃጺ ውስጥ አለ።"
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: አቃጺ ወደ ራሱ መንቀሳቀስ አልተቻለም።"
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: እንደ ስም መጠቀም አልተቻለም።"
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: አስቀድሞ ዘመናዊ ነው።"
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: አልተለጠፈም።"
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} ወደ {place} መለጠፍ ተሰርዟል።"
 
 msgid "Operation cancelled"
 msgstr "ተግባር ተሰይሯል"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "ወደ Trash መንቀሳቀስ አልተቻለም; ዕቃው በቦታው ላይ ቀርቷል: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "ለዚህ ተግባር ሂደት መጀመር አልተቻለም።"
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} ቆሟል"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} ወደ ማጠፊያ ተንቀሳቅሰዋል"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} ተሰርዘዋል"
 
@@ -523,26 +499,21 @@ msgstr "የመድረሻ ፎልደር የለም"
 msgid "Missing temporary file"
 msgstr "የጊዜያዊ ፋይሉ ጠፍቷል"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}። የተንቀሳቀሰው ፋይል በ{place} ተቀምጧል"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: ምንጩና መዳረሻው አንድ ናቸው"
 
 msgid "Could not safely back up the existing file"
 msgstr "ያለውን ፋይል በደህና ምትኬ ማስቀመጥ አልተቻለም"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} የተባለ ፋይል አስቀድሞ አለ።"
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: በዲስክ ላይ ያለ ፋይል አይደለም።"
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: በዲስክ ላይ ያለ አቃጺ አይደለም።"
 
@@ -567,7 +538,6 @@ msgstr "የዕልባት ምልክት ስም ቀይር"
 msgid "A name is needed."
 msgstr "ስም ያስፈልጋል።"
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} ንጥሎች"
@@ -576,7 +546,6 @@ msgstr[1] "{count} ንጥሎች"
 msgid "Applications"
 msgstr "መጠቀሚያ ፕሮግራሞች"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} ባይት ነፃ"
 
@@ -681,7 +650,6 @@ msgstr "አዲስ አቃፊ (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "የወላጅ ፎልደር"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "{count} ፋይል በአሁኑ አቃጺ ውስጥ አስቀምጥ"
@@ -816,7 +784,6 @@ msgstr "ማስታወቂያን ዝጋ"
 msgid "Select a file to preview"
 msgstr "ለማስታወቂያ ፋይል ይምረጡ"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} ፋይል ተመርጧል · በፋይሎች ውስጥ {size}"
@@ -828,7 +795,6 @@ msgstr "ይዘቶች"
 msgid "Reading…"
 msgstr "እየተነበበ…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -847,6 +813,9 @@ msgstr "መጠን ያልታወቀ"
 
 msgid "Link Target"
 msgstr "የአገናኝ ዒላማ"
+
+msgid "Archive"
+msgstr "መዝጊያ"
 
 msgid "Copy Location"
 msgstr "የቅጂ ቦታ"
@@ -887,28 +856,23 @@ msgstr "እየፈለግን ነው…"
 msgid "That search is too long to send."
 msgstr "ያ ፍለጋ ለመላክ በጣም ረጅም ነው።"
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} እየተመዘገበ — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} እየተመዘገበ — ከ{total} ውስጥ {done} ተጠናቋል"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "ከ{total} ተመሳሳዮች {shown} እያሳየ"
 
 msgid "No matches"
 msgstr "ምንም የሚመሳሰሉ ነገሮች የሉም"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} ንጥሎች"
 msgstr[1] "{count} ንጥሎች"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "ፍለጋ አይገኝም: {reason}"
 
@@ -971,7 +935,6 @@ msgstr "የማስተላለፍ ፍጥነት"
 msgid "Measuring speed…"
 msgstr "ፍጥነትን መለካት…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} ከ{from} ወደ {to}"
 
@@ -996,39 +959,31 @@ msgstr "ተቆመ"
 msgid "Preparing…"
 msgstr "እየተዘጋጀ…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "ተቆመ · {percent}% cተጠናቀቀ"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cተጠናቀቀ"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "ተቆመ · {written} ተጻፈ"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} እስካሁን"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "በገደማ {count} ሰከንድ"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} ንጥሎች"
 msgstr[1] "{count} ንጥሎች"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "በገደማ {count} ሰዓት"
 msgstr[1] "በገደማ {count} ሰዓቶች"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "በገደማ {count} ቀን"
@@ -1046,7 +1001,6 @@ msgstr "ሁሉንም ያስረክቡ"
 msgid "In progress"
 msgstr "በሂደት ላይ"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "የፋይል ክንዋኔዎች ({count}) · {status}"
 
@@ -1056,38 +1010,30 @@ msgstr "ሁሉንም ቀጥል"
 msgid "Show transfer details"
 msgstr "የማስተላለፍ ዝርዝሮችን ያሳዩ"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} ከማጠፊያ ተመልሰዋል"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} ተመልሰዋል"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} ተወግደዋል"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " ያልተመለሱ ፋይሎች ለማየት {folder} ይመልከቱ።"
 
 msgid "Undoing stopped"
 msgstr "መመለስ ተቆመ"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} ተተክቷል፤ ያለፈው ይዘቱ ጠፍቷል።"
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} ተተክቷል፤ መጠበቅ አልተቻለም።"
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "{name} መመለስ አልተቻለም ({error})። መጀመሪያው በ{place} ተቀምጧል"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} ከ{shown} ዕቃ ተመርጧል"
@@ -1120,11 +1066,9 @@ msgstr "ዋና ምናሌ"
 msgid "Could not start loading this collection."
 msgstr "ይህን ስብስብ ማጫን መጀመር አል"
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: አንባቢ መጀመር አልተቻለም።"
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: ይህ ፎልደር እንደገና እስኪጫን ድረስ የዚህ ቦታ ለውጦች አይታዩም።"
 
@@ -1137,7 +1081,6 @@ msgstr "የቅርብ ጊዜ ፋይሎች የሉም"
 msgid "Nothing starred yet"
 msgstr "አሁንም ምንም ነገር ኮከብ አልተሰጠውም"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} የማይገኝ"
 
@@ -1147,7 +1090,6 @@ msgstr "የአስተዳዳሪ ሁነታ ውስጥ ይግቡ"
 msgid "Restore this item from Trash before opening it."
 msgstr "ይህን ንጥል ከመክፈቱ በፊት ከቆሻሻ መደርደሪያ ይመልሱት።"
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} መክፈት አልተቻለም: {error}"
 
@@ -1171,9 +1113,6 @@ msgstr "ይመልከቱ እና ይስ"
 
 msgid "Search files"
 msgstr "ፋይሎችን ፍለግ"
-
-msgid "Address"
-msgstr "አድራሻ"
 
 msgid "Filter names in this folder"
 msgstr "በዚህ ፎልደር ውስጥ ያሉ ስሞችን ማጣሪያ አድርግ"
@@ -1219,7 +1158,6 @@ msgstr "ይመልከቱ"
 msgid "Sort By"
 msgstr "በዚህ መሰረት ያስተላልፉ"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "የአውታረ መረብ ግንኙነት መክፈት አልተቻለም: {error}"
 
@@ -1247,11 +1185,9 @@ msgstr "አገናኝ መፍጠር አልተቻለም።"
 msgid "Restoring from Trash"
 msgstr "ከቆሻሻ መደርደሪያ በመመለስ ላይ"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "ለ{name} የቡክማርክ ተወግዷል"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "በመጽሐፍ ምልክት የተደረገ {name}"
 
@@ -1261,7 +1197,6 @@ msgstr "የዕልባት ስም ተቀይሯል"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "ያ ዕልባት ከአሁን በኋላ በጎን አሞሌው ውስጥ የለም"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "በቋሚነት {count} ንጥሎችን ማስወገድ እንደሚፈልጉ?"
@@ -1273,7 +1208,6 @@ msgstr "እነዚህ ንጥሎች ከቆሻሻ መመለስ አይቻልም።"
 msgid "Delete Permanently"
 msgstr "በቋሚነት ሰርዝ"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "ፋይሎች መቅዳት አልተቻለም: {error}"
 
@@ -1340,7 +1274,6 @@ msgstr "የአስተዳዳሪ ግ"
 msgid "Select a file or folder first."
 msgstr "መጀመሪያ ፋይል ወይም ፎልደር ይምረጡ።"
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} እና ሁሉንም ይዘቱን በቋሚነት ማስወገድ?"
 

@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after க்கு வினாடிகளின் எண்ணிக்கை தேவை"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} எண் அல்ல"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "தெரியாத விருப்பம் {option}"
 
@@ -90,50 +88,41 @@ msgstr ""
 "மற்றொரு நெட்வொர்க் செயல்பாடு நடைபெற்றுக்கொண்டிருக்கிறது. சிறிது நேரத்தில் மீண்டும் "
 "முயற்சிக்கவும்."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} ஏற்கனவே மவுண்ட் செய்யப்பட்டுள்ளது. முதலில் அதைத் துண்டிக்கவும்."
 
 msgid "That share is not connected."
 msgstr "அந்த ஷேர் இணைக்கப்படவில்லை."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} துண்டிக்கப்பட்டுள்ளது."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} இன்னும் மவுண்ட் செய்யப்பட்டுள்ளது, ஏனெனில் அது பயன்பாட்டில் உள்ளது."
 
 msgid "That share is no longer listed."
 msgstr "அந்த ஷேர் இனி பட்டியலிடப்படவில்லை."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} ஏற்கனவே இணைக்கப்பட்டிருந்தது."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} மவுண்ட் செய்யப்பட்டுள்ளது, ஆனால் அங்கு எதுவும் பதிலளிக்கவில்லை; எனவே முதலில் "
 "அதைச் சுத்தம் செய்யுங்கள்."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} ஒருபோதும் நினைவில் வைக்கப்படாத கடவுச்சொல்லைத் தே"
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} டெஸ்க்டாப் அங்கீகாரம் தேவை. நெட்வொர்க்கிலிருந்து மீண்டும் இணைக்கவும்."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} இன்னும் இணைக்கப்பட்டுள்ளது. முதலில் அதைத் துண்டிக்கவும்."
 
 msgid "The share is still mounted."
 msgstr "ஷேர் இன்னும் மவுண்ட் செய்யப்பட்டுள்ளது."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} இனி பட்டியலிடப்படவில்லை."
 
@@ -143,11 +132,9 @@ msgstr ""
 "சர்வர் ஃபோல்டரைப் படிக்க முடியவில்லை. முகவரி, உள்நுழைவு மற்றும் அனுமதிகளைச் "
 "சரிபார்க்கவும்."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} மவுண்ட் செய்யப்பட்டுள்ளது, ஆனால் பதிலளிக்கவில்லை."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} மவுண்ட் செய்யப்படவில்லை."
 
@@ -160,7 +147,6 @@ msgstr "ஒரு கடவுச்சொல் தேவை."
 msgid "Unsupported authentication method."
 msgstr "ஆதர"
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} இணைக்கப்பட்டுள்ளது."
 
@@ -210,7 +196,6 @@ msgstr "இணைக்கப்படவில்லை"
 msgid "Read-only"
 msgstr "வாசிக்க-மட்டும்"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total} இல் {free} காலி"
 
@@ -260,7 +245,6 @@ msgstr "இதைக் கொண்டு மாற்று:"
 msgid "The one already there:"
 msgstr "ஏற்கனவே உள்ளது:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "மீதமுள்ள {count} மோதல்களுக்குப் பொருத்துக"
 
@@ -285,23 +269,33 @@ msgid ""
 msgstr ""
 "நீங்கள் நகலெடுக்கும் கோப்பு புதியதாக இருந்தால் மட்டும், ஃபோல்டரில் உள்ள கோப்பை மாற்றுங்கள்."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "{items} கொண்ட கோப்புறை"
 
 msgid "A folder"
 msgstr "ஒரு கோப்புறை"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, மாற்றிய நேரம் {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "“{name}” என்ற பெயருடைய {kind} ஏற்கனவே {place} இல் உள்ளது."
 
 msgid "Server type"
 msgstr "சர்வர் வகை"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "முகவரி"
+
+msgid "Share"
+msgstr "பகிர்வு"
+
+msgid "documents"
+msgstr "ஆவணங்கள்"
+
+msgid "User name"
+msgstr "பயனர்பெயர்"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -330,7 +324,12 @@ msgstr "இணைக்கப்படுகிறது…"
 msgid "The connection worker stopped. Try again."
 msgstr "இணைப்பு வேலையாள் நின்றுவிட்டது. மீண்டும் முயற்சி ச"
 
-#, rust-format
+msgid "Path"
+msgstr "பாதை"
+
+msgid "path, optional"
+msgstr "பாதை, விருப்பத்திற்குரியது"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: ஏற்றத்தைத் தொடங்க முடியாது"
 
@@ -367,7 +366,6 @@ msgstr "உருவாக்கம் ரத்து செய்யப்ப�
 msgid "The selected items must share a folder"
 msgstr "தேர்ந்தெடுத்த பொருட்கள் ஒரே கோப்புறையில் இருக்க வேண்டும்"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "இந்தக் காப்பகத்தை உருவாக்க {tool} தேவை."
 
@@ -387,7 +385,6 @@ msgstr "வெளியேற்று"
 msgid "Properties"
 msgstr "பண்புகள்"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} அளவு"
 
@@ -434,26 +431,21 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "இந்த டிரைவை எஜெக்ட் செய்ய முடியாது. அதன் வால்யூம்களைத் தனித்தனியாக அன்மவுண்ட் செய்யவும்."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: பிரித்தெடுக்கக் காப்பகக் கோப்பு தேவை."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: பிரித்தெடுக்கக் கோப்புறை இல்லை."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} பிரித்தெடுத்தல் நிறுத்தப்பட்டது."
 
 msgid "Moving to trash"
 msgstr "குப்பைத்தொட்டிக்கு நகர்த்தப்படுகிறது"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: எழுதுவதற்கு எதுவுமில்லை."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: எழுதும் பணியைத் தொடங்க முடியாது."
 
@@ -464,72 +456,57 @@ msgstr "இதனால் திற"
 msgid "No application is registered for this file."
 msgstr "இந்த கோப்புக்கு எந்தப் பயன்பாடும் பதிவு செய்யப்"
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "{name} மூலம் திற"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "{name} மூலம் திறக்க முடியாது: {error}"
 
 msgid "Untitled folder"
 msgstr "தலைப்பில்லா கோப்புறை"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: ஒட்டுவதற்கு வட்டில் ஒரு கோப்புறை தேவை."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: வட்டில் உள்ள கோப்பு அல்ல."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ஒரு கோப்புறையை அதற்குள்ளேயே நகலெடுக்க முடியாது."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: ஏற்கனவே இந்தக் கோப்புறையில் உள்ளது."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ஒரு கோப்புறையை அதற்குள்ளேயே நகர்த்த முடியாது."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: பெயராகப் பயன்படுத்த முடியாது."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: ஏற்கனவே புதுப்பித்த நிலையில் உள்ளது."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: ஒட்டப்படவில்லை."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} ஐ {place} இல் ஒட்டுவது ரத்து செய்யப்பட்டது."
 
 msgid "Operation cancelled"
 msgstr "செயல் ரத்து செய்யப்பட்டது"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trash க்கு நகர்த்த முடியவில்லை; உருப்படி இருந்த இடத்திலேயே விடப்பட்டது: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "இந்தச் செயலுக்கான பணியான்னைத் தொடங்க முடியவில்லை."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} நிறுத்தப்பட்டது"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} குப்பைக்கு நகர்த்தப்பட்டன"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} நீக்கப்பட்டன"
 
@@ -548,26 +525,21 @@ msgstr "இலக்கு கோப்புறை இல்லை"
 msgid "Missing temporary file"
 msgstr "தற்காலிகக் கோப்பு இல்லை"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. நகர்த்தப்பட்ட கோப்பு {place} இல் சேமிக்கப்பட்டது"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: மூலமும் இலக்கும் ஒன்றே"
 
 msgid "Could not safely back up the existing file"
 msgstr "ஏற்கனவே உள்ள கோப்பைப் பாதுகாப்பாக நகலெடுக்க முடியவில்லை"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} என்ற பெயரில் ஒரு கோப்பு ஏற்கனவே உள்ளது."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: வட்டில் உள்ள கோப்பு அல்ல."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: வட்டில் உள்ள கோப்புறை அல்ல."
 
@@ -592,7 +564,6 @@ msgstr "புத்தககுறியீட்டின் பெயரை �
 msgid "A name is needed."
 msgstr "ஒரு பெயர் தேவை."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} பொருள்"
@@ -601,7 +572,6 @@ msgstr[1] "{count} பொருட்கள்"
 msgid "Applications"
 msgstr "பயன்பாடுகள்"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} பைட்டுகள் காலி"
 
@@ -706,7 +676,6 @@ msgstr "புதிய கோப்புறை (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "பெற்றோர் கோப்புறை"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "தற்போதைய கோப்புறையில் {count} கோப்பைச் சேமி"
@@ -843,7 +812,6 @@ msgstr "முன்னோட்டத்தை மூடு"
 msgid "Select a file to preview"
 msgstr "முன்னோட்டம் பார்க்க ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} கோப்பு தேர்ந்தெடுக்கப்பட்டது · கோப்புகளில் {size}"
@@ -856,7 +824,6 @@ msgstr "உள்ளடக்கங்கள்"
 msgid "Reading…"
 msgstr "படித்துக்கொண்டிருக்கிறது…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -875,6 +842,9 @@ msgstr "அளவு தெரியவில்லை"
 
 msgid "Link Target"
 msgstr "இணைப்பு இலக்கு"
+
+msgid "Archive"
+msgstr "காப்பகம்"
 
 msgid "Copy Location"
 msgstr "இருப்பிடத்தை நகலெடு"
@@ -916,28 +886,23 @@ msgstr "தேடுகிறது..."
 msgid "That search is too long to send."
 msgstr "அந்தத் தேடல் அனுப்ப மிக நீளமானது."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} அட்டவணையிடப்படுகிறது — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} அட்டவணையிடப்படுகிறது — {total} இல் {done} முடிந்தது"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "{total} பொருத்தங்களில் {shown} காட்டப்படுகிறது"
 
 msgid "No matches"
 msgstr "பொருத்தங்கள் இல்லை"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} பொருள்"
 msgstr[1] "{count} பொருட்கள்"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "தேடல் கிடைக்கவில்லை: {reason}"
 
@@ -1001,7 +966,6 @@ msgstr "மாற்று வேகம்"
 msgid "Measuring speed…"
 msgstr "வேகம் அளவிடுதல்…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{from} இலிருந்து {to} வரை {verb} {detail}"
 
@@ -1027,39 +991,31 @@ msgstr "இடை நிறுத்தப்பட்டது"
 msgid "Preparing…"
 msgstr "தயாரித்து கொண்டிருக்கிறது…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "நிறுத்தப்பட்டது · {percent}% cமுழுமையானது"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cமுழுமையானது"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "நிறுத்தப்பட்டது · {written} எழு"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} இதுவரை"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "சுமார் {count} வினாடிகள்"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} பொருள்"
 msgstr[1] "{count} பொருட்கள்"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "சுமார் {count} மணிநேரம்"
 msgstr[1] "சுமார் {count} மணிநேரம்"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "சுமார் {count} நாள்"
@@ -1078,7 +1034,6 @@ msgstr "அனைத்தையும் ரத்து செய்"
 msgid "In progress"
 msgstr "நடந்துகொண்டிருக்கிறது"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "கோப்பு செயல்கள் ({count}) · {status}"
 
@@ -1089,38 +1044,30 @@ msgstr "அனைத்தையும் தொடரவும்"
 msgid "Show transfer details"
 msgstr "மாற்ற விவரங்களைக் காட்டு"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "குப்பையிலிருந்து மீட்டவை: {rows}"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "மீண்டும் நகர்த்தப்பட்டவை: {rows}"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "அகற்றப்பட்டவை: {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " மீட்டெடுக்கப்படாத கோப்புகள் உள்ளனவா என {folder} ஐச் சரிபார்க்கவும்."
 
 msgid "Undoing stopped"
 msgstr "ரத்து செய்வது நிறுத்தப்பட்டது"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "பழைய உள்ளடக்கம் இழந்த {name} மாற்றப்பட்டது."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} மாற்றப்பட்டது; அதைத் தக்கவைக்க முடியவில்லை."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "{name} ஐ மீட்டெடுக்க முடியவில்லை ({error}). அசல் {place} இல் சேமிக்கப்பட்டது"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} உருப்படி தேர்ந்தெடுக்கப்பட்டது"
@@ -1153,11 +1100,9 @@ msgstr "முதன்மை மெனு"
 msgid "Could not start loading this collection."
 msgstr "இந்தத் தொகுப்பை ஏற்றத் தொடங்க முடியவில்லை."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: வாசிப்பியைத் தொடங்க முடியாது."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: இந்தக் கோப்புறை மறுஏற்றம் செய்யும் வரை இங்குள்ள மாற்றங்கள் தெரியாது."
 
@@ -1170,7 +1115,6 @@ msgstr "சமீபத்திய கோப்புகள் இல்லை"
 msgid "Nothing starred yet"
 msgstr "இன்னும் எதுவும் நட்சத்திரமிடப்படவில்லை"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} கிடைக்கவில்லை"
 
@@ -1180,7 +1124,6 @@ msgstr "நிர்வாகி பயன்முறைக்குள் ந�
 msgid "Restore this item from Trash before opening it."
 msgstr "இதைத் திறப்பதற்கு முன் குப்பைத் தொட்டியிலிருந்து இந்தப் பொருளை மீட்டெடு"
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} ஐத் திறக்க முடியாது: {error}"
 
@@ -1206,10 +1149,6 @@ msgstr "பார்க்கவும் வரிசைப்படுத்�
 
 msgid "Search files"
 msgstr "கோப்புகள"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "முகவரி"
 
 msgid "Filter names in this folder"
 msgstr "இந்"
@@ -1255,7 +1194,6 @@ msgstr "பார்"
 msgid "Sort By"
 msgstr "வரிசைப்படுத்து"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "பிணைய இணைப்பைத் திறக்க முடியாது: {error}"
 
@@ -1284,11 +1222,9 @@ msgstr "இணைப்பை உருவாக்க முடியவில�
 msgid "Restoring from Trash"
 msgstr "Trash-லிருந்து மீட்டெடுக்கப்படுகிறது"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "{name}-க்காக புத்தகக் குறிச்சொல் நீக்கப்பட்டது"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "புத்தகக் குறியீடு {name}"
 
@@ -1298,7 +1234,6 @@ msgstr "புத்தககுறியீட்டின் பெயர் �
 msgid "That bookmark is no longer in the sidebar"
 msgstr "அந்தப் புத்தகக்குறியீடு இனி பக்கவாட்டுப் பட்டியலில் இல்லை"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "{count} உருப்படியை நிரந்தரமாக நீக்குவதா?"
@@ -1310,7 +1245,6 @@ msgstr "இ"
 msgid "Delete Permanently"
 msgstr "நிரந்தரமாக நீக்கு"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "கோப்புகளை நகலெடுக்க முடியவில்லை: {error}"
 
@@ -1377,7 +1311,6 @@ msgstr "நிர்வாகி இணைப்பு மூடப்பட்�
 msgid "Select a file or folder first."
 msgstr "முதலில் ஒரு கோப்பு அல்லது கோப்புறையைத் தேர்ந்தெடுக்கவும்."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} மற்றும் அதன் அனைத்து உள்ளடக்கங்களையும் நிரந்தரமாக நீ"
 

@@ -51,13 +51,17 @@ pub(super) fn title(ctx: &Ctx, location: &Location) {
     } else {
         location.display()
     };
-    ctx.caption
-        .set_label(if label == "~" { "Home" } else { &label });
+    let home = crate::tr("Home");
+    ctx.caption.set_label(if label == "~" {
+        home.as_str()
+    } else {
+        label.as_str()
+    });
     if let Some(deck) = ctx.deck.upgrade()
         && let Some(page) = deck.page(ctx)
     {
         let short = label.rsplit('/').find(|s| !s.is_empty()).unwrap_or(&label);
-        page.set_title(if short == "~" { "Home" } else { short });
+        page.set_title(if short == "~" { home.as_str() } else { short });
         page.set_tooltip(&glib::markup_escape_text(&label));
         page.set_keyword(&label);
     }

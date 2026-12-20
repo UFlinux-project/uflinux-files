@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after chce počet sekund"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} není číslo"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "neznámá volba {option}"
 
@@ -87,49 +85,40 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Probíhá jiná síťová operace. Zkuste to za chvíli znovu."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "Sdílení {share} je již připojeno. Nejprve je odpojte."
 
 msgid "That share is not connected."
 msgstr "Toto sdílení není připojeno."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "Sdílení {share} je odpojeno."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "Sdílení {share} je stále připojeno, protože se používá."
 
 msgid "That share is no longer listed."
 msgstr "Toto sdílení již není v seznamu."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "Sdílení {share} už bylo připojeno."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "Sdílení {share} je připojeno, ale neodpovídá. Nejprve je odpojte."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "Sdílení {share} vyžaduje heslo, které není uložené."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "Sdílení {share} vyžaduje ověření uživatele. Připojte je znovu v části Síť."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "Sdílení {share} je stále připojeno. Nejprve je odpojte."
 
 msgid "The share is still mounted."
 msgstr "Sdílená složka je stále připojená."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "Sdílení {share} již není v seznamu."
 
@@ -139,11 +128,9 @@ msgstr ""
 "Složku na serveru nelze přečíst. Zkontrolujte adresu, přihlašovací údaje a "
 "oprávnění."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "Sdílení {share} je připojeno, ale neodpovídá."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "Sdílení {share} se nepodařilo připojit."
 
@@ -156,7 +143,6 @@ msgstr "Je vyžadováno heslo."
 msgid "Unsupported authentication method."
 msgstr "Nepodporovaný způsob ověřování."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "Sdílení {share} je připojeno."
 
@@ -205,7 +191,6 @@ msgstr "Nepřipojeno"
 msgid "Read-only"
 msgstr "Pouze ke čtení"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} volných z {total}"
 
@@ -254,7 +239,6 @@ msgstr "Nahradit tímto:"
 msgid "The one already there:"
 msgstr "Ten stávající:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Použít na zbývajících {count} konfliktů"
 
@@ -278,23 +262,32 @@ msgid ""
 msgstr ""
 "Nahradit soubor ve složce pouze tehdy, je-li kopírovaný soubor novější."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Složka s {items}"
 
 msgid "A folder"
 msgstr "Složka"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, změněno {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} s názvem „{name}“ už v {place} je."
 
 msgid "Server type"
 msgstr "Typ serveru"
+
+msgid "Address"
+msgstr "Adresa"
+
+msgid "Share"
+msgstr "Sdílet"
+
+msgid "documents"
+msgstr "dokumenty"
+
+msgid "User name"
+msgstr "Uživatelské jméno"
 
 msgid "Password"
 msgstr "Heslo"
@@ -320,7 +313,12 @@ msgstr "Připojování…"
 msgid "The connection worker stopped. Try again."
 msgstr "Proces připojení se zastavil. Zkuste to znovu."
 
-#, rust-format
+msgid "Path"
+msgstr "Cesta"
+
+msgid "path, optional"
+msgstr "cesta, volitelné"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: nelze zahájit připojení"
 
@@ -357,7 +355,6 @@ msgstr "Vytváření zrušeno."
 msgid "The selected items must share a folder"
 msgstr "Vybrané položky musí být ve stejné složce"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Pro vytvoření tohoto archivu je potřeba {tool}."
 
@@ -376,7 +373,6 @@ msgstr "Vysunout"
 msgid "Properties"
 msgstr "Vlastnosti"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "Svazek {size}"
 
@@ -421,26 +417,21 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Tuto jednotku nelze vysunout. Odpojte její svazky jednotlivě."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: rozbalení potřebuje archivní soubor."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: není složku, do čeho rozbalit."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Rozbalování {label} zastaveno."
 
 msgid "Moving to trash"
 msgstr "Přesouvá se do koše"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: není co zapsat."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: nelze spustit proces pro zápis."
 
@@ -450,72 +441,57 @@ msgstr "Otevřít v aplikaci"
 msgid "No application is registered for this file."
 msgstr "Pro tento soubor není zaregistrována žádná aplikace."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Otevřít v {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Nelze otevřít v {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Složka bez názvu"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: vložení potřebuje složku na disku."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: není soubor na disku."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: nelze kopírovat složku do ní samotné."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: už je v této složce."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: nelze přesunout složku do ní samotné."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: nelze použít jako název."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: už je aktuální."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: nevloženo."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Vložení {items} do {place} zrušeno."
 
 msgid "Operation cancelled"
 msgstr "Operace zrušena"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Nelze přesunout do Trash; položka zůstala na místě: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Pro tuto operaci nelze spustit pracovní proces."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} zastaveno"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} přesunuto do koše"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} smazáno"
 
@@ -534,26 +510,21 @@ msgstr "Chybí cílová složka"
 msgid "Missing temporary file"
 msgstr "Chybí dočasný soubor"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Přesunutý soubor uložen v {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: zdroj a cíl jsou stejné"
 
 msgid "Could not safely back up the existing file"
 msgstr "Existující soubor se nepodařilo bezpečně zálohovat"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "soubor s názvem {name} už existuje."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: není soubor na disku."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: není složka na disku."
 
@@ -578,7 +549,6 @@ msgstr "Přejmenovat záložku"
 msgid "A name is needed."
 msgstr "Zadejte název."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} položka"
@@ -588,7 +558,6 @@ msgstr[2] "{count} položek"
 msgid "Applications"
 msgstr "Aplikace"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bajtů volných"
 
@@ -691,7 +660,6 @@ msgstr "Nová složka (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Nadřazená složka"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Uložit {count} soubor do aktuální složky"
@@ -824,7 +792,6 @@ msgstr "Zavřít náhled"
 msgid "Select a file to preview"
 msgstr "Vyberte soubor pro zobrazení náhledu"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "Vybrána {count} položka · velikost souborů {size}"
@@ -837,7 +804,6 @@ msgstr "Obsah"
 msgid "Reading…"
 msgstr "Načítání…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -856,6 +822,9 @@ msgstr "Velikost není známa"
 
 msgid "Link Target"
 msgstr "Cíl odkazu"
+
+msgid "Archive"
+msgstr "Archiv"
 
 msgid "Copy Location"
 msgstr "Kopírovat umístění"
@@ -896,29 +865,24 @@ msgstr "Hledá se…"
 msgid "That search is too long to send."
 msgstr "Hledaný výraz je příliš dlouhý."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Indexování {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Indexování {what} — {done} z {total} hotovo"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Zobrazeno {shown} z {total} shod"
 
 msgid "No matches"
 msgstr "Nic nenalezeno"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} položka"
 msgstr[1] "{count} položky"
 msgstr[2] "{count} položek"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Hledání není dostupné: {reason}"
 
@@ -981,7 +945,6 @@ msgstr "Rychlost přenosu"
 msgid "Measuring speed…"
 msgstr "Měří se rychlost…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} z {from} do {to}"
 
@@ -1006,41 +969,33 @@ msgstr "Pozastaveno"
 msgid "Preparing…"
 msgstr "Příprava…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Pozastaveno · {percent} % dokončeno"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent} % dokončeno"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Pozastaveno · zapsáno {written}"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "Zatím {written}"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "přibližně {count} sekund"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} položka"
 msgstr[1] "{count} položky"
 msgstr[2] "{count} položek"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "přibližně {count} hodina"
 msgstr[1] "přibližně {count} hodiny"
 msgstr[2] "přibližně {count} hodin"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "přibližně {count} den"
@@ -1059,7 +1014,6 @@ msgstr "Zrušit vše"
 msgid "In progress"
 msgstr "Probíhá"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Operace se soubory ({count}) · {status}"
 
@@ -1069,38 +1023,30 @@ msgstr "Obnovit vše"
 msgid "Show transfer details"
 msgstr "Zobrazit podrobnosti přenosu"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Vráceno {rows} z koše"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "Vráceno {rows}"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "Odebráno {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Zkontrolujte {folder}, zda nejsou soubory neobnovené."
 
 msgid "Undoing stopped"
 msgstr "Vracení změn bylo zastaveno"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "nahrazen {name}, starý obsah je pryč."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "nahrazen {name}, a nepodařilo se ho zachovat."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Nelze obnovit {name} ({error}). Původní soubor uložen v {place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} z {shown} položek vybrána"
@@ -1134,11 +1080,9 @@ msgstr "Hlavní nabídka"
 msgid "Could not start loading this collection."
 msgstr "Načítání této kolekce se nepodařilo spustit."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: nelze spustit čtečku."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: změny se zde projeví až po znovu načtení této složky."
 
@@ -1151,7 +1095,6 @@ msgstr "Žádné nedávné soubory"
 msgid "Nothing starred yet"
 msgstr "Zatím žádné položky s hvězdičkou"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · nedostupné: {unavailable}"
 
@@ -1161,7 +1104,6 @@ msgstr "Vstoupit do režimu správce"
 msgid "Restore this item from Trash before opening it."
 msgstr "Před otevřením obnovte tuto položku z koše."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Nelze otevřít {name}: {error}"
 
@@ -1185,9 +1127,6 @@ msgstr "Zobrazení a řazení"
 
 msgid "Search files"
 msgstr "Hledat soubory"
-
-msgid "Address"
-msgstr "Adresa"
 
 msgid "Filter names in this folder"
 msgstr "Filtrovat názvy v této složce"
@@ -1231,7 +1170,6 @@ msgstr "Zobrazení"
 msgid "Sort By"
 msgstr "Seřadit podle"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Nelze otevřít síťové připojení: {error}"
 
@@ -1261,11 +1199,9 @@ msgstr "Odkaz se nepodařilo vytvořit."
 msgid "Restoring from Trash"
 msgstr "Obnovování z koše"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Záložka pro {name} byla odebrána"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Přidána záložka pro {name}"
 
@@ -1275,7 +1211,6 @@ msgstr "Záložka přejmenována"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Tato záložka už v postranním panelu není"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Trvale odstranit {count} položku?"
@@ -1288,7 +1223,6 @@ msgstr "Tyto položky nelze obnovit z koše."
 msgid "Delete Permanently"
 msgstr "Trvale odstranit"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Nelze kopírovat soubory: {error}"
 
@@ -1356,7 +1290,6 @@ msgstr ""
 msgid "Select a file or folder first."
 msgstr "Nejdříve vyberte soubor nebo složku."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Trvale smazat {path} a veškerý obsah?"
 

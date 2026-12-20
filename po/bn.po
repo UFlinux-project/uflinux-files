@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after-এ সেকেন্ডের সংখ্যা প্রয়োজন"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} একটি সংখ্যা নয়"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "অজানা অপশন {option}"
 
@@ -87,50 +85,41 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "অন্য একটি নেটওয়ার্ক অপারেশন চলছে। অল্প সময়ের মধ্যে আবার চেষ্টা করুন।"
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} ইতিমধ্যে মাউন্ট করা আছে। প্রথমে এটি ডিসকানেক্ট করুন।"
 
 msgid "That share is not connected."
 msgstr "সেই শেয়ারটি সংযুক্ত নয়।"
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} ডিসকানেক্ট আছে।"
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} এখনও মাউন্ট করা আছে কারণ এটি ব্যবহারে আছে।"
 
 msgid "That share is no longer listed."
 msgstr "সেই শেয়ারটি আর তালিকাভুক্ত নেই।"
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} ইতিমধ্যে সংযুক্ত ছিল।"
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} মাউন্ট করা আছে কিন্তু সেখানে কিছুই সাড়া দেয় না, তাই প্রথমে এটি পরিষ্কার "
 "করুন।"
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share}-এ"
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share}-এর ডেস্কটপ প্রমাণীকরণ প্রয়োজন। নেটওয়ার্ক থেকে পুনরায় সংযোগ করুন।"
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} এখনও সংযুক্ত। প্রথমে এটি বিচ্ছিন্ন করুন।"
 
 msgid "The share is still mounted."
 msgstr "শেয়ারটি এখনও মাউন্ট করা আছে।"
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} আর তালিকাভুক্ত নেই।"
 
@@ -138,11 +127,9 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "সার্ভার ফোল্ডার পড়া যাচ্ছে না। ঠিকানা, লগইন এবং অনুমতি যাচাই করুন।"
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} মাউন্ট করা আছে কিন্তু প্রতিক্রিয়া দিচ্ছে না।"
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} মাউন্ট হয়নি।"
 
@@ -155,7 +142,6 @@ msgstr "একটি পাসওয়ার্ড প্রয়োজন।"
 msgid "Unsupported authentication method."
 msgstr "অসমর্থিত প্রমাণীকরণ পদ্ধতি।"
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} সংযুক্ত আছে।"
 
@@ -205,7 +191,6 @@ msgstr "সংযুক্ত নয়"
 msgid "Read-only"
 msgstr "শুধুমাত্র পাঠযোগ্য"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "মোট {total}-এর মধ্যে {free} খালি"
 
@@ -256,7 +241,6 @@ msgstr "দিয়ে প্রতিস্থাপন করুন:"
 msgid "The one already there:"
 msgstr "যা আগে থেকেই আছে:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "বাকি {count}টি সংঘাতের উপর প্রয়োগ করুন"
 
@@ -281,23 +265,33 @@ msgid ""
 msgstr ""
 "ফোল্ডারের ফাইলটি কেবল তখনই প্রতিস্থাপন করুন যদি আপনি যেটি কপি করছেন তা নতুন হয়।"
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "{items}-এর একটি ফোল্ডার"
 
 msgid "A folder"
 msgstr "একটি ফোল্ডার"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, পরিবর্তিত {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{place}-এ “{name}” নামে একটি {kind} আগে থেকেই আছে।"
 
 msgid "Server type"
 msgstr "সার্ভারের ধরন"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "ঠিকানা"
+
+msgid "Share"
+msgstr "শেয়ার"
+
+msgid "documents"
+msgstr "নথি"
+
+msgid "User name"
+msgstr "ব্যবহারকারীর নাম"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -324,7 +318,12 @@ msgstr "সংযোগ করা হচ্ছে…"
 msgid "The connection worker stopped. Try again."
 msgstr "সংযোগ ওয়ার্কারট"
 
-#, rust-format
+msgid "Path"
+msgstr "পাথ"
+
+msgid "path, optional"
+msgstr "পাথ, ঐচ্ছিক"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: মাউন্ট শুরু করা যায়নি"
 
@@ -362,7 +361,6 @@ msgstr "তৈরি বাতিল হয়েছে."
 msgid "The selected items must share a folder"
 msgstr "নির্বাচিত আইটেমগুলো একই ফোল্ডারে থাকতে হবে"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "এই আর্কাইভ তৈরি করতে {tool} প্রয়োজন।"
 
@@ -382,7 +380,6 @@ msgstr "নির্গত"
 msgid "Properties"
 msgstr "বিবিধ বৈশিষ্ট্য"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} ভলিউম"
 
@@ -428,26 +425,21 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "এই ড্রাইভটি ইজেক্ট করা যাবে না। এর ভলিউমগুলো আলাদাভাবে আনমাউন্ট করুন।"
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: নিষ্কাশন করতে একটি আর্কাইভ ফাইল প্রয়োজন।"
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: বের করার জন্য কোনো ফোল্ডার নেই।"
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} নিষ্কাশন বন্ধ হয়েছে।"
 
 msgid "Moving to trash"
 msgstr "ট্র্যাশে সরানো হচ্ছে"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: লেখার মতো কিছু নেই।"
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: লিখতে ওয়ার্কার শুরু করা যায়নি।"
 
@@ -458,72 +450,57 @@ msgstr "চিহ্নিত প্রোগ্রাম সহযোগে খ
 msgid "No application is registered for this file."
 msgstr "এই ফাইলের জন্য কোনো অ্যাপ্লিকেশন নিবন্ধিত নেই।"
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "{name} দিয়ে খুলুন"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "{name} দিয়ে খোলা যায়নি: {error}"
 
 msgid "Untitled folder"
 msgstr "শিরোনামহীন ফোল্ডার"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: পেস্ট করতে ডিস্কে একটি ফোল্ডার প্রয়োজন।"
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ডিস্কে থাকা ফাইল নয়।"
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ফোল্ডারকে নিজের মধ্যে কপি করা যায় না।"
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: এই ফোল্ডারে আগে থেকেই আছে।"
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ফোল্ডারকে নিজের মধ্যে নেওয়া যায় না।"
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: নাম হিসেবে ব্যবহার করা যাবে না।"
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: আগে থেকেই হালনাগাদ।"
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: পেস্ট হয়নি।"
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{place}-এ {items} পেস্ট বাতিল হয়েছে।"
 
 msgid "Operation cancelled"
 msgstr "অপারেশন বাতিল"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trash-এ নেওয়া যায়নি; আইটেমটি তার জায়গায় রাখা হয়েছে: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "এই কাজের জন্য কর্মী শুরু করা যায়নি।"
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} থেমেছে"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} আবর্জনায় নেওয়া হয়েছে"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} মুছে ফেলা হয়েছে"
 
@@ -542,26 +519,21 @@ msgstr "গন্তব্য ফোল্ডার নেই"
 msgid "Missing temporary file"
 msgstr "অস্থায়ী ফাইল নেই"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. সরানো ফাইল {place}-এ সংরক্ষিত হয়েছে"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: উৎস ও গন্তব্য একই"
 
 msgid "Could not safely back up the existing file"
 msgstr "বিদ্যমান ফাইলটির নিরাপদ ব্যাকআপ করা যায়নি"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} নামে একটি ফাইল আগে থেকেই আছে।"
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ডিস্কে থাকা ফাইল নয়।"
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ডিস্কে থাকা ফোল্ডার নয়।"
 
@@ -586,7 +558,6 @@ msgstr "বুকমার্কের নাম পরিবর্তন কর
 msgid "A name is needed."
 msgstr "একট"
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} আইটেম"
@@ -595,7 +566,6 @@ msgstr[1] "{count} আইটেম"
 msgid "Applications"
 msgstr "অ্যাপলিকেশন"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} বাইট খালি"
 
@@ -700,7 +670,6 @@ msgstr "নতুন ফোল্ডার (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "প্যারেন্ট ফোল্ডার"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "বর্তমান ফোল্ডারে {count}টি ফাইল সংরক্ষণ করুন"
@@ -837,7 +806,6 @@ msgstr "পূর্বরূপ বন্ধ করুন"
 msgid "Select a file to preview"
 msgstr "পূর্বরূপ দেখতে একটি ফাইল নির্বাচন করুন"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count}টি আইটেম নির্বাচিত · ফাইলে {size}"
@@ -849,7 +817,6 @@ msgstr "বিষয়বস্তু"
 msgid "Reading…"
 msgstr "পড়া হচ্ছে…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -868,6 +835,9 @@ msgstr "আকার অজানা"
 
 msgid "Link Target"
 msgstr "লিঙ্ক টার্গেট"
+
+msgid "Archive"
+msgstr "সংরক্ষণাগার"
 
 msgid "Copy Location"
 msgstr "অবস্থান কপি করুন"
@@ -909,28 +879,23 @@ msgstr "অনুসন্ধান হচ্ছে..."
 msgid "That search is too long to send."
 msgstr "এই অনুসন্ধানটি পাঠানোর জন্য খুব দীর্ঘ।"
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} সূচিপত্র তৈরি হচ্ছে — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} সূচিপত্র তৈরি হচ্ছে — মোট {total}-এর {done} সম্পন্ন"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "মোট {total}টি মিলের মধ্যে {shown}টি দেখানো হচ্ছে"
 
 msgid "No matches"
 msgstr "কোনো মিল নেই"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} আইটেম"
 msgstr[1] "{count} আইটেম"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "অনুসন্ধান পাওয়া যায়নি: {reason}"
 
@@ -993,7 +958,6 @@ msgstr "স্থানান্তর গতি"
 msgid "Measuring speed…"
 msgstr "পরিমাপ গতি…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail}, {from} থেকে {to}"
 
@@ -1020,39 +984,31 @@ msgstr "স্থগিত"
 msgid "Preparing…"
 msgstr "প্রস্তুত করা হচ্ছে…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "স্থগিত · {percent}% cসম্পূর্ণ"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cসম্পূর্ণ"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "স্থগিত · {written} লেখা হয়েছে"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} এখন পর্যন্ত"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "প্রায় {count} সেকেন্ড"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} আইটেম"
 msgstr[1] "{count} আইটেম"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "প্রায় {count} ঘণ্টা"
 msgstr[1] "প্রায় {count} ঘণ্টা"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "প্রায় {count} দিন"
@@ -1071,7 +1027,6 @@ msgstr "সব বাতিল করুন"
 msgid "In progress"
 msgstr "চলছে"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "ফাইল অপারেশন ({count}) · {status}"
 
@@ -1081,38 +1036,30 @@ msgstr "সব চালিয়ে যান"
 msgid "Show transfer details"
 msgstr "ট্রান্সফারের বিবরণ দেখান"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "আবর্জনা থেকে {rows} ফেরানো হয়েছে"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} ফেরানো হয়েছে"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} সরানো হয়েছে"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " ফেরানো হয়নি এমন ফাইলের জন্য {folder} দেখুন।"
 
 msgid "Undoing stopped"
 msgstr "আনডু বন্ধ হয়েছে"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} প্রতিস্থাপিত হয়েছে, পুরনো বিষয়বস্তু নেই।"
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} প্রতিস্থাপিত হয়েছে, আর ধরে রাখা যায়নি।"
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "{name} ফেরানো যায়নি ({error})। মূল ফাইল {place}-এ সংরক্ষিত আছে"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} টি আইটেম নির্বাচিত"
@@ -1145,11 +1092,9 @@ msgstr "মূল মেনু"
 msgid "Could not start loading this collection."
 msgstr "এই কালেকশনটি লোড করা শুরু করা যায়নি।"
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: রিডার শুরু করা যায়নি।"
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: ফোল্ডারটি পুনরায় লোড না করা পর্যন্ত এখানকার পরিবর্তন দেখা যাবে না।"
 
@@ -1162,7 +1107,6 @@ msgstr "সাম্প্রতিক কোনো ফাইল নেই"
 msgid "Nothing starred yet"
 msgstr "এখনও কিছু স্টার করা হয়নি"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} অনুপলব্ধ"
 
@@ -1172,7 +1116,6 @@ msgstr "অ্যাডমিনিস্ট্রেটর মোডে প্�
 msgid "Restore this item from Trash before opening it."
 msgstr "এটি খোলার আগে ট্র্যাশ থেকে এই আইটেমটি পুনরুদ্ধার করুন।"
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} খোলা যায়নি: {error}"
 
@@ -1197,10 +1140,6 @@ msgstr "দেখুন ও সাজান"
 
 msgid "Search files"
 msgstr "ফাইল অনুসন্ধান করুন"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "ঠিকানা"
 
 msgid "Filter names in this folder"
 msgstr "এই ফোল্ডারের নামগুলো ফিল্টার করুন"
@@ -1246,7 +1185,6 @@ msgstr "দেখুন"
 msgid "Sort By"
 msgstr "অনুসারে সাজান"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "নেটওয়ার্ক সংযোগ খোলা যায়নি: {error}"
 
@@ -1274,11 +1212,9 @@ msgstr "লিঙ্ক তৈরি করা যায়নি।"
 msgid "Restoring from Trash"
 msgstr "ট্র্যাশ থেকে ফেরানো হচ্ছে"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "{name}-এর জন্য বুকমার্ক মুছে ফেলা হয়েছে"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "বুকমার্ক করা {name}"
 
@@ -1288,7 +1224,6 @@ msgstr "বুকমার্কের নাম পরিবর্তন হয
 msgid "That bookmark is no longer in the sidebar"
 msgstr "বুকমার্কটি আর সাইডবারে নেই"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "স্থায়ীভাবে {count} আইটেম মুছে ফেলবেন?"
@@ -1300,7 +1235,6 @@ msgstr "এই আইটেমগুলি ট্র্যাশ থেকে �
 msgid "Delete Permanently"
 msgstr "স্থায়ীভাবে মুছুন"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "ফাইল কপি করা যায়নি: {error}"
 
@@ -1367,7 +1301,6 @@ msgstr "অ্যাডমিনিস্ট্রেটর সংযোগ ব�
 msgid "Select a file or folder first."
 msgstr "প্রথমে একটি ফাইল বা ফোল্ডার"
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} এবং এর সমস্ত বিষয়বস্তু স্থায়ীভাবে মুছে ফেলবেন?"
 

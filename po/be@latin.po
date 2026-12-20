@@ -16,11 +16,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after patrabuje kolkasć siekund"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} nie zjaŭlajecca likam"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "nieviadomy paramietr {option}"
 
@@ -91,52 +89,43 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "Prachodzić inšaja sietkavaja apieracyja. Pasprabujcie znoŭ nieadkładna."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} užo mantavany. Spačatku adłučycie jaho."
 
 msgid "That share is not connected."
 msgstr "Hety sparednik nie padklučany."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} adłučany."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} ŭsio jašče mantavany, bo vykarystoŭvajecca."
 
 msgid "That share is no longer listed."
 msgstr "Hety sparednik bolš nie ŭ spisie."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} užo byŭ padklučany."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} mantavany, ale tam ničoha nie adkazvaje, tamu spačatku vydalicie "
 "jaho."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} patrabuje parola, jaki nikoli nie byŭ zapamiatany."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} patrabuje aŭtentyfikacyi pracoŭnaha stała. Padklučyciesia znoŭ z "
 "sietki."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} pa-raniejšamu złučany. Spačatku adłučyć jaho."
 
 msgid "The share is still mounted."
 msgstr "Dyskavaja sumieś pa-raniejšamu ustalavana."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} bolš nie ŭ spisie."
 
@@ -146,11 +135,9 @@ msgstr ""
 "Niemahčyma pračytać papku sierviera. Praviercie adras, ulikovy zapis i pravy "
 "dostupu."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} ustalavana, ale nie reahuje."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} nie ŭstalavałasia."
 
@@ -163,7 +150,6 @@ msgstr "Patrabujecca parol."
 msgid "Unsupported authentication method."
 msgstr "Niepadtrymany mietad aŭtentyfikacyi."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} złučany."
 
@@ -214,7 +200,6 @@ msgstr "Nie złučana"
 msgid "Read-only"
 msgstr "Tolki čytany"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} svabodna z {total}"
 
@@ -266,7 +251,6 @@ msgstr "Zamianić na:"
 msgid "The one already there:"
 msgstr "Toj, što ŭžo josć:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Užyć da {count} pakinutych kanfliktaŭ"
 
@@ -289,23 +273,33 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Zamianić fajł u papcy tolki kali fajł, jaki vy kapijujecie, novyšy."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Papka z {items}"
 
 msgid "A folder"
 msgstr "Papka"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, zmieniena {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} z nazvaj «{name}» užo josć u {place}."
 
 msgid "Server type"
 msgstr "Typ sierviera"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "Adras"
+
+msgid "Share"
+msgstr "Apulnaja papka"
+
+msgid "documents"
+msgstr "dakumenty"
+
+msgid "User name"
+msgstr "Imia karystalnika"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -335,7 +329,12 @@ msgstr "Złučennie…"
 msgid "The connection worker stopped. Try again."
 msgstr "Rabočy pryłady złučennia spynilisia. Pasprabujcie jašče raz."
 
-#, rust-format
+msgid "Path"
+msgstr "Šlach"
+
+msgid "path, optional"
+msgstr "šlach, nieabaviazkova"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: nie ŭdałosia pačać manciroŭku"
 
@@ -372,7 +371,6 @@ msgstr "Stvarennie skasovana."
 msgid "The selected items must share a folder"
 msgstr "Vybranyja elemienty pavinny znachodzicca ŭ adnoj papcy"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Dla stvarennia hetaha archivu patrabujecca {tool}."
 
@@ -392,7 +390,6 @@ msgstr "Vyniać"
 msgid "Properties"
 msgstr "Ułaścivaści"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Abjom"
 
@@ -437,26 +434,21 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Hety dysk nielha vyniać. Adzalaj jaho tomy asobna."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: dla raspakavannia patrebny archiŭny fajł."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: niama papki dla raspakavannia."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Raspakavannie {label} spyniena."
 
 msgid "Moving to trash"
 msgstr "Pieramiaščennie ŭ smietnicu"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: niama čaho zapisvać."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: nie ŭdałosia zapuscić praces zapisu."
 
@@ -467,57 +459,45 @@ msgstr "Adčyni pry dapamozie"
 msgid "No application is registered for this file."
 msgstr "Dla hetaha fajła nie rehistravana nivodnaja prahrama."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Adkryć u {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Nie ŭdałosia adkryć u {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Nienazvanaja papka"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: dla ŭstaŭki patrebna papka na dysku."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: nie fajł na dysku."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: nielha kapiravać papku ŭ jaje samu."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: užo ŭ hetaj papcy."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: nielha pieraniesci papku ŭ jaje samu."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: nielha vykarystoŭvać jak nazvu."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: užo abnoŭlena."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: nie ŭstaŭlena."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Ustaŭku {items} u {place} admieniena."
 
 msgid "Operation cancelled"
 msgstr "Apieracyja skasavana"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr ""
 "Nie ŭdałosia pieraniesci ŭ Trash; elemient zastaŭsia na miescy: {error}"
@@ -525,15 +505,12 @@ msgstr ""
 msgid "Cannot start a worker for this operation."
 msgstr "Nie ŭdałosia zapuscić praces dla hetaj apieracyi."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} spyniena"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} pieraniesiena ŭ smietnicu"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} vydalena"
 
@@ -552,26 +529,21 @@ msgstr "Niama papki pryznačennia"
 msgid "Missing temporary file"
 msgstr "Niama časovaha fajła"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Pieraniesieny fajł zachavany ŭ {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: krynica i pryznačennie supadajuć"
 
 msgid "Could not safely back up the existing file"
 msgstr "Nie ŭdałosia biaspiečna stvaryć reziervovuju kopiju fajła"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "fajł z nazvaj {name} užo isnuje."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: nie fajł na dysku."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: nie papka na dysku."
 
@@ -596,7 +568,6 @@ msgstr "Pierajmienavać zakładku"
 msgid "A name is needed."
 msgstr "Patrebny nazva."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
@@ -606,7 +577,6 @@ msgstr[2] "(kolkasć 0, 5, 6, 7, 8, 9, 10, 11) {count} elemienty"
 msgid "Applications"
 msgstr "Prahramy"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bajt svabodna"
 
@@ -712,7 +682,6 @@ msgstr "Stvaryć papku (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Baćkoŭskaja papka"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Zachavać {count} fajł u biahučaj papcy"
@@ -848,7 +817,6 @@ msgstr "Zakryć pieradprahlad"
 msgid "Select a file to preview"
 msgstr "Abiaryć fajł dla pahladu"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} element vybrany · {size} u fajłach"
@@ -861,7 +829,6 @@ msgstr "Zmiesciva"
 msgid "Reading…"
 msgstr "Čytannie…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -880,6 +847,9 @@ msgstr "Pamier nieviadomy"
 
 msgid "Link Target"
 msgstr "Meta spasyłki"
+
+msgid "Archive"
+msgstr "Archiv"
 
 msgid "Copy Location"
 msgstr "Kapiravannie miescaznachodžannia"
@@ -921,29 +891,24 @@ msgstr "Pošuk…"
 msgid "That search is too long to send."
 msgstr "Heta pošuk zanadta doŭhi, kab adpravić."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Indeksavannie {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Indeksavannie {what} — vykanana {done} z {total}"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Pakazana {shown} z {total} supadzienniaŭ"
 
 msgid "No matches"
 msgstr "Niama adpaviednych padačy"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
 msgstr[1] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
 msgstr[2] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Pošuk niedastupny: {reason}"
 
@@ -1013,7 +978,6 @@ msgstr "Chutkasć pieradačy"
 msgid "Measuring speed…"
 msgstr "Vymiarennie chutkasci…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} z {from} u {to}"
 
@@ -1039,41 +1003,33 @@ msgstr "Paŭza"
 msgid "Preparing…"
 msgstr "Padrychtoŭka…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Paŭzapyniena · {percent}% cdavolenaja"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cdavolenaja"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Paŭzapyniena · {written} napisana"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} pakul što"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "kala {count} siekund"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
 msgstr[1] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
 msgstr[2] "(kolkasć 1, 21, 31, 41, 51, 61, 71, 81) {count} elemienty"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "kala {count} hadziny"
 msgstr[1] "kala {count} hadziny"
 msgstr[2] "kala {count} hadziny"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "kala {count} dnia"
@@ -1093,7 +1049,6 @@ msgstr "Skasavać usio"
 msgid "In progress"
 msgstr "Vykonvajecca"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Fajłavyja apieracyi ({count}) · {status}"
 
@@ -1104,38 +1059,30 @@ msgstr "Praciahnuć usie"
 msgid "Show transfer details"
 msgstr "Pakazać detali pieradačy"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Z smietnicy viernuta {rows}"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "Viernuta {rows}"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "Vydalena {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Praviercie {folder} na najaŭnasć nieadnoŭlenych fajłaŭ."
 
 msgid "Undoing stopped"
 msgstr "Admianić spynienaje"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "zamienieny {name}, jaho stary zmiest znik."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "zamienieny {name}, i nie ŭdałosia jaho zachavać."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Nie ŭdałosia adnavić {name} ({error}). Aryhinał zachavany ŭ {place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} z {shown} elemientaŭ vybrany"
@@ -1171,11 +1118,9 @@ msgstr "Hałoŭnaje mieniu"
 msgid "Could not start loading this collection."
 msgstr "Nie ŭdałosia pačać zahruzku hetaha zboru."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: nie ŭdałosia zapuscić čytalnik."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: zmieny nie buduć bačnyja, pakul hetaja papka nie budzie "
@@ -1190,7 +1135,6 @@ msgstr "Niama niadaŭnich fajłaŭ"
 msgid "Nothing starred yet"
 msgstr "Pakul ničoha nie vydzielena zorkaj"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} niedastupnyja"
 
@@ -1201,7 +1145,6 @@ msgid "Restore this item from Trash before opening it."
 msgstr ""
 "Viarnicie hetuju pradmietnuju častku z smieccia pierad adkrycciom jaje."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Nie ŭdałosia adkryć {name}: {error}"
 
@@ -1227,10 +1170,6 @@ msgstr "Prahlad i sartavannie"
 
 msgid "Search files"
 msgstr "Pošuk fajłaŭ"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "Adras"
 
 msgid "Filter names in this folder"
 msgstr "Filtravać imiony ŭ hetym papcy"
@@ -1277,7 +1216,6 @@ msgstr "Vyhlad"
 msgid "Sort By"
 msgstr "Sartavać pa"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Nie ŭdałosia adkryć sietkavaje złučennie: {error}"
 
@@ -1306,11 +1244,9 @@ msgstr "Nie ŭdałosia stvaryć spasyłku."
 msgid "Restoring from Trash"
 msgstr "Adnaŭlennie sa smietnicy"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Zakładka vydalena dla {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} zakładziena"
 
@@ -1320,7 +1256,6 @@ msgstr "Nazva zakładki zmieniena"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Hetaj zakładki bolš niama na bakavoj paneli"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] ""
@@ -1336,7 +1271,6 @@ msgstr "Hetyja elemienty nie možna adnavić z Kule."
 msgid "Delete Permanently"
 msgstr "Pastajanna vydalić"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Nie ŭdałosia kapiravać fajły: {error}"
 
@@ -1403,7 +1337,6 @@ msgstr "Złučennie administratara zakryta. Vyjdzicie i pasprabujcie znoŭ."
 msgid "Select a file or folder first."
 msgstr "Spačatku vybierycie fajł abo papku."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Biezviartna vydalić {path} i ŭsio jaho zmiesciva?"
 

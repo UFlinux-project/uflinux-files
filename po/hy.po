@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after-ը պահանջում է վայրկյանների թիվ"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value}-ը թիվ չէ"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "անհայտ {option} պարամետր"
 
@@ -88,51 +86,42 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Այլ ցանցային գործողություն է ընթանում։ Շուտով նորից փորձեք։"
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share}-ն արդեն մոնտաժված է։ Նախ անջատեք այն։"
 
 msgid "That share is not connected."
 msgstr "Այդ համօգտագործվող ռեսուրսը միացված չէ։"
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share}-ն անջատված է։"
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share}-ն դեռ մոնտաժված է, քա"
 
 msgid "That share is no longer listed."
 msgstr "Այդ կիսվածքն այլևս ցուցակված չէ։"
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} արդեն միացված էր։"
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share}-ը մոնտաժված է, բայց այնտեղ ոչինչ չի պատասխանում, ուստի նախ մաքրիր "
 "այն։"
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share}-ին պետք է գաղտնաբ"
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share}-ին անհրաժեշտ է դեսկտոպային նույնականացում։ Նորից միացեք ցանցից։"
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} դեռ միացված է։ Նախ անջատեք այն։"
 
 msgid "The share is still mounted."
 msgstr "Համօգտագործվող ռեսուրսը դեռ մոնտաժված է։"
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share}-ն այլևս ցուցակված չէ։"
 
@@ -142,11 +131,9 @@ msgstr ""
 "Հնարավոր չէ կարդալ սերվերի պանակը։ Ստուգեք հասցեն, մուտքը և "
 "թույլտվությունները։"
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share}-ն մոնտաժված է, բայց չի պատասխանում։"
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share}-ը չմոնտաժվեց։"
 
@@ -159,7 +146,6 @@ msgstr "Գաղտնաբառ է պահանջվում։"
 msgid "Unsupported authentication method."
 msgstr "Չաջակցվող նույնականացման մեթոդ։"
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} միացված է։"
 
@@ -208,7 +194,6 @@ msgstr "Միացված չէ"
 msgid "Read-only"
 msgstr "Միայն ընթերցում"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} ազատ {total}-ից"
 
@@ -258,7 +243,6 @@ msgstr "Փոխարինիր այսը:"
 msgid "The one already there:"
 msgstr "Արդեն արքանը:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Կիրառել մնացած {count} բախումների նկատմամբ"
 
@@ -283,23 +267,33 @@ msgstr ""
 "փոխարինել պանակում գտնվող ֆայլը միայն այն դեպքում, եթե ձեր պատճենահանածը "
 "ավելի նոր է։"
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Թղթապանակ՝ {items}"
 
 msgid "A folder"
 msgstr "Պանակ"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, փոփոխվել է {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{place}-ում արդեն կա “{name}” անունով {kind}։"
 
 msgid "Server type"
 msgstr "Սերվերի տեսակ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "Հասցե"
+
+msgid "Share"
+msgstr "Համօգտագործում"
+
+msgid "documents"
+msgstr "փաստաթղթեր"
+
+msgid "User name"
+msgstr "Օգտանուն"
 
 msgid "Password"
 msgstr "Գաղտնաբառ"
@@ -325,7 +319,12 @@ msgstr "Միացում…"
 msgid "The connection worker stopped. Try again."
 msgstr "Միացման աշխատողը կանգ առավ։ Փորձեք նորից։"
 
-#, rust-format
+msgid "Path"
+msgstr "Ուղի"
+
+msgid "path, optional"
+msgstr "ուղի, ոչ պարտադիր"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: հնարավոր չէ սկսել կցումը"
 
@@ -363,7 +362,6 @@ msgstr "Ստեղծումը չեղյալ է համառվել."
 msgid "The selected items must share a folder"
 msgstr "Ընտրված տարրերը պետք է նույն պանակում լինել"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool}-ն անհրաժեշտ է այս արխիվը ստեղծելու համար։"
 
@@ -383,7 +381,6 @@ msgstr "Դուրս հանել"
 msgid "Properties"
 msgstr "Հատկություններ"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Տարածք"
 
@@ -429,26 +426,21 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Այս դիսկը հնարավոր չէ դուրս քաշել։ Ապամոնտա"
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: արտահանելու համար արխիվային ֆայլ է պետք։"
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: արտահանելու թղթապանակ չկա։"
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label}-ի արտահանումը կանգնեցվեց։"
 
 msgid "Moving to trash"
 msgstr "Տեղափոխնւմ թափոն զամբյուղ"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: գրելու ոչինչ չկա։"
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: հնարավոր չէ սկսել գրող գործընթացը։"
 
@@ -459,72 +451,57 @@ msgstr "Բացել ծրագրով"
 msgid "No application is registered for this file."
 msgstr "Այս ֆայլի համար գրանցված հավելված չկա։"
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Բացել {name}-ով"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Հնարավոր չէ բացել {name}-ով: {error}"
 
 msgid "Untitled folder"
 msgstr "Անունյալի պանակ"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: տեղադրման համար թղթապանակ է պետք սկավառակի վրա։"
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ֆայլ չկա սկավառակի վրա։"
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: թղթապանակը չի կարելի պատճենել ինքն իր մեջ։"
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: արդեն այս թղթապանակում է։"
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: թղթապանակը չի կարելի տեղափոխել ինքն իր մեջ։"
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: չի կարելի օգտագործել որպես անուն։"
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: արդեն թարմացված է։"
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: չի տեղադրվել։"
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items}-ի տեղադրումը {place}-ում չեղարկվեց։"
 
 msgid "Operation cancelled"
 msgstr "Գորտոխուտյունը չեղյալ է համառվել"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Հնարավոր չէ տեղափոխել Trash, տարրը մնաց տեղում: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Աըս գորցւման համար պրոտսես գորտարկել հնարավոր չէ."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb}-ը կանգնեցվեց"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows}-ը տեղափոխվեց աղբաման"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows}-ը ջնջվեց"
 
@@ -543,26 +520,21 @@ msgstr "Նպտական պանակը բացակայում է"
 msgid "Missing temporary file"
 msgstr "Զամանակավոր ֆայլը բացակայում է"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Տեղափոխված ֆայլը պահպանվել է {place}-ում"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: աղբյուրն ու նպատակակետը նույնն են"
 
 msgid "Could not safely back up the existing file"
 msgstr "Արձ ֆաըլը անվտանգ պատսպանվել հնարավոր չէ"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} անունով ֆայլն արդեն կա։"
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ֆայլ չկա սկավառակի վրա։"
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: թղթապանակ չկա սկավառակի վրա։"
 
@@ -587,7 +559,6 @@ msgstr "Անվանաֆոխել էջյանիշ՟"
 msgid "A name is needed."
 msgstr "Անուն է պետք։"
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} տարրեր"
@@ -596,7 +567,6 @@ msgstr[1] "{count} տարրեր"
 msgid "Applications"
 msgstr "Հավելվածներ"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} բայտ ազատ"
 
@@ -701,7 +671,6 @@ msgstr "Նոր պանակ (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Հոր պանակ"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Պահպանել {count} ֆայլ ընթացիկ թղթապանակում"
@@ -835,7 +804,6 @@ msgstr "Փակել նախադիտումը"
 msgid "Select a file to preview"
 msgstr "Ընտրեք ֆայլը նախադիտելու համար"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} տարր ընտրված է · {size} Ֆայլերում"
@@ -847,7 +815,6 @@ msgstr "Բովանդակություն"
 msgid "Reading…"
 msgstr "Կարդացում…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -866,6 +833,9 @@ msgstr "Չափսը անհայտ ե"
 
 msgid "Link Target"
 msgstr "Հղման թիրախ"
+
+msgid "Archive"
+msgstr "Արխիվ"
 
 msgid "Copy Location"
 msgstr "Պատճենել տեղադրո"
@@ -906,28 +876,23 @@ msgstr "Որոնում է…"
 msgid "That search is too long to send."
 msgstr "Այդ որոնումը չափազանց երկար է՝ ուղարկելու համար։"
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what}-ի ինդեքսավորում — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what}-ի ինդեքսավորում — կատարված է {done}-ը {total}-ից"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Ցուցադրված է {shown}-ը {total} համընկնումից"
 
 msgid "No matches"
 msgstr "Համապատասխանութ"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} տարրեր"
 msgstr[1] "{count} տարրեր"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Որոնումը հասանելի չէ: {reason}"
 
@@ -994,7 +959,6 @@ msgstr "Փոխանցման արագություն"
 msgid "Measuring speed…"
 msgstr "Չափման արագություն…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail}՝ {from}-ից {to}"
 
@@ -1021,39 +985,31 @@ msgstr "Կանգնեցված է"
 msgid "Preparing…"
 msgstr "Պատրաստում…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Դադար · {percent}% cավարտիր"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cավարտիր"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Դադար · {written} գրված"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} առայժմ"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "մոտ {count} վայրկյան"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} տարրեր"
 msgstr[1] "{count} տարրեր"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "մոտ {count} ժամ"
 msgstr[1] "մոտ {count} ժամ"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "մոտ {count} օր"
@@ -1071,7 +1027,6 @@ msgstr "Չեղարկել բոլորը"
 msgid "In progress"
 msgstr "Գորտոխուտյունը կրձնում ե"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Ֆայլերի գործողություններ ({count}) · {status}"
 
@@ -1081,39 +1036,31 @@ msgstr "Շարւնակեք բօրե"
 msgid "Show transfer details"
 msgstr "Ցուցադրել փոխանցման մանրամասները"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows}-ը վերադարձվեց աղբամանից"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows}-ը վերադարձվեց"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows}-ը հեռացվեց"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Ստուգեք {folder}-ը վերականգնված չլինող ֆայլերի համար։"
 
 msgid "Undoing stopped"
 msgstr "Հետարկումը դադարեցվա"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "փոխարինվեց {name}-ը, որի հին պարունակությունը կորել է։"
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "փոխարինվեց {name}-ը, և չհաջողվեց պահպանել այն։"
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Չհաջողվեց վերականգնել {name}-ը ({error}): Բնօրինակը պահպանվել է {place}-ում"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count}՝ {shown} տարրից ընտրված"
@@ -1146,11 +1093,9 @@ msgstr "Հիմնական ընտրացանկ"
 msgid "Could not start loading this collection."
 msgstr "Չհաջողվեց սկսել այս հավաքածուի բեռնումը։"
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: հնարավոր չէ սկսել ընթերցողը։"
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: այս վորոշղմները ցհի երաըղմ, մինչեվ պանակը վորպես մի բանվղմ."
 
@@ -1163,7 +1108,6 @@ msgstr "Վերջին ֆայլեր չկան"
 msgid "Nothing starred yet"
 msgstr "Դեռ ոչինչ աստղանիշված չէ"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} հասանելի չէ"
 
@@ -1173,7 +1117,6 @@ msgstr "Մուտք գո"
 msgid "Restore this item from Trash before opening it."
 msgstr "Վերականգնել այս տարրը Աղբարկղից մինչև դրա բացումը։"
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Հնարավոր չէ բացել {name}-ը: {error}"
 
@@ -1197,10 +1140,6 @@ msgstr "Դիտել և դասավորել"
 
 msgid "Search files"
 msgstr "Որոնել ֆայլեր"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "Հասցե"
 
 msgid "Filter names in this folder"
 msgstr "Զտել անունները այս պանակում"
@@ -1246,7 +1185,6 @@ msgstr "Դիտել"
 msgid "Sort By"
 msgstr "Դասավորել ըստ"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Հնարավոր չէ բացել ցանցային միացումը: {error}"
 
@@ -1274,11 +1212,9 @@ msgstr "Հնարավոր չեղավ հղում ստեղծել։"
 msgid "Restoring from Trash"
 msgstr "Վերականգնում է Trash-ից"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Էջանիշը հեռացվել է {name}-ի համար։"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Էջանիշավորված է {name}։"
 
@@ -1288,7 +1224,6 @@ msgstr "Նիշումը վորանվանծավ"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Այն էջանիսհը եվ կոժի մեխ գոըալ"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Մշտապես ջնջե՞լ {count} տարրեր։"
@@ -1300,7 +1235,6 @@ msgstr "Այս տարրերը հնարավոր չէ վերականգնել Աղ�
 msgid "Delete Permanently"
 msgstr "Մշտապես ջնջել"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Չհաջողվեց պատճենել ֆայլերը: {error}"
 
@@ -1367,7 +1301,6 @@ msgstr "Ադմինիստրատորի միացումը փակվել է։ Դուր
 msgid "Select a file or folder first."
 msgstr "Նախ ընտրեք ֆայլ կամ պանակ։"
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Մշտապես ջնջե՞լ {path}-ը և դրա ողջ բովանդակությունը։"
 

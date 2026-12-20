@@ -16,11 +16,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after zahteva broj sekundi"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} nije broj"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "nepoznata opcija {option}"
 
@@ -89,50 +87,41 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Druga mrežna operacija je u toku. Pokušajte ponovo uskoro."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} je već montiran. Prvo ga odspojite."
 
 msgid "That share is not connected."
 msgstr "Ta zajednička resursa nije povezana."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} je odspojen."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} je i dalje montiran jer se koristi."
 
 msgid "That share is no longer listed."
 msgstr "Ta zajednička resursa više nije navedena."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} je već bio povezan."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} je montiran, ali tamo ništa ne odgovara, pa ga prvo očistite."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} zahteva lozinku koja se nikada nije zapamtila."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} zahteva autentifikaciju radne površine. Ponovo se povežite preko "
 "mreže."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} je još uvek povezan. Prvo ga isključi."
 
 msgid "The share is still mounted."
 msgstr "Folder za deljenje je još uvek montiran."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} se više ne navodi."
 
@@ -141,11 +130,9 @@ msgid ""
 msgstr ""
 "Ne može se pročitati serverski folder. Proveri adresu, prijavu i dozvole."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} je montiran, ali ne odgovara."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} nije montiran."
 
@@ -158,7 +145,6 @@ msgstr "Potrebna je lozinka."
 msgid "Unsupported authentication method."
 msgstr "Ne podržan metoda autentifikacije."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} je povezan."
 
@@ -208,7 +194,6 @@ msgstr "Nije povezano"
 msgid "Read-only"
 msgstr "Samo za čitanje"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "slobodno {free} od {total}"
 
@@ -259,7 +244,6 @@ msgstr "Zameni ovim:"
 msgid "The one already there:"
 msgstr "Ono koje je već tu:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Primeni na preostalih {count} sukoba"
 
@@ -283,7 +267,6 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Zameni datoteku u folderu samo ako je ona koju kopiraš novija."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Fascikla sa stavkama: {items}"
 
@@ -291,16 +274,27 @@ msgstr "Fascikla sa stavkama: {items}"
 msgid "A folder"
 msgstr "Fascikla"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, izmenjeno {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} pod nazivom „{name}“ se već nalazi u {place}."
 
 msgid "Server type"
 msgstr "Tip servera"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "Adresa"
+
+msgid "Share"
+msgstr "Deljeni resurs"
+
+msgid "documents"
+msgstr "dokumenti"
+
+msgid "User name"
+msgstr "Korisničko ime"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -329,7 +323,12 @@ msgstr "Povezivanje…"
 msgid "The connection worker stopped. Try again."
 msgstr "Radnik za vezu je zaustavljen. Pokušaj ponovo."
 
-#, rust-format
+msgid "Path"
+msgstr "Putanja"
+
+msgid "path, optional"
+msgstr "putanja, opciono"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: montiranje nije moguće pokrenuti"
 
@@ -367,7 +366,6 @@ msgstr "Pravljenje je otkazano."
 msgid "The selected items must share a folder"
 msgstr "Izabrane stavke moraju biti u istom folderu"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Za pravljenje ove arhive potreban je {tool}."
 
@@ -386,7 +384,6 @@ msgstr "Izbaci"
 msgid "Properties"
 msgstr "Svojstva"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Volumen"
 
@@ -432,26 +429,21 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Ovaj drajv se ne može izvaditi. Demontirajte njegove volumene posebno."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: za raspakivanje je potrebna arhivska datoteka."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: nema fascikle u koju bi se raspakovalo."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Raspakivanje {label} je zaustavljeno."
 
 msgid "Moving to trash"
 msgstr "Premeštanje u smeće"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: nema ničega za upisivanje."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: nije moguće pokrenuti proces za upisivanje."
 
@@ -461,72 +453,57 @@ msgstr "Otvori pomoću"
 msgid "No application is registered for this file."
 msgstr "Za ovaj fajl nije registrovana nijedna aplikacija."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Otvori pomoću {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Nije moguće otvoriti pomoću {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Fascikla bez naziva"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: za nalepljivanje je potrebna fascikla na disku."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: nije datoteka na disku."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: fascikla ne može da se kopira u samu sebe."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: već se nalazi u ovoj fascikli."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: fascikla ne može da se premesti u samu sebe."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: ne može da se koristi kao naziv."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: već je ažurirano."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: nije nalepljeno."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Nalepljivanje {items} u {place} je otkazano."
 
 msgid "Operation cancelled"
 msgstr "Radnja je otkazana"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Nije moguće premestiti u Trash; stavka je ostala na mestu: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Nije moguće pokrenuti postupak za ovu radnju."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} je zaustavljeno"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "Premešteno u korpu: {rows}"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "Obrisano: {rows}"
 
@@ -545,26 +522,21 @@ msgstr "Nedostaje odredišni folder"
 msgid "Missing temporary file"
 msgstr "Nedostaje privremena datoteka"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Premeštena datoteka je sačuvana u {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: izvor i odredište su isti"
 
 msgid "Could not safely back up the existing file"
 msgstr "Nije bilo moguće bezbedno sačuvati rezervnu kopiju postojeće datoteke"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "datoteka pod nazivom {name} već postoji."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: nije datoteka na disku."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: nije fascikla na disku."
 
@@ -590,7 +562,6 @@ msgstr "Preimenuj obeležje"
 msgid "A name is needed."
 msgstr "Potrebno je ime."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} stavke"
@@ -600,7 +571,6 @@ msgstr[2] "{count} stavke"
 msgid "Applications"
 msgstr "Programi"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "Slobodno bajtova: {free}"
 
@@ -709,7 +679,6 @@ msgstr "Nova fascikla (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Roditeljska foldera"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Sačuvaj {count} datoteku u trenutnoj fascikli"
@@ -847,7 +816,6 @@ msgstr "Zatvori pregled"
 msgid "Select a file to preview"
 msgstr "Izaberite datoteku za pregled"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} odabrani element · {size} u datotekama"
@@ -861,7 +829,6 @@ msgstr "Sadržaji"
 msgid "Reading…"
 msgstr "Čitanje…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -880,6 +847,9 @@ msgstr "Veličina je nepoznata"
 
 msgid "Link Target"
 msgstr "Cilj linka"
+
+msgid "Archive"
+msgstr "Arhiva"
 
 msgid "Copy Location"
 msgstr "Kopiraj lokaciju"
@@ -922,29 +892,24 @@ msgstr "Tražim…"
 msgid "That search is too long to send."
 msgstr "Ta pretraga je previše dugačka za slanje."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Indeksiranje {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Indeksiranje {what} — završeno {done} od {total}"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Prikazano {shown} od {total} podudaranja"
 
 msgid "No matches"
 msgstr "Nema rezultata"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} stavke"
 msgstr[1] "{count} stavke"
 msgstr[2] "{count} stavke"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Pretraga nije dostupna: {reason}"
 
@@ -1013,7 +978,6 @@ msgstr "Brzina prenosa"
 msgid "Measuring speed…"
 msgstr "Merenje brzine…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} iz {from} u {to}"
 
@@ -1039,41 +1003,33 @@ msgstr "Pauzirano"
 msgid "Preparing…"
 msgstr "Priprema…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Pauzirano · {percent}% czavrši"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% czavrši"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Pauzirano · {written} napisano"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} do sada"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "oko {count} sekundi"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} stavke"
 msgstr[1] "{count} stavke"
 msgstr[2] "{count} stavke"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "oko {count} sat"
 msgstr[1] "oko {count} sata"
 msgstr[2] "oko {count} sati"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "oko {count} dan"
@@ -1093,7 +1049,6 @@ msgstr "Otkini sve"
 msgid "In progress"
 msgstr "U toku"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Operacije sa datotekama ({count}) · {status}"
 
@@ -1104,38 +1059,30 @@ msgstr "Nastavi sve"
 msgid "Show transfer details"
 msgstr "Prikaži detalje prenosa"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Vraćeno iz korpe: {rows}"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "Vraćeno nazad: {rows}"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "Uklonjeno: {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Proverite {folder} da li ima datoteka koje nisu vraćene."
 
 msgid "Undoing stopped"
 msgstr "Opoziv je zaustavljen"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "zamenjena je datoteka {name}, čiji je stari sadržaj izgubljen."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "zamenjena je datoteka {name} i nije mogla da se sačuva."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Nije moguće vratiti {name} ({error}). Original je sačuvan u {place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "Izabrana {count} stavka od {shown}"
@@ -1172,11 +1119,9 @@ msgstr "Glavni meni"
 msgid "Could not start loading this collection."
 msgstr "Nije bilo moguće pokrenti učitavanje ove kolekcije."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: nije moguće pokrenuti čitač."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: promene ovde se neće pojaviti dok se ova fascikla ponovo ne učita."
@@ -1190,7 +1135,6 @@ msgstr "Nema nedavnih datoteka"
 msgid "Nothing starred yet"
 msgstr "Još ništa nije označeno zvezdicom"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} nedostupno"
 
@@ -1200,7 +1144,6 @@ msgstr "Uđite u režim administratora"
 msgid "Restore this item from Trash before opening it."
 msgstr "Obnovite ovaj element iz korpe pre nego što ga otvorite."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Nije moguće otvoriti {name}: {error}"
 
@@ -1227,10 +1170,6 @@ msgstr "Prikaz i sortiranje"
 
 msgid "Search files"
 msgstr "Pretraga datoteka"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "Adresa"
 
 msgid "Filter names in this folder"
 msgstr "Filtriraj imena u ovoj folderi"
@@ -1280,7 +1219,6 @@ msgstr "Prikaz"
 msgid "Sort By"
 msgstr "Sortiraj po"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Nije moguće otvoriti mrežnu vezu: {error}"
 
@@ -1309,11 +1247,9 @@ msgstr "Nije bilo moguće kreirati vezu."
 msgid "Restoring from Trash"
 msgstr "Vraćanje iz Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Uklonjena je oznaka za {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Dodata je oznaka za {name}"
 
@@ -1323,7 +1259,6 @@ msgstr "Obeležje je preimenovano"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Te zabeleške više nema u bočnoj površi"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Da li da trajno obrišete {count} stavke?"
@@ -1336,7 +1271,6 @@ msgstr "Ove stavke se ne mogu obnoviti iz Korpe."
 msgid "Delete Permanently"
 msgstr "Trajno obriši"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Nije moguće kopirati datoteke: {error}"
 
@@ -1403,7 +1337,6 @@ msgstr "Veza administratora je zatvorena. Izađi i pokušaj ponovo."
 msgid "Select a file or folder first."
 msgstr "Prvo izaberi fajl ili folder."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Da li da trajno obrišeš {path} i sve njegove sadržaje?"
 

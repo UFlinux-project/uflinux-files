@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after vyžaduje počet sekúnd"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} nie je číslo"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "neznáma možnosť {option}"
 
@@ -89,49 +87,40 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Prebieha ďalší sieťový operáciu. Pokuste sa znova čoskoro."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} je už pripojený. Najprv ho odpojte."
 
 msgid "That share is not connected."
 msgstr "Toto súborové siete nie je pripojené."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} je odpojené."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} je stále pripojený, pretože sa používa."
 
 msgid "That share is no longer listed."
 msgstr "Toto súborové siete už nie je zoznamované."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} bol už pripojený."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} je pripojený, ale tam neodpovedá nič, takže najprv ho vyčistite."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} potrebuje heslo, ktoré nikdy nebolo zapamätané."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} potrebuje autentifikáciu na ploche. Znova pripojte sa z sieťe."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} je stále pripojený. Najprv ho odpoj."
 
 msgid "The share is still mounted."
 msgstr "Súborová služba je stále nainštalovaná."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} už nie je na sezname."
 
@@ -140,11 +129,9 @@ msgid ""
 msgstr ""
 "Nie je možné čítať súbor servera. Skontroluj adresu, prihlasenie a práva."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} je nainštalovaný, ale nereaguje."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} sa nenašiel."
 
@@ -157,7 +144,6 @@ msgstr "Je potrebné heslo."
 msgid "Unsupported authentication method."
 msgstr "Nepodporovaná metóda autentifikácie."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} je pripojený."
 
@@ -207,7 +193,6 @@ msgstr "Nepripojené"
 msgid "Read-only"
 msgstr "Iba na čítanie"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "voľných {free} z {total}"
 
@@ -258,7 +243,6 @@ msgstr "Nahradiť tým:"
 msgid "The one already there:"
 msgstr "Ten, ktorý tam už je:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Použiť na zvyšných {count} konfliktov"
 
@@ -281,7 +265,6 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Nahradiť súbor v súbore len ak je ten, ktorý si kopírujete, novší."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Priečinok s položkami: {items}"
 
@@ -289,16 +272,27 @@ msgstr "Priečinok s položkami: {items}"
 msgid "A folder"
 msgstr "Priečinok"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, upravené {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} s názvom „{name}“ sa už nachádza v {place}."
 
 msgid "Server type"
 msgstr "Typ servera"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "Adresa"
+
+msgid "Share"
+msgstr "Zdieľanie"
+
+msgid "documents"
+msgstr "dokumenty"
+
+msgid "User name"
+msgstr "Meno používateľa"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -327,7 +321,12 @@ msgstr "Pripája sa…"
 msgid "The connection worker stopped. Try again."
 msgstr "Práca s pripojením prestala. Skúste to znova."
 
-#, rust-format
+msgid "Path"
+msgstr "Cesta"
+
+msgid "path, optional"
+msgstr "cesta, voliteľná"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: pripojenie sa nedá spustiť"
 
@@ -366,7 +365,6 @@ msgstr "Vytváranie zrušené."
 msgid "The selected items must share a folder"
 msgstr "Vybrané položky musia byť v jednom priečinku"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Na vytvorenie tohto archívu je potrebný nástroj {tool}."
 
@@ -386,7 +384,6 @@ msgstr "Vysunie"
 msgid "Properties"
 msgstr "Vlastnosti"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "Zväzok {size}"
 
@@ -432,26 +429,21 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Túto jednotku nie je možné vybrať. Odmontujte jej oddiely samostatne."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: na rozbalenie je potrebný archívny súbor."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: nie je k dispozícii priečinok na rozbalenie."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Rozbaľovanie {label} sa zastavilo."
 
 msgid "Moving to trash"
 msgstr "Presúvanie do koša"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: nie je čo zapísať."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: nepodarilo sa spustiť proces na zápis."
 
@@ -462,72 +454,57 @@ msgstr "Otvoriť pomocou"
 msgid "No application is registered for this file."
 msgstr "Pre tento súbor nie je zaregistrovaná žiadna aplikácia."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Otvoriť pomocou {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Nedá sa otvoriť pomocou {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Priečinok bez názvu"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: na vloženie je potrebný priečinok na disku."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: nie je súbor na disku."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: priečinok nemožno skopírovať do seba samého."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: už sa nachádza v tomto priečinku."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: priečinok nemožno presunúť do seba samého."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: nemožno použiť ako názov."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: je už aktuálny."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: nebol vložený."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Vkladanie {items} do {place} bolo zrušené."
 
 msgid "Operation cancelled"
 msgstr "Operácia zrušená"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Položku sa nepodarilo presunúť do Trash; zostala na mieste: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Nie je možné spustiť proces pre túto operáciu."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} zastavené"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "Presunuté do koša: {rows}"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "Odstránené: {rows}"
 
@@ -546,26 +523,21 @@ msgstr "Chýba cieľový adresár"
 msgid "Missing temporary file"
 msgstr "Chýba dočasný súbor"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Presunutý súbor je uložený v {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: zdroj a cieľ sú rovnaké"
 
 msgid "Could not safely back up the existing file"
 msgstr "Nepodarilo sa bezpečne vytvoriť zálohu existujúceho súboru"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "súbor s názvom {name} už existuje."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: nie je súbor na disku."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: nie je priečinok na disku."
 
@@ -591,7 +563,6 @@ msgstr "Premenovať záložku"
 msgid "A name is needed."
 msgstr "Je potrebné meno."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "(počet 1) {count} položka"
@@ -601,7 +572,6 @@ msgstr[2] "(počet 0, 5, 6, 7, 8, 9, 10, 11) {count} položky"
 msgid "Applications"
 msgstr "Aplikácie"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "Voľných {free} bajtov"
 
@@ -711,7 +681,6 @@ msgstr "Nový priečinok (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Nadradený priečinok"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Uložiť {count} súbor do aktuálneho priečinka"
@@ -850,7 +819,6 @@ msgstr "Zatvoriť ukážku"
 msgid "Select a file to preview"
 msgstr "Vyberte súbor na náhľad"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "Vybraná {count} položka · veľkosť súborov {size}"
@@ -864,7 +832,6 @@ msgstr "Obsah"
 msgid "Reading…"
 msgstr "Čítanie…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -883,6 +850,9 @@ msgstr "Veľkosť je neznáma"
 
 msgid "Link Target"
 msgstr "Cieľ odkazu"
+
+msgid "Archive"
+msgstr "Archív"
 
 msgid "Copy Location"
 msgstr "Kopírovať miesto"
@@ -925,29 +895,24 @@ msgstr "Hľadá sa…"
 msgid "That search is too long to send."
 msgstr "Toto vyhľadávanie je príliš dlhé na odošetrenie."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Indexuje sa {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Indexuje sa {what} — dokončené: {done} z {total}"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Zobrazuje sa {shown} z {total} zhôd"
 
 msgid "No matches"
 msgstr "Žiadne zhody"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "(počet 1) {count} položka"
 msgstr[1] "(počet 2, 3, 4) {count} položky"
 msgstr[2] "(počet 0, 5, 6, 7, 8, 9, 10, 11) {count} položky"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Vyhľadávanie nie je dostupné: {reason}"
 
@@ -1015,7 +980,6 @@ msgstr "Rýchlosť prenosu"
 msgid "Measuring speed…"
 msgstr "Meraná rýchlosť…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} z {from} do {to}"
 
@@ -1042,41 +1006,33 @@ msgstr "Pozastavená"
 msgid "Preparing…"
 msgstr "Príprava…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Pauzované · {percent}% cukončené"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cukončené"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Pauzované · {written} napísané"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} dosiaľ"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "približne {count} sekúnd"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "(počet 1) {count} položka"
 msgstr[1] "(počet 2, 3, 4) {count} položky"
 msgstr[2] "(počet 0, 5, 6, 7, 8, 9, 10, 11) {count} položky"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "približne {count} hodina"
 msgstr[1] "približne {count} hodiny"
 msgstr[2] "približne {count} hodín"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "približne {count} deň"
@@ -1096,7 +1052,6 @@ msgstr "Zrušiť všetko"
 msgid "In progress"
 msgstr "Prebieha"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Operácie so súbormi ({count}) · {status}"
 
@@ -1107,39 +1062,31 @@ msgstr "Obnoviť všetko"
 msgid "Show transfer details"
 msgstr "Zobraziť podrobnosti prenosu"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Obnovené z koša: {rows}"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "Presunuté späť: {rows}"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "Odstránené: {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Skontrolujte {folder}, či tam nie sú neobnovené súbory."
 
 msgid "Undoing stopped"
 msgstr "Odvrátené zastavené"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "nahradil sa {name}, ktorého pôvodný obsah sa stratil."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "nahradil sa {name}, ktorý sa nepodarilo zachovať."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Nepodarilo sa obnoviť {name} ({error}). Pôvodný súbor je uložený v {place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "Označená {count} položka z {shown}"
@@ -1176,11 +1123,9 @@ msgstr "Hlavná ponuka"
 msgid "Could not start loading this collection."
 msgstr "Nemožno začať načítať túto kolekciu."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: nepodarilo sa spustiť čítačku."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: zmeny sa tu zobrazia až po znovu načítaní tohto priečinka."
 
@@ -1193,7 +1138,6 @@ msgstr "Žiadne nedávne súbory"
 msgid "Nothing starred yet"
 msgstr "Ešte nič nebol označené hviezdičkou"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} nedostupné"
 
@@ -1203,7 +1147,6 @@ msgstr "Vstúpiť do režimu správcu"
 msgid "Restore this item from Trash before opening it."
 msgstr "Obnoviť tento prvok z koša pred jeho otvorením."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Nedá sa otvoriť {name}: {error}"
 
@@ -1230,10 +1173,6 @@ msgstr "Zobrazenie a triedenie"
 
 msgid "Search files"
 msgstr "Vyhľadať súbory"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "Adresa"
 
 msgid "Filter names in this folder"
 msgstr "Filtrovať názvy v tejto sloite"
@@ -1283,7 +1222,6 @@ msgstr "Zobrazenie"
 msgid "Sort By"
 msgstr "Triedenie podľa"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Nedá sa otvoriť sieťové pripojenie: {error}"
 
@@ -1311,11 +1249,9 @@ msgstr "Odkaz sa nepodarilo vytvoriť."
 msgid "Restoring from Trash"
 msgstr "Obnovovanie z Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Odstránená záložka pre {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Pridaná záložka pre {name}"
 
@@ -1325,7 +1261,6 @@ msgstr "Názov záložky bol zmenený"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Táto záložka už nie je v postrannom paneli"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "(počet 1) Trvalo odstrániť {count} položku?"
@@ -1338,7 +1273,6 @@ msgstr "Tieto položky sa nemôžu vytiahnuť z Koše."
 msgid "Delete Permanently"
 msgstr "Trvale vymazať"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Súbory sa nepodarilo skopírovať: {error}"
 
@@ -1406,7 +1340,6 @@ msgstr ""
 msgid "Select a file or folder first."
 msgstr "Najskôr vyberte súbor alebo priečinok."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Natrvalo odstrániť {path} a celý obsah?"
 

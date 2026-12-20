@@ -256,9 +256,9 @@ fn properties(
     if let Some(folder) = container_of(entry) {
         let row = adw::ActionRow::builder()
             .title(if entry.location.is_real() {
-                "Parent Folder"
+                crate::tr("Parent Folder")
             } else {
-                "Archive"
+                crate::tr("Archive")
             })
             .build();
         let label = gtk::Label::new(Some(&folder));

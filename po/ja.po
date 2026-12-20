@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after には秒数の指定が必要です"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} は数値ではありません"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "不明なオプション {option}"
 
@@ -89,51 +87,42 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "別のネットワーク操作が進行中です。しばらくしてからもう一度お試しください。"
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} は既にマウントされています。先に切断してください。"
 
 msgid "That share is not connected."
 msgstr "その共有は接続されていません。"
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} は切断されました。"
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} は使用中のため、まだマウントされています。"
 
 msgid "That share is no longer listed."
 msgstr "その共有はリストに表示されなくなりました。"
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} は既に接続されていました。"
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} はマウントされていますが、応答がないため、先にクリーンアップしてくだ"
 "さい。"
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} には、以前に記憶されたことのないパスワードが必要です。"
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} にはデスクトップ認証が必要です。ネットワークから再接続してください。"
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} はまだ接続されています。先に切断してください。"
 
 msgid "The share is still mounted."
 msgstr "その共有はまだマウントされています。"
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} はリストに表示されなくなりました。"
 
@@ -143,11 +132,9 @@ msgstr ""
 "サーバーフォルダーを読み取れません。アドレス、ログイン情報、権限を確認してく"
 "ださい。"
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} はマウントされていますが、応答がありません。"
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} はマウントされませんでした。"
 
@@ -160,7 +147,6 @@ msgstr "パスワードが必要です。"
 msgid "Unsupported authentication method."
 msgstr "サポートされていない認証方法です。"
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} が接続されています。"
 
@@ -210,7 +196,6 @@ msgstr "未接続"
 msgid "Read-only"
 msgstr "読み取り専用"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total} 中 {free} が空きです"
 
@@ -261,7 +246,6 @@ msgstr "次のファイルで置き換え:"
 msgid "The one already there:"
 msgstr "既存のファイル:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "残り {count} 件の競合にまとめて適用"
 
@@ -285,7 +269,6 @@ msgid ""
 msgstr ""
 "コピーしている方が新しい場合のみ、フォルダー内のファイルを置き換えます。"
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "{items} を含むフォルダー"
 
@@ -293,16 +276,28 @@ msgstr "{items} を含むフォルダー"
 msgid "A folder"
 msgstr "フォルダー"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}、{when}に変更"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "「{name}」という名前の{kind}はすでに{place}にあります。"
 
 msgid "Server type"
 msgstr "サーバーの種類"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "アドレス"
+
+msgid "Share"
+msgstr "共有"
+
+msgid "documents"
+msgstr "ドキュメント"
+
+# Matched against installed GNOME translation catalogs.
+msgid "User name"
+msgstr "ユーザー名"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -332,7 +327,12 @@ msgstr "接続中…"
 msgid "The connection worker stopped. Try again."
 msgstr "接続ワーカーが停止しました。もう一度お試しください。"
 
-#, rust-format
+msgid "Path"
+msgstr "パス"
+
+msgid "path, optional"
+msgstr "パス (省略可)"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: マウントを開始できません"
 
@@ -371,7 +371,6 @@ msgstr "作成を中止しました。"
 msgid "The selected items must share a folder"
 msgstr "選択した項目は同じフォルダーにある必要があります"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "このアーカイブを作成するには {tool} が必要です。"
 
@@ -391,7 +390,6 @@ msgstr "取り出し"
 msgid "Properties"
 msgstr "プロパティ"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} ボリューム"
 
@@ -439,26 +437,21 @@ msgstr ""
 "このドライブは取り出せません。そのボリュームを個別にアンマウントしてくださ"
 "い。"
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: 展開にはアーカイブファイルが必要です。"
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: 展開先のフォルダーがありません。"
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} の展開が停止しました。"
 
 msgid "Moving to trash"
 msgstr "ゴミ箱に移動しています"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: 書き出す内容がありません。"
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: 書き出し用のワーカーを開始できません。"
 
@@ -469,72 +462,57 @@ msgstr "開くアプリを選択"
 msgid "No application is registered for this file."
 msgstr "このファイル用にアプリケーションが登録されていません。"
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "{name} で開く"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "{name} で開けません: {error}"
 
 msgid "Untitled folder"
 msgstr "名称未設定のフォルダー"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: 貼り付けにはディスク上のフォルダーが必要です。"
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ディスク上のファイルではありません。"
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: フォルダーをその中にコピーできません。"
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: このフォルダーにすでにあります。"
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: フォルダーをその中に移動できません。"
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: この名前は使用できません。"
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: すでに最新です。"
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: 貼り付けられませんでした。"
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} の {place} への貼り付けを取り消しました。"
 
 msgid "Operation cancelled"
 msgstr "操作を中止しました"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trash に移動できませんでした。項目は元の場所に残りました: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "この操作のワーカーを起動できません。"
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} が停止しました"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} をゴミ箱に移動しました"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} を削除しました"
 
@@ -553,26 +531,21 @@ msgstr "移動先のフォルダーがありません"
 msgid "Missing temporary file"
 msgstr "一時ファイルがありません"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}。移動したファイルは {place} に保存しました"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: 移動元と移動先が同じです"
 
 msgid "Could not safely back up the existing file"
 msgstr "既存のファイルを安全にバックアップできませんでした"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} という名前のファイルがすでに存在します。"
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ディスク上のファイルではありません。"
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ディスク上のフォルダーではありません。"
 
@@ -599,7 +572,6 @@ msgstr "ブックマーク名の変更"
 msgid "A name is needed."
 msgstr "名前が必要です。"
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} 項目"
@@ -607,7 +579,6 @@ msgstr[0] "{count} 項目"
 msgid "Applications"
 msgstr "アプリケーション"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} バイト空き"
 
@@ -717,7 +688,6 @@ msgstr "新しいフォルダー (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "親フォルダー"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "{count} 個のファイルを現在のフォルダーに保存"
@@ -854,7 +824,6 @@ msgstr "プレビューを閉じる"
 msgid "Select a file to preview"
 msgstr "プレビューするファイルを選択"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} 項目を選択中 · ファイルの合計 {size}"
@@ -866,7 +835,6 @@ msgstr "内容"
 msgid "Reading…"
 msgstr "読み込み中…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -885,6 +853,9 @@ msgstr "サイズ不明"
 
 msgid "Link Target"
 msgstr "リンク先"
+
+msgid "Archive"
+msgstr "アーカイブ"
 
 msgid "Copy Location"
 msgstr "場所をコピー"
@@ -927,27 +898,22 @@ msgstr "検索中…"
 msgid "That search is too long to send."
 msgstr "その検索は送信するには長すぎます。"
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} をインデックス中 — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} をインデックス中 — {total} 件中 {done} 件完了"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "{total} 件中 {shown} 件の一致を表示しています"
 
 msgid "No matches"
 msgstr "一致なし"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} 項目"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "検索は使用できません: {reason}"
 
@@ -1015,7 +981,6 @@ msgstr "転送速度"
 msgid "Measuring speed…"
 msgstr "速度を測定中…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{detail} を {from} から {to} へ {verb}"
 
@@ -1042,37 +1007,29 @@ msgstr "一時停止"
 msgid "Preparing…"
 msgstr "準備中…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "一時停止中 · {percent}% c完了"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% c完了"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "一時停止中 · {written} 書き込み済み"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} まで"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "約 {count} 秒"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} 項目"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "約 {count} 時間"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "約 {count} 日"
@@ -1090,7 +1047,6 @@ msgstr "すべてキャンセル"
 msgid "In progress"
 msgstr "進行中"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "ファイル操作 ({count}) · {status}"
 
@@ -1101,40 +1057,32 @@ msgstr "すべて続行"
 msgid "Show transfer details"
 msgstr "転送の詳細を表示"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} をゴミ箱から戻しました"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} を元に戻しました"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} を取り除きました"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " 復元されなかったファイルについては {folder} を確認してください。"
 
 msgid "Undoing stopped"
 msgstr "元に戻す処理を停止しました"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} を置き換え、以前の内容は失われました。"
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} を置き換えましたが、保存できませんでした。"
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "{name} を復元できませんでした ({error})。元のファイルは {place} に保存しまし"
 "た"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} 件を選択中"
@@ -1168,11 +1116,9 @@ msgstr "メインメニュー"
 msgid "Could not start loading this collection."
 msgstr "このコレクションの読み込みを開始できませんでした。"
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: 読み取りを開始できません。"
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: ここでの変更は、このフォルダーを再読み込みするまで表示されません。"
@@ -1186,7 +1132,6 @@ msgstr "最近のファイルはありません"
 msgid "Nothing starred yet"
 msgstr "まだスター付きの項目はありません"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} 利用不可"
 
@@ -1196,7 +1141,6 @@ msgstr "管理者モードに入る"
 msgid "Restore this item from Trash before opening it."
 msgstr "開く前に、この項目をゴミ箱から復元してください。"
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} を開けません: {error}"
 
@@ -1223,10 +1167,6 @@ msgstr "表示と並べ替え"
 
 msgid "Search files"
 msgstr "ファイルを検索"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "アドレス"
 
 msgid "Filter names in this folder"
 msgstr "このフォルダー内の名前を絞り込む"
@@ -1276,7 +1216,6 @@ msgstr "ビュー"
 msgid "Sort By"
 msgstr "並べ替え"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "ネットワーク接続を開けません: {error}"
 
@@ -1305,11 +1244,9 @@ msgstr "リンクを作成できませんでした。"
 msgid "Restoring from Trash"
 msgstr "Trash から復元しています"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "{name} のブックマークを削除しました"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} をブックマークしました"
 
@@ -1319,7 +1256,6 @@ msgstr "ブックマーク名を変更しました"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "そのブックマークはサイドバーにありません"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "{count} 項目を完全に削除しますか？"
@@ -1330,7 +1266,6 @@ msgstr "これらの項目はゴミ箱から復元できません。"
 msgid "Delete Permanently"
 msgstr "完全に削除"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "ファイルをコピーできませんでした: {error}"
 
@@ -1397,7 +1332,6 @@ msgstr "管理者接続が閉じられました。終了してからもう一度
 msgid "Select a file or folder first."
 msgstr "まずファイルまたはフォルダーを選択してください。"
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path}とそのすべての内容を永久に削除しますか？"
 

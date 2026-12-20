@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after דורש מספר שניות"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} אינו מספר"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "אפשרות בלתי מוכרת {option}"
 
@@ -85,48 +83,39 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "פעולת רשת נוספת מתבצעת. נסה שוב בקרוב."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} כבר מונטה. הפריד ממנו קודם."
 
 msgid "That share is not connected."
 msgstr "השיתוף הזה אינו מחובר."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} פורק מהחיבור."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} עדיין מונטה מכיוון שהוא בשימוש."
 
 msgid "That share is no longer listed."
 msgstr "השיתוף הזה כבר לא מופיע ברשימה."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} כבר היה מחובר."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} מונטה אך שום דבר אינו מגיב שם, לכן נקה אותו קודם."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} זקוק לסיסמה שלא נזכרה מעולם."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} זקוק לאימות עגלה. חבר מחדש מהרשת."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} עדיין מחובר. נתק אותו קודם."
 
 msgid "The share is still mounted."
 msgstr "השיתוף עדיין מונט."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} כבר לא מופיע ברשימה."
 
@@ -134,11 +123,9 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "אי אפשר לקרוא את תיקיית השרת. בדוק את הכתובת, התחברות והרשאות."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} מונט אך אינו מגיב."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} לא הורם."
 
@@ -151,7 +138,6 @@ msgstr "נדרשת סיסמה."
 msgid "Unsupported authentication method."
 msgstr "שיטת אימות שאינה תומכת."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} מחובר."
 
@@ -201,7 +187,6 @@ msgstr "לא מחובר"
 msgid "Read-only"
 msgstr "קריאה בלבד"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} פנויים מתוך {total}"
 
@@ -252,7 +237,6 @@ msgstr "להחליף ב־:"
 msgid "The one already there:"
 msgstr "זה שכבר שם:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "החל על {count} ההתנגשויות שנותרו"
 
@@ -275,7 +259,6 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "החלף את הקובץ בתיקיה רק אם זה שאתה מעתיק הוא חדש יותר."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "תיקייה עם {items}"
 
@@ -283,16 +266,28 @@ msgstr "תיקייה עם {items}"
 msgid "A folder"
 msgstr "תיקייה"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, שונה {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} בשם “{name}” כבר נמצא ב־{place}."
 
 msgid "Server type"
 msgstr "סוג שרת"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "כתובת"
+
+msgid "Share"
+msgstr "שיתוף"
+
+msgid "documents"
+msgstr "מסמכים"
+
+# Matched against installed GNOME translation catalogs.
+msgid "User name"
+msgstr "שם משתמש"
 
 msgid "Password"
 msgstr "ססמה"
@@ -320,7 +315,12 @@ msgstr "מתחבר…"
 msgid "The connection worker stopped. Try again."
 msgstr "עובד החיבור נעצר. נסה שוב."
 
-#, rust-format
+msgid "Path"
+msgstr "נתיב"
+
+msgid "path, optional"
+msgstr "נתיב, רשות"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: לא ניתן להתחיל עיגון"
 
@@ -359,7 +359,6 @@ msgstr "היצירה בוטלה."
 msgid "The selected items must share a folder"
 msgstr "על הפריטים הנבחרים להיות באותה התיקייה"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "נדרש {tool} ליצירת הארכיון הזה."
 
@@ -379,7 +378,6 @@ msgstr "שליפה"
 msgid "Properties"
 msgstr "מאפיינים"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} עוצמת שמע"
 
@@ -423,26 +421,21 @@ msgstr "כונן זה משתף אנרגיה עם כוננים אחרים. הסי
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "לא ניתן להוציא את הכונן הזה. הסירו את ההעתקות של נפחיו בנפרד."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: חילוץ דורש קובץ ארכיון."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: אין תיקייה לחלץ אליה."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "החילוץ של {label} נעצר."
 
 msgid "Moving to trash"
 msgstr "העברה לאשפה"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: אין מה לכתוב."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: לא ניתן להפעיל תהליך כתיבה."
 
@@ -453,72 +446,57 @@ msgstr "פתיחה באמצעות"
 msgid "No application is registered for this file."
 msgstr "אין יישום רשום עבור קובץ זה."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "פתיחה בעזרת {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "לא ניתן לפתוח בעזרת {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "תיקייה ללא שם"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: הדבקה דורשת תיקייה בדיסק."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: אינו קובץ בדיסק."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: לא ניתן להעתיק תיקייה לתוך עצמה."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: כבר בתיקייה הזו."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: לא ניתן להעביר תיקייה לתוך עצמה."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: לא יכול לשמש כשם."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: כבר מעודכן."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: לא הודבק."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "הדבקת {items} אל {place} בוטלה."
 
 msgid "Operation cancelled"
 msgstr "הפעולה בוטלה"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "לא ניתן להעביר ל־Trash; הפריט נשאר במקומו: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "לא ניתן להפעיל תהליך עבור הפעולה הזו."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} נעצר"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} הועברו לסל המחזור"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} נמחקו"
 
@@ -537,26 +515,21 @@ msgstr "חסרה תיקיית יעד"
 msgid "Missing temporary file"
 msgstr "חסר קובץ זמני"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. הקובץ שהועבר נשמר ב־{place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: מקור ויעד זהים"
 
 msgid "Could not safely back up the existing file"
 msgstr "לא ניתן לגבות את הקובץ הקיים באופן מאובטח"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "קובץ בשם {name} כבר קיים."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: אינו קובץ בדיסק."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: אינה תיקייה בדיסק."
 
@@ -583,7 +556,6 @@ msgstr "שינוי שם הסימנייה"
 msgid "A name is needed."
 msgstr "נדרש שם."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "(מספרים 1) {count} פריט"
@@ -593,7 +565,6 @@ msgstr[2] "(מספרים 0, 3, 4, 5, 6, 7, 8, 9) {count} פריטים"
 msgid "Applications"
 msgstr "יישומים"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} בייטים פנויים"
 
@@ -703,7 +674,6 @@ msgstr "תיקייה חדשה (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "תיקייה הורה"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "שמירת {count} קובץ בתיקייה הנוכחית"
@@ -843,7 +813,6 @@ msgstr "סגירת תצוגה מקדימה"
 msgid "Select a file to preview"
 msgstr "בחר קובץ לתצוגה מקדימה"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "נבחר פריט אחד ({count}) · {size} בקבצים"
@@ -857,7 +826,6 @@ msgstr "תכנים"
 msgid "Reading…"
 msgstr "קריאה…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -876,6 +844,9 @@ msgstr "גודל לא ידוע"
 
 msgid "Link Target"
 msgstr "יעד קישור"
+
+msgid "Archive"
+msgstr "ארכיון"
 
 msgid "Copy Location"
 msgstr "העתק מיקום"
@@ -918,29 +889,24 @@ msgstr "מתבצע חיפוש…"
 msgid "That search is too long to send."
 msgstr "החיפוש הזה ארוך מדי כדי לשלוח."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "אינדוקס של {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "אינדוקס של {what} — {done} מתוך {total} הושלמו"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "מוצגות {shown} מתוך {total} התאמות"
 
 msgid "No matches"
 msgstr "אין תוצאות"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "(מספרים 1) {count} פריט"
 msgstr[1] "(מספרים 2) {count} פריטים"
 msgstr[2] "(מספרים 0, 3, 4, 5, 6, 7, 8, 9) {count} פריטים"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "החיפוש אינו זמין: {reason}"
 
@@ -1006,7 +972,6 @@ msgstr "מהירות העברה"
 msgid "Measuring speed…"
 msgstr "מדידת מהירות…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} מ־{from} אל {to}"
 
@@ -1033,41 +998,33 @@ msgstr "מופסק"
 msgid "Preparing…"
 msgstr "הכנה…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "עצר · {percent}% cמושלם"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cמושלם"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "עצר · {written} כתוב"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} עד כה"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "כ־{count} שניות"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "(מספרים 1) {count} פריט"
 msgstr[1] "(מספרים 2) {count} פריטים"
 msgstr[2] "(מספרים 0, 3, 4, 5, 6, 7, 8, 9) {count} פריטים"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "כ־{count} שעה"
 msgstr[1] "כ־{count} שעתיים"
 msgstr[2] "כ־{count} שעות"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "כ־{count} יום"
@@ -1087,7 +1044,6 @@ msgstr "ביטול כולה"
 msgid "In progress"
 msgstr "בתהליך"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "פעולות קבצים ({count}) · {status}"
 
@@ -1098,38 +1054,30 @@ msgstr "המשך הכול"
 msgid "Show transfer details"
 msgstr "הצג פרטי העברה"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} הוחזרו מסל המחזור"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} הוחזרו"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} הוסרו"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " נא לבדוק ב־{folder} אם נשארו קבצים שלא שוחזרו."
 
 msgid "Undoing stopped"
 msgstr "ביטול שנעצר"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "החליף את {name}, והתוכן הישן שלו אבד."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "החליף את {name}, ולא ניתן היה לשמור אותו."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "לא ניתן לשחזר את {name} ({error}). המקור נשמר ב־{place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} מתוך {shown} פריט נבחר"
@@ -1165,11 +1113,9 @@ msgstr "תפריט ראשי"
 msgid "Could not start loading this collection."
 msgstr "לא ניתן להתחיל לטעון את האוסף הזה."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: לא ניתן להפעיל קורא."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: השינויים כאן יופיעו רק לאחר טעינה מחדש של התיקייה הזו."
 
@@ -1182,7 +1128,6 @@ msgstr "אין קבצים אחרונים"
 msgid "Nothing starred yet"
 msgstr "עדיין שום דבר בקוּמות"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} לא זמינים"
 
@@ -1192,7 +1137,6 @@ msgstr "היכנס למצב מנהל"
 msgid "Restore this item from Trash before opening it."
 msgstr "החזר את הפריט הזה מהשוליים לפני פתיחתו."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "לא ניתן לפתוח את {name}: {error}"
 
@@ -1218,10 +1162,6 @@ msgstr "צפייה וסידור"
 
 msgid "Search files"
 msgstr "חיפוש קבצים"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "כתובת"
 
 msgid "Filter names in this folder"
 msgstr "סינון שמות בפנים הקובץ הזה"
@@ -1272,7 +1212,6 @@ msgstr "תצוגה"
 msgid "Sort By"
 msgstr "סידור לפי"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "לא ניתן לפתוח חיבור רשת: {error}"
 
@@ -1300,11 +1239,9 @@ msgstr "לא ניתן היה ליצור קישור."
 msgid "Restoring from Trash"
 msgstr "שחזור מ־Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "סימן העוגן הוסר עבור {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} נסמן כעוגן"
 
@@ -1314,7 +1251,6 @@ msgstr "שם הסימנייה שונה"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "הסימנייה הזו כבר אינה בסרגל הצד"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "(מספרים 1) מחק באופן קבוע {count} פריט?"
@@ -1327,7 +1263,6 @@ msgstr "פריטים אלה אינם ניתנים לשחזור מהפח."
 msgid "Delete Permanently"
 msgstr "מחק באופן קבוע"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "לא ניתן להעתיק קבצים: {error}"
 
@@ -1394,7 +1329,6 @@ msgstr "החיבור של המנהל נסגר. צא ונסה שוב."
 msgid "Select a file or folder first."
 msgstr "בחר תחילה קובץ או תיקייה."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "למחוק באופן קבוע {path} ואת כל תוכנו?"
 

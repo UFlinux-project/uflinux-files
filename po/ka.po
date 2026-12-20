@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after სჭირდება წამების რაოდენობა"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} არ არის რიცხვი"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "უცნობი პარამეტრი {option}"
 
@@ -89,51 +87,42 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "სხვა ქსელური ოპერაცია მიმდინარეობს. მალე გადაიტვირთეთ ისევ."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} უკვე მონტაჟდება. ჯერ გამორთეთ იგი."
 
 msgid "That share is not connected."
 msgstr "ეს საჯარო ფაილი არ არის დაკავშირებული."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} გამორთულია."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} კვლავ მონტაჟდება, რადგან იქ გამოიყენება."
 
 msgid "That share is no longer listed."
 msgstr "ეს საჯარო ფაილი აღარ არის ჩამოთვლილი."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} უკვე დაკავშირებული იყო."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} მონტაჟდება, მაგრამ იქ არაფერი პასუხობს, ამიტომ ჯერ გაასუფთავეთ იგი."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} საჭიროებს პაროლს, რომელიც არასდროს დაიმახსოვრებია."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} საჭიროებს დესკტოპის ავტერნიტექნიკურ ავთენტიფიკაციას. ხელახლა "
 "დაუკავშირდით ქსელიდან."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} ჯერ კიდევ დაკავშირებულია. პირველ რიგში გამორთე ის."
 
 msgid "The share is still mounted."
 msgstr "საერთო მასპინძელი ჯერ კიდევ დაყენებულია."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} აღარ იქნება ჩამოთვლილი."
 
@@ -142,11 +131,9 @@ msgid ""
 msgstr ""
 "ვერ ვკითხავ სერვერის ფოლდერი. შეამოწმე მისამართი, შესვლა და ნებართვები."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} დაყენებულია, მაგრამ არ პასუხობს."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} არ დაყენდა."
 
@@ -159,7 +146,6 @@ msgstr "გასაღები საჭიროა."
 msgid "Unsupported authentication method."
 msgstr "მხარდაჭერილი არ არის ავთენტიფიკაციის მეთოდი."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} დაკავშირებულია."
 
@@ -211,7 +197,6 @@ msgstr "არ არის დაკავშირებული"
 msgid "Read-only"
 msgstr "მხოლოდ წაკითხვა"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total}-დან {free} თავისუფალი"
 
@@ -261,7 +246,6 @@ msgstr "შეცვალეთ ამით:"
 msgid "The one already there:"
 msgstr "უკვე არსებული:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "გამოიყენეთ დარჩენილ {count} შეჯახებაზე"
 
@@ -285,7 +269,6 @@ msgid ""
 msgstr ""
 "ფაილის ჩანაცვლება ფოლდში მხოლოდ იმ შემთხვევაში, თუ რომელიც კოპირებთი ახალია."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "საქაღალდე {items}-ით"
 
@@ -293,16 +276,27 @@ msgstr "საქაღალდე {items}-ით"
 msgid "A folder"
 msgstr "საქაღალდე"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, შეცვლილია {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "“{name}” სახელის მქონე {kind} უკვე არსებობს აქ: {place}."
 
 msgid "Server type"
 msgstr "სერვერის ტიპი"
+
+msgid "Address"
+msgstr "მისამართი"
+
+msgid "Share"
+msgstr "გაზიარება"
+
+msgid "documents"
+msgstr "დოკუმენტები"
+
+# Matched against installed GNOME translation catalogs.
+msgid "User name"
+msgstr "მომხმარებლის სახელი"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -333,7 +327,12 @@ msgstr "მიერთება…"
 msgid "The connection worker stopped. Try again."
 msgstr "კავშირის სამუშაო მოწყობილობა გაჩერდა. გამოეცადე კვლავ."
 
-#, rust-format
+msgid "Path"
+msgstr "ბილიკი"
+
+msgid "path, optional"
+msgstr "ბილიკი, სურვილისამებრ"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: მიმაგრების დაწყება ვერ ხერხდება"
 
@@ -372,7 +371,6 @@ msgstr "შექმნა გაუქმდა."
 msgid "The selected items must share a folder"
 msgstr "შერჩეული ელემენტები ერთ საქატალდეში უნდა იიყოს"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} აუცილებელია ამ არქივის შესაქმნელად."
 
@@ -391,7 +389,6 @@ msgstr "გამოღება"
 msgid "Properties"
 msgstr "თვისებები"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} მოცულობა"
 
@@ -437,26 +434,21 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "ამ დრაივს არ შეუძლია გასატანად გამოყენება. მისი ბულები ცალ-ცალკე გამორთეთ."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: ამოღებას არქივის ფაილი სჭირდება."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: ამოსაღები საქაღალდე არ არის."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label}-ის ამოღება შეჩერდა."
 
 msgid "Moving to trash"
 msgstr "ნაგვის ყუთში გადატანა"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: დასაწერად არაფერია."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: დასაწერი პროცესის დაწყება ვერ მოხერხდა."
 
@@ -467,72 +459,57 @@ msgstr "გახსნა პროგრამით"
 msgid "No application is registered for this file."
 msgstr "ამ ფაილისთვის არ არის რეგისტრირებული აპლიკაცია."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "გახსნა {name}-ით"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "ვერ გაიხსნა {name}-ით: {error}"
 
 msgid "Untitled folder"
 msgstr "უსახელო საქაღალდე"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: ჩასმას სჭირდება საქაღალდე დისკზე."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ეს არ არის ფაილი დისკზე."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: საქაღალდის საკუთარ თავში კოპირება შეუძლებელია."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: უკვე ამ საქაღალდეშია."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: საქაღალდის საკუთარ თავში გადატანა შეუძლებელია."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: ვერ გამოიყენება სახელად."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: უკვე უახლესია."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: არ ჩასულა."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items}-ის {place}-ში ჩასმა გაუქმდა."
 
 msgid "Operation cancelled"
 msgstr "ოპერაცია გაუქმდა"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trash-ში გადატანა ვერ მოხერხდა; ელემენტი ადგილზე დარჩა: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "ამ ოპერაციისთვის დამმუშავის გაშვება შეუძლებელია."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} შეჩერდა"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} გადატანილია სანაგვეში"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} წაიშალა"
 
@@ -551,26 +528,21 @@ msgstr "სამიზნე საქაღალდე აკლია"
 msgid "Missing temporary file"
 msgstr "დროებითი ფაილი აკლია"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. გადატანილი ფაილი შენახულია აქ: {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: წყარო და დანიშნულება ერთია"
 
 msgid "Could not safely back up the existing file"
 msgstr "არსებული ფაილის უსაფრთხოდ სარეზერვოდ დადება ვერ მოხერხდა"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} სახელის მქონე ფაილი უკვე არსებობს."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ეს არ არის ფაილი დისკზე."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ეს არ არის საქაღალდე დისკზე."
 
@@ -597,7 +569,6 @@ msgstr "საყრდენის სახელის შეცვლა"
 msgid "A name is needed."
 msgstr "სახელი საჭიროა."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} ნიმუში"
@@ -606,7 +577,6 @@ msgstr[1] "{count} ნიმუშები"
 msgid "Applications"
 msgstr "აპლიკაციები"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} ბაიტი თავისუფალია"
 
@@ -715,7 +685,6 @@ msgstr "ახალი საქაღალდე (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "მშობელი ჩანართი"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "შეინახე {count} ფაილი მიმდინარე საქაღალდეში"
@@ -853,7 +822,6 @@ msgstr "მინიატურის დახურვა"
 msgid "Select a file to preview"
 msgstr "აირჩიეთ ფაილი წინასწარი ნახვისთვის"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "მონიშნულია {count} ელემენტი · ფაილების ზომა: {size}"
@@ -866,7 +834,6 @@ msgstr "შიგთავსი"
 msgid "Reading…"
 msgstr "კითხვა…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -885,6 +852,9 @@ msgstr "ზომა უცნობია"
 
 msgid "Link Target"
 msgstr "ბმულის სამიზნე"
+
+msgid "Archive"
+msgstr "არქივი"
 
 msgid "Copy Location"
 msgstr "ადგილის კოპირება"
@@ -927,28 +897,23 @@ msgstr "ძებნა…"
 msgid "That search is too long to send."
 msgstr "ეს ძიება ძალიან გრძელია, რომ გაგზავნოს."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what}-ის ინდექსაცია — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what}-ის ინდექსაცია — შესრულებულია {done} {total}-დან"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "ნაჩვენებია {shown} {total} შესაბამისობიდან"
 
 msgid "No matches"
 msgstr "მთხვევები არ მოიძებნა"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} ნიმუში"
 msgstr[1] "{count} ნიმუშები"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "ძებნა მიუწვდომელია: {reason}"
 
@@ -1017,7 +982,6 @@ msgstr "გადატანის სიჩქარე"
 msgid "Measuring speed…"
 msgstr "სიჩქარის გაზომვა…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} {from}-დან {to}-ში"
 
@@ -1044,39 +1008,31 @@ msgstr "შეჩერებულია"
 msgid "Preparing…"
 msgstr "მომზადება…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "შეჩერებული · {percent}% cმთლიანი"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cმთლიანი"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "შეჩერებული · {written} დაწერილი"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} აქამდე"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "დაახლოებით {count} წამი"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} ნიმუში"
 msgstr[1] "{count} ნიმუშები"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "დაახლოებით {count} საათი"
 msgstr[1] "დაახლოებით {count} საათი"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "დაახლოებით {count} დღე"
@@ -1095,7 +1051,6 @@ msgstr "ყველაფერი გაუქმება"
 msgid "In progress"
 msgstr "მიმდინარეობს"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "ფაილების ოპერაციები ({count}) · {status}"
 
@@ -1106,38 +1061,30 @@ msgstr "ყველას გაგრძელება"
 msgid "Show transfer details"
 msgstr "გამოავლინე გადატანის დეტალები"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} დაბრუნებულია სანაგვიდან"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} დაბრუნებულია"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} მოცილებულია"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " შეამოწმეთ {folder} აღუდგენელი ფაილებისთვის."
 
 msgid "Undoing stopped"
 msgstr "გაკეთებული ხელახლა გაუქმება"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "ჩანაცვლებულია {name}, ძველი შიგთავსი დაკარგულია."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "ჩანაცვლებულია {name} და შენახვა ვერ მოხერხდა."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "ვერ აღდგა {name} ({error}). ორიგინალი შენახულია აქ: {place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} {shown}-დან არჩეული"
@@ -1172,11 +1119,9 @@ msgstr "მთავარი მენიუ"
 msgid "Could not start loading this collection."
 msgstr "ვერ დავიწყე ამ კოლექციის ჩამოტვირთვა."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: მკითხველის გაშვება ვერ მოხერხდა."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: ცვლილებები აქ არ გამოჩნდება, სანამ ეს საქაღალდე ხელახლა არ "
@@ -1191,7 +1136,6 @@ msgstr "ბოლო ფაილები არ არის"
 msgid "Nothing starred yet"
 msgstr "ჯერ არაფერი სტარსირებულია"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} ხელმისაწვდომი არ არის"
 
@@ -1201,7 +1145,6 @@ msgstr "შესვლა ადმინისტრატორის რე�
 msgid "Restore this item from Trash before opening it."
 msgstr "ნაგავიდან ამ ნივთის აღდგენა, სანამ იგი გახსნიდი."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "ვერ იხსნება {name}: {error}"
 
@@ -1227,9 +1170,6 @@ msgstr "ხედვა და სისტემატიზაცია"
 
 msgid "Search files"
 msgstr "ფაილების ძიება"
-
-msgid "Address"
-msgstr "მისამართი"
 
 msgid "Filter names in this folder"
 msgstr "ფილტრი სახელები ამ ფოლდერში"
@@ -1278,7 +1218,6 @@ msgstr "ხედი"
 msgid "Sort By"
 msgstr "სრულყოფა შემდეგად"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "ქსელური კავშირის დამყარება ვერ მოხერხდა: {error}"
 
@@ -1306,11 +1245,9 @@ msgstr "ბმულის შექმნა ვერ მოხერხდა
 msgid "Restoring from Trash"
 msgstr "Trash-დან აღდგენა"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "მარკერი {name}-ისთვის მოცილებულია"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "მარკერი {name}"
 
@@ -1320,7 +1257,6 @@ msgstr "სანიშნის სახელი შეიცვალა"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "ეს საყრდენი გვერდით ზოლში აღარ არის"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "{count} აქტივი მუდმივად მონატორება?"
@@ -1332,7 +1268,6 @@ msgstr "ეს აქტივები ტრასიდან ვერ გ�
 msgid "Delete Permanently"
 msgstr "მუდმივად მონაცვლა"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "ფაილების კოპირება ვერ მოხერხდა: {error}"
 
@@ -1399,7 +1334,6 @@ msgstr "ადმინისტრატორის კავშირი დ�
 msgid "Select a file or folder first."
 msgstr "ჯერ აირჩიეთ ფაილი ან ჩანაწერი."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "სამუდამოდ წაშალოთ {path} და მისი მთელი შიგთავ"
 

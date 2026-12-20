@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after sekunt sany isleýär"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} san däl"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "näbelli wariant {option}"
 
@@ -88,52 +86,43 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Başga bir tor amaly dowam edýär. Azajyk wagtdan soň täzeden synanyşyň."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} eýýäm montirlenen. Ilki ony aýyryp goýuň."
 
 msgid "That share is not connected."
 msgstr "Ol paýlaşylýan resurs birikdirilmedik."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} aýrylan."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} henizem montirlenen, sebäbi ulanylýar."
 
 msgid "That share is no longer listed."
 msgstr "Ol paýlaşylýan resurs indi sanawda ýok."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} eýýäm birikdirilen."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} montirlenen, ýöne ol ýerde hiç zat jogap bermeýär, şonuň üçin ilki "
 "ony arassalaň."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} hiç wagt ýatlanmadyk parola talap edýär."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} desktop autentifikasiýasyny talap edýär. Tor arkaly täzeden "
 "birikdiriň."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} henizem birikdirilen. Ilki ony aýyr."
 
 msgid "The share is still mounted."
 msgstr "Paýlaşylýan ýer henizem oturdylan."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} indi sanawda ýok."
 
@@ -141,11 +130,9 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "Serwer papkasyny okap bolmaýar. Salgy, login we ygtyýarlyklary barla."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} oturdylan, ýöne jogap bermeýär."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} oturulmady."
 
@@ -158,7 +145,6 @@ msgstr "Parol gerek."
 msgid "Unsupported authentication method."
 msgstr "Goldanmaýan autentifikasiýa usuly."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} birikdirilen."
 
@@ -207,7 +193,6 @@ msgstr "Birleşdirilmedik"
 msgid "Read-only"
 msgstr "Diňe okamak"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total} içinden {free} boş"
 
@@ -257,7 +242,6 @@ msgstr "Munuň bilen çalyşyň:"
 msgid "The one already there:"
 msgstr "Eýýäm bar bolan:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Galan {count} çaknyşyga ulanylsyn"
 
@@ -281,23 +265,32 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Papkadaky faýly diňe göçürip alýan faýlyňyz has täze bolsa çalşyryň."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "{items} saklaýan papka"
 
 msgid "A folder"
 msgstr "Bir papka"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, üýtgedilen wagty: {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{place} içinde “{name}” atly {kind} eýýäm bar."
 
 msgid "Server type"
 msgstr "Serwer görnüşi"
+
+msgid "Address"
+msgstr "Salgy"
+
+msgid "Share"
+msgstr "Paý"
+
+msgid "documents"
+msgstr "resminamalar"
+
+msgid "User name"
+msgstr "Ulanyjy ady"
 
 msgid "Password"
 msgstr "Parol"
@@ -324,7 +317,12 @@ msgstr "Birleşýär…"
 msgid "The connection worker stopped. Try again."
 msgstr "Birikme işçisi togtady. Täzeden synanyşyň."
 
-#, rust-format
+msgid "Path"
+msgstr "Ýol"
+
+msgid "path, optional"
+msgstr "ýol, islege bagly"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: birikdirme başlap bilinmedi"
 
@@ -361,7 +359,6 @@ msgstr "Döretmek ýatyryldy."
 msgid "The selected items must share a folder"
 msgstr "Saýlanan elementleriň hemmesi bir papkada bolmaly"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Bu arhiwi döretmek üçin {tool} gerek."
 
@@ -381,7 +378,6 @@ msgstr "Çykarmak"
 msgid "Properties"
 msgstr "Häsiýetler"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Tom"
 
@@ -427,26 +423,21 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Bu diski çykaryp bolmaýar. Onuň tomalaryny aýratyn aýyr."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: çykarmak üçin arhiw faýly gerek."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: çykarar ýaly papka ýok."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} çykarmak duruzuldy."
 
 msgid "Moving to trash"
 msgstr "Zibil gutusyna daşalýar"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: ýazmaga zat ýok."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: ýazmak üçin işçi başlap bilinmedi."
 
@@ -456,72 +447,57 @@ msgstr "Açmak üçin"
 msgid "No application is registered for this file."
 msgstr "Bu faýl üçin hiç hili programma hasaba alnan däl."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "{name} bilen aç"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "{name} bilen açylyp bilinmedi: {error}"
 
 msgid "Untitled folder"
 msgstr "Adsyz papka"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: ýerleşdirmek üçin diskde papka gerek."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: diskdaky faýl däl."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: papkany özüniň içine göçürip bolmaz."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: eýýäm şu papkada."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: papkany özüniň içine daşap bolmaz."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: at hökmünde ulanyp bolmaz."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: eýýäm täze."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: ýerleşdirilmedi."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} üçin {place} içine ýerleşdirmek ýatyryldy."
 
 msgid "Operation cancelled"
 msgstr "Amal ýatyryldy"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trash-a daşap bilinmedi; element öňki ýerinde galdy: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Bu amaly üç proses başlap bolmaýar."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} duruzuldy"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} Trash-a daşaldy"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} pozuldy"
 
@@ -540,26 +516,21 @@ msgstr "Barýan papka tapylmady"
 msgid "Missing temporary file"
 msgstr "Wagtynça faýl tapylmady"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Daşalan faýl {place} içinde saklandy"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: çeşme bilen barýan ýeri bir"
 
 msgid "Could not safely back up the existing file"
 msgstr "Bar bolan faýly howpsuk ätiýaçlyga göçürip bolmady"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} atly faýl eýýäm bar."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: diskdaky faýl däl."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: diskdaky papka däl."
 
@@ -584,7 +555,6 @@ msgstr "Salgyjygyň adyny üýtget"
 msgid "A name is needed."
 msgstr "At gerek."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} zat"
@@ -593,7 +563,6 @@ msgstr[1] "{count} zatlar"
 msgid "Applications"
 msgstr "Programmlar"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} baýt boş"
 
@@ -698,7 +667,6 @@ msgstr "Täze papka (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Ene papka"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Häzirki papkada {count} faýly ýazgy et"
@@ -833,7 +801,6 @@ msgstr "Deslapky görnüşi ýap"
 msgid "Select a file to preview"
 msgstr "Deslapky görnüşini görmek üçin faýl saýlaň"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} saýlanan element · faýllarda {size}"
@@ -845,7 +812,6 @@ msgstr "Mazmun"
 msgid "Reading…"
 msgstr "Okalýar…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -864,6 +830,9 @@ msgstr "Ölegi näbelli"
 
 msgid "Link Target"
 msgstr "Baglanyşyk nyşany"
+
+msgid "Archive"
+msgstr "Arhiw"
 
 msgid "Copy Location"
 msgstr "Ýerleşişi köçüri"
@@ -904,28 +873,23 @@ msgstr "Gözleýär…"
 msgid "That search is too long to send."
 msgstr "Şol gözleg ibermek üçin gaty uzyn."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} indekslenýär — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} indekslenýär — {total} içinden {done} taýýar"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "{total} gabat gelşden {shown} görkezilýär"
 
 msgid "No matches"
 msgstr "Laýyk netije ýok"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} zat"
 msgstr[1] "{count} zatlar"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Gözleg elýeterli däl: {reason}"
 
@@ -991,7 +955,6 @@ msgstr "Geçiriş tizligi"
 msgid "Measuring speed…"
 msgstr "Ölçeýiş tizligi…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail}, {from} ýerinden {to} ýerine"
 
@@ -1016,39 +979,31 @@ msgstr "Duraldyryldy"
 msgid "Preparing…"
 msgstr "Taýýarlanýar…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Duraldyryldy · {percent}% ctamamlandy"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% ctamamlandy"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Duraldyryldy · {written} ýazyldy"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} şu wagta çenli"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "takmynan {count} sekunt"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} zat"
 msgstr[1] "{count} zatlar"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "takmynan {count} sagat"
 msgstr[1] "takmynan {count} sagat"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "takmynan {count} gün"
@@ -1066,7 +1021,6 @@ msgstr "Hemmesini ýatyr"
 msgid "In progress"
 msgstr "Ýerine ýetirilýär"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Faýl amallary ({count}) · {status}"
 
@@ -1076,40 +1030,32 @@ msgstr "Ählisini dowam etdir"
 msgid "Show transfer details"
 msgstr "Geçiriş jikme-jikliklerini görkez"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} Trash-dan yzyna gaýdyryldy"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} yzyna gaýdyryldy"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} aýryldy"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Gaýdarylmadyk faýllar üçin {folder} papkasyna serediň."
 
 msgid "Undoing stopped"
 msgstr "Yzyna gaýtarmak bes edildi"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} çalşyryldy, köne mazmuny ýitdi."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} çalşyryldy we ony saklap bolmady."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "{name} ýzyna gaýdyrylyp bilinmedi ({error}). Asyl nusgasy {place} içinde "
 "saklandy"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} element saýlandy"
@@ -1143,11 +1089,9 @@ msgstr "Esasy menýu"
 msgid "Could not start loading this collection."
 msgstr "Bu ýygyndyny ýüklemegi başlap bilmedik."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: okyjy başlap bilinmedi."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: bu papka täzeden ýüklenýänçä, şu ýerdäki üýtgeşmeler görünmez."
 
@@ -1160,7 +1104,6 @@ msgstr "Soňky faýllar ýok"
 msgid "Nothing starred yet"
 msgstr "Entek hiç zat ýyldyzlanmady"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} elýeterli däl"
 
@@ -1170,7 +1113,6 @@ msgstr "Administrator režimine geçiň"
 msgid "Restore this item from Trash before opening it."
 msgstr "Bu elementi açmazdan ozal Zibil gutusyndan dikelt."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} açylyp bilinmedi: {error}"
 
@@ -1194,9 +1136,6 @@ msgstr "Görkeziş we tertipleme"
 
 msgid "Search files"
 msgstr "Faýllary gözlemek"
-
-msgid "Address"
-msgstr "Salgy"
 
 msgid "Filter names in this folder"
 msgstr "Bu papkadaky atlary süzmek"
@@ -1241,7 +1180,6 @@ msgstr "Görkez"
 msgid "Sort By"
 msgstr "Sortla"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Tor birikmesi açylyp bilinmedi: {error}"
 
@@ -1269,11 +1207,9 @@ msgstr "Baglanyşyk döredilip bilinmedi."
 msgid "Restoring from Trash"
 msgstr "Zibil gutusyndan dikeldilýär"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "{name} üçin bokmak aýryldy"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} bokmaça goşuldy"
 
@@ -1283,7 +1219,6 @@ msgstr "Salgyjygyň ady üýtgedildi"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Ol bokmaç indi gapdal panelde ýok"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "{count} elementi hemişelik ýok etmek isleýärsiňizmi?"
@@ -1295,7 +1230,6 @@ msgstr "Bu zatlar Çöp kutusyndan dikeldilip bilinmez."
 msgid "Delete Permanently"
 msgstr "Hemişelik ýok et"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Faýllar göçürip bilinmedi: {error}"
 
@@ -1362,7 +1296,6 @@ msgstr "Administrator birikmesi ýapyldy. Çyk we täzeden synanyş."
 msgid "Select a file or folder first."
 msgstr "Ilki faýl ýa-da papka saýla."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} we onuň ähli mazmunyny hemişelik ýok etmek isleýärsiňmi?"
 

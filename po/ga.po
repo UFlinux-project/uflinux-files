@@ -16,11 +16,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "Teastaíonn líon soicind le --idle-after"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: ní uimhir é {value}"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "roghana anaithnid {option}"
 
@@ -90,50 +88,41 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Tá oibríocht líonra eile ar siúl. Triail arís go luath."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "Tá {share} suiteáilte cheana féin. Dícheangail é ar dtús."
 
 msgid "That share is not connected."
 msgstr "Níl an comhroinnt sin ceangailte."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "Tá {share} dícheangailte."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "Tá {share} fós suiteáilte toisc go bhfuil sé in úsáid."
 
 msgid "That share is no longer listed."
 msgstr "Níl an chomhroinnt sin liostaithe a thuilleadh."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "Bhí {share} ceangailte cheana féin."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "Tá {share} suiteáilte ach ní fhreagraíonn aon rud ansin, mar sin glan é ar "
 "dtús."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "Teastaíonn pasfhocal ó {share} nach gcuimhníodh riamh air."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "Teastaíonn fíordheimhniú deisce ó {share}. Ceangail arís ón Líonra."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} tá sé fós ceangailte. Dícheangail é ar dtús."
 
 msgid "The share is still mounted."
 msgstr "Tá an roinnt fós suiteáilte."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} níl sé liostaithe a thuilleadh."
 
@@ -143,11 +132,9 @@ msgstr ""
 "Ní féidir fillteán an fhreastalaí a léamh. Seiceáil an seoladh, an logáil "
 "isteach agus na ceadanna."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} tá sé suiteáilte ach ní thugann sé freagra."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} níor suiteáladh é."
 
@@ -160,7 +147,6 @@ msgstr "Teastaíonn pasfhocal."
 msgid "Unsupported authentication method."
 msgstr "Modh fíordheimhnithe nach dtacaítear leis."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} tá sé ceangailte."
 
@@ -211,7 +197,6 @@ msgstr "Gan cheangal"
 msgid "Read-only"
 msgstr "Léigh-amháin"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} saor as {total}"
 
@@ -262,7 +247,6 @@ msgstr "Cuir in ionad é le:"
 msgid "The one already there:"
 msgstr "An ceann atá ann cheana:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Cuir i bhfeidhm ar na {count} coimhlint atá fágtha"
 
@@ -288,23 +272,33 @@ msgstr ""
 "Cuir an comhad sa fhillteán ina áit ach amháin má tá an ceann atá tú ag "
 "cóipeáil níos nuaí."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Fillteán le {items}"
 
 msgid "A folder"
 msgstr "Fillteán"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, athraithe {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Tá {kind} dar teideal “{name}” i {place} cheana."
 
 msgid "Server type"
 msgstr "Cineál freastalaí"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "Seoladh"
+
+msgid "Share"
+msgstr "Comhroinnt"
+
+msgid "documents"
+msgstr "doiciméid"
+
+msgid "User name"
+msgstr "Ainm úsáideora"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -334,7 +328,12 @@ msgstr "Ag nascadh…"
 msgid "The connection worker stopped. Try again."
 msgstr "Stad oibreoir an naisc. Bain triail eile as."
 
-#, rust-format
+msgid "Path"
+msgstr "Conair"
+
+msgid "path, optional"
+msgstr "conair, roghnach"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: ní féidir socrú a thosú"
 
@@ -371,7 +370,6 @@ msgstr "Cuireadh cruthú ar ceal."
 msgid "The selected items must share a folder"
 msgstr "Caithfidh na míreanna roghnaithe a bheith san fhillteán céanna"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Tá {tool} ag teastáil chun an cartlann seo a chruthú."
 
@@ -391,7 +389,6 @@ msgstr "Díchuir"
 msgid "Properties"
 msgstr "Airíonna"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Toirt"
 
@@ -439,26 +436,21 @@ msgstr ""
 "Ní féidir an tiomántán seo a bhaint amach. Díshuiteáil a thoirteanna go ar "
 "leithligh."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: teastaíonn comhad cartlainne le haghaidh díthiomsú."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: níl aon fhillteán le díthiomsú isteach ann."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Cuireadh stop le díthiomsú {label}."
 
 msgid "Moving to trash"
 msgstr "Á bhogadh go dtí an bruscar"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: níl aon rud le scríobh."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: ní féidir obraitheoir a thosú chun é a scríobh."
 
@@ -469,72 +461,57 @@ msgstr "Oscail le"
 msgid "No application is registered for this file."
 msgstr "Níl aon fheidhmchlár cláraithe don chomhad seo."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Oscail le {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Ní féidir a oscailt le {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Fillteán gan teideal"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: teastaíonn fillteán ar an diosca le greamú."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ní comhad ar an diosca é."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ní féidir fillteán a chóipeáil isteach ann féin."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: sa fhillteán seo cheana."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ní féidir fillteán a bhogadh isteach ann féin."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: ní féidir é a úsáid mar ainm."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: cothrom le dáta cheana."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: níor ghreamaíodh."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Cuireadh greamú {items} go {place} ar ceal."
 
 msgid "Operation cancelled"
 msgstr "Oibríocht ar ceal"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Níorbh fhéidir a bhogadh go Trash; fágadh an mhír ina háit: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Ní féidir obraitheoir a thosú don oibríocht seo."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} stoptha"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} bogtha go dtí an bruscar"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} scriosta"
 
@@ -553,26 +530,21 @@ msgstr "Comhadlann sprice in easnamh"
 msgid "Missing temporary file"
 msgstr "Comhad sealadach in easnamh"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Saváladh an comhad bogtha i {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: is ionann foinse agus ceann scríbe"
 
 msgid "Could not safely back up the existing file"
 msgstr "Níorbh fhéidir cúltaca sábháilte a dhéanamh den chomhad atá ann cheana"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "tá comhad dar teideal {name} ann cheana."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ní comhad ar an diosca é."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ní fillteán ar an diosca é."
 
@@ -597,7 +569,6 @@ msgstr "Athainmnigh Leabharmharc"
 msgid "A name is needed."
 msgstr "Tá gá le hainm."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} mír"
@@ -609,7 +580,6 @@ msgstr[4] "{count} míreanna"
 msgid "Applications"
 msgstr "Feidhmchláir"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} byte saor"
 
@@ -715,7 +685,6 @@ msgstr "Fillteán nua (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Fillteán Tuismitheora"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Sábháil {count} comhad sa fhillteán reatha"
@@ -854,7 +823,6 @@ msgstr "Dún Réamhamharc"
 msgid "Select a file to preview"
 msgstr "Roghnaigh comhad le réamhamharc"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} eilimint roghnaithe · {size} i gcomhaid"
@@ -870,7 +838,6 @@ msgstr "Ábhar"
 msgid "Reading…"
 msgstr "Ag léamh…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -889,6 +856,9 @@ msgstr "Méid anaithnid"
 
 msgid "Link Target"
 msgstr "Sprioc Naisc"
+
+msgid "Archive"
+msgstr "Cartlann"
 
 msgid "Copy Location"
 msgstr "Cóipeáil Suíomh"
@@ -930,22 +900,18 @@ msgstr "Á chuardach…"
 msgid "That search is too long to send."
 msgstr "Tá an chuardach sin rófhada le seoladh."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Innéacsú {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Innéacsú {what} — {done} as {total} déanta"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Ag taispeáint {shown} de {total} toradh"
 
 msgid "No matches"
 msgstr "Níl aon chomhtháthú"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} mír"
@@ -954,7 +920,6 @@ msgstr[2] "{count} míreanna"
 msgstr[3] "{count} míreanna"
 msgstr[4] "{count} míreanna"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Níl cuardach ar fáil: {reason}"
 
@@ -1023,7 +988,6 @@ msgstr "Luas aistrithe"
 msgid "Measuring speed…"
 msgstr "Luas tomhais…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} ó {from} go {to}"
 
@@ -1049,27 +1013,21 @@ msgstr "Curtha ar sos"
 msgid "Preparing…"
 msgstr "Ag ullmhú…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Ar sos · {percent}% ccríochnaithe"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% ccríochnaithe"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Ar sos · {written} scríofa"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} go dtí seo"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "thart ar {count} soicind"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} mír"
@@ -1078,7 +1036,6 @@ msgstr[2] "{count} míreanna"
 msgstr[3] "{count} míreanna"
 msgstr[4] "{count} míreanna"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "thart ar {count} uair an chloig"
@@ -1087,7 +1044,6 @@ msgstr[2] "thart ar {count} huaire an chloig"
 msgstr[3] "thart ar {count} n-uaire an chloig"
 msgstr[4] "thart ar {count} uair an chloig"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "thart ar {count} lá"
@@ -1109,7 +1065,6 @@ msgstr "Cuir ar Ceal Uile"
 msgid "In progress"
 msgstr "Ar siúl"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Oibríochtaí comhaid ({count}) · {status}"
 
@@ -1120,40 +1075,32 @@ msgstr "Atosaigh Gach Rud"
 msgid "Show transfer details"
 msgstr "Taispeáin sonraí aistrithe"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Cuireadh {rows} ar ais ón mbruscar"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "Cuireadh {rows} ar ais"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "Baineadh {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Seiceáil {folder} le haghaidh comhaid gan aischur."
 
 msgid "Undoing stopped"
 msgstr "Stopadh an díthógáil"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "tháinig in ionad {name}, agus imíodh a sheanábhar."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "tháinig in ionad {name}, agus níorbh fhéidir é a choinneáil."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Níorbh fhéidir {name} a athchóiriú ({error}). Saváladh an bunleagan ag "
 "{place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} as {shown} mír roghnaithe"
@@ -1191,11 +1138,9 @@ msgstr "Príomhroghchlár"
 msgid "Could not start loading this collection."
 msgstr "Níor éirigh leis an mbailiúchán seo a lódáil a thosú."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: ní féidir léitheoir a thosú."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: ní thiocfaidh na hathruithe anseo chun solais go dtí go n-"
@@ -1210,7 +1155,6 @@ msgstr "Níl aon comhaid le déanaí"
 msgid "Nothing starred yet"
 msgstr "Níl aon rud marcáilte fós"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} neamhfháilte"
 
@@ -1220,7 +1164,6 @@ msgstr "Téigh isteach sa Mhód Riarthóra"
 msgid "Restore this item from Trash before opening it."
 msgstr "Athchóirigh an mír seo ón Bhruscar sula n-osclaítear í."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Ní féidir {name} a oscailt: {error}"
 
@@ -1244,10 +1187,6 @@ msgstr "Amharc agus ordú"
 
 msgid "Search files"
 msgstr "Cuardaigh comhaid"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "Seoladh"
 
 msgid "Filter names in this folder"
 msgstr "Ainmneacha scagtha sa bhfillteán seo"
@@ -1294,7 +1233,6 @@ msgstr "Amharc"
 msgid "Sort By"
 msgstr "Sortáil de réir"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Ní féidir an nasc líonra a oscailt: {error}"
 
@@ -1324,11 +1262,9 @@ msgstr "Níor éirigh leis an nasc a chruthú."
 msgid "Restoring from Trash"
 msgstr "Á athchóiriú ón Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Leabhar marcáilte bainte de do {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Marcáilte mar leabhar do {name}"
 
@@ -1338,7 +1274,6 @@ msgstr "Athainmníodh an leabharmharc"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Níl an leabharmharc sin sa bhar cliathánach a thuilleadh"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Scrios {count} mír go buan?"
@@ -1353,7 +1288,6 @@ msgstr "Ní féidir na míreanna seo a aisghabháil ón Bhruscar."
 msgid "Delete Permanently"
 msgstr "Scrios go buan"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Níorbh fhéidir na comhaid a chóipeáil: {error}"
 
@@ -1420,7 +1354,6 @@ msgstr "Dúnadh nasc an riarthóra. Éalú agus triail arís a dhéanamh."
 msgid "Select a file or folder first."
 msgstr "Roghnaigh comhad nó fillteán ar dtús."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Scrios go buan {path} agus a ábhar uile?"
 

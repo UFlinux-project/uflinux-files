@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after a dandjî d' on nombe di segondes"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} n' est nén on nombe"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "tchoix nén cnoxhou {option}"
 
@@ -90,50 +88,41 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Une autre opération réseau est en cours. Réessayez bientôt."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} est deja monté. Déconnectez-le dabord."
 
 msgid "That share is not connected."
 msgstr "Ce partage n'est pas connecté."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} est déconnecté."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} est toujou monté parce qu'il est en utilisation."
 
 msgid "That share is no longer listed."
 msgstr "Ce partage n'est plus listé."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} etait deja connecté."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} est monté mais rien ne répond là, alors nettoyez-le dabord."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} a besoin d'un mot de passe qui n'a jamais été mémorisé."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} a besoin d'authentification du bureau. Reconnectez-vous depuis le "
 "Réseau."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} est encore connecté. Déconnecte-le dabord."
 
 msgid "The share is still mounted."
 msgstr "Le partage est encore monté."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} n'est plus listé."
 
@@ -143,11 +132,9 @@ msgstr ""
 "Impossible de lire le dossier serveur. Vérifie l'adresse, la connexion et "
 "les permissions."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} est monté mais ne répond pas."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} n'a pas été monté."
 
@@ -160,7 +147,6 @@ msgstr "Un mot de passe est obligatoire."
 msgid "Unsupported authentication method."
 msgstr "Méthode d'authentification non supportée."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} est connecté."
 
@@ -210,7 +196,6 @@ msgstr "Nén conekté"
 msgid "Read-only"
 msgstr "Lektiounseul"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} naire so {total}"
 
@@ -259,7 +244,6 @@ msgstr "Rimplacî pa:"
 msgid "The one already there:"
 msgstr "Ci k' est ddå la:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Aplicî ås {count} conflits ki restèt"
 
@@ -285,23 +269,32 @@ msgstr ""
 "Remplacer le fichier dans le dossier uniquement si celui que vous copiez est "
 "plus récent."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "On ridant di {items}"
 
 msgid "A folder"
 msgstr "On ridant"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, candjî {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "On {kind} lomé “{name}” est ddja dins {place}."
 
 msgid "Server type"
 msgstr "Type de serveur"
+
+msgid "Address"
+msgstr "Adress"
+
+msgid "Share"
+msgstr "Pårtaedje"
+
+msgid "documents"
+msgstr "documints"
+
+msgid "User name"
+msgstr "No d' uzer"
 
 msgid "Password"
 msgstr "Mot di passe"
@@ -329,7 +322,12 @@ msgstr "A cnoxhî…"
 msgid "The connection worker stopped. Try again."
 msgstr "L'ouvrier de connexion s'est arrêté. Réessayez."
 
-#, rust-format
+msgid "Path"
+msgstr "Chemin"
+
+msgid "path, optional"
+msgstr "chemin, nén oblidjî"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: on n' pout nén comincî on montaedje"
 
@@ -366,7 +364,6 @@ msgstr "Creyåcion anulêye."
 msgid "The selected items must share a folder"
 msgstr "Les éléments tchoezis divèt esse e minme dossier"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "I fåt {tool} po fé ciste årtchive la."
 
@@ -386,7 +383,6 @@ msgstr "Ejecter"
 msgid "Properties"
 msgstr "Prôpietés"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Volume"
 
@@ -432,26 +428,21 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Ce disque ne peut pas être éjecté. Démontez ses volumes séparément."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: po-z etrifler, i fåt on fitchî d' årtchive."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: pont di ridant po-z etrifler."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "L' etriflaedje di {label} a sté aresté."
 
 msgid "Moving to trash"
 msgstr "Bodje e l' poubelle"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: pont d' çou k' i fåt scrire."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: on n' pout nén comincî on ouvrî po l' scrire."
 
@@ -461,72 +452,57 @@ msgstr "Ouvrir avec"
 msgid "No application is registered for this file."
 msgstr "Aucune application n'est enregistrée pour ce fichier."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Drovi avou {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Nén possibe di drovi avou {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Ridant sins no"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: po cloller, i fåt on ridant so l' deke."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ni est nén on fitchî so l' deke."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: on n' pout nén copî on ridant e lu-minme."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: est ddja dins ç' ridant ci."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: on n' pout nén bodjî on ridant e lu-minme."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: ni pout siervi d' no."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: est ddja a djour."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: n' a nén stî clolé."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Clolaedje di {items} e {place} abolé."
 
 msgid "Operation cancelled"
 msgstr "Operåcion anulêye"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Nén possibe di bodjî e Trash; l' elemint a dmoré e s' plaece: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "On n' pout enonder on ouvrî po ciste operåcion ci."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} aresté"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} bodjî e Trash"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} dismetou"
 
@@ -545,26 +521,21 @@ msgstr "Dossier di destinatión manquant"
 msgid "Missing temporary file"
 msgstr "Fitchî passadjhî manquant"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Li fitchî bodjî a stî waidî dins {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: l' origine ey l' destinåcion sont pareys"
 
 msgid "Could not safely back up the existing file"
 msgstr "N a yeu moyén di mete a waerante li fitchî ecistant"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "on fitchî lomé {name} existe ddja."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ni est nén on fitchî so l' deke."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ni est nén on ridant so l' deke."
 
@@ -589,7 +560,6 @@ msgstr "Rinomer l' marque-pae"
 msgid "A name is needed."
 msgstr "Un non est nécésaire."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} éléments"
@@ -598,7 +568,6 @@ msgstr[1] "{count} éléments"
 msgid "Applications"
 msgstr "Programes"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bets naire"
 
@@ -703,7 +672,6 @@ msgstr "Novea dossi (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Dossier parent"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Waidî {count} fitchî e ridant curent"
@@ -837,7 +805,6 @@ msgstr "Clôre li prévoeyaedje"
 msgid "Select a file to preview"
 msgstr "Tchoezixhoz on fitchî po l’ prévey"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} cayet tchoezi · {size} di fitchîs"
@@ -849,7 +816,6 @@ msgstr "Contenu"
 msgid "Reading…"
 msgstr "Lecture…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -868,6 +834,9 @@ msgstr "Grandeu nén cnoxhowe"
 
 msgid "Link Target"
 msgstr "Cible du lien"
+
+msgid "Archive"
+msgstr "Årchive"
 
 msgid "Copy Location"
 msgstr "Copier l'emplacement"
@@ -908,28 +877,23 @@ msgstr "Recherche en cours…"
 msgid "That search is too long to send."
 msgstr "Cette recherche est trop longue pour être envoyée."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Fijhaedje di l' indece di {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Fijhaedje di l' indece di {what} — {done} so {total} fwaits"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Mostrés {shown} di {total} corespondaedjes"
 
 msgid "No matches"
 msgstr "Aucun résultat"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} éléments"
 msgstr[1] "{count} éléments"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Li cwerwa n' est nén disponibe: {reason}"
 
@@ -996,7 +960,6 @@ msgstr "Vitesse de transfert"
 msgid "Measuring speed…"
 msgstr "Mesure de la vitesse…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} di {from} a {to}"
 
@@ -1022,39 +985,31 @@ msgstr "Djoké"
 msgid "Preparing…"
 msgstr "Préparation en cours…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "En pause · {percent}% ccompléter"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% ccompléter"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "En pause · {written} écrit"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} pour l'instant"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "a pô près {count} segondes"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} éléments"
 msgstr[1] "{count} éléments"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "a pô près {count} eure"
 msgstr[1] "a pô près {count} eures"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "a pô près {count} djoû"
@@ -1072,7 +1027,6 @@ msgstr "Annuler tout"
 msgid "In progress"
 msgstr "En alaedje"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Operåcions so les fitchîs ({count}) · {status}"
 
@@ -1082,40 +1036,32 @@ msgstr "Rprinde tot"
 msgid "Show transfer details"
 msgstr "Affiche les détails du transfert"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Rametou {rows} foû do Trash"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "Rametou {rows}"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "Oisté {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Loukîz e {folder} po les fitchîs nén rivnou."
 
 msgid "Undoing stopped"
 msgstr "Annulation arrêtée"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "rplacyî {name}, k' l' ancyin contnou a stî pierdou."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "rplacyî {name}, et on n' a nén poleu l' waidî."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Nén possibe di rimete {name} e plaece ({error}). Li fitchî d' origine a stî "
 "waidî a {place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} di {shown} elemint tchoezi"
@@ -1149,11 +1095,9 @@ msgstr "Menu principal"
 msgid "Could not start loading this collection."
 msgstr "Échec du lancement du chargement de cette collection."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: on n' pout nén comincî on lijheu."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: les candjmints ci n' aparexhront nén disk' a tant ki ç' dossier ci "
@@ -1168,7 +1112,6 @@ msgstr "Aucun fichier récent"
 msgid "Nothing starred yet"
 msgstr "Rien n'a encore été marqué d'une étoile"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} indisponibles"
 
@@ -1178,7 +1121,6 @@ msgstr "Entrer dans le mode Administrateur"
 msgid "Restore this item from Trash before opening it."
 msgstr "Restaurer cet élément du Panier avant de l'ouvrir."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Nén possibe di drovi {name}: {error}"
 
@@ -1202,9 +1144,6 @@ msgstr "Afficher et trier"
 
 msgid "Search files"
 msgstr "Rechercher des fichiers"
-
-msgid "Address"
-msgstr "Adress"
 
 msgid "Filter names in this folder"
 msgstr "Filtrer les noms dans ce dossier"
@@ -1250,7 +1189,6 @@ msgstr "Afficher"
 msgid "Sort By"
 msgstr "Trier par"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Nén possibe di drovi l' raloyaedje do rweyå: {error}"
 
@@ -1279,11 +1217,9 @@ msgstr "N'aa pu créer de lien."
 msgid "Restoring from Trash"
 msgstr "Ristauraedje foû del poubelle"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "L'élément favori a été retiré pour {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Favorisé {name}"
 
@@ -1293,7 +1229,6 @@ msgstr "Markieu rinomé"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "C' elemint favori n' est pus el barre latérale"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Supprimer définitivement {count} éléments ?"
@@ -1305,7 +1240,6 @@ msgstr "Ces éléments ne peuvent pas être récupérés du Corbeil."
 msgid "Delete Permanently"
 msgstr "Supprimer définitivement"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Nén possibe di copî les fitchîs: {error}"
 
@@ -1372,7 +1306,6 @@ msgstr "La connexion de l'administrateur a été fermée. Quitte et réessaie."
 msgid "Select a file or folder first."
 msgstr "Sélectionne d'abord un fichier ou un dossier."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Supprimer définitivement {path} et tout son contenu ?"
 

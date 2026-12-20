@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after saniye sayısı bekliyor"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} bir sayı değil"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "bilinmeyen seçenek {option}"
 
@@ -88,52 +86,43 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Başka bir ağ işlemi devam ediyor. Birazdan tekrar dene."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} zaten bağlanmış durumda. Önce onu bağlantısından ayır."
 
 msgid "That share is not connected."
 msgstr "O paylaşım bağlı değil."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} bağlantısı kesildi."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} kullanılıyor olduğu için hâlâ bağlanmış durumda."
 
 msgid "That share is no longer listed."
 msgstr "O paylaşım artık listelenmiyor."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} zaten bağlanmıştı."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} bağlanmış durumda ancak orada hiçbir şey yanıt vermiyor, bu yüzden "
 "önce temizle onu."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share}'ın asla hatırlanmamış bir şifresi gerekiyor."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} masaüstü kimlik doğrulamasına ihtiyaç duyuyor. Ağ üzerinden yeniden "
 "bağlan."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} hâlâ bağlı. Önce onu kopar."
 
 msgid "The share is still mounted."
 msgstr "Paylaşım hâlâ takılı."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} artık listelenmiyor."
 
@@ -143,11 +132,9 @@ msgstr ""
 "Sunucu klasörünü okuyamıyoruz. Adresi, giriş bilgisini ve izinleri kontrol "
 "et."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} takılı ama yanıt vermiyor."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} takılmadı."
 
@@ -160,7 +147,6 @@ msgstr "Bir şifre gerekiyor."
 msgid "Unsupported authentication method."
 msgstr "Desteklenmeyen kimlik doğrulama yöntemi."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} bağlı."
 
@@ -211,7 +197,6 @@ msgstr "Bağlı değil"
 msgid "Read-only"
 msgstr "Salt Okunur"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total} içinde {free} boş"
 
@@ -261,7 +246,6 @@ msgstr "Şununla değiştir:"
 msgid "The one already there:"
 msgstr "Zaten orada olan:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Kalan {count} çakışmaya uygula"
 
@@ -285,7 +269,6 @@ msgid ""
 msgstr ""
 "Kopyaladığınız dosya daha yeni ise sadece klasördeki dosyayı değiştirin."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "{items} içeren bir klasör"
 
@@ -293,16 +276,27 @@ msgstr "{items} içeren bir klasör"
 msgid "A folder"
 msgstr "Bir klasör"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, {when} değiştirildi"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{place} içinde “{name}” adında bir {kind} zaten var."
 
 msgid "Server type"
 msgstr "Sunucu türü"
+
+msgid "Address"
+msgstr "Adres"
+
+msgid "Share"
+msgstr "Paylaşım"
+
+msgid "documents"
+msgstr "belgeler"
+
+# Matched against installed GNOME translation catalogs.
+msgid "User name"
+msgstr "Kullanıcı adı"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -331,7 +325,12 @@ msgstr "Bağlanıyor…"
 msgid "The connection worker stopped. Try again."
 msgstr "Bağlantı işlemcisi durdu. Tekrar deneyin."
 
-#, rust-format
+msgid "Path"
+msgstr "Yol"
+
+msgid "path, optional"
+msgstr "yol, isteğe bağlı"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: bağlama başlatılamıyor"
 
@@ -370,7 +369,6 @@ msgstr "Oluşturma iptal edildi."
 msgid "The selected items must share a folder"
 msgstr "Seçilen öğeler aynı klasörde olmalı"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Bu arşivi oluşturmak için {tool} gerekiyor."
 
@@ -390,7 +388,6 @@ msgstr "Çıkart"
 msgid "Properties"
 msgstr "Özellikler"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Hacim"
 
@@ -434,26 +431,21 @@ msgstr "Bu sürücü diğer sürücülerle güç paylaşır. Volumlarını ayrı
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Bu sürücü dışarı atılamaz. Volumlarını ayrı ayrı çıkar."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: çıkarmak için bir arşiv dosyası gerekiyor."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: çıkarılacak klasör yok."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} arşivinden çıkarma durduruldu."
 
 msgid "Moving to trash"
 msgstr "Çöpe taşınıyor"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: yazılacak bir şey yok."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: yazma işi başlatılamıyor."
 
@@ -464,72 +456,57 @@ msgstr "Birlikte Aç"
 msgid "No application is registered for this file."
 msgstr "Bu dosya için kayıtlı hiçbir uygulama yok."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "{name} ile aç"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "{name} ile açılamıyor: {error}"
 
 msgid "Untitled folder"
 msgstr "Adsız klasör"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: yapıştırmak için diskte bir klasör gerekiyor."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: diskte bir dosya değil."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: bir klasör kendi içine kopyalanamaz."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: zaten bu klasörde."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: bir klasör kendi içine taşınamaz."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: ad olarak kullanılamaz."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: zaten güncel."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: yapıştırılmadı."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "{items} öğelerinin {place} içine yapıştırılması iptal edildi."
 
 msgid "Operation cancelled"
 msgstr "İşlem iptal edildi"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Trash konumuna taşınamadı; öge yerinde bırakıldı: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Bu işlem için süreç başlatılamıyor."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} durduruldu"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} Trash konumuna taşındı"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} silindi"
 
@@ -548,26 +525,21 @@ msgstr "Hedef klasör eksik"
 msgid "Missing temporary file"
 msgstr "Geçici dosya eksik"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Taşınan dosya {place} içine kaydedildi"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: kaynak ve hedef aynı"
 
 msgid "Could not safely back up the existing file"
 msgstr "Mevcut dosya güvenle yedeklenemedi"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "{name} adında bir dosya zaten var."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: diskte bir dosya değil."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: diskte bir klasör değil."
 
@@ -594,7 +566,6 @@ msgstr "Yer İmini Yeniden Adlandır"
 msgid "A name is needed."
 msgstr "Bir ad gerekiyor."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "(sayı 1) {count} öğe"
@@ -603,7 +574,6 @@ msgstr[1] "(sayılar 0, 2, 3, 4, 5, 6, 7, 8) {count} öğe"
 msgid "Applications"
 msgstr "Uygulamalar"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bayt boş"
 
@@ -712,7 +682,6 @@ msgstr "Yeni Klasör (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Üst Klasör"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Geçerli klasörde {count} dosyayı kaydet"
@@ -850,7 +819,6 @@ msgstr "Önizlemeyi Kapat"
 msgid "Select a file to preview"
 msgstr "Önizlemek için bir dosya seçin"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} öğe seçildi · dosyalarda {size}"
@@ -863,7 +831,6 @@ msgstr "İçerik"
 msgid "Reading…"
 msgstr "Okuma…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -882,6 +849,9 @@ msgstr "Boyut bilinmiyor"
 
 msgid "Link Target"
 msgstr "Bağlantı hedefi"
+
+msgid "Archive"
+msgstr "Arşiv"
 
 msgid "Copy Location"
 msgstr "Konumu Kopyala"
@@ -924,28 +894,23 @@ msgstr "Aranıyor…"
 msgid "That search is too long to send."
 msgstr "Bu arama göndermek için çok uzun."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} indeksleniyor — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} indeksleniyor — {done} / {total} tamamlandı"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "{total} eşleşmeden {shown} gösteriliyor"
 
 msgid "No matches"
 msgstr "Eşleşme yok"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "(sayı 1) {count} öğe"
 msgstr[1] "(sayılar 0, 2, 3, 4, 5, 6, 7, 8) {count} öğe"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Arama kullanılamıyor: {reason}"
 
@@ -1013,7 +978,6 @@ msgstr "Aktarım hızı"
 msgid "Measuring speed…"
 msgstr "Ölçüm hızı…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{from} konumundan {to} konumuna {detail} {verb}"
 
@@ -1039,39 +1003,31 @@ msgstr "Duraklatıldı"
 msgid "Preparing…"
 msgstr "Hazırlanıyor…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Duraklatıldı · {percent}% ctamamla"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% ctamamla"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Duraklatıldı · {written} yazıldı"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "Şimdiye kadar {written}"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "yaklaşık {count} saniye"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "(sayı 1) {count} öğe"
 msgstr[1] "(sayılar 0, 2, 3, 4, 5, 6, 7, 8) {count} öğe"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "yaklaşık {count} saat"
 msgstr[1] "yaklaşık {count} saat"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "yaklaşık {count} gün"
@@ -1090,7 +1046,6 @@ msgstr "Tümünü İptal Et"
 msgid "In progress"
 msgstr "Sürüyor"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Dosya işlemleri ({count}) · {status}"
 
@@ -1101,38 +1056,30 @@ msgstr "Tümünü sürdür"
 msgid "Show transfer details"
 msgstr "Transfer detaylarını Göster"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} Trash konumundan geri taşındı"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} geri taşındı"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} kaldırıldı"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Geri yüklenmemiş dosyalar için {folder} klasörüne bakın."
 
 msgid "Undoing stopped"
 msgstr "Durdurulanları Geri Al"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} değiştirildi, eski içeriği yitirildi."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} değiştirildi ve eski hâli korunamadı."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "{name} geri yüklenemedi ({error}). Aslı {place} konumuna kaydedildi"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} / {shown} öğe seçili"
@@ -1167,11 +1114,9 @@ msgstr "Ana Menü"
 msgid "Could not start loading this collection."
 msgstr "Bu koleksiyonu yüklemeye başlanamadı."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: okuyucu başlatılamıyor."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: buradaki değişiklikler, bu klasör yeniden yüklenene kadar görünmez."
@@ -1185,7 +1130,6 @@ msgstr "Yakın zamanda oluşturulmuş dosya yok"
 msgid "Nothing starred yet"
 msgstr "Henüz yıldızlandırılmış hiçbir şey yok"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} kullanılamıyor"
 
@@ -1195,7 +1139,6 @@ msgstr "Yönetici Moduna Gir"
 msgid "Restore this item from Trash before opening it."
 msgstr "Açmadan önce bu öğeyi Çöp'ten geri getirin."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} açılamıyor: {error}"
 
@@ -1221,9 +1164,6 @@ msgstr "Görüntüle ve sırala"
 
 msgid "Search files"
 msgstr "Dosyaları ara"
-
-msgid "Address"
-msgstr "Adres"
 
 msgid "Filter names in this folder"
 msgstr "Bu klasördeki isimleri filtrele"
@@ -1273,7 +1213,6 @@ msgstr "Görünüm"
 msgid "Sort By"
 msgstr "Sırala"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Ağ bağlantısı kurulamıyor: {error}"
 
@@ -1301,11 +1240,9 @@ msgstr "Bağlantı oluşturulamadı."
 msgid "Restoring from Trash"
 msgstr "Çöpten geri getiriliyor"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "{name} için kitapçık kaldırıldı"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Kitapçıklandı {name}"
 
@@ -1315,7 +1252,6 @@ msgstr "Yer imi yeniden adlandırıldı"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "O kitapçık artık kenar çubuğunda değil"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "(sayı 1) {count} öğeyi kalıcı olarak sil?"
@@ -1327,7 +1263,6 @@ msgstr "Bu öğeler Çöp'ten geri getirilemez."
 msgid "Delete Permanently"
 msgstr "Kalıcı olarak sil"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Dosyalar kopyalanamadı: {error}"
 
@@ -1394,7 +1329,6 @@ msgstr "Yönetici bağlantısı kapatıldı. Çık ve tekrar dene."
 msgid "Select a file or folder first."
 msgstr "Önce bir dosya veya klasör seç."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} ve tüm içeriğini kalıcı olarak sil?"
 

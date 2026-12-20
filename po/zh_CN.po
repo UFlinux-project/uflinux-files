@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after 需要秒数"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after：{value} 不是数字"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "未知选项 {option}"
 
@@ -80,48 +78,39 @@ msgstr "桌面身份验证代理不可用。请检查 UFlinux 桌面是否正在
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "另一个网络操作正在进行中。请稍后再试。"
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} 已挂载。请先断开连接。"
 
 msgid "That share is not connected."
 msgstr "该共享未连接。"
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} 已断开连接。"
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} 仍已挂载，因为它正在使用中。"
 
 msgid "That share is no longer listed."
 msgstr "该共享不再列于列表中。"
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} 已连接。"
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} 已挂载但无响应，请先清理。"
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} 需要一个从未记住的密码。"
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} 需要桌面身份验证。请从“网络”重新连接。"
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} 仍已连接。请先断开连接。"
 
 msgid "The share is still mounted."
 msgstr "该共享仍已挂载。"
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} 不再列于列表中。"
 
@@ -129,11 +118,9 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "无法读取服务器文件夹。请检查地址、登录信息和权限。"
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} 已挂载但无响应。"
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} 未挂载。"
 
@@ -146,7 +133,6 @@ msgstr "需要密码。"
 msgid "Unsupported authentication method."
 msgstr "不支持的身份验证方法。"
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} 已连接。"
 
@@ -197,7 +183,6 @@ msgstr "未连接"
 msgid "Read-only"
 msgstr "只读"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{total} 中可用 {free}"
 
@@ -247,7 +232,6 @@ msgstr "替换为:"
 msgid "The one already there:"
 msgstr "已有的那个:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "应用于剩余 {count} 个冲突"
 
@@ -271,7 +255,6 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "仅当正在复制的文件较新时，才替换文件夹中的文件。"
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "包含 {items} 的文件夹"
 
@@ -279,16 +262,27 @@ msgstr "包含 {items} 的文件夹"
 msgid "A folder"
 msgstr "一个文件夹"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}，修改于 {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{place} 中已有一个名为“{name}”的{kind}。"
 
 msgid "Server type"
 msgstr "服务器类型"
+
+msgid "Address"
+msgstr "地址"
+
+msgid "Share"
+msgstr "共享"
+
+msgid "documents"
+msgstr "文档"
+
+# Matched against installed GNOME translation catalogs.
+msgid "User name"
+msgstr "用户名"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -317,7 +311,12 @@ msgstr "正在连接…"
 msgid "The connection worker stopped. Try again."
 msgstr "连接进程已停止。请重试。"
 
-#, rust-format
+msgid "Path"
+msgstr "路径"
+
+msgid "path, optional"
+msgstr "路径，可选"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}：无法启动挂载"
 
@@ -356,7 +355,6 @@ msgstr "已取消创建."
 msgid "The selected items must share a folder"
 msgstr "所选项目必须位于同一个文件夹"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "创建此压缩包需要 {tool}。"
 
@@ -376,7 +374,6 @@ msgstr "弹出"
 msgid "Properties"
 msgstr "属性"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} 体积"
 
@@ -420,26 +417,21 @@ msgstr "此驱动器与其他驱动器共享电源。请单独卸载其卷。"
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "无法弹出此驱动器。请单独卸载其卷。"
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}：解压需要一个压缩包文件。"
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}：没有可解压到的文件夹。"
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "{label} 的解压已停止。"
 
 msgid "Moving to trash"
 msgstr "正在移至回收站"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}：没有可写出的内容。"
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}：无法启动写出的后台任务。"
 
@@ -450,72 +442,57 @@ msgstr "打开方式"
 msgid "No application is registered for this file."
 msgstr "没有为此文件注册任何应用程序。"
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "使用 {name} 打开"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "无法使用 {name} 打开：{error}"
 
 msgid "Untitled folder"
 msgstr "未命名文件夹"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}：粘贴需要磁盘上的一个文件夹。"
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}：不是磁盘上的文件。"
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}：不能将文件夹复制到自身内部。"
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}：已在此文件夹中。"
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}：不能将文件夹移动到自身内部。"
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}：不能用作名称。"
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}：已是最新。"
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}：未粘贴。"
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "已取消将 {items} 粘贴到 {place}。"
 
 msgid "Operation cancelled"
 msgstr "操作已取消"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "无法移动到 Trash；该项目已保留在原位置：{error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "无法为此操作启动工作进程。"
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb}已停止"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} 已移动到 Trash"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} 已删除"
 
@@ -534,26 +511,21 @@ msgstr "缺少目标文件夹"
 msgid "Missing temporary file"
 msgstr "缺少临时文件"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}。已移动的文件保存在 {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}：源和目标相同"
 
 msgid "Could not safely back up the existing file"
 msgstr "无法安全备份现有文件"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "名为 {name} 的文件已存在。"
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}：不是磁盘上的文件。"
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}：不是磁盘上的文件夹。"
 
@@ -580,7 +552,6 @@ msgstr "重命名书签"
 msgid "A name is needed."
 msgstr "需要一个名称。"
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} 个项目"
@@ -588,7 +559,6 @@ msgstr[0] "{count} 个项目"
 msgid "Applications"
 msgstr "应用程序"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "可用 {free} 字节"
 
@@ -697,7 +667,6 @@ msgstr "新建文件夹 (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "上级文件夹"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "在当前文件夹中保存 {count} 个文件"
@@ -833,7 +802,6 @@ msgstr "关闭预览"
 msgid "Select a file to preview"
 msgstr "选择要预览的文件"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "已选择 {count} 项 · 文件共 {size}"
@@ -845,7 +813,6 @@ msgstr "内容"
 msgid "Reading…"
 msgstr "正在读取…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -864,6 +831,9 @@ msgstr "大小未知"
 
 msgid "Link Target"
 msgstr "链接目标"
+
+msgid "Archive"
+msgstr "归档"
 
 msgid "Copy Location"
 msgstr "复制位置"
@@ -906,27 +876,22 @@ msgstr "正在搜索…"
 msgid "That search is too long to send."
 msgstr "该搜索内容过长，无法发送。"
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "正在索引 {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "正在索引 {what} — 已完成 {done}/{total}"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "显示 {total} 个匹配项中的 {shown} 个"
 
 msgid "No matches"
 msgstr "无匹配项"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} 个项目"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "搜索不可用：{reason}"
 
@@ -992,7 +957,6 @@ msgstr "传输速度"
 msgid "Measuring speed…"
 msgstr "正在测量速度…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "从 {from} {verb} {detail} 到 {to}"
 
@@ -1019,37 +983,29 @@ msgstr "已暂停"
 msgid "Preparing…"
 msgstr "正在准备…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "已暂停 · {percent}% c完成"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% c完成"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "已暂停 · 已写入 {written}"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "目前 {written}"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "约 {count} 秒"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} 个项目"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "约 {count} 小时"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "约 {count} 天"
@@ -1067,7 +1023,6 @@ msgstr "全部取消"
 msgid "In progress"
 msgstr "进行中"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "文件操作 ({count}) · {status}"
 
@@ -1078,38 +1033,30 @@ msgstr "全部继续"
 msgid "Show transfer details"
 msgstr "显示传输详情"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "已从 Trash 移回 {rows}"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "已移回 {rows}"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "已移除 {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " 请检查 {folder} 中未还原的文件。"
 
 msgid "Undoing stopped"
 msgstr "撤销已停止"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "已替换 {name}，其旧内容已丢失。"
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "已替换 {name}，且无法保留原文件。"
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "无法还原 {name}（{error}）。原件已保存在 {place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "已选中 {count} 项，共 {shown} 项"
@@ -1143,11 +1090,9 @@ msgstr "主菜单"
 msgid "Could not start loading this collection."
 msgstr "无法开始加载此集合。"
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}：无法启动读取器。"
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}：重新加载此文件夹之前，此处的更改不会显示。"
 
@@ -1160,7 +1105,6 @@ msgstr "没有最近使用的文件"
 msgid "Nothing starred yet"
 msgstr "尚未添加任何星标"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} 不可用"
 
@@ -1170,7 +1114,6 @@ msgstr "进入管理员模式"
 msgid "Restore this item from Trash before opening it."
 msgstr "打开此项目前，请先从回收站中恢复它。"
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "无法打开 {name}：{error}"
 
@@ -1195,9 +1138,6 @@ msgstr "查看和排序"
 
 msgid "Search files"
 msgstr "搜索文件"
-
-msgid "Address"
-msgstr "地址"
 
 msgid "Filter names in this folder"
 msgstr "筛选此文件夹中的名称"
@@ -1247,7 +1187,6 @@ msgstr "视图"
 msgid "Sort By"
 msgstr "排序方式"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "无法建立网络连接：{error}"
 
@@ -1275,11 +1214,9 @@ msgstr "无法创建链接。"
 msgid "Restoring from Trash"
 msgstr "正在从回收站还原"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "已移除 {name} 的书签"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "已为 {name} 添加书签"
 
@@ -1289,7 +1226,6 @@ msgstr "书签已重命名"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "该书签已不在侧边栏中"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "永久删除 {count} 个项目？"
@@ -1300,7 +1236,6 @@ msgstr "这些项目无法从回收站恢复。"
 msgid "Delete Permanently"
 msgstr "永久删除"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "无法复制文件：{error}"
 
@@ -1367,7 +1302,6 @@ msgstr "管理员连接已关闭。退出后重试。"
 msgid "Select a file or folder first."
 msgstr "先选择一个文件或文件夹。"
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "永久删除 {path} 及其所有内容？"
 

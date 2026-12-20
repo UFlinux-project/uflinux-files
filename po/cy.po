@@ -16,11 +16,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "Mae --idle-after eisiau nifer o eiliadau"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: nid yw {value} yn rhif"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "dewodiad anhysbys {option}"
 
@@ -90,18 +88,15 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "Mae gweithrediad rhwydwaith arall yn mynd rhagddo. Ailcheisiwch yn fuan."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "Mae {share} eisoes wedi'i fowntio. Datgysylltwch ef yn gyntaf."
 
 msgid "That share is not connected."
 msgstr "Nid yw'r rhannu hwnnw wedi'i gysylltu."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "Mae {share} wedi'i ddatgysylltu."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr ""
 "Mae {share} yn dal wedi'i fowntio oherwydd ei fod yn cael ei ddefnyddio."
@@ -109,32 +104,26 @@ msgstr ""
 msgid "That share is no longer listed."
 msgstr "Nid yw'r rhannu hwnnw'n cael ei restru mwyach."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "Roedd {share} eisoes wedi'i gysylltu."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "Mae {share} wedi'i fowntio ond nid oes dim yn ateb yno, felly glanhewch ef "
 "yn gyntaf."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "Mae {share} angen cyfrinair na chofiwyd erioed amdano."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "Mae {share} angen dilysu'r desg. Ailgysylltwch o'r Rhwydwaith."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} mae'n dal wedi'i gysylltu. Datgysylltwch ef yn gyntaf."
 
 msgid "The share is still mounted."
 msgstr "Mae'r rhannu'n dal wedi'i fowntio."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} nid yw bellach ar y rhestr."
 
@@ -144,11 +133,9 @@ msgstr ""
 "Ni ellir darllen ffolder y gweinydd. Gwiriwch yr cyfeiriad, y mewngofnodi "
 "a'r caniatâdau."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} mae wedi'i fowntio ond nid yw'n ymateb."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} ni chafodd ei fowntio."
 
@@ -161,7 +148,6 @@ msgstr "Mae angen cyfrinair."
 msgid "Unsupported authentication method."
 msgstr "Dull dilysu heb ei gefnogi."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} mae wedi'i gysylltu."
 
@@ -210,7 +196,6 @@ msgstr "Heb gysylltu"
 msgid "Read-only"
 msgstr "Darllen yn unig"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} rhydd o {total}"
 
@@ -260,7 +245,6 @@ msgstr "Amnewid â:"
 msgid "The one already there:"
 msgstr "Yr un sydd yno yn barod:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Cymhwyso i'r {count} gwrthdrawiad sy'n weddill"
 
@@ -286,23 +270,33 @@ msgstr ""
 "Disodli'r ffeil yn y ffolder dim ond os yw'r un rydych chi'n ei gopïo yn "
 "newyddach."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Ffolder o {items}"
 
 msgid "A folder"
 msgstr "Ffolder"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, wedi'i addasu {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Mae {kind} o'r enw “{name}” yn {place} yn barod."
 
 msgid "Server type"
 msgstr "Math o weinydd"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "Cyfeiriad"
+
+msgid "Share"
+msgstr "Rhaniad"
+
+msgid "documents"
+msgstr "dogfennau"
+
+msgid "User name"
+msgstr "Enw defnyddiwr"
 
 msgid "Password"
 msgstr "Cyfrinair"
@@ -329,7 +323,12 @@ msgstr "Yn cysylltu…"
 msgid "The connection worker stopped. Try again."
 msgstr "Stopiodd y gweithiwr cysylltu. Rhowch gynnig arall."
 
-#, rust-format
+msgid "Path"
+msgstr "Llwybr"
+
+msgid "path, optional"
+msgstr "llwybr, dewisol"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: methu dechrau glynu"
 
@@ -366,7 +365,6 @@ msgstr "Creadigaeth wedi'i diddymu."
 msgid "The selected items must share a folder"
 msgstr "Rhaid i’r eitemau a ddewiswyd fod yn yr un ffolder"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Angen {tool} i greu'r archif hon."
 
@@ -386,7 +384,6 @@ msgstr "Allfwrw"
 msgid "Properties"
 msgstr "Priodweddau"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Cyfaint"
 
@@ -432,26 +429,21 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Ni ellir echdynnu'r gyriant hwn. Datgymhwyso ei gyfaintiau ar wahân."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: mae ecsdynnu angen ffeil archif."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: dim ffolder i ecsdynnu iddo."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Atalwyd ecsdynnu {label}."
 
 msgid "Moving to trash"
 msgstr "Symud i'r Sbwriel"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: dim i'w ysgrifennu."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: methu cychwyn gweithiwr i'w ysgrifennu."
 
@@ -462,72 +454,57 @@ msgstr "Agor Gyda"
 msgid "No application is registered for this file."
 msgstr "Nid oes unrhyw gymhwysiad wedi'i gofrestru ar gyfer y ffeil hon."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Agor gyda {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Methu agor gyda {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Ffolder dienw"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: mae gludo angen ffolder ar y ddisg."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: nid yw'n ffeil ar y ddisg."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: methu copïo ffolder i'w hun."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: yn y ffolder hwn yn barod."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: methu symud ffolder i'w hun."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: dim modd ei ddefnyddio fel enw."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: yn gyfredol yn barod."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: heb ei ludo."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Canslwyd gludo {items} i {place}."
 
 msgid "Operation cancelled"
 msgstr "Gweithrediad wedi'i ddiddymu"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Methu symud i Trash; gadawyd yr eitem yn ei lle: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Methu cychwyn proses ar gyfer y gweithrediad hwn."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} wedi'i atal"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} wedi'u symud i'r bin"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} wedi'u dileu"
 
@@ -546,26 +523,21 @@ msgstr "Ffolder cyrchfan ar goll"
 msgid "Missing temporary file"
 msgstr "Ffeil dros dro ar goll"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Cadwyd y ffeil a symudwyd yn {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: mae'r ffynhonnell a'r cyrchfan yr un peth"
 
 msgid "Could not safely back up the existing file"
 msgstr "Methu gwneud copi wrth gefn diogel o'r ffeil bresennol"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "mae ffeil o'r enw {name} yn bodoli yn barod."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: nid yw'n ffeil ar y ddisg."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: nid yw'n ffolder ar y ddisg."
 
@@ -590,7 +562,6 @@ msgstr "Ailenwi Nodmarc"
 msgid "A name is needed."
 msgstr "Mae angen enw."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} eitemau"
@@ -603,7 +574,6 @@ msgstr[5] "{count} eitemau"
 msgid "Applications"
 msgstr "Cymwysiadau"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} beit rhydd"
 
@@ -708,7 +678,6 @@ msgstr "Ffolder newydd (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Ffolder Rhiant"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Cadw {count} ffeil yn y ffolder cyfredol"
@@ -848,7 +817,6 @@ msgstr "Cau Rhagolwg"
 msgid "Select a file to preview"
 msgstr "Dewiswch ffeil i'w rhagolwg"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} eitem wedi'u dewis · {size} mewn ffeiliau"
@@ -864,7 +832,6 @@ msgstr "Cynnwys"
 msgid "Reading…"
 msgstr "Yn darllen…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -883,6 +850,9 @@ msgstr "Maint anhysbys"
 
 msgid "Link Target"
 msgstr "Darged Dolen"
+
+msgid "Archive"
+msgstr "Archif"
 
 msgid "Copy Location"
 msgstr "Copïo Lleoliad"
@@ -923,22 +893,18 @@ msgstr "Yn chwilio…"
 msgid "That search is too long to send."
 msgstr "Mae'r chwiliad hwnnw'n rhy hir i'w anfon."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Yn mynegeio {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Yn mynegeio {what} — {done} o {total} wedi gorffen"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Yn dangos {shown} o {total} o gyfateoliadau"
 
 msgid "No matches"
 msgstr "Dim cyfatebiadau"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} eitemau"
@@ -948,7 +914,6 @@ msgstr[3] "{count} eitemau"
 msgstr[4] "{count} eitemau"
 msgstr[5] "{count} eitemau"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Nid yw chwilio ar gael: {reason}"
 
@@ -1015,7 +980,6 @@ msgstr "Cyflymder trosglwyddo"
 msgid "Measuring speed…"
 msgstr "Cyflymder mesur…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} o {from} i {to}"
 
@@ -1041,27 +1005,21 @@ msgstr "Wedi seibio"
 msgid "Preparing…"
 msgstr "Paratoi…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Wedi'i oedi · {percent}% cgorffenedig"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% c cwblhau"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Wedi oedi · {written} wedi'i ysgrifennu"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} hyd yma"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "tua {count} eiliad"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} eitemau"
@@ -1071,7 +1029,6 @@ msgstr[3] "{count} eitemau"
 msgstr[4] "{count} eitemau"
 msgstr[5] "{count} eitemau"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "tua {count} awr"
@@ -1081,7 +1038,6 @@ msgstr[3] "tua {count} awr"
 msgstr[4] "tua {count} awr"
 msgstr[5] "tua {count} o oriau"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "tua {count} diwrnod"
@@ -1103,7 +1059,6 @@ msgstr "Dileu Popeth"
 msgid "In progress"
 msgstr "Wrthi'n digwydd"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Gweithrediadau ffeiliau ({count}) · {status}"
 
@@ -1113,38 +1068,30 @@ msgstr "Ailgychwyn Popeth"
 msgid "Show transfer details"
 msgstr "Dangos manylion trosglwyddo"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Dychwelwyd {rows} o'r bin"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "Dychwelwyd {rows}"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "Tynnwyd {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Gwiriwch {folder} am ffeiliau heb eu hadfer."
 
 msgid "Undoing stopped"
 msgstr "Mae dirymu wedi stopio"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "disodlwyd {name}, ac mae'r cynnwys gwreiddiol wedi diflannu."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "disodlwyd {name}, ac roedd yn amhosib ei gadw."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Methu adfer {name} ({error}). Cadwyd y gwreiddiol yn {place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} o {shown} eitem wedi’u dewis"
@@ -1181,11 +1128,9 @@ msgstr "Prif Fwydlen"
 msgid "Could not start loading this collection."
 msgstr "Ni lwyddwyd i ddechrau llwytho'r casgliad hwn."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: methu cychwyn darllenydd."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: ni fydd y newidiadau yma'n ymddangos nes ail-lwytho'r ffolder hon."
@@ -1199,7 +1144,6 @@ msgstr "Dim ffeiliau diweddar"
 msgid "Nothing starred yet"
 msgstr "Nid oes dim wedi'i nodi â sêr eto"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} anghymeradwy"
 
@@ -1209,7 +1153,6 @@ msgstr "Mewngofnodwch i Fodd Gweinyddwr"
 msgid "Restore this item from Trash before opening it."
 msgstr "Adfer yr eitem hon o'r sbwriel cyn ei hagor."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Methu agor {name}: {error}"
 
@@ -1233,10 +1176,6 @@ msgstr "Gwylio a threfnu"
 
 msgid "Search files"
 msgstr "Chwilio am ffeiliau"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "Cyfeiriad"
 
 msgid "Filter names in this folder"
 msgstr "Hidlo enwau yn y ffolder hwn"
@@ -1282,7 +1221,6 @@ msgstr "Gwylio"
 msgid "Sort By"
 msgstr "Trefnu yn ôl"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Methu agor cysylltiad rhwydwaith: {error}"
 
@@ -1310,11 +1248,9 @@ msgstr "Ni lwyddwyd i greu dolen."
 msgid "Restoring from Trash"
 msgstr "Yn adfer o’r Sbwriel"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Bwcl llyfr wedi'i dynnu ar gyfer {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Wedi'i fwclio {name}"
 
@@ -1324,7 +1260,6 @@ msgstr "Ailenwyd y nodmarc"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Nid yw'r nod tudalen hwnnw yn y bar ochr mwyach"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Dileu'n barhaol {count} eitemau?"
@@ -1340,7 +1275,6 @@ msgstr "Ni ellir adfer y eitemau hyn o'r Sgwbr."
 msgid "Delete Permanently"
 msgstr "Dileu'n Barhaol"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Methu copïo ffeiliau: {error}"
 
@@ -1407,7 +1341,6 @@ msgstr "Caewyd cysylltiad y gweinyddwr. Gadael a rhoi cynnig arall."
 msgid "Select a file or folder first."
 msgstr "Dewiswch ffeil neu foldir yn gyntaf."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Dileu {path} a'i holl gynnwys yn barhaol?"
 

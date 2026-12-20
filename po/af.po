@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after vereis 'n aantal sekondes"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} is nie 'n getal nie"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "onbekende opsie {option}"
 
@@ -88,49 +86,40 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Nog 'n netwerkoperasie is in progress. Probeer binnekort weer."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} is reeds gemonteer. Koppel dit eers los."
 
 msgid "That share is not connected."
 msgstr "Daardie gedeel is nie gekoppel nie."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} is ontkoppel."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} is steeds gemonteer omdat dit in gebruik is."
 
 msgid "That share is no longer listed."
 msgstr "Daardie gedeel word nie meer gelys nie."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} was reeds gekoppel."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} is gemonteer, maar niks antwoord daar nie, so maak dit eers skoon."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} het 'n wagwoord nodig wat nooit onthou is nie."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} het skryfbordautentifikasie nodig. Herkoppel vanaf Netwerk."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} is steeds gekoppel. Koppel dit eers los."
 
 msgid "The share is still mounted."
 msgstr "Die gedeel word steeds gemonteer."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} word nie meer gelys nie."
 
@@ -140,11 +129,9 @@ msgstr ""
 "Kan die serverlêergids nie lees nie. Kontroleer die adres, aanmelding en "
 "toestemmings."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} is gemonteer maar reageer nie."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} is nie gemonteer nie."
 
@@ -157,7 +144,6 @@ msgstr "'n Paswoord is vereis."
 msgid "Unsupported authentication method."
 msgstr "Ongesteunde autentifikasiemetode."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} is gekoppel."
 
@@ -208,7 +194,6 @@ msgstr "Nie gekoppel nie"
 msgid "Read-only"
 msgstr "Lees-alleen"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} beskikbaar van {total}"
 
@@ -259,7 +244,6 @@ msgstr "Vervang met:"
 msgid "The one already there:"
 msgstr "Die een wat reeds daar is:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Op die {count} oorblywende botsings toepas"
 
@@ -285,23 +269,34 @@ msgid ""
 msgstr ""
 "Vervang die lêer in die lêergroep slegs as dié wat jy kopieer, nuwer is."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "'n Vouer met {items}"
 
 msgid "A folder"
 msgstr "'n Gids"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, gewysig {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "'n {kind} met die naam “{name}” is reeds in {place}."
 
 msgid "Server type"
 msgstr "Servertipe"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "Adres"
+
+msgid "Share"
+msgstr "Gedeelde map"
+
+msgid "documents"
+msgstr "dokumente"
+
+# Matched against installed GNOME translation catalogs.
+msgid "User name"
+msgstr "Gebruikernaam"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -330,7 +325,12 @@ msgstr "Verbind tans…"
 msgid "The connection worker stopped. Try again."
 msgstr "Die verbindingswerker het gestaak. Probeer weer."
 
-#, rust-format
+msgid "Path"
+msgstr "Pad"
+
+msgid "path, optional"
+msgstr "pad, opsioneel"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: kan nie monteer nie"
 
@@ -369,7 +369,6 @@ msgstr "Skepping gekanselleer."
 msgid "The selected items must share a folder"
 msgstr "Die gekose items moet in dieselfde lêergids wees"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} word benodig om hierdie argief te skep."
 
@@ -389,7 +388,6 @@ msgstr "Uitskiet"
 msgid "Properties"
 msgstr "Eienskappe"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Volume"
 
@@ -435,26 +433,21 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "Hierdie skyf kan nie uitgetrek word nie. Ontmonteer sy volumes afsonderlik."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: uitpak het 'n argieflêer nodig."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: geen vouer om na uit te pak nie."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Uitpak van {label} gestop."
 
 msgid "Moving to trash"
 msgstr "Skuif na asblik"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: niks om te skryf nie."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: kan nie 'nwerker begin om dit te skryf nie."
 
@@ -465,72 +458,57 @@ msgstr "Open met"
 msgid "No application is registered for this file."
 msgstr "Geen toepassing is vir hierdie lêer geregistreer nie."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Maak oop met {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Kan nie met {name} oopmaak nie: {error}"
 
 msgid "Untitled folder"
 msgstr "Naamlose gids"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: plak het 'n vouer op skyf nodig."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: nie 'n lêer op skyf nie."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: kan nie 'n vouer in homself kopieer nie."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: is reeds in hierdie vouer."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: kan nie 'n vouer na homself skuif nie."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: kan nie as naam gebruik word nie."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: is reeds op datum."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: nie geplak nie."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Plak van {items} na {place} gekanselleer."
 
 msgid "Operation cancelled"
 msgstr "Bewerking gekanselleer"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Kon nie na Asblik skuif nie; die item is op sy plek gelaat: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Kan nie 'n proses vir hierdie bewerking begin nie."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} gestop"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} na asblik geskuif"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} uitgevee"
 
@@ -549,26 +527,21 @@ msgstr "Teikenlêergids ontbreek"
 msgid "Missing temporary file"
 msgstr "Tydelike lêer ontbreek"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Geskuifde lêer in {place} gestoor"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: bron en bestemming is dieselfde"
 
 msgid "Could not safely back up the existing file"
 msgstr "Kon nie die bestaande lêer veilig rugsteun nie"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "'n lêer met die naam {name} bestaan reeds."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: nie 'n lêer op skyf nie."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: nie 'n vouer op skyf nie."
 
@@ -596,7 +569,6 @@ msgstr "Herbenoem boekmerk"
 msgid "A name is needed."
 msgstr "'n Naam is nodig."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} item"
@@ -605,7 +577,6 @@ msgstr[1] "{count} items"
 msgid "Applications"
 msgstr "Toepassings"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} grepe beskikbaar"
 
@@ -713,7 +684,6 @@ msgstr "Nuwe vouer (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Ouerlêer"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Stoor {count} lêer in die huidige vouer"
@@ -854,7 +824,6 @@ msgstr "Voorbeeld sluit"
 msgid "Select a file to preview"
 msgstr "Kies 'n lêer om voor te sien"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} item geselekteer · {size} in lêers"
@@ -866,7 +835,6 @@ msgstr "Inhoud"
 msgid "Reading…"
 msgstr "Lees…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -885,6 +853,10 @@ msgstr "Grootte onbekend"
 
 msgid "Link Target"
 msgstr "Skakeldoelwit"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Archive"
+msgstr "Argief"
 
 msgid "Copy Location"
 msgstr "Ligging kopieer"
@@ -926,28 +898,23 @@ msgstr "Soek tans…"
 msgid "That search is too long to send."
 msgstr "Daardie soektog is te lank om te stuur."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Indekseer {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Indekseer {what} — {done} van {total} voltooi"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Wys {shown} van {total} treffers"
 
 msgid "No matches"
 msgstr "Geen ooreenstemmings nie"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} item"
 msgstr[1] "{count} items"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Soek is nie beskikbaar nie: {reason}"
 
@@ -1016,7 +983,6 @@ msgstr "Oordragspoed"
 msgid "Measuring speed…"
 msgstr "Spoed meet…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} van {from} na {to}"
 
@@ -1042,39 +1008,31 @@ msgstr "Wagtend"
 msgid "Preparing…"
 msgstr "Voorbereiding…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Pouseer · {percent}% cvoltooi"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cvoltooi"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Pouseer · {written} geskryf"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} tot dusver"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "ongeveer {count} sekondes"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} item"
 msgstr[1] "{count} items"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "ongeveer {count} uur"
 msgstr[1] "ongeveer {count} uur"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "ongeveer {count} dag"
@@ -1093,7 +1051,6 @@ msgstr "Alles verwyder"
 msgid "In progress"
 msgstr "Aan die gang"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Lêerbedrywighede ({count}) · {status}"
 
@@ -1104,38 +1061,30 @@ msgstr "Hervat alles"
 msgid "Show transfer details"
 msgstr "Oordragbesonderhede toon"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} uit die asblik teruggeskuif"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} teruggeskuif"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} verwyder"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Controleer {folder} vir onherstelde lêers."
 
 msgid "Undoing stopped"
 msgstr "Terugdraaiing is gestaak"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} vervang, en die ou inhoud is weg."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} vervang, en kon dit nie behou nie."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Kon nie {name} herstel nie ({error}). Oorspronklike in {place} gestoor"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} van {shown} item gekies"
@@ -1168,11 +1117,9 @@ msgstr "Hoofkieslys"
 msgid "Could not start loading this collection."
 msgstr "Kon hierdie versameling nie begin laai nie."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: kan nie 'n leser begin nie."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: veranderinge hier sal eers verskyn wanneer hierdie lêergids herlaai "
@@ -1187,7 +1134,6 @@ msgstr "Geen onlangse lêers nie"
 msgid "Nothing starred yet"
 msgstr "Nog niks is met 'n ster gemerk nie"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} onbeskikbaar"
 
@@ -1197,7 +1143,6 @@ msgstr "Gaan na Bestuurdermodus"
 msgid "Restore this item from Trash before opening it."
 msgstr "Herstel hierdie item uit die Asblik voordat jy dit oopmaak."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Kan nie {name} oopmaak nie: {error}"
 
@@ -1223,10 +1168,6 @@ msgstr "Besigtig en sorteer"
 
 msgid "Search files"
 msgstr "Lêers soek"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "Adres"
 
 msgid "Filter names in this folder"
 msgstr "Name in hierdie lêergids filter"
@@ -1272,7 +1213,6 @@ msgstr "Bekyk"
 msgid "Sort By"
 msgstr "Sorteer volgens"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Kan nie netwerkverbinding maak nie: {error}"
 
@@ -1300,11 +1240,9 @@ msgstr "Kon geen skakel skep nie."
 msgid "Restoring from Trash"
 msgstr "Word uit die asblik herstel"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Blaaibalje verwyder vir {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Aan blaaibalje toegevoeg {name}"
 
@@ -1314,7 +1252,6 @@ msgstr "Boekmerk hernoem"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Daardie boekmerk is nie meer in die sybalk nie"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Vervang permanent {count} item?"
@@ -1326,7 +1263,6 @@ msgstr "Hierdie items kan nie uit die Asblik herstel word nie."
 msgid "Delete Permanently"
 msgstr "Permanently verwysig"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Kon nie lêers kopieer nie: {error}"
 
@@ -1393,7 +1329,6 @@ msgstr "Bestuurderverbinding gesluit. Verlaat en probeer weer."
 msgid "Select a file or folder first."
 msgstr "Kies eers 'n lêer of lêergids."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Permanent verwyder {path} en al sy inhoud?"
 

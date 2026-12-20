@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after hejmareyeke çirkeyan dixwaze"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} ne hejmar e"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "vebijarka nenas {option}"
 
@@ -90,50 +88,41 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "Operasyoneke din a torê di pêvajoyê de ye. Di demeke kin de dîsa biceribîne."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} jixwe hatiye girêdan. Pêşî wê qut bike."
 
 msgid "That share is not connected."
 msgstr "Ew parvekirin ne girêdayî ye."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} qut e."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} hîn jî hatiye girêdan ji ber ku tê bikaranîn."
 
 msgid "That share is no longer listed."
 msgstr "Ew parvekirin êdî di lîsteyê de nîne."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} jixwe girêdayî bû."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} hatiye girêdan lê tiştek li wir bersiv nade, ji ber vê yekê pêşî wê "
 "paqij bike."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} hewceyî şîfreyeke ye ku qet nehatiye bîranîn."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} hewceyî pejirandina maseyê ye. Ji Torê dîsa girêde."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} hîn jî girêdayî ye. Pêşî wê qut bike."
 
 msgid "The share is still mounted."
 msgstr "Parvekirin hîn jî hatiye montekirin."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} êdî di lîsteyê de nîne."
 
@@ -143,11 +132,9 @@ msgstr ""
 "Nikare peldanka serverê bixwîne. Navnîşan, têketin û destûrên xwe kontrol "
 "bike."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} hatiye montekirin lê bersiv nade."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} nehat montekirin."
 
@@ -160,7 +147,6 @@ msgstr "Şîfreyek pêwîst e."
 msgid "Unsupported authentication method."
 msgstr "Rêbaza piştrastkirina nasnameyê tê piştgirîkirin nîne."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} girêdayî ye."
 
@@ -210,7 +196,6 @@ msgstr "Ne girêdayî"
 msgid "Read-only"
 msgstr "Tenê tê xwendin"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "ji {total} re {free} vala"
 
@@ -260,7 +245,6 @@ msgstr "Bi vê biguherîne:"
 msgid "The one already there:"
 msgstr "Ya berê li wir:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Li ser {count} lihevnekirinên mayî bicîh bike"
 
@@ -286,23 +270,33 @@ msgid ""
 msgstr ""
 "Pelê di peldankan de tenê wê demê biguherîne ku ya ku tu kopî dikî nûjtir be."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Peldankek bi {items}"
 
 msgid "A folder"
 msgstr "Peldanke"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, {when} hatiye guhertin"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} bi navê “{name}” jixwe di {place} de heye."
 
 msgid "Server type"
 msgstr "Cureyê serverê"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "Navnîşan"
+
+msgid "Share"
+msgstr "Parvekirin"
+
+msgid "documents"
+msgstr "belge"
+
+msgid "User name"
+msgstr "Navê bikarhêner"
 
 msgid "Password"
 msgstr "Şîfre"
@@ -330,7 +324,12 @@ msgstr "Girêdan…"
 msgid "The connection worker stopped. Try again."
 msgstr "Karkera girêdanê rawestiya. Dîsa biceribîne."
 
-#, rust-format
+msgid "Path"
+msgstr "Rê"
+
+msgid "path, optional"
+msgstr "rê, vebijarkî"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: nikare girêdanê dest pê bike"
 
@@ -368,7 +367,6 @@ msgstr "Afirandin hate betal kirin."
 msgid "The selected items must share a folder"
 msgstr "Divê hêmanên hilbijartî di peldankekê de bin"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Ji bo afirandina vê arşîvê {tool} pêwîst e."
 
@@ -388,7 +386,6 @@ msgstr "Bavêje"
 msgid "Properties"
 msgstr "Taybetî"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Qebare"
 
@@ -434,26 +431,21 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Ev dîsk nayê derxistin. Volûmên wê bi cuda ji dîskê derxin."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: ji bo derxistinê dosya arşîvê pêwîst e."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: peldanka ku tê de were derxistin tune ye."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Derxistina {label} sekinî."
 
 msgid "Moving to trash"
 msgstr "Tê birin ber bi qutîya zîbê"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: tiştek ji bo nivîsandinê tune ye."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: nikare karê nivîsandinê dest pê bike."
 
@@ -464,72 +456,57 @@ msgstr "Veke bi"
 msgid "No application is registered for this file."
 msgstr "Ji bo vê pelê tu sepan nehatiye tomarkirin."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Bi {name} veke"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Bi {name} re nayê vekirin: {error}"
 
 msgid "Untitled folder"
 msgstr "Peldanka bênav"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: ji bo yapixandinê peldankeke li ser dîskê pêwîst e."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: li ser dîskê ne dosya ye."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: nikare peldankê bixe nav xwe."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: jixwe di vê peldankê de ye."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: nikare peldankê biveje nav xwe."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: nikare wek nav were bikaranîn."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: jixwe nû ye."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: nehatiye yapixandin."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Yapixandina {items} bo {place} hate betalkirin."
 
 msgid "Operation cancelled"
 msgstr "Xebat hate betal kirin"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Neşe bibe Trash; item li cihê xwe ma: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Ji bo vê xebatê nikare kardestek were destpêkirin."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} sekinî"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} hate veguhestin sindoka zibilê"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} hate jêbirin"
 
@@ -548,26 +525,21 @@ msgstr "Peldanka armancê kêm e"
 msgid "Missing temporary file"
 msgstr "Pelê demkî kêm e"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Dosya veguhestin li {place} hate tomarkirin"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: çavkanî û armanc heman in"
 
 msgid "Could not safely back up the existing file"
 msgstr "Ji pelê heyî nikare kopîya ewle were çêkirin"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "dosyeke bi navê {name} jixwe heye."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: li ser dîskê ne dosya ye."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: li ser dîskê ne peldank e."
 
@@ -592,7 +564,6 @@ msgstr "Navê nîşankerê biguherîne"
 msgid "A name is needed."
 msgstr "Pêdivî bi navê heye."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} tişt"
@@ -601,7 +572,6 @@ msgstr[1] "{count} tişt"
 msgid "Applications"
 msgstr "Sepan"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bayt vala ne"
 
@@ -707,7 +677,6 @@ msgstr "Peldanka Nû (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Pelgeya Bav"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "{count} dosyeyê di peldanka heyî de tomar bike"
@@ -843,7 +812,6 @@ msgstr "Pêşdîtinê Bigire"
 msgid "Select a file to preview"
 msgstr "Ji bo pêşdîtinê pelê hilbijêre"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} pel hilbijartî · {size} di pelan de"
@@ -855,7 +823,6 @@ msgstr "Naverok"
 msgid "Reading…"
 msgstr "Dixwîne…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -874,6 +841,9 @@ msgstr "Mezinahî nayê zanîn"
 
 msgid "Link Target"
 msgstr "Armancê Girêdanê"
+
+msgid "Archive"
+msgstr "Arşîv"
 
 msgid "Copy Location"
 msgstr "Cih kopî bike"
@@ -914,28 +884,23 @@ msgstr "Lêgerîn tê kirin…"
 msgid "That search is too long to send."
 msgstr "Ew lêgerîn ji bo şandinê pir dirêj e."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "{what} tê nîşankirin — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "{what} tê nîşankirin — {done} ji {total} qediya"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "{shown} ji {total} encam tên nîşandan"
 
 msgid "No matches"
 msgstr "Ti lihevhatinan tune"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} tişt"
 msgstr[1] "{count} tişt"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Lêgerîn ne berdest e: {reason}"
 
@@ -1002,7 +967,6 @@ msgstr "Leza veguheztinê"
 msgid "Measuring speed…"
 msgstr "Leza pîvandinê…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} ji {from} bo {to}"
 
@@ -1029,39 +993,31 @@ msgstr "Hatiye rawestandin"
 msgid "Preparing…"
 msgstr "Amadekirin…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Rawestayî · {percent}% cqediyayî"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cqediyayî"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Rawestayî · {written} nivîsandiye"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} heta niha"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "nêzîkî {count} çirke"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} tişt"
 msgstr[1] "{count} tişt"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "nêzîkî {count} saet"
 msgstr[1] "nêzîkî {count} saet"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "nêzîkî {count} roj"
@@ -1079,7 +1035,6 @@ msgstr "Hemû betal bike"
 msgid "In progress"
 msgstr "Di pêvajoyê de"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Xebatên dosyan ({count}) · {status}"
 
@@ -1089,39 +1044,31 @@ msgstr "بەردەوامبوون بە هەموو"
 msgid "Show transfer details"
 msgstr "Hûrgiliyên veguheztinê nîşan bide"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} ji sindoka zibilê vegeriya"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} vegeriya"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} hate rakirin"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Ji bo dosyên venegeriyayî li {folder} binêre."
 
 msgid "Undoing stopped"
 msgstr "Vegerandina paşve rawestiya"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "{name} hate cihgohertin, naveroka wê ya kevin winda bû."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "{name} hate cihgohertin, û neşe waser kir."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Neşe {name} were vegerandin ({error}). Orjînal li {place} hate tomarkirin"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} ji {shown} babetê de hilbijartî"
@@ -1154,11 +1101,9 @@ msgstr "Menûya sereke"
 msgid "Could not start loading this collection."
 msgstr "Nekarî barkirina vê berhevokê dest pê bike."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: nikare xwîner dest pê bike."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: guherînên li vir heta peldank ji nû ve neyê barkirin nayên xuyakirin."
@@ -1172,7 +1117,6 @@ msgstr "Pelên nûjen tune"
 msgid "Nothing starred yet"
 msgstr "Hîn tiştek nehatiye nîşankirin"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} negihîştî"
 
@@ -1182,7 +1126,6 @@ msgstr "bikeve Moda Rêvebir"
 msgid "Restore this item from Trash before opening it."
 msgstr "Berî vekirina vê tiştê, wê ji Çopê vegerîne."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "{name} nayê vekirin: {error}"
 
@@ -1206,10 +1149,6 @@ msgstr "Bibîne û rêz bike"
 
 msgid "Search files"
 msgstr "Pelan lêgerîne"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "Navnîşan"
 
 msgid "Filter names in this folder"
 msgstr "Navên di vê peldankê de fîltre bike"
@@ -1255,7 +1194,6 @@ msgstr "Nîşan bide"
 msgid "Sort By"
 msgstr "Li gorî ... rêz bike"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Girêdana torê nayê vekirin: {error}"
 
@@ -1284,11 +1222,9 @@ msgstr "Nekarî girêdanê biafirîne."
 msgid "Restoring from Trash"
 msgstr "Vegerandina ji Trashê"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Nîşana pirtûkê ji bo {name} hate rakirin."
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} wek nîşana pirtûkê hat tomarkirin."
 
@@ -1298,7 +1234,6 @@ msgstr "Navê nîşanê hate guhertin"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Ew nîşanker êdî di panela aliyê de nîne"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Bi awayekî mayînde {count} tişt jê bibin?"
@@ -1310,7 +1245,6 @@ msgstr "Ev tişt nikarin ji Çopê werin vegerandin."
 msgid "Delete Permanently"
 msgstr "Bi awayekî mayînde jêbibe."
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Dosya neşe werin kopîkirin: {error}"
 
@@ -1377,7 +1311,6 @@ msgstr "Girêdana Rêvebir hat girtin. Derkeve û dîsa biceribîne."
 msgid "Select a file or folder first."
 msgstr "Pêşî pel an peldanekê hilbijêre."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "{path} û hemû naveroka wê bi awayekî mayînde jêbibe?"
 

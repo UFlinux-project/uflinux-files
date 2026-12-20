@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after bezonas numeron da sekundoj"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} ne estas nombro"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "nekonata opcio {option}"
 
@@ -90,48 +88,39 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Alia retpoentado estas en progreso. Provu denove baldaŭ."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} jam estas muntita. Unue malkonektu ĝin."
 
 msgid "That share is not connected."
 msgstr "Tiu rimedo ne estas konektita."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} estas malkonektita."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} ankoraŭ estas muntita, ĉar ĝi estas uzata."
 
 msgid "That share is no longer listed."
 msgstr "Tiu rimedo plu ne estas listigita."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} jam estis konektita."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} estas muntita, sed nenio respondas tie, do unue purigu ĝin."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} bezonas pasvorton, kiu neniam estis memorita."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} bezonas aŭtentigon de la labortablo. Rekonektu el la Reto."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} ankoraŭ estas konektita. Unue malkonektu ĝin."
 
 msgid "The share is still mounted."
 msgstr "La parto ankoraŭ estas muntita."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} plu ne aperas en la listo."
 
@@ -141,11 +130,9 @@ msgstr ""
 "Ne eblas legi la dosierujon de la servilo. Kontrolu la adreson, ensaluton "
 "kaj permesojn."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} estas muntita sed ne respondas."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} ne muntiĝis."
 
@@ -158,7 +145,6 @@ msgstr "Pasvorto estas postulata."
 msgid "Unsupported authentication method."
 msgstr "Nepoŝata aŭtentiga metodo."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} estas konektita."
 
@@ -209,7 +195,6 @@ msgstr "Ne konektita"
 msgid "Read-only"
 msgstr "Nurlega"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} liberaj el {total}"
 
@@ -261,7 +246,6 @@ msgstr "Anstataŭigi per:"
 msgid "The one already there:"
 msgstr "Tiu, kiu jam tie estas:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Apliki al la {count} restantaj konfliktoj"
 
@@ -287,7 +271,6 @@ msgstr ""
 "Anstataŭigu la dosieron en la dosierujo nur se tiu, kiun vi kopiadas, estas "
 "pli nova."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Dosierujo kun {items}"
 
@@ -295,16 +278,27 @@ msgstr "Dosierujo kun {items}"
 msgid "A folder"
 msgstr "Dosierujo"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, modifita {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} nomata “{name}” jam troviĝas en {place}."
 
 msgid "Server type"
 msgstr "Tipo de servilo"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "Adreso"
+
+msgid "Share"
+msgstr "Kundividejo"
+
+msgid "documents"
+msgstr "dokumentoj"
+
+msgid "User name"
+msgstr "Uzantonomo"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -333,7 +327,12 @@ msgstr "Konektiĝante…"
 msgid "The connection worker stopped. Try again."
 msgstr "La konekta laboranto ĉesis. Provu denove."
 
-#, rust-format
+msgid "Path"
+msgstr "Vojo"
+
+msgid "path, optional"
+msgstr "vojo, laŭvola"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: ne eblas komenci muntadon"
 
@@ -372,7 +371,6 @@ msgstr "Kreado nuligita."
 msgid "The selected items must share a folder"
 msgstr "La elektitaj eroj devas esti en la sama dosierujo"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} estas bezonata por krei ĉi tiun arkivon."
 
@@ -392,7 +390,6 @@ msgstr "Elĵeti"
 msgid "Properties"
 msgstr "Ecoj"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Volumeno"
 
@@ -438,26 +435,21 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Ĉi tiun diskon ne eblas eltiri. Malmuntu ĝiajn volumenojn aparte."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: elarkivigo bezonas arkivan dosieron."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: ne estas dosierujo en kiu elarkivigi."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Elarkivigo de {label} ĉesis."
 
 msgid "Moving to trash"
 msgstr "Movado al la rubujo"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: nenio skribenda."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: ne eblas komenci procezilon por skribi ĝin."
 
@@ -467,72 +459,57 @@ msgstr "Malfermi per"
 msgid "No application is registered for this file."
 msgstr "Neniu aplikaĵo estas registrita por ĉi tiu dosiero."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Malfermi per {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Ne eblas malfermi per {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Sennoma dosierujo"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: algluado bezonas dosierujon sur disko."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ne dosiero sur disko."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ne eblas kopii dosierujon en ĝin mem."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: jam en ĉi tiu dosierujo."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ne eblas movi dosierujon en ĝin mem."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: ne uzeblas kiel nomo."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: jam ĝisdata."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: ne algluita."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Algluado de {items} en {place} nuligita."
 
 msgid "Operation cancelled"
 msgstr "Operacio nuligita"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Ne eblis movi al Trash; la ero restis surloke: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Ne eblas komenci procezilon por ĉi tiu operacio."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} ĉesigita"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} movitaj al la rubujo"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} forigitaj"
 
@@ -551,26 +528,21 @@ msgstr "Mankas la cela dosierujo"
 msgid "Missing temporary file"
 msgstr "Mankas la provizora dosiero"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Movita dosiero konservita en {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: fonto kaj celloko estas la sama"
 
 msgid "Could not safely back up the existing file"
 msgstr "Ne eblis sekure sekurkopii la ekzistantan dosieron"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "dosiero nomata {name} jam ekzistas."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ne dosiero sur disko."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ne dosierujo sur disko."
 
@@ -596,7 +568,6 @@ msgstr "Alinomi legosignon"
 msgid "A name is needed."
 msgstr "Necesas nomo."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} ero"
@@ -605,7 +576,6 @@ msgstr[1] "{count} eroj"
 msgid "Applications"
 msgstr "Aplikaĵoj"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} liberaj bajtoj"
 
@@ -715,7 +685,6 @@ msgstr "Nova dosierujo (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Pli alta dosierujo"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Konservi {count} dosieron en la nuna dosierujo"
@@ -852,7 +821,6 @@ msgstr "Fermi antaŭrigardon"
 msgid "Select a file to preview"
 msgstr "Elektu dosieron por antaŭrigardo"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} dosiero elektita · {size} en dosieroj"
@@ -865,7 +833,6 @@ msgstr "Enhavo"
 msgid "Reading…"
 msgstr "Legado…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -884,6 +851,9 @@ msgstr "Grando nekonata"
 
 msgid "Link Target"
 msgstr "Celo de ligilo"
+
+msgid "Archive"
+msgstr "Arkivo"
 
 msgid "Copy Location"
 msgstr "Kopii lokon"
@@ -926,28 +896,23 @@ msgstr "Serĉado…"
 msgid "That search is too long to send."
 msgstr "Tiu serĉo estas tro longa por esti sendita."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Indeksado de {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Indeksado de {what} — {done} el {total} farita"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Montrataj {shown} el {total} kongruoj"
 
 msgid "No matches"
 msgstr "Neniu kongruo"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} ero"
 msgstr[1] "{count} eroj"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Serĉo ne haveblas: {reason}"
 
@@ -1014,7 +979,6 @@ msgstr "Transdona rapideco"
 msgid "Measuring speed…"
 msgstr "Mezuras rapidon…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} de {from} al {to}"
 
@@ -1041,39 +1005,31 @@ msgstr "Paŭzigita"
 msgid "Preparing…"
 msgstr "Pretigante…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Pauzita · {percent}% ckompleta"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% ckompleta"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Pauzita · {written} skribita"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} ĝis nun"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "ĉirkaŭ {count} sekundoj"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} ero"
 msgstr[1] "{count} eroj"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "ĉirkaŭ {count} horo"
 msgstr[1] "ĉirkaŭ {count} horoj"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "ĉirkaŭ {count} tago"
@@ -1092,7 +1048,6 @@ msgstr "Nuligi ĉion"
 msgid "In progress"
 msgstr "Daŭras"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Dosieraj operacioj ({count}) · {status}"
 
@@ -1103,38 +1058,30 @@ msgstr "Daŭrigi Ĉiujn"
 msgid "Show transfer details"
 msgstr "Montri detalojn de transigo"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Restarigitaj {rows} el la rubujo"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "Restarigitaj {rows}"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "Forigitaj {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Kontrolu {folder} pri nerestarigitaj dosieroj."
 
 msgid "Undoing stopped"
 msgstr "Malfarado haltigita"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "anstataŭigis {name}, kaj la malnova enhavo perdiĝis."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "anstataŭigis {name}, kaj ne povis konservi ĝin."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Ne eblis restarigi {name} ({error}). Originalo konservita ĉe {place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} el {shown} ero elektita"
@@ -1169,11 +1116,9 @@ msgstr "Ĉefa menuo"
 msgid "Could not start loading this collection."
 msgstr "Ne eblis komenci ŝargi ĉi tiun kolekton."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: ne eblas komenci legilon."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: ŝanĝoj ĉi tie ne aperiĝos ĝis ĉi tiu dosierujo estos reŝargita."
@@ -1187,7 +1132,6 @@ msgstr "Neniu lastatempa dosiero"
 msgid "Nothing starred yet"
 msgstr "Nenio ankoraŭ markita per stelo"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} ne disponebla"
 
@@ -1197,7 +1141,6 @@ msgstr "Eniri Administran Reĝimon"
 msgid "Restore this item from Trash before opening it."
 msgstr "Restarigi ĉi tiun objekton el la Rubujo antaŭ ol malfermi ĝin."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Ne eblas malfermi {name}: {error}"
 
@@ -1224,10 +1167,6 @@ msgstr "Vidi kaj ordigi"
 
 msgid "Search files"
 msgstr "Serĉi dosierojn"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "Adreso"
 
 msgid "Filter names in this folder"
 msgstr "Filtri nomojn en ĉi tiu dosierujo"
@@ -1277,7 +1216,6 @@ msgstr "Vido"
 msgid "Sort By"
 msgstr "Ordigi laŭ"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Ne eblas malfermi retan konekton: {error}"
 
@@ -1305,11 +1243,9 @@ msgstr "Ne eblis krei ligon."
 msgid "Restoring from Trash"
 msgstr "Restarigo el la Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Markilo forigita por {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Markita kiel markilo {name}"
 
@@ -1319,7 +1255,6 @@ msgstr "Legosigno alinomita"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Tiu markilo ne plu estas en la flanka breto"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Ĉu forigi permanente {count} ero?"
@@ -1331,7 +1266,6 @@ msgstr "Ĉi tiuj eroj ne povas esti restarigitaj el la Rubujo."
 msgid "Delete Permanently"
 msgstr "Forigi permanente"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Ne eblis kopii dosierojn: {error}"
 
@@ -1398,7 +1332,6 @@ msgstr "La konekto de la administranto fermiĝis. Eliru kaj provu denove."
 msgid "Select a file or folder first."
 msgstr "Unue elektu dosieron aŭ dosierujon."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Forviŝi permanente {path} kaj ĉiujn ĝiajn enhavojn?"
 

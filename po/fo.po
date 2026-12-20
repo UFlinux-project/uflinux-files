@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after krevur eitt tal av sekundum"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} er ikki eitt tal"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "ókend forstilling {option}"
 
@@ -87,48 +85,39 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Ein annur netviðgerð er í gangi. Reyndu aftur eftir stuttan tíma."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} er þegar montert. Aftengdu það fyrst."
 
 msgid "That share is not connected."
 msgstr "Þessi deiling er ekki tengd."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} er aftengt."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} er enn montert vegna at það er í notkun."
 
 msgid "That share is no longer listed."
 msgstr "Þessi deiling er ekki lengur skráð."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} var þegar tengt."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} er montert, en ekkert svarar þar, svo hreinsaðu það fyrst upp."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} þarf lykilorð sem aldrei var minnst."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} þarf skjáborðsautentisering. Tengdu aftur frá netinu."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} er ennþá tengdur. Tengdu hann frá fyrst."
 
 msgid "The share is still mounted."
 msgstr "Deilingin er ennþá monteruð."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} er ekki lengur skráður."
 
@@ -138,11 +127,9 @@ msgstr ""
 "Get ekki lesið servermappuna. Kontrollera adressuna, innskráninguna og "
 "heimildirnar."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} er monteruð, en svarar ekki."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} montereraðist ekki."
 
@@ -155,7 +142,6 @@ msgstr "Lykilorð krevst."
 msgid "Unsupported authentication method."
 msgstr "Studdur auðkenningaraðferð er ekki til staðar."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} er tengdur."
 
@@ -205,7 +191,6 @@ msgstr "Ikki koplað"
 msgid "Read-only"
 msgstr "Skrivivart"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} frítt av {total}"
 
@@ -257,7 +242,6 @@ msgstr "Set hetta í staðin:"
 msgid "The one already there:"
 msgstr "Tað sum longu er har:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Nýt á {count} eftirverandi árekstrar"
 
@@ -280,7 +264,6 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Skipt út skránni í mappunni bara ef sú sem þú ert að afrita er nýrri."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Ein mappi við {items}"
 
@@ -288,16 +271,28 @@ msgstr "Ein mappi við {items}"
 msgid "A folder"
 msgstr "Ein mappa"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, broytt {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Ein {kind} nevndur “{name}” er longu í {place}."
 
 msgid "Server type"
 msgstr "Tegund netþjóns"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "Atsetur"
+
+msgid "Share"
+msgstr "Deiling"
+
+msgid "documents"
+msgstr "dokumentir"
+
+# Matched against installed GNOME translation catalogs.
+msgid "User name"
+msgstr "Brúkaranavn"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -326,7 +321,12 @@ msgstr "Setur í samband…"
 msgid "The connection worker stopped. Try again."
 msgstr "Tengingarverkaranum var stöðvað. Reyndu aftur."
 
-#, rust-format
+msgid "Path"
+msgstr "Slóð"
+
+msgid "path, optional"
+msgstr "slóð, valfræls"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: kann ikki byrja montering"
 
@@ -364,7 +364,6 @@ msgstr "Skapanin avbrotin."
 msgid "The selected items must share a folder"
 msgstr "Tini valdu atriðini mugu vera í somu mappu"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} er neyðugt fyri at gera hetta arkivið."
 
@@ -384,7 +383,6 @@ msgstr "Loys frá"
 msgid "Properties"
 msgstr "Eginleikar"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Styrkur"
 
@@ -431,26 +429,21 @@ msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr ""
 "Þessi drive má ikki dragast út. Afturuppsettum volumin hans sérstaklega."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: at pakka út krevur eina arkivfíl."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: ongin mappi at pakka út í."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Útpakking av {label} steðgaði."
 
 msgid "Moving to trash"
 msgstr "Flytir í ruslatið"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: einki at skriva."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: kann ikki byrja eina uppgávu at skriva hana."
 
@@ -460,72 +453,57 @@ msgstr "Opna með"
 msgid "No application is registered for this file."
 msgstr "Engin forrit er skráð fyrir þessa skrá."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Lat upp við {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Kann ikki lata upp við {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Mappa uttan navn"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: innseting krevur mappu á diskinum."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ikki ein fílur á diskinum."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: kann ikki avrita mappu í seg sjálva."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: er longu í hesari mappuni."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: kann ikki flyta mappu í seg sjálva."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: kann ikki nýtast sum navn."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: er longu dagført."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: ikki sett inn."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Innseting av {items} í {place} avtikin."
 
 msgid "Operation cancelled"
 msgstr "Atgerðin avbrotin"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Kundi ikki flyta í Trash; luturin varð sitandi har hann var: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Ikki ber til at byrja eina uppgávu fyri hesa atgerð."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} steðgaður"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} flutt í ruslatið"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} strikað"
 
@@ -544,26 +522,21 @@ msgstr "Legumappan manglar"
 msgid "Missing temporary file"
 msgstr "Fyribilsskráin manglar"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Fílan sum varð flutt er goymd í {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: kelda og endamál eru tað sama"
 
 msgid "Could not safely back up the existing file"
 msgstr "Ikki gjørligt at gera trygt afrit av verandi skrá"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "ein fílur nevndur {name} finst longu."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ikki ein fílur á diskinum."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ikki ein mappi á diskinum."
 
@@ -590,7 +563,6 @@ msgstr "Broyt navn á bókamerki"
 msgid "A name is needed."
 msgstr "Nafn er nauðsynlegt."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} hlutur"
@@ -599,7 +571,6 @@ msgstr[1] "{count} hlutir"
 msgid "Applications"
 msgstr "Forrit"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} byte frítt"
 
@@ -705,7 +676,6 @@ msgstr "Ný mappa (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Foreldrafoldur"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Goym {count} fíl í núverandi mappu"
@@ -844,7 +814,6 @@ msgstr "Stongja forskoðan"
 msgid "Select a file to preview"
 msgstr "Vel eina skrá at forskoða"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} fil valdur · {size} í fílum"
@@ -856,7 +825,6 @@ msgstr "Innihald"
 msgid "Reading…"
 msgstr "Lesa…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -875,6 +843,9 @@ msgstr "Stødd ókend"
 
 msgid "Link Target"
 msgstr "Tilgangur tengils"
+
+msgid "Archive"
+msgstr "Savn"
 
 msgid "Copy Location"
 msgstr "Afrita staðsetningu"
@@ -916,28 +887,23 @@ msgstr "Leitar…"
 msgid "That search is too long to send."
 msgstr "Taða leitin er of long til að sendast."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Skrásetur {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Skrásetur {what} — {done} av {total} liðugt"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Vísir {shown} av {total} samsvarum"
 
 msgid "No matches"
 msgstr "Einki avrik"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} hlutur"
 msgstr[1] "{count} hlutir"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Leit er ikki tøkt: {reason}"
 
@@ -1005,7 +971,6 @@ msgstr "Yfirføringshastigheit"
 msgid "Measuring speed…"
 msgstr "Mælingahastigheit…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} frá {from} til {to}"
 
@@ -1030,39 +995,31 @@ msgstr "Pausað"
 msgid "Preparing…"
 msgstr "Er að undirbúa…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Pausað · {percent}% cfullbúið"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cfullbúið"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Pausað · {written} skrivað"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} hingað til"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "umleið {count} sekund"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} hlutur"
 msgstr[1] "{count} hlutir"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "umleið {count} tími"
 msgstr[1] "umleið {count} tímar"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "umleið {count} dagur"
@@ -1081,7 +1038,6 @@ msgstr "Avbryt allt"
 msgid "In progress"
 msgstr "Í gongd"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Fílaviðgerðir ({count}) · {status}"
 
@@ -1092,38 +1048,30 @@ msgstr "Halt øllum áfram"
 msgid "Show transfer details"
 msgstr "Sýnðu yfirlit yfir flutninginum"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} flutt aftur úr ruslatinum"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} flutt aftur"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} burturbeint"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Hygg í {folder} eftir óendurskapaðum fílum."
 
 msgid "Undoing stopped"
 msgstr "Útbreytingin er stödd"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "skrivaði {name} upp um, og gamla innihaldið er burturi."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "skrivaði {name} upp um, og kundi ikki goyma tað."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Kundi ikki endurskapa {name} ({error}). Upprunin er goymdur í {place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "{count} av {shown} lutur valdur"
@@ -1159,11 +1107,9 @@ msgstr "Høvuðsvalmynd"
 msgid "Could not start loading this collection."
 msgstr "Gekk ekki að byrja á að hlaða þessari safninum."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: kann ikki byrja ein lesara."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: broytingar her verða ikki vístar, fyrr enn skjáttan er endurlødd."
@@ -1177,7 +1123,6 @@ msgstr "Engin nýleg skrár"
 msgid "Nothing starred yet"
 msgstr "Ekkert er enn merkt með stjörnu"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} ótilgjort"
 
@@ -1187,7 +1132,6 @@ msgstr "Farðu í stjórnanarham"
 msgid "Restore this item from Trash before opening it."
 msgstr "Endurheimtðu þetta atriði úr ruslinu áður en þú opnar það."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Kann ikki lata {name} upp: {error}"
 
@@ -1213,10 +1157,6 @@ msgstr "Skoða og raða"
 
 msgid "Search files"
 msgstr "Leita að skrám"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "Atsetur"
 
 msgid "Filter names in this folder"
 msgstr "Sía nöfn í þessari möppu"
@@ -1264,7 +1204,6 @@ msgstr "Skoða"
 msgid "Sort By"
 msgstr "Sortera eftir"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Kann ikki lata netteningina upp: {error}"
 
@@ -1293,11 +1232,9 @@ msgstr "Gat ikki skapa tengil."
 msgid "Restoring from Trash"
 msgstr "Endurheimtar úr Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Bókamerki fjarlægt fyrir {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Bókað í bókamerki {name}"
 
@@ -1307,7 +1244,6 @@ msgstr "Bókamerkið er umnavnað"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Bókamerkið er ikki longur í síðubjálkanum"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Sletja {count} stykki varanlega?"
@@ -1319,7 +1255,6 @@ msgstr "Þessi hlutir eru ekki hægt að endurheimta úr ruslinu."
 msgid "Delete Permanently"
 msgstr "Eyða varanlega"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Kundu ikki avrita fílur: {error}"
 
@@ -1386,7 +1321,6 @@ msgstr "Tengingin til administratorin er lokuð. Hættu og reyndu aftur."
 msgid "Select a file or folder first."
 msgstr "Veldu fyrst ein skrá eða möppu."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Eyða {path} varanlega og öllum innihaldi þess?"
 

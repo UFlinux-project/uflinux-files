@@ -18,11 +18,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "ang --idle-after ay nangangailangan ng bilang ng segundo"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: hindi numero ang {value}"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "di nakikilalang pagpipilian {option}"
 
@@ -92,50 +90,41 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "May iba pang operasyon sa network na nagpapatuloy. Subukang muli mamaya."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} nakamount na. I-disconnect muna ito."
 
 msgid "That share is not connected."
 msgstr "Hindi konektado ang share na iyon."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} disconnected."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} nakamount pa rin dahil ginagamit ito."
 
 msgid "That share is no longer listed."
 msgstr "Hindi na nakalista ang share na iyon."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} konektado na noon."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} nakamount pero walang sumasagot doon, kaya linisin muna ito."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} nangangailangan ng password na hindi kailanman naalala."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} nangangailangan ng desktop authentication. I-reconnect mula sa "
 "Network."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} konektado pa rin. I-disconnect muna ito."
 
 msgid "The share is still mounted."
 msgstr "Nakamount pa rin ang share."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} hindi na nakalista."
 
@@ -144,11 +133,9 @@ msgid ""
 msgstr ""
 "Hindi mabasa ang folder ng server. Suriin ang address, login, at mga permiso."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} nakamount pero walang tugon."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} hindi nakamount."
 
@@ -161,7 +148,6 @@ msgstr "Kailangan ng password."
 msgid "Unsupported authentication method."
 msgstr "Hindi sinusuportahang paraan ng authentication."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} konektado."
 
@@ -210,7 +196,6 @@ msgstr "Hindi nakakonekta"
 msgid "Read-only"
 msgstr "Pagbasa lamang"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} na bakante sa kabuuang {total}"
 
@@ -259,7 +244,6 @@ msgstr "Palitan ng:"
 msgid "The one already there:"
 msgstr "Ang nandoon na:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Ilapat sa natitirang {count} na salungatan"
 
@@ -282,23 +266,32 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Palitan ang file sa folder kung lamang mas bago ang kinokopya mo."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Isang folder na may {items}"
 
 msgid "A folder"
 msgstr "Isang folder"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, binago {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Mayroon nang {kind} na “{name}” sa {place}."
 
 msgid "Server type"
 msgstr "Uri ng Server"
+
+msgid "Address"
+msgstr "Tirahan"
+
+msgid "Share"
+msgstr "Ibahagi"
+
+msgid "documents"
+msgstr "mga dokumento"
+
+msgid "User name"
+msgstr "Pangalan ng user"
 
 msgid "Password"
 msgstr "Password"
@@ -325,7 +318,12 @@ msgstr "Nagkonekta…"
 msgid "The connection worker stopped. Try again."
 msgstr "Huminto ang connection worker. Subukan muli."
 
-#, rust-format
+msgid "Path"
+msgstr "Landas"
+
+msgid "path, optional"
+msgstr "landas, opsyonal"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: hindi masisimulan ang pag-mount"
 
@@ -362,7 +360,6 @@ msgstr "Kinansela ang paglikha."
 msgid "The selected items must share a folder"
 msgstr "Kailangang nasa iisang folder ang mga napiling item"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Kailangan ng {tool} upang likhain ang archive na ito."
 
@@ -381,7 +378,6 @@ msgstr "I-eject"
 msgid "Properties"
 msgstr "Mga Katangian"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Bolyum"
 
@@ -429,26 +425,21 @@ msgstr ""
 "Hindi maaaring i-eject ang drive na ito. I-unmount nang hiwalay ang mga "
 "volume nito."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: kailangan ng archive file ang pag-extract."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: walang folder kung saan i-extract."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Itinigil ang pag-extract ng {label}."
 
 msgid "Moving to trash"
 msgstr "Iilipat sa Trash"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: walang isusulat."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: hindi masisimulan ang worker na isulat ito."
 
@@ -458,72 +449,57 @@ msgstr "Buksan Gamit"
 msgid "No application is registered for this file."
 msgstr "Walang aplikasyong nairehistro para sa file na ito."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Buksan gamit ang {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Hindi mabuksan gamit ang {name}: {error}"
 
 msgid "Untitled folder"
 msgstr "Folder na walang pamagat"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: kailangan ng folder sa disk ang pag-paste."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: hindi file sa disk."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: hindi makopya ang folder sa sarili nito."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: nasa folder na ito na."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: hindi mailipat ang folder sa sarili nito."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: hindi magamitin bilang pangalan."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: updated na."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: hindi na-paste."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Kinansela ang pag-paste ng {items} sa {place}."
 
 msgid "Operation cancelled"
 msgstr "Kinansela ang operasyon"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Hindi mailipat sa Trash; naiwan ang aytem sa dating lugar: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Hindi makapagsimula ng worker para sa operasyong ito."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} itinigil"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} inilipat sa Trash"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} binura"
 
@@ -542,26 +518,21 @@ msgstr "Walang folder ng destinasyon"
 msgid "Missing temporary file"
 msgstr "Walang pansamantalang file"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Nai-save ang inilipat na file sa {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: pareho ang pinagmulan at patutunguhan"
 
 msgid "Could not safely back up the existing file"
 msgstr "Hindi ligtas na ma-back up ang umiiral na file"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "mayroon nang file na pangalan {name}."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: hindi file sa disk."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: hindi folder sa disk."
 
@@ -586,7 +557,6 @@ msgstr "Baguhin ang Pangalan ng Pananda"
 msgid "A name is needed."
 msgstr "Kailangan ng pangalan."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} mga item"
@@ -595,7 +565,6 @@ msgstr[1] "{count} mga item"
 msgid "Applications"
 msgstr "Mga application"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} byte na bakante"
 
@@ -698,7 +667,6 @@ msgstr "Bagong folder (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Pangunahing Folder"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "I-save ang {count} file sa kasalukuyang folder"
@@ -830,7 +798,6 @@ msgstr "Isara ang paunang tingin"
 msgid "Select a file to preview"
 msgstr "Pumili ng file para sa paunang tingin"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} na item ang napili · {size} sa mga file"
@@ -842,7 +809,6 @@ msgstr "Nilalaman"
 msgid "Reading…"
 msgstr "Nagbabasa…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -861,6 +827,9 @@ msgstr "Hindi alam ang laki"
 
 msgid "Link Target"
 msgstr "Target ng Link"
+
+msgid "Archive"
+msgstr "Archive"
 
 msgid "Copy Location"
 msgstr "Lokasyon ng Kopya"
@@ -901,28 +870,23 @@ msgstr "Nagha-hanap…"
 msgid "That search is too long to send."
 msgstr "Masyadong mahaba ang paghahanap na iyon para ipadala."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Ini-index ang {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Ini-index ang {what} — {done} sa {total} ang tapos"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Ipinapakita ang {shown} sa {total} na tugma"
 
 msgid "No matches"
 msgstr "Walang tugma"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} mga item"
 msgstr[1] "{count} mga item"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Hindi magagamit ang paghanap: {reason}"
 
@@ -987,7 +951,6 @@ msgstr "Bilis ng transfer"
 msgid "Measuring speed…"
 msgstr "Pagsukat ng bilis…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} mula {from} hanggang {to}"
 
@@ -1012,39 +975,31 @@ msgstr "Napahinto"
 msgid "Preparing…"
 msgstr "Naghahanda…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Napahinto · {percent}% ckumpleto"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% ckumpleto"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Napahinto · {written} isinulat"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} sa ngayon"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "bandang {count} segundo"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "{count} mga item"
 msgstr[1] "{count} mga item"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "bandang {count} oras"
 msgstr[1] "bandang {count} oras"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "bandang {count} araw"
@@ -1062,7 +1017,6 @@ msgstr "Kanselahin ang Lahat"
 msgid "In progress"
 msgstr "Isinasagawa"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Mga operasyon sa file ({count}) · {status}"
 
@@ -1072,38 +1026,30 @@ msgstr "Ituloy Lahat"
 msgid "Show transfer details"
 msgstr "Ipakita ang mga detalye ng transfer"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Ibalik ang {rows} mula sa Trash"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "Ibalik ang {rows}"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "Inalis ang {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Tingnan ang {folder} para sa mga hindi naibalik na file."
 
 msgid "Undoing stopped"
 msgstr "Pinipigilan ang pagbawi"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "pinalitan ang {name}, at wala na ang dating laman."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "pinalitan ang {name}, ngunit hindi ito napanatili."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Hindi maibalik ang {name} ({error}). Nai-save ang orihinal sa {place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "Napili ang {count} sa {shown} aytem"
@@ -1137,11 +1083,9 @@ msgstr "Pangunahing Menu"
 msgid "Could not start loading this collection."
 msgstr "Hindi makapagsimula sa pag-load ng koleksyong ito."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: hindi masisimulan ang reader."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: hindi lalabas ang mga pagbabago rito hangga't hindi ni-reload ang "
@@ -1156,7 +1100,6 @@ msgstr "Walang kamakailang file"
 msgid "Nothing starred yet"
 msgstr "Wala pang naka-star"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} hindi available"
 
@@ -1166,7 +1109,6 @@ msgstr "Pumasok sa Mode ng Administrator"
 msgid "Restore this item from Trash before opening it."
 msgstr "Ibawi ang item na ito mula sa Trash bago buksan ito."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Hindi mabuksan ang {name}: {error}"
 
@@ -1190,9 +1132,6 @@ msgstr "Tingnan at ayusin"
 
 msgid "Search files"
 msgstr "Maghanap ng mga file"
-
-msgid "Address"
-msgstr "Tirahan"
 
 msgid "Filter names in this folder"
 msgstr "I-filter ang mga pangalan sa folder na ito"
@@ -1236,7 +1175,6 @@ msgstr "Tingin"
 msgid "Sort By"
 msgstr "Ayusin Ayon Sa"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Hindi mabuksan ang koneksyon sa network: {error}"
 
@@ -1264,11 +1202,9 @@ msgstr "Hindi nagawa ang link."
 msgid "Restoring from Trash"
 msgstr "Ibinabalik mula sa Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Tinanggal ang bookmark para sa {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Naka-bookmark ang {name}"
 
@@ -1278,7 +1214,6 @@ msgstr "Pinalitan ang pangalan ng bookmark"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Wala na sa sidbar ang bookmark na iyon"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Permanente bang burahin ang {count} mga item?"
@@ -1290,7 +1225,6 @@ msgstr "Hindi maibabalik ang mga item na ito mula sa Trash."
 msgid "Delete Permanently"
 msgstr "Burahin Nang Permanenteng"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Hindi makopya ang mga file: {error}"
 
@@ -1358,7 +1292,6 @@ msgstr "Isinara ang koneksyon ng Administrator. Lumabas at subukan muli."
 msgid "Select a file or folder first."
 msgstr "Pumili muna ng file o folder."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Permanente bang burahin {path} at ang lahat ng nilalaman nito?"
 

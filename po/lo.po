@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after ຕ້ອງການຈຳນວນວິນາທີ"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} ບໍ່ແມ່ນຕົວເລກ"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "ຕົວເລືອກທີ່ບໍ່ຮູ້ຈັກ {option}"
 
@@ -81,48 +79,39 @@ msgstr "ເອັກເທນຕິເຟກຊັນໜ້າຈໍເຮັດ
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "ມີການດຳເນີນການເຄືອຂ່າຍອີກຢ່າງໜຶ່ງຢູ່ໃນຂະບວນການ. ລອງອີກຄັ້ງໃນໄວໆນີ້."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} ຖືກມັດຕ໌ແລ້ວ. ໃຫ້ຕັດການເຊື່ອມຕໍ່ມັນກ່ອນ."
 
 msgid "That share is not connected."
 msgstr "ຊາຣ໌ນັ້ນບໍ່ໄດ້ເຊື່ອມຕໍ່."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} ຖືກຕັດການເຊື່ອມຕໍ່ແລ້ວ."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} ຍ"
 
 msgid "That share is no longer listed."
 msgstr "ສ່ວນນັ້ນບໍ່ໄດ້ຖືກລາຍຊື່ແລ້ວ."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} ໄດ້ຖືກເຊື່ອມຕໍ່ແລ້ວ."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} ຖືກຕິດຕັ້ງແລ້ວ ແຕ່ບໍ່ມີຫຍັງຕອບຢູ່ທີ່ນັ້ນ ດັ່ງນັ້ນຈຶ່ງຄວນລຶບມັນອອກກ່ອ"
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} ຕ້ອງການລະຫັດຜ່ານທີ່ບໍ່ເຄີຍຖືກຈື່ໄວ້."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} ຕ້ອງການການຢັ້ງຢືນດ້ວຍເດສກທັອບ. ເຊື່ອມຕໍ່ຄືນຈາກເຄືອຂ່າຍ."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} ຍັງເຊື່ອມຕໍ່ຢູ່. ໃຫ້ຕັດການເຊື່ອມຕໍ່ມັນກ່ອນ."
 
 msgid "The share is still mounted."
 msgstr "ພາກສ່ວນຮ່ວມຍັງຖືກມັດຕິງຢູ່."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} ບໍ່ປາກົດຢູ່ໃນລາຍການອີກແລ້ວ."
 
@@ -130,11 +119,9 @@ msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr "ອ່ານໂຟ່ນເຊີເວີບໍ່ໄດ້. ກວດທີ່ຢູ່, ການເຂົ້າສູ່ລະບົບ ແລະ ສິດອະນຸຍາດ."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} ຖືກມັດຕິງແລ້ວ ແຕ່ບໍ່ຕອບສະໜອງ."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} ບໍ່ໄດ້ຖືກມັດຕິງ."
 
@@ -147,7 +134,6 @@ msgstr "ຕ້ອງມີລະຫັດຜ່ານ."
 msgid "Unsupported authentication method."
 msgstr "ວິທີການຢືນຢັນບໍ່ໄດ້ຮັບການສະໜັບສະໜູນ."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} ເຊື່ອມຕໍ່ແລ້ວ."
 
@@ -198,7 +184,6 @@ msgstr "ຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່"
 msgid "Read-only"
 msgstr "ອ່ານ​ຢ່າງ​ດຽວ"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "ວ່າງ {free} ຈາກ {total}"
 
@@ -250,7 +235,6 @@ msgstr "ແທນທີ່ດ້ວຍ:"
 msgid "The one already there:"
 msgstr "ອັນທີ່ມີຢູ່ແລ້ວ:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "ນຳໃຊ້ກັບຂໍ້ຂັດແຍ່ງທີ່ເຫຼືອ {count} ລາຍການ"
 
@@ -274,23 +258,33 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "ແທນໄຟລ໌ໃນໂຟ່ນເດີພຽງແຕ່ຖ້າໄຟລ໌ທີ່ທ່ານກຳລັງຄັດລອກເປັນເວີຊັນໃໝ່ກວ່າ."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "ໂຟລເດີທີ່ມີ {items}"
 
 msgid "A folder"
 msgstr "ໂຟລ໌ໜຶ່ງ"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, ແກ້ໄຂ {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} ທີ່ຊື່ “{name}” ມີຢູ່ໃນ {place} ແລ້ວ."
 
 msgid "Server type"
 msgstr "ປະເພດເຊີເວີ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Address"
+msgstr "ທີ່ຢູ່"
+
+msgid "Share"
+msgstr "ສ່ວນແບ່ງ"
+
+msgid "documents"
+msgstr "ເອກະສານ"
+
+msgid "User name"
+msgstr "ຊື່ຜູ້ໃຊ້"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Password"
@@ -318,7 +312,12 @@ msgstr "ກຳລັງເຊື່ອມຕໍ່…"
 msgid "The connection worker stopped. Try again."
 msgstr "ຜູ້ປະຕິບັດການເຊື່ອມຕໍ່ໄດ້ຢຸດ. ລອງອີກເທື່ອໜຶ່ງ."
 
-#, rust-format
+msgid "Path"
+msgstr "ເສັ້ນທາງ"
+
+msgid "path, optional"
+msgstr "ເສັ້ນທາງ, ບໍ່ບັງຄັບ"
+
 msgid "{label}: cannot start a mount"
 msgstr "{label}: ເລີ່ມຕົ້ນການເຊື່ອມໂຍງບໍ່ໄດ້"
 
@@ -355,7 +354,6 @@ msgstr "ຍົກເລີກການສ້າງແລ້ວ."
 msgid "The selected items must share a folder"
 msgstr "ລາຍການທີ່ເລືອກຕ້ອງຢູ່ໃນໂຟເດີດຽວກັນ"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "ຕ້ອງມີ {tool} ເພື່ອສ້າງເອກະສານອັດນີ້."
 
@@ -374,7 +372,6 @@ msgstr "ນຳ​ອອກ"
 msgid "Properties"
 msgstr "ຄຸນສົມບັດ"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} ໂວລູມ"
 
@@ -418,26 +415,21 @@ msgstr "ແທັກໄດຣວນີ້ແບ່ງປັນກຳລັງກ
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "ບໍ່ສາມາດດຶງແທັກໄດຣວນີ້ອອກໄດ້. ຈົ່ງຖອດມັນຕ໌ໂວລູມ"
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: ການແກະຕ້ອງໃຊ້ເອກະສານອັດ."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: ບໍ່ມີໂຟລເດີສຳລັບແກະເຂົ້າ."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "ການແກະ {label} ຖືກຢຸດ."
 
 msgid "Moving to trash"
 msgstr "ກຳລັງຍ້າຍໄປຖົງປ້ອງອັດ"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: ບໍ່ມີຫຍັງຈະຂຽນອອກ."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: ເລີ່ມຂະບວນການຂຽນອອກບໍ່ໄດ້."
 
@@ -447,72 +439,57 @@ msgstr "ເປີດດ້ວຍ"
 msgid "No application is registered for this file."
 msgstr "ບໍ່ມີການລົງທະບຽນຄຳຮ້ອງສຳລັບໄຟລ໌ນີ້."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "ເປີດດ້ວຍ {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "ເປີດດ້ວຍ {name} ບໍ່ໄດ້: {error}"
 
 msgid "Untitled folder"
 msgstr "ໂຟລ໌ບໍ່ມີຊື່"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: ການວາງຕ້ອງໃຊ້ໂຟລເດີເທິງດິສກ໌."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ບໍ່ແມ່ນໄຟເທິງດິສກ໌."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ບໍ່ສາມາດຄັດລອກໂຟລເດີເຂົ້າໄປໃນຕົວມັນເອງໄດ້."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: ມີຢູ່ໃນໂຟລເດີນີ້ແລ້ວ."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ບໍ່ສາມາດຍ້າຍໂຟລເດີເຂົ້າໄປໃນຕົວມັນເອງໄດ້."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: ໃຊ້ເປັນຊື່ບໍ່ໄດ້."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: ທັນສະໄໝແລ້ວ."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: ບໍ່ໄດ້ວາງ."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "ຍົກເລີກການວາງ {items} ເຂົ້າ {place} ແລ້ວ."
 
 msgid "Operation cancelled"
 msgstr "ຍົກເລີກການດຳເນີນງານແລ້ວ"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "ຍ້າຍໄປ Trash ບໍ່ໄດ້; ລາຍການຖືກປ່ອຍໄວ້ຕາມເດີມ: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "ບໍ່ສາມາດເລີ່ມຂະບວນການສຳລັບການດຳເນີນການນີ້ໄດ້."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} ຖືກຢຸດ"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "ຍ້າຍ {rows} ໄປ Trash ແລ້ວ"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "ລຶບ {rows} ແລ້ວ"
 
@@ -531,26 +508,21 @@ msgstr "ບໍ່ມີໂຟເດີປາຍທາງ"
 msgid "Missing temporary file"
 msgstr "ບໍ່ມີໄຟລ໌ຊົ່ວຄາວ"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. ໄຟທີ່ຍ້າຍຖືກເກັບໄວ້ໃນ {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: ແຫຼ່ງກຳເນີດແລະຈຸດໝາຍປາຍທາງຄືກັນ"
 
 msgid "Could not safely back up the existing file"
 msgstr "ບໍ່ສາມາດສຳຮອງໄຟລ໌ທີ່ມີຢູ່ດ້ວຍຄວາມປອດໄພໄດ້"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "ໄຟທີ່ຊື່ {name} ມີຢູ່ແລ້ວ."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ບໍ່ແມ່ນໄຟເທິງດິສກ໌."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ບໍ່ແມ່ນໂຟລເດີເທິງດິສກ໌."
 
@@ -575,7 +547,6 @@ msgstr "ປ່ຽນຊື່ໜ້າບັນທຶກ"
 msgid "A name is needed."
 msgstr "ຕ້ອງການຊື່."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "ສິ່ງຂອງ {count}"
@@ -583,7 +554,6 @@ msgstr[0] "ສິ່ງຂອງ {count}"
 msgid "Applications"
 msgstr "ແອັບພລິເຄຊັນ"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "ວ່າງ {free} ບາຍ"
 
@@ -687,7 +657,6 @@ msgstr "ໂຟນເດີໃໝ່ (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "ໂຟ່ນເດີພໍ່"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "ເກັບໄຟ {count} ໄຟໃນໂຟລເດີປັດຈຸບັນ"
@@ -821,7 +790,6 @@ msgstr "ປິດຕົວຢ່າງ"
 msgid "Select a file to preview"
 msgstr "ເລືອກໄຟລ໌ເພື່ອສະແດງຕົວຢ່າງ"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "ເລືອກໄຟລ໌ {count} ຢູ່ · {size} ໃນໄຟລ໌"
@@ -832,7 +800,6 @@ msgstr "ເນື້ອຫາ"
 msgid "Reading…"
 msgstr "ກຳລັງອ່ານ…"
 
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -851,6 +818,9 @@ msgstr "ບໍ່ຮູ້ຂະໜາດ"
 
 msgid "Link Target"
 msgstr "ເປົ້າໝາຍລິງກ໌"
+
+msgid "Archive"
+msgstr "ໄຟລ໌ບີບອັດ"
 
 msgid "Copy Location"
 msgstr "ຄັດລອກຕຳແໜ່ງ"
@@ -891,27 +861,22 @@ msgstr "ກຳລັງຄົ້ນຫາ…"
 msgid "That search is too long to send."
 msgstr "ການຄົ້ນຫານັ້ນຍາວເກີນໄປທີ່ຈະສົ່ງ."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "ກຳລັງສ້າງດັດຊະນີ {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "ກຳລັງສ້າງດັດຊະນີ {what} — ເຮັດແລ້ວ {done} ຈາກ {total}"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "ສະແດງ {shown} ຈາກ {total} ລາຍການທີ່ກົງກັນ"
 
 msgid "No matches"
 msgstr "ບໍ່ມີຜົນກົງກັນ"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "ສິ່ງຂອງ {count}"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "ການຄົ້ນຫາບໍ່ມີ: {reason}"
 
@@ -977,7 +942,6 @@ msgstr "ຄວາມໄວໃນການຖ່າຍທອດ"
 msgid "Measuring speed…"
 msgstr "ຄວາມໄວໃນການວັດແທກ…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} ຈາກ {from} ໄປ {to}"
 
@@ -1002,37 +966,29 @@ msgstr "ຢຸດຊົ່ວຄາວ"
 msgid "Preparing…"
 msgstr "ກຳລັງກະກຽມ…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "ຢຸດຊົ່ວຄາວ · {percent}% cສຳເລັດ"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cສຳເລັດ"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "ຢຸດຊົ່ວຄາວ · {written} ຂຽນແລ້ວ"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} ຈົນເຖິງຕອນນີ້"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "ປະມານ {count} ວິນາທີ"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "ສິ່ງຂອງ {count}"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "ປະມານ {count} ຊົ່ວໂມງ"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "ປະມານ {count} ມື້"
@@ -1049,7 +1005,6 @@ msgstr "ຍົກເລີກທັງໝົດ"
 msgid "In progress"
 msgstr "ກຳລັງດຳເນີນ"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "ການປະຕິບັດງານກັບໄຟ ({count}) · {status}"
 
@@ -1060,38 +1015,30 @@ msgstr "ສືບຕໍ່ທັງໝົດ"
 msgid "Show transfer details"
 msgstr "ສະແດງລາຍລະອຽດການໂອນ"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "ຍ້າຍ {rows} ກັບຄືນຈາກ Trash ແລ້ວ"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "ຍ້າຍກັບ {rows} ແລ້ວ"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "ນຳອອກ {rows} ແລ້ວ"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " ກວດ {folder} ເບິ່ງໄຟທີ່ບໍ່ໄດ້ກູ້ຄືນ."
 
 msgid "Undoing stopped"
 msgstr "ການຖອນກັບຄືນໄດ້ຢຸດແລ້ວ"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "ແທນທີ່ {name}, ເນື້ອຫາເກົ່າຫາຍໄປແລ້ວ."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "ແທນທີ່ {name}, ແລະບໍ່ສາມາດເກັບໄວ້ໄດ້."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "ກູ້ {name} ຄືນບໍ່ໄດ້ ({error}). ຕົນເດີມຖືກເກັບໄວ້ຢູ່ {place}"
 
-#, rust-format
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "ເລືອກແລ້ວ {count} ຈາກ {shown} ລາຍການ"
@@ -1124,11 +1071,9 @@ msgstr "ເມນູຫຼັກ"
 msgid "Could not start loading this collection."
 msgstr "ບໍ່ສາມາດເລີ່ມໂຫຼດຊຸດນີ້ໄດ້."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: ເລີ່ມຕົວອ່ານບໍ່ໄດ້."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: ການປ່ຽນແປງຢູ່ທີ່ນີ້ຈະບໍ່ປາກົດຈົນກວ່າໂຟ່ນນີ້ຈະໂຫຼດໃໝ່."
 
@@ -1141,7 +1086,6 @@ msgstr "ບໍ່ມີໄຟລ໌ຫຼ້າສຸດ"
 msgid "Nothing starred yet"
 msgstr "ຍັງບໍ່ມີສິ່ງໃດຖືກໝາຍດ້ວຍດາວ"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} ບໍ່ສາມາດໃຊ້ໄດ້"
 
@@ -1151,7 +1095,6 @@ msgstr "ເຂົ້າຮູບແບບຜູ້ຈັດການ"
 msgid "Restore this item from Trash before opening it."
 msgstr "ຟື້ນຟູລາຍການນີ້ຈາກຂອງເສດກ່ອ"
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "ເປີດ {name} ບໍ່ໄດ້: {error}"
 
@@ -1177,10 +1120,6 @@ msgstr "ການເບິ່ງ ແລະ ການຈັດລຽງ"
 
 msgid "Search files"
 msgstr "ຄົ້ນຫາໄຟລ໌"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Address"
-msgstr "ທີ່ຢູ່"
 
 msgid "Filter names in this folder"
 msgstr "ກັ່ນຕອງຊື່ໃນໂຟ່ນນີ້"
@@ -1225,7 +1164,6 @@ msgstr "ການເບິ່ງ"
 msgid "Sort By"
 msgstr "ຈັດລຽງຕາມ"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "ເປີດການເຊື່ອມຕໍ່ເຄືອຂ່າຍບໍ່ໄດ້: {error}"
 
@@ -1253,11 +1191,9 @@ msgstr "ສ້າງລິນກໍບໍ່ໄດ້."
 msgid "Restoring from Trash"
 msgstr "ກຳລັງກູ້ຄືນຈາກ Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "ລຶບໄຊດ໌ເຮັດໝາຍໄວ້ ສຳລັບ {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "ເພີ່ມໃສ່ບັນຊີຫນັງສືທີ່ຕ້ອງການ {name}"
 
@@ -1267,7 +1203,6 @@ msgstr "ປ່ຽນຊື່ບຸກມາກແລ້ວ"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "ໜ້າບັນທຶກນັ້ນບໍ່ຢູ່ໃນແຜ່ນຂ້າງອີກຕໍ່ໄປ"
 
-#, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "ລຶບ {count} ລາຍການຢ່າງຖາວອນບໍ?"
@@ -1278,7 +1213,6 @@ msgstr "ລາຍການເຫຼົ່ານີ້ບໍ່ສາມາດເ
 msgid "Delete Permanently"
 msgstr "ລຶບຢ່າງຖາວອນ"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "ຄັດລອກໄຟບໍ່ໄດ້: {error}"
 
@@ -1345,7 +1279,6 @@ msgstr "ການເຊື່ອມຕໍ່ຂອງຜູ້ຈັດການ
 msgid "Select a file or folder first."
 msgstr "ເລືອກໄຟລ໌ ຫຼື ໂຟ່ນເດີກ່ອນ."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "ລຶບ {path} ແລະ ເນື້ອຫາທັງໝົດຂອງມັນຢ່າງຖາວອນບໍ?"
 
