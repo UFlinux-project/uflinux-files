@@ -28,6 +28,22 @@ use ufm_core::paths;
 use ufm_mount::{MountRecord, MountState, Protocol, Share};
 use ufm_vfs::FsHints;
 
+/// The badge word for one mount answer.
+///
+/// The mount monitor answers with an enum and the card keeps the English token, because
+/// the buttons a card offers are chosen by comparing that token. The words therefore live
+/// here, next to the label that shows them, which is also where the template can see them.
+///
+/// Translators: each is a one-word or two-word badge on a drive or network share card,
+/// under the name of the drive. `Not connected` is a share the kernel no longer has.
+pub(super) fn mount_state_words(state: ufm_mount::MountState) -> &'static str {
+    match state {
+        ufm_mount::MountState::Mounted => super::window::mark("Connected"),
+        ufm_mount::MountState::Stale => super::window::mark("Disconnected"),
+        ufm_mount::MountState::Absent => super::window::mark("Not connected"),
+    }
+}
+
 /// Which card was activated, or which share a Disconnect button was pressed for.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum CardId {
@@ -61,6 +77,7 @@ pub struct Card {
     /// "46.2 GB free of 232 GB", or the mount point when there is no size to show.
     pub usage: String,
     /// "Connected" / "Disconnected" / "Not connected" on a share, nothing elsewhere.
+    /// A token to compare, not words to show: use `state_words`.
     pub state: Option<&'static str>,
     /// Whether activating the card goes somewhere. A desktop folder that does not
     /// exist is described but not walked into.
@@ -108,7 +125,7 @@ where
                 .unwrap_or_else(|| record.share.display())
         };
         card.fraction = hints.used_fraction();
-        card.state = Some(state.label());
+        card.state = Some(mount_state_words(state));
         // A share the kernel no longer has is still listed — the record is the
         // user's — but walking into its mount point would only produce an error,
         // so the card says so and leaves the Disconnect button to fix it.
@@ -413,12 +430,18 @@ impl VolumeRow {
         self.root.set_tooltip_text(Some(&card.detail));
         self.name.set_label(&card.label);
         let low = card.fraction.is_some_and(|used| used >= 0.9);
+        // The warning sits in the same joined line as the usage figure, so it is translated here
+        // rather than by running `tr` over the finished sentence.
+        let low_words = crate::tr("Low space");
+        // The mount or device state is a token elsewhere (`card.state == Some("Not mounted")`
+        // decides which buttons to offer), so the token is translated only on its way to the label.
+        let state_words = card.state.filter(|s| *s != card.usage).map(crate::tr);
         let mut details = vec![card.usage.as_str()];
-        if let Some(state) = card.state.filter(|s| *s != card.usage) {
+        if let Some(state) = state_words.as_deref() {
             details.push(state);
         }
         if low {
-            details.push("Low space");
+            details.push(&low_words);
             self.bar.add_css_class("error");
         } else {
             self.bar.remove_css_class("error");
@@ -746,7 +769,7 @@ fn build(card: &Card, hooks: &Rc<Hooks>) -> gtk::FlowBoxChild {
     lines.append(&meta(&card.usage, gtk::pango::EllipsizeMode::End));
     lines.append(&meta(&card.detail, gtk::pango::EllipsizeMode::Middle));
     if let Some(state) = card.state.filter(|state| *state != card.usage) {
-        lines.append(&meta(state, gtk::pango::EllipsizeMode::None));
+        lines.append(&meta(&crate::tr(state), gtk::pango::EllipsizeMode::None));
     }
     body.append(&lines);
 

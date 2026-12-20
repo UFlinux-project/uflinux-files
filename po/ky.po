@@ -199,6 +199,17 @@ msgstr "Клипборддогу файлдарды окуу мүмкүн бол
 msgid "Cannot start a reader."
 msgstr "Окугучту баштоо мүмкүн эмес."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Туташкан"
+
+msgid "Disconnected"
+msgstr "Ажыратылган"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Not connected"
+msgstr "Туташкан эмес"
+
 msgid "Read-only"
 msgstr "Окуу гана"
 
@@ -211,6 +222,9 @@ msgstr "Форматтоо…"
 
 msgid "Mount"
 msgstr "Орнотуу"
+
+msgid "Low space"
+msgstr "Бош жер аз"
 
 msgid "Preferred Folders"
 msgstr "Артыкчылыктуу каталогдор"
@@ -384,8 +398,26 @@ msgstr "{size} Объект"
 msgid "DVD Drive"
 msgstr "DVD жүргүзгүчү"
 
+msgid "No disc"
+msgstr "Диск жок"
+
 msgid "No readable disc"
 msgstr "Окула турган диск жок"
+
+msgid "Unformatted"
+msgstr "Форматталган эмес"
+
+msgid "Locked"
+msgstr "Кулпуланган"
+
+msgid "Not mounted"
+msgstr "Тиркелген эмес"
+
+msgid "Unsupported"
+msgstr "Колдолгон эмес"
+
+msgid "Mounted"
+msgstr "Тиркелген"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks ачыла алган жок."
@@ -509,6 +541,9 @@ msgstr "Чаптоого эч нерсе жок."
 
 msgid "Multiple folders"
 msgstr "Бир нече каталог"
+
+msgid "Missing destination"
+msgstr "Бара турган каталог көрсөтүлгөн эмес"
 
 msgid "Missing destination directory"
 msgstr "Бара турган каталог көрсөтүлгөн эмес"
@@ -1417,6 +1452,12 @@ msgstr "Жупташкан үстүнкү көрсөткүч"
 
 msgid "Tabs and panes"
 msgstr "Өтмөктөр жана панелдер"
+
+msgid "Navigation"
+msgstr "Багыттоо"
+
+msgid "Switch views"
+msgstr "Көрүнүштөрдү алмаштыруу"
 
 msgid "Next tab"
 msgstr "Кийинки өтмөк"

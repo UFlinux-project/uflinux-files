@@ -197,6 +197,17 @@ msgstr "Tidak dapat membaca fail papan keratan."
 msgid "Cannot start a reader."
 msgstr "Tidak dapat memulakan pembaca."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Bersambung"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Terputus"
+
+msgid "Not connected"
+msgstr "Tidak bersambung"
+
 msgid "Read-only"
 msgstr "Baca-sahaja"
 
@@ -209,6 +220,9 @@ msgstr "Format…"
 
 msgid "Mount"
 msgstr "Pasang"
+
+msgid "Low space"
+msgstr "Ruang sedikit"
 
 msgid "Preferred Folders"
 msgstr "Folder Keutamaan"
@@ -384,8 +398,26 @@ msgstr "{size} Isipadu"
 msgid "DVD Drive"
 msgstr "Pemacu DVD"
 
+msgid "No disc"
+msgstr "Tiada cakera"
+
 msgid "No readable disc"
 msgstr "Tiada cakera yang boleh dibaca"
+
+msgid "Unformatted"
+msgstr "Tidak diformat"
+
+msgid "Locked"
+msgstr "Dikunci"
+
+msgid "Not mounted"
+msgstr "Belum dipasang"
+
+msgid "Unsupported"
+msgstr "Tidak disokong"
+
+msgid "Mounted"
+msgstr "Dipasang"
 
 msgid "Could not open GNOME Disks."
 msgstr "Tidak dapat membuka GNOME Disks."
@@ -512,6 +544,9 @@ msgstr "Tiada apa-apa untuk ditampal."
 
 msgid "Multiple folders"
 msgstr "Berbilang folder"
+
+msgid "Missing destination"
+msgstr "Destinasi tiada"
 
 msgid "Missing destination directory"
 msgstr "Folder destinasi tiada"
@@ -1434,6 +1469,12 @@ msgstr "Tab berpasangan"
 
 msgid "Tabs and panes"
 msgstr "Tab dan panel"
+
+msgid "Navigation"
+msgstr "Navigasi"
+
+msgid "Switch views"
+msgstr "Tukar paparan"
 
 msgid "Next tab"
 msgstr "Tab seterusnya"

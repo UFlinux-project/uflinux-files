@@ -193,6 +193,17 @@ msgstr "Ikke kunne lese clipboard-filer."
 msgid "Cannot start a reader."
 msgstr "Ikke kan starte en leser."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Tilkoblet"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Frakoblet"
+
+msgid "Not connected"
+msgstr "Ikke tilkoblet"
+
 msgid "Read-only"
 msgstr "Skrivebeskyttet"
 
@@ -205,6 +216,9 @@ msgstr "Formater…"
 
 msgid "Mount"
 msgstr "Monter"
+
+msgid "Low space"
+msgstr "Lite plass"
 
 msgid "Preferred Folders"
 msgstr "Favorittmapper"
@@ -381,8 +395,26 @@ msgstr "{size} Volum"
 msgid "DVD Drive"
 msgstr "DVD-stasjon"
 
+msgid "No disc"
+msgstr "Ingen plate"
+
 msgid "No readable disc"
 msgstr "Ingen lesbar plate"
+
+msgid "Unformatted"
+msgstr "Uformatert"
+
+msgid "Locked"
+msgstr "Låst"
+
+msgid "Not mounted"
+msgstr "Ikke montert"
+
+msgid "Unsupported"
+msgstr "Ustøttet"
+
+msgid "Mounted"
+msgstr "Montert"
 
 msgid "Could not open GNOME Disks."
 msgstr "Ikke kunne åpne GNOME Disks."
@@ -506,6 +538,9 @@ msgstr "Ingen å lime inn."
 
 msgid "Multiple folders"
 msgstr "Flere mapper"
+
+msgid "Missing destination"
+msgstr "Målmappe mangler"
 
 msgid "Missing destination directory"
 msgstr "Målmappen mangler"
@@ -1439,6 +1474,12 @@ msgstr "Parret tab"
 
 msgid "Tabs and panes"
 msgstr "Faner og paneler"
+
+msgid "Navigation"
+msgstr "Navigasjon"
+
+msgid "Switch views"
+msgstr "Bytt visning"
 
 msgid "Next tab"
 msgstr "Neste fane"

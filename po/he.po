@@ -188,6 +188,16 @@ msgstr "לא ניתן היה לקרוא קבצי השמאלון."
 msgid "Cannot start a reader."
 msgstr "אי אפשר להתחיל קורא."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "מחובר"
+
+msgid "Disconnected"
+msgstr "מנותק"
+
+msgid "Not connected"
+msgstr "לא מחובר"
+
 msgid "Read-only"
 msgstr "קריאה בלבד"
 
@@ -200,6 +210,9 @@ msgstr "אתחול…"
 
 msgid "Mount"
 msgstr "הרכבה"
+
+msgid "Low space"
+msgstr "אין מספיק מקום"
 
 msgid "Preferred Folders"
 msgstr "תיקיות מועדפות"
@@ -373,8 +386,26 @@ msgstr "{size} עוצמת שמע"
 msgid "DVD Drive"
 msgstr "כונן DVD"
 
+msgid "No disc"
+msgstr "אין דיסק"
+
 msgid "No readable disc"
 msgstr "אין דיסק קריא"
+
+msgid "Unformatted"
+msgstr "לא מפורמט"
+
+msgid "Locked"
+msgstr "נעול"
+
+msgid "Not mounted"
+msgstr "לא מעוגן"
+
+msgid "Unsupported"
+msgstr "לא נתמך"
+
+msgid "Mounted"
+msgstr "מעוגן"
 
 msgid "Could not open GNOME Disks."
 msgstr "לא ניתן היה לפתוח את GNOME Disks."
@@ -496,6 +527,9 @@ msgstr "אין מה לתלות."
 
 msgid "Multiple folders"
 msgstr "מספר תיקיות"
+
+msgid "Missing destination"
+msgstr "יעד חסר"
 
 msgid "Missing destination directory"
 msgstr "חסרה תיקיית יעד"
@@ -1435,6 +1469,12 @@ msgstr "לשונית משולבת"
 
 msgid "Tabs and panes"
 msgstr "לשוניות וחלוניות"
+
+msgid "Navigation"
+msgstr "ניווט"
+
+msgid "Switch views"
+msgstr "החלפת תצוגות"
 
 msgid "Next tab"
 msgstr "הלשונית הבאה"

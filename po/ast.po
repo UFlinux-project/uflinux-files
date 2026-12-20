@@ -198,6 +198,17 @@ msgstr "Non puiden ler os ficheiros de lapis."
 msgid "Cannot start a reader."
 msgstr "Non podo iniciar un lector."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Coneutáu"
+
+msgid "Disconnected"
+msgstr "Desconectáu"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Not connected"
+msgstr "Ensin conexón"
+
 msgid "Read-only"
 msgstr "Namái llectura"
 
@@ -210,6 +221,9 @@ msgstr "Formatea…"
 
 msgid "Mount"
 msgstr "Montar"
+
+msgid "Low space"
+msgstr "Pocu espaciu"
 
 msgid "Preferred Folders"
 msgstr "Carpeta preferidas"
@@ -384,8 +398,26 @@ msgstr "{size} Volumen"
 msgid "DVD Drive"
 msgstr "Unidá de DVD"
 
+msgid "No disc"
+msgstr "Ensin discu"
+
 msgid "No readable disc"
 msgstr "Nun hai nengún discu llexible"
+
+msgid "Unformatted"
+msgstr "Ensin formatar"
+
+msgid "Locked"
+msgstr "Bloquiáu"
+
+msgid "Not mounted"
+msgstr "Nun montáu"
+
+msgid "Unsupported"
+msgstr "Non sofitáu"
+
+msgid "Mounted"
+msgstr "Montáu"
 
 msgid "Could not open GNOME Disks."
 msgstr "Non se puido abrir GNOME Disks."
@@ -510,6 +542,9 @@ msgstr "Non hai nada que pegar."
 
 msgid "Multiple folders"
 msgstr "Delles carpetes"
+
+msgid "Missing destination"
+msgstr "Falta'l destín"
 
 msgid "Missing destination directory"
 msgstr "Falta la carpeta de destín"
@@ -1420,6 +1455,12 @@ msgstr "Ficha biaxial"
 
 msgid "Tabs and panes"
 msgstr "Fiches y paneles"
+
+msgid "Navigation"
+msgstr "Navegación"
+
+msgid "Switch views"
+msgstr "Cambiar vistes"
 
 msgid "Next tab"
 msgstr "Pestaña siguiente"

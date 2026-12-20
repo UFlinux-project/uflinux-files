@@ -183,6 +183,15 @@ msgstr "無法讀取剪貼簿檔案。"
 msgid "Cannot start a reader."
 msgstr "無法啟動讀取器。"
 
+msgid "Connected"
+msgstr "已連線"
+
+msgid "Disconnected"
+msgstr "已中斷連線"
+
+msgid "Not connected"
+msgstr "未連線"
+
 msgid "Read-only"
 msgstr "唯讀"
 
@@ -195,6 +204,9 @@ msgstr "格式化…"
 
 msgid "Mount"
 msgstr "掛載"
+
+msgid "Low space"
+msgstr "空間不足"
 
 msgid "Preferred Folders"
 msgstr "首選資料夾"
@@ -360,8 +372,26 @@ msgstr "{size} 體積"
 msgid "DVD Drive"
 msgstr "DVD 裝置"
 
+msgid "No disc"
+msgstr "無光碟"
+
 msgid "No readable disc"
 msgstr "沒有可讀的光碟"
+
+msgid "Unformatted"
+msgstr "未格式化"
+
+msgid "Locked"
+msgstr "已鎖定"
+
+msgid "Not mounted"
+msgstr "未掛載"
+
+msgid "Unsupported"
+msgstr "不支援"
+
+msgid "Mounted"
+msgstr "已掛載"
 
 msgid "Could not open GNOME Disks."
 msgstr "無法開啟 GNOME 磁碟。"
@@ -482,6 +512,9 @@ msgstr "沒有可貼上的內容。"
 
 msgid "Multiple folders"
 msgstr "多個資料夾"
+
+msgid "Missing destination"
+msgstr "缺少目標資料夾"
 
 msgid "Missing destination directory"
 msgstr "缺少目標資料夾"
@@ -1363,6 +1396,12 @@ msgstr "已配對的分頁"
 
 msgid "Tabs and panes"
 msgstr "分頁與窗格"
+
+msgid "Navigation"
+msgstr "導覽"
+
+msgid "Switch views"
+msgstr "切換檢視"
 
 msgid "Next tab"
 msgstr "下一個分頁"

@@ -190,6 +190,17 @@ msgstr "تعذّرت قراءة ملفات الحافظة."
 msgid "Cannot start a reader."
 msgstr "لا يمكن بدء قارئ."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "متصل"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "منفصل"
+
+msgid "Not connected"
+msgstr "غير متصل"
+
 msgid "Read-only"
 msgstr "قراءة فقط"
 
@@ -202,6 +213,9 @@ msgstr "هيّء…"
 
 msgid "Mount"
 msgstr "ركّب"
+
+msgid "Low space"
+msgstr "مساحة قليلة"
 
 msgid "Preferred Folders"
 msgstr "المجلدات المفضّلة"
@@ -379,8 +393,26 @@ msgstr "{size} الحجم"
 msgid "DVD Drive"
 msgstr "مشغّل DVD"
 
+msgid "No disc"
+msgstr "لا يوجد قرص"
+
 msgid "No readable disc"
 msgstr "لا يوجد قرص قابل للقراءة"
+
+msgid "Unformatted"
+msgstr "غير مهيّأ"
+
+msgid "Locked"
+msgstr "مقفل"
+
+msgid "Not mounted"
+msgstr "غير مركَّب"
+
+msgid "Unsupported"
+msgstr "غير مدعوم"
+
+msgid "Mounted"
+msgstr "مركَّب"
 
 msgid "Could not open GNOME Disks."
 msgstr "تعذّر فتح أقراص GNOME."
@@ -501,6 +533,9 @@ msgstr "لا يوجد ما يُلصق."
 
 msgid "Multiple folders"
 msgstr "عدة مجلدات"
+
+msgid "Missing destination"
+msgstr "لا توجد وجهة"
 
 msgid "Missing destination directory"
 msgstr "مجلد الوجهة غير موجود"
@@ -1455,6 +1490,12 @@ msgstr "تبويب مقترن"
 
 msgid "Tabs and panes"
 msgstr "التبويبات واللوحات"
+
+msgid "Navigation"
+msgstr "التنقّل"
+
+msgid "Switch views"
+msgstr "تبديل طرق العرض"
 
 msgid "Next tab"
 msgstr "التبويب التالي"

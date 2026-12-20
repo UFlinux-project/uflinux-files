@@ -194,6 +194,16 @@ msgstr "Kunne ikkje lese klippbordfila."
 msgid "Cannot start a reader."
 msgstr "Kan ikkje starte ein lesar."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Tilkopla"
+
+msgid "Disconnected"
+msgstr "Fråkopla"
+
+msgid "Not connected"
+msgstr "Ikkje tilkopla"
+
 msgid "Read-only"
 msgstr "Skriveverna"
 
@@ -206,6 +216,9 @@ msgstr "Formater …"
 
 msgid "Mount"
 msgstr "Montér"
+
+msgid "Low space"
+msgstr "Lita plass"
 
 msgid "Preferred Folders"
 msgstr "Føretrekte mapper"
@@ -380,8 +393,26 @@ msgstr "{size} Volum"
 msgid "DVD Drive"
 msgstr "DVD-stasjon"
 
+msgid "No disc"
+msgstr "Ingen plate"
+
 msgid "No readable disc"
 msgstr "Ingen lesbar plate"
+
+msgid "Unformatted"
+msgstr "Uformatert"
+
+msgid "Locked"
+msgstr "Låst"
+
+msgid "Not mounted"
+msgstr "Ikkje montert"
+
+msgid "Unsupported"
+msgstr "Ikkje stødd"
+
+msgid "Mounted"
+msgstr "Montert"
 
 msgid "Could not open GNOME Disks."
 msgstr "Kunne ikkje opne GNOME Disks."
@@ -504,6 +535,9 @@ msgstr "Ingenting å lime inn."
 
 msgid "Multiple folders"
 msgstr "Fleire mapper"
+
+msgid "Missing destination"
+msgstr "Målmappa manglar"
 
 msgid "Missing destination directory"
 msgstr "Målmappa manglar"
@@ -1432,6 +1466,12 @@ msgstr "Parvis tabulator"
 
 msgid "Tabs and panes"
 msgstr "Faner og panel"
+
+msgid "Navigation"
+msgstr "Navigasjon"
+
+msgid "Switch views"
+msgstr "Byt vising"
 
 msgid "Next tab"
 msgstr "Neste fane"

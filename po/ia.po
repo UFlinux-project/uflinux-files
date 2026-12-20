@@ -193,6 +193,17 @@ msgstr "Non poto legere i files del clipboard."
 msgid "Cannot start a reader."
 msgstr "Non poto iniziare un lector."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Connectite"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Disconectate"
+
+msgid "Not connected"
+msgstr "Non connectite"
+
 msgid "Read-only"
 msgstr "Sol lectura"
 
@@ -205,6 +216,9 @@ msgstr "Formato…"
 
 msgid "Mount"
 msgstr "Monta"
+
+msgid "Low space"
+msgstr "Spatio insuficiente"
 
 msgid "Preferred Folders"
 msgstr "Folderes Preferitos"
@@ -380,8 +394,26 @@ msgstr "{size} Volume"
 msgid "DVD Drive"
 msgstr "Unitate DVD"
 
+msgid "No disc"
+msgstr "Nulle disco"
+
 msgid "No readable disc"
 msgstr "Nulle disco legibile"
+
+msgid "Unformatted"
+msgstr "Non formate"
+
+msgid "Locked"
+msgstr "Blocate"
+
+msgid "Not mounted"
+msgstr "Non montate"
+
+msgid "Unsupported"
+msgstr "Non supportate"
+
+msgid "Mounted"
+msgstr "Montate"
 
 msgid "Could not open GNOME Disks."
 msgstr "Non potuit aperi GNOME Disks."
@@ -504,6 +536,9 @@ msgstr "Nihil est ad colligandum."
 
 msgid "Multiple folders"
 msgstr "Plure dossiers"
+
+msgid "Missing destination"
+msgstr "Destination mancante"
 
 msgid "Missing destination directory"
 msgstr "Le carpeta de destination manca"
@@ -1422,6 +1457,12 @@ msgstr "Tabulacion apparia"
 
 msgid "Tabs and panes"
 msgstr "Schedas e pannellos"
+
+msgid "Navigation"
+msgstr "Navigation"
+
+msgid "Switch views"
+msgstr "Cambiar de vista"
 
 msgid "Next tab"
 msgstr "Scheda sequente"

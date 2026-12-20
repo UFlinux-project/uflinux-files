@@ -196,6 +196,16 @@ msgstr "Klipbord fayllarini o'qiy olmadim."
 msgid "Cannot start a reader."
 msgstr "O'qish dasturini ishga tushira olmayapman."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Ulangan"
+
+msgid "Disconnected"
+msgstr "Ulanish uzilgan"
+
+msgid "Not connected"
+msgstr "Ulanmagan"
+
 msgid "Read-only"
 msgstr "Faqat oʻqishga"
 
@@ -208,6 +218,9 @@ msgstr "Formatlash…"
 
 msgid "Mount"
 msgstr "Tog'"
+
+msgid "Low space"
+msgstr "Boʻsh joy kam"
 
 msgid "Preferred Folders"
 msgstr "Afzal qilingan papkalar"
@@ -382,8 +395,26 @@ msgstr "{size} Volum"
 msgid "DVD Drive"
 msgstr "DVD drayveri"
 
+msgid "No disc"
+msgstr "Disk yoʻq"
+
 msgid "No readable disc"
 msgstr "O‘qib bo‘ladigan disk yo‘q"
+
+msgid "Unformatted"
+msgstr "Formatlanmagan"
+
+msgid "Locked"
+msgstr "Qulflangan"
+
+msgid "Not mounted"
+msgstr "Biriktirilmagan"
+
+msgid "Unsupported"
+msgstr "Qoʻllab-quvvatlanmaydi"
+
+msgid "Mounted"
+msgstr "Biriktirilgan"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disksni ochib bo‘lmadi."
@@ -507,6 +538,9 @@ msgstr "Choplash uchun hech narsa yo‘q."
 
 msgid "Multiple folders"
 msgstr "bir nechta papka"
+
+msgid "Missing destination"
+msgstr "Manzil papkasi topilmadi"
 
 msgid "Missing destination directory"
 msgstr "Manzil papkasi topilmadi"
@@ -1442,6 +1476,12 @@ msgstr "Juftlangan tab"
 
 msgid "Tabs and panes"
 msgstr "Tablar va panellar"
+
+msgid "Navigation"
+msgstr "Harakatlanish"
+
+msgid "Switch views"
+msgstr "Koʻrinishni almashtirish"
 
 msgid "Next tab"
 msgstr "Keyingi tab"

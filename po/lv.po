@@ -193,6 +193,17 @@ msgstr "Neizdevās nolasīt klipbordas failus."
 msgid "Cannot start a reader."
 msgstr "Nevar sākt lasītāju."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Savienots"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Atvienots"
+
+msgid "Not connected"
+msgstr "Nav savienots"
+
 msgid "Read-only"
 msgstr "Tikai lasāms"
 
@@ -205,6 +216,9 @@ msgstr "Formatēt…"
 
 msgid "Mount"
 msgstr "Montēt"
+
+msgid "Low space"
+msgstr "Maz vietas"
 
 msgid "Preferred Folders"
 msgstr "Preferētie mapes"
@@ -381,8 +395,26 @@ msgstr "{size} Apjoms"
 msgid "DVD Drive"
 msgstr "DVD diskdzinis"
 
+msgid "No disc"
+msgstr "Nav diska"
+
 msgid "No readable disc"
 msgstr "Nav nolasāma diska"
+
+msgid "Unformatted"
+msgstr "Neformatēts"
+
+msgid "Locked"
+msgstr "Noslēgts"
+
+msgid "Not mounted"
+msgstr "Nav montēts"
+
+msgid "Unsupported"
+msgstr "Neatbalstīts"
+
+msgid "Mounted"
+msgstr "Montēts"
 
 msgid "Could not open GNOME Disks."
 msgstr "Neizdevās atvērt GNOME Disks."
@@ -505,6 +537,9 @@ msgstr "Nav ko ielīmēt."
 
 msgid "Multiple folders"
 msgstr "Vairākas mapes"
+
+msgid "Missing destination"
+msgstr "Nav norādīta mērķa mape"
 
 msgid "Missing destination directory"
 msgstr "Nav norādīta mērķa mape"
@@ -1448,6 +1483,12 @@ msgstr "Pāra tabula"
 
 msgid "Tabs and panes"
 msgstr "Cilnes un rūtis"
+
+msgid "Navigation"
+msgstr "Navigācija"
+
+msgid "Switch views"
+msgstr "Pārslēgt skatus"
 
 msgid "Next tab"
 msgstr "Nākamā cilne"

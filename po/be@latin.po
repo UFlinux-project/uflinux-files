@@ -200,6 +200,17 @@ msgstr "Nie ŭdałosia pračytać fajły bufieru abmienu."
 msgid "Cannot start a reader."
 msgstr "Niemahčyma zapuscić čytač."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Złučana"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Adkłiučana"
+
+msgid "Not connected"
+msgstr "Nie złučana"
+
 msgid "Read-only"
 msgstr "Tolki čytany"
 
@@ -212,6 +223,9 @@ msgstr "Farmatavać…"
 
 msgid "Mount"
 msgstr "Montaž"
+
+msgid "Low space"
+msgstr "Mała miesca"
 
 msgid "Preferred Folders"
 msgstr "Pieravažnyja papki"
@@ -385,8 +399,26 @@ msgstr "{size} Abjom"
 msgid "DVD Drive"
 msgstr "Prystaŭka DVD"
 
+msgid "No disc"
+msgstr "Niama dyska"
+
 msgid "No readable disc"
 msgstr "Niama dyska, prydatnaha dla čytannia"
+
+msgid "Unformatted"
+msgstr "Biez farmatavannia"
+
+msgid "Locked"
+msgstr "Zabłakiravana"
+
+msgid "Not mounted"
+msgstr "Nie zmantavana"
+
+msgid "Unsupported"
+msgstr "Nie padtrymłivajecca"
+
+msgid "Mounted"
+msgstr "Zmantavana"
 
 msgid "Could not open GNOME Disks."
 msgstr "Не ўдалося адкрыць GNOME Disks."
@@ -487,7 +519,8 @@ msgstr "Apieracyja skasavana"
 
 #, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
-msgstr "Nie ŭdałosia pieraniesci ŭ Trash; elemient zastaŭsia na miescy: {error}"
+msgstr ""
+"Nie ŭdałosia pieraniesci ŭ Trash; elemient zastaŭsia na miescy: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Nie ŭdałosia zapuscić praces dla hetaj apieracyi."
@@ -509,6 +542,9 @@ msgstr "Niama čaho ŭstavić."
 
 msgid "Multiple folders"
 msgstr "Niekalki papak"
+
+msgid "Missing destination"
+msgstr "Niama punkta pryznačennia"
 
 msgid "Missing destination directory"
 msgstr "Niama papki pryznačennia"
@@ -1141,7 +1177,9 @@ msgstr "{path}: nie ŭdałosia zapuscić čytalnik."
 
 #, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
-msgstr "{path}: zmieny nie buduć bačnyja, pakul hetaja papka nie budzie pierazahružana."
+msgstr ""
+"{path}: zmieny nie buduć bačnyja, pakul hetaja papka nie budzie "
+"pierazahružana."
 
 msgid "Trash is empty"
 msgstr "Smiecci pustyja"
@@ -1441,6 +1479,12 @@ msgstr "Paparnaje ŭkładka"
 
 msgid "Tabs and panes"
 msgstr "Układki i paneli"
+
+msgid "Navigation"
+msgstr "Navihacyja"
+
+msgid "Switch views"
+msgstr "Pierakłiučennie vidaŭ"
 
 msgid "Next tab"
 msgstr "Nastupnaja ŭkładka"

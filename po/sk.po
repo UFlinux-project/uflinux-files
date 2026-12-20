@@ -194,6 +194,16 @@ msgstr "Nemožno čítať súbory klienta."
 msgid "Cannot start a reader."
 msgstr "Nie je možné spustiť čítací program."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Pripojené"
+
+msgid "Disconnected"
+msgstr "Odpojené"
+
+msgid "Not connected"
+msgstr "Nepripojené"
+
 msgid "Read-only"
 msgstr "Iba na čítanie"
 
@@ -206,6 +216,9 @@ msgstr "Formátovať…"
 
 msgid "Mount"
 msgstr "Nainštalovať"
+
+msgid "Low space"
+msgstr "Málo miesta"
 
 msgid "Preferred Folders"
 msgstr "Preferované súbory"
@@ -380,8 +393,26 @@ msgstr "Zväzok {size}"
 msgid "DVD Drive"
 msgstr "Jednotka DVD"
 
+msgid "No disc"
+msgstr "Žiadny čitateľný disk"
+
 msgid "No readable disc"
 msgstr "Žiadny čitateľný disk"
+
+msgid "Unformatted"
+msgstr "Nenaformátované"
+
+msgid "Locked"
+msgstr "Uzamknuté"
+
+msgid "Not mounted"
+msgstr "Nenamontované"
+
+msgid "Unsupported"
+msgstr "Nepodporované"
+
+msgid "Mounted"
+msgstr "Namontované"
 
 msgid "Could not open GNOME Disks."
 msgstr "Nemožno otvoriť GNOME Disks."
@@ -505,6 +536,9 @@ msgstr "Nie je čo vložiť."
 
 msgid "Multiple folders"
 msgstr "Viacero priečinkov"
+
+msgid "Missing destination"
+msgstr "Chýba cieľový adresár"
 
 msgid "Missing destination directory"
 msgstr "Chýba cieľový adresár"
@@ -1447,6 +1481,12 @@ msgstr "Spárovaná karta"
 
 msgid "Tabs and panes"
 msgstr "Karty a panely"
+
+msgid "Navigation"
+msgstr "Navigácia"
+
+msgid "Switch views"
+msgstr "Prepnúť zobrazenia"
 
 msgid "Next tab"
 msgstr "Ďalšia karta"

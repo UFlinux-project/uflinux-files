@@ -197,6 +197,16 @@ msgstr "Не се успя да се прочетат файловете от к
 msgid "Cannot start a reader."
 msgstr "Не може да се стартира читател."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Свързан"
+
+msgid "Disconnected"
+msgstr "Разкачен"
+
+msgid "Not connected"
+msgstr "Не е свързан"
+
 msgid "Read-only"
 msgstr "Само за четене"
 
@@ -209,6 +219,9 @@ msgstr "Форматиране…"
 
 msgid "Mount"
 msgstr "Монтиране"
+
+msgid "Low space"
+msgstr "Малко място"
 
 msgid "Preferred Folders"
 msgstr "Предпочитани папки"
@@ -383,8 +396,26 @@ msgstr "{size} Обем"
 msgid "DVD Drive"
 msgstr "Устройство за DVD"
 
+msgid "No disc"
+msgstr "Няма диск"
+
 msgid "No readable disc"
 msgstr "Няма четим диск"
+
+msgid "Unformatted"
+msgstr "Неформатиран"
+
+msgid "Locked"
+msgstr "Заключен"
+
+msgid "Not mounted"
+msgstr "Не е монтиран"
+
+msgid "Unsupported"
+msgstr "Не се поддържа"
+
+msgid "Mounted"
+msgstr "Монтиран"
 
 msgid "Could not open GNOME Disks."
 msgstr "Не се успя да отвориш GNOME Disks."
@@ -507,6 +538,9 @@ msgstr "Няма какво да вставите."
 
 msgid "Multiple folders"
 msgstr "Много папки"
+
+msgid "Missing destination"
+msgstr "Липсва дестинация"
 
 msgid "Missing destination directory"
 msgstr "Липсва целева папка"
@@ -1447,6 +1481,12 @@ msgstr "Свързана вкладка"
 
 msgid "Tabs and panes"
 msgstr "Вкладки и панели"
+
+msgid "Navigation"
+msgstr "Навигация"
+
+msgid "Switch views"
+msgstr "Превключване на изгледи"
 
 msgid "Next tab"
 msgstr "Следващ раздел"

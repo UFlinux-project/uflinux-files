@@ -1474,7 +1474,10 @@ fn replace_file(
     brake: &Brake,
     progress: &mut dyn FnMut(u64, &str, bool),
 ) -> Result<(), String> {
-    let path = step.to.as_path().ok_or("Missing destination")?;
+    let path = step
+        .to
+        .as_path()
+        .ok_or(super::window::mark("Missing destination"))?;
     let parent = path
         .parent()
         .ok_or(super::window::mark("Missing destination directory"))?;

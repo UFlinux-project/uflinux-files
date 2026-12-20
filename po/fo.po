@@ -192,6 +192,16 @@ msgstr "Gat ekki lesið skrár úr klippiborðinu."
 msgid "Cannot start a reader."
 msgstr "Get ekki byrjað lesari."
 
+msgid "Connected"
+msgstr "Sambundi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Koplað frá"
+
+msgid "Not connected"
+msgstr "Ikki koplað"
+
 msgid "Read-only"
 msgstr "Skrivivart"
 
@@ -204,6 +214,9 @@ msgstr "Forsniða…"
 
 msgid "Mount"
 msgstr "Montur"
+
+msgid "Low space"
+msgstr "Fátt um pláss"
 
 msgid "Preferred Folders"
 msgstr "Yndirskot til val"
@@ -378,8 +391,26 @@ msgstr "{size} Styrkur"
 msgid "DVD Drive"
 msgstr "DVD-drev"
 
+msgid "No disc"
+msgstr "Engin diskur"
+
 msgid "No readable disc"
 msgstr "Eingin lesiligur diskur"
+
+msgid "Unformatted"
+msgstr "Óformaterað"
+
+msgid "Locked"
+msgstr "Læst"
+
+msgid "Not mounted"
+msgstr "Ikki monterað"
+
+msgid "Unsupported"
+msgstr "Óstuðað"
+
+msgid "Mounted"
+msgstr "Monterað"
 
 msgid "Could not open GNOME Disks."
 msgstr "Kunni ekki opna GNOME Disks."
@@ -503,6 +534,9 @@ msgstr "Ekkert til að líma inn."
 
 msgid "Multiple folders"
 msgstr "Fleiri mappur"
+
+msgid "Missing destination"
+msgstr "Málið manglar"
 
 msgid "Missing destination directory"
 msgstr "Legumappan manglar"
@@ -1427,6 +1461,12 @@ msgstr "Parrað flugblað"
 
 msgid "Tabs and panes"
 msgstr "Flipar og rúður"
+
+msgid "Navigation"
+msgstr "Navigatión"
+
+msgid "Switch views"
+msgstr "Skifta vísanir"
 
 msgid "Next tab"
 msgstr "Næsti flipulin"

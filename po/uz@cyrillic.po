@@ -196,6 +196,16 @@ msgstr "Клипборд файлларини ўқий олмадим."
 msgid "Cannot start a reader."
 msgstr "Ўқиш дастурини ишга тушира олмаяпман."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Уланган"
+
+msgid "Disconnected"
+msgstr "Уланиш узилган"
+
+msgid "Not connected"
+msgstr "Уланмаган"
+
 msgid "Read-only"
 msgstr "Фақат ўқишга"
 
@@ -208,6 +218,9 @@ msgstr "Форматлаш…"
 
 msgid "Mount"
 msgstr "Тоғ"
+
+msgid "Low space"
+msgstr "Бўш жой кам"
 
 msgid "Preferred Folders"
 msgstr "Афзал қилинган папкалар"
@@ -379,8 +392,26 @@ msgstr "{size} Волум"
 msgid "DVD Drive"
 msgstr "DVD драйвери"
 
+msgid "No disc"
+msgstr "Диск йўқ"
+
 msgid "No readable disc"
 msgstr "Ўқиб бўладиган диск йўқ"
+
+msgid "Unformatted"
+msgstr "Форматланмаган"
+
+msgid "Locked"
+msgstr "Қулфланган"
+
+msgid "Not mounted"
+msgstr "Бириктирилмаган"
+
+msgid "Unsupported"
+msgstr "Қўллаб-қувватланмайди"
+
+msgid "Mounted"
+msgstr "Бириктирилган"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Дисксни очиб бўлмади."
@@ -505,6 +536,9 @@ msgstr "Чоплаш учун ҳеч нарса йўқ."
 
 msgid "Multiple folders"
 msgstr "бир нечта папка"
+
+msgid "Missing destination"
+msgstr "Манзил папкаси топилмади"
 
 msgid "Missing destination directory"
 msgstr "Манзил папкаси топилмади"
@@ -1418,6 +1452,12 @@ msgstr "Жуфтланган таб"
 
 msgid "Tabs and panes"
 msgstr "Таблар ва панеллар"
+
+msgid "Navigation"
+msgstr "Ҳаракатланиш"
+
+msgid "Switch views"
+msgstr "Кўринишни алмаштириш"
 
 msgid "Next tab"
 msgstr "Кейинги таб"

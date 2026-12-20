@@ -189,6 +189,16 @@ msgstr "ကလစ်ပဘော့ ဖိုင်များကို ဖတ�
 msgid "Cannot start a reader."
 msgstr "ဖတ်ရှုသူကို စတင်၍မရပါ။"
 
+msgid "Connected"
+msgstr "ချိတ်ဆက်ထားသည်"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "ပြတ်တောက်နေသည်"
+
+msgid "Not connected"
+msgstr "ချိတ်ဆက်ထားခြင်း မရှိပါ"
+
 msgid "Read-only"
 msgstr "ဖတ်၍သာရ"
 
@@ -201,6 +211,9 @@ msgstr "ပုံစံချ…"
 
 msgid "Mount"
 msgstr "တောင်"
+
+msgid "Low space"
+msgstr "နေရာလွတ်နည်းသည်"
 
 msgid "Preferred Folders"
 msgstr "ဦးစားပေး ဖိုလ်ဒါများ"
@@ -375,8 +388,26 @@ msgstr "{size} ထုထည်"
 msgid "DVD Drive"
 msgstr "DVD ဒရိုက်"
 
+msgid "No disc"
+msgstr "ဒစ် မရှိပါ"
+
 msgid "No readable disc"
 msgstr "ဖတ်၍ရသော ဒစ်မရှိပါ"
+
+msgid "Unformatted"
+msgstr "ဖော်မက် မသွင်းရသေး"
+
+msgid "Locked"
+msgstr "သော့ခတ်ထားသည်"
+
+msgid "Not mounted"
+msgstr "မတပ်ဆင်ရသေးပါ"
+
+msgid "Unsupported"
+msgstr "မပံ့ပိုးပါ"
+
+msgid "Mounted"
+msgstr "တပ်ဆင်ထားသည်"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks ကို မဖွင့်နိုင်ခဲ့ပါ။"
@@ -499,6 +530,9 @@ msgstr "ကူးထည့်စရာ ဘာမှမရှ"
 
 msgid "Multiple folders"
 msgstr "ဖိုင်တွဲများစွာ"
+
+msgid "Missing destination"
+msgstr "ဦးတည်ရာ မရှိပါ"
 
 msgid "Missing destination directory"
 msgstr "ဦးတည်ရာ ဖိုင်တွဲ မရှိပါ"
@@ -1407,6 +1441,12 @@ msgstr "တွဲဖက်ထားသော တဘ်"
 
 msgid "Tabs and panes"
 msgstr "တဘ်များနှင့် အကွက်များ"
+
+msgid "Navigation"
+msgstr "လမ်းညွှန်"
+
+msgid "Switch views"
+msgstr "အမြင် ပြောင်းမည်"
 
 msgid "Next tab"
 msgstr "နောက်တက်"

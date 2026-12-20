@@ -193,6 +193,15 @@ msgstr "د کلپبورډ فایلونه نشي لوستل کېدای."
 msgid "Cannot start a reader."
 msgstr "ریډر نشي پیلول کېدای."
 
+msgid "Connected"
+msgstr "نښلول شوی"
+
+msgid "Disconnected"
+msgstr "جلا شوی"
+
+msgid "Not connected"
+msgstr "نښلول شوی نه دی"
+
 msgid "Read-only"
 msgstr "يواز-لوستی"
 
@@ -205,6 +214,9 @@ msgstr "فارمټ…"
 
 msgid "Mount"
 msgstr "نصب کړه"
+
+msgid "Low space"
+msgstr "ځای کم دی"
 
 msgid "Preferred Folders"
 msgstr "غوره فولډرونه"
@@ -375,8 +387,26 @@ msgstr "{size} والیوم"
 msgid "DVD Drive"
 msgstr "د DVD ډرایو"
 
+msgid "No disc"
+msgstr "د لوستلو وړ ډیسک نشته"
+
 msgid "No readable disc"
 msgstr "د لوستلو وړ ډیسک نشته"
+
+msgid "Unformatted"
+msgstr "فارمټ شوی نه دی"
+
+msgid "Locked"
+msgstr "قلف شوی"
+
+msgid "Not mounted"
+msgstr "نصب شوی نه دی"
+
+msgid "Unsupported"
+msgstr "ملاتړ نه کېږي"
+
+msgid "Mounted"
+msgstr "نصب شوی"
 
 msgid "Could not open GNOME Disks."
 msgstr "د GNOME ډیسکونه نشو پرانیستل کېدای."
@@ -499,6 +529,9 @@ msgstr "د چسپولو لپاره هیڅ شی نشته."
 
 msgid "Multiple folders"
 msgstr "ډېر فولډرونه"
+
+msgid "Missing destination"
+msgstr "د مقصد فولډر نشته"
 
 msgid "Missing destination directory"
 msgstr "د مقصد فولډر نشته"
@@ -1400,6 +1433,12 @@ msgstr "جوړه شوی ټب"
 
 msgid "Tabs and panes"
 msgstr "ټبونه او پینلونه"
+
+msgid "Navigation"
+msgstr "لار موندنه"
+
+msgid "Switch views"
+msgstr "لیدونه بدل کړئ"
 
 msgid "Next tab"
 msgstr "بله ټب"

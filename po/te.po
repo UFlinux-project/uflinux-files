@@ -187,6 +187,16 @@ msgstr "క్లిప్‌బోర్డ్ ఫైళ్లను చదవ�
 msgid "Cannot start a reader."
 msgstr "రీడర్‌ను ప్రారంభించలేము."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "అనుసంధానమైంది"
+
+msgid "Disconnected"
+msgstr "డిస్‌కనెక్ట్ అయింది"
+
+msgid "Not connected"
+msgstr "కనెక్ట్ కాలేదు"
+
 msgid "Read-only"
 msgstr "చదువుటకు-మాత్రమే"
 
@@ -199,6 +209,9 @@ msgstr "ఆకృతి…"
 
 msgid "Mount"
 msgstr "మౌంట్"
+
+msgid "Low space"
+msgstr "స్థలం తక్కువ"
 
 msgid "Preferred Folders"
 msgstr "ఇష్టమైన ఫోల్డర్లు"
@@ -371,8 +384,26 @@ msgstr "{size} వాల్యూమ్"
 msgid "DVD Drive"
 msgstr "DVD డ్రైవ్"
 
+msgid "No disc"
+msgstr "డిస్క్ లేదు"
+
 msgid "No readable disc"
 msgstr "చదవగలిగే డిస్క్ లేదు"
+
+msgid "Unformatted"
+msgstr "ఫార్మాట్ చేయబడలేదు"
+
+msgid "Locked"
+msgstr "లాక్ చేయబడింది"
+
+msgid "Not mounted"
+msgstr "మౌంట్ కాలేదు"
+
+msgid "Unsupported"
+msgstr "మద్దతు లేదు"
+
+msgid "Mounted"
+msgstr "మౌంట్ చేయబడింది"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks తెరవలేకపోయాము."
@@ -494,6 +525,9 @@ msgstr "అతికించడానికి ఏ"
 
 msgid "Multiple folders"
 msgstr "అనేక ఫోల్డర్‌లు"
+
+msgid "Missing destination"
+msgstr "గమ్య ఫోల్డర్ లేదు"
 
 msgid "Missing destination directory"
 msgstr "గమ్య ఫోల్డర్ లేదు"
@@ -1403,6 +1437,12 @@ msgstr "జత చేయబడిన ట్యాబ్"
 
 msgid "Tabs and panes"
 msgstr "ట్యాబ్‌లు మరియు ప్యానెల్లు"
+
+msgid "Navigation"
+msgstr "నావిగేషన్"
+
+msgid "Switch views"
+msgstr "దృశ్యాలను మార్చండి"
 
 msgid "Next tab"
 msgstr "తదుపరి ట్యాబ్"

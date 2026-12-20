@@ -197,6 +197,17 @@ msgstr "Nu s-au putut citi fișierele din clipboard."
 msgid "Cannot start a reader."
 msgstr "Nu se poate porni un cititor."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Conectat"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Deconectat"
+
+msgid "Not connected"
+msgstr "Neconectat"
+
 msgid "Read-only"
 msgstr "Doar citire"
 
@@ -209,6 +220,9 @@ msgstr "Formatare…"
 
 msgid "Mount"
 msgstr "Montare"
+
+msgid "Low space"
+msgstr "Spațiu insuficient"
 
 msgid "Preferred Folders"
 msgstr "Foldere preferate"
@@ -385,8 +399,26 @@ msgstr "{size} Volum"
 msgid "DVD Drive"
 msgstr "Unitate DVD"
 
+msgid "No disc"
+msgstr "Niciun disc care poate fi citit"
+
 msgid "No readable disc"
 msgstr "Niciun disc care poate fi citit"
+
+msgid "Unformatted"
+msgstr "Neformatat"
+
+msgid "Locked"
+msgstr "Blocat"
+
+msgid "Not mounted"
+msgstr "Nemontat"
+
+msgid "Unsupported"
+msgstr "Nesuportat"
+
+msgid "Mounted"
+msgstr "Montat"
 
 msgid "Could not open GNOME Disks."
 msgstr "Nu s-a putut deschide GNOME Disks."
@@ -511,6 +543,9 @@ msgstr "Nu este nimic de lipit."
 
 msgid "Multiple folders"
 msgstr "Mai multe dosare"
+
+msgid "Missing destination"
+msgstr "Lipsește folderul de destinație"
 
 msgid "Missing destination directory"
 msgstr "Lipsește folderul de destinație"
@@ -1457,6 +1492,12 @@ msgstr "Fereastră cuplată"
 
 msgid "Tabs and panes"
 msgstr "File și panouri"
+
+msgid "Navigation"
+msgstr "Navigare"
+
+msgid "Switch views"
+msgstr "Schimbă vizualizarea"
 
 msgid "Next tab"
 msgstr "Filă următoare"

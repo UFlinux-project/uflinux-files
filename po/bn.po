@@ -192,6 +192,16 @@ msgstr "ক্লিপবোর্ড ফাইলগুলো পড়া য
 msgid "Cannot start a reader."
 msgstr "র"
 
+msgid "Connected"
+msgstr "সংযুক্ত"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "বিছিন্ন"
+
+msgid "Not connected"
+msgstr "সংযুক্ত নয়"
+
 msgid "Read-only"
 msgstr "শুধুমাত্র পাঠযোগ্য"
 
@@ -204,6 +214,9 @@ msgstr "ফরম্যাট…"
 
 msgid "Mount"
 msgstr "মাউন্ট"
+
+msgid "Low space"
+msgstr "জায়গা কম"
 
 msgid "Preferred Folders"
 msgstr "পছন্দের ফোল্ডার"
@@ -376,8 +389,26 @@ msgstr "{size} ভলিউম"
 msgid "DVD Drive"
 msgstr "DVD ড্রাইভ"
 
+msgid "No disc"
+msgstr "ডিস্ক নেই"
+
 msgid "No readable disc"
 msgstr "পড়া যায় এমন কোনো ডিস্ক নেই"
+
+msgid "Unformatted"
+msgstr "ফরম্যাট করা নেই"
+
+msgid "Locked"
+msgstr "আটকানো"
+
+msgid "Not mounted"
+msgstr "মাউন্ট করা নেই"
+
+msgid "Unsupported"
+msgstr "অসমর্থিত"
+
+msgid "Mounted"
+msgstr "মাউন্ট করা আছে"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks খুলতে পারিনি।"
@@ -501,6 +532,9 @@ msgstr "পেস্ট করার মতো কিছু নেই।"
 
 msgid "Multiple folders"
 msgstr "একাধিক ফোল্ডার"
+
+msgid "Missing destination"
+msgstr "গন্তব্য নেই"
 
 msgid "Missing destination directory"
 msgstr "গন্তব্য ফোল্ডার নেই"
@@ -1408,6 +1442,12 @@ msgstr "জোড়া ট্যাব"
 
 msgid "Tabs and panes"
 msgstr "ট্যাব ও প্যানেল"
+
+msgid "Navigation"
+msgstr "নেভিগেশন"
+
+msgid "Switch views"
+msgstr "ভিউ বদলান"
 
 msgid "Next tab"
 msgstr "পরবর্তী ট্যাব"

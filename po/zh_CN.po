@@ -183,6 +183,17 @@ msgstr "无法读取剪贴板文件。"
 msgid "Cannot start a reader."
 msgstr "无法启动读取器。"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "已连接"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "已断开"
+
+msgid "Not connected"
+msgstr "未连接"
+
 msgid "Read-only"
 msgstr "只读"
 
@@ -195,6 +206,9 @@ msgstr "格式…"
 
 msgid "Mount"
 msgstr "挂载"
+
+msgid "Low space"
+msgstr "空间不足"
 
 msgid "Preferred Folders"
 msgstr "首选文件夹"
@@ -369,8 +383,26 @@ msgstr "{size} 体积"
 msgid "DVD Drive"
 msgstr "DVD 驱动器"
 
+msgid "No disc"
+msgstr "无光盘"
+
 msgid "No readable disc"
 msgstr "没有可读的光盘"
+
+msgid "Unformatted"
+msgstr "未格式化"
+
+msgid "Locked"
+msgstr "已锁定"
+
+msgid "Not mounted"
+msgstr "未挂载"
+
+msgid "Unsupported"
+msgstr "不支持"
+
+msgid "Mounted"
+msgstr "已挂载"
 
 msgid "Could not open GNOME Disks."
 msgstr "无法打开 GNOME 磁盘。"
@@ -492,6 +524,9 @@ msgstr "没有可粘贴的内容。"
 
 msgid "Multiple folders"
 msgstr "多个文件夹"
+
+msgid "Missing destination"
+msgstr "缺少目标文件夹"
 
 msgid "Missing destination directory"
 msgstr "缺少目标文件夹"
@@ -1407,6 +1442,12 @@ msgstr "已配对的标签页"
 
 msgid "Tabs and panes"
 msgstr "标签页与窗格"
+
+msgid "Navigation"
+msgstr "导航"
+
+msgid "Switch views"
+msgstr "切换视图"
 
 msgid "Next tab"
 msgstr "下一标签页"

@@ -199,6 +199,16 @@ msgstr "Nepavyko skaityti klaviatūros kopijos failų."
 msgid "Cannot start a reader."
 msgstr "Negalima paleisti skaitytuvo."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Prisijungta"
+
+msgid "Disconnected"
+msgstr "Atsijungta"
+
+msgid "Not connected"
+msgstr "Neprisijungta"
+
 msgid "Read-only"
 msgstr "Tik skaitymui"
 
@@ -211,6 +221,9 @@ msgstr "Formatuoti…"
 
 msgid "Mount"
 msgstr "Prijunkite"
+
+msgid "Low space"
+msgstr "Mažai vietos"
 
 msgid "Preferred Folders"
 msgstr "Pageidaujamos aplankai"
@@ -387,8 +400,26 @@ msgstr "{size} Tūris"
 msgid "DVD Drive"
 msgstr "DVD įrenginys"
 
+msgid "No disc"
+msgstr "Nėra disko"
+
 msgid "No readable disc"
 msgstr "Nėra skaitomo disko"
+
+msgid "Unformatted"
+msgstr "Neformatuota"
+
+msgid "Locked"
+msgstr "Užrakinta"
+
+msgid "Not mounted"
+msgstr "Neprijungta"
+
+msgid "Unsupported"
+msgstr "Nepalaikoma"
+
+msgid "Mounted"
+msgstr "Prijungta"
 
 msgid "Could not open GNOME Disks."
 msgstr "Nepavyko atidaryti GNOME Disks."
@@ -512,6 +543,9 @@ msgstr "Nėra ko įkišti."
 
 msgid "Multiple folders"
 msgstr "Keli aplankai"
+
+msgid "Missing destination"
+msgstr "Nenurodytas paskirties aplankas"
 
 msgid "Missing destination directory"
 msgstr "Nenurodytas paskirties aplankas"
@@ -1462,6 +1496,12 @@ msgstr "Susietas skirtukas"
 
 msgid "Tabs and panes"
 msgstr "Kortelės ir polangiai"
+
+msgid "Navigation"
+msgstr "Navigacija"
+
+msgid "Switch views"
+msgstr "Perjungti rodinius"
 
 msgid "Next tab"
 msgstr "Kita kortelė"

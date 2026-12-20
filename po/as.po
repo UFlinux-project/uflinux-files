@@ -192,6 +192,16 @@ msgstr "ক্লিপব’"
 msgid "Cannot start a reader."
 msgstr "ৰিডাৰ আৰম্ভ কৰিব নোৱাৰ"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "সংযুক্ত"
+
+msgid "Disconnected"
+msgstr "বিচ্ছিন্ন"
+
+msgid "Not connected"
+msgstr "সংযুক্ত হোৱা নাই"
+
 msgid "Read-only"
 msgstr "কেৱল-পঢ়িব পৰা"
 
@@ -204,6 +214,9 @@ msgstr "ফৰমেট কৰক (_F)…"
 
 msgid "Mount"
 msgstr "মাউণ্ট"
+
+msgid "Low space"
+msgstr "ঠাই কম"
 
 msgid "Preferred Folders"
 msgstr "পছন্দনীয় ফ’ল্ডাৰসমূহ"
@@ -378,8 +391,26 @@ msgstr "{size} আয়তন"
 msgid "DVD Drive"
 msgstr "DVD ড্ৰাইভ"
 
+msgid "No disc"
+msgstr "ডিস্ক নাই"
+
 msgid "No readable disc"
 msgstr "পঢ়িব পৰা ডিস্ক নাই"
+
+msgid "Unformatted"
+msgstr "ফৰ্মেট কৰা হোৱা নাই"
+
+msgid "Locked"
+msgstr "তালাবদ্ধ"
+
+msgid "Not mounted"
+msgstr "মাউন্ট কৰা হোৱা নাই"
+
+msgid "Unsupported"
+msgstr "অসমৰ্থিত"
+
+msgid "Mounted"
+msgstr "মাউন্ট কৰা হৈছে"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks খোলা নোৱাৰিল।"
@@ -502,6 +533,9 @@ msgstr "পেষ্ট কৰিবলগীয়া কিছু নাই।
 
 msgid "Multiple folders"
 msgstr "একাধিক ফ’ল্ডাৰ"
+
+msgid "Missing destination"
+msgstr "গন্তব্য অনুপস্থিত"
 
 msgid "Missing destination directory"
 msgstr "গন্তব্য ফ’ল্ডাৰ অনুপস্থিত"
@@ -1413,6 +1447,12 @@ msgstr "যুগ্মিত টেব"
 
 msgid "Tabs and panes"
 msgstr "টেব আৰু ফলক"
+
+msgid "Navigation"
+msgstr "নেভিগেশ্যন"
+
+msgid "Switch views"
+msgstr "দৃশ্য সলনি কৰক"
 
 msgid "Next tab"
 msgstr "পৰৱৰ্তী টেব"

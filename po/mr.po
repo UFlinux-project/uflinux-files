@@ -187,6 +187,16 @@ msgstr "क्लिपबोर्ड फाइल्स वाचता आल
 msgid "Cannot start a reader."
 msgstr "रीडर सुरू करता येत नाही."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "जुळले"
+
+msgid "Disconnected"
+msgstr "कनेक्शन तुटले"
+
+msgid "Not connected"
+msgstr "जुळलेले नाही"
+
 msgid "Read-only"
 msgstr "फक्त-वाचतायेण्याजोगी"
 
@@ -199,6 +209,9 @@ msgstr "रूपण..."
 
 msgid "Mount"
 msgstr "माउंट"
+
+msgid "Low space"
+msgstr "जागा कमी"
 
 msgid "Preferred Folders"
 msgstr "पसंतीचे फोल्डर"
@@ -370,8 +383,26 @@ msgstr "{size} व्हॉल्यूम"
 msgid "DVD Drive"
 msgstr "DVD ड्राइव्ह"
 
+msgid "No disc"
+msgstr "डिस्क नाही"
+
 msgid "No readable disc"
 msgstr "वाचता येणारी डिस्क नाही"
+
+msgid "Unformatted"
+msgstr "स्वरूप न केलेले"
+
+msgid "Locked"
+msgstr "कूलबंद"
+
+msgid "Not mounted"
+msgstr "माउंट केलेले नाही"
+
+msgid "Unsupported"
+msgstr "असमर्थित"
+
+msgid "Mounted"
+msgstr "माउंट केलेले"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks उघडता आले नाही."
@@ -494,6 +525,9 @@ msgstr "पेस्ट करण्यासारखे काही नाह
 
 msgid "Multiple folders"
 msgstr "अनेक फोल्डर"
+
+msgid "Missing destination"
+msgstr "गंतव्य नाही"
 
 msgid "Missing destination directory"
 msgstr "लक्ष्य फोल्डर निर्दिष्ट केलेले नाही"
@@ -1403,6 +1437,12 @@ msgstr "जोडलेला टॅब"
 
 msgid "Tabs and panes"
 msgstr "टॅब आणि पॅनेल्स"
+
+msgid "Navigation"
+msgstr "संचलन"
+
+msgid "Switch views"
+msgstr "दृश्य बदला"
 
 msgid "Next tab"
 msgstr "पुढील टॅब"

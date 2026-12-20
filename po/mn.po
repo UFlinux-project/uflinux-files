@@ -195,6 +195,15 @@ msgstr "Клипбордын файлуудыг уншиж чадсангүй."
 msgid "Cannot start a reader."
 msgstr "Уншигчийг эхлүүлж чадахгүй байна."
 
+msgid "Connected"
+msgstr "Холбогдсон"
+
+msgid "Disconnected"
+msgstr "Салсан"
+
+msgid "Not connected"
+msgstr "Холбогдоогүй"
+
 msgid "Read-only"
 msgstr "Зөвхөн унших"
 
@@ -207,6 +216,9 @@ msgstr "Формат…"
 
 msgid "Mount"
 msgstr "Маунтлах"
+
+msgid "Low space"
+msgstr "Зай бага"
 
 msgid "Preferred Folders"
 msgstr "Илүүд үзсэн хавтаснууд"
@@ -376,8 +388,26 @@ msgstr "{size} Эзэлхүүн"
 msgid "DVD Drive"
 msgstr "DVD диск"
 
+msgid "No disc"
+msgstr "Диск алга"
+
 msgid "No readable disc"
 msgstr "Унших боломжтой диск алга"
+
+msgid "Unformatted"
+msgstr "Форматлаагүй"
+
+msgid "Locked"
+msgstr "Түгжигдсэн"
+
+msgid "Not mounted"
+msgstr "Маунтлаагүй"
+
+msgid "Unsupported"
+msgstr "Дэмжигдээгүй"
+
+msgid "Mounted"
+msgstr "Маунтлагдсан"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks-ыг нээж чадсангүй."
@@ -501,6 +531,9 @@ msgstr "Хавсаргах зүйл байхгүй."
 
 msgid "Multiple folders"
 msgstr "Олон хавтас"
+
+msgid "Missing destination"
+msgstr "Очих хавтас байхгүй"
 
 msgid "Missing destination directory"
 msgstr "Очих хавтас заагаагүй байна"
@@ -1410,6 +1443,12 @@ msgstr "Жуужилсан хавтас"
 
 msgid "Tabs and panes"
 msgstr "Таб болон самбарууд"
+
+msgid "Navigation"
+msgstr "Навигац"
+
+msgid "Switch views"
+msgstr "Харагдац солих"
 
 msgid "Next tab"
 msgstr "Дараагийн таб"

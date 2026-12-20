@@ -189,6 +189,16 @@ msgstr "클립보드 파일을 읽을 수 없었습니다."
 msgid "Cannot start a reader."
 msgstr "리더기를 시작할 수 없습니다."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "연결됨"
+
+msgid "Disconnected"
+msgstr "연결 끊김"
+
+msgid "Not connected"
+msgstr "연결되지 않음"
+
 msgid "Read-only"
 msgstr "읽기 전용"
 
@@ -201,6 +211,9 @@ msgstr "포맷…"
 
 msgid "Mount"
 msgstr "마운트"
+
+msgid "Low space"
+msgstr "여유 공간 부족"
 
 msgid "Preferred Folders"
 msgstr "선호 폴더"
@@ -374,8 +387,26 @@ msgstr "{size} 볼륨"
 msgid "DVD Drive"
 msgstr "DVD 드라이브"
 
+msgid "No disc"
+msgstr "디스크 없음"
+
 msgid "No readable disc"
 msgstr "읽을 수 있는 디스크가 없습니다"
+
+msgid "Unformatted"
+msgstr "포맷되지 않음"
+
+msgid "Locked"
+msgstr "잠김"
+
+msgid "Not mounted"
+msgstr "마운트되지 않음"
+
+msgid "Unsupported"
+msgstr "지원되지 않음"
+
+msgid "Mounted"
+msgstr "마운트됨"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks를 열 수 없습니다."
@@ -499,6 +530,9 @@ msgstr "붙여넣을 내용이 없습니다."
 
 msgid "Multiple folders"
 msgstr "여러 폴더"
+
+msgid "Missing destination"
+msgstr "대상 폴더가 없습니다"
 
 msgid "Missing destination directory"
 msgstr "대상 폴더가 없습니다"
@@ -1419,6 +1453,12 @@ msgstr "짝지어진 탭"
 
 msgid "Tabs and panes"
 msgstr "탭 및 창"
+
+msgid "Navigation"
+msgstr "탐색"
+
+msgid "Switch views"
+msgstr "보기 전환"
 
 msgid "Next tab"
 msgstr "다음 탭"

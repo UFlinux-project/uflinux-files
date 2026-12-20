@@ -197,6 +197,16 @@ msgstr "Nem sikerült olvasni a kijelölődozsi fájlokat."
 msgid "Cannot start a reader."
 msgstr "Nem lehet indítani olvasót."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Csatlakoztatva"
+
+msgid "Disconnected"
+msgstr "Kapcsolat bontva"
+
+msgid "Not connected"
+msgstr "Nincs csatlakozva"
+
 msgid "Read-only"
 msgstr "Csak olvasható"
 
@@ -209,6 +219,9 @@ msgstr "Formázás…"
 
 msgid "Mount"
 msgstr "Működtesse be"
+
+msgid "Low space"
+msgstr "Kevés a hely"
 
 msgid "Preferred Folders"
 msgstr "Előnyben részesített mappák"
@@ -382,8 +395,26 @@ msgstr "{size} Térfogat"
 msgid "DVD Drive"
 msgstr "DVD-meghajtó"
 
+msgid "No disc"
+msgstr "Nincs lemez"
+
 msgid "No readable disc"
 msgstr "Nincs olvasható lemez"
+
+msgid "Unformatted"
+msgstr "Nincs formázva"
+
+msgid "Locked"
+msgstr "Zárolva"
+
+msgid "Not mounted"
+msgstr "Nincs csatolva"
+
+msgid "Unsupported"
+msgstr "Nem támogatott"
+
+msgid "Mounted"
+msgstr "Csatolva"
 
 msgid "Could not open GNOME Disks."
 msgstr "Nem lehetett megnyitni a GNOME Disks-t."
@@ -507,6 +538,9 @@ msgstr "Semmi sem van ahhoz, amit beilleszteni kellene."
 
 msgid "Multiple folders"
 msgstr "Több mappa"
+
+msgid "Missing destination"
+msgstr "Hiányzik a célhely"
 
 msgid "Missing destination directory"
 msgstr "Hiányzik a célmappa"
@@ -1446,6 +1480,12 @@ msgstr "Párosított lap"
 
 msgid "Tabs and panes"
 msgstr "Lapok és ablakrészek"
+
+msgid "Navigation"
+msgstr "Navigáció"
+
+msgid "Switch views"
+msgstr "Nézetek váltása"
 
 msgid "Next tab"
 msgstr "Következő lap"

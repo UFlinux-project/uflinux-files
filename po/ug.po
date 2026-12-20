@@ -197,6 +197,17 @@ msgstr "كلىپبورد فايللىرىنى ئوقۇيالمىدىم."
 msgid "Cannot start a reader."
 msgstr "Reader نى باشلىيالمايمەن."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "باغلانغان"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "ئۇلىنىش ئۈزۈلگەن"
+
+msgid "Not connected"
+msgstr "باغلانمىغان"
+
 msgid "Read-only"
 msgstr "پەقەتلا ئوقۇش"
 
@@ -209,6 +220,9 @@ msgstr "پىچىش…"
 
 msgid "Mount"
 msgstr "قاچىلاش"
+
+msgid "Low space"
+msgstr "بوش ئورۇن ئاز"
 
 msgid "Preferred Folders"
 msgstr "ئەۋزەل پوپكىلار"
@@ -385,8 +399,26 @@ msgstr "{size} ھەجىم"
 msgid "DVD Drive"
 msgstr "DVD قوزغاتقۇچ"
 
+msgid "No disc"
+msgstr "دىسكا يوق"
+
 msgid "No readable disc"
 msgstr "ئوقۇغىلى بولىدىغان دىسكا يوق"
+
+msgid "Unformatted"
+msgstr "فورماتلانمىغان"
+
+msgid "Locked"
+msgstr "قۇلۇپلانغان"
+
+msgid "Not mounted"
+msgstr "چاتىلمىغان"
+
+msgid "Unsupported"
+msgstr "قوللانمايدۇ"
+
+msgid "Mounted"
+msgstr "چاتىلغان"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks نى ئاچقىلى بولمىدى."
@@ -511,6 +543,9 @@ msgstr "چاپلايدىغان ھېچنەرسە يوق."
 
 msgid "Multiple folders"
 msgstr "بىر قانچە قىسقۇچ"
+
+msgid "Missing destination"
+msgstr "مەنزىل مۇندەرىجىسى تېپىلمىدى"
 
 msgid "Missing destination directory"
 msgstr "مەنزىل مۇندەرىجىسى تېپىلمىدى"
@@ -1451,6 +1486,12 @@ msgstr "جۇپلاشتۇرۇلغان ۋاراق"
 
 msgid "Tabs and panes"
 msgstr "بەتكۈچلەر ۋە تاختىلار"
+
+msgid "Navigation"
+msgstr "ھەرىكەتلىنىش"
+
+msgid "Switch views"
+msgstr "كۆرۈنۈش ئالماشتۇرۇش"
 
 msgid "Next tab"
 msgstr "كېيىنكى بەت بەلگىسى"

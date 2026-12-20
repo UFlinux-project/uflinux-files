@@ -195,6 +195,16 @@ msgstr "Klipboard fayllarını oxuya bilmədim."
 msgid "Cannot start a reader."
 msgstr "Oxuyucunu başlada bilmirəm."
 
+msgid "Connected"
+msgstr "Bağlandı"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Bağlantı kəsildi"
+
+msgid "Not connected"
+msgstr "Qoşulmayıb"
+
 msgid "Read-only"
 msgstr "Yalnız oxunan"
 
@@ -207,6 +217,9 @@ msgstr "Formatla…"
 
 msgid "Mount"
 msgstr "Quraşdır"
+
+msgid "Low space"
+msgstr "Az yer"
 
 msgid "Preferred Folders"
 msgstr "Tercih edilən qovluqlar"
@@ -377,8 +390,26 @@ msgstr "{size} Həcm"
 msgid "DVD Drive"
 msgstr "DVD sürücüsü"
 
+msgid "No disc"
+msgstr "Disk yoxdur"
+
 msgid "No readable disc"
 msgstr "Oxuna bilən disk tapılmadı"
+
+msgid "Unformatted"
+msgstr "Formatlanmayıb"
+
+msgid "Locked"
+msgstr "Kilidli"
+
+msgid "Not mounted"
+msgstr "Qoşulu deyil"
+
+msgid "Unsupported"
+msgstr "Dəstəklənmir"
+
+msgid "Mounted"
+msgstr "Qoşulub"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks açıla bilmədi."
@@ -502,6 +533,9 @@ msgstr "Yapışdırılacaq heç nə yoxdur."
 
 msgid "Multiple folders"
 msgstr "Bir neçə qovluq"
+
+msgid "Missing destination"
+msgstr "Təyinat yeri yoxdur"
 
 msgid "Missing destination directory"
 msgstr "Hədəf qovluğu yoxdur"
@@ -1416,6 +1450,12 @@ msgstr "Cüt sekme"
 
 msgid "Tabs and panes"
 msgstr "Səkmələr və panellər"
+
+msgid "Navigation"
+msgstr "Naviqasiya"
+
+msgid "Switch views"
+msgstr "Görünüşləri dəyiş"
 
 msgid "Next tab"
 msgstr "Növbəti vərəq"

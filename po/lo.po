@@ -184,6 +184,17 @@ msgstr "ອ່ານໄຟລ໌ໃນຄ"
 msgid "Cannot start a reader."
 msgstr "ບໍ່ສາມາດເລີ່ມເຄື່ອງອ່ານໄດ້."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "ເຊື່ອມຕໍ່ແລ້ວ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "ຕັດການເຊື່ອມຕໍ່"
+
+msgid "Not connected"
+msgstr "ຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່"
+
 msgid "Read-only"
 msgstr "ອ່ານ​ຢ່າງ​ດຽວ"
 
@@ -196,6 +207,9 @@ msgstr "ຮູບແບບ…"
 
 msgid "Mount"
 msgstr "ຕິດຕັ້ງ"
+
+msgid "Low space"
+msgstr "ພື້ນທີ່ວ່າງໜ້ອຍ"
 
 msgid "Preferred Folders"
 msgstr "ໂຟ່ນເດີທີ່ຕ້ອງການ"
@@ -367,8 +381,26 @@ msgstr "{size} ໂວລູມ"
 msgid "DVD Drive"
 msgstr "ຊ່ອງຂັບ DVD"
 
+msgid "No disc"
+msgstr "ບໍ່ມີແຜ່ນ"
+
 msgid "No readable disc"
 msgstr "ບໍ່ມີແຜ່ນທີ່ອ່ານໄດ້"
+
+msgid "Unformatted"
+msgstr "ບໍ່ມີຮູບແບບ"
+
+msgid "Locked"
+msgstr "ຖືກລັອກ"
+
+msgid "Not mounted"
+msgstr "ຍັງບໍ່ໄດ້ຕິດຕັ້ງ"
+
+msgid "Unsupported"
+msgstr "ບໍ່ຮອງຮັບ"
+
+msgid "Mounted"
+msgstr "ຕິດຕັ້ງແລ້ວ"
 
 msgid "Could not open GNOME Disks."
 msgstr "ບໍ່ສາມາດເປີດ GNOME Disks ໄດ້."
@@ -489,6 +521,9 @@ msgstr "ບໍ່ມີຫຍັງໃຫ້ຕິດ."
 
 msgid "Multiple folders"
 msgstr "ຫຼາຍໂຟລ໌"
+
+msgid "Missing destination"
+msgstr "ບໍ່ມີໂຟເດີປາຍທາງ"
 
 msgid "Missing destination directory"
 msgstr "ບໍ່ມີໂຟເດີປາຍທາງ"
@@ -1385,6 +1420,12 @@ msgstr "ແທັບຄູ່"
 
 msgid "Tabs and panes"
 msgstr "ແທັບແລະແຜງ"
+
+msgid "Navigation"
+msgstr "ການນຳທາງ"
+
+msgid "Switch views"
+msgstr "ປ່ຽນມຸມມອງ"
 
 msgid "Next tab"
 msgstr "ແທັບຖັດໄປ"

@@ -198,6 +198,15 @@ msgstr "Ni lwyddwyd i ddarllen ffeiliau'r clipbord."
 msgid "Cannot start a reader."
 msgstr "Ni ellir cychwyn darllenydd."
 
+msgid "Connected"
+msgstr "Wedi'i gysylltu"
+
+msgid "Disconnected"
+msgstr "Wedi'i ddatgysylltu"
+
+msgid "Not connected"
+msgstr "Heb gysylltu"
+
 msgid "Read-only"
 msgstr "Darllen yn unig"
 
@@ -210,6 +219,9 @@ msgstr "Fformatio…"
 
 msgid "Mount"
 msgstr "Mowntio"
+
+msgid "Low space"
+msgstr "Ychydig o le"
 
 msgid "Preferred Folders"
 msgstr "Ffolderi a ffefrir"
@@ -381,8 +393,26 @@ msgstr "{size} Cyfaint"
 msgid "DVD Drive"
 msgstr "Gyrrydd DVD"
 
+msgid "No disc"
+msgstr "Dim disg"
+
 msgid "No readable disc"
 msgstr "Dim disg y gellir ei ddarllen"
+
+msgid "Unformatted"
+msgstr "Heb ei fformatio"
+
+msgid "Locked"
+msgstr "Wedi'i gloi"
+
+msgid "Not mounted"
+msgstr "Heb ei glymu"
+
+msgid "Unsupported"
+msgstr "Heb ei gefnogi"
+
+msgid "Mounted"
+msgstr "Wedi'i glymu"
 
 msgid "Could not open GNOME Disks."
 msgstr "Ni lwyddwyd i agor GNOME Disks."
@@ -506,6 +536,9 @@ msgstr "Nid oes dim i'w gludo."
 
 msgid "Multiple folders"
 msgstr "Ffolderau lluosog"
+
+msgid "Missing destination"
+msgstr "Cyrchfan ar goll"
 
 msgid "Missing destination directory"
 msgstr "Ffolder cyrchfan ar goll"
@@ -1449,6 +1482,12 @@ msgstr "Tab wedi'i baru"
 
 msgid "Tabs and panes"
 msgstr "Tabiau a chwarelau"
+
+msgid "Navigation"
+msgstr "Llywio"
+
+msgid "Switch views"
+msgstr "Newid golwg"
 
 msgid "Next tab"
 msgstr "Tab nesaf"

@@ -197,6 +197,17 @@ msgstr "Níor éirigh le comhaid an chlóscríobháin a léamh."
 msgid "Cannot start a reader."
 msgstr "Ní féidir léitheoir a thosú."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Ceangailte"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Dícheangailte"
+
+msgid "Not connected"
+msgstr "Gan cheangal"
+
 msgid "Read-only"
 msgstr "Léigh-amháin"
 
@@ -209,6 +220,9 @@ msgstr "Formáidigh…"
 
 msgid "Mount"
 msgstr "Suiteáil"
+
+msgid "Low space"
+msgstr "Spás íseal"
 
 msgid "Preferred Folders"
 msgstr "Fillteáin Fhéideartha"
@@ -384,8 +398,26 @@ msgstr "{size} Toirt"
 msgid "DVD Drive"
 msgstr "Tiomántán DVD"
 
+msgid "No disc"
+msgstr "Gan diosca"
+
 msgid "No readable disc"
 msgstr "Níl diosca inléite ann"
+
+msgid "Unformatted"
+msgstr "Gan fhormáid"
+
+msgid "Locked"
+msgstr "Faoi ghlas"
+
+msgid "Not mounted"
+msgstr "Neamhshuiteáilte"
+
+msgid "Unsupported"
+msgstr "Neamhthacaithe"
+
+msgid "Mounted"
+msgstr "Suiteáilte"
 
 msgid "Could not open GNOME Disks."
 msgstr "Níor éirigh le GNOME Disks a oscailt."
@@ -511,6 +543,9 @@ msgstr "Níl aon rud le greamú."
 
 msgid "Multiple folders"
 msgstr "Go leor fillteán"
+
+msgid "Missing destination"
+msgstr "Ceann scríbe in easnamh"
 
 msgid "Missing destination directory"
 msgstr "Comhadlann sprice in easnamh"
@@ -1461,6 +1496,12 @@ msgstr "Tab péireáilte"
 
 msgid "Tabs and panes"
 msgstr "Tabanna agus pánaí"
+
+msgid "Navigation"
+msgstr "Nascleanúint"
+
+msgid "Switch views"
+msgstr "Athrú amhairc"
 
 msgid "Next tab"
 msgstr "An chéad chluaisín eile"

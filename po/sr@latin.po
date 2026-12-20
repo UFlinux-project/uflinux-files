@@ -195,6 +195,16 @@ msgstr "Nije bilo moguće pročitati datoteke iz klipborda."
 msgid "Cannot start a reader."
 msgstr "Ne može se pokrenti čitač."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Povezano"
+
+msgid "Disconnected"
+msgstr "Odvojeno"
+
+msgid "Not connected"
+msgstr "Nije povezano"
+
 msgid "Read-only"
 msgstr "Samo za čitanje"
 
@@ -207,6 +217,9 @@ msgstr "Formatiraj…"
 
 msgid "Mount"
 msgstr "Montiraj"
+
+msgid "Low space"
+msgstr "Malo prostora"
 
 msgid "Preferred Folders"
 msgstr "Preferirani folderi"
@@ -380,8 +393,26 @@ msgstr "{size} Volumen"
 msgid "DVD Drive"
 msgstr "DVD jedinica"
 
+msgid "No disc"
+msgstr "Nema diska"
+
 msgid "No readable disc"
 msgstr "Nema čitljivog diska"
+
+msgid "Unformatted"
+msgstr "Neformirano"
+
+msgid "Locked"
+msgstr "Zaključano"
+
+msgid "Not mounted"
+msgstr "Nije montirano"
+
+msgid "Unsupported"
+msgstr "Nepodržano"
+
+msgid "Mounted"
+msgstr "Montirano"
 
 msgid "Could not open GNOME Disks."
 msgstr "Nije bilo moguće otvoriti GNOME Disks."
@@ -504,6 +535,9 @@ msgstr "Nema šta da se umetne."
 
 msgid "Multiple folders"
 msgstr "Više fascikli"
+
+msgid "Missing destination"
+msgstr "Nedostaje odredišni folder"
 
 msgid "Missing destination directory"
 msgstr "Nedostaje odredišni folder"
@@ -1144,7 +1178,8 @@ msgstr "{path}: nije moguće pokrenuti čitač."
 
 #, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
-msgstr "{path}: promene ovde se neće pojaviti dok se ova fascikla ponovo ne učita."
+msgstr ""
+"{path}: promene ovde se neće pojaviti dok se ova fascikla ponovo ne učita."
 
 msgid "Trash is empty"
 msgstr "Korpa je prazna"
@@ -1443,6 +1478,12 @@ msgstr "Parna kartica"
 
 msgid "Tabs and panes"
 msgstr "Kartice i paneli"
+
+msgid "Navigation"
+msgstr "Kretanje"
+
+msgid "Switch views"
+msgstr "Promena prikaza"
 
 msgid "Next tab"
 msgstr "Sledeća kartica"

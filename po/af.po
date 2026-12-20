@@ -194,6 +194,17 @@ msgstr "Kon die klipbordlêers nie lees nie."
 msgid "Cannot start a reader."
 msgstr "Kan geen leser begin nie."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Gekoppel"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Ontkoppel"
+
+msgid "Not connected"
+msgstr "Nie gekoppel nie"
+
 msgid "Read-only"
 msgstr "Lees-alleen"
 
@@ -206,6 +217,9 @@ msgstr "Formaat…"
 
 msgid "Mount"
 msgstr "Monteer"
+
+msgid "Low space"
+msgstr "Min ruimte"
 
 msgid "Preferred Folders"
 msgstr "Voorkeur-lêergroepe"
@@ -382,8 +396,26 @@ msgstr "{size} Volume"
 msgid "DVD Drive"
 msgstr "DVD-aandrywer"
 
+msgid "No disc"
+msgstr "Geen skyf"
+
 msgid "No readable disc"
 msgstr "Geen leesbare skyf nie"
+
+msgid "Unformatted"
+msgstr "Ongeformateer"
+
+msgid "Locked"
+msgstr "Gesluit"
+
+msgid "Not mounted"
+msgstr "Nie gemonteer nie"
+
+msgid "Unsupported"
+msgstr "Ongesteun"
+
+msgid "Mounted"
+msgstr "Gemonteer"
 
 msgid "Could not open GNOME Disks."
 msgstr "Kon GNOME Disks nie oopmaak nie."
@@ -507,6 +539,9 @@ msgstr "Niks om in te plak nie."
 
 msgid "Multiple folders"
 msgstr "Verskeie gidsse"
+
+msgid "Missing destination"
+msgstr "Bestemming ontbreek"
 
 msgid "Missing destination directory"
 msgstr "Teikenlêergids ontbreek"
@@ -1433,6 +1468,12 @@ msgstr "Gepaarde tab"
 
 msgid "Tabs and panes"
 msgstr "Tabs en panele"
+
+msgid "Navigation"
+msgstr "Navigasie"
+
+msgid "Switch views"
+msgstr "Ruil aansigte"
 
 msgid "Next tab"
 msgstr "Volgende oortjie"

@@ -183,6 +183,15 @@ msgstr "የክሊፕቦርድ ፋይሎችን ማንበብ አልተቻለም።
 msgid "Cannot start a reader."
 msgstr "አንባቢ መጀመር አይቻልም።"
 
+msgid "Connected"
+msgstr "ተገናኘ"
+
+msgid "Disconnected"
+msgstr "ተለያየ"
+
+msgid "Not connected"
+msgstr "አልተገናኘም"
+
 msgid "Read-only"
 msgstr "ለንባብ ብቻ"
 
@@ -195,6 +204,9 @@ msgstr "ቅርጸት…"
 
 msgid "Mount"
 msgstr "ማያያዝ"
+
+msgid "Low space"
+msgstr "ዝቅተኛ ቦታ"
 
 msgid "Preferred Folders"
 msgstr "የሚመረጡ ፎልደሮች"
@@ -361,8 +373,26 @@ msgstr "{size} መጠን"
 msgid "DVD Drive"
 msgstr "DVD ማንቢያ"
 
+msgid "No disc"
+msgstr "ዲስክ የለም"
+
 msgid "No readable disc"
 msgstr "ማንበብ የሚቻል ዲስክ የለም"
+
+msgid "Unformatted"
+msgstr "ቅርጸት አልባ"
+
+msgid "Locked"
+msgstr "ተቆልፏል"
+
+msgid "Not mounted"
+msgstr "አልተጫነም"
+
+msgid "Unsupported"
+msgstr "ያልተደገፈ"
+
+msgid "Mounted"
+msgstr "ተጭኗል"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks መክፈት አልተቻለም።"
@@ -483,6 +513,9 @@ msgstr "ለመጣበቅ ነገር የለም።"
 
 msgid "Multiple folders"
 msgstr "ብዙ ፎልደሮች"
+
+msgid "Missing destination"
+msgstr "መድረሻ ጠፍቷል"
 
 msgid "Missing destination directory"
 msgstr "የመድረሻ ፎልደር የለም"
@@ -1382,6 +1415,12 @@ msgstr "ተጣምሮ ያለ ታብ"
 
 msgid "Tabs and panes"
 msgstr "ታቦችና ሰሌዳዎች"
+
+msgid "Navigation"
+msgstr "አሰሳ"
+
+msgid "Switch views"
+msgstr "እይታዎችን ቀይር"
 
 msgid "Next tab"
 msgstr "ቀጣይ ሰሌዳ"

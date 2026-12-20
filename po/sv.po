@@ -194,6 +194,17 @@ msgstr "Kunde inte läsa klisterbordsfiler."
 msgid "Cannot start a reader."
 msgstr "Kan inte starta en läsare."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Ansluten"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Frånkopplad"
+
+msgid "Not connected"
+msgstr "Inte ansluten"
+
 msgid "Read-only"
 msgstr "Skrivskyddat"
 
@@ -206,6 +217,9 @@ msgstr "Formatera…"
 
 msgid "Mount"
 msgstr "Montera"
+
+msgid "Low space"
+msgstr "Lite plats"
 
 msgid "Preferred Folders"
 msgstr "Favoritmappar"
@@ -378,8 +392,26 @@ msgstr "{size} Volym"
 msgid "DVD Drive"
 msgstr "DVD-enhet"
 
+msgid "No disc"
+msgstr "Ingen skiva"
+
 msgid "No readable disc"
 msgstr "Ingen läsbar skiva"
+
+msgid "Unformatted"
+msgstr "Ej formaterad"
+
+msgid "Locked"
+msgstr "Låst"
+
+msgid "Not mounted"
+msgstr "Inte monterad"
+
+msgid "Unsupported"
+msgstr "Stöds inte"
+
+msgid "Mounted"
+msgstr "Monterad"
 
 msgid "Could not open GNOME Disks."
 msgstr "Kunde inte öppna GNOME Disks."
@@ -502,6 +534,9 @@ msgstr "Inget att klistra in."
 
 msgid "Multiple folders"
 msgstr "Flera mappar"
+
+msgid "Missing destination"
+msgstr "Destinationsmappen saknas"
 
 msgid "Missing destination directory"
 msgstr "Destinationsmappen saknas"
@@ -1434,6 +1469,12 @@ msgstr "Parad flik"
 
 msgid "Tabs and panes"
 msgstr "Flikar och paneler"
+
+msgid "Navigation"
+msgstr "Navigering"
+
+msgid "Switch views"
+msgstr "Byt vy"
 
 msgid "Next tab"
 msgstr "Nästa flik"

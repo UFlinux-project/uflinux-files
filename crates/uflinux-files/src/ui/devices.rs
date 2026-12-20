@@ -427,16 +427,16 @@ fn visit_volume(
         node.get("ro")
             .and_then(Value::as_bool)
             .unwrap_or(false)
-            .then_some("Read-only")
+            .then_some(super::window::mark("Read-only"))
     } else {
         Some(match fstype {
-            "" if optical && size == 0 => "No disc",
+            "" if optical && size == 0 => super::window::mark("No disc"),
             "" if optical => super::window::mark("No readable disc"),
-            "" => "Unformatted",
-            "crypto_LUKS" => "Locked",
+            "" => super::window::mark("Unformatted"),
+            "crypto_LUKS" => super::window::mark("Locked"),
             "ext2" | "ext3" | "ext4" | "btrfs" | "xfs" | "f2fs" | "vfat" | "exfat" | "ntfs"
-            | "ntfs3" | "iso9660" | "udf" => "Not mounted",
-            _ => "Unsupported",
+            | "ntfs3" | "iso9660" | "udf" => super::window::mark("Not mounted"),
+            _ => super::window::mark("Unsupported"),
         })
     };
     let usage = match (hints.free, hints.total) {
@@ -444,7 +444,7 @@ fn visit_volume(
             .replace("{free}", &ufm_core::entry::human_size(free.min(total)))
             .replace("{total}", &ufm_core::entry::human_size(total)),
         _ if size > 0 && !(optical && fstype.is_empty()) => ufm_core::entry::human_size(size),
-        _ => state.unwrap_or("Mounted").into(),
+        _ => crate::tr(state.unwrap_or(super::window::mark("Mounted"))).into(),
     };
     let writable = node["ro"].as_bool() == Some(false) && disk["ro"].as_bool() == Some(false);
     let blank = state == Some("Unformatted");

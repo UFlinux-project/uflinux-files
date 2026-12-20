@@ -197,6 +197,16 @@ msgstr "கிளிப்போர்டு கோப்புகளைப் �
 msgid "Cannot start a reader."
 msgstr "ஒரு வாசகத்தைத் தொடங்க முடியவில்லை."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "இணைக்கப்பட்டது"
+
+msgid "Disconnected"
+msgstr "துண்டிக்கப்பட்டது"
+
+msgid "Not connected"
+msgstr "இணைக்கப்படவில்லை"
+
 msgid "Read-only"
 msgstr "வாசிக்க-மட்டும்"
 
@@ -209,6 +219,9 @@ msgstr "வடிவமைப்பு…"
 
 msgid "Mount"
 msgstr "மவுண்ட்"
+
+msgid "Low space"
+msgstr "இடம் குறைவு"
 
 msgid "Preferred Folders"
 msgstr "விருப்பமான ஃபோல்டர்கள்"
@@ -381,8 +394,26 @@ msgstr "{size} அளவு"
 msgid "DVD Drive"
 msgstr "DVD இயக்கி"
 
+msgid "No disc"
+msgstr "வட்டில்லை"
+
 msgid "No readable disc"
 msgstr "படிக்கக்கூடிய வட்டில்லை"
+
+msgid "Unformatted"
+msgstr "வடிவமைக்கப்படவில்லை"
+
+msgid "Locked"
+msgstr "பூட்டப்பட்டது"
+
+msgid "Not mounted"
+msgstr "மவுண்ட் செய்யப்படவில்லை"
+
+msgid "Unsupported"
+msgstr "ஆதரிக்கப்படவில்லை"
+
+msgid "Mounted"
+msgstr "மவுண்ட் செய்யப்பட்டது"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks-ஐத் திறக்க முடியவில்லை."
@@ -507,6 +538,9 @@ msgstr "ஒட்டுவதற்கு எதுவும் இல்லை.
 
 msgid "Multiple folders"
 msgstr "பல கோப்புறைகள்"
+
+msgid "Missing destination"
+msgstr "இலக்கு கோப்புறை இல்லை"
 
 msgid "Missing destination directory"
 msgstr "இலக்கு கோப்புறை இல்லை"
@@ -1418,6 +1452,12 @@ msgstr "இணைக்கப்பட்ட டேப்"
 
 msgid "Tabs and panes"
 msgstr "தாவல்களும் பலகங்களும்"
+
+msgid "Navigation"
+msgstr "வழிசெலுத்தல்"
+
+msgid "Switch views"
+msgstr "தோற்றங்களை மாற்று"
 
 msgid "Next tab"
 msgstr "அடுத்த தாவல்"

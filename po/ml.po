@@ -194,6 +194,17 @@ msgstr "ക്ലിപ്പ്ബോർഡ് ഫയലുകൾ വായ"
 msgid "Cannot start a reader."
 msgstr "റീഡറെ ആരംഭിക്കാനാവില്ല."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "ബന്ധിച്ചു"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "വിച്ഛേദിച്ചിരിക്കുന്നു"
+
+msgid "Not connected"
+msgstr "ബന്ധിച്ചിട്ടില്ല"
+
 msgid "Read-only"
 msgstr "വായിക്കാന്‍ മാത്രം"
 
@@ -206,6 +217,9 @@ msgstr "ഫോര്‍മാറ്റ് ചെയ്യുക…"
 
 msgid "Mount"
 msgstr "മൗണ്ട്"
+
+msgid "Low space"
+msgstr "ഒഴിവ് കുറവ്"
 
 msgid "Preferred Folders"
 msgstr "മുൻഗണനാ ഫോൾഡറുകൾ"
@@ -378,8 +392,26 @@ msgstr "{size} വോള്യം"
 msgid "DVD Drive"
 msgstr "DVD ഡ്രൈവ്"
 
+msgid "No disc"
+msgstr "ഡിസ്ക് ഇല്ല"
+
 msgid "No readable disc"
 msgstr "വായിക്കാനാകുന്ന ഡിസ്കില്ല"
+
+msgid "Unformatted"
+msgstr "ഫോർമാറ്റ് ചെയ്തിട്ടില്ല"
+
+msgid "Locked"
+msgstr "പൂട്ടിയിരിക്കുന്നു"
+
+msgid "Not mounted"
+msgstr "മൗണ്ട് ചെയ്തിട്ടില്ല"
+
+msgid "Unsupported"
+msgstr "പിന്തുണയില്ല"
+
+msgid "Mounted"
+msgstr "മൗണ്ട് ചെയ്തു"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks തുറക്കാൻ കഴിഞ്ഞില്ല."
@@ -501,6 +533,9 @@ msgstr "പേസ്റ്റ് ചെയ്"
 
 msgid "Multiple folders"
 msgstr "ഒന്നിലധികം ഫോൾഡറുകൾ"
+
+msgid "Missing destination"
+msgstr "ലക്ഷ്യം നൽകിയിട്ടില്ല"
 
 msgid "Missing destination directory"
 msgstr "ലക്ഷ്യ ഫോൾഡർ നൽകിയിട്ടില്ല"
@@ -1420,6 +1455,12 @@ msgstr "യുഗ്മിത ടാബ്"
 
 msgid "Tabs and panes"
 msgstr "ടാബുകളും പാനലുകളും"
+
+msgid "Navigation"
+msgstr "നാവിഗേഷൻ"
+
+msgid "Switch views"
+msgstr "കാഴ്ച മാറ്റുക"
 
 msgid "Next tab"
 msgstr "അടുത്ത ടാബ്"

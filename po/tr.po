@@ -197,6 +197,17 @@ msgstr "Panoya kaydedilen dosyaları okuyamadık."
 msgid "Cannot start a reader."
 msgstr "Okuyucu başlatılamıyor."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Bağlı"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Bağlantı kesildi"
+
+msgid "Not connected"
+msgstr "Bağlı değil"
+
 msgid "Read-only"
 msgstr "Salt Okunur"
 
@@ -209,6 +220,9 @@ msgstr "Biçimlendir…"
 
 msgid "Mount"
 msgstr "Kurulum"
+
+msgid "Low space"
+msgstr "Yetersiz alan"
 
 msgid "Preferred Folders"
 msgstr "Tercih Edilen Klasörler"
@@ -383,8 +397,26 @@ msgstr "{size} Hacim"
 msgid "DVD Drive"
 msgstr "DVD sürücüsü"
 
+msgid "No disc"
+msgstr "Disk yok"
+
 msgid "No readable disc"
 msgstr "Okunabilir disk yok"
+
+msgid "Unformatted"
+msgstr "Biçimlendirilmemiş"
+
+msgid "Locked"
+msgstr "Kilitli"
+
+msgid "Not mounted"
+msgstr "Takılı değil"
+
+msgid "Unsupported"
+msgstr "Desteklenmiyor"
+
+msgid "Mounted"
+msgstr "Takılı"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks açılamadı."
@@ -506,6 +538,9 @@ msgstr "Yerleştirilecek bir şey yok."
 
 msgid "Multiple folders"
 msgstr "Birden çok klasör"
+
+msgid "Missing destination"
+msgstr "Hedef klasör eksik"
 
 msgid "Missing destination directory"
 msgstr "Hedef klasör eksik"
@@ -1434,6 +1469,12 @@ msgstr "Eşleştirilmiş sekme"
 
 msgid "Tabs and panes"
 msgstr "Sekmeler ve Bölmeler"
+
+msgid "Navigation"
+msgstr "Gezinme"
+
+msgid "Switch views"
+msgstr "Görünüm değiştirme"
 
 msgid "Next tab"
 msgstr "Sonraki Sekme"

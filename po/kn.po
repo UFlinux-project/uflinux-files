@@ -192,6 +192,16 @@ msgstr "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್ ಫೈಲ್‌ಗಳನ್ನ�
 msgid "Cannot start a reader."
 msgstr "ರೀಡರ್ ಅನ್ನು ಪ್ರ"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "ಸಂಪರ್ಕಿಸಲಾಗಿದೆ"
+
+msgid "Disconnected"
+msgstr "ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ"
+
+msgid "Not connected"
+msgstr "ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ"
+
 msgid "Read-only"
 msgstr "ಓದಲು ಮಾತ್ರ"
 
@@ -204,6 +214,9 @@ msgstr "ಫಾರ್ಮ್ಯಾಟ್‌…"
 
 msgid "Mount"
 msgstr "ಮೌಂಟ್"
+
+msgid "Low space"
+msgstr "ಜಾಗ ಕಡಿಮೆ"
 
 msgid "Preferred Folders"
 msgstr "ಆದ್ಯತೆಯ ಫೋಲ್ಡರ್‌ಗಳು"
@@ -375,8 +388,26 @@ msgstr "{size} ವಾಲ್ಯೂಮ್"
 msgid "DVD Drive"
 msgstr "DVD ಡ್ರೈವ್"
 
+msgid "No disc"
+msgstr "ಡಿಸ್ಕ್ ಇಲ್ಲ"
+
 msgid "No readable disc"
 msgstr "ಓದಬಹುದಾದ ಡಿಸ್ಕ್ ಇಲ್ಲ"
+
+msgid "Unformatted"
+msgstr "ಫಾರ್ಮ್ಯಾಟ್ ಆಗಿಲ್ಲ"
+
+msgid "Locked"
+msgstr "ಲಾಕ್ ಆಗಿದೆ"
+
+msgid "Not mounted"
+msgstr "ಮೌಂಟ್ ಆಗಿಲ್ಲ"
+
+msgid "Unsupported"
+msgstr "ಬೆಂಬಲಿತವಲ್ಲ"
+
+msgid "Mounted"
+msgstr "ಮೌಂಟ್ ಆಗಿದೆ"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks ಅನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
@@ -500,6 +531,9 @@ msgstr "ಅಂಟಿಸಲು ಏನೂ ಇಲ್ಲ."
 
 msgid "Multiple folders"
 msgstr "ಅನೇಕ ಫೋಲ್ಡರ್ಗಳು"
+
+msgid "Missing destination"
+msgstr "ಗಮ್ಯಸ್ಥಾನ ಇಲ್ಲ"
 
 msgid "Missing destination directory"
 msgstr "ಗಮ್ಯಸ್ʜಾನ ಫೋಲ್ಡರ್ ಇಲ್ಲ"
@@ -1411,6 +1445,12 @@ msgstr "ಜೋಡಿಯಾದ ಟ್ಯಾಬ್"
 
 msgid "Tabs and panes"
 msgstr "ಟ್ಯಾಬ್‌ಗಳು ಮತ್ತು ಫಲಕಗಳು"
+
+msgid "Navigation"
+msgstr "ಸಂಚಾರ"
+
+msgid "Switch views"
+msgstr "ನೋಟಗಳನ್ನು ಬದಲಾಯಿಸಿ"
 
 msgid "Next tab"
 msgstr "ಮುಂದಿನ ಟ್ಯಾಬ್"

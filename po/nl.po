@@ -198,6 +198,16 @@ msgstr "Kon bestanden van het klembord niet lezen."
 msgid "Cannot start a reader."
 msgstr "Kan een lezer niet starten."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Verbonden"
+
+msgid "Disconnected"
+msgstr "Verbroken"
+
+msgid "Not connected"
+msgstr "Niet verbonden"
+
 msgid "Read-only"
 msgstr "Alleen-lezen"
 
@@ -210,6 +220,9 @@ msgstr "Formaat…"
 
 msgid "Mount"
 msgstr "Koppelen"
+
+msgid "Low space"
+msgstr "Weinig ruimte"
 
 msgid "Preferred Folders"
 msgstr "Voorkeursmappen"
@@ -386,8 +399,26 @@ msgstr "{size} Volume"
 msgid "DVD Drive"
 msgstr "DVD-station"
 
+msgid "No disc"
+msgstr "Geen schijf"
+
 msgid "No readable disc"
 msgstr "Geen leesbare schijf"
+
+msgid "Unformatted"
+msgstr "Niet geformatteerd"
+
+msgid "Locked"
+msgstr "Vergrendeld"
+
+msgid "Not mounted"
+msgstr "Niet gekoppeld"
+
+msgid "Unsupported"
+msgstr "Niet ondersteund"
+
+msgid "Mounted"
+msgstr "Gekoppeld"
 
 msgid "Could not open GNOME Disks."
 msgstr "Kon GNOME schijven niet openen."
@@ -510,6 +541,9 @@ msgstr "Niets om te plakken."
 
 msgid "Multiple folders"
 msgstr "Meerdere mappen"
+
+msgid "Missing destination"
+msgstr "Doelmap ontbreekt"
 
 msgid "Missing destination directory"
 msgstr "Doelmap ontbreekt"
@@ -1446,6 +1480,12 @@ msgstr "Gekoppelde tab"
 
 msgid "Tabs and panes"
 msgstr "Tabbladen en panelen"
+
+msgid "Navigation"
+msgstr "Navigatie"
+
+msgid "Switch views"
+msgstr "Weergave wisselen"
 
 msgid "Next tab"
 msgstr "Volgend tabblad"

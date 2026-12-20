@@ -531,7 +531,7 @@ impl Deck {
                             "new-tab restore-tab close previous-tab next-tab overview split focus-other",
                         ),
                         (
-                            "Navigation",
+                            super::mark("Navigation"),
                             "location back forward up refresh search find sidebar preview expand",
                         ),
                         (
@@ -549,7 +549,7 @@ impl Deck {
                         dialog.add(section);
                     }
                 }
-                let more = adw::ShortcutsSection::new(Some("Switch views"));
+                let more = adw::ShortcutsSection::new(Some(&crate::tr("Switch views")));
                 for (name, key) in [
                     (super::mark("Next tab"), "<Control>Tab"),
                     (super::mark("Previous tab"), "<Control><Shift>Tab"),

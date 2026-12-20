@@ -198,6 +198,17 @@ msgstr "Алмасу буферіндегі файлдарды оқу мүмкі
 msgid "Cannot start a reader."
 msgstr "Оқығышты іске қосу мүмкін емес."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Байланысқан"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Ажыратылған"
+
+msgid "Not connected"
+msgstr "Қосылмаған"
+
 msgid "Read-only"
 msgstr "Тек оқу үшін"
 
@@ -210,6 +221,9 @@ msgstr "Пішімдеу…"
 
 msgid "Mount"
 msgstr "Орнату"
+
+msgid "Low space"
+msgstr "Орын аз"
 
 msgid "Preferred Folders"
 msgstr "Таңдаулы қалталар"
@@ -386,8 +400,26 @@ msgstr "{size} Том"
 msgid "DVD Drive"
 msgstr "DVD жеткізгіш"
 
+msgid "No disc"
+msgstr "Дискі жоқ"
+
 msgid "No readable disc"
 msgstr "Оқылатын дискі жоқ"
+
+msgid "Unformatted"
+msgstr "Пішімделмеген"
+
+msgid "Locked"
+msgstr "Құлыптаулы"
+
+msgid "Not mounted"
+msgstr "Тіркелмеген"
+
+msgid "Unsupported"
+msgstr "Қолдау көрсетілмеген"
+
+msgid "Mounted"
+msgstr "Тіркелген"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks ашыла алмады."
@@ -511,6 +543,9 @@ msgstr "Кірістіруге ештеңе жоқ."
 
 msgid "Multiple folders"
 msgstr "Бірнеше бума"
+
+msgid "Missing destination"
+msgstr "Баратын қалта көрсетілмеген"
 
 msgid "Missing destination directory"
 msgstr "Баратын қалта көрсетілмеген"
@@ -1447,6 +1482,12 @@ msgstr "Жұптасқан қойынды"
 
 msgid "Tabs and panes"
 msgstr "Қойындылар мен бөлімдер"
+
+msgid "Navigation"
+msgstr "Навигация"
+
+msgid "Switch views"
+msgstr "Көріністі ауыстыру"
 
 msgid "Next tab"
 msgstr "Келесі қойынды"

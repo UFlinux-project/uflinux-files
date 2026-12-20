@@ -195,6 +195,16 @@ msgstr "Non s'a pogut lirel fichiers de la clipboard."
 msgid "Cannot start a reader."
 msgstr "Non se pòt iniciar un lector."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Connectat"
+
+msgid "Disconnected"
+msgstr "Desconnectat"
+
+msgid "Not connected"
+msgstr "Pas connectat"
+
 msgid "Read-only"
 msgstr "Lectura sola"
 
@@ -207,6 +217,9 @@ msgstr "Formatar…"
 
 msgid "Mount"
 msgstr "Montar"
+
+msgid "Low space"
+msgstr "Espaci insufisent"
 
 msgid "Preferred Folders"
 msgstr "Carpets preferits"
@@ -385,8 +398,26 @@ msgstr "{size} Volum"
 msgid "DVD Drive"
 msgstr "Lector DVD"
 
+msgid "No disc"
+msgstr "Cap de disc"
+
 msgid "No readable disc"
 msgstr "Cap de disc legible"
+
+msgid "Unformatted"
+msgstr "Pas formatat"
+
+msgid "Locked"
+msgstr "Verrolhat"
+
+msgid "Not mounted"
+msgstr "Pas montat"
+
+msgid "Unsupported"
+msgstr "Pas pres en carga"
+
+msgid "Mounted"
+msgstr "Montat"
 
 msgid "Could not open GNOME Disks."
 msgstr "Non he pogut obrir GNOME Disks."
@@ -512,6 +543,9 @@ msgstr "No hi ha res per enganxar."
 
 msgid "Multiple folders"
 msgstr "Mai d’un dorsièr"
+
+msgid "Missing destination"
+msgstr "Destinacion absenta"
 
 msgid "Missing destination directory"
 msgstr "Lo dorsièr de destinacion es pas disponible"
@@ -1437,6 +1471,12 @@ msgstr "Onglet en parella"
 
 msgid "Tabs and panes"
 msgstr "Onglets e panèls"
+
+msgid "Navigation"
+msgstr "Navigacion"
+
+msgid "Switch views"
+msgstr "Cambiar de vista"
 
 msgid "Next tab"
 msgstr "Onglet seguent"

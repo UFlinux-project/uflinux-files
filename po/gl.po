@@ -198,6 +198,17 @@ msgstr "Non foi posible ler os ficheiros da área de transferência."
 msgid "Cannot start a reader."
 msgstr "Non se pode iniciar un lector."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Conectado"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Desconectado"
+
+msgid "Not connected"
+msgstr "Non conectado"
+
 msgid "Read-only"
 msgstr "Só lectura"
 
@@ -210,6 +221,9 @@ msgstr "Formatar…"
 
 msgid "Mount"
 msgstr "Montar"
+
+msgid "Low space"
+msgstr "Espazo insuficiente"
 
 msgid "Preferred Folders"
 msgstr "Carteiras preferidas"
@@ -387,8 +401,26 @@ msgstr "{size} Volume"
 msgid "DVD Drive"
 msgstr "Unidade de DVD"
 
+msgid "No disc"
+msgstr "Sen disco"
+
 msgid "No readable disc"
 msgstr "Non hai ningún disco legible"
+
+msgid "Unformatted"
+msgstr "Sen formato"
+
+msgid "Locked"
+msgstr "Bloqueado"
+
+msgid "Not mounted"
+msgstr "Non montado"
+
+msgid "Unsupported"
+msgstr "Non admitido"
+
+msgid "Mounted"
+msgstr "Montado"
 
 msgid "Could not open GNOME Disks."
 msgstr "Non se pudo abrir GNOME Disks."
@@ -513,6 +545,9 @@ msgstr "Non hai nada que pegar."
 
 msgid "Multiple folders"
 msgstr "Varios cartafoles"
+
+msgid "Missing destination"
+msgstr "Falta o destino"
 
 msgid "Missing destination directory"
 msgstr "Falta o directorio de destino"
@@ -1453,6 +1488,12 @@ msgstr "Ficha emparellada"
 
 msgid "Tabs and panes"
 msgstr "Pestanas e paneis"
+
+msgid "Navigation"
+msgstr "Navegación"
+
+msgid "Switch views"
+msgstr "Cambiar de vista"
 
 msgid "Next tab"
 msgstr "Lapela seguinte"

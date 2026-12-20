@@ -187,6 +187,16 @@ msgstr "ਕਲਿੱਪਬੋਰਡ ਫਾਈਲਾਂ ਨਹੀਂ ਪੜ੍ਹ
 msgid "Cannot start a reader."
 msgstr "ਰੀਡਰ ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "ਕਨੈਕਟ ਹੈ"
+
+msgid "Disconnected"
+msgstr "ਡਿਸਕਨੈਕਟ ਹੈ"
+
+msgid "Not connected"
+msgstr "ਕਨੈਕਟ ਨਹੀਂ ਹੈ"
+
 msgid "Read-only"
 msgstr "ਕੇਵਲ-ਪੜ੍ਹਨ ਲਈ"
 
@@ -199,6 +209,9 @@ msgstr "…ਫਾਰਮੈਟ"
 
 msgid "Mount"
 msgstr "ਮਾਊਂਟ"
+
+msgid "Low space"
+msgstr "ਖ਼ਾਲੀ ਥਾਂ ਘੱਟ"
 
 msgid "Preferred Folders"
 msgstr "ਪਸੰਦੀਦਾ ਫੋਲਡਰ"
@@ -373,8 +386,26 @@ msgstr "{size} ਵਾਲੀਅਮ"
 msgid "DVD Drive"
 msgstr "DVD ਡਰਾਈਵ"
 
+msgid "No disc"
+msgstr "ਪੜ੍ਹਨਯੋਗ ਡਿਸਕ ਨਹੀਂ ਹੈ"
+
 msgid "No readable disc"
 msgstr "ਪੜ੍ਹਨਯੋਗ ਡਿਸਕ ਨਹੀਂ ਹੈ"
+
+msgid "Unformatted"
+msgstr "ਫਾਰਮੈਟ ਨਹੀਂ ਕੀਤਾ"
+
+msgid "Locked"
+msgstr "ਲਾਕ ਹੈ"
+
+msgid "Not mounted"
+msgstr "ਮਾਊਂਟ ਨਹੀਂ ਕੀਤਾ"
+
+msgid "Unsupported"
+msgstr "ਗ਼ੈਰ-ਸਹਾਇਕ"
+
+msgid "Mounted"
+msgstr "ਮਾਊਂਟ ਕੀਤਾ ਹੋਇਆ"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।"
@@ -496,6 +527,9 @@ msgstr "ਪ"
 
 msgid "Multiple folders"
 msgstr "ਕਈ ਫੋਲਡਰ"
+
+msgid "Missing destination"
+msgstr "ਮੰਜ਼ਿਲ ਫੋਲਡਰ ਨਹੀਂ ਹੈ"
 
 msgid "Missing destination directory"
 msgstr "ਮੰਜ਼ਿਲ ਫੋਲਡਰ ਨਹੀਂ ਹੈ"
@@ -1418,6 +1452,12 @@ msgstr "ਜੋੜੀ ਵਾਲੀ ਟੈਬ"
 
 msgid "Tabs and panes"
 msgstr "ਟੈਬਾਂ ਅਤੇ ਪੈਨਲ"
+
+msgid "Navigation"
+msgstr "ਨੈਵੀਗੇਸ਼ਨ"
+
+msgid "Switch views"
+msgstr "ਦ੍ਰਿਸ਼ ਬਦਲੋ"
 
 msgid "Next tab"
 msgstr "ਅਗਲੀ ਟੈਬ"

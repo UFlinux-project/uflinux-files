@@ -197,6 +197,17 @@ msgstr "ვერ ვკითხე ჩანართის ფაილებ
 msgid "Cannot start a reader."
 msgstr "ვერ იწყებ მკითხველს."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "დაკავშირებულია"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "გათიშულია"
+
+msgid "Not connected"
+msgstr "არ არის დაკავშირებული"
+
 msgid "Read-only"
 msgstr "მხოლოდ წაკითხვა"
 
@@ -209,6 +220,9 @@ msgstr "ფორმატი…"
 
 msgid "Mount"
 msgstr "მონტაჟი"
+
+msgid "Low space"
+msgstr "ცოტა სივრცეა"
 
 msgid "Preferred Folders"
 msgstr "სასურველი ფოლდები"
@@ -384,8 +398,26 @@ msgstr "{size} მოცულობა"
 msgid "DVD Drive"
 msgstr "DVD-მამოძრავებელი"
 
+msgid "No disc"
+msgstr "დისკი არ არის"
+
 msgid "No readable disc"
 msgstr "წაკითხვადი დისკი არ არის"
+
+msgid "Unformatted"
+msgstr "ფორმატირებული არ არის"
+
+msgid "Locked"
+msgstr "ჩაკეტილი"
+
+msgid "Not mounted"
+msgstr "არ არის მიმაგრებული"
+
+msgid "Unsupported"
+msgstr "მხარდაჭერილი არ არის"
+
+msgid "Mounted"
+msgstr "მიმაგრებულია"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks-ის გახსნა ვერ მოხერხდა."
@@ -509,6 +541,9 @@ msgstr "ჩასმისთვის არაფერია."
 
 msgid "Multiple folders"
 msgstr "რამდენიმე საქაღალდე"
+
+msgid "Missing destination"
+msgstr "სამიზნე საქაღალდე აკლია"
 
 msgid "Missing destination directory"
 msgstr "სამიზნე საქაღალდე აკლია"
@@ -1440,6 +1475,12 @@ msgstr "წყვილირებული ჩანართ"
 
 msgid "Tabs and panes"
 msgstr "ჩანართები და პანელები"
+
+msgid "Navigation"
+msgstr "ნავიგაცია"
+
+msgid "Switch views"
+msgstr "ხედების გადართვა"
 
 msgid "Next tab"
 msgstr "შემდეგი ჩანართი"

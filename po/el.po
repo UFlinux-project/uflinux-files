@@ -201,6 +201,17 @@ msgstr "Δεν κατέστη δυνατή η ανάγνωση αρχείων π
 msgid "Cannot start a reader."
 msgstr "Δεν μπορείτε να ξεκινήσετε έναν αναγνώστη."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Συνδεδεμένο"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Αποσυνδεδεμένο"
+
+msgid "Not connected"
+msgstr "Μη συνδεδεμένο"
+
 msgid "Read-only"
 msgstr "Μόνο ανάγνωση"
 
@@ -213,6 +224,9 @@ msgstr "Διαμόρφωση…"
 
 msgid "Mount"
 msgstr "Εγκατάσταση"
+
+msgid "Low space"
+msgstr "Ανεπαρκής χώρος"
 
 msgid "Preferred Folders"
 msgstr "Προτιμώμενες Υποφαλές"
@@ -392,8 +406,26 @@ msgstr "{size} Όγκος"
 msgid "DVD Drive"
 msgstr "Οδηγός DVD"
 
+msgid "No disc"
+msgstr "Δεν υπάρχει δίσκος"
+
 msgid "No readable disc"
 msgstr "Δεν υπάρχει αναγνώσιμος δίσκος"
+
+msgid "Unformatted"
+msgstr "Μη διαμορφωμένο"
+
+msgid "Locked"
+msgstr "Κλειδωμένο"
+
+msgid "Not mounted"
+msgstr "Μη προσαρτημένο"
+
+msgid "Unsupported"
+msgstr "Μη υποστηριζόμενο"
+
+msgid "Mounted"
+msgstr "Προσαρτημένο"
 
 msgid "Could not open GNOME Disks."
 msgstr "Δεν κατέστη δυνατή η ανοίγηση των GNOME Disks."
@@ -521,6 +553,9 @@ msgstr "Δεν υπάρχει τίποτα για να προσθέσετε."
 
 msgid "Multiple folders"
 msgstr "Πολλοί φάκελοι"
+
+msgid "Missing destination"
+msgstr "Λείπει ο προορισμός"
 
 msgid "Missing destination directory"
 msgstr "Λείπει ο κατάλογος προορισμού"
@@ -1460,6 +1495,12 @@ msgstr "Ζώνη που έχει συνδεθεί"
 
 msgid "Tabs and panes"
 msgstr "Καρτέλες και πλαίσια"
+
+msgid "Navigation"
+msgstr "Πλοήγηση"
+
+msgid "Switch views"
+msgstr "Εναλλαγή προβολών"
 
 msgid "Next tab"
 msgstr "Επόμενη καρτέλα"

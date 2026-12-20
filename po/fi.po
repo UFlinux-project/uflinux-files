@@ -194,6 +194,17 @@ msgstr "Ei voitu lukea työpöydälahjepakettitiedostoja."
 msgid "Cannot start a reader."
 msgstr "Ei voida käynnistää lukijaa."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Yhdistetty"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Yhteys katkaistu"
+
+msgid "Not connected"
+msgstr "Ei yhdistetty"
+
 msgid "Read-only"
 msgstr "Vain luku"
 
@@ -206,6 +217,9 @@ msgstr "Alusta…"
 
 msgid "Mount"
 msgstr "Asenna"
+
+msgid "Low space"
+msgstr "Vähän tilaa"
 
 msgid "Preferred Folders"
 msgstr "Suositellut kaapit"
@@ -382,8 +396,26 @@ msgstr "{size} Kokoa"
 msgid "DVD Drive"
 msgstr "DVD-asema"
 
+msgid "No disc"
+msgstr "Ei levyä"
+
 msgid "No readable disc"
 msgstr "Ei luettavissa olevaa levyä"
+
+msgid "Unformatted"
+msgstr "Alustamaton"
+
+msgid "Locked"
+msgstr "Lukittu"
+
+msgid "Not mounted"
+msgstr "Ei asennettu"
+
+msgid "Unsupported"
+msgstr "Tukematon"
+
+msgid "Mounted"
+msgstr "Asennettu"
 
 msgid "Could not open GNOME Disks."
 msgstr "Ei voitu avata GNOME Disks."
@@ -509,6 +541,9 @@ msgstr "Ei mitään liitettävää."
 
 msgid "Multiple folders"
 msgstr "Useita kansioita"
+
+msgid "Missing destination"
+msgstr "Kohde puuttuu"
 
 msgid "Missing destination directory"
 msgstr "Kohdahakemisto puuttuu"
@@ -1446,6 +1481,12 @@ msgstr "Kytketty välilehti"
 
 msgid "Tabs and panes"
 msgstr "Välilehdet ja ruudut"
+
+msgid "Navigation"
+msgstr "Liikkuminen"
+
+msgid "Switch views"
+msgstr "Vaihda näkymää"
 
 msgid "Next tab"
 msgstr "Seuraava välilehti"

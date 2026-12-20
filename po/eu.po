@@ -197,6 +197,17 @@ msgstr "Blockeko fitxategiak irakurtu ezin izan ziren."
 msgid "Cannot start a reader."
 msgstr "Irakurgailu bat abiarazi ezin da."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Konektatuta"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Deskonektatuta"
+
+msgid "Not connected"
+msgstr "Konektatu gabe"
+
 msgid "Read-only"
 msgstr "Irakurtzeko soilik"
 
@@ -209,6 +220,9 @@ msgstr "Formatua…"
 
 msgid "Mount"
 msgstr "Muntatu"
+
+msgid "Low space"
+msgstr "Leku gutxi"
 
 msgid "Preferred Folders"
 msgstr "Karpetak hobetsiak"
@@ -387,8 +401,26 @@ msgstr "{size} Bolumena"
 msgid "DVD Drive"
 msgstr "DVD unitatea"
 
+msgid "No disc"
+msgstr "Diskorik ez"
+
 msgid "No readable disc"
 msgstr "Ez dago irakurgarria den diskorik"
+
+msgid "Unformatted"
+msgstr "Formaturik gabe"
+
+msgid "Locked"
+msgstr "Blokeatuta"
+
+msgid "Not mounted"
+msgstr "Muntatu gabe"
+
+msgid "Unsupported"
+msgstr "Onartzen ez den"
+
+msgid "Mounted"
+msgstr "Muntatuta"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks ireki ezin izan zen."
@@ -512,6 +544,9 @@ msgstr "Eutsi beharreko ezer ez dago."
 
 msgid "Multiple folders"
 msgstr "Hainbat karpeta"
+
+msgid "Missing destination"
+msgstr "Helmuga falta da"
 
 msgid "Missing destination directory"
 msgstr "Helburuko direktorioa falta da"
@@ -1454,6 +1489,12 @@ msgstr "Bateratutako tab"
 
 msgid "Tabs and panes"
 msgstr "Fitxak eta panelak"
+
+msgid "Navigation"
+msgstr "Nabigazioa"
+
+msgid "Switch views"
+msgstr "Ikuspegiak aldatu"
 
 msgid "Next tab"
 msgstr "Hurrengo fitxa"

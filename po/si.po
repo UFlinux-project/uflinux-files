@@ -188,6 +188,16 @@ msgstr "ක්ලිප්බෝඩ් ගොනු කියවිය නොහ
 msgid "Cannot start a reader."
 msgstr "කියවනයක් ආරම්භ කළ නොහැක."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "සම්බන්ධිත"
+
+msgid "Disconnected"
+msgstr "විසන්ධිත"
+
+msgid "Not connected"
+msgstr "සම්බන්ධ වී නැත"
+
 msgid "Read-only"
 msgstr "කියවීම පමණයි"
 
@@ -200,6 +210,9 @@ msgstr "ෆෝමැට්…"
 
 msgid "Mount"
 msgstr "මවන්ට්"
+
+msgid "Low space"
+msgstr "නිදහස් අවකාශය අඩුයි"
 
 msgid "Preferred Folders"
 msgstr "ප්‍රියතම ෆෝල්ඩර්"
@@ -369,8 +382,26 @@ msgstr "{size} පරිමාව"
 msgid "DVD Drive"
 msgstr "DVD ධාවකය"
 
+msgid "No disc"
+msgstr "කියවිය හැකි තැටියක් නැත"
+
 msgid "No readable disc"
 msgstr "කියවිය හැකි තැටියක් නැත"
+
+msgid "Unformatted"
+msgstr "ෆෝමැට් කර නැත"
+
+msgid "Locked"
+msgstr "අගුළු දමා ඇත"
+
+msgid "Not mounted"
+msgstr "සවි කර නැත"
+
+msgid "Unsupported"
+msgstr "සහාය නොදක්වයි"
+
+msgid "Mounted"
+msgstr "සවි කර ඇත"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disks විවෘත කළ නොහැක."
@@ -492,6 +523,9 @@ msgstr "ඇලවීමට කිසිවක් නැත."
 
 msgid "Multiple folders"
 msgstr "ෆෝල්ඩර කිහිපයක්"
+
+msgid "Missing destination"
+msgstr "ගමනාන්ත ෆෝල්ඩරය නොමැත"
 
 msgid "Missing destination directory"
 msgstr "ගමනාන්ත ෆෝල්ඩරය නොමැත"
@@ -1394,6 +1428,12 @@ msgstr "යුගල කළ"
 
 msgid "Tabs and panes"
 msgstr "ටැබ් සහ පැනල"
+
+msgid "Navigation"
+msgstr "සංචාලනය"
+
+msgid "Switch views"
+msgstr "දසුන් මාරු කරන්න"
 
 msgid "Next tab"
 msgstr "ඊළඟ පටිත්ත"

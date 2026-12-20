@@ -198,6 +198,17 @@ msgstr "Не можеа да се прочитаат датотеките од �
 msgid "Cannot start a reader."
 msgstr "Не може да се започне читач."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Поврзано"
+
+msgid "Disconnected"
+msgstr "Исклучено"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Not connected"
+msgstr "Не е поврзано"
+
 msgid "Read-only"
 msgstr "Замо за читање"
 
@@ -210,6 +221,9 @@ msgstr "Форматирај…"
 
 msgid "Mount"
 msgstr "Монтирај"
+
+msgid "Low space"
+msgstr "Малку слободен простор"
 
 msgid "Preferred Folders"
 msgstr "Претпочитани фолдери"
@@ -384,8 +398,26 @@ msgstr "{size} Волумен"
 msgid "DVD Drive"
 msgstr "DVD единица"
 
+msgid "No disc"
+msgstr "Нема диск"
+
 msgid "No readable disc"
 msgstr "Нема читлив диск"
+
+msgid "Unformatted"
+msgstr "Неформатирано"
+
+msgid "Locked"
+msgstr "Заклучено"
+
+msgid "Not mounted"
+msgstr "Не е монтирано"
+
+msgid "Unsupported"
+msgstr "Неподдржано"
+
+msgid "Mounted"
+msgstr "Монтирано"
 
 msgid "Could not open GNOME Disks."
 msgstr "Не можеше да се отвори GNOME Disks."
@@ -510,6 +542,9 @@ msgstr "Нема нешто за лепење."
 
 msgid "Multiple folders"
 msgstr "Повеќе папки"
+
+msgid "Missing destination"
+msgstr "Недостасува одредишна папка"
 
 msgid "Missing destination directory"
 msgstr "Недостасува одредишна папка"
@@ -1428,6 +1463,12 @@ msgstr "Парна картичка"
 
 msgid "Tabs and panes"
 msgstr "Јазичиња и панели"
+
+msgid "Navigation"
+msgstr "Навигација"
+
+msgid "Switch views"
+msgstr "Смени прикази"
 
 msgid "Next tab"
 msgstr "Следно јазиче"

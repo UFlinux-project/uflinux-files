@@ -199,6 +199,17 @@ msgstr "No es van poder llegir els fitxers de l'ordinador de clippers."
 msgid "Cannot start a reader."
 msgstr "No es pot iniciar un lector."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Connectat"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Desconnectat"
+
+msgid "Not connected"
+msgstr "No connectat"
+
 msgid "Read-only"
 msgstr "Només lectura"
 
@@ -211,6 +222,9 @@ msgstr "Formata…"
 
 msgid "Mount"
 msgstr "Montar"
+
+msgid "Low space"
+msgstr "Espai insuficient"
 
 msgid "Preferred Folders"
 msgstr "Carpetes preferits"
@@ -394,8 +408,26 @@ msgstr "{size} Volum"
 msgid "DVD Drive"
 msgstr "Unitat de DVD"
 
+msgid "No disc"
+msgstr "Cap disc"
+
 msgid "No readable disc"
 msgstr "No hi ha cap disc llegible"
+
+msgid "Unformatted"
+msgstr "Sense formatar"
+
+msgid "Locked"
+msgstr "Blocat"
+
+msgid "Not mounted"
+msgstr "No muntat"
+
+msgid "Unsupported"
+msgstr "No admès"
+
+msgid "Mounted"
+msgstr "Muntat"
 
 msgid "Could not open GNOME Disks."
 msgstr "No es va poder obrir GNOME Disks."
@@ -498,7 +530,8 @@ msgstr "Operació cancel·lada"
 
 #, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
-msgstr "No s'ha pogut moure a Trash; l'element s'ha quedat al seu lloc: {error}"
+msgstr ""
+"No s'ha pogut moure a Trash; l'element s'ha quedat al seu lloc: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "No es pot iniciar cap procés per a aquesta operació."
@@ -520,6 +553,9 @@ msgstr "Cap a on pastar."
 
 msgid "Multiple folders"
 msgstr "Diverses carpetes"
+
+msgid "Missing destination"
+msgstr "Falta la destinació"
 
 msgid "Missing destination directory"
 msgstr "Falta la carpeta de destinació"
@@ -887,7 +923,8 @@ msgid "Nothing could be read"
 msgstr "No es podia llegir res"
 
 msgid "The search answer is not one this program can read."
-msgstr "La resposta de la cerca no té un format que aquest programa pugui llegir."
+msgstr ""
+"La resposta de la cerca no té un format que aquest programa pugui llegir."
 
 msgid "Search files and apps"
 msgstr "Busca fitxers i aplicacions"
@@ -1131,7 +1168,8 @@ msgstr "s'ha substituït {name}, i no s'ha pogut conservar."
 
 #, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
-msgstr "No s'ha pogut restaurar {name} ({error}). L'original s'ha desat a {place}"
+msgstr ""
+"No s'ha pogut restaurar {name} ({error}). L'original s'ha desat a {place}"
 
 #, rust-format
 msgid "{count} of {shown} item selected"
@@ -1177,7 +1215,9 @@ msgstr "{path}: no es pot iniciar un lector."
 
 #, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
-msgstr "{path}: els canvis no es mostraran fins que es torni a carregar aquesta carpeta."
+msgstr ""
+"{path}: els canvis no es mostraran fins que es torni a carregar aquesta "
+"carpeta."
 
 msgid "Trash is empty"
 msgstr "La basura és buida"
@@ -1481,6 +1521,12 @@ msgstr "Tabaquí emparellat"
 
 msgid "Tabs and panes"
 msgstr "Pestanyes i panells"
+
+msgid "Navigation"
+msgstr "Navegació"
+
+msgid "Switch views"
+msgstr "Canvi de vista"
 
 msgid "Next tab"
 msgstr "Pestanya següent"

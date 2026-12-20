@@ -196,6 +196,16 @@ msgstr "Не вдалося прочитати файли з буфера обм
 msgid "Cannot start a reader."
 msgstr "Неможливо запустити засіб читання."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Підключено"
+
+msgid "Disconnected"
+msgstr "Від’єднано"
+
+msgid "Not connected"
+msgstr "Не підключено"
+
 msgid "Read-only"
 msgstr "Лише для читання"
 
@@ -208,6 +218,9 @@ msgstr "Форматувати…"
 
 msgid "Mount"
 msgstr "Змонтувати"
+
+msgid "Low space"
+msgstr "Мало вільного місця"
 
 msgid "Preferred Folders"
 msgstr "Бажані теки"
@@ -384,8 +397,26 @@ msgstr "{size} Об'єм"
 msgid "DVD Drive"
 msgstr "Пристрій DVD"
 
+msgid "No disc"
+msgstr "Немає диска"
+
 msgid "No readable disc"
 msgstr "Немає придатного до читання диска"
+
+msgid "Unformatted"
+msgstr "Не відформатовано"
+
+msgid "Locked"
+msgstr "Заблоковано"
+
+msgid "Not mounted"
+msgstr "Не змонтовано"
+
+msgid "Unsupported"
+msgstr "Не підтримується"
+
+msgid "Mounted"
+msgstr "Змонтовано"
 
 msgid "Could not open GNOME Disks."
 msgstr "Не вдалося відкрити GNOME Disks."
@@ -509,6 +540,9 @@ msgstr "Немає нічого для вставлення."
 
 msgid "Multiple folders"
 msgstr "Кілька тек"
+
+msgid "Missing destination"
+msgstr "Немає теки призначення"
 
 msgid "Missing destination directory"
 msgstr "Немає теки призначення"
@@ -1449,6 +1483,12 @@ msgstr "Поєднана вкладка"
 
 msgid "Tabs and panes"
 msgstr "Вкладки та панелі"
+
+msgid "Navigation"
+msgstr "Навігація"
+
+msgid "Switch views"
+msgstr "Перемикання переглядів"
 
 msgid "Next tab"
 msgstr "Наступна вкладка"

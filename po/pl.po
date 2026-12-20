@@ -195,6 +195,16 @@ msgstr "Nie można odczytać plików ze schowka."
 msgid "Cannot start a reader."
 msgstr "Nie można uruchomić czytnika."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Połączone"
+
+msgid "Disconnected"
+msgstr "Rozłączono"
+
+msgid "Not connected"
+msgstr "Nie połączono"
+
 msgid "Read-only"
 msgstr "Tylko do odczytu"
 
@@ -207,6 +217,9 @@ msgstr "Formatuj…"
 
 msgid "Mount"
 msgstr "Montuj"
+
+msgid "Low space"
+msgstr "Mało miejsca"
 
 msgid "Preferred Folders"
 msgstr "Preferowane katalogi"
@@ -380,8 +393,26 @@ msgstr "Wolumin {size}"
 msgid "DVD Drive"
 msgstr "Napęd DVD"
 
+msgid "No disc"
+msgstr "Brak dysku do odczytu"
+
 msgid "No readable disc"
 msgstr "Brak dysku do odczytu"
+
+msgid "Unformatted"
+msgstr "Niesformatowany"
+
+msgid "Locked"
+msgstr "Zablokowany"
+
+msgid "Not mounted"
+msgstr "Niezamontowany"
+
+msgid "Unsupported"
+msgstr "Nieobsługiwany"
+
+msgid "Mounted"
+msgstr "Zamontowany"
 
 msgid "Could not open GNOME Disks."
 msgstr "Nie można otworzyć programu GNOME Dyski."
@@ -505,6 +536,9 @@ msgstr "Brak treści do wklejenia."
 
 msgid "Multiple folders"
 msgstr "Wiele katalogów"
+
+msgid "Missing destination"
+msgstr "Brak katalogu docelowego"
 
 msgid "Missing destination directory"
 msgstr "Brak katalogu docelowego"
@@ -1451,6 +1485,12 @@ msgstr "Sparowana karta"
 
 msgid "Tabs and panes"
 msgstr "Karty i panele"
+
+msgid "Navigation"
+msgstr "Nawigacja"
+
+msgid "Switch views"
+msgstr "Przełącz widoki"
 
 msgid "Next tab"
 msgstr "Następna karta"

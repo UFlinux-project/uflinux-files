@@ -196,6 +196,16 @@ msgstr "Није било могуће прочитати датотеке из 
 msgid "Cannot start a reader."
 msgstr "Не може се покренти читач."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Povezano"
+
+msgid "Disconnected"
+msgstr "Odspojeno"
+
+msgid "Not connected"
+msgstr "Nije povezano"
+
 msgid "Read-only"
 msgstr "Samo za čitanje"
 
@@ -208,6 +218,9 @@ msgstr "Формат…"
 
 msgid "Mount"
 msgstr "Монтирај"
+
+msgid "Low space"
+msgstr "Malo prostora"
 
 msgid "Preferred Folders"
 msgstr "Пожељне фолдере"
@@ -376,8 +389,26 @@ msgstr "{size} Волумен"
 msgid "DVD Drive"
 msgstr "DVD jedinica"
 
+msgid "No disc"
+msgstr "Nema diska"
+
 msgid "No readable disc"
 msgstr "Nema čitljivog diska"
+
+msgid "Unformatted"
+msgstr "Nije formatirano"
+
+msgid "Locked"
+msgstr "Zaključano"
+
+msgid "Not mounted"
+msgstr "Nije montirano"
+
+msgid "Unsupported"
+msgstr "Nije podržano"
+
+msgid "Mounted"
+msgstr "Montirano"
 
 msgid "Could not open GNOME Disks."
 msgstr "Није било могуће отворити GNOME Disks."
@@ -501,6 +532,9 @@ msgstr "Нема чега да се уметне."
 
 msgid "Multiple folders"
 msgstr "Više mapa"
+
+msgid "Missing destination"
+msgstr "Nema odredišta"
 
 msgid "Missing destination directory"
 msgstr "Nema foldera odredišta"
@@ -1428,6 +1462,12 @@ msgstr "Повезана картица"
 
 msgid "Tabs and panes"
 msgstr "Kartice i paneli"
+
+msgid "Navigation"
+msgstr "Kretanje"
+
+msgid "Switch views"
+msgstr "Promjena prikaza"
 
 msgid "Next tab"
 msgstr "Sljedeća kartica"

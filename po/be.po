@@ -198,6 +198,16 @@ msgstr "Не ўдалося прачытаць файлы буферу абме�
 msgid "Cannot start a reader."
 msgstr "Немагчыма запусціць чытач."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Злучана"
+
+msgid "Disconnected"
+msgstr "Адключана"
+
+msgid "Not connected"
+msgstr "Не злучана"
+
 msgid "Read-only"
 msgstr "Толькі для чытання"
 
@@ -210,6 +220,9 @@ msgstr "Фарматаваць…"
 
 msgid "Mount"
 msgstr "Монтаж"
+
+msgid "Low space"
+msgstr "Мала месца"
 
 msgid "Preferred Folders"
 msgstr "Пераважныя папкі"
@@ -385,8 +398,26 @@ msgstr "{size} Аб'ём"
 msgid "DVD Drive"
 msgstr "Прыстаўка DVD"
 
+msgid "No disc"
+msgstr "Няма дыска"
+
 msgid "No readable disc"
 msgstr "Няма дыска, прыдатнага для чытання"
+
+msgid "Unformatted"
+msgstr "Без фарматавання"
+
+msgid "Locked"
+msgstr "Заблакіравана"
+
+msgid "Not mounted"
+msgstr "Не змантавана"
+
+msgid "Unsupported"
+msgstr "Не падтрымліваецца"
+
+msgid "Mounted"
+msgstr "Змантавана"
 
 msgid "Could not open GNOME Disks."
 msgstr "Не ўдалося адкрыць GNOME Disks."
@@ -508,6 +539,9 @@ msgstr "Няма чаго ўставіць."
 
 msgid "Multiple folders"
 msgstr "Некалькі папак"
+
+msgid "Missing destination"
+msgstr "Няма пункта прызначэння"
 
 msgid "Missing destination directory"
 msgstr "Няма папкі прызначэння"
@@ -1455,6 +1489,12 @@ msgstr "Папарнае ўкладка"
 
 msgid "Tabs and panes"
 msgstr "Укладкі і панэлі"
+
+msgid "Navigation"
+msgstr "Навігацыя"
+
+msgid "Switch views"
+msgstr "Пераключэнне відаў"
 
 msgid "Next tab"
 msgstr "Наступная ўкладка"

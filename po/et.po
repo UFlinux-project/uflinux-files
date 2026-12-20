@@ -193,6 +193,16 @@ msgstr "Lõikelaual olevaid faile ei õnnestunud lugeda."
 msgid "Cannot start a reader."
 msgstr "Lugejat ei saa käivitada."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Ühendatud"
+
+msgid "Disconnected"
+msgstr "Ühendus katkestatud"
+
+msgid "Not connected"
+msgstr "Pole ühendatud"
+
 msgid "Read-only"
 msgstr "Ainult lugemine"
 
@@ -205,6 +215,9 @@ msgstr "Vorminda…"
 
 msgid "Mount"
 msgstr "Kinnita"
+
+msgid "Low space"
+msgstr "Vähe ruumi"
 
 msgid "Preferred Folders"
 msgstr "Eelistatud kaustad"
@@ -376,8 +389,26 @@ msgstr "{size} Ketas"
 msgid "DVD Drive"
 msgstr "DVD-seade"
 
+msgid "No disc"
+msgstr "Ketast pole"
+
 msgid "No readable disc"
 msgstr "Loetav ketas puudub"
+
+msgid "Unformatted"
+msgstr "Vormindamata"
+
+msgid "Locked"
+msgstr "Lukustatud"
+
+msgid "Not mounted"
+msgstr "Pole monteeritud"
+
+msgid "Unsupported"
+msgstr "Toetamata"
+
+msgid "Mounted"
+msgstr "Monteeritud"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME Disksi ei õnnestunud avada."
@@ -502,6 +533,9 @@ msgstr "Pole midagi kleepida."
 
 msgid "Multiple folders"
 msgstr "Mitu kausta"
+
+msgid "Missing destination"
+msgstr "Sihtkoht puudub"
 
 msgid "Missing destination directory"
 msgstr "Sihtkataloog puudub"
@@ -1416,6 +1450,12 @@ msgstr "Paaritud vahekaart"
 
 msgid "Tabs and panes"
 msgstr "Vahekaardid ja paneelid"
+
+msgid "Navigation"
+msgstr "Navigeerimine"
+
+msgid "Switch views"
+msgstr "Vaadete vahetamine"
 
 msgid "Next tab"
 msgstr "Järgmine kaart"

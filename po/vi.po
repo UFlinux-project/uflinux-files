@@ -195,6 +195,16 @@ msgstr "Không thể đọc các tệp clipboard."
 msgid "Cannot start a reader."
 msgstr "Không thể khởi động trình đọc."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgid "Disconnected"
+msgstr "Đã ngắt kết nối"
+
+msgid "Not connected"
+msgstr "Chưa kết nối"
+
 msgid "Read-only"
 msgstr "Chỉ đọc"
 
@@ -207,6 +217,9 @@ msgstr "Định dạng…"
 
 msgid "Mount"
 msgstr "Cài đặt"
+
+msgid "Low space"
+msgstr "Ít dung lượng trống"
 
 msgid "Preferred Folders"
 msgstr "Thư mục được ưu tiên"
@@ -381,8 +394,26 @@ msgstr "{size} Thể tích"
 msgid "DVD Drive"
 msgstr "Ổ DVD"
 
+msgid "No disc"
+msgstr "Không có đĩa"
+
 msgid "No readable disc"
 msgstr "Không có đĩa nào đọc được"
+
+msgid "Unformatted"
+msgstr "Chưa định dạng"
+
+msgid "Locked"
+msgstr "Đã khóa"
+
+msgid "Not mounted"
+msgstr "Chưa gắn"
+
+msgid "Unsupported"
+msgstr "Không được hỗ trợ"
+
+msgid "Mounted"
+msgstr "Đã gắn"
 
 msgid "Could not open GNOME Disks."
 msgstr "Không thể mở GNOME Disks."
@@ -507,6 +538,9 @@ msgstr "Không có gì để dán."
 
 msgid "Multiple folders"
 msgstr "Nhiều thư mục"
+
+msgid "Missing destination"
+msgstr "Thiếu thư mục đích"
 
 msgid "Missing destination directory"
 msgstr "Thiếu thư mục đích"
@@ -1420,6 +1454,12 @@ msgstr "Tab đã ghép cặp"
 
 msgid "Tabs and panes"
 msgstr "Tab và khung"
+
+msgid "Navigation"
+msgstr "Điều hướng"
+
+msgid "Switch views"
+msgstr "Chuyển chế độ xem"
 
 msgid "Next tab"
 msgstr "Tab tiếp theo"

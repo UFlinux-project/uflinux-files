@@ -196,6 +196,17 @@ msgstr "Ùn si è potuta leggiri a carta di copia."
 msgid "Cannot start a reader."
 msgstr "Ùn si pò inizialisà un lettore."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Conetût"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Disconetût"
+
+msgid "Not connected"
+msgstr "No conetût"
+
 msgid "Read-only"
 msgstr "Dome leture"
 
@@ -208,6 +219,9 @@ msgstr "Formate…"
 
 msgid "Mount"
 msgstr "Monta"
+
+msgid "Low space"
+msgstr "Puest insuficient"
 
 msgid "Preferred Folders"
 msgstr "Preferiti carti"
@@ -383,8 +397,26 @@ msgstr "{size} Volume"
 msgid "DVD Drive"
 msgstr "Unitât DVD"
 
+msgid "No disc"
+msgstr "Nissun disc"
+
 msgid "No readable disc"
 msgstr "Nissun disc lezibil"
+
+msgid "Unformatted"
+msgstr "No formât"
+
+msgid "Locked"
+msgstr "Blocât"
+
+msgid "Not mounted"
+msgstr "No montât"
+
+msgid "Unsupported"
+msgstr "No supuartât"
+
+msgid "Mounted"
+msgstr "Montât"
 
 msgid "Could not open GNOME Disks."
 msgstr "Ùn s’è potuta aprire GNOME Disks."
@@ -508,6 +540,9 @@ msgstr "Nisun elementu da incollare."
 
 msgid "Multiple folders"
 msgstr "Plui cartelis"
+
+msgid "Missing destination"
+msgstr "La destinazion e mancje"
 
 msgid "Missing destination directory"
 msgstr "Mancje la cartele di destinazion"
@@ -1441,6 +1476,12 @@ msgstr "Tab accoppià"
 
 msgid "Tabs and panes"
 msgstr "Schede e panel"
+
+msgid "Navigation"
+msgstr "Navigazion"
+
+msgid "Switch views"
+msgstr "Cambiâ viodudis"
 
 msgid "Next tab"
 msgstr "Schede sucessive"

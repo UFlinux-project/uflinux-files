@@ -186,6 +186,17 @@ msgstr "อ่านไฟล์ในคลิปบอร์ดไม่ได
 msgid "Cannot start a reader."
 msgstr "เริ่มโปรแกรมอ่านไม่ได้"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "เชื่อมต่อแล้ว"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "ตัดการเชื่อมต่อแล้ว"
+
+msgid "Not connected"
+msgstr "ยังไม่ได้เชื่อมต่อ"
+
 msgid "Read-only"
 msgstr "อ่านอย่างเดียว"
 
@@ -198,6 +209,9 @@ msgstr "ฟอร์แมต…"
 
 msgid "Mount"
 msgstr "ติดตั้ง"
+
+msgid "Low space"
+msgstr "พื้นที่ว่างน้อย"
 
 msgid "Preferred Folders"
 msgstr "โฟลเดอร์ที่ต้องการ"
@@ -374,8 +388,26 @@ msgstr "{size} ระดับเสียง"
 msgid "DVD Drive"
 msgstr "ไดรฟ์ DVD"
 
+msgid "No disc"
+msgstr "ไม่มีดิสก์"
+
 msgid "No readable disc"
 msgstr "ไม่มีดิสก์ที่อ่านได้"
+
+msgid "Unformatted"
+msgstr "ยังไม่ฟอร์แมต"
+
+msgid "Locked"
+msgstr "ถูกล็อก"
+
+msgid "Not mounted"
+msgstr "ยังไม่ได้เมานต์"
+
+msgid "Unsupported"
+msgstr "ไม่รองรับ"
+
+msgid "Mounted"
+msgstr "เมานต์แล้ว"
 
 msgid "Could not open GNOME Disks."
 msgstr "ไม่สามารถเปิด GNOME Disks ได้"
@@ -497,6 +529,9 @@ msgstr "ไม่มีข้อความให้วาง"
 
 msgid "Multiple folders"
 msgstr "หลายโฟลเดอร์"
+
+msgid "Missing destination"
+msgstr "ไม่มีโฟลเดอร์ปลายทาง"
 
 msgid "Missing destination directory"
 msgstr "ไม่มีโฟลเดอร์ปลายทาง"
@@ -1404,6 +1439,12 @@ msgstr "แท็บคู่"
 
 msgid "Tabs and panes"
 msgstr "แท็บและบานหน้าต่าง"
+
+msgid "Navigation"
+msgstr "การนำทาง"
+
+msgid "Switch views"
+msgstr "สลับมุมมอง"
 
 msgid "Next tab"
 msgstr "แท็บถัดไป"

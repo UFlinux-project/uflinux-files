@@ -199,6 +199,17 @@ msgstr "Cha b' urrainnear faidhlichean a' chlàir-chopaidh a leughadh."
 msgid "Cannot start a reader."
 msgstr "Chan urrainnear leughadair a thòiseachadh."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Ceangailte"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Air a sgaradh"
+
+msgid "Not connected"
+msgstr "Gan cheangal"
+
 msgid "Read-only"
 msgstr "Cead-leughaidh a-mhàin"
 
@@ -211,6 +222,9 @@ msgstr "Cruth…"
 
 msgid "Mount"
 msgstr "Beinn"
+
+msgid "Low space"
+msgstr "Àite ìosal"
 
 msgid "Preferred Folders"
 msgstr "Pasganan as Fheàrr"
@@ -389,8 +403,26 @@ msgstr "{size} Meud"
 msgid "DVD Drive"
 msgstr "Draibh DVD"
 
+msgid "No disc"
+msgstr "Gun diosga"
+
 msgid "No readable disc"
 msgstr "Chan eil diosga so-leughainn ann"
+
+msgid "Unformatted"
+msgstr "Gun fhòrmat"
+
+msgid "Locked"
+msgstr "Glaiste"
+
+msgid "Not mounted"
+msgstr "Cha deach a chur suas"
+
+msgid "Unsupported"
+msgstr "Gun taic"
+
+msgid "Mounted"
+msgstr "Air a chur suas"
 
 msgid "Could not open GNOME Disks."
 msgstr "Cha b' urrainnear GNOME Disks fhosgladh."
@@ -516,6 +548,9 @@ msgstr "Chan eil dad ri pasteadh."
 
 msgid "Multiple folders"
 msgstr "Iomadh pasgan"
+
+msgid "Missing destination"
+msgstr "Ceann-uidhe air a dhìth"
 
 msgid "Missing destination directory"
 msgstr "Pasgan-uidhe a dhìth"
@@ -1479,6 +1514,12 @@ msgstr "Tab càraichte"
 
 msgid "Tabs and panes"
 msgstr "Tabaichean is panaichean"
+
+msgid "Navigation"
+msgstr "Seòladh"
+
+msgid "Switch views"
+msgstr "Tionndadh seallaidh"
 
 msgid "Next tab"
 msgstr "An ath-taba"

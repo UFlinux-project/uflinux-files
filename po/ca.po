@@ -199,6 +199,17 @@ msgstr "No es van poder llegir els fitxers de l'ordinador de clippers."
 msgid "Cannot start a reader."
 msgstr "No es pot iniciar un lector."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Connectat"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Desconnectat"
+
+msgid "Not connected"
+msgstr "No connectat"
+
 msgid "Read-only"
 msgstr "Només lectura"
 
@@ -211,6 +222,9 @@ msgstr "Formata…"
 
 msgid "Mount"
 msgstr "Montar"
+
+msgid "Low space"
+msgstr "Espai insuficient"
 
 msgid "Preferred Folders"
 msgstr "Carpetes preferits"
@@ -386,8 +400,26 @@ msgstr "{size} Volum"
 msgid "DVD Drive"
 msgstr "Unitat de DVD"
 
+msgid "No disc"
+msgstr "Cap disc"
+
 msgid "No readable disc"
 msgstr "No hi ha cap disc llegible"
+
+msgid "Unformatted"
+msgstr "Sense formatar"
+
+msgid "Locked"
+msgstr "Blocat"
+
+msgid "Not mounted"
+msgstr "No muntat"
+
+msgid "Unsupported"
+msgstr "No admès"
+
+msgid "Mounted"
+msgstr "Muntat"
 
 msgid "Could not open GNOME Disks."
 msgstr "No es va poder obrir GNOME Disks."
@@ -513,6 +545,9 @@ msgstr "Cap a on pastar."
 
 msgid "Multiple folders"
 msgstr "Diverses carpetes"
+
+msgid "Missing destination"
+msgstr "Falta la destinació"
 
 msgid "Missing destination directory"
 msgstr "Falta la carpeta de destinació"
@@ -1466,6 +1501,12 @@ msgstr "Tabaquí emparellat"
 
 msgid "Tabs and panes"
 msgstr "Pestanyes i panells"
+
+msgid "Navigation"
+msgstr "Navegació"
+
+msgid "Switch views"
+msgstr "Canvi de vista"
 
 msgid "Next tab"
 msgstr "Pestanya següent"

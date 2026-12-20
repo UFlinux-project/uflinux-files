@@ -196,6 +196,16 @@ msgstr "Ni bilo mogoče brati datotek iz zgoščevalnika."
 msgid "Cannot start a reader."
 msgstr "Ni mogoče zažeti bralnika."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Povezano"
+
+msgid "Disconnected"
+msgstr "Prekinjeno"
+
+msgid "Not connected"
+msgstr "Ni povezano"
+
 msgid "Read-only"
 msgstr "Le za branje"
 
@@ -208,6 +218,9 @@ msgstr "Formatiraj …"
 
 msgid "Mount"
 msgstr "Namestitev"
+
+msgid "Low space"
+msgstr "Malo prostora"
 
 msgid "Preferred Folders"
 msgstr "Prednostne mappe"
@@ -382,8 +395,26 @@ msgstr "{size} Volumen"
 msgid "DVD Drive"
 msgstr "Pogon DVD"
 
+msgid "No disc"
+msgstr "Ni berljivega diska"
+
 msgid "No readable disc"
 msgstr "Ni berljivega diska"
+
+msgid "Unformatted"
+msgstr "Ni formatirano"
+
+msgid "Locked"
+msgstr "Zaklenjeno"
+
+msgid "Not mounted"
+msgstr "Ni priklopljeno"
+
+msgid "Unsupported"
+msgstr "Ni podprto"
+
+msgid "Mounted"
+msgstr "Priklopljeno"
 
 msgid "Could not open GNOME Disks."
 msgstr "Ni bilo mogoče odpreti GNOME Disks."
@@ -507,6 +538,9 @@ msgstr "Nič za lepljenje."
 
 msgid "Multiple folders"
 msgstr "Več map"
+
+msgid "Missing destination"
+msgstr "Manjka ciljna mapa"
 
 msgid "Missing destination directory"
 msgstr "Manjka ciljna mapa"
@@ -1459,6 +1493,12 @@ msgstr "Zgornji zavihek"
 
 msgid "Tabs and panes"
 msgstr "Zavihki in podokna"
+
+msgid "Navigation"
+msgstr "Krmarjenje"
+
+msgid "Switch views"
+msgstr "Preklopi poglede"
 
 msgid "Next tab"
 msgstr "Naslednji zavihek"

@@ -195,6 +195,17 @@ msgstr "Ne eblis legi la dosierojn de la kluĉtabulo."
 msgid "Cannot start a reader."
 msgstr "Ne eblas komenci legilon."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Konektita"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Malkonektita"
+
+msgid "Not connected"
+msgstr "Ne konektita"
+
 msgid "Read-only"
 msgstr "Nurlega"
 
@@ -207,6 +218,9 @@ msgstr "Strukturi…"
 
 msgid "Mount"
 msgstr "Munti"
+
+msgid "Low space"
+msgstr "Malmulte da spaco"
 
 msgid "Preferred Folders"
 msgstr "Preferataj dosierujoj"
@@ -385,8 +399,26 @@ msgstr "{size} Volumeno"
 msgid "DVD Drive"
 msgstr "DVD-aparato"
 
+msgid "No disc"
+msgstr "Neniu disko"
+
 msgid "No readable disc"
 msgstr "Neniu legebla disko"
+
+msgid "Unformatted"
+msgstr "Ne formatita"
+
+msgid "Locked"
+msgstr "Ŝlosita"
+
+msgid "Not mounted"
+msgstr "Ne muntita"
+
+msgid "Unsupported"
+msgstr "Nesubtenata"
+
+msgid "Mounted"
+msgstr "Muntita"
 
 msgid "Could not open GNOME Disks."
 msgstr "Ne eblis malfermi GNOME Disks."
@@ -509,6 +541,9 @@ msgstr "Nenio por alglui."
 
 msgid "Multiple folders"
 msgstr "Pluraj dosierujoj"
+
+msgid "Missing destination"
+msgstr "Mankas la celloko"
 
 msgid "Missing destination directory"
 msgstr "Mankas la cela dosierujo"
@@ -1438,6 +1473,12 @@ msgstr "Para tabulo"
 
 msgid "Tabs and panes"
 msgstr "Taboloj kaj panneloj"
+
+msgid "Navigation"
+msgstr "Navigado"
+
+msgid "Switch views"
+msgstr "Ŝanĝi vidojn"
 
 msgid "Next tab"
 msgstr "Sekva langeto"

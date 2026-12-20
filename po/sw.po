@@ -197,6 +197,17 @@ msgstr "Haikuwezekana kusoma faili za clipboard."
 msgid "Cannot start a reader."
 msgstr "Haiwezi kuanzisha kisomaji."
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Imeunganishwa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Disconnected"
+msgstr "Imetenganishwa"
+
+msgid "Not connected"
+msgstr "Haijaunganishwa"
+
 msgid "Read-only"
 msgstr "Kusoma tu"
 
@@ -209,6 +220,9 @@ msgstr "Muundo…"
 
 msgid "Mount"
 msgstr "Unganisha"
+
+msgid "Low space"
+msgstr "Nafasi ndogo"
 
 msgid "Preferred Folders"
 msgstr "Folda Zinazopendelewa"
@@ -378,8 +392,26 @@ msgstr "{size} Upeo wa Hifadhi"
 msgid "DVD Drive"
 msgstr "Kiendeshi cha DVD"
 
+msgid "No disc"
+msgstr "Hakuna diski"
+
 msgid "No readable disc"
 msgstr "Hakuna diski isomekayo"
+
+msgid "Unformatted"
+msgstr "Haijaformatiwa"
+
+msgid "Locked"
+msgstr "Imefungwa"
+
+msgid "Not mounted"
+msgstr "Halijaunganishwa"
+
+msgid "Unsupported"
+msgstr "Haitumiki"
+
+msgid "Mounted"
+msgstr "Limeunganishwa"
 
 msgid "Could not open GNOME Disks."
 msgstr "Haikuwezekana kufungua GNOME Disks."
@@ -505,6 +537,9 @@ msgstr "Hakuna kitu cha kupachika."
 
 msgid "Multiple folders"
 msgstr "Folda nyingi"
+
+msgid "Missing destination"
+msgstr "Folda ya marudio inakosekana"
 
 msgid "Missing destination directory"
 msgstr "Folda ya marudio inakosekana"
@@ -1409,6 +1444,12 @@ msgstr "Tabi iliyounganishwa"
 
 msgid "Tabs and panes"
 msgstr "Vichupo na vidirisha"
+
+msgid "Navigation"
+msgstr "Urambazaji"
+
+msgid "Switch views"
+msgstr "Badilisha mionekano"
 
 msgid "Next tab"
 msgstr "Kichupo kinachofuata"

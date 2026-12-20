@@ -197,6 +197,16 @@ msgstr "クリップボードのファイルを読み取れませんでした。
 msgid "Cannot start a reader."
 msgstr "リーダーを開始できません。"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Disconnected"
+msgstr "切断されました"
+
+msgid "Not connected"
+msgstr "未接続"
+
 msgid "Read-only"
 msgstr "読み取り専用"
 
@@ -209,6 +219,9 @@ msgstr "書式…"
 
 msgid "Mount"
 msgstr "マウント"
+
+msgid "Low space"
+msgstr "空き容量がわずか"
 
 msgid "Preferred Folders"
 msgstr "優先フォルダー"
@@ -385,8 +398,26 @@ msgstr "{size} ボリューム"
 msgid "DVD Drive"
 msgstr "DVD ドライブ"
 
+msgid "No disc"
+msgstr "ディスクがありません"
+
 msgid "No readable disc"
 msgstr "読み取り可能なディスクがありません"
+
+msgid "Unformatted"
+msgstr "未フォーマット"
+
+msgid "Locked"
+msgstr "ロックされています"
+
+msgid "Not mounted"
+msgstr "未マウント"
+
+msgid "Unsupported"
+msgstr "未対応"
+
+msgid "Mounted"
+msgstr "マウント済み"
 
 msgid "Could not open GNOME Disks."
 msgstr "GNOME ディスクを開けませんでした。"
@@ -512,6 +543,9 @@ msgstr "貼り付け可能なものはありません。"
 
 msgid "Multiple folders"
 msgstr "複数のフォルダー"
+
+msgid "Missing destination"
+msgstr "移動先のフォルダーがありません"
 
 msgid "Missing destination directory"
 msgstr "移動先のフォルダーがありません"
@@ -1438,6 +1472,12 @@ msgstr "ペアになっているタブ"
 
 msgid "Tabs and panes"
 msgstr "タブとペイン"
+
+msgid "Navigation"
+msgstr "ナビゲーション"
+
+msgid "Switch views"
+msgstr "表示を切り替え"
 
 msgid "Next tab"
 msgstr "次のタブ"
