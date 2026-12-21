@@ -104,6 +104,8 @@ pub fn run(
     // The daemon may have been replaced by a package update. Run the
     // exact same binary so the protocol and indexing policy stay in sync.
     let child = Command::new("/proc/self/exe")
+        // Match only the bulk worker in the desktop scheduling rules.
+        .arg0("uflinux-search-index-worker")
         .arg("--index-worker")
         .process_group(0)
         .stdin(Stdio::piped())
