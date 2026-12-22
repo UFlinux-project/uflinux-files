@@ -560,23 +560,41 @@ impl Panel {
                 }
             });
         });
+        use super::window::packages;
         use super::{dnd, file_drag};
         self.list
             .setup_drop_target(file_drag::actions(), &dnd::types());
+        self.list.set_drop_preload(true);
         let shared = self.shared.clone();
         let destination = move |i: u32| {
             let places = shared.places.borrow();
             let place = places.get(i as usize)?;
-            browsable(place)
-                .then(|| place.location())
-                .filter(dnd::allowed)
+            browsable(place).then(|| place.location())
+        };
+        let applications = |loc: &Location| {
+            loc.virtual_dir() == Some(ufm_core::location::VirtualDir::Applications)
         };
         let enter = destination.clone();
-        self.list.connect_drop_enter(move |list, i| {
-            enter(i).map_or_else(gtk::gdk::DragAction::empty, |loc| dnd::feedback(list, &loc))
+        self.list.connect_drop_enter(move |list, i| match enter(i) {
+            Some(loc) if applications(&loc) => packages::sidebar_feedback(list, None),
+            Some(loc) if dnd::allowed(&loc) => dnd::feedback(list, &loc),
+            _ => gtk::gdk::DragAction::empty(),
         });
+        let loaded = destination.clone();
+        self.list
+            .connect_drop_value_loaded(move |list, i, value| match loaded(i) {
+                Some(loc) if applications(&loc) => packages::sidebar_feedback(list, Some(value)),
+                Some(loc) if dnd::allowed(&loc) => dnd::feedback(list, &loc),
+                _ => gtk::gdk::DragAction::empty(),
+            });
         self.list.connect_drop(move |list, i, value, _| {
-            destination(i).is_some_and(|loc| dnd::receive(list, &loc, value))
+            destination(i).is_some_and(|loc| {
+                if applications(&loc) {
+                    packages::sidebar_receive(list, value)
+                } else {
+                    dnd::receive(list, &loc, value)
+                }
+            })
         });
     }
 }

@@ -10,7 +10,7 @@ enum Work {
     Paste(Vec<(ops::Plan, ops::Transfer)>),
 }
 
-fn local(uri: &str) -> Result<PathBuf, String> {
+pub(super) fn local(uri: &str) -> Result<PathBuf, String> {
     if let Ok((path, host)) = glib::filename_from_uri(uri)
         && host.is_none_or(|h| h.is_empty() || h.eq_ignore_ascii_case("localhost"))
         && path.is_absolute()
@@ -172,6 +172,23 @@ pub(super) struct Session {
     offered: Cell<Option<gdk::DragAction>>,
     sources: RefCell<Option<Arc<Vec<PathBuf>>>>,
     preview: RefCell<Option<(Location, Hint)>>,
+}
+
+pub(super) fn package_copy(widget: &impl IsA<gtk::Widget>) -> Action {
+    let Some(deck) = deck(widget.as_ref()) else {
+        return Action::empty();
+    };
+    let drop = deck.drag.drop.borrow();
+    let Some(drop) = drop.as_ref() else {
+        return Action::empty();
+    };
+    let formats = drop.formats();
+    if formats.contains_type(gdk::FileList::static_type())
+        || formats.contain_mime_type("text/uri-list")
+    {
+        return deck.drag.offered.get().unwrap_or_else(Action::empty) & Action::COPY;
+    }
+    Action::empty()
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]

@@ -68,6 +68,7 @@ mod admin;
 pub(super) mod desktop_menu;
 pub(super) mod drops;
 mod links;
+pub(super) mod packages;
 mod tabs;
 mod zoom;
 use tabs::Deck;
@@ -1466,6 +1467,7 @@ fn show_location(ctx: &Ctx, location: &Location, view: &View) {
     if child == "applications" {
         ctx.applications.get_or_init(|| {
             let page = super::applications::Page::new(ctx.view.clone());
+            packages::attach(&page.widget, &ctx.slot);
             ctx.modes
                 .add_named(&page.widget, Some("applications"))
                 .set_visible(false);
@@ -2615,6 +2617,15 @@ fn activate_entry(ctx: &Ctx, entry: &Entry) {
             || (entry.name.ends_with(".desktop") && !entry.kind.is_dir()))
     {
         links::open(ctx, path, false);
+        return;
+    }
+    if ctx.admin.borrow().is_none()
+        && entry.location.is_real()
+        && entry.kind == ufm_core::EntryKind::File
+        && let Some(path) = entry.location.as_path()
+        && packages::is_appimage(path)
+    {
+        packages::open_appimage(ctx, path, &entry.name);
         return;
     }
     if entry.navigable()
