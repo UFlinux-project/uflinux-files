@@ -1597,5 +1597,36 @@ msgstr "Жергиликтүү томду коопсуз түрдө ажырат
 msgid "Safely unmount a local volume."
 msgstr "Жергиликтүү томду коопсуз түрдө ажыратыңыз."
 
-#~ msgid "Picture previews"
-#~ msgstr "Сүрөттөрдүн алдын ала көрүнүштөрү"
+msgid "Choose regular installation files."
+msgstr "Кадамдагы орнотуу файлдарын тандаңыз."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "2-түрдөгү AppImage тандаңыз."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Бул AppImage башка архитектура үчүн түзүлгөн."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage өзгөрдү. Кайра ачыңыз."
+
+msgid "Could not read the AppImage."
+msgstr "AppImage окула элек."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} ачыласыңбы?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Бул AppImage учурдагы жайынан иштетиңиз, же UFlinux Store аркылуу карап чыгыңыз."
+
+msgid "Run"
+msgstr "Иштетүү"
+
+msgid "Install"
+msgstr "Орнотуу"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ката менен аяктады."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage баштала элек."

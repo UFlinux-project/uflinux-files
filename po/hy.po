@@ -185,7 +185,7 @@ msgid "The clipboard has an unknown file operation."
 msgstr "Կտրոնում անհայտ ֆայլի գործողություն է։"
 
 msgid "Only local files and mounted shares can be pasted"
-msgstr "Տdelays"
+msgstr "Միայն տեղական ֆայլերը և մոնտաժված համօգտագործվող ռեսուրսները կարող են տեղադրվել։"
 
 msgid "The file clipboard is too large"
 msgstr "Կտրոնի ֆայլերը չաֆմեց են"
@@ -1586,5 +1586,36 @@ msgstr "Ապամոնտաժեք տեղական ծավալը ապահով կերպ
 msgid "Safely unmount a local volume."
 msgstr "Ապամոնտաժեք տեղական ծավալը ապահով կերպով։"
 
-#~ msgid "Picture previews"
-#~ msgstr "Պատկերների նախադիտումներ"
+msgid "Choose regular installation files."
+msgstr "Ընտրեք սովորական տեղադրման նիշերը։"
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Ընտրեք 2 տիպի AppImage։"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Այս AppImage-ը կառուցվել է այլ ճարտարապետության համար։"
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage-ը փոխվել է։ Բացեք նորից։"
+
+msgid "Could not read the AppImage."
+msgstr "Հնարավոր չեք կարդալ AppImage-ը։"
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "Բացե՞լ {name}-ը։"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Գործարկեք այս AppImage-ը ըստ ներկա տեղադրության, կամ դիտեք UFlinux Store-ում։"
+
+msgid "Run"
+msgstr "Գործարկել"
+
+msgid "Install"
+msgstr "Տեղադրում"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage-ը ավարտվել է սխալով։"
+
+msgid "Could not start the AppImage."
+msgstr "Հնարավոր չէ մեկնարկել AppImage-ը։"

@@ -1628,5 +1628,36 @@ msgstr "Droši demontējiet lokālu telpu"
 msgid "Safely unmount a local volume."
 msgstr "Droši demontējiet lokālu telpu."
 
-#~ msgid "Picture previews"
-#~ msgstr "Attēlu priekšskati"
+msgid "Choose regular installation files."
+msgstr "Izvēlieties parastos instalēšanas failus."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Izvēlieties 2. veida AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Šis AppImage ir būvēts citai arhitektūrai."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage ir mainījies. Atveriet to vēlreiz."
+
+msgid "Could not read the AppImage."
+msgstr "Nevarēja nolasīt AppImage."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "Atvērt {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Palaidiet šo AppImage no pašreizējās atrašanās vietas vai pārskatiet UFlinux Store."
+
+msgid "Run"
+msgstr "Palaist"
+
+msgid "Install"
+msgstr "Instalēt"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage tika pabeigts ar kļūdu."
+
+msgid "Could not start the AppImage."
+msgstr "Nevarēja palaist AppImage."

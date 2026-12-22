@@ -1592,5 +1592,36 @@ msgstr "Yerli volymu təhlükəsiz şəkildə söndür"
 msgid "Safely unmount a local volume."
 msgstr "Yerli volymu təhlükəsiz şəkildə söndür."
 
-#~ msgid "Picture previews"
-#~ msgstr "Şəkil önizləmələri"
+msgid "Choose regular installation files."
+msgstr "Adi quraşdırma fayllarını seçin."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "2-ci Tip AppImage seçin."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Bu AppImage fərqli memarlıq üçün qurulub."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage dəyişdi. Yenidən açın."
+
+msgid "Could not read the AppImage."
+msgstr "AppImage oxunmadı."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} açılsın?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Bu AppImage-i cari yerindən işlədin, ya da UFlinux Store-da nəzərdən keçirin."
+
+msgid "Run"
+msgstr "İşə sal"
+
+msgid "Install"
+msgstr "Quraşdır"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage xəta ilə çıxdı."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage başladılmadı."

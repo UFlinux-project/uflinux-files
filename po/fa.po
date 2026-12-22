@@ -1615,20 +1615,36 @@ msgstr "خارج کردن حجم محلی به‌صورت ایمن"
 msgid "Safely unmount a local volume."
 msgstr "خارج کردن حجم محلی به‌صورت ایمن."
 
-#~ msgid "Picture previews"
-#~ msgstr "پیش‌نمایش تصاویر"
+msgid "Choose regular installation files."
+msgstr "فایل‌های نصب معمولی را انتخاب کنید."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "این حجم قابل باز شدن نیست."
+msgid "Choose a Type 2 AppImage."
+msgstr "یک AppImage نوع ۲ انتخاب کنید."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "نقطه متصل‌شدن در حال استفاده است."
+msgid "This AppImage is built for a different architecture."
+msgstr "این AppImage برای معماری دیگری ساخته شده است."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "نتوانستم حالت اتصال حجم را تغییر دهم"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage تغییر کرد. دوباره بازش کنید."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "راه‌اندازی حجم محلی"
+msgid "Could not read the AppImage."
+msgstr "خواندن AppImage ممکن نبود."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "راه‌اندازی حجم محلی."
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} باز شود؟"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "این AppImage را از مکان فعلی اجرا کنید، یا در UFlinux Store بازبینی کنید."
+
+msgid "Run"
+msgstr "اجرا"
+
+msgid "Install"
+msgstr "نصب"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage با خطا خارج شد."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage شروع نشد."

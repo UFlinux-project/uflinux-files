@@ -1584,5 +1584,36 @@ msgstr "একটি স্থানীয় ভলিউম নিরাপদ
 msgid "Safely unmount a local volume."
 msgstr "একটি স্থানীয় ভলিউম নির"
 
-#~ msgid "Picture previews"
-#~ msgstr "ছবির প্রিভিউ"
+msgid "Choose regular installation files."
+msgstr "সাধারণ ইনস্টল ফাইল বেছে নিন।"
+
+msgid "Choose a Type 2 AppImage."
+msgstr "টাইপ ২ AppImage বেছে নিন।"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "এই AppImage টি অন্য আর্কিটেকচারের জন্য তৈরি।"
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage পরিবর্তন হয়েছে। আবার খুলুন।"
+
+msgid "Could not read the AppImage."
+msgstr "AppImage পড়া যায়নি।"
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} খুলবেন?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "এই AppImage টি তার বর্তমান অবস্থান থেকে চালান, অথবা UFlinux Store-তে পর্যালোচনা করুন।"
+
+msgid "Run"
+msgstr "চালান"
+
+msgid "Install"
+msgstr "ইনস্টল"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ত্রুটি সহ বন্ধ হয়েছে।"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage শুরু করা যায়নি।"

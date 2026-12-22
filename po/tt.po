@@ -1563,5 +1563,36 @@ msgstr "Локаль томны имин рәвештә умонтаҗла."
 msgid "Safely unmount a local volume."
 msgstr "Локаль томны имин рәвештә умонтаҗла."
 
-#~ msgid "Picture previews"
-#~ msgstr "Рәсемнәрне алдан карау"
+msgid "Choose regular installation files."
+msgstr "Гадәти урнаштыру файлларын сайлагыз."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "2 төрле AppImage сайлагыз."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Бу AppImage башка архитектура өчен җыелган."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage үзгәрде. Аны яңадан ачыгыз."
+
+msgid "Could not read the AppImage."
+msgstr "AppImage укып булмады."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} ачылсынмы?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Бу AppImage-ны агымдагы урыныннан җибәрегез, яки UFlinux Store-да карарга."
+
+msgid "Run"
+msgstr "Башлау"
+
+msgid "Install"
+msgstr "Урнаштыру"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage хата белән тәмамланды."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage җибәреп булмады."

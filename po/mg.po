@@ -1602,5 +1602,36 @@ msgstr "Esory am-piarovana ny volume eo an-toerana"
 msgid "Safely unmount a local volume."
 msgstr "Esory am-piarovana ny volume eo an-toerana."
 
-#~ msgid "Picture previews"
-#~ msgstr "Sary mialoha"
+msgid "Choose regular installation files."
+msgstr "Safidio ny rakitra fanapetrahana tsotra."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Safidio AppImage Karazana 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Voabombina ho an'ny architekitra hafa ity AppImage ity."
+
+msgid "The AppImage changed. Open it again."
+msgstr "Ovaina ny AppImage. Vacaho indray."
+
+msgid "Could not read the AppImage."
+msgstr "Tsy azo vakina ny AppImage."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "Vacaho ny {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Alefaso ity AppImage ity avy amin'ny toerana ankehitriny, na hamarinino amin'ny UFlinux Store."
+
+msgid "Run"
+msgstr "Alefaso"
+
+msgid "Install"
+msgstr "Apetraho"
+
+msgid "The AppImage exited with an error."
+msgstr "Niakatra ny AppImage ary nisy hadisoana."
+
+msgid "Could not start the AppImage."
+msgstr "Tsy azo atomboka ny AppImage."

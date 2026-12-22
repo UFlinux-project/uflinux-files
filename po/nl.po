@@ -1627,20 +1627,36 @@ msgstr "Een lokaal volume veilig uitkoppelen"
 msgid "Safely unmount a local volume."
 msgstr "Een lokaal volume veilig uitkoppelen."
 
-#~ msgid "Picture previews"
-#~ msgstr "Voorbeelden van afbeeldingen"
+msgid "Choose regular installation files."
+msgstr "Kies gewone installatiebestanden."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Dit volume kan niet worden geopend."
+msgid "Choose a Type 2 AppImage."
+msgstr "Kies een AppImage van type 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Het mountpunt is in gebruik."
+msgid "This AppImage is built for a different architecture."
+msgstr "Deze AppImage is gebouwd voor een andere architectuur."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Kon de mount van het volume niet wijzigen"
+msgid "The AppImage changed. Open it again."
+msgstr "De AppImage is gewijzigd. Open opnieuw."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Een lokaal volume aankoppelen"
+msgid "Could not read the AppImage."
+msgstr "Kan de AppImage niet lezen."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Een lokaal volume aankoppelen."
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} openen?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Deze AppImage vanaf de huidige locatie uitvoeren, of bekijken in UFlinux Store."
+
+msgid "Run"
+msgstr "Uitvoeren"
+
+msgid "Install"
+msgstr "Installeren"
+
+msgid "The AppImage exited with an error."
+msgstr "De AppImage is beëindigd met een fout."
+
+msgid "Could not start the AppImage."
+msgstr "Kan de AppImage niet starten."

@@ -1576,5 +1576,36 @@ msgstr "Ligtas na i-unmount ang isang lokal na volume"
 msgid "Safely unmount a local volume."
 msgstr "Ligtas na i-unmount ang isang lokal na volume."
 
-#~ msgid "Picture previews"
-#~ msgstr "Mga preview ng larawan"
+msgid "Choose regular installation files."
+msgstr "Pumili ng mga karaniwang file sa pag-install."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Pumili ng Type 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Ang AppImage na ito ay binuo para sa ibang arkitektura."
+
+msgid "The AppImage changed. Open it again."
+msgstr "Nagbago ang AppImage. Buksan muli."
+
+msgid "Could not read the AppImage."
+msgstr "Hindi mabasa ang AppImage."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "Buksan ang {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Patakbuhay ang AppImage na ito mula sa kasalukuyan nitong lokasyon, o suriin sa UFlinux Store."
+
+msgid "Run"
+msgstr "Ipagpatuloy"
+
+msgid "Install"
+msgstr "I-install"
+
+msgid "The AppImage exited with an error."
+msgstr "Natapos ang AppImage may error."
+
+msgid "Could not start the AppImage."
+msgstr "Hindi masimulan ang AppImage."

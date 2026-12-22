@@ -1619,20 +1619,36 @@ msgstr "Avmonter et lokalt volum trygt"
 msgid "Safely unmount a local volume."
 msgstr "Avmonter et lokalt volum trygt."
 
-#~ msgid "Picture previews"
-#~ msgstr "Bildeførstevisninger"
+msgid "Choose regular installation files."
+msgstr "Velg vanlige installasjonsfiler."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Dette volumet kan ikke åpnes."
+msgid "Choose a Type 2 AppImage."
+msgstr "Velg et Type 2 AppImage."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Mountpunktet er i bruk."
+msgid "This AppImage is built for a different architecture."
+msgstr "Denne AppImage-en er bygget for en annen arkitektur."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Ikke kunne endre volummonteringen"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage-en endret seg. Åpne den på nytt."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Monter et lokalt volum"
+msgid "Could not read the AppImage."
+msgstr "Kunne ikke lese AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Monter et lokalt volum."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Åpne {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Kjør denne AppImage-en fra gjeldende plassering, eller se den gjennom i UFlinux Store."
+
+msgid "Run"
+msgstr "Kjør"
+
+msgid "Install"
+msgstr "Installer"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage-en avsluttet med en feil."
+
+msgid "Could not start the AppImage."
+msgstr "Kunne ikke starte AppImage."

@@ -1614,20 +1614,36 @@ msgstr "הסירו בבטחה את הרכבה של גודל מקומי."
 msgid "Safely unmount a local volume."
 msgstr "הסירו בבטחה את הרכבה של גודל מקומי."
 
-#~ msgid "Picture previews"
-#~ msgstr "הצגות תמונות"
+msgid "Choose regular installation files."
+msgstr "בחר קבצי התקנה רגילים."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "לא ניתן לפתוח את הכרך הזה."
+msgid "Choose a Type 2 AppImage."
+msgstr "בחר AppImage מסוג 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "נקודת התקנה בשימוש."
+msgid "This AppImage is built for a different architecture."
+msgstr "ה־AppImage הזה נבנה עבור ארכיטקטורה אחרת."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "לא ניתן לשנות את הרכישת הווליום"
+msgid "The AppImage changed. Open it again."
+msgstr "ה־AppImage השתנה. פתח אותו שוב."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "הרכיבו גודל מקומי."
+msgid "Could not read the AppImage."
+msgstr "לא ניתן לקרוא את ה־AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "הרכיבו גודל מקומי."
+#, rust-format
+msgid "Open {name}?"
+msgstr "לפתוח את {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "הרץ את ה־AppImage מהמיקום הנוכחי שלו, או עיין בו ב־UFlinux Store."
+
+msgid "Run"
+msgstr "הפעלה"
+
+msgid "Install"
+msgstr "התקנה"
+
+msgid "The AppImage exited with an error."
+msgstr "ה־AppImage הסתיים בשגיאה."
+
+msgid "Could not start the AppImage."
+msgstr "לא ניתן להפעיל את ה־AppImage."

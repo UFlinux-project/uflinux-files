@@ -1622,5 +1622,36 @@ msgstr "Mahalliy jildni xavfsiz tarzda unmount qiling"
 msgid "Safely unmount a local volume."
 msgstr "Mahalliy jildni xavfsiz tarzda unmount qiling."
 
-#~ msgid "Picture previews"
-#~ msgstr "Rasmlarning old ko'rinishlari"
+msgid "Choose regular installation files."
+msgstr "Oddiy o‘rnatish fayllarini tanlang."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "2-turdagi AppImage tanlang."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Ushbu AppImage boshqa arxitektura uchun qurilgan."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage o‘zgardi. Uni qaytadan oching."
+
+msgid "Could not read the AppImage."
+msgstr "AppImage ni o‘qib bo‘lmadi."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} ochilsinmi?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Ushbu AppImage ni joriy joyidan ishga tushiring yoki UFlinux Store da ko‘rib chiqing."
+
+msgid "Run"
+msgstr "Ishga tushirish"
+
+msgid "Install"
+msgstr "Oʻrnatish"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage xato bilan tugadi."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage ni ishga tushirib bo‘lmadi."

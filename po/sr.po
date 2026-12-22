@@ -1632,5 +1632,36 @@ msgstr "Безбедно одмаунтујте локални волумен"
 msgid "Safely unmount a local volume."
 msgstr "Безбедно демонтирајте локални волумен."
 
-#~ msgid "Picture previews"
-#~ msgstr "Увиди у слике"
+msgid "Choose regular installation files."
+msgstr "Изаберите уобичајене фајлове за инсталацију."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Изаберите AppImage типа 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Овај AppImage је изграђен за другу архитектуру."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage је промењен. Отворите га поново."
+
+msgid "Could not read the AppImage."
+msgstr "Није могуће прочитати AppImage."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "Отворити {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Покрените овај AppImage са тренутне локације или га прегледајте у UFlinux Store."
+
+msgid "Run"
+msgstr "Покрени"
+
+msgid "Install"
+msgstr "Инсталирај"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage је завршен са грешком."
+
+msgid "Could not start the AppImage."
+msgstr "Није могуће покренути AppImage."

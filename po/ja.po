@@ -1617,20 +1617,36 @@ msgstr "ローカルボリュームの安全なアンマウント"
 msgid "Safely unmount a local volume."
 msgstr "ローカルボリュームを安全にアンマウントします。"
 
-#~ msgid "Picture previews"
-#~ msgstr "画像のプレビュー"
+msgid "Choose regular installation files."
+msgstr "通常のインストール ファイルを選択してください。"
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "このボリュームを開くことができません。"
+msgid "Choose a Type 2 AppImage."
+msgstr "Type 2 AppImage を選択してください。"
 
-#~ msgid "The mount point is in use."
-#~ msgstr "マウントポイントが使用中です。"
+msgid "This AppImage is built for a different architecture."
+msgstr "この AppImage は別のアーキテクチャ向けにビルドされています。"
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "ボリュームのマウントを変更できませんでした"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage が変更されました。もう一度開いてください。"
 
-#~ msgid "Mount a local volume"
-#~ msgstr "ローカルボリュームのマウント"
+msgid "Could not read the AppImage."
+msgstr "AppImage を読み込めませんでした。"
 
-#~ msgid "Mount a local volume."
-#~ msgstr "ローカルボリュームのマウントします。"
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} を開きますか?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "この AppImage を現在の場所から実行するか、UFlinux Store で確認してください。"
+
+msgid "Run"
+msgstr "実行"
+
+msgid "Install"
+msgstr "インストール"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage はエラーで終了しました。"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage を起動できませんでした。"

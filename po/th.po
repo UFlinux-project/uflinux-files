@@ -1580,5 +1580,36 @@ msgstr "ถอดการเมานต์ไวลด์โลคัลอย
 msgid "Safely unmount a local volume."
 msgstr "ถอดการเมานต์ไวลด์โลคัลอย่างปลอดภัย"
 
-#~ msgid "Picture previews"
-#~ msgstr "ตัวอย่างรูปภาพ"
+msgid "Choose regular installation files."
+msgstr "เลือกไฟล์ติดตั้งทั่วไป."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "เลือก AppImage ประเภท 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage นี้ถูกสร้างสำหรับสถาปัตยกรรมอื่น."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage เปลี่ยนไปแล้ว เปิดอีกครั้ง"
+
+msgid "Could not read the AppImage."
+msgstr "อ่าน AppImage ไม่ได้"
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "เปิด {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "เรียกใช้ AppImage นี้จากตำแหน่งปัจจุบัน หรือตรวจสอบใน UFlinux Store"
+
+msgid "Run"
+msgstr "เรียกใช้"
+
+msgid "Install"
+msgstr "ติดตั้ง"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage จบลงพร้อมข้อผิดพลาด"
+
+msgid "Could not start the AppImage."
+msgstr "เริ่ม AppImage ไม่ได้"

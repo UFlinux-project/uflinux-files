@@ -1587,20 +1587,36 @@ msgstr "安全卸载本地卷"
 msgid "Safely unmount a local volume."
 msgstr "安全卸载本地卷。"
 
-#~ msgid "Picture previews"
-#~ msgstr "图片预览"
+msgid "Choose regular installation files."
+msgstr "选择常规安装文件。"
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "无法打开此卷。"
+msgid "Choose a Type 2 AppImage."
+msgstr "选择 Type 2 AppImage。"
 
-#~ msgid "The mount point is in use."
-#~ msgstr "挂载点正在使用中。"
+msgid "This AppImage is built for a different architecture."
+msgstr "此 AppImage 是为另一种架构构建的。"
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "无法更改卷挂载"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage 已更改。请重新打开。"
 
-#~ msgid "Mount a local volume"
-#~ msgstr "挂载本地卷"
+msgid "Could not read the AppImage."
+msgstr "无法读取 AppImage。"
 
-#~ msgid "Mount a local volume."
-#~ msgstr "挂载本地卷。"
+#, rust-format
+msgid "Open {name}?"
+msgstr "打开“{name}”？"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "从当前位置运行此 AppImage，或在 UFlinux Store 中查看。"
+
+msgid "Run"
+msgstr "运行"
+
+msgid "Install"
+msgstr "安装"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage 因错误而退出。"
+
+msgid "Could not start the AppImage."
+msgstr "无法启动 AppImage。"

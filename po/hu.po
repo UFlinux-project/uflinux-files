@@ -1627,20 +1627,36 @@ msgstr "Biztonságosan távolítsuk el a helyi tárolót"
 msgid "Safely unmount a local volume."
 msgstr "Biztonságosan távolítsuk el a helyi tárolót."
 
-#~ msgid "Picture previews"
-#~ msgstr "Kép előnézetek"
+msgid "Choose regular installation files."
+msgstr "Válasszon szokványos telepítőfájlokat."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Ez a kötet nem nyitható meg."
+msgid "Choose a Type 2 AppImage."
+msgstr "Válasszon 2. típusú AppImage-t."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "A csatlakoztatási pont használatban van."
+msgid "This AppImage is built for a different architecture."
+msgstr "Ez az AppImage másik architektúrára készült."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Nem tudtam megváltoztatni a volumenlemezhez csatlakoztatást"
+msgid "The AppImage changed. Open it again."
+msgstr "Az AppImage megváltozott. Nyissa meg újra."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Hozzuk fel helyi tárolót"
+msgid "Could not read the AppImage."
+msgstr "Nem sikerült beolvasni az AppImage-t."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Hozzuk fel helyi tárolót."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Megnyomjam a(z) {name} elemet?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Futtassa ezt az AppImage-t a jelenlegi helyéről, vagy tekintse meg az UFlinux Store-ban."
+
+msgid "Run"
+msgstr "Futtatás"
+
+msgid "Install"
+msgstr "Telepítés"
+
+msgid "The AppImage exited with an error."
+msgstr "Az AppImage hibával lépett ki."
+
+msgid "Could not start the AppImage."
+msgstr "Nem sikerült elindítani az AppImage-t."

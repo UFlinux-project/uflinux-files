@@ -1627,20 +1627,36 @@ msgstr "Безопасное отключение локального тома"
 msgid "Safely unmount a local volume."
 msgstr "Безопасное отключение локального тома."
 
-#~ msgid "Picture previews"
-#~ msgstr "Предпросмотр изображений"
+msgid "Choose regular installation files."
+msgstr "Выберите обычные файлы установки."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Этот том не может быть открыт."
+msgid "Choose a Type 2 AppImage."
+msgstr "Выберите AppImage 2-го типа."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Точка монтирования используется."
+msgid "This AppImage is built for a different architecture."
+msgstr "Этот AppImage собран для другой архитектуры."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Не удалось изменить точку монтирования тома"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage изменился. Откройте его заново."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Подключение локального тома"
+msgid "Could not read the AppImage."
+msgstr "Не удалось прочитать AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Подключение локального тома."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Открыть «{name}»?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Запустите этот AppImage из текущего расположения или просмотрите его в UFlinux Store."
+
+msgid "Run"
+msgstr "Запустить"
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage завершился с ошибкой."
+
+msgid "Could not start the AppImage."
+msgstr "Не удалось запустить AppImage."

@@ -1583,5 +1583,36 @@ msgstr "ဒေသတွင်း ဗော်လျူမ်ကို ဘေး�
 msgid "Safely unmount a local volume."
 msgstr "ဒေသတွင်း ဗိုလျူမ်ကို ဘေးကင်းစွာ မွန့်တင်ဖြ"
 
-#~ msgid "Picture previews"
-#~ msgstr "ပုံကြိုကြည့်ရှုမှုများ"
+msgid "Choose regular installation files."
+msgstr "ပုံမှန် Install ဖိုင်များကို ရွေးပါ။"
+
+msgid "Choose a Type 2 AppImage."
+msgstr "အမျိုးအစား ၂ AppImage ကို ရွေးပါ။"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "ဒီ AppImage ကို တခြား architecture အတွက် တည်ဆောက်ထားသည်။"
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage ပြောင်းလဲသွားပြီ။ ပြန်ဖွင့်ပါ။"
+
+msgid "Could not read the AppImage."
+msgstr "AppImage ကို ဖတ်၍မရ။"
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} ကို ဖွင့်မလား?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "ဒီ AppImage ကို လက်ရှိတည်နေရာမှ လုပ်ဆောင်ပါ၊ သို့မဟုတ် UFlinux Store တွင် ပြန်စစ်ပါ။"
+
+msgid "Run"
+msgstr "လုပ်ဆောင်ပါ"
+
+msgid "Install"
+msgstr "ထည့်သွင်းပါ"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage အမှားဖြင့် ထွက်သွားသည်။"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage ကို စတင်၍မရ။"

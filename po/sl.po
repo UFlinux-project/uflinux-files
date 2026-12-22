@@ -713,7 +713,7 @@ msgid "Toggle Sidebar (F9)"
 msgstr "Preklopi bočno vrstico (F9)"
 
 msgid "Folder location"
-msgstr "Lokacija mapе"
+msgstr "Lokacija mape"
 
 msgid "Search this folder"
 msgstr "Išči v tej mapi"
@@ -1640,5 +1640,36 @@ msgstr "Varno odmontirajte lokalni volumen"
 msgid "Safely unmount a local volume."
 msgstr "Varno odmontirajte lokalni volumen."
 
-#~ msgid "Picture previews"
-#~ msgstr "Predogledi slik"
+msgid "Choose regular installation files."
+msgstr "Izberite običajne namestitvene datoteke."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Izberite AppImage vrste 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Ta AppImage je zgrajen za drugo arhitekturo."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage se je spremenil. Odprite ga znova."
+
+msgid "Could not read the AppImage."
+msgstr "Napaka pri branju AppImage."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "Odprem {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Zaženite ta AppImage s trenutne lokacije ali ga pregledate v UFlinux Store."
+
+msgid "Run"
+msgstr "Zaženi"
+
+msgid "Install"
+msgstr "Namesti"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage se je končal z napako."
+
+msgid "Could not start the AppImage."
+msgstr "Ni bilo mogoče zagnati AppImage."

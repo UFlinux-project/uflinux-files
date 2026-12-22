@@ -1634,20 +1634,36 @@ msgstr "Tokiko bolumena segurtasunez desmontatu"
 msgid "Safely unmount a local volume."
 msgstr "Tokiko bolumena segurtasunez desmontatu."
 
-#~ msgid "Picture previews"
-#~ msgstr "Irudi aurrebistak"
+msgid "Choose regular installation files."
+msgstr "Aukeratu instalazio-fitxategi arruntak."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Liburu hau ireki ezin da."
+msgid "Choose a Type 2 AppImage."
+msgstr "Aukeratu 2 motatako AppImage bat."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Muntatze-puntuak erabiltzen da."
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage hau arquitectura desberdin baterako eraikia dago."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Ezin izan zen bolumen-muntaketa aldatu."
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage aldatu egin da. Ireki berriro."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Tokiko bolumena muntatu"
+msgid "Could not read the AppImage."
+msgstr "Ezin izan da AppImage irakurri."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Tokiko bolumena muntatu."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Iraki {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Exekutatu AppImage hau une honetako lekutik, edo berrikusi UFlinux Store-n."
+
+msgid "Run"
+msgstr "Exekutatu"
+
+msgid "Install"
+msgstr "Instalatu"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage errore batekin amaitu da."
+
+msgid "Could not start the AppImage."
+msgstr "Ezin izan da AppImage abiarazi."

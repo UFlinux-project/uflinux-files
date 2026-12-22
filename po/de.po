@@ -1638,20 +1638,36 @@ msgstr "Ein lokales Laufwerk sicher aushängen"
 msgid "Safely unmount a local volume."
 msgstr "Ein lokales Laufwerk sicher aushängen."
 
-#~ msgid "Picture previews"
-#~ msgstr "Bildvorschauen"
+msgid "Choose regular installation files."
+msgstr "Normale Installationsdateien auswählen."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Dieses Laufwerk kann nicht geöffnet werden."
+msgid "Choose a Type 2 AppImage."
+msgstr "Ein AppImage vom Typ 2 auswählen."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Der Einhängepunkt wird verwendet."
+msgid "This AppImage is built for a different architecture."
+msgstr "Dieses AppImage ist für eine andere Architektur gebaut."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Der Einhängepunkt des Laufwerks konnte nicht geändert werden"
+msgid "The AppImage changed. Open it again."
+msgstr "Das AppImage hat sich geändert. Öffnen Sie es erneut."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Ein lokales Laufwerk einhängen"
+msgid "Could not read the AppImage."
+msgstr "Das AppImage konnte nicht gelesen werden."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Ein lokales Laufwerk einhängen."
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} öffnen?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Dieses AppImage vom aktuellen Speicherort aus ausführen oder im UFlinux Store überprüfen."
+
+msgid "Run"
+msgstr "Ausführen"
+
+msgid "Install"
+msgstr "Installieren"
+
+msgid "The AppImage exited with an error."
+msgstr "Das AppImage wurde mit einer Fehlermeldung beendet."
+
+msgid "Could not start the AppImage."
+msgstr "Das AppImage konnte nicht gestartet werden."

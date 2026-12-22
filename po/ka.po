@@ -1621,20 +1621,36 @@ msgstr "უსაფრთხოდ გათავისუფლეთ ად�
 msgid "Safely unmount a local volume."
 msgstr "უსაფრთხოდ გათავისუფლეთ ადგილობ"
 
-#~ msgid "Picture previews"
-#~ msgstr "სურათების წინასწარდაზრებები"
+msgid "Choose regular installation files."
+msgstr "აირჩიეთ ჩვეულებრივი დამყენება ფაილები."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "ამ ტომს ვერ გახსნი."
+msgid "Choose a Type 2 AppImage."
+msgstr "აირჩიეთ ტიპი 2 AppImage."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "მაგნიტირების პუნქტი გამოყენებულია."
+msgid "This AppImage is built for a different architecture."
+msgstr "ეს AppImage აგებულია სხვა არქიტექტურისთვის."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "ვერ გადავინიშნე მოწყობილობის დამაგრება"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage შეიცვალა. კიდევ ერთხელ გახსენით."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "დაამონტაჟეთ ადგილობრივი ბაულიტე."
+msgid "Could not read the AppImage."
+msgstr "AppImage წაკითხვა ვერ მოხერხდა."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "დაამონტაჟეთ ადგილობრივი ბაულიტე."
+#, rust-format
+msgid "Open {name}?"
+msgstr "გახსნა — {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "გაუშვით ეს AppImage მისი მიმდინარე მდებარეობიდან, ან გადახედეთ UFlinux Store-ში."
+
+msgid "Run"
+msgstr "გაშვება"
+
+msgid "Install"
+msgstr "დაყენება"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage დასრულდა შეცდომით."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage გაშვება ვერ მოხერხდა."

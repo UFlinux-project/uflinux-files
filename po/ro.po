@@ -1639,5 +1639,36 @@ msgstr "Demontează în siguranță un volum local"
 msgid "Safely unmount a local volume."
 msgstr "Demontează în siguranță un volum local."
 
-#~ msgid "Picture previews"
-#~ msgstr "Antevisualizări imagini"
+msgid "Choose regular installation files."
+msgstr "Alegeți fișiere de instalare obișnuite."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Alegeți un AppImage de tip 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Acest AppImage este construit pentru o altă arhitectură."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage s-a modificat. Deschideți-l din nou."
+
+msgid "Could not read the AppImage."
+msgstr "Nu s-a putut citi AppImage."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "Deschideți {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Rulează acest AppImage din locația sa curentă sau revizuiește-l în UFlinux Store."
+
+msgid "Run"
+msgstr "Executare"
+
+msgid "Install"
+msgstr "Instalează"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage s-a închis cu o eroare."
+
+msgid "Could not start the AppImage."
+msgstr "Nu s-a putut porni AppImage."

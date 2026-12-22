@@ -1533,5 +1533,36 @@ msgstr "གནས་ཡུལ་གྱི་ཉར་ཆ་ཞིབ་པར་
 msgid "Safely unmount a local volume."
 msgstr "གནས་ཡུལ་གྱི་ཉར་ཆ་ཞིབ་པར་ཁ་འབྲལ།"
 
-#~ msgid "Picture previews"
-#~ msgstr "༁ྲི་པར་སྔོན་ལྟ།"
+msgid "Choose regular installation files."
+msgstr "སྤྱོད་གཞིའི་སྒྲིག་འཇུག་ཡིག་ཆ་འདེམས།"
+
+msgid "Choose a Type 2 AppImage."
+msgstr "AppImage གྲངས་ ༢ འདེམས།"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "འདི AppImage གཞན་ལྟེ་འཛུགས་བྱས།"
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage བརྗེ་བྱུང་། ཡང་བསྐྱར་ཕྱེ།"
+
+msgid "Could not read the AppImage."
+msgstr "AppImage ཀློག་མ་ཐུབ།"
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} ཕྱེའམ།"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "འདི AppImage ད་ལྟའི་ས་ནས་འཁོར། ཡང་ན UFlinux Store ནང་ལྟ་རྟོག"
+
+msgid "Run"
+msgstr "འགོ་འཛུགས།"
+
+msgid "Install"
+msgstr "སྒྲིག་སྦྱོར།"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage འཛོལ་བ་དང་ལྷན་མཚམས་ཆད།"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage འགོ་འཛུགས་མ་ཐུབ།"

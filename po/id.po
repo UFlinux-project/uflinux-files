@@ -1610,20 +1610,36 @@ msgstr "Buka volume lokal dengan aman"
 msgid "Safely unmount a local volume."
 msgstr "Buka volume lokal dengan aman."
 
-#~ msgid "Picture previews"
-#~ msgstr "Pratinjau Gambar"
+msgid "Choose regular installation files."
+msgstr "Pilih berkas pemasangan biasa."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Volume ini tidak dapat dibuka."
+msgid "Choose a Type 2 AppImage."
+msgstr "Pilih AppImage Tipe 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Titik mount sedang digunakan."
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage ini dibangun untuk arsitektur yang berbeda."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Tidak dapat mengubah mount volume"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage telah berubah. Buka lagi."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Mount volume lokal"
+msgid "Could not read the AppImage."
+msgstr "Tidak dapat membaca AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Mount volume lokal."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Buka {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Jalankan AppImage ini dari lokasinya saat ini, atau tinjau di UFlinux Store."
+
+msgid "Run"
+msgstr "Jalankan"
+
+msgid "Install"
+msgstr "Pasang"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage keluar dengan galat."
+
+msgid "Could not start the AppImage."
+msgstr "Tidak dapat memulai AppImage."

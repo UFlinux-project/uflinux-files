@@ -1628,20 +1628,36 @@ msgstr "Безопасно размонтирайте локален том"
 msgid "Safely unmount a local volume."
 msgstr "Безопасно размонтирайте локален том."
 
-#~ msgid "Picture previews"
-#~ msgstr "Прегледни изображения"
+msgid "Choose regular installation files."
+msgstr "Изберете обикновени инсталационни файлове."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Това том не може да се отвори."
+msgid "Choose a Type 2 AppImage."
+msgstr "Изберете AppImage от тип 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Пунктът за монтиране е в употреба."
+msgid "This AppImage is built for a different architecture."
+msgstr "Този AppImage е изграден за различна архитектура."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Не можа да се промени монтирането на възела"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage се промени. Отворете го отново."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Монтирайте локален том"
+msgid "Could not read the AppImage."
+msgstr "Не можах да прочета AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Монтирайте локален том."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Да отворя ли {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Стартирайте този AppImage от текущото му място или го прегледайте в UFlinux Store."
+
+msgid "Run"
+msgstr "Стартиране"
+
+msgid "Install"
+msgstr "Инсталиране"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage завърши с грешка."
+
+msgid "Could not start the AppImage."
+msgstr "Не можах да стартирам AppImage."

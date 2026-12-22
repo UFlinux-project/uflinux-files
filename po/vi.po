@@ -1596,20 +1596,36 @@ msgstr "Ngắt gắn ổ lưu trữ địa phương một cách an toàn"
 msgid "Safely unmount a local volume."
 msgstr "Ngắt gắn ổ lưu trữ địa phương một cách an toàn."
 
-#~ msgid "Picture previews"
-#~ msgstr "Hiển thị hình ảnh trước"
+msgid "Choose regular installation files."
+msgstr "Chọn các tệp cài đặt thông thường."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Khối này không thể mở được."
+msgid "Choose a Type 2 AppImage."
+msgstr "Chọn một AppImage Loại 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Điểm gắn đang được sử dụng."
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage này được xây dựng cho một kiến trúc khác."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Không thể thay đổi điểm gắn khối"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage đã thay đổi. Hãy mở lại."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Gắn ổ lưu trữ địa phương"
+msgid "Could not read the AppImage."
+msgstr "Không đọc được AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Gắn ổ lưu trữ địa phương."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Mở {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Chạy AppImage này từ vị trí hiện tại của nó, hoặc xem xét trong UFlinux Store."
+
+msgid "Run"
+msgstr "Chạy"
+
+msgid "Install"
+msgstr "Cài đặt"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage đã thoát với lỗi."
+
+msgid "Could not start the AppImage."
+msgstr "Không khởi động được AppImage."

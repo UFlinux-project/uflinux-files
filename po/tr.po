@@ -1614,20 +1614,36 @@ msgstr "Yerel bir disk bölümünü güvenli bir şekilde çıkar."
 msgid "Safely unmount a local volume."
 msgstr "Yerel bir disk bölümünü güvenli bir şekilde çıkar."
 
-#~ msgid "Picture previews"
-#~ msgstr "Resim ön izlemeleri"
+msgid "Choose regular installation files."
+msgstr "Normal yükleme dosyalarını seçin."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Bu cihaz açılamıyor."
+msgid "Choose a Type 2 AppImage."
+msgstr "2 Türü bir AppImage seçin."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Bağlama noktası kullanılıyor."
+msgid "This AppImage is built for a different architecture."
+msgstr "Bu AppImage farklı bir mimari için derlendi."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Volume takılıyken değiştirilemedi"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage değişti. Yeniden açın."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Yerel bir disk bölümünü monte et."
+msgid "Could not read the AppImage."
+msgstr "AppImage okunamadı."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Yerel bir disk bölümünü monte et."
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} açılsın mı?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Bu AppImage’i geçerli konumundan çalıştırın ya da UFlinux Store’da inceleyin."
+
+msgid "Run"
+msgstr "Çalıştır"
+
+msgid "Install"
+msgstr "Kur"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage bir hatayla çıktı."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage başlatılamadı."

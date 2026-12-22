@@ -1593,5 +1593,36 @@ msgstr "உள்ளூர் வால்யூமை பாதுகாப்�
 msgid "Safely unmount a local volume."
 msgstr "உள"
 
-#~ msgid "Picture previews"
-#~ msgstr "படங்களின் முன்னோட்டங்கள்"
+msgid "Choose regular installation files."
+msgstr "வழக்கமான நிறுவல் கோப்புகளைத் தேர்ந்தெடுக்கவும்."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "வகை 2 AppImage-ஐத் தேர்ந்தெடுக்கவும்."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "இந்த AppImage வேறு கட்டமைப்புக்காக உருவாக்கப்பட்டது."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage மாறியது. மீண்டும் திறக்கவும்."
+
+msgid "Could not read the AppImage."
+msgstr "AppImage-ஐப் படிக்க முடியவில்லை."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} திறக்கவா?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "இந்த AppImage-ஐ அதன் தற்போதைய இருப்பிடத்திலிருந்து இயக்கவும், அல்லது UFlinux Store-ல் மதிப்பாய்வு செய்யவும்."
+
+msgid "Run"
+msgstr "இயக்கு"
+
+msgid "Install"
+msgstr "நிறுவு"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage பிழையுடன் முடிந்தது."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage-ஐத் தொடங்க முடியவில்லை."

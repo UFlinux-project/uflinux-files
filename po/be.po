@@ -1636,20 +1636,36 @@ msgstr "Бяспечна размонтуе лакальны том"
 msgid "Safely unmount a local volume."
 msgstr "Бяспечна размонтуе лакальны том."
 
-#~ msgid "Picture previews"
-#~ msgstr "Прагляды выяў"
+msgid "Choose regular installation files."
+msgstr "Выберыце звычайныя файлы ўсталявання."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Гэты том нельга адкрыць."
+msgid "Choose a Type 2 AppImage."
+msgstr "Выберыце AppImage тыпу 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Пункт мантажу выкарыстоўваецца."
+msgid "This AppImage is built for a different architecture."
+msgstr "Гэты AppImage сабраны для іншай архітэктуры."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Не ўдалося змяніць мантаж дыскавай папкі"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage змяніўся. Адкрыйце яго зноў."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Монтуе лакальны том"
+msgid "Could not read the AppImage."
+msgstr "Не ўдалося прачытаць AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Монтуе лакальны том."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Адкрыць {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Запусціце гэты AppImage з бягучнага месца або разгледзьце яго ў UFlinux Store."
+
+msgid "Run"
+msgstr "Запусціць"
+
+msgid "Install"
+msgstr "Усталяваць"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage завяршыўся з памылкай."
+
+msgid "Could not start the AppImage."
+msgstr "Не ўдалося запусціць AppImage."

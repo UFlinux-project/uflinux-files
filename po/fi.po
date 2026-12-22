@@ -1626,20 +1626,36 @@ msgstr "Poista paikallinen kokonaisuus turvallisesti"
 msgid "Safely unmount a local volume."
 msgstr "Poista paikallinen kokonaisuus turvallisesti."
 
-#~ msgid "Picture previews"
-#~ msgstr "Kuvien esikatselut"
+msgid "Choose regular installation files."
+msgstr "Valitse tavalliset asennustiedostot."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Tämä levy ei voi avautua."
+msgid "Choose a Type 2 AppImage."
+msgstr "Valitse Tyypin 2 AppImage."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Kiinnityspiste on käytössä."
+msgid "This AppImage is built for a different architecture."
+msgstr "Tämä AppImage on koottu toiseen arkkitehtuuriin."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Ei voitu muuttaa levyn asennusta"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage on muuttunut. Avaa se uudelleen."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Asenna paikallinen kokonaisuus"
+msgid "Could not read the AppImage."
+msgstr "AppImage-ta ei voitu lukea."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Asenna paikallinen kokonaisuus."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Avetaanko {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Suorita tämä AppImage nykyisestä sijainnistaan tai tarkista se UFlinux Storesta."
+
+msgid "Run"
+msgstr "Suorita"
+
+msgid "Install"
+msgstr "Asenna"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage päättyi virheeseen."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage-ta ei voitu käynnistää."

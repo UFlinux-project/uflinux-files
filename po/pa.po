@@ -1594,5 +1594,36 @@ msgstr "ਸਥਾਨਕ ਵਾਲਿਊਮ ਨੂੰ ਸੁਰੱਖਿਅਤ �
 msgid "Safely unmount a local volume."
 msgstr "ਸਥਾਨਕ ਵਾਲਿਊਮ ਨੂੰ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਅਨਮਾਊਂਟ ਕਰੋ।"
 
-#~ msgid "Picture previews"
-#~ msgstr "ਤਸਵੀਰਾਂ ਦੇ ਪ੍ਰੀਵਿਊ"
+msgid "Choose regular installation files."
+msgstr "ਆਮ ਇੰਸਟਾਲ ਫਾਈਲਾਂ ਚੁਣੋ।"
+
+msgid "Choose a Type 2 AppImage."
+msgstr "ਟਾਈਪ 2 AppImage ਚੁਣੋ।"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "ਇਹ AppImage ਵੱਖਰੇ ਆਰਕੀਟੈਕਚਰ ਲਈ ਬਣਾਇਆ ਗਿਆ ਹੈ।"
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage ਬਦਲ ਗਿਆ ਹੈ। ਇਸ ਨੂੰ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।"
+
+msgid "Could not read the AppImage."
+msgstr "AppImage ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।"
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} ਖੋਲ੍ਹਣਾ ਹੈ?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "ਇਹ AppImage ਆਪਣੀ ਮੌਜੂਦਾ ਥਾਂ ਤੋਂ ਚਲਾਓ, ਜਾਂ UFlinux Store ਵਿੱਚ ਸਮੀਖਿਆ ਕਰੋ।"
+
+msgid "Run"
+msgstr "ਚਲਾਓ"
+
+msgid "Install"
+msgstr "ਇੰਸਟਾਲ ਕਰੋ"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ਗਲਤੀ ਨਾਲ ਬੰਦ ਹੋਇਆ।"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।"

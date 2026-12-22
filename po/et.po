@@ -1592,5 +1592,36 @@ msgstr "Mahalaadige kohalik ketas turvaliselt"
 msgid "Safely unmount a local volume."
 msgstr "Lahusta kohalik maht turvaliselt."
 
-#~ msgid "Picture previews"
-#~ msgstr "Piltide eelvaated"
+msgid "Choose regular installation files."
+msgstr "Vali tavalised paigaldusfailid."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Vali 2. tüüpi AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "See AppImage on ehitatud teise arhitektuuri jaoks."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage muutus. Ava uuesti."
+
+msgid "Could not read the AppImage."
+msgstr "AppImage lugemine ebaõnnestus."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "Avada {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Käivita see AppImage senisest asukohast või vaata UFlinux Store'is üle."
+
+msgid "Run"
+msgstr "Käivita"
+
+msgid "Install"
+msgstr "Paigalda"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage lõpetas veaga."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage käivitamine ebaõnnestus."

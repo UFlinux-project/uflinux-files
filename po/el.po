@@ -1640,20 +1640,36 @@ msgstr "Αποεγκατάσταση τοπικής περιοχής με ασφ
 msgid "Safely unmount a local volume."
 msgstr "Αποεγκατάσταση τοπικής περιοχής με ασφάλεια."
 
-#~ msgid "Picture previews"
-#~ msgstr "Προβολές εικόνων"
+msgid "Choose regular installation files."
+msgstr "Επιλέξτε κανονικά αρχεία εγκατάστασης."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Αυτό το βιβλίο δεν μπορεί να ανοιχθεί."
+msgid "Choose a Type 2 AppImage."
+msgstr "Επιλέξτε ένα AppImage Τύπου 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Η τοποθεσία φόρτωσης χρησιμοποιείται."
+msgid "This AppImage is built for a different architecture."
+msgstr "Αυτό το AppImage είναι χτισμένο για διαφορετική αρχιτεκτονική."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Δεν καταφέρθηκε να αλλάξει η τοποθεσία φόρτωσης του δίσκου"
+msgid "The AppImage changed. Open it again."
+msgstr "Το AppImage άλλαξε. Ανοίξτε το ξανά."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Εγκατάσταση τοπικής περιοχής"
+msgid "Could not read the AppImage."
+msgstr "Δεν ήταν δυνατή η ανάγνωση του AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Εγκατάσταση τοπικής περιοχής."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Άνοιγμα {name};"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Εκτελέστε το AppImage από την τρέχουσα τοποθεσία του ή το αναθεωρήστε στο UFlinux Store."
+
+msgid "Run"
+msgstr "Εκτέλεση"
+
+msgid "Install"
+msgstr "Εγκατάσταση"
+
+msgid "The AppImage exited with an error."
+msgstr "Το AppImage τερματίστηκε με σφάλμα."
+
+msgid "Could not start the AppImage."
+msgstr "Δεν ήταν δυνατή η εκκίνηση του AppImage."

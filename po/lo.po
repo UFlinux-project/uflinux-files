@@ -1562,5 +1562,36 @@ msgstr "ຖອດພາກສ່ວນຂະໜາດບໍລິສຸດທ້
 msgid "Safely unmount a local volume."
 msgstr "ຖອດເວລົມທ້ອງຖິ່ນອອກຢ່າງປອດໄພ."
 
-#~ msgid "Picture previews"
-#~ msgstr "ກ"
+msgid "Choose regular installation files."
+msgstr "ເລືອກໄຟລ໌ຕິດຕັ້ງທຳມະດາ."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "ເລືອກ AppImage ປະເພດ 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage ນີ້ຖືກສ້າງສຳລັບໂຄງສ້າງອື່ນ."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage ປ່ຽນແປງ. ເປີດອີກຄັ້ງ."
+
+msgid "Could not read the AppImage."
+msgstr "ບໍ່ສາມາດອ່ານ AppImage ໄດ້."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "ເປີດ {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "ເຮັດວຽກ AppImage ນີ້ຈາກຕຳແໜ່ງປັດຈຸບັນ, ຫຼື ກວດສອບໃນ UFlinux Store."
+
+msgid "Run"
+msgstr "ດຳເນີນການ"
+
+msgid "Install"
+msgstr "ຕິດຕັ້ງ"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ອອກມາພ້ອມຂໍ້ຜິດພາດ."
+
+msgid "Could not start the AppImage."
+msgstr "ບໍ່ສາມາດເລີ່ມ AppImage ໄດ້."

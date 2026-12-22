@@ -1623,20 +1623,36 @@ msgstr "Bezbedno odpojite lokalni volumen"
 msgid "Safely unmount a local volume."
 msgstr "Bezbedno odpojite lokalni volumen."
 
-#~ msgid "Picture previews"
-#~ msgstr "Preglednice slika"
+msgid "Choose regular installation files."
+msgstr "Odaberite uobičajene datoteke za instalaciju."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Ovaj volumen se ne može otvoriti."
+msgid "Choose a Type 2 AppImage."
+msgstr "Odaberite AppImage vrste 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Punkt montiranja je u upotrebi."
+msgid "This AppImage is built for a different architecture."
+msgstr "Ovaj AppImage je izgrađen za drugu arhitekturu."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Nije bilo moguće promijeniti montažu volumena"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage se promijenio. Otvorite ga ponovno."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Priključi lokalni volumen"
+msgid "Could not read the AppImage."
+msgstr "Nije bilo moguće pročitati AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Priključi lokalni volumen."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Otvorim {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Pokreni ovaj AppImage s trenutne lokacije ili ga pregledaj u UFlinux Store."
+
+msgid "Run"
+msgstr "Pokreni"
+
+msgid "Install"
+msgstr "Instaliraj"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage je završio s pogreškom."
+
+msgid "Could not start the AppImage."
+msgstr "Nije bilo moguće pokrenuti AppImage."

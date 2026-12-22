@@ -1586,5 +1586,36 @@ msgstr "ಸ್ಥಳೀಯ ವಾಲ್ಯೂಮ್ ಅನ್ನು ಸುರಕ
 msgid "Safely unmount a local volume."
 msgstr "ಸ್ಥಳೀಯ ವಾಲ್ಯೂಮ್ ಅನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಅನ್‌ಮೌಂಟ್"
 
-#~ msgid "Picture previews"
-#~ msgstr "ಚಿತ್ರ ಪೂರ್ವವೀಕ್ಷಣೆಗಳು"
+msgid "Choose regular installation files."
+msgstr "ಸಾಮಾನ್ಯ ಇನ್‌ಸ್ಟಾಲ್ ಫೈಲ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "ಟೈಪ್ 2 AppImage ಆಯ್ಕೆಮಾಡಿ."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "ಈ AppImage ಬೇರೆ ವಾಸ್ತುಶಿಲ್ಪಕ್ಕಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage ಬದಲಾಗಿದೆ. ಮತ್ತೆ ತೆರೆಯಿರಿ."
+
+msgid "Could not read the AppImage."
+msgstr "AppImage ಓದಲಾಗಲಿಲ್ಲ."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} ತೆರೆಯಬೇಕೆ?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "ಈ AppImage ಅನ್ನು ಪ್ರಸ್ತುತ ಸ್ಥಳದಿಂದ ಚಲಾಯಿಸಿ ಅಥವಾ UFlinux Store ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."
+
+msgid "Run"
+msgstr "ನಡೆಸಿ"
+
+msgid "Install"
+msgstr "ಅನುಸ್ಥಾಪಿಸು"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ದೋಷದೊಂದಿಗೆ ನಿಂತಿತು."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage ಪ್ರಾರಂಭಿಸಲಾಗಲಿಲ್ಲ."

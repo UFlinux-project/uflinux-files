@@ -1608,5 +1608,36 @@ msgstr "Afmonta staðbundinn diskur á öruggan hátt"
 msgid "Safely unmount a local volume."
 msgstr "Afmonta staðbundinn diskur á öruggan hátt."
 
-#~ msgid "Picture previews"
-#~ msgstr "Myndforskoðanir"
+msgid "Choose regular installation files."
+msgstr "Veldu venjulegar uppsetningar skrár."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Veldu Type 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Þessi AppImage er byggður fyrir aðra arkitektúr."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage breyttist. Opnaðu hann aftur."
+
+msgid "Could not read the AppImage."
+msgstr "Gat ekki lesið AppImage."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "Opna {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Keyrðu þennan AppImage frá núverandi staðsetningu eða skoðaðu hann í UFlinux Store."
+
+msgid "Run"
+msgstr "Keyra"
+
+msgid "Install"
+msgstr "Setja inn"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage lokaði með villu."
+
+msgid "Could not start the AppImage."
+msgstr "Gat ekki ræst AppImage."

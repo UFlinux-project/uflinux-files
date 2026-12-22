@@ -1554,5 +1554,36 @@ msgstr "የአካባቢ ቮሉም"
 msgid "Safely unmount a local volume."
 msgstr "የአካባቢ ቮልዩምን በደህንነት አስወግድ።"
 
-#~ msgid "Picture previews"
-#~ msgstr "የምስል ቅድመ-እይታዎች"
+msgid "Choose regular installation files."
+msgstr "መደበኛ የመጫኛ ፋይሎችን ይምረጡ።"
+
+msgid "Choose a Type 2 AppImage."
+msgstr "ዓይነት 2 AppImage ይምረጡ።"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "ይህ AppImage ለሌላ ቅርጸት ተገንብቷል።"
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage ተቀይሯል። እንደገና ክፈቱ።"
+
+msgid "Could not read the AppImage."
+msgstr "AppImage ማንበብ አልተቻለም።"
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} ክፈት?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "ይህን AppImage ካለበት ቦታ ያንብቱ፣ ወይም በUFlinux Store ይገምግሙ።"
+
+msgid "Run"
+msgstr "አስከትል"
+
+msgid "Install"
+msgstr "ጫን"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage በስህተት ተዘግቷል።"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage ማስጀመር አልተቻለም።"

@@ -1597,20 +1597,36 @@ msgstr "로컬 볼륨을 안전하게 마운트 해제합니다."
 msgid "Safely unmount a local volume."
 msgstr "로컬 볼륨을 안전하게 마운트 해제합니다."
 
-#~ msgid "Picture previews"
-#~ msgstr "이미지 미리보기"
+msgid "Choose regular installation files."
+msgstr "일반 설치 파일을 선택하세요."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "이 볼륨은 열 수 없습니다."
+msgid "Choose a Type 2 AppImage."
+msgstr "Type 2 AppImage를 선택하세요."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "마운트 지점이 사용 중입니다."
+msgid "This AppImage is built for a different architecture."
+msgstr "이 AppImage는 다른 아키텍처용으로 빌드되었습니다."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "볼륨 마운트 변경에 실패함"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage가 변경되었습니다. 다시 여세요."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "로컬 볼륨을 마운트합니다."
+msgid "Could not read the AppImage."
+msgstr "AppImage를 읽을 수 없습니다."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "로컬 볼륨을 마운트합니다."
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name}을(를) 여시겠습니까?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "이 AppImage를 현재 위치에서 실행하거나 UFlinux Store에서 검토하세요."
+
+msgid "Run"
+msgstr "실행"
+
+msgid "Install"
+msgstr "설치"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage가 오류로 종료되었습니다."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage를 시작할 수 없습니다."

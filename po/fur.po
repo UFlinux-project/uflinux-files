@@ -1622,20 +1622,36 @@ msgstr "Scollegate in modu sicuru un volume locale"
 msgid "Safely unmount a local volume."
 msgstr "Scollegate in modu sicuru un volume locale."
 
-#~ msgid "Picture previews"
-#~ msgstr "Avanti preventive di picture"
+msgid "Choose regular installation files."
+msgstr "Sielç i file di instalazion normâi."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Quest'volume ùn pò esse apertu."
+msgid "Choose a Type 2 AppImage."
+msgstr "Sielç un AppImage di tipe 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Il puntu di monta hè in usu."
+msgid "This AppImage is built for a different architecture."
+msgstr "Chest AppImage al è fat par une altre architeture."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Ùn hè statu possibili cambià u monta di volume"
+msgid "The AppImage changed. Open it again."
+msgstr "L'AppImage al è cambiât. Vierçilu di gnûf."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Montate un volume locale"
+msgid "Could not read the AppImage."
+msgstr "Impussibil lei il AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Montate un volume locale."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Vierzi {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Eseguìs chest AppImage de sô posizion atuâl, o riveilu tal UFlinux Store."
+
+msgid "Run"
+msgstr "Esecuçion"
+
+msgid "Install"
+msgstr "Instale"
+
+msgid "The AppImage exited with an error."
+msgstr "L'AppImage al è jessût cun un erôr."
+
+msgid "Could not start the AppImage."
+msgstr "Impussibil inviâ il AppImage."

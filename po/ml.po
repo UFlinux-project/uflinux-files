@@ -1596,5 +1596,36 @@ msgstr "ഒരു ലോക്കൽ വോള്യൂം സുരക്ഷി
 msgid "Safely unmount a local volume."
 msgstr "ഒരു ലോക്കൽ വോള്യൂം സുരക്ഷിതമായി അൺമൗണ്ട് ചെയ്യുക."
 
-#~ msgid "Picture previews"
-#~ msgstr "ചിത്ര മുൻകാഴ്ചകൾ"
+msgid "Choose regular installation files."
+msgstr "സാധാരണ ഇൻസ്റ്റാൾ ഫയലുകൾ തിരഞ്ഞെടുക്കുക."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "ടൈപ്പ് 2 AppImage തിരഞ്ഞെടുക്കുക."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "ഇതൊരു വ്യത്യസ്ത ആർക്കിടെക്ചറിനായി നിർമ്മിച്ച AppImage ആണ്."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage മാറി. വീണ്ടും തുറക്കുക."
+
+msgid "Could not read the AppImage."
+msgstr "AppImage വായിക്കാൻ കഴിഞ്ഞില്ല."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} തുറണോ?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "ഈ AppImage അതിന്റെ നിലവിലെ സ്ഥാനത്ത് നിന്ന് പ്രവർത്തിപ്പിക്കുക, അല്ലെങ്കിൽ UFlinux Store-ൽ പരിശോധിക്കുക."
+
+msgid "Run"
+msgstr "പ്രവർത്തിപ്പിക്കുക"
+
+msgid "Install"
+msgstr "ഇന്‍സ്റ്റോള്‍"
+
+msgid "The AppImage exited with an error."
+msgstr "ഒരു പിശകോടെ AppImage ഒഴിഞ്ഞു."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage ആരംഭിക്കാൻ കഴിഞ്ഞില്ല."

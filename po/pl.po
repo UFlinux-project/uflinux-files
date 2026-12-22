@@ -1630,20 +1630,36 @@ msgstr "Bezpiecznie odmontuj wolumin lokalny"
 msgid "Safely unmount a local volume."
 msgstr "Bezpiecznie odmontuj wolumin lokalny."
 
-#~ msgid "Picture previews"
-#~ msgstr "Podgląd obrazów"
+msgid "Choose regular installation files."
+msgstr "Wybierz zwykłe pliki instalacyjne."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Nie można otworzyć tego woluminu."
+msgid "Choose a Type 2 AppImage."
+msgstr "Wybierz AppImage typu 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Punkt montowania jest w użyciu."
+msgid "This AppImage is built for a different architecture."
+msgstr "Ten plik AppImage został zbudowany dla innej architektury."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Nie można zmienić punktu montowania woluminu"
+msgid "The AppImage changed. Open it again."
+msgstr "Plik AppImage uległ zmianie. Otwórz go ponownie."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Zamontuj wolumin lokalny"
+msgid "Could not read the AppImage."
+msgstr "Nie można odczytać pliku AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Zamontuj wolumin lokalny."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Otworzyć {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Uruchom ten plik AppImage z jego bieżącej lokalizacji lub sprawdź go w UFlinux Store."
+
+msgid "Run"
+msgstr "Uruchom"
+
+msgid "Install"
+msgstr "Zainstaluj"
+
+msgid "The AppImage exited with an error."
+msgstr "Plik AppImage zakończył działanie błędem."
+
+msgid "Could not start the AppImage."
+msgstr "Nie można uruchomić pliku AppImage."

@@ -1624,20 +1624,36 @@ msgstr "Bezpečne odinštalujte lokálny objem"
 msgid "Safely unmount a local volume."
 msgstr "Bezpečne odinštalujte lokálny objem."
 
-#~ msgid "Picture previews"
-#~ msgstr "Náhľady obrázkov"
+msgid "Choose regular installation files."
+msgstr "Vyberte bežné inštalačné súbory."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Toto súborové jednotky sa nedá otvoriť."
+msgid "Choose a Type 2 AppImage."
+msgstr "Vyberte AppImage typu 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Bod montáže je v užívaní."
+msgid "This AppImage is built for a different architecture."
+msgstr "Tento AppImage je zostavený pre inú architektúru."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Nemožno zmeniť hlasitosť montovanie"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage sa zmenil. Otvorte ho znova."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Nainštalujte lokálny objem"
+msgid "Could not read the AppImage."
+msgstr "Nie je možné prečítať AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Nainštalujte lokálny objem."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Otvoriť {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Spustite tento AppImage z jeho aktuálneho umiestnenia, alebo si ho prezrite v UFlinux Store."
+
+msgid "Run"
+msgstr "Spustiť"
+
+msgid "Install"
+msgstr "Inštalovať"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage skončil chybou."
+
+msgid "Could not start the AppImage."
+msgstr "Nie je možné spustiť AppImage."

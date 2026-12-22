@@ -1604,5 +1604,36 @@ msgstr "स्थानीय भोल्युम सुरक्षित र
 msgid "Safely unmount a local volume."
 msgstr "स्थानीय भोल्युम सुरक्षित"
 
-#~ msgid "Picture previews"
-#~ msgstr "तस्बिर प्रिभ्यूहरू"
+msgid "Choose regular installation files."
+msgstr "सामान्य इन्स्टल फाइलहरू चान्नुहोस्।"
+
+msgid "Choose a Type 2 AppImage."
+msgstr "प्रकार २ AppImage चान्नुहोस्।"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "यो AppImage अर्को आर्किटेक्चरका लागि निर्मित छ।"
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage परिवर्तन भयो। फेरि खोल्नुहोस्।"
+
+msgid "Could not read the AppImage."
+msgstr "AppImage पढ्न सकिएन।"
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} खोल्ने?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "यो AppImage हालको स्थानबाट चलाउनुहोस्, वा UFlinux Store मा समीक्षा गर्नुहोस्।"
+
+msgid "Run"
+msgstr "चलाउनुहोस्"
+
+msgid "Install"
+msgstr "स्थापना गर्नुहोस्"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage त्रुटिका साथ बन्द भयो।"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage सुरु गर्न सकिएन।"

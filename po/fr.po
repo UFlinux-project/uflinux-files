@@ -1584,20 +1584,36 @@ msgstr "Démonter en toute sécurité un volume local"
 msgid "Safely unmount a local volume."
 msgstr "Démonter en toute sécurité un volume local."
 
-#~ msgid "Picture previews"
-#~ msgstr "Aperçus des images"
+msgid "Choose regular installation files."
+msgstr "Choisissez des fichiers d’installation classiques."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Ce volume ne peut pas être ouvert."
+msgid "Choose a Type 2 AppImage."
+msgstr "Choisissez un AppImage de type 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Le point de montage est en cours d'utilisation."
+msgid "This AppImage is built for a different architecture."
+msgstr "Ce fichier AppImage est conçu pour une autre architecture."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Impossible de modifier le montage du volume"
+msgid "The AppImage changed. Open it again."
+msgstr "Le fichier AppImage a changé. Ouvrez-le à nouveau."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Monter un volume local"
+msgid "Could not read the AppImage."
+msgstr "Impossible de lire le fichier AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Monter un volume local."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Ouvrir {name} ?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Exécutez cet AppImage depuis son emplacement actuel, ou consultez-le dans UFlinux Store."
+
+msgid "Run"
+msgstr "Exécuter"
+
+msgid "Install"
+msgstr "Installer"
+
+msgid "The AppImage exited with an error."
+msgstr "Le fichier AppImage s’est terminé avec une erreur."
+
+msgid "Could not start the AppImage."
+msgstr "Impossible de démarrer le fichier AppImage."

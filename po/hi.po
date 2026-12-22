@@ -1591,20 +1591,36 @@ msgstr "स्थानीय वॉल्यूम को सुरक्षि
 msgid "Safely unmount a local volume."
 msgstr "स्थानीय वॉल्यूम को सुरक्षित रूप से अनमाउंट करें।"
 
-#~ msgid "Picture previews"
-#~ msgstr "चित्र प्रीव्यू"
+msgid "Choose regular installation files."
+msgstr "सामान्य इंस्टॉल फ़ाइलें चुनें."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "यह भंडारण फ़ाइल खोला नहीं जा सकता।"
+msgid "Choose a Type 2 AppImage."
+msgstr "टाइप 2 AppImage चुनें."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "माउंट पॉइंट उपयोग में है।"
+msgid "This AppImage is built for a different architecture."
+msgstr "यह AppImage किसी अन्य आर्किटेक्चर के लिए बनाया गया है।"
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "वॉल्यूम माउंट बदला नहीं जा सका"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage बदल गया। इसे फिर से खोलें।"
 
-#~ msgid "Mount a local volume"
-#~ msgstr "स्थानीय वॉल्यूम माउंट करें"
+msgid "Could not read the AppImage."
+msgstr "AppImage पढ़ा नहीं जा सका।"
 
-#~ msgid "Mount a local volume."
-#~ msgstr "स्थानीय वॉल्यूम माउंट करें।"
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} खोलें?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "इस AppImage को उसकी वर्तमान स्थिति से चलाएँ, या UFlinux Store में समीक्षा करें।"
+
+msgid "Run"
+msgstr "चलाएँ"
+
+msgid "Install"
+msgstr "संस्थापित करें"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage त्रुटि के साथ बंद हुआ।"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage शुरू नहीं किया जा सका।"

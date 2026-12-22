@@ -1643,20 +1643,36 @@ msgstr "Saugiai išjunkite vietinį disko lygį"
 msgid "Safely unmount a local volume."
 msgstr "Saugiai išjunkite vietinį disko lygį."
 
-#~ msgid "Picture previews"
-#~ msgstr "Nuotraukų peržiūros"
+msgid "Choose regular installation files."
+msgstr "Pasirinkite įprastus diegimo failus."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Šis leidinys negali būti atidarytas."
+msgid "Choose a Type 2 AppImage."
+msgstr "Pasirinkite 2 tipo AppImage."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Montavimo tašmas naudojamas."
+msgid "This AppImage is built for a different architecture."
+msgstr "Šis AppImage sukurtas kitai architektūrai."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Nepavyko pakeisti volumo montavimo"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage pasikeitė. Atidarykite jį dar kartą."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Prijunkite vietinį disko lygį"
+msgid "Could not read the AppImage."
+msgstr "Nepavyko nuskaityti AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Prijunkite vietinį disko lygį."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Atidaryti {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Paleiskite šį AppImage iš dabartinės vietos arba peržiūrėkite UFlinux Store."
+
+msgid "Run"
+msgstr "Vykdyti"
+
+msgid "Install"
+msgstr "Įdiegti"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage baigėsi klaida."
+
+msgid "Could not start the AppImage."
+msgstr "Nepavyko paleisti AppImage."

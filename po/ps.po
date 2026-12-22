@@ -1573,5 +1573,36 @@ msgstr "یو محلي حجم په خوندي ډول انماونټ کړئ"
 msgid "Safely unmount a local volume."
 msgstr "یو محلي حجم په خوندي ډول انماونټ کړئ."
 
-#~ msgid "Picture previews"
-#~ msgstr "د انځورونو مخکتنې"
+msgid "Choose regular installation files."
+msgstr "عادي نصب فایلونه وټاکئ."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "یو ډول 2 AppImage وټاکئ."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "دا AppImage د بل معمارۍ لپاره جوړ شوی دی."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage بدله شو. بیا یې پرانیزه."
+
+msgid "Could not read the AppImage."
+msgstr "AppImage نه شو لوستل."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} پرانیزه؟"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "دا AppImage د خپل اوسني ځای څخه چل کړئ، یا په UFlinux Store کې یې وګورئ."
+
+msgid "Run"
+msgstr "پرمخ وړئ"
+
+msgid "Install"
+msgstr "نصب کړه"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage د تېروتنې سره وت."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage نه شو پیل کول."

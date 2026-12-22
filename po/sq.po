@@ -1581,20 +1581,36 @@ msgstr "Demonto me siguri një vëllim lokal"
 msgid "Safely unmount a local volume."
 msgstr "Demonto me siguri një vëllim lokal."
 
-#~ msgid "Picture previews"
-#~ msgstr "Pamje të para të imazheve"
+msgid "Choose regular installation files."
+msgstr "Zgjidh skedarë instalimi të zakonshëm."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Ky vëllim nuk mund të hapet."
+msgid "Choose a Type 2 AppImage."
+msgstr "Zgjidh një AppImage të Tipit 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Pika e montimit është në përdorim."
+msgid "This AppImage is built for a different architecture."
+msgstr "Ky AppImage është ndërtuar për një arkitekturë tjetër."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Nuk mund të ndryshohet montimi i vëllimit"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage ndryshoi. Rihapeni."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Monto një vëllim lokal"
+msgid "Could not read the AppImage."
+msgstr "AppImage nuk u lexua."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Monto një vëllim lokal."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Të hapet {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Ekzekuto këtë AppImage nga vendndodhja e tij aktuale, ose shqyrtoje në UFlinux Store."
+
+msgid "Run"
+msgstr "Ekszekuto"
+
+msgid "Install"
+msgstr "Instalo"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage u mbyll me gabim."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage nuk u nis."

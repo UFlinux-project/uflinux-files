@@ -1632,20 +1632,36 @@ msgstr "فكّ تركيب وحدة تخزين محلية بأمان"
 msgid "Safely unmount a local volume."
 msgstr "فكّ تركيب وحدة تخزين محلية بأمان."
 
-#~ msgid "Picture previews"
-#~ msgstr "معاينات الصور"
+msgid "Choose regular installation files."
+msgstr "اختر ملفات التثبيت الاعتيادية."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "لا يمكن فتح هذا القرص."
+msgid "Choose a Type 2 AppImage."
+msgstr "اختر AppImage من النوع ٢."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "نقطة التركيب قيد الاستخدام."
+msgid "This AppImage is built for a different architecture."
+msgstr "هذا AppImage مبني لمعمارية مختلفة."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "تعذر تغيير تركيب الوحدة"
+msgid "The AppImage changed. Open it again."
+msgstr "تغيّر AppImage. افتحه مجددًا."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "ركّب وحدة تخزين محلية"
+msgid "Could not read the AppImage."
+msgstr "تعذّرت قراءة AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "ركّب وحدة تخزين محلية."
+#, rust-format
+msgid "Open {name}?"
+msgstr "فتح {name}؟"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "شغّل AppImage من موقعه الحالي، أو راجعه في UFlinux Store."
+
+msgid "Run"
+msgstr "تشغيل"
+
+msgid "Install"
+msgstr "ثبت"
+
+msgid "The AppImage exited with an error."
+msgstr "انتهى AppImage بخطأ."
+
+msgid "Could not start the AppImage."
+msgstr "تعذّر بدء AppImage."

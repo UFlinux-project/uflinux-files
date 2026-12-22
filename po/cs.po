@@ -1571,20 +1571,36 @@ msgstr "Bezpečně odpojit místní svazek"
 msgid "Safely unmount a local volume."
 msgstr "Bezpečně odpojit místní svazek."
 
-#~ msgid "Picture previews"
-#~ msgstr "Náhledy obrázků"
+msgid "Choose regular installation files."
+msgstr "Vyberte obvyklé instalační soubory."
 
-#~ msgid "This volume cannot be opened."
-#~ msgstr "Tento svazek nelze otevřít."
+msgid "Choose a Type 2 AppImage."
+msgstr "Vyberte AppImage typu 2."
 
-#~ msgid "The mount point is in use."
-#~ msgstr "Přípojný bod se používá."
+msgid "This AppImage is built for a different architecture."
+msgstr "Tento AppImage je sestaven pro jinou architekturu."
 
-#~ msgid "Could not change the volume mount"
-#~ msgstr "Připojení svazku nelze změnit"
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage se změnil. Otevřete ho znovu."
 
-#~ msgid "Mount a local volume"
-#~ msgstr "Připojit místní svazek"
+msgid "Could not read the AppImage."
+msgstr "Nelze přečíst AppImage."
 
-#~ msgid "Mount a local volume."
-#~ msgstr "Připojit místní svazek."
+#, rust-format
+msgid "Open {name}?"
+msgstr "Otevřít {name}?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Spusťte tento AppImage z jeho aktuálního umístění, nebo jej zkontrolujte v UFlinux Store."
+
+msgid "Run"
+msgstr "Spustit"
+
+msgid "Install"
+msgstr "Instalovat"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage skončil chybou."
+
+msgid "Could not start the AppImage."
+msgstr "Nelze spustit AppImage."

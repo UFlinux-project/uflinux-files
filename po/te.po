@@ -1579,5 +1579,36 @@ msgstr "స్థానిక వాల్యూమ్‌ను సురక్�
 msgid "Safely unmount a local volume."
 msgstr "స్థానిక వాల్యూమ్‌ను సురక్షితంగా అన్‌మౌంట్ చేయండి."
 
-#~ msgid "Picture previews"
-#~ msgstr "చిత్ర ప్రివ్యూలు"
+msgid "Choose regular installation files."
+msgstr "సాధారణ ఇన్‌స్టాల్ ఫైల్‌లను ఎంచుకోండి."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "టైప్ 2 AppImage ఎంచుకోండి."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "ఈ AppImage వేరే ఆర్కిటెక్చర్ కోసం నిర్మించబడింది."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage మారింది. మళ్లీ తెరవండి."
+
+msgid "Could not read the AppImage."
+msgstr "AppImage చదవలేకపోయింది."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} తెరవాలా?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "ఈ AppImage ను దాని ప్రస్తుత స్థానం నుండి అమలు చేయండి, లేదా UFlinux Store లో సమీక్షించండి."
+
+msgid "Run"
+msgstr "పరుగు"
+
+msgid "Install"
+msgstr "స్థాపించు"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage లోపంతో ముగిసింది."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage ప్రారంభించలేకపోయాము."

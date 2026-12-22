@@ -1588,5 +1588,36 @@ msgstr "এটা স্থানী"
 msgid "Safely unmount a local volume."
 msgstr "স্থানীয় ভলিউম সুৰক্ষিতভাৱে আন"
 
-#~ msgid "Picture previews"
-#~ msgstr "চিত্ৰ পূৰ্বাবলোকন"
+msgid "Choose regular installation files."
+msgstr "সাধাৰণ ইনস্টল মেধি বাছনি কৰক।"
+
+msgid "Choose a Type 2 AppImage."
+msgstr "প্ৰকাৰ ২ AppImage বাছনি কৰক।"
+
+msgid "This AppImage is built for a different architecture."
+msgstr "এই AppImage টো আন এটা স্থাপত্যৰ বাবে নিৰ্মাণ কৰা হৈছে।"
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage সলনি হৈছে। ইয়াক পুনৰ খোলক।"
+
+msgid "Could not read the AppImage."
+msgstr "AppImage পঢ়িব নোৱাৰি।"
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name} খোলনে?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "এই AppImage ইয়াৰ বৰ্তমান অৱস্থানৰ পৰা চলোৱাওক, বা UFlinux Store-ত পৰ্যালোচনা কৰক।"
+
+msgid "Run"
+msgstr "চলাওক"
+
+msgid "Install"
+msgstr "ইনস্টল কৰক"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage ত্ৰুটিৰ সৈতে বন্ধ হ’ল।"
+
+msgid "Could not start the AppImage."
+msgstr "AppImage আৰম্ভ কৰিব নোৱাৰি।"

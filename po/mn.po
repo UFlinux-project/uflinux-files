@@ -1585,5 +1585,36 @@ msgstr "Локаль эзэлхүүнийг аюулгүйгээр унмаун�
 msgid "Safely unmount a local volume."
 msgstr "Локаль эзэлхүүнийг аюулгүйгээр унмаунтлаарай."
 
-#~ msgid "Picture previews"
-#~ msgstr "Зурагны урьдчилсан хараалт"
+msgid "Choose regular installation files."
+msgstr "Хэвийн суулгын файлуудыг сонго."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "2 дугаар төрлийн AppImage сонго."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Энэ AppImage өөр архитектурт зориулан барьсан."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage өөрчлөгдсөн. Дахин нээгээрэй."
+
+msgid "Could not read the AppImage."
+msgstr "AppImage уншихгүй байгаа."
+
+#, rust-format
+msgid "Open {name}?"
+msgstr "{name}-г нээх үү?"
+
+msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr "Энэ AppImage-г одоогийн байрлалаас нь ажиллуулж эсвэл UFlinux Store-д шалгана уу."
+
+msgid "Run"
+msgstr "Ажиллуулах"
+
+msgid "Install"
+msgstr "Суулгах"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage алдаатай хаагдсан."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage эхлүүлэхгүй байна."
