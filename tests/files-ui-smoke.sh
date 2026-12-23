@@ -15,8 +15,8 @@
 #   cargo build -p uflinux-files
 #   tests/files-ui-smoke.sh target/debug/uflinux-files
 #
-# It brings up its own headless `pila` and its own session bus, so it leaves nothing
-# attached to a running desktop and works in a container. It needs `pila`, `grim`,
+# It brings up its own headless `uflinux-compositor` and its own session bus, so it leaves nothing
+# attached to a running desktop and works in a container. It needs `uflinux-compositor`, `grim`,
 # `gdbus`, `dbus-run-session` and `wtype`, and Python 3 with the AT-SPI
 # typelib for reading the tree. Any of those missing makes it exit 0 with a SKIP line
 # rather than fail: a build host with no compositor is not a broken program.
@@ -39,7 +39,7 @@ skip() {
 
 # Everything the compositor and the tree reader need, checked up front so the script
 # can decline cleanly instead of failing halfway through with a message about a socket.
-for tool in pila grim gdbus dbus-run-session python3 wtype; do
+for tool in uflinux-compositor grim gdbus dbus-run-session python3 wtype; do
     command -v "$tool" >/dev/null || { skip "need $tool"; }
 done
 python3 -c 'import gi; gi.require_version("Atspi", "2.0")' 2>/dev/null || {
@@ -61,7 +61,7 @@ fi
 
 ROOT=$(mktemp -d)
 trap 'rm -rf "$ROOT"' EXIT INT TERM
-# The runtime directory is where `pila` puts the Wayland socket and where the app looks
+# The runtime directory is where `uflinux-compositor` puts the Wayland socket and where the app looks
 # for it. Overriding the one the bus provided is deliberate: both halves read the same
 # variable, so they agree without anything being passed along.
 XDG_RUNTIME_DIR=$ROOT/xdg
@@ -130,8 +130,8 @@ mkdir -p "$PACK"
 cp "$HERE/archive-fixtures/nested.tar" "$PACK/bundle.tar"
 
 # shellcheck disable=SC1091
-. /usr/libexec/pila-headless.sh
-pila_headless_start "" "$ROOT/pila.log"
+. /usr/libexec/uflinux-headless.sh
+uflinux_headless_start "" "$ROOT/uflinux-compositor.log"
 LAB=${compositor:?}
 
 APP_LOG=$ROOT/app.log

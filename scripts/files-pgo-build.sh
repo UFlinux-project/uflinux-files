@@ -22,7 +22,7 @@ if [ "$(id -u)" -eq 0 ]; then
     echo "PGO+BOLT training must run as an ordinary user" >&2
     exit 2
 fi
-for tool in cargo cargo-pgo cargo-auditable llvm-bolt merge-fdata pila dbus-run-session gdbus timeout python3; do
+for tool in cargo cargo-pgo cargo-auditable llvm-bolt merge-fdata uflinux-compositor dbus-run-session gdbus timeout python3; do
     command -v "$tool" >/dev/null || { echo "PGO+BOLT requires $tool" >&2; exit 2; }
 done
 

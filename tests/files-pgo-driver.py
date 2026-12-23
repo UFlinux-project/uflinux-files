@@ -72,7 +72,7 @@ class DriverTests(unittest.TestCase):
             tools = root / 'tools'
             tools.mkdir()
             for name in ['id', 'rustc', 'cargo', 'cargo-pgo', 'cargo-auditable', 'llvm-bolt',
-                         'merge-fdata', 'pila', 'dbus-run-session', 'gdbus', 'timeout', 'python3']:
+                         'merge-fdata', 'uflinux-compositor', 'dbus-run-session', 'gdbus', 'timeout', 'python3']:
                 path = tools / name
                 path.write_text(MOCK.replace('#!/usr/bin/env python3', '#!' + sys.executable, 1))
                 path.chmod(0o755)

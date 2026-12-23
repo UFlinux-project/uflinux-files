@@ -718,7 +718,7 @@ fn launch(path: &Path, kind: ufm_desktop_ipc::Kind) -> Result<(), String> {
         else {
             return Err(format!("{} is not a usable application", path.display()));
         };
-        return app
+        return ufm_links::preferred(app)
             .launch(&[], gio::AppLaunchContext::NONE)
             .map_err(|e| format!("cannot start {}: {}", path.display(), e.message()));
     }
@@ -747,8 +747,7 @@ fn reveal(path: &Path, _kind: ufm_desktop_ipc::Kind) -> Result<(), String> {
 /// Ask the desktop for whatever handles this path.
 fn open(path: &Path) -> Result<(), String> {
     let uri = gio::File::for_path(path).uri().to_string();
-    gio::AppInfo::launch_default_for_uri(&uri, gio::AppLaunchContext::NONE)
-        .map_err(|e| format!("cannot open {uri}: {}", e.message()))
+    ufm_links::launch_default(&uri).map_err(|e| format!("cannot open {uri}: {}", e.message()))
 }
 
 /// The served object, plus the name it holds and the object it registered.

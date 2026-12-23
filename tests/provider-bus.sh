@@ -37,7 +37,7 @@ command -v gdbus >/dev/null || { echo "need gdbus" >&2; exit 2; }
 # A bus of our own rather than the developer's, so a failure cannot leave anything
 # attached to a running session and so the check works in a chroot.
 if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
-    exec dbus-run-session "$0" "$BIN"
+    exec dbus-run-session sh "$0" "$BIN"
 fi
 
 ROOT=$(mktemp -d)

@@ -82,7 +82,7 @@ pub(super) fn open(ctx: &Ctx, path: &Path, reveal: bool) {
         };
         if let Some(app_id) = app_id {
             if let Some(app) = ufm_links::installed(&app_id) {
-                if let Err(e) = app
+                if let Err(e) = ufm_links::preferred(app)
                     .launch_uris_future(&[], gio::AppLaunchContext::NONE)
                     .await
                 {

@@ -97,8 +97,7 @@ impl Target {
             .map(|_| ())
             .map_err(|e| e.message().to_string());
         }
-        gio::AppInfo::launch_default_for_uri(&uri, gio::AppLaunchContext::NONE)
-            .map_err(|e| e.message().to_string())
+        launch_default(&uri).map_err(|e| e.message().to_string())
     }
 }
 
@@ -316,4 +315,50 @@ mod tests {
             assert_eq!(Target::parse(url).unwrap().uri(), url);
         }
     }
+}
+
+/// Resolve a launch only for an installed desktop entry. The optional helper
+/// supplies a transient GKeyFile, leaving GIO responsible for arguments.
+pub fn gpu_override(app: &gio::AppInfo) -> Option<gio::DesktopAppInfo> {
+    if !glib::user_config_dir()
+        .join("uflinux/graphics.json")
+        .is_file()
+    {
+        return None;
+    }
+    let desktop = app.downcast_ref::<gio::DesktopAppInfo>()?;
+    let output = std::process::Command::new("/usr/libexec/uflinux-gpu")
+        .arg("entry")
+        .arg(app.id()?.as_str())
+        .arg(desktop.filename()?)
+        .output()
+        .ok()?;
+    if !output.status.success() || output.stdout.is_empty() {
+        return None;
+    }
+    let entry = glib::KeyFile::new();
+    entry
+        .load_from_data(
+            std::str::from_utf8(&output.stdout).ok()?,
+            glib::KeyFileFlags::KEEP_TRANSLATIONS,
+        )
+        .ok()?;
+    gio::DesktopAppInfo::from_keyfile(&entry)
+}
+
+#[must_use]
+pub fn preferred(app: gio::DesktopAppInfo) -> gio::DesktopAppInfo {
+    gpu_override(app.upcast_ref()).unwrap_or(app)
+}
+
+pub fn launch_default(uri: &str) -> Result<(), glib::Error> {
+    if glib::user_config_dir()
+        .join("uflinux/graphics.json")
+        .is_file()
+        && let Ok(app) = gio::File::for_uri(uri).query_default_handler(gio::Cancellable::NONE)
+        && let Some(chosen) = gpu_override(&app)
+    {
+        return chosen.launch_uris(&[uri], gio::AppLaunchContext::NONE);
+    }
+    gio::AppInfo::launch_default_for_uri(uri, gio::AppLaunchContext::NONE)
 }

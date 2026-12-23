@@ -42,7 +42,7 @@ fn launch_store(ctx: &Ctx, paths: &[PathBuf]) {
         .ok_or_else(|| crate::tr("UFlinux Store is unavailable"))
         .and_then(|store| {
             let files: Vec<_> = paths.iter().map(gio::File::for_path).collect();
-            store
+            ufm_links::preferred(store)
                 .launch(
                     &files,
                     Some(&WidgetExt::display(&window).app_launch_context()),

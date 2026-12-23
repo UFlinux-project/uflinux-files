@@ -24,8 +24,8 @@ processes: PSS measured against a process that answered a previous scenario is n
 same measurement, and the difference is exactly the leak the cycle counts exist to find.
 
 Run it inside a Wayland session, or let it bring up its own — with no
-`WAYLAND_DISPLAY` it starts a private bus and a headless `pila`, the arrangement
-`files-ui-smoke.sh` uses. Without `pila` it still runs the scenarios that need no
+`WAYLAND_DISPLAY` it starts a private bus and a headless `uflinux-compositor`, the arrangement
+`files-ui-smoke.sh` uses. Without `uflinux-compositor` it still runs the scenarios that need no
 display and marks the rest skipped, which the gate reads as "not evaluated" rather
 than "passed".
 
@@ -583,12 +583,12 @@ def environment(compositor, renderer, note):
 
 def compositor_version():
     try:
-        done = subprocess.run(["pila", "--version"], capture_output=True, text=True,  # noqa: S603
+        done = subprocess.run(["uflinux-compositor", "--version"], capture_output=True, text=True,  # noqa: S603
                               timeout=10, check=False)
     except (OSError, subprocess.TimeoutExpired):
-        return "pila"
+        return "uflinux-compositor"
     lines = (done.stdout + done.stderr).strip().splitlines()
-    return lines[0] if lines else "pila"
+    return lines[0] if lines else "uflinux-compositor"
 
 
 def own_bus():
@@ -607,27 +607,27 @@ def own_bus():
 
 
 def own_compositor(root):
-    """A headless `pila` on a private display, or None if it will not come up.
+    """A headless `uflinux-compositor` on a private display, or None if it will not come up.
 
     Its output goes to a file rather than to the bit bucket: a compositor that refuses to
     start takes the four window scenarios with it, and a report that says only "no
     compositor" leaves the reader to guess whether that means an absent package or a
     broken one.
     """
-    if not shutil.which("pila"):
+    if not shutil.which("uflinux-compositor"):
         return None
     env = dict(os.environ)
     env["XDG_RUNTIME_DIR"] = str(root / "xdg")
     env["PILA_HEADLESS_DEVICE"] = "software"
-    config = root / "pila.toml"
+    config = root / "uflinux-compositor.toml"
     config.write_text('autostart=[]\ntool-configs=false\n[xwayland]\nenabled=false\n')
     # The runtime directory has to exist and be 0700 before the compositor starts: it
     # creates the socket there and refuses to create the directory itself, which reads as
     # a compositor that starts and then does not answer.
     (root / "xdg").mkdir(exist_ok=True)
     (root / "xdg").chmod(0o700)
-    with open(root / "pila.log", "wb") as log_file:
-        lab = subprocess.Popen(["pila", "--backend", "headless", "--config", str(config)], env=env,  # noqa: S603
+    with open(root / "uflinux-compositor.log", "wb") as log_file:
+        lab = subprocess.Popen(["uflinux-compositor", "--backend", "headless", "--config", str(config)], env=env,  # noqa: S603
                                stdout=log_file, stderr=subprocess.STDOUT,
                                start_new_session=True)
         if not wait_for(lambda: any((root / "xdg").glob("wayland-*.control")), 20):
@@ -667,13 +667,13 @@ def main():
     lab = None if had_display else own_compositor(root)
     if lab:
         compositor = compositor_version()
-        note = "headless pila, software EGL, no GPU"
+        note = "headless uflinux-compositor, software EGL, no GPU"
     elif had_display:
         compositor = "the running session"
         note = "measured against a running desktop"
     else:
         compositor = "none"
-        note = ("no compositor: no WAYLAND_DISPLAY and pila would not start — the four "
+        note = ("no compositor: no WAYLAND_DISPLAY and uflinux-compositor would not start — the four "
                 "window scenarios need one")
     if args.quick:
         note += "; QUICK MODE — fixtures shrunk, not a budget measurement"

@@ -2651,7 +2651,7 @@ fn activate_entry(ctx: &Ctx, entry: &Entry) {
         || entry.location.to_string().into(),
         |path| gio::File::for_path(path).uri(),
     );
-    if let Err(error) = gio::AppInfo::launch_default_for_uri(&uri, None::<&gio::AppLaunchContext>) {
+    if let Err(error) = ufm_links::launch_default(&uri) {
         show_banner(
             ctx,
             &crate::tr("Cannot open {name}: {error}")

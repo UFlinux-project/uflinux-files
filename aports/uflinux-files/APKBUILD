@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-files
 pkgver=0.1.0
-pkgrel=21
+pkgrel=22
 pkgdesc="UFLinux file manager: GTK4 browsing, archives, mounts and search"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux-files}"
 arch="x86_64 aarch64 ppc64le s390x riscv64"
@@ -28,7 +28,7 @@ makedepends="gettext gettext-dev make cargo cargo-auditable gtk4.0-dev gtk4-laye
 # Training executes the target binary, so these builds run on native workers.
 case "$CARCH" in
 	x86_64|aarch64)
-		makedepends="$makedepends llvm23 llvm23-bolt pila font-dejavu coreutils python3"
+		makedepends="$makedepends llvm23 llvm23-bolt uflinux-compositor font-dejavu coreutils python3"
 		_pgo=true
 		;;
 	*) _pgo=false ;;
@@ -64,7 +64,7 @@ prepare() {
 			--root "$srcdir/pgo-tools"
 	fi
 	# Source bundles normalize timestamps. Never reuse stale workspace binaries.
-	set -- -p ufm-core -p ufm-vfs -p ufm-archive -p ufm-mount -p ufm-index \
+	set -- -p ufm-links -p ufm-core -p ufm-vfs -p ufm-archive -p ufm-mount -p ufm-index \
 		-p ufm-search -p ufm-desktop-ipc -p ufm-thumb -p uflinux-files-mount \
 		-p uflinux-files -p uflinux-files-provider -p uflinux-searchd
 	cargo clean "$@"
@@ -150,5 +150,5 @@ mount_helper() {
 # Filled in by scripts/files-source.py --update; empty here so the recipe still
 # parses as shell before a bundle has been generated.
 sha512sums="
-a8b2f58fe8165bed2a1b4f85cda059a143c37a3451c2ca0b803a0b7034759411385e115f848c6f9a5071eedc148304a355b4a3c3c8a4539abda152520007ce81  uflinux-files-0.1.0.tar
+5c47ce7883d6255b95f2acbf092a812927aae35de0c810839b19c71413d442290e94de9c4847aa9a62dfa9dee7053b9972b758fd91aaf080ec7e8c467aa9c546  uflinux-files-0.1.0.tar
 "

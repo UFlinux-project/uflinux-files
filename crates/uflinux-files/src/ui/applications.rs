@@ -295,12 +295,14 @@ impl Page {
             gio::DesktopAppInfo::new("org.uflinux.Software.desktop")
                 .ok_or_else(|| crate::tr("UFlinux Store is unavailable"))
                 .and_then(|store| {
-                    store
+                    ufm_links::preferred(store)
                         .launch_uris(&[&uri], Some(&context))
                         .map_err(|e| e.to_string())
                 })
         } else {
-            app.launch(&[], Some(&context)).map_err(|e| e.to_string())
+            ufm_links::preferred(app)
+                .launch(&[], Some(&context))
+                .map_err(|e| e.to_string())
         };
         if let Err(message) = result {
             self.error(&message);

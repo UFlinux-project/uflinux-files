@@ -468,6 +468,8 @@ fn app_row(
         }
         dialog.set_sensitive(false);
         let context = row.display().app_launch_context();
+        let app =
+            ufm_links::gpu_override(&app).map_or_else(|| app.clone(), gio::prelude::Cast::upcast);
         match app.launch_uris(&[&uri], Some(&context)) {
             Ok(()) => {
                 dialog.close();

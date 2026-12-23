@@ -43,8 +43,8 @@ cp "$(dirname -- "$0")/archive-fixtures/nested.tar" "$scratch/tree/bundle.tar"
 printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=' \
     | base64 -d >"$scratch/tree/large/000-picture.png"
 # shellcheck disable=SC1091
-. /usr/libexec/pila-headless.sh
-pila_headless_start "" "$scratch/compositor.log"
+. /usr/libexec/uflinux-headless.sh
+uflinux_headless_start "" "$scratch/compositor.log"
 window=/org/uflinux/Files/window/1
 call() {
     method=$1
