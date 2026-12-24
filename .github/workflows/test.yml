@@ -15,10 +15,13 @@ jobs:
     container: alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
     steps:
       # build-base: ufm-core and ufm-archive compile C. git: cargo falls back to
-      # it for any registry operation that is not the sparse index. No -dev
+      # it for any registry operation that is not the sparse index. xz: the
+      # archive tests open a .tar.xz fixture through the external decoder the
+      # crate itself shells out to, the same one a desktop has because something
+      # else in the base system already needed it. No -dev
       # packages: no crate in this job's graph links a system library, which is
       # why the GLib crates are not in default-members at all.
-      - run: apk add --no-cache build-base rust cargo rustfmt git diffutils
+      - run: apk add --no-cache build-base rust cargo rustfmt git diffutils xz
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Formatting
         # The contributing docs require `cargo fmt --all` before committing; this
