@@ -3532,7 +3532,7 @@ fn unmount_card(ctx: &Ctx, id: &str) {
         if let Some(handle) = ctx.handle.borrow().clone() {
             handle.send(Event::Unmounted {
                 report: Report {
-                    message: "cannot start an unmount".to_string(),
+                    message: crate::tr("cannot start an unmount"),
                     id: None,
                     ok: false,
                 },
