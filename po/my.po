@@ -256,7 +256,7 @@ msgstr "အရင်က ရှိပြီးသား:"
 
 #, rust-format
 msgid "Apply to the {count} remaining collisions"
-msgstr "នៅសល់ការត្រួតគ្នា {count} ခုပေါ်တွင် အသုံးပြုမည်"
+msgstr "{count} ကျန်ရှိသော ထပ်နေမှုများပေါ်တွင် အသုံးပြုမည်"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
@@ -991,7 +991,7 @@ msgstr "ကိုက်ညီမှု မတွေ့ပါ"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} ပစ္စည်းများ"
+msgstr[0] "{count} ခု ကိုက်ညီမှု"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1109,7 +1109,7 @@ msgstr "ခန့်မှန်း {count} စက္ကန့်"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} ပစ္စည်းများ"
+msgstr[0] "ခန့်မှန်း {count} မိနစ်"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1616,3 +1616,6 @@ msgstr "AppImage အမှားဖြင့် ထွက်သွားသည�
 
 msgid "Could not start the AppImage."
 msgstr "AppImage ကို စတင်၍မရ။"
+
+msgid "cannot start an unmount"
+msgstr "ဖြုတ်ထုတ်ခြင်းကို မစတင်နိုင်"

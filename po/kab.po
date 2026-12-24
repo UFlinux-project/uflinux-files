@@ -1004,8 +1004,8 @@ msgstr "M'hemmx qbil"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} ḥaṭṭa"
-msgstr[1] "{count} ḥaṭṭa"
+msgstr[0] "{count} n yigmaǧen"
+msgstr[1] "{count} n yigmaǧen"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1124,8 +1124,8 @@ msgstr "qrib {count} n tsinin"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} ḥaṭṭa"
-msgstr[1] "{count} ḥaṭṭa"
+msgstr[0] "qrib {count} n minut"
+msgstr[1] "qrib {count} n minut"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1647,3 +1647,6 @@ msgstr "AppImage yefka-d tuccḍa."
 
 msgid "Could not start the AppImage."
 msgstr "Ur izmir ara ad yekker AppImage."
+
+msgid "cannot start an unmount"
+msgstr "ur izmir ara ad yekkes aserkeb"

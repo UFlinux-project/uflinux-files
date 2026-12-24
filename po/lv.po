@@ -642,9 +642,9 @@ msgstr "Ir nepieciešams nosaukums."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "{count} priekšmeti"
-msgstr[1] "{count} priekšmeti"
-msgstr[2] "{count} priekšmeti"
+msgstr[0] "{count} elements"
+msgstr[1] "{count} elementi"
+msgstr[2] "{count} elementu"
 
 msgid "Applications"
 msgstr "Lietotnes"
@@ -1009,9 +1009,9 @@ msgstr "Nav atbilstību"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} priekšmeti"
-msgstr[1] "{count} priekšmeti"
-msgstr[2] "{count} priekšmeti"
+msgstr[0] "{count} atbilstība"
+msgstr[1] "{count} atbilstības"
+msgstr[2] "{count} atbilstību"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1132,9 +1132,9 @@ msgstr "aptuveni {count} sekundes"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} priekšmeti"
-msgstr[1] "{count} priekšmeti"
-msgstr[2] "{count} priekšmeti"
+msgstr[0] "aptuveni {count} minūte"
+msgstr[1] "aptuveni {count} minūtes"
+msgstr[2] "aptuveni {count} minūšu"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1392,9 +1392,9 @@ msgstr "Šīs grāmatzīmes sānu panelī vairs nav"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "Pastāvīgi dzēst {count} vienumus?"
+msgstr[0] "Pastāvīgi dzēst {count} vienumu?"
 msgstr[1] "Pastāvīgi dzēst {count} vienumus?"
-msgstr[2] "Pastāvīgi dzēst {count} vienumus?"
+msgstr[2] "Pastāvīgi dzēst {count} vienumu?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Šos elementus nevar atgūt no Atkritumu tvertnes."
@@ -1661,3 +1661,6 @@ msgstr "AppImage tika pabeigts ar kļūdu."
 
 msgid "Could not start the AppImage."
 msgstr "Nevarēja palaist AppImage."
+
+msgid "cannot start an unmount"
+msgstr "nevar sākt atmontēšanu"

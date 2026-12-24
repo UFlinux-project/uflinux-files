@@ -988,7 +988,7 @@ msgstr "ไม่พบผลลัพธ์ที่ตรงกัน"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} รายการ"
+msgstr[0] "{count} รายการที่ตรงกัน"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1106,7 +1106,7 @@ msgstr "ประมาณ {count} วินาที"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} รายการ"
+msgstr[0] "ประมาณ {count} นาที"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1613,3 +1613,6 @@ msgstr "AppImage จบลงพร้อมข้อผิดพลาด"
 
 msgid "Could not start the AppImage."
 msgstr "เริ่ม AppImage ไม่ได้"
+
+msgid "cannot start an unmount"
+msgstr "เริ่มเลิกเมานท์ไม่ได้"

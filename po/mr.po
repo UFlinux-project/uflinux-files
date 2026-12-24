@@ -985,8 +985,8 @@ msgstr "कोणतेही जुळणारे नाही"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} आयटम"
-msgstr[1] "{count} आयटम्स"
+msgstr[0] "{count} जुळणी"
+msgstr[1] "{count} जुळण्या"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1100,8 +1100,8 @@ msgstr "अंदाजे {count} सेकंद"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} आयटम"
-msgstr[1] "{count} आयटम्स"
+msgstr[0] "अंदाजे {count} मिनिटे"
+msgstr[1] "अंदाजे {count} मिनिटे"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1612,3 +1612,6 @@ msgstr "AppImage त्रुटीसह बंद झाले."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage सुरू करता आले नाही."
+
+msgid "cannot start an unmount"
+msgstr "अनमाउंट सुरू करता आले नाही"

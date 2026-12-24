@@ -3,6 +3,7 @@
   <its:translateRule selector="/*" translate="no"/>
   <its:translateRule selector="/policyconfig/action/description | /policyconfig/action/message |
       /component/name | /component/summary | /component/description/p |
-      /component/description/ul/li | /component/keywords/keyword" translate="yes"/>
+      /component/description/ul/li | /component/keywords/keyword |
+      /component/releases/release/description/p" translate="yes"/>
   <its:translateRule selector="//*[@xml:lang]" translate="no"/>
 </its:rules>

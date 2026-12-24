@@ -988,8 +988,8 @@ msgstr "Тохирох зүйл байхгүй"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} зүйл"
-msgstr[1] "{count} зүйлс"
+msgstr[0] "{count} тохирох зүйл"
+msgstr[1] "{count} тохирох зүйл"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1106,8 +1106,8 @@ msgstr "ойролцоогоор {count} секунд"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} зүйл"
-msgstr[1] "{count} зүйлс"
+msgstr[0] "ойролцоогоор {count} минут"
+msgstr[1] "ойролцоогоор {count} минут"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1618,3 +1618,6 @@ msgstr "AppImage алдаатай хаагдсан."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage эхлүүлэхгүй байна."
+
+msgid "cannot start an unmount"
+msgstr "унмаунтлахыг эхлүүлж чадсангүй"

@@ -1010,7 +1010,7 @@ msgstr "Cap de correspondéncia"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} elements"
+msgstr[0] "{count} resultats"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1130,7 +1130,7 @@ msgstr "environ {count} segondas"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} elements"
+msgstr[0] "environ {count} minutas"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1648,3 +1648,6 @@ msgstr "L’AppImage s’es acabat amb una error."
 
 msgid "Could not start the AppImage."
 msgstr "Impossible de lançar l’AppImage."
+
+msgid "cannot start an unmount"
+msgstr "impossible d'aviar lo desmontatge"

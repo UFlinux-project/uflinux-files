@@ -1017,9 +1017,9 @@ msgstr "Nenhuma correspondência"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(contagens 0, 1) {count} itens"
-msgstr[1] "(contagens 1000000, 2000000) {count} itens"
-msgstr[2] "(contagens 2, 3, 4, 5, 6, 7, 8, 9) {count} itens"
+msgstr[0] "{count} resultado"
+msgstr[1] "{count} resultados"
+msgstr[2] "{count} resultados"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1139,9 +1139,9 @@ msgstr "cerca de {count} segundos"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(contagens 0, 1) {count} itens"
-msgstr[1] "(contagens 1000000, 2000000) {count} itens"
-msgstr[2] "(contagens 2, 3, 4, 5, 6, 7, 8, 9) {count} itens"
+msgstr[0] "cerca de {count} minuto"
+msgstr[1] "cerca de {count} minutos"
+msgstr[2] "cerca de {count} minutos"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1667,3 +1667,6 @@ msgstr "O AppImage terminou com um erro."
 
 msgid "Could not start the AppImage."
 msgstr "Não foi possível iniciar o AppImage."
+
+msgid "cannot start an unmount"
+msgstr "não foi possível iniciar o desmontamento"

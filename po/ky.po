@@ -1000,8 +1000,8 @@ msgstr "Дал келүүлөр жок"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} элемент"
-msgstr[1] "{count} элементтер"
+msgstr[0] "{count} дал келүү"
+msgstr[1] "{count} дал келүү"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1113,8 +1113,8 @@ msgstr "болжол менен {count} секунд"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} элемент"
-msgstr[1] "{count} элементтер"
+msgstr[0] "болжол менен {count} мүнөт"
+msgstr[1] "болжол менен {count} мүнөт"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1630,3 +1630,6 @@ msgstr "AppImage ката менен аяктады."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage баштала элек."
+
+msgid "cannot start an unmount"
+msgstr "ажыратууну баштоо мүмкүн эмес"

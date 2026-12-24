@@ -1014,8 +1014,8 @@ msgstr "Сәйкестіктер жоқ"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} элемент"
-msgstr[1] "{count} элементтер"
+msgstr[0] "{count} сәйкестік"
+msgstr[1] "{count} сәйкестік"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1136,8 +1136,8 @@ msgstr "шамамен {count} секунд"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} элемент"
-msgstr[1] "{count} элементтер"
+msgstr[0] "шамамен {count} минут"
+msgstr[1] "шамамен {count} минут"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1662,3 +1662,6 @@ msgstr "AppImage қатемен аяқталды."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage іске қосылмады."
+
+msgid "cannot start an unmount"
+msgstr "тіркеуден шығаруды бастау мүмкін емес"

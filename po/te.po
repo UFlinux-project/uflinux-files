@@ -985,8 +985,8 @@ msgstr "సరిపోలికలు లేవు"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} వస్తువు"
-msgstr[1] "{count} వస్తువులు"
+msgstr[0] "{count} సరిపోలిక"
+msgstr[1] "{count} సరిపోలికలు"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1100,8 +1100,8 @@ msgstr "సుమారు {count} సెకన్లు"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} వస్తువు"
-msgstr[1] "{count} వస్తువులు"
+msgstr[0] "సుమారు {count} నిమిషం"
+msgstr[1] "సుమారు {count} నిమిషాలు"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1612,3 +1612,6 @@ msgstr "AppImage లోపంతో ముగిసింది."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage ప్రారంభించలేకపోయాము."
+
+msgid "cannot start an unmount"
+msgstr "అన్‌మౌంట్ ప్రారంభించలేము"

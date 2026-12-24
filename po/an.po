@@ -998,8 +998,8 @@ msgstr "Ningún resultado"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} elemento"
-msgstr[1] "{count} elementos"
+msgstr[0] "{count} resultanza"
+msgstr[1] "{count} resultanzas"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1117,8 +1117,8 @@ msgstr "alto u baixo {count} segundos"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} elemento"
-msgstr[1] "{count} elementos"
+msgstr[0] "alto u baixo {count} minuto"
+msgstr[1] "alto u baixo {count} minutos"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1637,3 +1637,6 @@ msgstr "L'AppImage remató con un error."
 
 msgid "Could not start the AppImage."
 msgstr "No podió aniciar l'AppImage."
+
+msgid "cannot start an unmount"
+msgstr "no se puede prencipiar a desmontar"

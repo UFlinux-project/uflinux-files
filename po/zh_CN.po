@@ -989,7 +989,7 @@ msgstr "无匹配项"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} 个项目"
+msgstr[0] "{count} 个匹配项"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1107,7 +1107,7 @@ msgstr "约 {count} 秒"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} 个项目"
+msgstr[0] "约 {count} 分钟"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1620,3 +1620,6 @@ msgstr "AppImage 因错误而退出。"
 
 msgid "Could not start the AppImage."
 msgstr "无法启动 AppImage。"
+
+msgid "cannot start an unmount"
+msgstr "无法开始卸载"

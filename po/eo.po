@@ -1009,8 +1009,8 @@ msgstr "Neniu kongruo"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} ero"
-msgstr[1] "{count} eroj"
+msgstr[0] "{count} kongruo"
+msgstr[1] "{count} kongruoj"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1129,8 +1129,8 @@ msgstr "ĉirkaŭ {count} sekundoj"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} ero"
-msgstr[1] "{count} eroj"
+msgstr[0] "ĉirkaŭ {count} minuto"
+msgstr[1] "ĉirkaŭ {count} minutoj"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1651,3 +1651,6 @@ msgstr "La AppImage eliris kun eraro."
 
 msgid "Could not start the AppImage."
 msgstr "Ne eblis startigi la AppImage."
+
+msgid "cannot start an unmount"
+msgstr "ne eblas komenci demeton"

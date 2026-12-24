@@ -640,9 +640,9 @@ msgstr "Je potrebné meno."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "(počet 1) {count} položka"
-msgstr[1] "(počet 2, 3, 4) {count} položky"
-msgstr[2] "(počet 0, 5, 6, 7, 8, 9, 10, 11) {count} položky"
+msgstr[0] "{count} položka"
+msgstr[1] "{count} položky"
+msgstr[2] "{count} položiek"
 
 msgid "Applications"
 msgstr "Aplikácie"
@@ -1007,9 +1007,9 @@ msgstr "Žiadne zhody"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(počet 1) {count} položka"
-msgstr[1] "(počet 2, 3, 4) {count} položky"
-msgstr[2] "(počet 0, 5, 6, 7, 8, 9, 10, 11) {count} položky"
+msgstr[0] "{count} zhoda"
+msgstr[1] "{count} zhody"
+msgstr[2] "{count} zhôd"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1129,9 +1129,9 @@ msgstr "približne {count} sekúnd"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(počet 1) {count} položka"
-msgstr[1] "(počet 2, 3, 4) {count} položky"
-msgstr[2] "(počet 0, 5, 6, 7, 8, 9, 10, 11) {count} položky"
+msgstr[0] "približne {count} minúta"
+msgstr[1] "približne {count} minúty"
+msgstr[2] "približne {count} minút"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1388,9 +1388,9 @@ msgstr "Táto záložka už nie je v postrannom paneli"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "(počet 1) Trvalo odstrániť {count} položku?"
-msgstr[1] "(počet 2, 3, 4) Trvalo odstrániť {count} položky?"
-msgstr[2] "(počet 0, 5, 6, 7, 8, 9, 10, 11) Trvalo odstrániť {count} položky?"
+msgstr[0] "Trvalo odstrániť {count} položku?"
+msgstr[1] "Trvalo odstrániť {count} položky?"
+msgstr[2] "Trvalo odstrániť {count} položiek?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Tieto položky sa nemôžu vytiahnuť z Koše."
@@ -1657,3 +1657,6 @@ msgstr "AppImage skončil chybou."
 
 msgid "Could not start the AppImage."
 msgstr "Nie je možné spustiť AppImage."
+
+msgid "cannot start an unmount"
+msgstr "Nedá sa začať odpájanie"

@@ -644,8 +644,8 @@ msgstr "نامی لازم است."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "(تعداد: 0، 1) {count} مورد"
-msgstr[1] "(تعداد: 2، 3، 4، 5، 6، 7، 8، 9) {count} مورد"
+msgstr[0] "{count} مورد"
+msgstr[1] "{count} مورد"
 
 msgid "Applications"
 msgstr "برنامه‌ها"
@@ -1007,8 +1007,8 @@ msgstr "موردی یافت نشد"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(تعداد: 0، 1) {count} مورد"
-msgstr[1] "(تعداد: 2، 3، 4، 5، 6، 7، 8، 9) {count} مورد"
+msgstr[0] "{count} تطابق"
+msgstr[1] "{count} تطابق"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1130,8 +1130,8 @@ msgstr "حدود {count} ثانیه"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(تعداد: 0، 1) {count} مورد"
-msgstr[1] "(تعداد: 2، 3، 4، 5، 6، 7، 8، 9) {count} مورد"
+msgstr[0] "حدود {count} دقیقه"
+msgstr[1] "حدود {count} دقیقه"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1381,8 +1381,8 @@ msgstr "آن نشانک دیگر در نوار جانبی نیست"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "(تعداد ۰، ۱) حذف دائمی {count} آیتم‌ها؟"
-msgstr[1] "(تعداد ۲، ۳، ۴، ۵، ۶، ۷، ۸، ۹) حذف دائمی {count} آیتم‌ها؟"
+msgstr[0] "حذف دائمی {count} آیتم؟"
+msgstr[1] "حذف دائمی {count} آیتم؟"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "این آیتم‌ها نمی‌توانند از سبد پاک‌سازی بازیابی شوند."
@@ -1648,3 +1648,6 @@ msgstr "AppImage با خطا خارج شد."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage شروع نشد."
+
+msgid "cannot start an unmount"
+msgstr "شروع پیاده کردن ممکن نیست"

@@ -986,8 +986,8 @@ msgstr "କୌଣସି ମେଳ ନାହିଁ"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} ଆଇଟମ୍"
-msgstr[1] "{count} ଆଇଟମ୍‌ଗୁଡ଼ିକ"
+msgstr[0] "{count} ମେଳ"
+msgstr[1] "{count} ମେଳ"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1102,8 +1102,8 @@ msgstr "ପ୍ରାୟ {count} ସେକେଣ୍ଡ"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} ଆଇଟମ୍"
-msgstr[1] "{count} ଆଇଟମ୍‌ଗୁଡ଼ିକ"
+msgstr[0] "ପ୍ରାୟ {count} ମିନିଟ"
+msgstr[1] "ପ୍ରାୟ {count} ମିନିଟ"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1614,3 +1614,6 @@ msgstr "AppImage ତ୍ରୁଟି ସହିତ ବନ୍ଦ ହେଲା।"
 
 msgid "Could not start the AppImage."
 msgstr "AppImage ଆରମ୍ଭ କରାଯାଇପାରିଲା ନାହିଁ।"
+
+msgid "cannot start an unmount"
+msgstr "ଆନମାଉଣ୍ଟ ଆରମ୍ଭ କରାଯାଇପାରିନଥିଲା"

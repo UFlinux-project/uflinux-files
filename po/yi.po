@@ -386,7 +386,7 @@ msgid "Show in Files"
 msgstr "ווייזן אין טעקעס"
 
 msgid "Move to Trash"
-msgstr "בויגן צום קאַп"
+msgstr "בויגן צום קאַפּ"
 
 msgid "Unmount"
 msgstr "אוממאָנטירן"
@@ -698,7 +698,7 @@ msgid "Search this folder"
 msgstr "זוכן אין דער דאָזיקער פֿאָלדער"
 
 msgid "Parent Folder (Alt+Up)"
-msgstr "עַלטער௾פֿאֹלדער (Alt+Up)"
+msgstr "עַלטער־פֿאֹלדער (Alt+Up)"
 
 msgid "Search (Ctrl+F)"
 msgstr "זוכן (Ctrl+F)"
@@ -980,8 +980,8 @@ msgstr "קיין פּאַסונגען"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} זאַך"
-msgstr[1] "{count} זאַכן"
+msgstr[0] "{count} טרעפֿער"
+msgstr[1] "{count} טרעפֿער"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1096,8 +1096,8 @@ msgstr "בערך {count} סעקונדעס"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} זאַך"
-msgstr[1] "{count} זאַכן"
+msgstr[0] "בערך {count} מינוט"
+msgstr[1] "בערך {count} מינעטן"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1605,3 +1605,6 @@ msgstr "דער AppImage איז אַרויס מיט אַ טעות."
 
 msgid "Could not start the AppImage."
 msgstr "האָט נישט געקענט אָנהייבן דעם AppImage."
+
+msgid "cannot start an unmount"
+msgstr "קען נישט אָנהייבן אוממאָנטירן"

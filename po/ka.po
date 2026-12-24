@@ -1009,8 +1009,8 @@ msgstr "მთხვევები არ მოიძებნა"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} ნიმუში"
-msgstr[1] "{count} ნიმუშები"
+msgstr[0] "{count} შესაბამისობა"
+msgstr[1] "{count} შესაბამისობა"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1131,8 +1131,8 @@ msgstr "დაახლოებით {count} წამი"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} ნიმუში"
-msgstr[1] "{count} ნიმუშები"
+msgstr[0] "დაახლოებით {count} წუთი"
+msgstr[1] "დაახლოებით {count} წუთი"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1654,3 +1654,6 @@ msgstr "AppImage დასრულდა შეცდომით."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage გაშვება ვერ მოხერხდა."
+
+msgid "cannot start an unmount"
+msgstr "მოხსნის დაწყება ვერ მოხერხდა"

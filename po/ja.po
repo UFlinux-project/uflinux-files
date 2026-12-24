@@ -1011,7 +1011,7 @@ msgstr "一致なし"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} 項目"
+msgstr[0] "{count} 件の一致"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1131,7 +1131,7 @@ msgstr "約 {count} 秒"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} 項目"
+msgstr[0] "約 {count} 分"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1650,3 +1650,6 @@ msgstr "AppImage はエラーで終了しました。"
 
 msgid "Could not start the AppImage."
 msgstr "AppImage を起動できませんでした。"
+
+msgid "cannot start an unmount"
+msgstr "アンマウントを開始できません"

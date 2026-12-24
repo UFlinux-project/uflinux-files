@@ -1004,8 +1004,8 @@ msgstr "Ҳеҷ мувофиқат нест"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} ашё"
-msgstr[1] "{count} ашё"
+msgstr[0] "{count} натиҷа"
+msgstr[1] "{count} натиҷа"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1123,8 +1123,8 @@ msgstr "тақрибан {count} сония"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} ашё"
-msgstr[1] "{count} ашё"
+msgstr[0] "тақрибан {count} дақиқа"
+msgstr[1] "тақрибан {count} дақиқа"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1640,3 +1640,6 @@ msgstr "AppImage бо хато қатъ шуд."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage-ро оғоз кардан ғайриимкон буд."
+
+msgid "cannot start an unmount"
+msgstr "ҷудо карданро оғоз кардан ғайриимкон аст"

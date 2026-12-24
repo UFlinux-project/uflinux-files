@@ -977,9 +977,9 @@ msgstr "Nic nenalezeno"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} položka"
-msgstr[1] "{count} položky"
-msgstr[2] "{count} položek"
+msgstr[0] "{count} shoda"
+msgstr[1] "{count} shody"
+msgstr[2] "{count} shod"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1092,9 +1092,9 @@ msgstr "přibližně {count} sekund"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} položka"
-msgstr[1] "{count} položky"
-msgstr[2] "{count} položek"
+msgstr[0] "přibližně {count} minuty"
+msgstr[1] "přibližně {count} minuty"
+msgstr[2] "přibližně {count} minut"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1604,3 +1604,6 @@ msgstr "AppImage skončil chybou."
 
 msgid "Could not start the AppImage."
 msgstr "Nelze spustit AppImage."
+
+msgid "cannot start an unmount"
+msgstr "nelze začít s odpojením"

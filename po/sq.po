@@ -988,8 +988,8 @@ msgstr "Nuk ka përputhje"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} element"
-msgstr[1] "{count} elemente"
+msgstr[0] "{count} përputhje"
+msgstr[1] "{count} përputhje"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1105,8 +1105,8 @@ msgstr "rreth {count} sekonda"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} element"
-msgstr[1] "{count} elemente"
+msgstr[0] "rreth {count} minutë"
+msgstr[1] "rreth {count} minutë"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1614,3 +1614,6 @@ msgstr "AppImage u mbyll me gabim."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage nuk u nis."
+
+msgid "cannot start an unmount"
+msgstr "çmontimi nuk mund të fillojë"

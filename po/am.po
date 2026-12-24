@@ -968,8 +968,8 @@ msgstr "ምንም የሚመሳሰሉ ነገሮች የሉም"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} ንጥሎች"
-msgstr[1] "{count} ንጥሎች"
+msgstr[0] "{count} ተመሳሳይ"
+msgstr[1] "{count} ተመሳሳዮች"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1082,8 +1082,8 @@ msgstr "በገደማ {count} ሰከንድ"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} ንጥሎች"
-msgstr[1] "{count} ንጥሎች"
+msgstr[0] "በገደማ {count} ደቂቃ"
+msgstr[1] "በገደማ {count} ደቂቃዎች"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1587,3 +1587,6 @@ msgstr "AppImage በስህተት ተዘግቷል።"
 
 msgid "Could not start the AppImage."
 msgstr "AppImage ማስጀመር አልተቻለም።"
+
+msgid "cannot start an unmount"
+msgstr "ማውረድ አልተጀመረም"

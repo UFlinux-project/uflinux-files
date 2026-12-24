@@ -1002,8 +1002,8 @@ msgstr "Нема совпаѓања"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} предмети"
-msgstr[1] "{count} предмети"
+msgstr[0] "{count} совпаѓање"
+msgstr[1] "{count} совпаѓања"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1121,8 +1121,8 @@ msgstr "околу {count} секунди"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} предмети"
-msgstr[1] "{count} предмети"
+msgstr[0] "околу {count} минута"
+msgstr[1] "околу {count} минути"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1641,3 +1641,6 @@ msgstr "AppImage заврши со грешка."
 
 msgid "Could not start the AppImage."
 msgstr "Не можеше да се стартува AppImage."
+
+msgid "cannot start an unmount"
+msgstr "демонтирањето не може да почне"

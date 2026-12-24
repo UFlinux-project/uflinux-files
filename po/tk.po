@@ -985,8 +985,8 @@ msgstr "Laýyk netije ýok"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} zat"
-msgstr[1] "{count} zatlar"
+msgstr[0] "{count} gabat gelen netije"
+msgstr[1] "{count} gabat gelen netije"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1102,8 +1102,8 @@ msgstr "takmynan {count} sekunt"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} zat"
-msgstr[1] "{count} zatlar"
+msgstr[0] "takmynan {count} minut"
+msgstr[1] "takmynan {count} minut"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1610,3 +1610,6 @@ msgstr "AppImage ýalňyşlyk bilen çykdy."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage başlap bolmady."
+
+msgid "cannot start an unmount"
+msgstr "aýyrmagy başryp bolmady"

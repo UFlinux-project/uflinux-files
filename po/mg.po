@@ -993,8 +993,8 @@ msgstr "Tsy misy mifanaraka"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} zavatra"
-msgstr[1] "{count} zavatra"
+msgstr[0] "{count} mifanaraka"
+msgstr[1] "{count} mifanaraka"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1113,8 +1113,8 @@ msgstr "manodidina ny {count} segondra"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} zavatra"
-msgstr[1] "{count} zavatra"
+msgstr[0] "manodidina ny {count} minitra"
+msgstr[1] "manodidina ny {count} minitra"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1635,3 +1635,6 @@ msgstr "Niakatra ny AppImage ary nisy hadisoana."
 
 msgid "Could not start the AppImage."
 msgstr "Tsy azo atomboka ny AppImage."
+
+msgid "cannot start an unmount"
+msgstr "tsy azo atao ny famoahana"

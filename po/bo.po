@@ -28,12 +28,9 @@ msgid ""
 "\n"
 "Usage:\n"
 "  uflinux-files [PATH|URL ...]          open a window, one tab per location\n"
-"  uflinux-files --sweep-mounts          clean up dead mounts and leftover "
-"files\n"
-"  uflinux-files --connect-at-login      mount the shares marked connect at "
-"login\n"
-"  uflinux-files --desktop-icons         draw the desktop, if no shell is "
-"drawing it\n"
+"  uflinux-files --sweep-mounts          clean up dead mounts and leftover files\n"
+"  uflinux-files --connect-at-login      mount the shares marked connect at login\n"
+"  uflinux-files --desktop-icons         draw the desktop, if no shell is drawing it\n"
 "  uflinux-files --version\n"
 "\n"
 "Options for --sweep-mounts:\n"
@@ -50,14 +47,14 @@ msgid ""
 msgstr "uflinux-files — ཡིག་ཆ་དང་ཡིག་འཇོག དྲ་བའི་མཉམ་སྤྱོད་ལ་ལྟ་བ\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr "ཡུལ་ངོས་ཀྱི་སེའུ་ཧྲན་པัส་བེད་སྤྱོད་བྱེད་མི་ཐུབ། ཡང་བསྐྱར་ཞུགས་རོགས།"
+msgstr "ཡུལ་ངོས་ཀྱི་སེའུ་ཧྲན་པས་བེད་སྤྱོད་བྱེད་མི་ཐུབ། ཡང་བསྐྱར་ཞུགས་རོགས།"
 
 msgid ""
 "The desktop authentication agent is unavailable. Check that UFlinux Desktop "
 "is running and try again."
 msgstr ""
-"ཡུལ་ངོས་ཀྱི་དཔང་དཔོག་ཏང་ཅི་བེད་སྤྱོད་བྱེད་མི་ཐུབ། UFlinux ཡུལ་ངོས་འཁོར་སྐྱོད་བྱེད་བཞིན་པ་ཞིབ་བཤེར་བྱས་"
-"རྗེས་ཡང་བསྐྱར་ཚོད་ལྟ་རོགས།"
+"ཡུལ་ངོས་ཀྱི་དཔང་དཔོག་ཏང་ཅི་བེད་སྤྱོད་བྱེད་མི་ཐུབ། UFlinux "
+"ཡུལ་ངོས་འཁོར་སྐྱོད་བྱེད་བཞིན་པ་ཞིབ་བཤེར་བྱས་རྗེས་ཡང་བསྐྱར་ཚོད་ལྟ་རོགས།"
 
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "ཨུ་ཐུལ་གཞན་པ་ཞིག་འཁོར་བཞིན་ཡོད། ཅུང་ཙམ་ནང་ཡང་བསྐྱར་ཚོད་ལྟ་རོགས།"
@@ -86,7 +83,9 @@ msgstr "{share} ཇི་མ་གཏོགས་སྦྲེལ་ཟིན་�
 
 #, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr "{share} བཀལ་ཡོད་འོན་ཀྱང་དེ་ནས་ཅི་ཡང་ལན་མི་འབུལ། དེའི་ཕྱིར་ཐོག་མར་དེ་གཙང་སྦྲ་རོགས།"
+msgstr ""
+"{share} བཀལ་ཡོད་འོན་ཀྱང་དེ་ནས་ཅི་ཡང་ལན་མི་འབུལ། "
+"དེའི་ཕྱིར་ཐོག་མར་དེ་གཙང་སྦྲ་རོགས།"
 
 #, rust-format
 msgid "{share} needs a password that was never remembered."
@@ -94,7 +93,8 @@ msgstr "{share} ཡི་དུ་ནམ་ཡང་ད"
 
 #, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr "{share}ལ་ཀོང་ཐོག་དཔང་རྟགས་བཅོས་བྱ་དགོས། ཨདྲ་འཕྲིན་ནས་བསྐྱར་སྦྲེལ་བྱོས།"
+msgstr ""
+"{share}ལ་ཀོང་ཐོག་དཔང་རྟགས་བཅོས་བྱ་དགོས། ཨདྲ་འཕྲིན་ནས་བསྐྱར་སྦྲེལ་བྱོས།"
 
 #, rust-format
 msgid "{share} is still connected. Disconnect it first."
@@ -110,7 +110,8 @@ msgstr "{share} ད་ནས་མི་འདུས་ཡོད།"
 msgid ""
 "Cannot read the server folder. Check the address, login and permissions."
 msgstr ""
-"ཞབས་ཞུའི་ཆས་པར་གྱི་ཡོགས་པར་ཀློག་མི་ཐུབ། འཁོར་སྡོད་གནས་དང་། ཨུགས་འཇུག། ཆོག་མཆན་བཅས་ཞིབ་བཤེར་བྱོས"
+"ཞབས་ཞུའི་ཆས་པར་གྱི་ཡོགས་པར་ཀློག་མི་ཐུབ། འཁོར་སྡོད་གནས་དང་། ཨུགས་འཇུག། "
+"ཆོག་མཆན་བཅས་ཞིབ་བཤེར་བྱོས"
 
 #, rust-format
 msgid "{share} is mounted but unresponsive."
@@ -164,7 +165,7 @@ msgid "Could not read clipboard files."
 msgstr "ཁ"
 
 msgid "Cannot start a reader."
-msgstr "ອ່ານ་ཆས་ཞིག་འགོ་ཚུགས་མི་ཐུབ།"
+msgstr "ཨཱན་ཆས་ཞིག་འགོ་ཚུགས་མི་ཐུབ།"
 
 msgid "Connected"
 msgstr "མཐུད་ཡོད།"
@@ -208,7 +209,7 @@ msgid "Disconnect"
 msgstr "སྦྲེལ་མཚམས་བཅད།"
 
 msgid "Reconnect"
-msgstr "ངැນསྦྲེལ།"
+msgstr "ངེནསྦྲེལ།"
 
 msgid "Forget"
 msgstr "མརྗེད།"
@@ -251,7 +252,9 @@ msgstr "གསར་ན_ཡོངས་བརྗེ"
 
 msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
-msgstr "རང་གིས་རྒྱུན་བསྐྱར་བྱེད་བཞིན་པའི་ཡིག་ཆ་གསར་བ་ཡིན་ན་མ་གཏོགས ཡོག་སྒམ་ནང་གི་ཡིག་ཆ་བརྗེ་མི་དགོ།"
+msgstr ""
+"རང་གིས་རྒྱུན་བསྐྱར་བྱེད་བཞིན་པའི་ཡིག་ཆ་གསར་བ་ཡིན་ན་མ་གཏོགས "
+"ཡོག་སྒམ་ནང་གི་ཡིག་ཆ་བརྗེ་མི་དགོ།"
 
 #, rust-format
 msgid "A folder of {items}"
@@ -414,7 +417,8 @@ msgstr "བོལྷམ་དེ་འབེབས་མེད་པར་འཇ
 msgid ""
 "This drive shares power with other drives. Unmount its volumes separately."
 msgstr ""
-"ཊི་ཝ་འདིས་ནུས་པ་གཞན་གྱི་ཊི་ཝ་དང་མཉམ་སྤྱོད་བྱེད་བཞིན་ཡོད། བོལྷམ་དེ་དག་ཁེར་རྐྱང་དུ་འབེབས་མེད་པར་འཇོག"
+"ཊི་ཝ་འདིས་ནུས་པ་གཞན་གྱི་ཊི་ཝ་དང་མཉམ་སྤྱོད་བྱེད་བཞིན་ཡོད། "
+"བོལྷམ་དེ་དག་ཁེར་རྐྱང་དུ་འབེབས་མེད་པར་འཇོག"
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "ཊི་ཝ་འདི་བཏོན་མི་ཐུབ། བོལྷམ་དེ་དག་ཁེར་རྐྱང་དུ་འབེབས་མེད་པར་འཇོག"
@@ -620,7 +624,7 @@ msgid "Move Down"
 msgstr "མར་སྤོ"
 
 msgid "Reconnect…"
-msgstr "ངැབས་བསྐྱར་སྦྲེལ…"
+msgstr "ངེབས་བསྐྱར་སྦྲེལ…"
 
 msgid "Do Not Connect at Login"
 msgstr "འཛུལ་ཞུགས་སྐབས་མ་འབྲེལ"
@@ -710,7 +714,7 @@ msgid "New Folder (Ctrl+Shift+N)"
 msgstr "ཡིག་སྣོད་གསར་པ། (Ctrl+Shift+N)"
 
 msgid "Parent Folder"
-msgstr "මව ཡོངས་བསྒྲིགས"
+msgstr "མཝ ཡོངས་བསྒྲིགས"
 
 #, rust-format
 msgid "Save {count} file in the current folder"
@@ -749,7 +753,7 @@ msgid "Replace"
 msgstr "ཚབ་བཅུག"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr "ཕལ་མེད་ལམ་ཐིག་ ຫຼື ཡུལ་དེ་གའི་ངོ་URI་ཞིག་ནང་འཇུག"
+msgstr "ཕལ་མེད་ལམ་ཐིག་ ཧལི ཡུལ་དེ་གའི་ངོ་URI་ཞིག་ནང་འཇུག"
 
 msgid "Open Folder"
 msgstr "ཡིག་སྣོད་ཁ་ཕྱེ"
@@ -897,7 +901,7 @@ msgid "Archive"
 msgstr "ཡིག་མཛོད།"
 
 msgid "Copy Location"
-msgstr "አቀማመጥ་ལེན་རོགས"
+msgstr "གནས་ཡུལ་འདྲ་བཤུ"
 
 msgid "Open Parent Folder"
 msgstr "ཕ་ཡིག་སྣོད་ཁ་ཕྱེ"
@@ -909,7 +913,7 @@ msgid "The search answer is not one this program can read."
 msgstr "འཚོལ་བའི་དྲིས་ལན་ནི་མཉེན་ཆས་འདིས་ཀློག་ཐུབ་པ་ཞིག་མིན།"
 
 msgid "Search files and apps"
-msgstr "ངັງ་པ་དང་བྱ་ཐོ"
+msgstr "ངཱང་པ་དང་བྱ་ཐོ"
 
 msgid "Folder and Subfolders"
 msgstr "བུག་མ་དང་བུག་མ་ཕྲན་རྣམས"
@@ -953,7 +957,7 @@ msgstr "མཚུངས་པ་གང་ཡང་མེད"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} སྒྲིག་ཆས།"
+msgstr[0] "{count} སྙོམས་འགྲིག"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -961,7 +965,8 @@ msgstr "འཚོལ་བཤེར་མི་རྙེད: {reason}"
 
 msgid "Search is not running. Start uflinux-searchd, or log out and in again."
 msgstr ""
-"འཚོལ་བཤེར་འཁོར་བཞིན་མེད། uflinux-searchd འགོ་འཛུགས། ཡང་ན་ཕྱིར་འབུད་ནས་ཡང་བསྐྱར་ཞུགས་རོགས།"
+"འཚོལ་བཤེར་འཁོར་བཞིན་མེད། uflinux-searchd འགོ་འཛུགས། "
+"ཡང་ན་ཕྱིར་འབུད་ནས་ཡང་བསྐྱར་ཞུགས་རོགས།"
 
 msgid "Search took too long to answer. Try again."
 msgstr "འཚོལ་བར་དྲིས་ལན་འདེབས་པར་དུས་ཧ་ཅང་རིང་བ་རེད།ཡང་བསྐྱར་ཚོད་ལྟ་རོགས།"
@@ -976,13 +981,14 @@ msgid "The search index rejected this query."
 msgstr "འཚོལ་བའི་སྟོན་གྲངས་ཀྱིས་འདྲི་བ་འདི་དང་ལེན་མ་བྱས།"
 
 msgid "Files"
-msgstr "ངོ་མ།"
+msgstr "ཡིག་ཆ།"
 
 msgid "Cancel transfer"
 msgstr "བརྒྱུད་སྤྲོད་མེད་"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr "ཡུན་རིང་ལྟར་གྱི་བརྒྱུད་སྤྲོད་མྱུར་ཚད། ཁྱོན་ཡག་པོ་ཆེས་གསར་བ་གཡས་ཕྱོགས་སུ།"
+msgstr ""
+"ཡུན་རིང་ལྟར་གྱི་བརྒྱུད་སྤྲོད་མྱུར་ཚད། ཁྱོན་ཡག་པོ་ཆེས་གསར་བ་གཡས་ཕྱོགས་སུ།"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
@@ -1041,7 +1047,7 @@ msgid "Paused"
 msgstr "བཀག་འདུག"
 
 msgid "Preparing…"
-msgstr "ཕြེལ་བཞིན་ཡོད…"
+msgstr "ཕརེལ་བཞིན་ཡོད…"
 
 #, rust-format
 msgid "Paused · {percent}% complete"
@@ -1066,7 +1072,7 @@ msgstr "སྐར་ཆ་ {count} ཙམ"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} སྒྲིག་ཆས།"
+msgstr[0] "སྐར་མ་ {count} ཙམ"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1276,7 +1282,7 @@ msgid "Volume safe to remove"
 msgstr "Volumeབཤུ་རྒྱུར་བདེ་འཇགས།"
 
 msgid "Disconnect the stale share before reconnecting."
-msgstr "ངැབས་བསྐྱར་སྦྲེལ་གོང་དུ་དུས་ཡུན་རིང་པོ་སོང་བའི shareབཅད་རོགས།"
+msgstr "ངེབས་བསྐྱར་སྦྲེལ་གོང་དུ་དུས་ཡུན་རིང་པོ་སོང་བའི shareབཅད་རོགས།"
 
 msgid "Could not save the login preference. Try again shortly."
 msgstr "login preferenceབསྐྱུར་མ་ཐུབ།ཅུང་ཙམ་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་རོགས།"
@@ -1323,13 +1329,13 @@ msgid "Could not open Terminal."
 msgstr "Terminal ཕྱེ་མ་ཐུབ།"
 
 msgid "Send via Bluetooth…"
-msgstr "Bluetooth ຜ່ານ་ནས་བསྐུར་རོགས…"
+msgstr "Bluetooth ཕཱན་ནས་བསྐུར་རོགས…"
 
 msgid "New Document"
 msgstr "ཡིག་ཆ་གསར་པ།"
 
 msgid "Parent folders"
-msgstr "මව ཡོངས་བསྒྲིགས"
+msgstr "མཝ ཡོངས་བསྒྲིགས"
 
 msgid "Administrator Mode"
 msgstr "ངོ་འཛིན་པའི་རྣམ་པ།"
@@ -1341,13 +1347,13 @@ msgid "Exit Administrator Mode"
 msgstr "འཛིན་སྐྱོང་པའི་རྣམ་པ་ལས་ཕྱིར་འཐོན།"
 
 msgid "Administrator authentication was cancelled or failed."
-msgstr "Administrator ອະນຸມັດ་ཞིབ་བཤེར་མེད་པར་བཟོས་པའམ་ཕམ་ཁ་བྱུང་།"
+msgstr "Administrator ཨནུམཱད་ཞིབ་བཤེར་མེད་པར་བཟོས་པའམ་ཕམ་ཁ་བྱུང་།"
 
 msgid "Absolute path"
 msgstr "ཕལ་མེད་ལམ།"
 
 msgid "Reload"
-msgstr "ངැར་བསྐྱར་འཇུག"
+msgstr "ངེར་བསྐྱར་འཇུག"
 
 msgid "New File"
 msgstr "ངོ་མ་གསར།"
@@ -1387,7 +1393,7 @@ msgid "Enter the full destination path, including the new name."
 msgstr "ཨང་གསར་འདོགས་པ་ཚུད་པའི་མཐར་སླེབས་ས་ཀྱི་ལམ་ཡོངས་འཇུག་རོགས།"
 
 msgid "Invalid name or path"
-msgstr "ནམ་སྤྱོད་མི་ཆོག་པའི་མིང་ ຫམ་ལམ།"
+msgstr "ནམ་སྤྱོད་མི་ཆོག་པའི་མིང་ ཧམ་ལམ།"
 
 msgid "This folder is read-only."
 msgstr "ཡིག་སྣོད་འདི་ཀློག་ཙམ་བྱེད་ཆོག"
@@ -1516,7 +1522,8 @@ msgid "Connect to a network share"
 msgstr "ཨདྲ་འཕྲིན་མཉམ་སྤྱོད་དང་སྦྲེལ།"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr "ཨདྲ་འཕྲིན་མཉམ་སྤྱོད་དང་སྦྲེལ་ཆེད་ཁྱོད་ཀྱི་ས་གནས་རྩིས་ཐོའི་གསང་བརྡ་འཇུག།"
+msgstr ""
+"ཨདྲ་འཕྲིན་མཉམ་སྤྱོད་དང་སྦྲེལ་ཆེད་ཁྱོད་ཀྱི་ས་གནས་རྩིས་ཐོའི་གསང་བརྡ་འཇུག།"
 
 msgid "Disconnect a managed network share"
 msgstr "གཉེར་སྐྱོང་བྱེད་པའི་ཨདྲ་འཕྲིན་མཉམ་སྤྱོད་དང་ཁ་བྲལ།"
@@ -1525,7 +1532,9 @@ msgid "Disconnect a managed network share."
 msgstr "གཉེར་སྐྱོང་བྱེད་པའི་དྲ་རྒྱའི་མཉམ་སྤྱོད་ས་ཆ་ཁ་འབྲལ་རོགས།"
 
 msgid "Authenticate to manage protected files in this tab."
-msgstr "⟦1⟧ དུམ་བུ་འདིའི་ནང་གི་སྲུང་སྐྱོབ་བྱས་པའི་ཡིག་ཆ་དོ་དམ་བྱེད་པར་ངོས་འཛིན་བྱ་རོགས།"
+msgstr ""
+"⟦1⟧ "
+"དུམ་བུ་འདིའི་ནང་གི་སྲུང་སྐྱོབ་བྱས་པའི་ཡིག་ཆ་དོ་དམ་བྱེད་པར་ངོས་འཛིན་བྱ་རོགས།"
 
 msgid "Safely unmount a local volume"
 msgstr "གནས་ཡུལ་གྱི་ཉར་ཆ་ཞིབ་པར་ཁ་འབྲལ"
@@ -1552,7 +1561,8 @@ msgstr "AppImage ཀློག་མ་ཐུབ།"
 msgid "Open {name}?"
 msgstr "{name} ཕྱེའམ།"
 
-msgid "Run this AppImage from its current location, or review it in UFlinux Store."
+msgid ""
+"Run this AppImage from its current location, or review it in UFlinux Store."
 msgstr "འདི AppImage ད་ལྟའི་ས་ནས་འཁོར། ཡང་ན UFlinux Store ནང་ལྟ་རྟོག"
 
 msgid "Run"
@@ -1566,3 +1576,6 @@ msgstr "AppImage འཛོལ་བ་དང་ལྷན་མཚམས་ཆད
 
 msgid "Could not start the AppImage."
 msgstr "AppImage འགོ་འཛུགས་མ་ཐུབ།"
+
+msgid "cannot start an unmount"
+msgstr "འབེབས་མེད་འཇོག་འགོ་མི་འཛུགས་ཐུབ"

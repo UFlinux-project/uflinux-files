@@ -1012,9 +1012,9 @@ msgstr "Brak wyników"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} element"
-msgstr[1] "{count} elementy"
-msgstr[2] "{count} elementów"
+msgstr[0] "{count} wynik"
+msgstr[1] "{count} wyniki"
+msgstr[2] "{count} wyników"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1136,9 +1136,9 @@ msgstr "około {count} sekund"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} element"
-msgstr[1] "{count} elementy"
-msgstr[2] "{count} elementów"
+msgstr[0] "około {count} minuty"
+msgstr[1] "około {count} minuty"
+msgstr[2] "około {count} minut"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1663,3 +1663,6 @@ msgstr "Plik AppImage zakończył działanie błędem."
 
 msgid "Could not start the AppImage."
 msgstr "Nie można uruchomić pliku AppImage."
+
+msgid "cannot start an unmount"
+msgstr "nie można rozpocząć odłączania"

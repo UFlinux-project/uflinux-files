@@ -639,9 +639,9 @@ msgstr "Potrebno je ime."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "{count} stavke"
+msgstr[0] "{count} stavka"
 msgstr[1] "{count} stavke"
-msgstr[2] "{count} stavke"
+msgstr[2] "{count} stavki"
 
 msgid "Applications"
 msgstr "Programi"
@@ -1004,9 +1004,9 @@ msgstr "Nema rezultata"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} stavke"
-msgstr[1] "{count} stavke"
-msgstr[2] "{count} stavke"
+msgstr[0] "{count} podudaranje"
+msgstr[1] "{count} podudaranja"
+msgstr[2] "{count} podudaranja"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1126,9 +1126,9 @@ msgstr "oko {count} sekundi"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} stavke"
-msgstr[1] "{count} stavke"
-msgstr[2] "{count} stavke"
+msgstr[0] "oko {count} minut"
+msgstr[1] "oko {count} minuta"
+msgstr[2] "oko {count} minuta"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1203,8 +1203,8 @@ msgstr "Nije moguće vratiti {name} ({error}). Original je sačuvan u {place}"
 msgid "{count} of {shown} item selected"
 msgid_plural "{count} of {shown} items selected"
 msgstr[0] "Izabrana {count} stavka od {shown}"
-msgstr[1] "Izabrana {count} stavka od {shown}"
-msgstr[2] "Izabrana {count} stavka od {shown}"
+msgstr[1] "Izabrane {count} stavke od {shown}"
+msgstr[2] "Izabrano {count} stavki od {shown}"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Empty folder"
@@ -1386,9 +1386,9 @@ msgstr "Te zabeleške više nema u bočnoj površi"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "Da li da trajno obrišete {count} stavke?"
+msgstr[0] "Da li da trajno obrišete {count} stavku?"
 msgstr[1] "Da li da trajno obrišete {count} stavke?"
-msgstr[2] "Da li da trajno obrišete {count} stavke?"
+msgstr[2] "Da li da trajno obrišete {count} stavki?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Ove stavke se ne mogu obnoviti iz Korpe."
@@ -1656,3 +1656,6 @@ msgstr "AppImage je završen sa hreškom."
 
 msgid "Could not start the AppImage."
 msgstr "Nije mohuće pokrenuti AppImage."
+
+msgid "cannot start an unmount"
+msgstr "otkačinjanje nije mohuće pokrenuti"

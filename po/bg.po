@@ -645,8 +645,8 @@ msgstr "Е необходимо име."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "(показва 1) {count} елемент"
-msgstr[1] "(показва 0, 2, 3, 4, 5, 6, 7, 8) {count} елементи"
+msgstr[0] "{count} елемент"
+msgstr[1] "{count} елементи"
 
 msgid "Applications"
 msgstr "Програми"
@@ -1010,8 +1010,8 @@ msgstr "Няма съвпадения"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(показва 1) {count} елемент"
-msgstr[1] "(показва 0, 2, 3, 4, 5, 6, 7, 8) {count} елементи"
+msgstr[0] "{count} съвпадение"
+msgstr[1] "{count} съвпадения"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1134,8 +1134,8 @@ msgstr "около {count} секунди"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(показва 1) {count} елемент"
-msgstr[1] "(показва 0, 2, 3, 4, 5, 6, 7, 8) {count} елементи"
+msgstr[0] "около {count} минута"
+msgstr[1] "около {count} минути"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1391,9 +1391,8 @@ msgstr "Тази отметка вече не е в страничната ле�
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "(броене 1) Премахнете {count} елемент постоянно?"
-msgstr[1] ""
-"(броене 0, 2, 3, 4, 5, 6, 7, 8) Премахнете {count} елементи постоянно?"
+msgstr[0] "Премахнете {count} елемент постоянно?"
+msgstr[1] "Премахнете {count} елементи постоянно?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Тези елементи не могат да бъдат възстановени от Кошчето."
@@ -1661,3 +1660,6 @@ msgstr "AppImage завърши с грешка."
 
 msgid "Could not start the AppImage."
 msgstr "Не можах да стартирам AppImage."
+
+msgid "cannot start an unmount"
+msgstr "демонтирането не може да започне"

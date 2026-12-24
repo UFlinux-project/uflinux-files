@@ -988,8 +988,8 @@ msgstr "Համապատասխանութ"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} տարրեր"
-msgstr[1] "{count} տարրեր"
+msgstr[0] "{count} համընկնում"
+msgstr[1] "{count} համընկնում"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1108,8 +1108,8 @@ msgstr "մոտ {count} վայրկյան"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} տարրեր"
-msgstr[1] "{count} տարրեր"
+msgstr[0] "մոտ {count} րոպե"
+msgstr[1] "մոտ {count} րոպե"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1619,3 +1619,6 @@ msgstr "AppImage-ը ավարտվել է սխալով։"
 
 msgid "Could not start the AppImage."
 msgstr "Հնարավոր չէ մեկնարկել AppImage-ը։"
+
+msgid "cannot start an unmount"
+msgstr "Հնարավոր չեղավ ապամոնտաժել"

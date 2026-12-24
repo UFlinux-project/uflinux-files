@@ -645,10 +645,10 @@ msgstr "Potreben je ime."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "{count} predmeti"
-msgstr[1] "{count} predmeti"
+msgstr[0] "{count} predmet"
+msgstr[1] "{count} predmeta"
 msgstr[2] "{count} predmeti"
-msgstr[3] "{count} predmeti"
+msgstr[3] "{count} predmetov"
 
 msgid "Applications"
 msgstr "Programi"
@@ -1016,10 +1016,10 @@ msgstr "Ni zadetkov"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} predmeti"
-msgstr[1] "{count} predmeti"
-msgstr[2] "{count} predmeti"
-msgstr[3] "{count} predmeti"
+msgstr[0] "{count} zadetek"
+msgstr[1] "{count} zadetka"
+msgstr[2] "{count} zadetki"
+msgstr[3] "{count} zadetkov"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1138,10 +1138,10 @@ msgstr "približno {count} sekund"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} predmeti"
-msgstr[1] "{count} predmeti"
-msgstr[2] "{count} predmeti"
-msgstr[3] "{count} predmeti"
+msgstr[0] "približno {count} minuta"
+msgstr[1] "približno {count} minuti"
+msgstr[2] "približno {count} minute"
+msgstr[3] "približno {count} minut"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1402,9 +1402,9 @@ msgstr "Tiste znakilnice ni več v stranski vrstici"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "Trajno izbrisati {count} predmetov?"
-msgstr[1] "Trajno izbrisati {count} predmetov?"
-msgstr[2] "Trajno izbrisati {count} predmetov?"
+msgstr[0] "Trajno izbrisati {count} predmet?"
+msgstr[1] "Trajno izbrisati {count} predmeta?"
+msgstr[2] "Trajno izbrisati {count} predmete?"
 msgstr[3] "Trajno izbrisati {count} predmetov?"
 
 msgid "These items cannot be recovered from Trash."
@@ -1673,3 +1673,6 @@ msgstr "AppImage se je končal z napako."
 
 msgid "Could not start the AppImage."
 msgstr "Ni bilo mogoče zagnati AppImage."
+
+msgid "cannot start an unmount"
+msgstr "odklopa ni mogoče začeti"

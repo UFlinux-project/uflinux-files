@@ -635,7 +635,7 @@ msgstr "Un nom est requis."
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} élément"
-msgstr[1] "{count} élément"
+msgstr[1] "{count} éléments"
 msgstr[2] "{count} éléments"
 
 msgid "Applications"
@@ -985,9 +985,9 @@ msgstr "Aucun résultat"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} élément"
-msgstr[1] "{count} élément"
-msgstr[2] "{count} éléments"
+msgstr[0] "{count} correspondance"
+msgstr[1] "{count} correspondances"
+msgstr[2] "{count} correspondances"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1102,9 +1102,9 @@ msgstr "environ {count} secondes"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} élément"
-msgstr[1] "{count} élément"
-msgstr[2] "{count} éléments"
+msgstr[0] "environ {count} minute"
+msgstr[1] "environ {count} minutes"
+msgstr[2] "environ {count} minutes"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1617,3 +1617,6 @@ msgstr "Le fichier AppImage s’est terminé avec une erreur."
 
 msgid "Could not start the AppImage."
 msgstr "Impossible de démarrer le fichier AppImage."
+
+msgid "cannot start an unmount"
+msgstr "impossible de lancer le démontage"

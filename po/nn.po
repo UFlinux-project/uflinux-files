@@ -1005,8 +1005,8 @@ msgstr "Ingen treff"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} element"
-msgstr[1] "{count} element"
+msgstr[0] "{count} treff"
+msgstr[1] "{count} treff"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1124,8 +1124,8 @@ msgstr "om lag {count} sekund"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} element"
-msgstr[1] "{count} element"
+msgstr[0] "om lag {count} minutt"
+msgstr[1] "om lag {count} minutt"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1645,3 +1645,6 @@ msgstr "AppImage-en avslutta med ein feil."
 
 msgid "Could not start the AppImage."
 msgstr "Kunne ikkje starta AppImage."
+
+msgid "cannot start an unmount"
+msgstr "kan ikkje starta avmontering"

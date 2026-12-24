@@ -1013,9 +1013,9 @@ msgstr "Збігів не знайдено"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} елемент"
-msgstr[1] "{count} елементи"
-msgstr[2] "{count} елементів"
+msgstr[0] "{count} збіг"
+msgstr[1] "{count} збіги"
+msgstr[2] "{count} збігів"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1135,9 +1135,9 @@ msgstr "близько {count} секунд"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} елемент"
-msgstr[1] "{count} елементи"
-msgstr[2] "{count} елементів"
+msgstr[0] "близько {count} хвилини"
+msgstr[1] "близько {count} хвилини"
+msgstr[2] "близько {count} хвилин"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1662,3 +1662,6 @@ msgstr "AppImage завершився з помилкою."
 
 msgid "Could not start the AppImage."
 msgstr "Не вдалося запустити AppImage."
+
+msgid "cannot start an unmount"
+msgstr "не вдалося розпочати від'єднання"

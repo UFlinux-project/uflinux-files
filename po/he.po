@@ -634,9 +634,9 @@ msgstr "נדרש שם."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "(מספרים 1) {count} פריט"
-msgstr[1] "(מספרים 2) {count} פריטים"
-msgstr[2] "(מספרים 0, 3, 4, 5, 6, 7, 8, 9) {count} פריטים"
+msgstr[0] "{count} פריט"
+msgstr[1] "{count} פריטים"
+msgstr[2] "{count} פריטים"
 
 msgid "Applications"
 msgstr "יישומים"
@@ -1002,9 +1002,9 @@ msgstr "אין תוצאות"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(מספרים 1) {count} פריט"
-msgstr[1] "(מספרים 2) {count} פריטים"
-msgstr[2] "(מספרים 0, 3, 4, 5, 6, 7, 8, 9) {count} פריטים"
+msgstr[0] "{count} התאמה"
+msgstr[1] "{count} התאמות"
+msgstr[2] "{count} התאמות"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1122,9 +1122,9 @@ msgstr "כ־{count} שניות"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(מספרים 1) {count} פריט"
-msgstr[1] "(מספרים 2) {count} פריטים"
-msgstr[2] "(מספרים 0, 3, 4, 5, 6, 7, 8, 9) {count} פריטים"
+msgstr[0] "כ־{count} דקה"
+msgstr[1] "כ־{count} דקות"
+msgstr[2] "כ־{count} דקות"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1379,9 +1379,9 @@ msgstr "הסימנייה הזו כבר אינה בסרגל הצד"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "(מספרים 1) מחק באופן קבוע {count} פריט?"
-msgstr[1] "(מספרים 2) מחק באופן קבוע {count} פריטים?"
-msgstr[2] "(מספרים 0, 3, 4, 5, 6, 7, 8, 9) מחק באופן קבוע {count} פריטים?"
+msgstr[0] "מחק באופן קבוע {count} פריט?"
+msgstr[1] "מחק באופן קבוע {count} פריטים?"
+msgstr[2] "מחק באופן קבוע {count} פריטים?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "פריטים אלה אינם ניתנים לשחזור מהפח."
@@ -1647,3 +1647,6 @@ msgstr "ה־AppImage הסתיים בשגיאה."
 
 msgid "Could not start the AppImage."
 msgstr "לא ניתן להפעיל את ה־AppImage."
+
+msgid "cannot start an unmount"
+msgstr "לא ניתן להתחיל בביטול עיגון"

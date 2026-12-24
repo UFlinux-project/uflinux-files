@@ -640,8 +640,8 @@ msgstr "Namn behövs."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "(antal 1) {count} objekt"
-msgstr[1] "(antal 0, 2, 3, 4, 5, 6, 7, 8) {count} objekt"
+msgstr[0] "{count} objekt"
+msgstr[1] "{count} objekt"
 
 msgid "Applications"
 msgstr "Program"
@@ -1004,8 +1004,8 @@ msgstr "Inga träffar"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(antal 1) {count} objekt"
-msgstr[1] "(antal 0, 2, 3, 4, 5, 6, 7, 8) {count} objekt"
+msgstr[0] "{count} träff"
+msgstr[1] "{count} träffar"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1125,8 +1125,8 @@ msgstr "cirka {count} sekunder"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(antal 1) {count} objekt"
-msgstr[1] "(antal 0, 2, 3, 4, 5, 6, 7, 8) {count} objekt"
+msgstr[0] "cirka {count} minut"
+msgstr[1] "cirka {count} minuter"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1380,8 +1380,8 @@ msgstr "Länkmarkeringen finns inte kvar i sidopanelen"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "(antal 1) Ta bort {count} objekt permanent?"
-msgstr[1] "(antal 0, 2, 3, 4, 5, 6, 7, 8) Ta bort {count} objekt permanent?"
+msgstr[0] "Ta bort {count} objekt permanent?"
+msgstr[1] "Ta bort {count} objekt permanent?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Dessa objekt kan inte återhämtas från Sorteringen."
@@ -1647,3 +1647,6 @@ msgstr "AppImage-filen avslutades med ett fel."
 
 msgid "Could not start the AppImage."
 msgstr "Kunde inte starta AppImage."
+
+msgid "cannot start an unmount"
+msgstr "kan inte starta avmontering"

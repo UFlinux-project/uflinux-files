@@ -652,8 +652,8 @@ msgstr "Izena behar da."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "(kopuru 1) {count} elementua"
-msgstr[1] "(kopuru 0, 2, 3, 4, 5, 6, 7, 8) {count} elementuak"
+msgstr[0] "{count} elementu"
+msgstr[1] "{count} elementu"
 
 msgid "Applications"
 msgstr "Aplikazioak"
@@ -1017,8 +1017,8 @@ msgstr "Ez dago batuketarik"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(kopuru 1) {count} elementua"
-msgstr[1] "(kopuru 0, 2, 3, 4, 5, 6, 7, 8) {count} elementuak"
+msgstr[0] "{count} emaitza"
+msgstr[1] "{count} emaitza"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1139,8 +1139,8 @@ msgstr "gutxi gorabehera {count} segundo"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(kopuru 1) {count} elementua"
-msgstr[1] "(kopuru 0, 2, 3, 4, 5, 6, 7, 8) {count} elementuak"
+msgstr[0] "gutxi gorabehera {count} minutu"
+msgstr[1] "gutxi gorabehera {count} minutu"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1398,9 +1398,8 @@ msgstr "Laster-marka hori ez dago jada alboko barran"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "(kopuru 1) {count} elementua irauteko ezabatu?"
-msgstr[1] ""
-"(kopuru 0, 2, 3, 4, 5, 6, 7, 8) {count} elementuak irauteko ezabatu?"
+msgstr[0] "{count} elementu ezabatu behin betiko?"
+msgstr[1] "{count} elementu ezabatu behin betiko?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Elementu hauek Errautsetik berreskuratu ezin dira."
@@ -1667,3 +1666,6 @@ msgstr "AppImage errore batekin amaitu da."
 
 msgid "Could not start the AppImage."
 msgstr "Ezin izan da AppImage abiarazi."
+
+msgid "cannot start an unmount"
+msgstr "ezin da desmuntatzea hasi"

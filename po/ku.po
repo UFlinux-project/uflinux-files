@@ -996,8 +996,8 @@ msgstr "Ti lihevhatinan tune"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} tişt"
-msgstr[1] "{count} tişt"
+msgstr[0] "{count} lihevhatin"
+msgstr[1] "{count} lihevhatin"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1116,8 +1116,8 @@ msgstr "nêzîkî {count} çirke"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} tişt"
-msgstr[1] "{count} tişt"
+msgstr[0] "nêzîkî {count} deqîqe"
+msgstr[1] "nêzîkî {count} deqîqe"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1629,3 +1629,6 @@ msgstr "AppImage bi çewtiyekê derket."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage nekarî dest pê bike."
+
+msgid "cannot start an unmount"
+msgstr "jêbirîn dest pê nekir"

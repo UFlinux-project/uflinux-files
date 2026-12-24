@@ -987,8 +987,8 @@ msgstr "કોઈ"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} આઇટમ્સ"
-msgstr[1] "{count} આઇટમ્સ"
+msgstr[0] "{count} બંધબેસતી"
+msgstr[1] "{count} બંધબેસતીઓ"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1102,8 +1102,8 @@ msgstr "આશરે {count} સેકન્ડ"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} આઇટમ્સ"
-msgstr[1] "{count} આઇટમ્સ"
+msgstr[0] "આશરે {count} મિનિટ"
+msgstr[1] "આશરે {count} મિનિટ"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1613,3 +1613,6 @@ msgstr "AppImage ભૂલ સાથે બંધ થયું."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage શરૂ કરી શકાયું નહીં."
+
+msgid "cannot start an unmount"
+msgstr "અનમાઉન્ટ શરૂ કરી શકાયું નહીં"

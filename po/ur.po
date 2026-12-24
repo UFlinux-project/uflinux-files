@@ -980,8 +980,8 @@ msgstr "کوئی میچ نہیں"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} آئٹم"
-msgstr[1] "{count} آئٹمز"
+msgstr[0] "{count} مطابقت"
+msgstr[1] "{count} مطابقتیں"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1096,8 +1096,8 @@ msgstr "تقریباً {count} سیکنڈ"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} آئٹم"
-msgstr[1] "{count} آئٹمز"
+msgstr[0] "تقریباً {count} منٹ"
+msgstr[1] "تقریباً {count} منٹ"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1600,3 +1600,6 @@ msgstr "AppImage ایک خرابی کے ساتھ بند ہوا۔"
 
 msgid "Could not start the AppImage."
 msgstr "AppImage شروع نہیں کیا جا سکا۔"
+
+msgid "cannot start an unmount"
+msgstr "ان ماؤنٹ شروع نہیں کیا جا سکا"

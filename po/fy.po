@@ -1006,8 +1006,8 @@ msgstr "Gjin oerienkomsten"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} item"
-msgstr[1] "{count} items"
+msgstr[0] "{count} oerienkomst"
+msgstr[1] "{count} oerienkomsten"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1122,8 +1122,8 @@ msgstr "sa {count} sekonden"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} item"
-msgstr[1] "{count} items"
+msgstr[0] "sa {count} minute"
+msgstr[1] "sa {count} minuten"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1633,3 +1633,6 @@ msgstr "De AppImage einige mei in flater."
 
 msgid "Could not start the AppImage."
 msgstr "Koe de AppImage net starte."
+
+msgid "cannot start an unmount"
+msgstr "kin útmounte net begjinne"

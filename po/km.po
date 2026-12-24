@@ -964,7 +964,7 @@ msgstr "គ្មានលទ្ធផលត្រូវគ្នា"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} ធាតុ"
+msgstr[0] "{count} ការត្រូវគ្នា"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1075,7 +1075,7 @@ msgstr "ប្រហែល {count} វិនាទី"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} ធាតុ"
+msgstr[0] "ប្រហែល {count} នាទី"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1573,3 +1573,6 @@ msgstr "AppImage បានចាកចេញដោយកំហុស។"
 
 msgid "Could not start the AppImage."
 msgstr "មិនអាចចាប់ផ្តើម AppImage បានទេ។"
+
+msgid "cannot start an unmount"
+msgstr "មិនអាចចាប់ផ្ដើមដោះភ្ជាប់បានទេ"

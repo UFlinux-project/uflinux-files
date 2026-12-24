@@ -984,8 +984,8 @@ msgstr "هیڅ سمون نشته"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} توکی"
-msgstr[1] "{count} توکي"
+msgstr[0] "{count} سره سمون"
+msgstr[1] "{count} سره سمون"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1100,8 +1100,8 @@ msgstr "شاوخوا {count} ثانیې"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} توکی"
-msgstr[1] "{count} توکي"
+msgstr[0] "شاوخوا {count} دقیقې"
+msgstr[1] "شاوخوا {count} دقیقې"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1606,3 +1606,6 @@ msgstr "AppImage د تېروتنې سره وت."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage نه شو پیل کول."
+
+msgid "cannot start an unmount"
+msgstr "انماونټ پیل کېدای نشو"

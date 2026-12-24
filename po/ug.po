@@ -1015,8 +1015,8 @@ msgstr "ماس كېلىدىغان نەرسە يوق"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} ئېلېمېنت"
-msgstr[1] "{count} ئېلېمېنتلار"
+msgstr[0] "{count} ماس كېلىش"
+msgstr[1] "{count} ماس كېلىش"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1139,8 +1139,8 @@ msgstr "تەخمىنەن {count} سېكۇنت"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} ئېلېمېنت"
-msgstr[1] "{count} ئېلېمېنتلار"
+msgstr[0] "تەخمىنەن {count} مىنۇت"
+msgstr[1] "تەخمىنەن {count} مىنۇت"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1665,3 +1665,6 @@ msgstr "AppImage خاتالىق بىلەن توختىدى."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage نى قوزغىغىلى بلمىدى."
+
+msgid "cannot start an unmount"
+msgstr "ئېگەرسىزلەشنى قوزغىغىلى بولمىدى"

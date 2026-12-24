@@ -992,8 +992,8 @@ msgstr "ਕੋਈ ਮੇਲ ਨਹੀਂ"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} ਆਈਟਮ"
-msgstr[1] "{count} ਆਈਟਮ"
+msgstr[0] "{count} ਮੇਲ"
+msgstr[1] "{count} ਮੇਲ"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1111,8 +1111,8 @@ msgstr "ਲਗਭਗ {count} ਸਕਿੰਟ"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} ਆਈਟਮ"
-msgstr[1] "{count} ਆਈਟਮ"
+msgstr[0] "ਲਗਭਗ {count} ਮਿੰਟ"
+msgstr[1] "ਲਗਭਗ {count} ਮਿੰਟ"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1627,3 +1627,6 @@ msgstr "AppImage ਗਲਤੀ ਨਾਲ ਬੰਦ ਹੋਇਆ।"
 
 msgid "Could not start the AppImage."
 msgstr "AppImage ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।"
+
+msgid "cannot start an unmount"
+msgstr "ਅਣ-ਮਾਊਂਟ ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ"

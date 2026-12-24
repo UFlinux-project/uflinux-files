@@ -1003,8 +1003,8 @@ msgstr "Engar samsvörunir"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} hlutir"
-msgstr[1] "{count} hlutir"
+msgstr[0] "{count} niðurstaða"
+msgstr[1] "{count} niðurstöður"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1123,8 +1123,8 @@ msgstr "u.þ.b. {count} sekúndur"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} hlutir"
-msgstr[1] "{count} hlutir"
+msgstr[0] "u.þ.b. {count} mínúta"
+msgstr[1] "u.þ.b. {count} mínútur"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1641,3 +1641,6 @@ msgstr "AppImage lokaði með villu."
 
 msgid "Could not start the AppImage."
 msgstr "Gat ekki ræst AppImage."
+
+msgid "cannot start an unmount"
+msgstr "aftenging getur ekki hafist"

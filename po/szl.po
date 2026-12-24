@@ -976,7 +976,7 @@ msgstr "Żadnych wyników"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} przedmioty"
+msgstr[0] "{count} wynik"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1092,7 +1092,7 @@ msgstr "około {count} sekundōw"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} przedmioty"
+msgstr[0] "około {count} minut"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1598,3 +1598,6 @@ msgstr "AppImage sie skōńczył ze felerym."
 
 msgid "Could not start the AppImage."
 msgstr "Niy szło odpalić AppImage."
+
+msgid "cannot start an unmount"
+msgstr "niy idzie zacznońć ôdmontowaniŏ"

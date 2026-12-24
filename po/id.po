@@ -645,7 +645,7 @@ msgstr "Diperlukan nama."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "(jumlah 0, 1, 2, 3, 4, 5, 6, 7) {count} item"
+msgstr[0] "{count} item"
 
 msgid "Applications"
 msgstr "Aplikasi"
@@ -1005,7 +1005,7 @@ msgstr "Tidak ada kecocokan"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(jumlah 0, 1, 2, 3, 4, 5, 6, 7) {count} item"
+msgstr[0] "{count} hasil"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1127,7 +1127,7 @@ msgstr "sekitar {count} detik"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(jumlah 0, 1, 2, 3, 4, 5, 6, 7) {count} item"
+msgstr[0] "sekitar {count} menit"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1375,7 +1375,7 @@ msgstr "Markah itu tidak ada di bilah sisi lagi"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "(jumlah 0, 1, 2, 3, 4, 5, 6, 7) Hapus permanen {count} item?"
+msgstr[0] "Hapus permanen {count} item?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Item-item ini tidak dapat dipulihkan dari Trash."
@@ -1643,3 +1643,6 @@ msgstr "AppImage keluar dengan galat."
 
 msgid "Could not start the AppImage."
 msgstr "Tidak dapat memulai AppImage."
+
+msgid "cannot start an unmount"
+msgstr "tidak dapat memulai pelepas kait"

@@ -1012,8 +1012,8 @@ msgstr "Geen overeenkomsten"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} item"
-msgstr[1] "{count} items"
+msgstr[0] "{count} overeenkomst"
+msgstr[1] "{count} overeenkomsten"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1134,8 +1134,8 @@ msgstr "ongeveer {count} seconden"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} item"
-msgstr[1] "{count} items"
+msgstr[0] "ongeveer {count} minuut"
+msgstr[1] "ongeveer {count} minuten"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1660,3 +1660,6 @@ msgstr "De AppImage is beëindigd met een fout."
 
 msgid "Could not start the AppImage."
 msgstr "Kan de AppImage niet starten."
+
+msgid "cannot start an unmount"
+msgstr "kan uitkoppelen niet starten"

@@ -614,9 +614,9 @@ msgstr "Potrebno je ime."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "{count} stavke"
+msgstr[0] "{count} stavka"
 msgstr[1] "{count} stavke"
-msgstr[2] "{count} stavke"
+msgstr[2] "{count} stavki"
 
 msgid "Applications"
 msgstr "Aplikacije"
@@ -976,9 +976,9 @@ msgstr "Nema podudaranja"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} stavke"
-msgstr[1] "{count} stavke"
-msgstr[2] "{count} stavke"
+msgstr[0] "{count} podudaranje"
+msgstr[1] "{count} podudaranja"
+msgstr[2] "{count} podudaranja"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1092,9 +1092,9 @@ msgstr "oko {count} sekundi"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} stavke"
-msgstr[1] "{count} stavke"
-msgstr[2] "{count} stavke"
+msgstr[0] "oko {count} minuta"
+msgstr[1] "oko {count} minute"
+msgstr[2] "oko {count} minuta"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1346,9 +1346,9 @@ msgstr "Ta zabilješka više nije u bočnoj traci"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "trajno obriši {count} stavke?"
-msgstr[1] "trajno obriši {count} stavke?"
-msgstr[2] "trajno obriši {count} stavke?"
+msgstr[0] "Trajno obrisati {count} stavku?"
+msgstr[1] "Trajno obrisati {count} stavke?"
+msgstr[2] "Trajno obrisati {count} stavki?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Ove stavke se ne mohu oporaviti iz Korpe."
@@ -1614,3 +1614,6 @@ msgstr "AppImage je završio s greškom."
 
 msgid "Could not start the AppImage."
 msgstr "Nije bilo moguće pokrenuti AppImage."
+
+msgid "cannot start an unmount"
+msgstr "odmontiranje nije moguće početi"

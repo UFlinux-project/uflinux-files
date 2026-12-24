@@ -991,8 +991,8 @@ msgstr "ಯಾವುದೇ ಹೊಂದಾಣಿಕೆಗಳಿಲ್ಲ"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} ಐಟಂಗಳು"
-msgstr[1] "{count} ಐಟಂಗಳು"
+msgstr[0] "{count} ಹೊಂದಾಣಿಕೆ"
+msgstr[1] "{count} ಹೊಂದಾಣಿಕೆಗಳು"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1109,8 +1109,8 @@ msgstr "ಸುಮಾರು {count} ಸೆಕೆಂಡು"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} ಐಟಂಗಳು"
-msgstr[1] "{count} ಐಟಂಗಳು"
+msgstr[0] "ಸುಮಾರು {count} ನಿಮಿಷ"
+msgstr[1] "ಸುಮಾರು {count} ನಿಮಿಷಗಳು"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1619,3 +1619,6 @@ msgstr "AppImage ದೋಷದೊಂದಿಗೆ ನಿಂತಿತು."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage ಪ್ರಾರಂಭಿಸಲಾಗಲಿಲ್ಲ."
+
+msgid "cannot start an unmount"
+msgstr "ಅನ್‌ಮೌಂಟ್ ಆರಂಭಿಸಲಾಗಲಿಲ್ಲ"

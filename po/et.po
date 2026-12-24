@@ -994,8 +994,8 @@ msgstr "Vastuseid ei leitud"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} üksus"
-msgstr[1] "{count} üksused"
+msgstr[0] "{count} vaste"
+msgstr[1] "{count} vastet"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1111,8 +1111,8 @@ msgstr "umbes {count} sekundit"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} üksus"
-msgstr[1] "{count} üksused"
+msgstr[0] "umbes {count} minut"
+msgstr[1] "umbes {count} minutit"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1625,3 +1625,6 @@ msgstr "AppImage lõpetas veaga."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage käivitamine ebaõnnestus."
+
+msgid "cannot start an unmount"
+msgstr "mahamonteerimine ei saa alata"

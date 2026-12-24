@@ -1013,7 +1013,7 @@ msgstr "Tiada padanan"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "item {count}"
+msgstr[0] "{count} padanan"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1136,7 +1136,7 @@ msgstr "lebih kurang {count} saat"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "item {count}"
+msgstr[0] "lebih kurang {count} minit"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1647,3 +1647,6 @@ msgstr "AppImage tamat dengan ralat."
 
 msgid "Could not start the AppImage."
 msgstr "Tidak dapat memulakan AppImage."
+
+msgid "cannot start an unmount"
+msgstr "tidak dapat mula tanggal"

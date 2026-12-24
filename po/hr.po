@@ -644,9 +644,9 @@ msgstr "Potrebna je imena."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "(ukupno 1, 21, 31, 41, 51, 61, 71, 81) {count} elementa"
-msgstr[1] "(ukupno 2, 3, 4, 22, 23, 24, 32, 33) {count} elementa"
-msgstr[2] "(ukupno 0, 5, 6, 7, 8, 9, 10, 11) {count} elementa"
+msgstr[0] "{count} element"
+msgstr[1] "{count} elementa"
+msgstr[2] "{count} elemenata"
 
 msgid "Applications"
 msgstr "Aplikacije"
@@ -1010,9 +1010,9 @@ msgstr "Nema podudaranja"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(ukupno 1, 21, 31, 41, 51, 61, 71, 81) {count} elementa"
-msgstr[1] "(ukupno 2, 3, 4, 22, 23, 24, 32, 33) {count} elementa"
-msgstr[2] "(ukupno 0, 5, 6, 7, 8, 9, 10, 11) {count} elementa"
+msgstr[0] "{count} podudaranje"
+msgstr[1] "{count} podudaranja"
+msgstr[2] "{count} podudaranja"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1132,9 +1132,9 @@ msgstr "oko {count} sekundi"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(ukupno 1, 21, 31, 41, 51, 61, 71, 81) {count} elementa"
-msgstr[1] "(ukupno 2, 3, 4, 22, 23, 24, 32, 33) {count} elementa"
-msgstr[2] "(ukupno 0, 5, 6, 7, 8, 9, 10, 11) {count} elementa"
+msgstr[0] "oko {count} minuta"
+msgstr[1] "oko {count} minute"
+msgstr[2] "oko {count} minuta"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1388,9 +1388,9 @@ msgstr "Ta oznaka više nije u bočnoj traci"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "Trajno izbrisati {count} stavke?"
-msgstr[1] "Trajno izbrisati {count} stavke?"
-msgstr[2] "Trajno izbrisati {count} stavke?"
+msgstr[0] "Trajno izbrisati {count} element?"
+msgstr[1] "Trajno izbrisati {count} elementa?"
+msgstr[2] "Trajno izbrisati {count} elemenata?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Ovi elementi ne mogu se povratiti iz smeća."
@@ -1656,3 +1656,6 @@ msgstr "AppImage je završio s pogreškom."
 
 msgid "Could not start the AppImage."
 msgstr "Nije bilo moguće pokrenuti AppImage."
+
+msgid "cannot start an unmount"
+msgstr "odmontiravanje se ne može pokrenuti"

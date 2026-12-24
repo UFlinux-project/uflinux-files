@@ -992,8 +992,8 @@ msgstr "Hakuna matokeo yanayolingana"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} kipengele"
-msgstr[1] "{count} vipengele"
+msgstr[0] "{count} matokeo yanayolingana"
+msgstr[1] "{count} matokeo yanayolingana"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1109,8 +1109,8 @@ msgstr "takriban sekunde {count}"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} kipengele"
-msgstr[1] "{count} vipengele"
+msgstr[0] "takriban dakika {count}"
+msgstr[1] "takriban dakika {count}"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1623,3 +1623,6 @@ msgstr "AppImage ilisimama na kosa."
 
 msgid "Could not start the AppImage."
 msgstr "Haikuweza kuanzisha AppImage."
+
+msgid "cannot start an unmount"
+msgstr "haiwezi kuanza kuondoa kuunganishwa"

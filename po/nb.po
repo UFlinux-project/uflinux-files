@@ -645,8 +645,8 @@ msgstr "Det trengs en navn."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "(antall 1) {count} element"
-msgstr[1] "(antall 0, 2, 3, 4, 5, 6, 7, 8) {count} elementer"
+msgstr[0] "{count} element"
+msgstr[1] "{count} elementer"
 
 msgid "Applications"
 msgstr "Programmer"
@@ -1009,8 +1009,8 @@ msgstr "Ingen treff"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(antall 1) {count} element"
-msgstr[1] "(antall 0, 2, 3, 4, 5, 6, 7, 8) {count} elementer"
+msgstr[0] "{count} treff"
+msgstr[1] "{count} treff"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1131,8 +1131,8 @@ msgstr "omtrent {count} sekunder"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(antall 1) {count} element"
-msgstr[1] "(antall 0, 2, 3, 4, 5, 6, 7, 8) {count} elementer"
+msgstr[0] "omtrent {count} minutt"
+msgstr[1] "omtrent {count} minutter"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1385,8 +1385,8 @@ msgstr "Det bokmerket er ikke i sidefeltet lenger"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "(antall 1) Fjern {count} element permanentt?"
-msgstr[1] "(antall 0, 2, 3, 4, 5, 6, 7, 8) Fjern {count} elementer permanentt?"
+msgstr[0] "Fjern {count} element permanentt?"
+msgstr[1] "Fjern {count} elementer permanentt?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Disse elementene kan ikke gjenopprettes fra søpla."
@@ -1652,3 +1652,6 @@ msgstr "AppImage-en avsluttet med en feil."
 
 msgid "Could not start the AppImage."
 msgstr "Kunne ikke starte AppImage."
+
+msgid "cannot start an unmount"
+msgstr "kan ikke starte avmontering"

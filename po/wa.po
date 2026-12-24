@@ -989,8 +989,8 @@ msgstr "Aucun résultat"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} éléments"
-msgstr[1] "{count} éléments"
+msgstr[0] "{count} corespondaedje"
+msgstr[1] "{count} corespondaedjes"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1108,8 +1108,8 @@ msgstr "a pô près {count} segondes"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} éléments"
-msgstr[1] "{count} éléments"
+msgstr[0] "a pô près {count} munute"
+msgstr[1] "a pô près {count} munutes"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1623,3 +1623,6 @@ msgstr "L' AppImage a schapé avou ene airyeu."
 
 msgid "Could not start the AppImage."
 msgstr "Nén poleu comincî l' AppImage."
+
+msgid "cannot start an unmount"
+msgstr "on n' pout comincî l' dismontaedje"

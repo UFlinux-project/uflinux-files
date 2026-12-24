@@ -1007,8 +1007,8 @@ msgstr "Nissune concordanze"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} elementu"
-msgstr[1] "{count} elementi"
+msgstr[0] "{count} corispuindence"
+msgstr[1] "{count} corispuindencis"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1129,8 +1129,8 @@ msgstr "circa {count} seconts"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} elementu"
-msgstr[1] "{count} elementi"
+msgstr[0] "circa {count} minut"
+msgstr[1] "circa {count} minûts"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1655,3 +1655,6 @@ msgstr "L'AppImage al è jessût cun un erôr."
 
 msgid "Could not start the AppImage."
 msgstr "Impussibil inviâ il AppImage."
+
+msgid "cannot start an unmount"
+msgstr "impissibil scomençâ la dismontade"

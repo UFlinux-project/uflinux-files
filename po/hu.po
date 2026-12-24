@@ -644,8 +644,8 @@ msgstr "Nevezetűre van szükség."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "(számlálás: 1) {count} elem"
-msgstr[1] "(számlálás: 0, 2, 3, 4, 5, 6, 7, 8) {count} elem"
+msgstr[0] "{count} elem"
+msgstr[1] "{count} elem"
 
 msgid "Applications"
 msgstr "Alkalmazások"
@@ -1008,8 +1008,8 @@ msgstr "Nincs találat"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(számlálás: 1) {count} elem"
-msgstr[1] "(számlálás: 0, 2, 3, 4, 5, 6, 7, 8) {count} elem"
+msgstr[0] "{count} találat"
+msgstr[1] "{count} találat"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1131,8 +1131,8 @@ msgstr "kb. {count} másodperc"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(számlálás: 1) {count} elem"
-msgstr[1] "(számlálás: 0, 2, 3, 4, 5, 6, 7, 8) {count} elem"
+msgstr[0] "kb. {count} perc"
+msgstr[1] "kb. {count} perc"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1387,9 +1387,8 @@ msgstr "Ez a könyvjelző már nincs az oldalsávban"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "(számlálás: 1) Véglegesen töröld {count} elemet?"
-msgstr[1] ""
-"(számlálás: 0, 2, 3, 4, 5, 6, 7, 8) Véglegesen töröld {count} elemeket?"
+msgstr[0] "Véglegesen törölsz {count} elemet?"
+msgstr[1] "Véglegesen törölsz {count} elemet?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Ezeket az elemeket nem lehet visszanyerni a múltból."
@@ -1660,3 +1659,6 @@ msgstr "Az AppImage hibával lépett ki."
 
 msgid "Could not start the AppImage."
 msgstr "Nem sikerült elindítani az AppImage-t."
+
+msgid "cannot start an unmount"
+msgstr "a leválasztás nem indítható el"

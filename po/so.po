@@ -983,8 +983,8 @@ msgstr "Ma jiraan natiijooyin iswaafaqsan"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} shay"
-msgstr[1] "{count} shayyo"
+msgstr[0] "{count} natiijo iswaafaqsan"
+msgstr[1] "{count} natiijo iswaafaqsan"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1099,8 +1099,8 @@ msgstr "qiyaastii {count} ilbiriqsi"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} shay"
-msgstr[1] "{count} shayyo"
+msgstr[0] "qiyaastii {count} daqiiqad"
+msgstr[1] "qiyaastii {count} daqiiqadood"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1610,3 +1610,6 @@ msgstr "AppImage wuu ku dhamaaday qalad."
 
 msgid "Could not start the AppImage."
 msgstr "Lama bilaabi karin AppImage-ka."
+
+msgid "cannot start an unmount"
+msgstr "ma bilaabi karto ka-saarista"

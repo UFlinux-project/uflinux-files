@@ -644,8 +644,8 @@ msgstr "Bir ad gerekiyor."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "(sayı 1) {count} öğe"
-msgstr[1] "(sayılar 0, 2, 3, 4, 5, 6, 7, 8) {count} öğe"
+msgstr[0] "{count} öğe"
+msgstr[1] "{count} öğe"
 
 msgid "Applications"
 msgstr "Uygulamalar"
@@ -1007,8 +1007,8 @@ msgstr "Eşleşme yok"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(sayı 1) {count} öğe"
-msgstr[1] "(sayılar 0, 2, 3, 4, 5, 6, 7, 8) {count} öğe"
+msgstr[0] "{count} eşleşme"
+msgstr[1] "{count} eşleşme"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1127,8 +1127,8 @@ msgstr "yaklaşık {count} saniye"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(sayı 1) {count} öğe"
-msgstr[1] "(sayılar 0, 2, 3, 4, 5, 6, 7, 8) {count} öğe"
+msgstr[0] "yaklaşık {count} dakika"
+msgstr[1] "yaklaşık {count} dakika"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1380,8 +1380,8 @@ msgstr "O kitapçık artık kenar çubuğunda değil"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "(sayı 1) {count} öğeyi kalıcı olarak sil?"
-msgstr[1] "(sayılar 0, 2, 3, 4, 5, 6, 7, 8) {count} öğeleri kalıcı olarak sil?"
+msgstr[0] "{count} öğeyi kalıcı olarak sil?"
+msgstr[1] "{count} öğeyi kalıcı olarak sil?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Bu öğeler Çöp'ten geri getirilemez."
@@ -1647,3 +1647,6 @@ msgstr "AppImage bir hatayla çıktı."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage başlatılamadı."
+
+msgid "cannot start an unmount"
+msgstr "ayırma başlatılamadı"

@@ -1000,8 +1000,8 @@ msgstr "യോജിക്കുന്നതൊന്നുമില്ല"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} ഐറ്റം"
-msgstr[1] "{count} ഐറ്റങ്ങൾ"
+msgstr[0] "{count} കണ്ടെത്തൽ"
+msgstr[1] "{count} കണ്ടെത്തലുകൾ"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1119,8 +1119,8 @@ msgstr "ഏകദേശം {count} സെക്കൻഡ്"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} ഐറ്റം"
-msgstr[1] "{count} ഐറ്റങ്ങൾ"
+msgstr[0] "ഏകദേശം {count} മിനിറ്റ്"
+msgstr[1] "ഏകദേശം {count} മിനിറ്റ്"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1629,3 +1629,6 @@ msgstr "ഒരു പിശകോടെ AppImage ഒഴിഞ്ഞു."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage ആരംഭിക്കാൻ കഴിഞ്ഞില്ല."
+
+msgid "cannot start an unmount"
+msgstr "അൺമൗണ്ട് ചെയ്യാൻ കഴിഞ്ഞില്ല"

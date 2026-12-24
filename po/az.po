@@ -989,8 +989,8 @@ msgstr "Uyğunluq tapılmadı"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} element"
-msgstr[1] "{count} elementlər"
+msgstr[0] "{count} uyğunluq"
+msgstr[1] "{count} uyğunluq"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1110,8 +1110,8 @@ msgstr "təxminən {count} saniyə"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} element"
-msgstr[1] "{count} elementlər"
+msgstr[0] "təxminən {count} dəqiqə"
+msgstr[1] "təxminən {count} dəqiqə"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1625,3 +1625,6 @@ msgstr "AppImage xəta ilə çıxdı."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage başladılmadı."
+
+msgid "cannot start an unmount"
+msgstr "sökülməyə başlamaq mümkün olmadı"

@@ -642,8 +642,8 @@ msgstr "Der kræves et navn."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "(antal 1) {count} element"
-msgstr[1] "(antal 0, 2, 3, 4, 5, 6, 7, 8) {count} elementer"
+msgstr[0] "{count} element"
+msgstr[1] "{count} elementer"
 
 msgid "Applications"
 msgstr "Programmer"
@@ -1005,8 +1005,8 @@ msgstr "Ingen match"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(antal 1) {count} element"
-msgstr[1] "(antal 0, 2, 3, 4, 5, 6, 7, 8) {count} elementer"
+msgstr[0] "{count} træffer"
+msgstr[1] "{count} træffere"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1122,8 +1122,8 @@ msgstr "omkring {count} sekunder"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(antal 1) {count} element"
-msgstr[1] "(antal 0, 2, 3, 4, 5, 6, 7, 8) {count} elementer"
+msgstr[0] "omkring {count} minut"
+msgstr[1] "omkring {count} minutter"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1375,8 +1375,8 @@ msgstr "Bogmærket findes ikke længere i sidebjælken"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "(antal 1) Slet {count} element permanentt?"
-msgstr[1] "(antal 0, 2, 3, 4, 5, 6, 7, 8) Slet {count} elementer permanentt?"
+msgstr[0] "Slet {count} element permanentt?"
+msgstr[1] "Slet {count} elementer permanentt?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Disse elementer kan ikke genoprettes fra Skalde."
@@ -1643,3 +1643,6 @@ msgstr "AppImage'en afsluttede med en fejl."
 
 msgid "Could not start the AppImage."
 msgstr "Kunne ikke starte AppImage."
+
+msgid "cannot start an unmount"
+msgstr "kan ikke starte en afmontering"

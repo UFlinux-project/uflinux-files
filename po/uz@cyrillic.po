@@ -993,8 +993,8 @@ msgstr "Мос келишлар йўқ"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} буюм"
-msgstr[1] "{count} буюм"
+msgstr[0] "{count} мослик"
+msgstr[1] "{count} мослик"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1112,8 +1112,8 @@ msgstr "тахминан {count} сония"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} буюм"
-msgstr[1] "{count} буюм"
+msgstr[0] "тахминан {count} дақиқа"
+msgstr[1] "тахминан {count} дақиқа"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1629,3 +1629,6 @@ msgstr "AppImage хато билан тугади."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage ни ишга тушириб бўлмади."
+
+msgid "cannot start an unmount"
+msgstr "o'chirishni бошлаб bo'lmadi"

@@ -967,7 +967,7 @@ msgstr "Pa gen match"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} atik"
+msgstr[0] "{count} rezilta"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1080,7 +1080,7 @@ msgstr "anviwon {count} segonn"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} atik"
+msgstr[0] "anviwon {count} minit"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1578,3 +1578,6 @@ msgstr "AppImage la fini ak yon erè."
 
 msgid "Could not start the AppImage."
 msgstr "Pa t ka demare AppImage la."
+
+msgid "cannot start an unmount"
+msgstr "pa ka kòmanse demontaj la"

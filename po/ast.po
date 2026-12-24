@@ -999,8 +999,8 @@ msgstr "Nun hai coincidencies"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} elemento"
-msgstr[1] "{count} elementos"
+msgstr[0] "{count} coincidencia"
+msgstr[1] "{count} coincidencies"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1117,8 +1117,8 @@ msgstr "unos {count} segundos"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} elemento"
-msgstr[1] "{count} elementos"
+msgstr[0] "cerca de {count} minutu"
+msgstr[1] "cerca de {count} minutos"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1632,3 +1632,6 @@ msgstr "L'AppImage coló con un erru."
 
 msgid "Could not start the AppImage."
 msgstr "Nun pudo aniciase l'AppImage."
+
+msgid "cannot start an unmount"
+msgstr "nun se pue principiar el desmontaxe"

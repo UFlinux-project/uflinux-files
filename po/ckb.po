@@ -1011,8 +1011,8 @@ msgstr "هیچ هاوکێشەیەک نییە"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} توخم"
-msgstr[1] "{count} توخمەکان"
+msgstr[0] "{count} هاوتا"
+msgstr[1] "{count} هاوتا"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1132,8 +1132,8 @@ msgstr "نزیکەی {count} چرکە"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} توخم"
-msgstr[1] "{count} توخمەکان"
+msgstr[0] "نزیکەی {count} خولەک"
+msgstr[1] "نزیکەی {count} خولەک"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1646,3 +1646,6 @@ msgstr "AppImage بە هەڵەیەک کۆتایی هات."
 
 msgid "Could not start the AppImage."
 msgstr "نەتوانرا AppImage دەست پێبکات."
+
+msgid "cannot start an unmount"
+msgstr "نەتوانرا گرێنەدان دەستپێبکات"

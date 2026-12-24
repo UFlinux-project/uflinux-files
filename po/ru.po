@@ -1011,9 +1011,9 @@ msgstr "Совпадений не найдено"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} элемент"
-msgstr[1] "{count} элемента"
-msgstr[2] "{count} элементов"
+msgstr[0] "{count} совпадение"
+msgstr[1] "{count} совпадения"
+msgstr[2] "{count} совпадений"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1134,9 +1134,9 @@ msgstr "около {count} секунд"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} элемент"
-msgstr[1] "{count} элемента"
-msgstr[2] "{count} элементов"
+msgstr[0] "около {count} минуты"
+msgstr[1] "около {count} минуты"
+msgstr[2] "около {count} минут"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1660,3 +1660,6 @@ msgstr "AppImage завершился с ошибкой."
 
 msgid "Could not start the AppImage."
 msgstr "Не удалось запустить AppImage."
+
+msgid "cannot start an unmount"
+msgstr "не удалось отмонтировать"

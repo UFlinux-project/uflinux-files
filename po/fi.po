@@ -649,8 +649,8 @@ msgstr "Tarvitaan nimi."
 #, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
-msgstr[0] "(kertaa 1) {count} kohde"
-msgstr[1] "(kertaa 0, 2, 3, 4, 5, 6, 7, 8) {count} kohteet"
+msgstr[0] "{count} kohde"
+msgstr[1] "{count} kohdetta"
 
 msgid "Applications"
 msgstr "Sovellukset"
@@ -1014,8 +1014,8 @@ msgstr "Ei osumia"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "(kertaa 1) {count} kohde"
-msgstr[1] "(kertaa 0, 2, 3, 4, 5, 6, 7, 8) {count} kohteet"
+msgstr[0] "{count} osuma"
+msgstr[1] "{count} osumaa"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1136,8 +1136,8 @@ msgstr "noin {count} sekuntia"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "(kertaa 1) {count} kohde"
-msgstr[1] "(kertaa 0, 2, 3, 4, 5, 6, 7, 8) {count} kohteet"
+msgstr[0] "noin {count} minuutti"
+msgstr[1] "noin {count} minuuttia"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1392,8 +1392,8 @@ msgstr "Kirjanmerkki ei ole enää sivupaneelissa"
 #, rust-format
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
-msgstr[0] "(kertaa 1) Poista {count} kohde pysyvästi?"
-msgstr[1] "(kertaa 0, 2, 3, 4, 5, 6, 7, 8) Poista {count} kohteet pysyvästi?"
+msgstr[0] "Poista {count} kohde pysyvästi?"
+msgstr[1] "Poista {count} kohdetta pysyvästi?"
 
 msgid "These items cannot be recovered from Trash."
 msgstr "Nämä kohteet eivät voida palauttaa roskakoriin."
@@ -1659,3 +1659,6 @@ msgstr "AppImage päättyi virheeseen."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage-ta ei voitu käynnistää."
+
+msgid "cannot start an unmount"
+msgstr "irrotusta ei voi aloittaa"

@@ -1004,8 +1004,8 @@ msgstr "Nullos matches"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} itemo"
-msgstr[1] "{count} itemi"
+msgstr[0] "{count} correspondentia"
+msgstr[1] "{count} correspondentias"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1124,8 +1124,8 @@ msgstr "circa {count} secundes"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} itemo"
-msgstr[1] "{count} itemi"
+msgstr[0] "circa {count} minute"
+msgstr[1] "circa {count} minutes"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1641,3 +1641,6 @@ msgstr "Li AppImage exiva con un error."
 
 msgid "Could not start the AppImage."
 msgstr "Ne esset posibli iniciar li AppImage."
+
+msgid "cannot start an unmount"
+msgstr "ne posse comensar un desmontage"

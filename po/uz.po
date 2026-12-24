@@ -1003,8 +1003,8 @@ msgstr "Mos kelishlar yo'q"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} buyum"
-msgstr[1] "{count} buyumlar"
+msgstr[0] "{count} moslik"
+msgstr[1] "{count} moslik"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1126,8 +1126,8 @@ msgstr "taxminan {count} soniya"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} buyum"
-msgstr[1] "{count} buyumlar"
+msgstr[0] "taxminan {count} daqiqa"
+msgstr[1] "taxminan {count} daqiqa"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1655,3 +1655,6 @@ msgstr "AppImage xato bilan tugadi."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage ni ishga tushirib bo‘lmadi."
+
+msgid "cannot start an unmount"
+msgstr "o'chirishni boshlab bo'lmadi"

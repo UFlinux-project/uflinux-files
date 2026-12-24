@@ -980,7 +980,7 @@ msgstr "Туры килгән нәтиҗәләр юк"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} элементлар"
+msgstr[0] "{count} нәтиҗә"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1094,7 +1094,7 @@ msgstr "такрибан {count} секунд"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} элементлар"
+msgstr[0] "такрибан {count} минут"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1596,3 +1596,6 @@ msgstr "AppImage хата белән тәмамланды."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage җибәреп булмады."
+
+msgid "cannot start an unmount"
+msgstr "асмауны башлап булмады"

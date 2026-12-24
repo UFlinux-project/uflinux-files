@@ -1000,8 +1000,8 @@ msgstr "Einki avrik"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} hlutur"
-msgstr[1] "{count} hlutir"
+msgstr[0] "{count} samsvar"
+msgstr[1] "{count} samsvar"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1119,8 +1119,8 @@ msgstr "umleið {count} sekund"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} hlutur"
-msgstr[1] "{count} hlutir"
+msgstr[0] "umleið {count} minutt"
+msgstr[1] "umleið {count} minuttir"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1639,3 +1639,6 @@ msgstr "AppImage endaði við einum villum."
 
 msgid "Could not start the AppImage."
 msgstr "Kundi ikki byrja AppImage."
+
+msgid "cannot start an unmount"
+msgstr "kan ikki byrja avmontering"

@@ -974,7 +974,7 @@ msgstr "ບໍ່ມີຜົນກົງກັນ"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "ສິ່ງຂອງ {count}"
+msgstr[0] "{count} ລາຍການທີ່ກົງກັນ"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1090,7 +1090,7 @@ msgstr "ປະມານ {count} ວິນາທີ"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "ສິ່ງຂອງ {count}"
+msgstr[0] "ປະມານ {count} ນາທີ"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1595,3 +1595,6 @@ msgstr "AppImage ອອກມາພ້ອມຂໍ້ຜິດພາດ."
 
 msgid "Could not start the AppImage."
 msgstr "ບໍ່ສາມາດເລີ່ມ AppImage ໄດ້."
+
+msgid "cannot start an unmount"
+msgstr "ບໍ່ສາມາດເລີ່ມຖອດມັນອອກໄດ້"

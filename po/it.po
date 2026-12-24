@@ -1019,9 +1019,9 @@ msgstr "Nessuna corrispondenza"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} elemento"
-msgstr[1] "{count} elementi"
-msgstr[2] "{count} elementi"
+msgstr[0] "{count} corrispondenza"
+msgstr[1] "{count} corrispondenze"
+msgstr[2] "{count} corrispondenze"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1142,9 +1142,9 @@ msgstr "circa {count} secondi"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} elemento"
-msgstr[1] "{count} elementi"
-msgstr[2] "{count} elementi"
+msgstr[0] "circa {count} minuto"
+msgstr[1] "circa {count} minuti"
+msgstr[2] "circa {count} minuti"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1673,3 +1673,6 @@ msgstr "L’AppImage è terminato con un errore."
 
 msgid "Could not start the AppImage."
 msgstr "Impossibile avviare l’AppImage."
+
+msgid "cannot start an unmount"
+msgstr "impossibile avviare lo smontaggio"

@@ -993,8 +993,8 @@ msgstr "কোনো মিল নাই"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} বস্তু"
-msgstr[1] "{count} বস্তু"
+msgstr[0] "{count} মিল"
+msgstr[1] "{count} মিল"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1110,8 +1110,8 @@ msgstr "প্ৰায় {count} ছেকেণ্ড"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} বস্তু"
-msgstr[1] "{count} বস্তু"
+msgstr[0] "প্ৰায় {count} মিনিট"
+msgstr[1] "প্ৰায় {count} মিনিট"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1621,3 +1621,6 @@ msgstr "AppImage ত্ৰুটিৰ সৈতে বন্ধ হ’ল।"
 
 msgid "Could not start the AppImage."
 msgstr "AppImage আৰম্ভ কৰিব নোৱাৰি।"
+
+msgid "cannot start an unmount"
+msgstr "আনমাউণ্ট আৰম্ভ কৰিব নোৱাৰি"

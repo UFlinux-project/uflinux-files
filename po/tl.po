@@ -982,8 +982,8 @@ msgstr "Walang tugma"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} mga item"
-msgstr[1] "{count} mga item"
+msgstr[0] "{count} tugma"
+msgstr[1] "{count} tugma"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1098,8 +1098,8 @@ msgstr "bandang {count} segundo"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} mga item"
-msgstr[1] "{count} mga item"
+msgstr[0] "bandang {count} minuto"
+msgstr[1] "bandang {count} minuto"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1609,3 +1609,6 @@ msgstr "Natapos ang AppImage may error."
 
 msgid "Could not start the AppImage."
 msgstr "Hindi masimulan ang AppImage."
+
+msgid "cannot start an unmount"
+msgstr "hindim magsimula ng unmount"

@@ -1023,8 +1023,8 @@ msgstr "Κανένας αντίστοιχος αποτέλεσμα"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} στοιχείο"
-msgstr[1] "{count} στοιχεία"
+msgstr[0] "{count} ταίριασμα"
+msgstr[1] "{count} ταιριάγματα"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1148,8 +1148,8 @@ msgstr "περίπου {count} δευτερόλεπτα"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} στοιχείο"
-msgstr[1] "{count} στοιχεία"
+msgstr[0] "περίπου {count} λεπτό"
+msgstr[1] "περίπου {count} λεπτά"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1673,3 +1673,6 @@ msgstr "Το AppImage τερματίστηκε με σφάλμα."
 
 msgid "Could not start the AppImage."
 msgstr "Δεν ήταν δυνατή η εκκίνηση του AppImage."
+
+msgid "cannot start an unmount"
+msgstr "η αποπροσάρτηση δεν μπόρεσε να ξεκινήσει"

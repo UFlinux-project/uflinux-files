@@ -998,8 +998,8 @@ msgstr "பொருத்தங்கள் இல்லை"
 #, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
-msgstr[0] "{count} பொருள்"
-msgstr[1] "{count} பொருட்கள்"
+msgstr[0] "{count} பொருத்தம்"
+msgstr[1] "{count} பொருத்தம்"
 
 #, rust-format
 msgid "Search is not available: {reason}"
@@ -1114,8 +1114,8 @@ msgstr "சுமார் {count} வினாடிகள்"
 #, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
-msgstr[0] "{count} பொருள்"
-msgstr[1] "{count} பொருட்கள்"
+msgstr[0] "சுமார் {count} நிமிடம்"
+msgstr[1] "சுமார் {count} நிமிடம்"
 
 #, rust-format
 msgid "about {count} hour"
@@ -1448,7 +1448,7 @@ msgid "Invalid name or path"
 msgstr "செல்லாத பெயர் அல்லது பாதை"
 
 msgid "This folder is read-only."
-msgstr "இந்த پوشி எழுதுவதற்கு மட்டுமே."
+msgstr "இந்தக் கோப்புறை படிக்க மட்டுமே."
 
 msgid "Open Desktop in Files"
 msgstr "கோப்புகளில் மேல்மேசையைத் திற"
@@ -1472,7 +1472,7 @@ msgid "Could not read the dropped files."
 msgstr "நீக்கப்பட்ட கோப்புகளைப் படிக்க முடியவில்லை."
 
 msgid "A folder cannot be dropped into itself."
-msgstr "ஒரு پوشி தனக்குள் விட முடியாது."
+msgstr "ஒரு கோப்புறையை அதனுள்ளேயே விட முடியாது."
 
 msgid "The link target is unavailable or invalid."
 msgstr "இணைப்பு இலக்கு கிடைக்காதது அல்லது செல்லாதது."
@@ -1626,3 +1626,6 @@ msgstr "AppImage பிழையுடன் முடிந்தது."
 
 msgid "Could not start the AppImage."
 msgstr "AppImage-ஐத் தொடங்க முடியவில்லை."
+
+msgid "cannot start an unmount"
+msgstr "அன்மவுண்டைத் தொடங்க முடியவில்லை"
