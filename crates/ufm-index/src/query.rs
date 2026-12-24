@@ -379,8 +379,7 @@ pub fn build_query(handle: &IndexHandle, request: &Request) -> Result<Box<dyn Qu
         // All words must match. Only the last word can still be incomplete.
         if index + 1 == words.len() {
             for field in std::iter::once(fields.name).chain(content.filter(|_| apps)) {
-                let mut prefix =
-                    PhrasePrefixQuery::new(vec![Term::from_field_text(field, word)]);
+                let mut prefix = PhrasePrefixQuery::new(vec![Term::from_field_text(field, word)]);
                 prefix.set_max_expansions(MAX_EXPANSIONS);
                 clauses.push((
                     Occur::Should,
@@ -696,21 +695,31 @@ mod tests {
     fn a_hyphenated_filename_requires_every_word_and_ranks_the_exact_name_first() {
         let dir = tempfile::tempdir().expect("tempdir");
         let handle = handle(dir.path());
-        index(&handle, [
-            folder("/home/u/9"),
-            file("/home/u/9/qa-scan-9-19999.txt"),
-            file("/home/u/9/qa-scan-9-199990.txt"),
-            file("/home/u/9/qa-scan-9-19998.txt"),
-            file("/home/u/9/qa-other-9-19999.txt"),
-        ]);
-        let hits = search(&handle, &Request {
-            text: "qa-scan-9-19999".into(),
-            ..Request::default()
-        }).expect("search");
-        assert_eq!(paths(&hits), [
-            "/home/u/9/qa-scan-9-19999.txt",
-            "/home/u/9/qa-scan-9-199990.txt",
-        ]);
+        index(
+            &handle,
+            [
+                folder("/home/u/9"),
+                file("/home/u/9/qa-scan-9-19999.txt"),
+                file("/home/u/9/qa-scan-9-199990.txt"),
+                file("/home/u/9/qa-scan-9-19998.txt"),
+                file("/home/u/9/qa-other-9-19999.txt"),
+            ],
+        );
+        let hits = search(
+            &handle,
+            &Request {
+                text: "qa-scan-9-19999".into(),
+                ..Request::default()
+            },
+        )
+        .expect("search");
+        assert_eq!(
+            paths(&hits),
+            [
+                "/home/u/9/qa-scan-9-19999.txt",
+                "/home/u/9/qa-scan-9-199990.txt",
+            ]
+        );
     }
 
     #[test]

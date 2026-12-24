@@ -287,8 +287,7 @@ fn enrich_filesystem(node: &mut Value, objects: &Objects) {
                 node[field_name] = data.into();
             }
         }
-        node["udisks-blank"] =
-            (value("IdType") == Some("") && value("IdUsage") == Some("")).into();
+        node["udisks-blank"] = (value("IdType") == Some("") && value("IdUsage") == Some("")).into();
         node["udisks-automount"] = (property(block, "HintAuto")
             && !property(block, "HintSystem")
             && !property(block, "HintIgnore"))
@@ -1090,7 +1089,10 @@ mod tests {
 
         for path in ["/dev/sdb", "/dev/sdb1"] {
             let block = Props::from([
-                ("Device".into(), [path.as_bytes(), &[0]].concat().to_variant()),
+                (
+                    "Device".into(),
+                    [path.as_bytes(), &[0]].concat().to_variant(),
+                ),
                 ("IdType".into(), "vfat".to_variant()),
                 ("IdLabel".into(), "QAUSB".to_variant()),
                 ("IdUUID".into(), "C001-FEED".to_variant()),
