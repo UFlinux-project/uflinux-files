@@ -495,7 +495,9 @@ impl Picker {
         bar.set_title_widget(Some(&controls));
         let nav = |icon: &str, label: &str, action: &str| {
             let button = gtk::Button::from_icon_name(icon);
-            button.set_tooltip_text(Some(&crate::tr(label)));
+            let label = crate::tr(label);
+            button.set_tooltip_text(Some(&label));
+            button.update_property(&[gtk::accessible::Property::Label(&label)]);
             button.set_action_name(Some(action));
             navigation.append(&button);
             button

@@ -79,6 +79,8 @@ use tabs::Deck;
 // [`living`].
 thread_local! {
     static STALE_MOUNTS: RefCell<std::collections::HashSet<PathBuf>> = RefCell::new(std::collections::HashSet::new());
+    static MOUNT_WATCH: Cell<bool> = const { Cell::new(false) };
+    static SWEEPING: Cell<bool> = const { Cell::new(false) };
     static CHECKING_MOUNTS: Cell<bool> = const { Cell::new(false) };
     static DEVICES: RefCell<Vec<Card>> = const { RefCell::new(Vec::new()) };
     static ATTEMPTED: RefCell<std::collections::HashSet<String>> = RefCell::new(std::collections::HashSet::new());
@@ -436,6 +438,7 @@ pub fn open(app: &gtk::Application, urls: &[String]) {
 
 fn open_at(app: &gtk::Application, start: Location, mode: ViewMode) -> Option<Ctx> {
     let adw_window = adw::ApplicationWindow::new(app);
+    adw_window.add_css_class("uflinux-sidebar-window");
     let window: gtk::ApplicationWindow = adw_window.clone().upcast();
     window.set_default_size(1080, 680);
     let deck = Deck::new(&window);
@@ -460,23 +463,7 @@ fn open_at(app: &gtk::Application, start: Location, mode: ViewMode) -> Option<Ct
             }
         },
     )));
-    sweep_on_idle(Rc::downgrade(&ctx.shared));
-    glib::timeout_add_local(Duration::from_secs(2), {
-        let deck = Rc::downgrade(&deck);
-        move || {
-            let Some(deck) = deck.upgrade() else {
-                return glib::ControlFlow::Break;
-            };
-            if let Some(ctx) = deck.active()
-                && living()
-                    .first()
-                    .is_some_and(|first| first.window == ctx.window)
-            {
-                check_mounts(&ctx);
-            }
-            glib::ControlFlow::Continue
-        }
-    });
+    watch_mounts();
     Some(ctx)
 }
 
@@ -930,6 +917,7 @@ fn build_content(ctx: &Ctx, panel: &Panel, deck: &Rc<Deck>) {
 
     let split = &ctx.sidebar_split;
     let nav = adw::ToolbarView::new();
+    nav.add_css_class("ufm-sidebar-toolbar");
     let bar = adw::HeaderBar::new();
     bar.set_title_widget(Some(&adw::WindowTitle::new(&crate::tr("Files"), "")));
     bar.pack_end(
@@ -1534,6 +1522,9 @@ fn display_state(runner: &Runner, id: &str) -> ufm_mount::MountState {
 // One outstanding probe for all windows, separate from local hotplug discovery.
 // A stuck FUSE daemon must never hold up a window or queue more probes.
 fn check_mounts(ctx: &Ctx) {
+    if CHECKING_MOUNTS.get() {
+        return;
+    }
     let points = {
         let state = ctx.shared.state.borrow();
         state
@@ -1548,9 +1539,10 @@ fn check_mounts(ctx: &Ctx) {
             })
             .collect::<Vec<_>>()
     };
-    if points.is_empty() || CHECKING_MOUNTS.with(|busy| busy.replace(true)) {
+    if points.is_empty() {
         return;
     }
+    CHECKING_MOUNTS.set(true);
     glib::spawn_future_local(async move {
         let reply = gio::spawn_blocking(move || {
             let observer = ufm_mount::monitor::Observer::new();
@@ -2834,7 +2826,9 @@ fn header(ctx: &Ctx) -> adw::HeaderBar {
     let controls = gtk::Box::new(gtk::Orientation::Horizontal, 6);
     let sidebar = gtk::Button::from_icon_name("sidebar-show-symbolic");
     sidebar.set_action_name(Some("win.sidebar"));
-    sidebar.set_tooltip_text(Some(&crate::tr("Toggle Sidebar (F9)")));
+    let toggle = crate::tr("Toggle Sidebar (F9)");
+    sidebar.set_tooltip_text(Some(&toggle));
+    sidebar.update_property(&[gtk::accessible::Property::Label(&toggle)]);
 
     if let Some(deck) = ctx.deck.upgrade() {
         let tabs = adw::TabButton::new();
@@ -5516,29 +5510,38 @@ fn install_accels(app: &gtk::Application) {
     }
 }
 
-/// Detach a mount that has not been read through recently. The reference is
-/// weak: a window that is gone has nothing left to time out.
-fn sweep_on_idle(shared: Weak<Shared>) {
-    glib::source::timeout_add_local(SWEEP_INTERVAL, move || {
-        let Some(shared) = shared.upgrade() else {
+// Mount state is shared by the process. Use one timer regardless of how
+// many windows or tabs are open, and never tie it to the first tab's lifetime.
+fn watch_mounts() {
+    if MOUNT_WATCH.replace(true) {
+        return;
+    }
+    let mut last_sweep = std::time::Instant::now();
+    glib::timeout_add_seconds_local(2, move || {
+        let first = OPEN.with_borrow(|windows| windows.first().map(|w| w.ctx.clone()));
+        let Some(ctx) = first else {
+            MOUNT_WATCH.set(false);
             return glib::ControlFlow::Break;
         };
-        drop(shared);
-        // Detaching stale FUSE mounts can block. Only one sweep may run.
-        glib::spawn_future_local(async {
-            let result =
-                gio::spawn_blocking(|| Runner::open(Layout::system()).auto_unmount()).await;
-            if let Ok(Ok(sweep)) = result
-                && !sweep.removed().is_empty()
-            {
-                for ctx in living() {
-                    for item in sweep.removed() {
-                        ctx.shared.readers.invalidate_around(&item.path);
+        check_mounts(&ctx);
+        if last_sweep.elapsed() >= SWEEP_INTERVAL && !SWEEPING.replace(true) {
+            last_sweep = std::time::Instant::now();
+            glib::spawn_future_local(async {
+                let result =
+                    gio::spawn_blocking(|| Runner::open(Layout::system()).auto_unmount()).await;
+                SWEEPING.set(false);
+                if let Ok(Ok(sweep)) = result
+                    && !sweep.removed().is_empty()
+                {
+                    for ctx in living() {
+                        for item in sweep.removed() {
+                            ctx.shared.readers.invalidate_around(&item.path);
+                        }
                     }
+                    tell_windows_about_mounts();
                 }
-                tell_windows_about_mounts();
-            }
-        });
+            });
+        }
         glib::ControlFlow::Continue
     });
 }

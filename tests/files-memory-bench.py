@@ -205,7 +205,13 @@ def bus_has(name):
     return f"'{name}'" in out
 
 
-def window_up():
+def bus_owner(name, pid):
+    out = bus_call("org.freedesktop.DBus", "/org/freedesktop/DBus",
+                   "org.freedesktop.DBus.GetConnectionUnixProcessID", name)
+    return f"uint32 {pid}," in out
+
+
+def window_up(pid):
     """Whether a window's action group has reached the bus.
 
     A proxy for "the window is on screen", and labelled as one in the report: the object
@@ -215,6 +221,9 @@ def window_up():
     script. `DescribeAll` takes no arguments and answers with every action the window has;
     `back` is in all of them, and an error reply is not.
     """
+    # Probing an unowned name can auto-start a different installed build.
+    if not bus_owner(FILES_NAME, pid):
+        return False
     out = bus_call(FILES_NAME, f"{FILES_OBJECT}/window/1", "org.gtk.Actions.DescribeAll")
     return "back" in out and "GDBus.Error" not in out
 
@@ -343,17 +352,21 @@ class Bench:
             return skipped("no uflinux-files-provider to measure")
         proc = Process([self.provider_binary], self.env(),
                        self.root / "provider.log", "provider")
-        if not wait_for(lambda: bus_has(PROVIDER_NAME), 20):
+        if not wait_for(lambda: bus_owner(PROVIDER_NAME, proc.pid), 20):
             proc.stop()
             return skipped("the provider never took its bus name")
         settled = proc.mem()
-        before = proc.fds()
+        startup_fds = proc.fds()
         provider_call("GetModel", '{"method":"get-model"}')
         exercised = proc.mem()
+        # Name ownership precedes setup of the inotify watch and wake pipe.
+        # The first reply means the provider has reached its main loop.
+        before = proc.fds()
         warmed = proc.mem()
         for _ in range(self.cycles):
             provider_call("GetModel", '{"method":"get-model"}')
         result = measure(proc, settled, exercised, warmed, before, self.cycles)
+        result["startup_fds"] = startup_fds
         proc.stop()
         return result
 
@@ -369,7 +382,7 @@ class Bench:
         started = time.monotonic()
         proc = Process([self.binary, folder.as_uri()], self.env(),
                        self.root / "window.log", "window")
-        if not wait_for(window_up, 30):
+        if not wait_for(lambda: window_up(proc.pid), 30):
             proc.stop()
             return None, skipped("no window appeared"), skipped("no window appeared")
         cold_ms = int((time.monotonic() - started) * 1000)
@@ -447,7 +460,7 @@ class Bench:
         (self.config / "index.json").write_text(json.dumps(
             {"version": 1, "roots": [{"path": str(tree), "content": "off"}]}))
         proc = Process([self.searchd], self.env(), self.root / "searchd.log", "searchd")
-        if not wait_for(lambda: bus_has(SEARCH_NAME), 20):
+        if not wait_for(lambda: bus_owner(SEARCH_NAME, proc.pid), 20):
             proc.stop()
             return skipped("the indexer never took its bus name"), skipped("no bus name")
 
@@ -467,9 +480,9 @@ class Bench:
             return max((index.get("records", 0) for index in status.get("indexes", [])),
                        default=0)
 
-        if not wait_for(lambda: (records() or 0) > 0, 900):
+        if not wait_for(lambda: (records() or 0) >= docs, 900):
             proc.stop()
-            return skipped("the index never filled in"), skipped("the index never filled in")
+            return skipped("the index never reached the requested document count"), skipped("the index never reached the requested document count")
         idle = proc.mem()
         before = proc.fds()
         search_call("SearchFiles", '{"method":"search-files","text":"f0"}')
@@ -496,11 +509,11 @@ class Bench:
             (self.desktop / f"item{index}.txt").write_text("x")
         proc = Process([self.provider_binary], self.env(),
                        self.root / "desktop.log", "desktop-provider")
-        if not wait_for(lambda: bus_has(PROVIDER_NAME), 20):
+        if not wait_for(lambda: bus_owner(PROVIDER_NAME, proc.pid), 20):
             proc.stop()
             return skipped("the provider never took its bus name")
         settled = proc.mem()
-        before = proc.fds()
+        startup_fds = proc.fds()
         # `monitors` is an array, because a grid that stopped being mentioned is a
         # monitor that was unplugged; the cell fields are `cell_w` and `cell_h`, and the
         # request refuses a field it does not know.
@@ -508,10 +521,14 @@ class Bench:
                       '{"method":"set-geometry","monitors":[{"monitor":0,"columns":10,'
                       '"rows":20,"cell_w":96,"cell_h":96}]}')
         exercised = proc.mem()
+        # Name ownership precedes setup of the inotify watch and wake pipe.
+        # The first reply means the provider has reached its main loop.
+        before = proc.fds()
         warmed = proc.mem()
         for _ in range(self.cycles):
             provider_call("GetModel", '{"method":"get-model"}')
         result = measure(proc, settled, exercised, warmed, before, self.cycles)
+        result["startup_fds"] = startup_fds
         if not result.get("skipped"):
             result["items"] = len(list(self.desktop.iterdir()))
         proc.stop()
@@ -599,11 +616,15 @@ def own_bus():
     behind when the script is interrupted. The marker stops a loop in case the bus never
     arrives.
     """
-    if os.environ.get(MARKER) or not shutil.which("dbus-run-session"):
+    if os.environ.get(MARKER):
         return
-    os.environ[MARKER] = "1"
-    os.execvpe("dbus-run-session", ["dbus-run-session", "--", sys.executable, *sys.argv],
-               os.environ)
+    if not shutil.which("dbus-run-session"):
+        sys.exit("dbus-run-session is required for an isolated measurement")
+    # Portal activation can start the installed desktop and its own provider.
+    # A private bus without service directories measures only the requested builds.
+    config = Path(__file__).with_name("private-bus.conf")
+    os.execvpe("dbus-run-session", ["dbus-run-session", f"--config-file={config}", "--",
+                                   sys.executable, *sys.argv], {**os.environ, MARKER: "1"})
 
 
 def own_compositor(root):
@@ -661,8 +682,12 @@ def main():
     provider = args.provider_binary or str(binary.parent / "uflinux-files-provider")
 
     had_display = bool(os.environ.get("WAYLAND_DISPLAY"))
-    if not had_display:
-        own_bus()
+    # Each child uses a fresh runtime directory. Resolve a relative Wayland
+    # socket against the original directory before replacing it.
+    if had_display and os.environ.get("XDG_RUNTIME_DIR"):
+        os.environ["WAYLAND_DISPLAY"] = os.path.join(
+            os.environ["XDG_RUNTIME_DIR"], os.environ["WAYLAND_DISPLAY"])
+    own_bus()
     root = Path(tempfile.mkdtemp(prefix="ufm-mem-"))
     lab = None if had_display else own_compositor(root)
     if lab:

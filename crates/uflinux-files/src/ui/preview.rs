@@ -1130,7 +1130,11 @@ mod tests {
             let content = preview.pop.child().expect("a body");
             let node = find(&content, "ufm-preview-text").expect("a text pane for a text file");
             let label = node.downcast_ref::<gtk::Label>().expect("a label");
-            assert_eq!(label.text(), "(reading\u{2026})", "the pane starts honest");
+            assert_eq!(
+                label.text(),
+                crate::tr("(Reading…)"),
+                "the pane starts honest"
+            );
             // The reply, delivered the way the window's event handling does.
             let token = PENDING
                 .with(|pending| pending.borrow().first().map(|item| item.token))

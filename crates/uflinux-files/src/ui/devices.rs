@@ -86,8 +86,26 @@ struct Inventory {
     pending: RefCell<Option<glib::SourceId>>,
     watch: RefCell<Option<gio::FileMonitor>>,
     udisks: RefCell<Vec<gio::SignalSubscription>>,
+    service_present: Cell<bool>,
+    unwatch: std::cell::OnceCell<Box<dyn FnOnce()>>,
+    recovery: RefCell<Option<glib::SourceId>>,
 }
 thread_local! {static INVENTORY:Rc<Inventory>=Inventory::start();}
+impl Drop for Inventory {
+    fn drop(&mut self) {
+        if let Some(unwatch) = self.unwatch.take() {
+            unwatch();
+        }
+        if let Some(timer) = self.recovery.take() {
+            timer.remove();
+        }
+    }
+}
+
+fn recovery_delay(dev: bool, udisks: bool) -> Duration {
+    Duration::from_secs(if dev && udisks { 120 } else { 30 })
+}
+
 impl Inventory {
     fn start() -> Rc<Self> {
         let inv = Rc::new(Self::default());
@@ -128,41 +146,72 @@ impl Inventory {
             let Some(inv) = weak.upgrade() else {
                 return;
             };
+            let owner = move |present| {
+                if let Some(inv) = weak.upgrade() {
+                    inv.service_present.set(present);
+                    inv.schedule();
+                }
+            };
+            let appeared = owner.clone();
+            let id = gio::bus_watch_name_on_connection(
+                &bus,
+                SERVICE,
+                gio::BusNameWatcherFlags::NONE,
+                move |_, _, _| appeared(true),
+                move |_, _| owner(false),
+            );
+            let _ = inv.unwatch.set(Box::new(move || gio::bus_unwatch_name(id)));
+            let weak = Rc::downgrade(&inv);
             let changed = move |_: gio::DBusSignalRef<'_>| {
                 if let Some(inv) = weak.upgrade() {
                     inv.schedule();
                 }
             };
-            inv.udisks.borrow_mut().extend([
-                bus.subscribe_to_signal(
-                    Some(SERVICE),
-                    Some("org.freedesktop.DBus.ObjectManager"),
-                    None,
-                    Some("/org/freedesktop/UDisks2"),
-                    None,
-                    gio::DBusSignalFlags::NONE,
-                    changed.clone(),
-                ),
-                bus.subscribe_to_signal(
+            let mut subscriptions = inv.udisks.borrow_mut();
+            subscriptions.push(bus.subscribe_to_signal(
+                Some(SERVICE),
+                Some("org.freedesktop.DBus.ObjectManager"),
+                None,
+                Some("/org/freedesktop/UDisks2"),
+                None,
+                gio::DBusSignalFlags::NONE,
+                changed.clone(),
+            ));
+            for interface in [BLOCK, FS, DRIVE] {
+                subscriptions.push(bus.subscribe_to_signal(
                     Some(SERVICE),
                     Some("org.freedesktop.DBus.Properties"),
                     Some("PropertiesChanged"),
                     None,
-                    Some(BLOCK),
+                    Some(interface),
                     gio::DBusSignalFlags::NONE,
-                    changed,
-                ),
-            ]);
-        });
-        let weak = Rc::downgrade(&inv);
-        glib::timeout_add_local(Duration::from_secs(30), move || {
-            let Some(inv) = weak.upgrade() else {
-                return glib::ControlFlow::Break;
-            };
-            inv.schedule();
-            glib::ControlFlow::Continue
+                    changed.clone(),
+                ));
+            }
         });
         inv
+    }
+
+    // Count from the latest scan. Events reset the deadline and a picker
+    // with no remaining listeners stops polling after the cache expires.
+    fn arm_recovery(self: &Rc<Self>) {
+        let delay = recovery_delay(
+            self.watch
+                .borrow()
+                .as_ref()
+                .is_some_and(|watch| !watch.is_cancelled()),
+            self.service_present.get(),
+        );
+        let weak = Rc::downgrade(self);
+        let timer = glib::timeout_add_local_once(delay, move || {
+            if let Some(inv) = weak.upgrade() {
+                inv.recovery.take();
+                inv.schedule();
+            }
+        });
+        if let Some(old) = self.recovery.replace(Some(timer)) {
+            old.remove();
+        }
     }
     fn schedule(self: &Rc<Self>) {
         self.cards.take();
@@ -204,6 +253,10 @@ impl Inventory {
                 inv.load();
                 return;
             }
+            if inv.pending.borrow().is_some() {
+                return;
+            }
+            inv.arm_recovery();
             let cards = result.unwrap_or_default();
             inv.cards.replace(Some(cards.clone()));
             for cb in inv.listeners() {
@@ -910,6 +963,16 @@ fn eject(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn fast_recovery_when_either_monitor_is_missing() {
+        for dev in [true, false] {
+            for bus in [true, false] {
+                let seconds = super::recovery_delay(dev, bus).as_secs();
+                assert_eq!(seconds, if dev && bus { 120 } else { 30 });
+            }
+        }
+    }
+
     use super::*;
 
     fn volumes(node: &Value) -> Vec<Volume> {

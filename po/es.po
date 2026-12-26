@@ -1211,8 +1211,8 @@ msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "No se pudo restaurar {name} ({error}). Original guardado en {place}"
 
 #, rust-format
-msgid "{count} of {shown} item selected"
-msgid_plural "{count} of {shown} items selected"
+msgid "{count} item selected out of {shown}"
+msgid_plural "{count} items selected out of {shown}"
 msgstr[0] "{count} de {shown} elemento seleccionado"
 msgstr[1] "{count} de {shown} elementos seleccionados"
 msgstr[2] "{count} de {shown} elementos seleccionados"

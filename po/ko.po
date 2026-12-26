@@ -1184,8 +1184,8 @@ msgstr ""
 "{name}을(를) 복원할 수 없습니다 ({error}). 원본을 {place}에 저장했습니다"
 
 #, rust-format
-msgid "{count} of {shown} item selected"
-msgid_plural "{count} of {shown} items selected"
+msgid "{count} item selected out of {shown}"
+msgid_plural "{count} items selected out of {shown}"
 msgstr[0] "{count}개 선택됨 / 전체 {shown}개"
 
 # Matched against installed GNOME translation catalogs.

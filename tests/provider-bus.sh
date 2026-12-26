@@ -13,8 +13,8 @@
 #   cargo build -p uflinux-files-provider
 #   tests/provider-bus.sh target/debug/uflinux-files-provider
 #
-# With no session bus around — which is the case in a build chroot or a container — it
-# starts a private bus for itself. Needs `dbus-run-session` and `gdbus` either way; on
+# Always start a private bus, including inside another test session.
+# This requires `dbus-run-session` and `gdbus`. On
 # Alpine those come from `dbus` and `glib` separately, and only the former has to be named
 # as a build dependency, since anything that can compile this package already has `glib`.
 # It exits non-zero on the first answer that is not what the protocol says, so it can be
@@ -36,8 +36,10 @@ command -v gdbus >/dev/null || { echo "need gdbus" >&2; exit 2; }
 
 # A bus of our own rather than the developer's, so a failure cannot leave anything
 # attached to a running session and so the check works in a chroot.
-if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
-    exec dbus-run-session sh "$0" "$BIN"
+if [ "${2:-}" != --private-bus ]; then
+    # A portal launched here can keep the harness pipes open past shutdown.
+    unset WAYLAND_DISPLAY DISPLAY
+    exec dbus-run-session --config-file="$(dirname "$0")/private-bus.conf" -- sh "$0" "$BIN" --private-bus
 fi
 
 ROOT=$(mktemp -d)
@@ -84,6 +86,12 @@ call() {
     gdbus call --session -d "$IFACE" -o "$OBJ" -m "$IFACE.$1" "$2" 2>&1 || :
 }
 
+# Introspecting an unowned name can auto-start the installed provider.
+owned() {
+    gdbus call --session -d org.freedesktop.DBus -o /org/freedesktop/DBus \
+        -m org.freedesktop.DBus.NameHasOwner "$IFACE" | grep -q 'true'
+}
+
 introspect() {
     gdbus introspect --session --xml -d "$IFACE" -o "$OBJ" 2>&1
 }
@@ -123,11 +131,12 @@ pid=$!
 # answers the first model exists. The loop covers process start, not the read.
 i=0
 while [ "$i" -lt 100 ]; do
-    if introspect >/dev/null 2>&1; then break; fi
+    if owned; then break; fi
     i=$((i + 1))
     sleep 0.1
 done
 
+owned || { cat "$ROOT/provider.log" >&2; exit 1; }
 xml=$(introspect)
 expect "the interface is claimable" "interface name=\"$IFACE\"" "$xml"
 expect "every method is introspectable" "<method name=\"RequestThumbnail\">" "$xml"
@@ -366,7 +375,7 @@ test -f "$DESKTOP/fixture (2).desktop"
 kill "$mon" 2>/dev/null || true
 kill -TERM "$pid"
 wait "$pid" 2>/dev/null || true
-if introspect >/dev/null 2>&1; then
+if owned; then
     echo "FAIL the interface is still owned after SIGTERM"
     exit 1
 fi

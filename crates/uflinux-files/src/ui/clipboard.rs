@@ -221,7 +221,7 @@ pub async fn read(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use gtk::prelude::DisplayExt;
+    use gtk::prelude::{DisplayExt, GtkWindowExt};
     #[test]
     fn native_clipboard_round_trip_preserves_cut_and_file_identity() {
         crate::ui::tk::ui(|| {
@@ -230,7 +230,23 @@ mod tests {
             std::fs::write(&path, "contents").unwrap();
             let readers = Arc::new(Readers::local_only());
             let entry = readers.metadata(&Location::file(&path)).unwrap();
-            let clipboard = gdk::Display::default().unwrap().clipboard();
+            // Wayland delivers the selection to the focused client. Let the
+            // initial selection arrive before publishing our own.
+            let window = gtk::Window::new();
+            window.present();
+            let display = gdk::Display::default().unwrap();
+            if display.type_().name() == "GdkWaylandDisplay" {
+                let start = std::time::Instant::now();
+                while !window.is_active() {
+                    assert!(
+                        start.elapsed() < std::time::Duration::from_secs(5),
+                        "Wayland clipboard tests need a seat with keyboard focus"
+                    );
+                    glib::MainContext::default().iteration(false);
+                    std::thread::sleep(std::time::Duration::from_millis(1));
+                }
+            }
+            let clipboard = display.clipboard();
             publish(&clipboard, &[entry], Transfer::Move).unwrap();
             assert!(available(&clipboard));
             assert!(is_cut(&Location::file(&path)));
@@ -252,6 +268,7 @@ mod tests {
                 glib::MainContext::default().iteration(false);
                 std::thread::sleep(std::time::Duration::from_millis(1));
             };
+            window.close();
             let (entries, transfer) = result.unwrap();
             assert_eq!(entries.len(), 1);
             assert_eq!(entries[0].location, Location::file(path));

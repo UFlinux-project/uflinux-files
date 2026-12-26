@@ -108,6 +108,10 @@ scrolledwindow.ufm-columns {
     background-color: alpha(currentColor, 0.02);
 }
 /* The toolbar paints the header, tab strip and the spacing around them. */
+.ufm-sidebar-toolbar > .top-bar {
+    background: transparent;
+    box-shadow: none;
+}
 .ufm-main-toolbar > .top-bar {
     box-shadow: none;
 }

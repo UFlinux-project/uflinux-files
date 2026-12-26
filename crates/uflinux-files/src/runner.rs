@@ -656,6 +656,7 @@ impl Runner {
                 None => Err("a detach with no command to run".to_string()),
             })
             .collect();
+        let mut table_changed = false;
         for (item, outcome) in detachables(&sweep).into_iter().zip(outcomes) {
             let Some(id) = item.id.as_deref() else {
                 continue;
@@ -675,7 +676,7 @@ impl Runner {
                 }
                 Err(message) => {
                     sweep.record_note(format!("{id}: {message}"));
-                    self.table.record_failure(id, message);
+                    table_changed |= self.table.record_failure(id, message);
                 }
             }
         }
@@ -683,8 +684,12 @@ impl Runner {
         // A detach can empty a mount point the scan saw as non-empty, and a share
         // that stopped being a mount has no credential file worth keeping.
         sweep.apply_files()?;
-        let _ = self.table.save();
-        // The saved passwords go last, against the table this run just wrote, so
+        // Successful detaches keep their saved shares. Only a new error
+        // changes the table. Avoid rewriting and syncing it every minute.
+        if table_changed && let Err(error) = self.table.save() {
+            sweep.record_note(error.to_string());
+        }
+        // The saved passwords go last, against the locked table, so
         // the two files on disk agree with each other afterwards: a password
         // survives exactly when a record exists to explain it. Nothing is re-read
         // first, because the sweep's own answers were already judged against this
@@ -694,8 +699,7 @@ impl Runner {
         Ok(sweep)
     }
 
-    /// Detach shares idle for [`IDLE_AFTER`] or longer. Called from a timer
-    /// started when the last window closes.
+    /// Detach shares idle for [`IDLE_AFTER`] or longer while Files is open.
     pub fn auto_unmount(&mut self) -> Result<Sweep> {
         let options = self.idle_options(IDLE_AFTER);
         self.sweep(&options)
@@ -1391,6 +1395,24 @@ echo '{line}' > '{mountinfo}'
             "a mount nobody detached has to stay ejectable"
         );
         assert!(target.exists(), "and its mount point stays too");
+    }
+
+    #[test]
+    fn idle_sweeps_leave_an_unchanged_mount_table_alone() {
+        use std::os::unix::fs::MetadataExt;
+        let fixture = Fixture::new();
+        let mut runner = fixture.runner();
+        let path = MountTable::path_at(&fixture.layout.config_dir);
+        runner.auto_unmount().expect("empty sweep");
+        assert!(!path.exists());
+        let _ = runner.list(&share("sftp://host/data"));
+        runner.table.save().expect("save");
+        let before = fs::File::open(&path).unwrap();
+        runner.auto_unmount().expect("unchanged sweep");
+        assert_eq!(
+            before.metadata().unwrap().ino(),
+            fs::metadata(path).unwrap().ino()
+        );
     }
 
     #[test]

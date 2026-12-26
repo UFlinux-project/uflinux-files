@@ -127,8 +127,8 @@ impl Status {
             let selected = self.selected.get();
             if selected > 0 {
                 crate::trn(
-                    "{count} of {shown} item selected",
-                    "{count} of {shown} items selected",
+                    "{count} item selected out of {shown}",
+                    "{count} items selected out of {shown}",
                     selected,
                 )
                 .replace("{shown}", &ufm_core::regional::number(shown as f64, 0))
@@ -1450,7 +1450,7 @@ mod tests {
             ]);
             assert_eq!(label.text(), "2 items");
             view.select_first();
-            assert_eq!(label.text(), "1 of 2 selected");
+            assert_eq!(label.text(), "1 item selected out of 2");
             view.set_entries(vec![]);
             assert_eq!(label.text(), "Empty folder");
         });
