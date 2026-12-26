@@ -16,11 +16,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "Tha --idle-after ag iarraidh àireamh dhiogannan"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: chan e àireamh a th' ann an {value}"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "roghainn neo-aithnichte {option}"
 
@@ -90,50 +88,41 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "Tha obair lìonra eile a' dol air adhart. Feuch a-rithist a dh'aithghearr."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "Tha {share} mu thràth air a chur suas. Dì-cheangail e an toiseach."
 
 msgid "That share is not connected."
 msgstr "Chan eil an roinn sin ceangailte."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "Tha {share} dì-cheangailte."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "Tha {share} fhathast air a chur suas oir tha e ga chleachdadh."
 
 msgid "That share is no longer listed."
 msgstr "Chan eil an roinn sin air a liostadh tuilleadh."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "Bha {share} mu thràth ceangailte."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "Tha {share} air a chur suas ach chan eil dad a' freagairt ann, mar sin glan "
 "e an toiseach."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "Feumaidh {share} facal-faire nach deach a chuimhneachadh a-riamh."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "Feumaidh {share} dearbhadh deasg. Ceangail a-rithist bhon Lìonra."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} tha e fhathast ceangailte. Dì-cheangail e an toiseach."
 
 msgid "The share is still mounted."
 msgstr "Tha an roinn fhathast air a cur suas."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} chan eil e air a liostadh tuilleadh."
 
@@ -143,11 +132,9 @@ msgstr ""
 "Chan urrainnear pasgan an fhrithealaiche a leughadh. Thoir sùil air an t-"
 "seòladh, an logadh a-steach agus na ceadan."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} tha e air a chur suas ach chan eil e a' freagairt."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} cha deach a chur suas."
 
@@ -160,7 +147,6 @@ msgstr "Tha feum air facal-faire."
 msgid "Unsupported authentication method."
 msgstr "Dòigh dearbhaidh nach eil air a chumail taice."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} tha e ceangailte."
 
@@ -213,7 +199,6 @@ msgstr "Gan cheangal"
 msgid "Read-only"
 msgstr "Cead-leughaidh a-mhàin"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} saor à {total}"
 
@@ -264,7 +249,6 @@ msgstr "Cuir na àite le:"
 msgid "The one already there:"
 msgstr "Am fear a tha ann mar-thà:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Cuir an sàs air na {count} còmhstri a tha air fhàgail"
 
@@ -291,18 +275,15 @@ msgstr ""
 "Cuir an fhaidhle anns a' phasgan an àite an fheadhainn a th' ann a-mhàin ma "
 "tha am fear a tha thu a' copadh nas ùire."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Pasgan le {items}"
 
 msgid "A folder"
 msgstr "Pasgan"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, air a atharrachadh {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Tha {kind} ris an canar “{name}” ann an {place} mu thràth."
 
@@ -357,7 +338,6 @@ msgstr "Slighe"
 msgid "path, optional"
 msgstr "slighe, roghainneil"
 
-#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: cha ghabh mount a thòiseachadh"
 
@@ -396,7 +376,6 @@ msgstr "Chaidh an cruthachadh a chur dheth."
 msgid "The selected items must share a folder"
 msgstr "Feumaidh na nithean taghte a bhith san aon phasgan"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Tha {tool} dhìth gus an tasglann seo a chruthachadh."
 
@@ -416,7 +395,6 @@ msgstr "Gluais a-mach"
 msgid "Properties"
 msgstr "Roghainnean"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Meud"
 
@@ -467,15 +445,12 @@ msgstr ""
 "Chan fhaodar an draibh seo a thoirt a-mach. Dì-cheangail na meudan aice air "
 "leth."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: feumaidh toirt-a-mach faidhle tasglainn."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: chan eil pasgan ann airson a thoirt a-mach."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Chur stad air toirt-a-mach {label}."
 
@@ -501,11 +476,9 @@ msgstr "Dùmhladh"
 msgid "Undoing"
 msgstr "Neo-dhèanamh"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: chan eil dad ri sgrìobhadh."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: cha ghabh neach-obrach a thòiseachadh gus a sgrìobhadh."
 
@@ -516,11 +489,9 @@ msgstr "Fosgail le"
 msgid "No application is registered for this file."
 msgstr "Chan eil aplacaid sam bith clàraichte airson a' fhaidhle seo."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Fosgail le {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Cha ghabh fhosgladh le {name}: {error}"
 
@@ -533,61 +504,48 @@ msgstr "Air a lethbhreacadh"
 msgid "Moved"
 msgstr "Air a ghluasad"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: feumaidh maist pasgan air an diosga."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: chan e faidhle air an diosga a th' ann."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: cha ghabh pasgan a chopaigeadh na bhroinn fhèin."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: tha e san pasgan seo mu thràth."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: cha ghabh pasgan a ghluasad na bhroinn fhèin."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: cha ghabh a chleachdadh mar ainm."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: air ùrachadh mu thràth."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: cha deach a mhaisteachd."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Chaidh maist {items} gu {place} a chur dheth."
 
 msgid "Operation cancelled"
 msgstr "Chaidh an gnìomh a chur dheth"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Cha deach a ghluasad gu Trash; dh'fhàgadh an nì san àite aige: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Cha ghabh neach-obrach a thòiseachadh don ghnìomh seo."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} air a stad"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} air an gluasad don sgudal"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} air an sguabadh às"
 
@@ -606,27 +564,22 @@ msgstr "Pasgan-uidhe a dhìth"
 msgid "Missing temporary file"
 msgstr "Faidhle sealach a dhìth"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr ""
 "{error}. Chaidh an faidhle a chaidh a ghluasad a shàbhaladh ann an {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: tha an tùs agus an ceann-uidhe co-ionann"
 
 msgid "Could not safely back up the existing file"
 msgstr "Cha do chinn cùl-taic sàbhailte a dhèanamh dhen fhaidhle a bh’ ann"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "tha faidhle ris an canar {name} ann mu thràth."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: chan e faidhle air an diosga a th' ann."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: chan e pasgan air an diosga a th' ann."
 
@@ -654,7 +607,6 @@ msgstr "Cuir ainm ùr air leabharmharc"
 msgid "A name is needed."
 msgstr "Tha feum air ainm."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} nì"
@@ -665,7 +617,6 @@ msgstr[3] "{count} nithe"
 msgid "Applications"
 msgstr "Aplacaidean"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bytes saor"
 
@@ -773,7 +724,6 @@ msgstr "Pasgan ùr (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Pasgan Phàrant"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Sàbhail {count} faidhle sa phasgan làithreach"
@@ -903,6 +853,9 @@ msgstr "Ceann-latha atharraichte"
 msgid "Permissions"
 msgstr "Ceadan"
 
+msgid "(Reading…)"
+msgstr "(A' leughadh…)"
+
 msgid "No visible items"
 msgstr "Chan eil nithean ri fhaicinn"
 
@@ -928,7 +881,6 @@ msgstr "Dùin am ro-shealladh"
 msgid "Select a file to preview"
 msgstr "Tagh faidhle airson ro-shealladh"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} nì air a thaghadh · {size} ann am faidhlichean"
@@ -943,10 +895,6 @@ msgstr "Susbaint"
 msgid "Reading…"
 msgstr "A' leughadh…"
 
-msgid "(Reading…)"
-msgstr "(A' leughadh…)"
-
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -1010,22 +958,18 @@ msgstr "’Ga lorg…"
 msgid "That search is too long to send."
 msgstr "Tha an lorg sin ro fhada airson a chur."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "A' clàr-amais {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "A' clàr-amais {what} — {done} à {total} deiseil"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "A' sealltainn {shown} à {total} maids"
 
 msgid "No matches"
 msgstr "Chan eil freagairtean sam bith"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} maids"
@@ -1033,7 +977,6 @@ msgstr[1] "{count} maids"
 msgstr[2] "{count} maidsichean"
 msgstr[3] "{count} maids"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Chan eil an lorg ri fhaighinn: {reason}"
 
@@ -1103,7 +1046,6 @@ msgstr "Luaths gluasaid"
 msgid "Measuring speed…"
 msgstr "A' tomhas luaths…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} o {from} gu {to}"
 
@@ -1129,27 +1071,21 @@ msgstr "’Na stad"
 msgid "Preparing…"
 msgstr "A' deasachadh…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Air stad · {percent}% cdeiseil"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cdeiseil"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Air stad · {written} sgrìobhte"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} gu ruige seo"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "mu {count} diog"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "mu {count} mhionaid"
@@ -1157,7 +1093,6 @@ msgstr[1] "mu {count} mhionaid"
 msgstr[2] "mu {count} mionaidean"
 msgstr[3] "mu {count} mhionaid"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "mu {count} uair a thìde"
@@ -1165,7 +1100,6 @@ msgstr[1] "mu {count} uair a thìde"
 msgstr[2] "mu {count} uairean a thìde"
 msgstr[3] "mu {count} uair a thìde"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "mu {count} latha"
@@ -1186,7 +1120,6 @@ msgstr "Cuir dheth a h-uile càil"
 msgid "In progress"
 msgstr "Ann an adhartas"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Gnìomhan faidhle ({count}) · {status}"
 
@@ -1197,19 +1130,15 @@ msgstr "Lean air adhart le gach nì"
 msgid "Show transfer details"
 msgstr "Seall mion-fhiosrachadh gluasaid"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Chaidh {rows} a ghluasad air ais às an sgudal"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "Chaidh {rows} a ghluasad air ais"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "Chaidh {rows} a thoirt air falbh"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr ""
 " Thoir sùil air {folder} airson faidhlichean nach deach ath-nuadhachadh."
@@ -1217,21 +1146,17 @@ msgstr ""
 msgid "Undoing stopped"
 msgstr "Tha dì-thionndadh air stad"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "air {name} a chur an àite, is an seata-susbaint aige caillte."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "air {name} a chur an àite, agus cha do ghabh a ghleidheadh."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Cha b' urrainn {name} a ath-nuadhachadh ({error}). Chaidh an t-orignal a "
 "shàbhaladh aig {place}"
 
-#, rust-format
 msgid "{count} item selected out of {shown}"
 msgid_plural "{count} items selected out of {shown}"
 msgstr[0] "{count} de {shown} nì air a thaghadh"
@@ -1270,11 +1195,9 @@ msgstr "Prìomh Chlàr"
 msgid "Could not start loading this collection."
 msgstr "Cha b' urrainnear tòiseachadh air luchdachadh a' chruinneachaidh seo."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: cha ghabh leughadair a thòiseachadh."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: cha d’fhaicear na h-atharrachaidhean an-seo gus an tèid am pasgan "
@@ -1289,7 +1212,6 @@ msgstr "Chan eil faidhlichean o chionn ghoirid ann"
 msgid "Nothing starred yet"
 msgstr "Chan eil dad air a chomharrachadh le rionnag fhathast"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} do-ruigsinneach"
 
@@ -1299,7 +1221,6 @@ msgstr "Tèid a-steach do Mhodh Rianadair"
 msgid "Restore this item from Trash before opening it."
 msgstr "Ath-stàlaich an nì seo bhon sgudal mus fosgail thu e."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Cha ghabh {name} fhosgladh: {error}"
 
@@ -1373,7 +1294,6 @@ msgstr "Sealladh"
 msgid "Sort By"
 msgstr "Sortaich a rèir"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Cha ghabh ceangal-lìonra fhosgladh: {error}"
 
@@ -1389,6 +1309,9 @@ msgstr "Tomhas-lìonaidh air a chur suas"
 msgid "Volume safe to remove"
 msgstr "Tha an tomhas-lìonaidh sàbhailte airson a thoirt air falbh"
 
+msgid "cannot start an unmount"
+msgstr "cha b' urrainn dhuinn dì-mhunntachadh a thòiseachadh"
+
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Dì-cheangail an roinn sheann mus ceangail thu a-rithist."
 
@@ -1403,11 +1326,9 @@ msgstr "Cha deach ceangal a chruthachadh."
 msgid "Restoring from Trash"
 msgstr "A' aisig bhon Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Chaidh a' chlàr-leabhair a thoirt air falbh airson {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Air a chlàradh mar chlàr-leabhair {name}"
 
@@ -1417,7 +1338,12 @@ msgstr "Chaidh ainm an leabhairmhairc atharrachadh"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Chan eil an clàr-leabhair sin sa bhàr-taoibh tuilleadh"
 
-#, rust-format
+msgid "Moved {name} up"
+msgstr "Ghluais {name} suas"
+
+msgid "Moved {name} down"
+msgstr "Ghluais {name} sìos"
+
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Sguab às gu maireannach {count} nì?"
@@ -1431,7 +1357,6 @@ msgstr "Chan urrainnear na nithean seo fhaighinn air ais bhon Sgudal."
 msgid "Delete Permanently"
 msgstr "Sguab às gu maireannach"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Cha b' urrainn na faidhlichean a chopaigeadh: {error}"
 
@@ -1498,7 +1423,6 @@ msgstr "Chaidh ceangal an Rianadair a dhùnadh. Fàg agus feuch a-rithist."
 msgid "Select a file or folder first."
 msgstr "Tagh comhad no pasgan an toiseach."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Sguab às gu maireannach {path} agus a h-uile susbaint aige?"
 
@@ -1568,6 +1492,42 @@ msgstr "Ceangal Samhlachail a Chruthachadh"
 
 msgid "Create Desktop Shortcut"
 msgstr "Giorrachadh Deasg a chruthachadh"
+
+msgid "Choose regular installation files."
+msgstr "Tagh faidhlichean stàlaidh àbhaisteach."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Tagh AppImage Seòrsa 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Tha an AppImage seo air a thogail airson ailtireachd eile."
+
+msgid "The AppImage changed. Open it again."
+msgstr "Chaidh an AppImage atharrachadh. Dhùn a-rithist e."
+
+msgid "Could not read the AppImage."
+msgstr "Cha b’ urrainn dhuinn an AppImage a leughadh."
+
+msgid "Open {name}?"
+msgstr "Fosgail {name}?"
+
+msgid ""
+"Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr ""
+"Ruith an AppImage seo bhon làthair shuidheachadh aige, no thoir sùil air ann "
+"an UFlinux Store."
+
+msgid "Run"
+msgstr "Ruith"
+
+msgid "Install"
+msgstr "Stàlaich"
+
+msgid "The AppImage exited with an error."
+msgstr "Dh’fhalbh an AppImage le mearachd."
+
+msgid "Could not start the AppImage."
+msgstr "Cha b’ urrainn dhuinn an AppImage a thòiseachadh."
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Tab Ùr (Ctrl+T)"
@@ -1659,40 +1619,3 @@ msgstr "Dì-cheangail tomhas-lìonaidh ionadail gu sàbhailte"
 
 msgid "Safely unmount a local volume."
 msgstr "Dì-cheangail tomhas-lìonaidh ionadail gu sàbhailte."
-
-msgid "Choose regular installation files."
-msgstr "Tagh faidhlichean stàlaidh àbhaisteach."
-
-msgid "Choose a Type 2 AppImage."
-msgstr "Tagh AppImage Seòrsa 2."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Tha an AppImage seo air a thogail airson ailtireachd eile."
-
-msgid "The AppImage changed. Open it again."
-msgstr "Chaidh an AppImage atharrachadh. Dhùn a-rithist e."
-
-msgid "Could not read the AppImage."
-msgstr "Cha b’ urrainn dhuinn an AppImage a leughadh."
-
-#, rust-format
-msgid "Open {name}?"
-msgstr "Fosgail {name}?"
-
-msgid "Run this AppImage from its current location, or review it in UFlinux Store."
-msgstr "Ruith an AppImage seo bhon làthair shuidheachadh aige, no thoir sùil air ann an UFlinux Store."
-
-msgid "Run"
-msgstr "Ruith"
-
-msgid "Install"
-msgstr "Stàlaich"
-
-msgid "The AppImage exited with an error."
-msgstr "Dh’fhalbh an AppImage le mearachd."
-
-msgid "Could not start the AppImage."
-msgstr "Cha b’ urrainn dhuinn an AppImage a thòiseachadh."
-
-msgid "cannot start an unmount"
-msgstr "cha b' urrainn dhuinn dì-mhunntachadh a thòiseachadh"

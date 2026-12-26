@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after kërkon një numër sekondash"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} nuk është numër"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "opsion i panjohur {option}"
 
@@ -88,50 +86,41 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Një operacion tjetër rrjeti po kryhet. Provojeni përsëri pak më vonë."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} është tashmë i montuar. Shkëputeni fillimisht."
 
 msgid "That share is not connected."
 msgstr "Ajo ndarje nuk është e lidhur."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} është i shkëputur."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} është ende i montuar sepse është në përdorim."
 
 msgid "That share is no longer listed."
 msgstr "Ajo ndarje nuk është më e listuar."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} ishte tashmë i lidhur."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} është i montuar, por asgjë nuk përgjigjet atje, prandaj pastroni "
 "fillimisht."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} kërkon një fjalëkalim që nuk u kujtua kurrë."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} kërkon autentifikim desktop. Rilidhuni nga Rrjeti."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} është ende i lidhur. Shkëputeni fillimisht."
 
 msgid "The share is still mounted."
 msgstr "Ndarja është ende e montuar."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} nuk është më i listuar."
 
@@ -141,11 +130,9 @@ msgstr ""
 "Nuk mund të lexohet folder-i i server-it. Kontrolloni adresën, hyrjen dhe "
 "autorizimet."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} është i montuar, por jo i përgjigjshëm."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} nuk u montua."
 
@@ -158,7 +145,6 @@ msgstr "Kërket një fjalëkalim."
 msgid "Unsupported authentication method."
 msgstr "Mënyrë autentifikimi e papërkrahur."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} është i lidhur."
 
@@ -207,7 +193,6 @@ msgstr "I palidhur"
 msgid "Read-only"
 msgstr "Vetëm lexim"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} të lira nga {total}"
 
@@ -257,7 +242,6 @@ msgstr "Zëvendësoje me:"
 msgid "The one already there:"
 msgstr "Ai që ekziston tashmë:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Zbatoje për {count} përplasje që mbeten"
 
@@ -281,18 +265,15 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Zëvendëso file-in në folder vetëm nëse ai që po kopjoni është më i ri."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Një dosje me {items}"
 
 msgid "A folder"
 msgstr "Një dosje"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, ndryshuar më {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Një {kind} me emrin “{name}” ndodhet tashmë te {place}."
 
@@ -344,7 +325,6 @@ msgstr "Shtegu"
 msgid "path, optional"
 msgstr "shtegu, opsional"
 
-#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: nuk mund të nisë montimi"
 
@@ -381,7 +361,6 @@ msgstr "Krijimi u anulua."
 msgid "The selected items must share a folder"
 msgstr "Elementet e përzgjedhura duhet të jenë në të njëjtën dosje"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Për krijimin e kësaj arkive nevojitet {tool}."
 
@@ -401,7 +380,6 @@ msgstr "Heqja"
 msgid "Properties"
 msgstr "Pronësitë"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Vëllim"
 
@@ -449,15 +427,12 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Kjo njësi nuk mund të hiqet. Çmontoni vëllimet e saj veçmas."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: për nxjerrjen nevojitet një skedar arkive."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: nuk ka dosje ku të nxirren skedarët."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Nxjerrja e {label} u ndal."
 
@@ -482,11 +457,9 @@ msgstr "Duke ngjeshur"
 msgid "Undoing"
 msgstr "Duke rikthyer"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: nuk ka asgjë për të shkruar."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: nuk mund të nisë një proces shkrimi."
 
@@ -497,11 +470,9 @@ msgstr "Hap me"
 msgid "No application is registered for this file."
 msgstr "Nuk ka aplikacion të regjistruar për këtë skedar."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Hape me {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Nuk mund të hapet me {name}: {error}"
 
@@ -514,61 +485,48 @@ msgstr "U kopjua"
 msgid "Moved"
 msgstr "U lëviz"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: ngjitja kërkon një dosje në disk."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: nuk është skedar në disk."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: një dosje nuk mund të kopjohet brenda vetes."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: ndodhet tashmë në këtë dosje."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: një dosje nuk mund të zhvendoset brenda vetes."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: nuk mund të përdoret si emër."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: është tashmë i përditësuar."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: nuk u ngjit."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Ngjitja e {items} te {place} u anulua."
 
 msgid "Operation cancelled"
 msgstr "Operacioni u anulua"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Nuk u zhvendos dot te Trash; artikulli mbeti në vend: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Nuk mund të nisë një proces për këtë operacion."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} u ndal"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} u zhvendosën te koshi"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} u fshinë"
 
@@ -587,26 +545,21 @@ msgstr "Mungon drejtoria e destinacionit"
 msgid "Missing temporary file"
 msgstr "Mungon skedari i përkohshëm"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Skedari i zhvendosur u ruajt te {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: burimi dhe destinacioni janë të njëjtë"
 
 msgid "Could not safely back up the existing file"
 msgstr "S'u mundësua ruajtja e sigurt e skedarit ekzistues"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "ekziston tashmë një skedar me emrin {name}."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: nuk është skedar në disk."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: nuk është dosje në disk."
 
@@ -631,7 +584,6 @@ msgstr "Riemërto faqeruajtësin"
 msgid "A name is needed."
 msgstr "Nevojitet një emër."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} element"
@@ -640,7 +592,6 @@ msgstr[1] "{count} elemente"
 msgid "Applications"
 msgstr "Aplikativë"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bajte të lira"
 
@@ -745,7 +696,6 @@ msgstr "Dosje e re (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Dosja prindërore"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Ruaj {count} skedar në dosjen aktuale"
@@ -867,6 +817,9 @@ msgstr "Data e ndryshimit"
 msgid "Permissions"
 msgstr "Autorizimet"
 
+msgid "(Reading…)"
+msgstr "(Duke lexuar…)"
+
 msgid "No visible items"
 msgstr "Nuk ka elemente të dukshme"
 
@@ -892,7 +845,6 @@ msgstr "Mbyll paraparjen"
 msgid "Select a file to preview"
 msgstr "Zgjidhni një skedar për ta paraparë"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} artikull i zgjedhur · {size} në skedarë"
@@ -904,10 +856,6 @@ msgstr "Përmbajtja"
 msgid "Reading…"
 msgstr "Duke lexuar…"
 
-msgid "(Reading…)"
-msgstr "(Duke lexuar…)"
-
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -970,28 +918,23 @@ msgstr "Duke kërkuar…"
 msgid "That search is too long to send."
 msgstr "Kjo kërkim është shumë e gjatë për t'u dërguar."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Po indeksohet {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Po indeksohet {what} — u kryen {done} nga {total}"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Po shfaqen {shown} nga {total} përputhje"
 
 msgid "No matches"
 msgstr "Nuk ka përputhje"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} përputhje"
 msgstr[1] "{count} përputhje"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Kërkimi nuk është i disponueshëm: {reason}"
 
@@ -1056,7 +999,6 @@ msgstr "Shpejtësia e transferimit"
 msgid "Measuring speed…"
 msgstr "Duke matur shpejtësinë…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} nga {from} te {to}"
 
@@ -1082,39 +1024,31 @@ msgstr "Në pauzë"
 msgid "Preparing…"
 msgstr "Duke përgatitur…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Në pauzë · {percent}% complete"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% e përfunduar"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Në pauzë · {written} u shkruan"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} deri tani"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "rreth {count} sekonda"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "rreth {count} minutë"
 msgstr[1] "rreth {count} minutë"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "rreth {count} orë"
 msgstr[1] "rreth {count} orë"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "rreth {count} ditë"
@@ -1133,7 +1067,6 @@ msgstr "Anulo të gjitha"
 msgid "In progress"
 msgstr "Në ecurim e sipër"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Veprime skedarësh ({count}) · {status}"
 
@@ -1143,38 +1076,30 @@ msgstr "Vazhdo të Gjitha"
 msgid "Show transfer details"
 msgstr "Shfaq detajet e transferimit"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "U rikthyen nga koshi: {rows}"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "U zhvendosën sërish: {rows}"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "U hoqën: {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Kontrollo {folder} për skedarët e parikthyer."
 
 msgid "Undoing stopped"
 msgstr "Anulimi u ndalua"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "zëvendësoi {name}, përmbajtja e vjetër e të cilit humbi."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "zëvendësoi {name} dhe nuk mundi ta ruante."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Nuk u rikthye dot {name} ({error}). Origjinali u ruajt te {place}"
 
-#, rust-format
 msgid "{count} item selected out of {shown}"
 msgid_plural "{count} items selected out of {shown}"
 msgstr[0] "{count} e zgjedhur nga {shown}"
@@ -1207,11 +1132,9 @@ msgstr "Menyja kryesore"
 msgid "Could not start loading this collection."
 msgstr "Nuk mund të nisë ngarkimi i këtij bashkimi."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: nuk mund të nisë një lexues."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: ndryshimet këtu nuk do të shfaqen derisa të rilodohet ky dosje."
@@ -1225,7 +1148,6 @@ msgstr "Nuk ka file të fundit"
 msgid "Nothing starred yet"
 msgstr "Ende nuk ka asgjë të shënuar"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} jo i disponueshëm"
 
@@ -1235,7 +1157,6 @@ msgstr "Hyni në Modalitetin e Administruesit"
 msgid "Restore this item from Trash before opening it."
 msgstr "Rikthe këtë artikull nga shfrytëzuesi para se ta hapësh."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Nuk mund të hapet {name}: {error}"
 
@@ -1304,7 +1225,6 @@ msgstr "Pamja"
 msgid "Sort By"
 msgstr "Rendit sipas"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Nuk mund të hapet lidhja e rrjetit: {error}"
 
@@ -1320,6 +1240,9 @@ msgstr "Vëllimi u montua"
 msgid "Volume safe to remove"
 msgstr "Vëllimi është i sigurt për t'u hequr"
 
+msgid "cannot start an unmount"
+msgstr "çmontimi nuk mund të fillojë"
+
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Shkëput ndarjen e vjetër para se të rilidhesh."
 
@@ -1332,11 +1255,9 @@ msgstr "Nuk u mundua të krijohet lidhja."
 msgid "Restoring from Trash"
 msgstr "Rikthim nga Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "U hoq shënuesi i faqes për {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} u shënua si faqe"
 
@@ -1346,7 +1267,12 @@ msgstr "Faqeruajtësi u riemërtua"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Ai shënues s'është më në anashore"
 
-#, rust-format
+msgid "Moved {name} up"
+msgstr "{name} u lëviz lart"
+
+msgid "Moved {name} down"
+msgstr "{name} u lëviz poshtë"
+
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Fshi përgjithmonë {count} artikull?"
@@ -1358,7 +1284,6 @@ msgstr "Këto artikuj nuk mund të rikthehen nga Kosha e mbeturinave."
 msgid "Delete Permanently"
 msgstr "Fshi Përgjithmonë"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Skedarët nuk u kopjuan dot: {error}"
 
@@ -1425,7 +1350,6 @@ msgstr "Lidhja e administratorit është mbyllur. Dilo dhe provo përsëri."
 msgid "Select a file or folder first."
 msgstr "Zgjidh fillimisht një skedar ose folder."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "T'i fshijësh përgjithmonë {path} dhe të gjithë përmbajtjen e tij?"
 
@@ -1491,6 +1415,42 @@ msgstr "Krijo Lidhje Simbolike"
 
 msgid "Create Desktop Shortcut"
 msgstr "Krijo shkurtesë desktopi"
+
+msgid "Choose regular installation files."
+msgstr "Zgjidh skedarë instalimi të zakonshëm."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Zgjidh një AppImage të Tipit 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Ky AppImage është ndërtuar për një arkitekturë tjetër."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage ndryshoi. Rihapeni."
+
+msgid "Could not read the AppImage."
+msgstr "AppImage nuk u lexua."
+
+msgid "Open {name}?"
+msgstr "Të hapet {name}?"
+
+msgid ""
+"Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr ""
+"Ekzekuto këtë AppImage nga vendndodhja e tij aktuale, ose shqyrtoje në "
+"UFlinux Store."
+
+msgid "Run"
+msgstr "Ekszekuto"
+
+msgid "Install"
+msgstr "Instalo"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage u mbyll me gabim."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage nuk u nis."
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Skedë e Re (Ctrl+T)"
@@ -1580,40 +1540,3 @@ msgstr "Demonto me siguri një vëllim lokal"
 
 msgid "Safely unmount a local volume."
 msgstr "Demonto me siguri një vëllim lokal."
-
-msgid "Choose regular installation files."
-msgstr "Zgjidh skedarë instalimi të zakonshëm."
-
-msgid "Choose a Type 2 AppImage."
-msgstr "Zgjidh një AppImage të Tipit 2."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Ky AppImage është ndërtuar për një arkitekturë tjetër."
-
-msgid "The AppImage changed. Open it again."
-msgstr "AppImage ndryshoi. Rihapeni."
-
-msgid "Could not read the AppImage."
-msgstr "AppImage nuk u lexua."
-
-#, rust-format
-msgid "Open {name}?"
-msgstr "Të hapet {name}?"
-
-msgid "Run this AppImage from its current location, or review it in UFlinux Store."
-msgstr "Ekzekuto këtë AppImage nga vendndodhja e tij aktuale, ose shqyrtoje në UFlinux Store."
-
-msgid "Run"
-msgstr "Ekszekuto"
-
-msgid "Install"
-msgstr "Instalo"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage u mbyll me gabim."
-
-msgid "Could not start the AppImage."
-msgstr "AppImage nuk u nis."
-
-msgid "cannot start an unmount"
-msgstr "çmontimi nuk mund të fillojë"

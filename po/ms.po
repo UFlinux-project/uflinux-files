@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after perlukan bilangan detik"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} bukan nombor"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "pilihan tidak diketahui {option}"
 
@@ -90,51 +88,42 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Satu operasi rangkaian lain sedang berjalan. Cuba lagi sebentar lagi."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} sudah dipasang. Putuskan sambungannya dahulu."
 
 msgid "That share is not connected."
 msgstr "Perkongsian itu tidak disambungkan."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} telah diputuskan sambungannya."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} masih dipasang kerana sedang digunakan."
 
 msgid "That share is no longer listed."
 msgstr "Perkongsian itu tidak lagi disenaraikan."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} sudah pun disambungkan."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} dipasang tetapi tiada apa-apa yang membalas di sana, jadi "
 "bersihkannya dahulu."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} memerlukan kata laluan yang tidak pernah diingati."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "{share} memerlukan pengesahan desktop. Sambung semula daripada Rangkaian."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} masih disambungkan. Putuskan sambungannya dahulu."
 
 msgid "The share is still mounted."
 msgstr "Perkongsian itu masih dipasang."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} tidak lagi disenaraikan."
 
@@ -143,11 +132,9 @@ msgid ""
 msgstr ""
 "Tidak dapat membaca folder pelayan. Semak alamat, log masuk dan kebenaran."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} telah dipasang tetapi tidak memberi respons."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} tidak dipasang."
 
@@ -160,7 +147,6 @@ msgstr "Kata laluan diperlukan."
 msgid "Unsupported authentication method."
 msgstr "Kaedah pengesahan tidak disokong."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} sedang disambungkan."
 
@@ -211,7 +197,6 @@ msgstr "Tidak bersambung"
 msgid "Read-only"
 msgstr "Baca-sahaja"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} kosong daripada {total}"
 
@@ -263,7 +248,6 @@ msgstr "Ganti dengan:"
 msgid "The one already there:"
 msgstr "Yang sudah ada:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Guna pada {count} pertembungan yang tinggal"
 
@@ -289,18 +273,15 @@ msgid ""
 msgstr ""
 "Gantikan fail dalam folder hanya jika fail yang anda salin lebih baharu."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Folder dengan {items}"
 
 msgid "A folder"
 msgstr "Folder"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, diubah suai {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Suatu {kind} bernama “{name}” sudah ada dalam {place}."
 
@@ -354,7 +335,6 @@ msgstr "Laluan"
 msgid "path, optional"
 msgstr "laluan, pilihan"
 
-#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: tidak dapat memulakan lekatan"
 
@@ -392,7 +372,6 @@ msgstr "Penciptaan dibatalkan."
 msgid "The selected items must share a folder"
 msgstr "Item yang dipilih mesti berada dalam folder yang sama"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} diperlukan untuk mencipta arkib ini."
 
@@ -411,7 +390,6 @@ msgstr "Lenting"
 msgid "Properties"
 msgstr "Sifat"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Isipadu"
 
@@ -462,15 +440,12 @@ msgstr ""
 "Pemacu ini tidak boleh dikeluarkan. Lupuskan muat isipadunya secara "
 "berasingan."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: ekstrak memerlukan fail arkib."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: tiada folder untuk diekstrak."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Mengekstrak {label} dihentikan."
 
@@ -495,11 +470,9 @@ msgstr "Memampat"
 msgid "Undoing"
 msgstr "Mengembalikan asal"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: tiada apa untuk ditulis."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: tidak dapat memulakan pekerja untuk menulisnya."
 
@@ -510,11 +483,9 @@ msgstr "Buka Dengan"
 msgid "No application is registered for this file."
 msgstr "Tiada aplikasi didaftarkan untuk fail ini."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Buka dengan {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Tidak dapat membuka dengan {name}: {error}"
 
@@ -527,46 +498,36 @@ msgstr "Disalin"
 msgid "Moved"
 msgstr "Dialihkan"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: tampal memerlukan folder pada cakera."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: bukan fail pada cakera."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: tidak dapat menyalin folder ke dalam dirinya sendiri."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: sudah ada dalam folder ini."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: tidak dapat memindahkan folder ke dalam dirinya sendiri."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: tidak dapat digunakan sebagai nama."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: sudah pun terkini."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: tidak ditampal."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Tampal {items} ke {place} dibatalkan."
 
 msgid "Operation cancelled"
 msgstr "Operasi dibatalkan"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr ""
 "Tidak dapat memindahkan ke Trash; item ditinggalkan di tempat asal: {error}"
@@ -574,15 +535,12 @@ msgstr ""
 msgid "Cannot start a worker for this operation."
 msgstr "Tidak dapat memulakan pekerja untuk operasi ini."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} dihentikan"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} dipindahkan ke Trash"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} dipadamkan"
 
@@ -601,26 +559,21 @@ msgstr "Folder destinasi tiada"
 msgid "Missing temporary file"
 msgstr "Fail sementara tiada"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Fail yang dipindahkan disimpan dalam {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: sumber dan destinasi sama"
 
 msgid "Could not safely back up the existing file"
 msgstr "Tidak dapat membuat sandaran selamat fail sedia ada"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "satu fail bernama {name} sudah wujud."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: bukan fail pada cakera."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: bukan folder pada cakera."
 
@@ -648,7 +601,6 @@ msgstr "Ubah Nama Penanda"
 msgid "A name is needed."
 msgstr "Nama diperlukan."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "item {count}"
@@ -656,7 +608,6 @@ msgstr[0] "item {count}"
 msgid "Applications"
 msgstr "Aplikasi"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bait kosong"
 
@@ -764,7 +715,6 @@ msgstr "Folder Baharu (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Folder induk"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Simpan {count} fail dalam folder semasa"
@@ -891,6 +841,9 @@ msgstr "Tarikh diubah suai"
 msgid "Permissions"
 msgstr "Keizinan"
 
+msgid "(Reading…)"
+msgstr "(Sedang membaca…)"
+
 msgid "No visible items"
 msgstr "Tiada item yang kelihatan"
 
@@ -916,7 +869,6 @@ msgstr "Tutup Pratonton"
 msgid "Select a file to preview"
 msgstr "Pilih fail untuk pratonton"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} item dipilih · {size} dalam fail"
@@ -928,10 +880,6 @@ msgstr "Kandungan"
 msgid "Reading…"
 msgstr "Sedang membaca…"
 
-msgid "(Reading…)"
-msgstr "(Sedang membaca…)"
-
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -995,27 +943,22 @@ msgstr "Menggelintar…"
 msgid "That search is too long to send."
 msgstr "Carian itu terlalu panjang untuk dihantar."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Mengindeks {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Mengindeks {what} — {done} daripada {total} selesai"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Memaparkan {shown} daripada {total} padanan"
 
 msgid "No matches"
 msgstr "Tiada padanan"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} padanan"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Carian tidak tersedia: {reason}"
 
@@ -1087,7 +1030,6 @@ msgstr "Kelajuan pemindahan"
 msgid "Measuring speed…"
 msgstr "Mengukur kelajuan…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} dari {from} ke {to}"
 
@@ -1113,37 +1055,29 @@ msgstr "Dijeda"
 msgid "Preparing…"
 msgstr "Sedang menyediakan…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Dihentikan · {percent}% cselesaikan"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cselesaikan"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Dihentikan · {written} ditulis"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} setakat ini"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "lebih kurang {count} saat"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "lebih kurang {count} minit"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "lebih kurang {count} jam"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "lebih kurang {count} hari"
@@ -1161,7 +1095,6 @@ msgstr "Batal Semua"
 msgid "In progress"
 msgstr "Sedang berjalan"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Operasi fail ({count}) · {status}"
 
@@ -1172,38 +1105,30 @@ msgstr "Sambung Semula Semua"
 msgid "Show transfer details"
 msgstr "Paparkan butiran pemindahan"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} dikembalikan daripada Trash"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} dikembalikan"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} dibuang"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Periksa {folder} untuk fail yang tidak dipulihkan."
 
 msgid "Undoing stopped"
 msgstr "Pembatalan dihentikan"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "menggantikan {name}, kandungan lamanya hilang."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "menggantikan {name}, dan tidak dapat mengekalkannya."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Tidak dapat memulihkan {name} ({error}). Asal disimpan di {place}"
 
-#, rust-format
 msgid "{count} item selected out of {shown}"
 msgid_plural "{count} items selected out of {shown}"
 msgstr[0] "{count} daripada {shown} item dipilih"
@@ -1235,11 +1160,9 @@ msgstr "Menu Utama"
 msgid "Could not start loading this collection."
 msgstr "Tidak dapat memulakan muat naik koleksi ini."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: tidak dapat memulakan pembaca."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr ""
 "{path}: perubahan di sini tidak akan dipaparkan sehingga folder ini dimuat "
@@ -1254,7 +1177,6 @@ msgstr "Tiada fail terkini"
 msgid "Nothing starred yet"
 msgstr "Tiada yang ditandakan bintang setakat ini"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} tidak tersedia"
 
@@ -1264,7 +1186,6 @@ msgstr "Masuk ke Mod Pentadbir"
 msgid "Restore this item from Trash before opening it."
 msgstr "Pulihkan item ini daripada Sampah sebelum membukanya."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Tidak dapat membuka {name}: {error}"
 
@@ -1336,7 +1257,6 @@ msgstr "Lihat"
 msgid "Sort By"
 msgstr "Susun Mengikut"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Tidak dapat membuka sambungan rangkaian: {error}"
 
@@ -1352,6 +1272,9 @@ msgstr "Volume dipasang"
 msgid "Volume safe to remove"
 msgstr "Volume selamat untuk dikeluarkan"
 
+msgid "cannot start an unmount"
+msgstr "tidak dapat mula tanggal"
+
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Putuskan sambungan perkongsian lapuk sebelum menyambung semula."
 
@@ -1364,11 +1287,9 @@ msgstr "Tidak dapat mencipta pautan."
 msgid "Restoring from Trash"
 msgstr "Memulihkan daripada Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Penanda buku telah dialih keluar untuk {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Telah ditandakan sebagai buku untuk {name}"
 
@@ -1378,7 +1299,12 @@ msgstr "Tandabuku ditukar nama"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Penanda itu tidak ada di bar sisi lagi"
 
-#, rust-format
+msgid "Moved {name} up"
+msgstr "{name} dialih ke atas"
+
+msgid "Moved {name} down"
+msgstr "{name} dialih ke bawah"
+
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Padam secara kekal {count} item?"
@@ -1389,7 +1315,6 @@ msgstr "Item-item ini tidak boleh dipulihkan daripada Sampah."
 msgid "Delete Permanently"
 msgstr "Padam Secara Kekal"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Tidak dapat menyalin fail: {error}"
 
@@ -1456,7 +1381,6 @@ msgstr "Sambungan Pentadbir ditutup. Keluar dan cuba lagi."
 msgid "Select a file or folder first."
 msgstr "Pilih fail atau folder terlebih dahulu."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Padam {path} dan semua kandungannya secara kekal?"
 
@@ -1522,6 +1446,41 @@ msgstr "Cipta Pautan Simbolik"
 
 msgid "Create Desktop Shortcut"
 msgstr "Cipta Pintasan Desktop"
+
+msgid "Choose regular installation files."
+msgstr "Pilih fail pemasangan biasa."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Pilih AppImage Jenis 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "AppImage ini dibina untuk seni bina yang berbeza."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage telah berubah. Buka semula."
+
+msgid "Could not read the AppImage."
+msgstr "Tidak dapat membaca AppImage."
+
+msgid "Open {name}?"
+msgstr "Buka {name}?"
+
+msgid ""
+"Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr ""
+"Jalankan AppImage ini dari lokasi semasanya, atau semak dalam UFlinux Store."
+
+msgid "Run"
+msgstr "Jalankan"
+
+msgid "Install"
+msgstr "Pasang"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage tamat dengan ralat."
+
+msgid "Could not start the AppImage."
+msgstr "Tidak dapat memulakan AppImage."
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Tab Baharu (Ctrl+T)"
@@ -1613,40 +1572,3 @@ msgstr "Lepaskan muat volum tempatan dengan selamat"
 
 msgid "Safely unmount a local volume."
 msgstr "Lepaskan muat volum tempatan dengan selamat."
-
-msgid "Choose regular installation files."
-msgstr "Pilih fail pemasangan biasa."
-
-msgid "Choose a Type 2 AppImage."
-msgstr "Pilih AppImage Jenis 2."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "AppImage ini dibina untuk seni bina yang berbeza."
-
-msgid "The AppImage changed. Open it again."
-msgstr "AppImage telah berubah. Buka semula."
-
-msgid "Could not read the AppImage."
-msgstr "Tidak dapat membaca AppImage."
-
-#, rust-format
-msgid "Open {name}?"
-msgstr "Buka {name}?"
-
-msgid "Run this AppImage from its current location, or review it in UFlinux Store."
-msgstr "Jalankan AppImage ini dari lokasi semasanya, atau semak dalam UFlinux Store."
-
-msgid "Run"
-msgstr "Jalankan"
-
-msgid "Install"
-msgstr "Pasang"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage tamat dengan ralat."
-
-msgid "Could not start the AppImage."
-msgstr "Tidak dapat memulakan AppImage."
-
-msgid "cannot start an unmount"
-msgstr "tidak dapat mula tanggal"

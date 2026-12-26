@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after vole un númere de secundes"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} ne es un númere"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "option ne-cognet {option}"
 
@@ -89,48 +87,39 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Un'altra operatione de rete est in corso. Prova denovo presto."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} est gia montato. Disconnettilo prima."
 
 msgid "That share is not connected."
 msgstr "Quella condivisione non est connessa."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} est disconnesso."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} est ancora montato porque est in uso."
 
 msgid "That share is no longer listed."
 msgstr "Quella condivisione non est più elencata."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} era gia connesso."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} est montato ma niente risponde lì, quindi pulilo prima."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} necesita un password che mai non est stat memorato."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} necesita autentification de scrivania. Reconnecta da Rete."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} est ancòra conectà. Disconecta-lo prim."
 
 msgid "The share is still mounted."
 msgstr "La partizione est ancòra montada."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} non est plu listà."
 
@@ -140,11 +129,9 @@ msgstr ""
 "Non pòt legger el carpeter del servidor. Verifica l'indirizzo, l'intrò e i "
 "permessi."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} est montà ma non responde."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} non s'est montà."
 
@@ -157,7 +144,6 @@ msgstr "Una password es necessaria."
 msgid "Unsupported authentication method."
 msgstr "Metòdo d'autenticazione non sustentà."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} est conectà."
 
@@ -208,7 +194,6 @@ msgstr "Ne conectat"
 msgid "Read-only"
 msgstr "Solmen letion"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} liber de {total}"
 
@@ -260,7 +245,6 @@ msgstr "Substituer per:"
 msgid "The one already there:"
 msgstr "Li file ja existent:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Aplicar al li {count} restant conflictes"
 
@@ -285,7 +269,6 @@ msgstr ""
 "Sostituite il file in il folder solamente se quello che state copiando "
 "esiste in versione più recente."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Un dossier con {items}"
 
@@ -293,11 +276,9 @@ msgstr "Un dossier con {items}"
 msgid "A folder"
 msgstr "Un fólder"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, modificat {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "Un {kind} nominat “{name}” ja es in {place}."
 
@@ -353,7 +334,6 @@ msgstr "Rute"
 msgid "path, optional"
 msgstr "rute, optional"
 
-#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: ne posse comensar un mountage"
 
@@ -391,7 +371,6 @@ msgstr "Creation anulat."
 msgid "The selected items must share a folder"
 msgstr "Li selectet elements deve esser in li mesmi fólder"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} es necessar por crear ti archive."
 
@@ -411,7 +390,6 @@ msgstr "Ejecter"
 msgid "Properties"
 msgstr "Proprietás"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Volume"
 
@@ -460,15 +438,12 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Sta unitate non pò esse ejectata. Smonta i so volumeni separatamente."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: li extraction besona un file de archive."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: ni dossier por extractir in it."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Extraction de {label} cessat."
 
@@ -494,11 +469,9 @@ msgstr "Compresser"
 msgid "Undoing"
 msgstr "Desfante"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: nihil a scrier."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: ne posse comensar un processu por scrier it."
 
@@ -508,11 +481,9 @@ msgstr "Aperi cun"
 msgid "No application is registered for this file."
 msgstr "Nissuna applicazione è registrata per chistu file."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Aperter con {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Ne posse aperter con {name}: {error}"
 
@@ -525,61 +496,48 @@ msgstr "Copiat"
 msgid "Moved"
 msgstr "Movet"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: li paste besona un dossier sur li disc."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ne es un file sur li disc."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: ne posse copiar un dossier in se self."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: ja es in ti dossier."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: ne posse mover un dossier in se self."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: ne posse esser usat quam nómine."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: ja actualisat."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: ne esset paste."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Paste de {items} in {place} anullat."
 
 msgid "Operation cancelled"
 msgstr "Operation anulat"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Ne posse mover al Trash; li element restat in loco: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Ne posse startar un laborista por ti operation."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} cessat"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} movet al Trash"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} deletet"
 
@@ -598,26 +556,21 @@ msgstr "Li fólder de destination manca"
 msgid "Missing temporary file"
 msgstr "Li file temporal manca"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Li movet file esset salvat in {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: fonte e destination es li sam"
 
 msgid "Could not safely back up the existing file"
 msgstr "Ne posse securimen copiar li existent file"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "un file nominat {name} ja existe."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ne es un file sur li disc."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ne es un dossier sur li disc."
 
@@ -644,7 +597,6 @@ msgstr "Renominar li marca-págine"
 msgid "A name is needed."
 msgstr "Serve un nomo."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} itemo"
@@ -653,7 +605,6 @@ msgstr[1] "{count} itemi"
 msgid "Applications"
 msgstr "Applicationes"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bytes liber"
 
@@ -757,7 +708,6 @@ msgstr "Nov folder (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Folder parentale"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Salvar {count} file in li actual dossier"
@@ -883,6 +833,9 @@ msgstr "Data de modificatione"
 msgid "Permissions"
 msgstr "Permissiones"
 
+msgid "(Reading…)"
+msgstr "(Leggendo…)"
+
 msgid "No visible items"
 msgstr "Nisun elementu visibile"
 
@@ -908,7 +861,6 @@ msgstr "Clauder le previe"
 msgid "Select a file to preview"
 msgstr "Seliger un file por previer"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} element selectet · {size} in files"
@@ -921,10 +873,6 @@ msgstr "Contenete"
 msgid "Reading…"
 msgstr "Leggendo…"
 
-msgid "(Reading…)"
-msgstr "(Leggendo…)"
-
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -986,28 +934,23 @@ msgstr "Sercha..."
 msgid "That search is too long to send."
 msgstr "Quella quera est troppo longa pro mitti."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Indexation de {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Indexation de {what} — {done} de {total} fat"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Monstra {shown} de {total} correspondentias"
 
 msgid "No matches"
 msgstr "Nullos matches"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} correspondentia"
 msgstr[1] "{count} correspondentias"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Li sercha ne es disponibil: {reason}"
 
@@ -1075,7 +1018,6 @@ msgstr "Velocitate de transferentia"
 msgid "Measuring speed…"
 msgstr "Misurando la velocitate…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} de {from} a {to}"
 
@@ -1101,39 +1043,31 @@ msgstr "Pausat"
 msgid "Preparing…"
 msgstr "Preparante…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Pausato · {percent}% completato"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% completato"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Pausate · {written} scripte"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} usque nunc"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "circa {count} secundes"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "circa {count} minute"
 msgstr[1] "circa {count} minutes"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "circa {count} hora"
 msgstr[1] "circa {count} horas"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "circa {count} die"
@@ -1152,7 +1086,6 @@ msgstr "Cancella Omnia"
 msgid "In progress"
 msgstr "In execution"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Operationes de files ({count}) · {status}"
 
@@ -1163,38 +1096,30 @@ msgstr "Reprender totes"
 msgid "Show transfer details"
 msgstr "Mostra detaliis de transferentia"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} retornat del Trash"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} retornat"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} removet"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Controla {folder} por files ne retornat."
 
 msgid "Undoing stopped"
 msgstr "Annullamentum cessavit"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "replazzat {name}, quel ancian contenete es perdit."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "replazzat {name}, e ne posset retener it."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Ne posset restaurar {name} ({error}). Original salvat in {place}"
 
-#, rust-format
 msgid "{count} item selected out of {shown}"
 msgid_plural "{count} items selected out of {shown}"
 msgstr[0] "{count} de {shown} elemento seligite"
@@ -1229,11 +1154,9 @@ msgstr "Menú principal"
 msgid "Could not start loading this collection."
 msgstr "Non potuit incipiari oneratio huius collectionis."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: ne posse comensar un lector."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: changes hi ne va apparet til ti fólder es rechargat."
 
@@ -1246,7 +1169,6 @@ msgstr "Nulli fasciculos recentes"
 msgid "Nothing starred yet"
 msgstr "Nihil adhuc stellatum"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} non disponibiles"
 
@@ -1256,7 +1178,6 @@ msgstr "Entra in Modum Administratoris"
 msgid "Restore this item from Trash before opening it."
 msgstr "Restaura iste item de la Cestino antequam illud aperias."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Ne posse aperter {name}: {error}"
 
@@ -1329,7 +1250,6 @@ msgstr "Visualiza"
 msgid "Sort By"
 msgstr "Ordina per"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Ne posse aperter un connexion de rete: {error}"
 
@@ -1345,6 +1265,9 @@ msgstr "Volume montato"
 msgid "Volume safe to remove"
 msgstr "Volume secur per removere"
 
+msgid "cannot start an unmount"
+msgstr "ne posse comensar un desmontage"
+
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Disconnecta la share expirata ante reconnectione."
 
@@ -1357,11 +1280,9 @@ msgstr "Non potuit creari ligamento."
 msgid "Restoring from Trash"
 msgstr "Restaurar del Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Marcador de pagina removit pro {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Marcator de pagina pro {name}"
 
@@ -1371,7 +1292,12 @@ msgstr "Marca-págine renominat"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Ti marca-págine ne plu es in li barra laterale"
 
-#, rust-format
+msgid "Moved {name} up"
+msgstr "{name} esset movit a sus"
+
+msgid "Moved {name} down"
+msgstr "{name} esset movit a bas"
+
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Delere permanentemente {count} item?"
@@ -1383,7 +1309,6 @@ msgstr "Isti elementi non possunt restitui ex Cestino."
 msgid "Delete Permanently"
 msgstr "Delere Permanentemente"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Ne posset copiar files: {error}"
 
@@ -1450,7 +1375,6 @@ msgstr "Connessione de l'Administratore clausa. Esci e prova de novo."
 msgid "Select a file or folder first."
 msgstr "Seleziona prima un file o una cartella."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Elimina permanentemente {path} e totu su so contetu?"
 
@@ -1516,6 +1440,41 @@ msgstr "Creà ligame simbolic"
 
 msgid "Create Desktop Shortcut"
 msgstr "Crear un curt-via sur li pupitre"
+
+msgid "Choose regular installation files."
+msgstr "Selecta normal installation-files."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Selecta un AppImage de Tip 2."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Ti AppImage es constructet por un alteri architectura."
+
+msgid "The AppImage changed. Open it again."
+msgstr "Li AppImage changeat. Aperi it denovim."
+
+msgid "Could not read the AppImage."
+msgstr "Ne esset posibli leer li AppImage."
+
+msgid "Open {name}?"
+msgstr "Aperir {name}?"
+
+msgid ""
+"Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr ""
+"Execute ti AppImage de su actual location, o revisiona it in UFlinux Store."
+
+msgid "Run"
+msgstr "Executar"
+
+msgid "Install"
+msgstr "Installar"
+
+msgid "The AppImage exited with an error."
+msgstr "Li AppImage exiva con un error."
+
+msgid "Could not start the AppImage."
+msgstr "Ne esset posibli iniciar li AppImage."
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Nuova scheda (Ctrl+T)"
@@ -1607,40 +1566,3 @@ msgstr "Demonta securamente un volumen local"
 
 msgid "Safely unmount a local volume."
 msgstr "Demonta securamente un volumen local."
-
-msgid "Choose regular installation files."
-msgstr "Selecta normal installation-files."
-
-msgid "Choose a Type 2 AppImage."
-msgstr "Selecta un AppImage de Tip 2."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Ti AppImage es constructet por un alteri architectura."
-
-msgid "The AppImage changed. Open it again."
-msgstr "Li AppImage changeat. Aperi it denovim."
-
-msgid "Could not read the AppImage."
-msgstr "Ne esset posibli leer li AppImage."
-
-#, rust-format
-msgid "Open {name}?"
-msgstr "Aperir {name}?"
-
-msgid "Run this AppImage from its current location, or review it in UFlinux Store."
-msgstr "Execute ti AppImage de su actual location, o revisiona it in UFlinux Store."
-
-msgid "Run"
-msgstr "Executar"
-
-msgid "Install"
-msgstr "Installar"
-
-msgid "The AppImage exited with an error."
-msgstr "Li AppImage exiva con un error."
-
-msgid "Could not start the AppImage."
-msgstr "Ne esset posibli iniciar li AppImage."
-
-msgid "cannot start an unmount"
-msgstr "ne posse comensar un desmontage"

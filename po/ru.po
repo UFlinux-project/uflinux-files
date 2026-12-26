@@ -16,11 +16,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after требует число секунд"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} не является числом"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "неизвестный параметр {option}"
 
@@ -91,50 +89,41 @@ msgid "Another network operation is in progress. Try again shortly."
 msgstr ""
 "Выполняется другая сетевая операция. Повторите попытку через некоторое время."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} уже смонтирован. Сначала отключите его."
 
 msgid "That share is not connected."
 msgstr "Этот ресурс не подключён."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} отключён."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} всё ещё смонтирован, так как используется."
 
 msgid "That share is no longer listed."
 msgstr "Этот ресурс больше не отображается в списке."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} уже был подключён."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} смонтирован, но там нет ответа, поэтому сначала очистите его."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "Для {share} требуется пароль, который никогда не запоминался."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr ""
 "Для {share} требуется аутентификация рабочего стола. Переподключитесь из "
 "раздела «Сеть»."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} всё ещё подключён. Сначала отключите его."
 
 msgid "The share is still mounted."
 msgstr "Ресурс всё ещё смонтирован."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} больше не отображается в списке."
 
@@ -144,11 +133,9 @@ msgstr ""
 "Не удалось прочитать папку сервера. Проверьте адрес, данные для входа и "
 "разрешения."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} смонтирован, но не отвечает."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} не был смонтирован."
 
@@ -161,7 +148,6 @@ msgstr "Требуется пароль."
 msgid "Unsupported authentication method."
 msgstr "Неподдерживаемый метод аутентификации."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} подключен."
 
@@ -211,7 +197,6 @@ msgstr "Не подключено"
 msgid "Read-only"
 msgstr "Только для чтения"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "свободно {free} из {total}"
 
@@ -260,7 +245,6 @@ msgstr "Заменить на:"
 msgid "The one already there:"
 msgstr "Тот, что уже есть:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Применить к {count} оставшимся конфликтам"
 
@@ -283,7 +267,6 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Заменить файл в папке только в том случае, если копируемый файл новее."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Папка с объектами: {items}"
 
@@ -291,11 +274,9 @@ msgstr "Папка с объектами: {items}"
 msgid "A folder"
 msgstr "Папка"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, изменено {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} с именем «{name}» уже находится в {place}."
 
@@ -348,7 +329,6 @@ msgstr "Путь"
 msgid "path, optional"
 msgstr "путь, необязательно"
 
-#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: не удалось начать подключение"
 
@@ -387,7 +367,6 @@ msgstr "Создание отменено."
 msgid "The selected items must share a folder"
 msgstr "Выбранные объекты должны находиться в одной папке"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "Для создания архива требуется {tool}."
 
@@ -407,7 +386,6 @@ msgstr "Извлечь"
 msgid "Properties"
 msgstr "Свойства"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Объём"
 
@@ -456,15 +434,12 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Этот диск нельзя извлечь. Отмонтируйте его тома отдельно."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: для распаковки нужен файл архива."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: нет папки для распаковки."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Распаковка {label} остановлена."
 
@@ -490,11 +465,9 @@ msgstr "Сжатие"
 msgid "Undoing"
 msgstr "Отмена"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: нечего записывать."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: не удалось запустить процесс записи."
 
@@ -505,11 +478,9 @@ msgstr "Открыть с помощью"
 msgid "No application is registered for this file."
 msgstr "Для этого файла не зарегистрировано ни одного приложения."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Открыть с помощью {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Не удалось открыть с помощью {name}: {error}"
 
@@ -522,61 +493,48 @@ msgstr "Скопировано"
 msgid "Moved"
 msgstr "Перемещено"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: для вставки нужна папка на диске."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: это не файл на диске."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: нельзя скопировать папку в саму себя."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: уже находится в этой папке."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: нельзя переместить папку в саму себя."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: нельзя использовать в качестве имени."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: уже актуально."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: не вставлен."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Вставка {items} в {place} отменена."
 
 msgid "Operation cancelled"
 msgstr "Операция отменена"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Не удалось переместить в Trash; объект оставлен на месте: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Не удалось запустить рабочий процесс для этой операции."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} остановлено"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "Перемещено в корзину: {rows}"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "Удалено: {rows}"
 
@@ -595,26 +553,21 @@ msgstr "Не указана папка назначения"
 msgid "Missing temporary file"
 msgstr "Не найден временный файл"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Перемещённый файл сохранён в {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: источник и место назначения совпадают"
 
 msgid "Could not safely back up the existing file"
 msgstr "Не удалось безопасно создать резервную копию существующего файла"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "файл с именем {name} уже существует."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: это не файл на диске."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: это не папка на диске."
 
@@ -641,7 +594,6 @@ msgstr "Переименовать закладку"
 msgid "A name is needed."
 msgstr "Требуется имя."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} элемент"
@@ -651,7 +603,6 @@ msgstr[2] "{count} элементов"
 msgid "Applications"
 msgstr "Приложения"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "Свободно {free} байт"
 
@@ -760,7 +711,6 @@ msgstr "Создать папку (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Родительская папка"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Сохранить {count} файл в текущей папке"
@@ -886,6 +836,9 @@ msgstr "Дата изменения"
 msgid "Permissions"
 msgstr "Разрешения"
 
+msgid "(Reading…)"
+msgstr "(Чтение…)"
+
 msgid "No visible items"
 msgstr "Нет видимых элементов"
 
@@ -911,7 +864,6 @@ msgstr "Закрыть предпросмотр"
 msgid "Select a file to preview"
 msgstr "Выберите файл для предпросмотра"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "Выбран {count} элемент · размер файлов: {size}"
@@ -925,10 +877,6 @@ msgstr "Содержимое"
 msgid "Reading…"
 msgstr "Чтение…"
 
-msgid "(Reading…)"
-msgstr "(Чтение…)"
-
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -993,29 +941,24 @@ msgstr "Поиск…"
 msgid "That search is too long to send."
 msgstr "Этот запрос слишком длинный для отправки."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Индексирование {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Индексирование {what} — выполнено {done} из {total}"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Показано совпадений: {shown} из {total}"
 
 msgid "No matches"
 msgstr "Совпадений не найдено"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} совпадение"
 msgstr[1] "{count} совпадения"
 msgstr[2] "{count} совпадений"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Поиск недоступен: {reason}"
 
@@ -1084,7 +1027,6 @@ msgstr "Скорость передачи"
 msgid "Measuring speed…"
 msgstr "Измерение скорости…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} из {from} в {to}"
 
@@ -1111,41 +1053,33 @@ msgstr "Приостановлено"
 msgid "Preparing…"
 msgstr "Подготовка…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Пауза · {percent}% cомплено"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cомплено"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Пауза · записано {written}"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "Пока {written}"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "около {count} секунд"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "около {count} минуты"
 msgstr[1] "около {count} минуты"
 msgstr[2] "около {count} минут"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "около {count} часа"
 msgstr[1] "около {count} часов"
 msgstr[2] "около {count} часов"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "около {count} дня"
@@ -1165,7 +1099,6 @@ msgstr "Отменить все"
 msgid "In progress"
 msgstr "Выполняется"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Операции с файлами ({count}) · {status}"
 
@@ -1176,38 +1109,30 @@ msgstr "Продолжить все"
 msgid "Show transfer details"
 msgstr "Показать детали передачи"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "Восстановлено из корзины: {rows}"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "Перемещено обратно: {rows}"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "Удалено: {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Проверьте {folder} на наличие невосстановленных файлов."
 
 msgid "Undoing stopped"
 msgstr "Отмена остановлена"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "заменён {name}, прежнее содержимое которого утрачено."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "заменён {name}, сохранить который не удалось."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr "Не удалось восстановить {name} ({error}). Оригинал сохранён в {place}"
 
-#, rust-format
 msgid "{count} item selected out of {shown}"
 msgid_plural "{count} items selected out of {shown}"
 msgstr[0] "Выбран {count} элемент из {shown}"
@@ -1243,11 +1168,9 @@ msgstr "Главное меню"
 msgid "Could not start loading this collection."
 msgstr "Не удалось начать загрузку этой коллекции."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: не удалось запустить средство чтения."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: изменения здесь появятся только после перезагрузки этой папки."
 
@@ -1260,7 +1183,6 @@ msgstr "Нет недавних файлов"
 msgid "Nothing starred yet"
 msgstr "Пока нет отмеченных"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} недоступно"
 
@@ -1270,7 +1192,6 @@ msgstr "Войти в режим администратора"
 msgid "Restore this item from Trash before opening it."
 msgstr "Восстановите этот элемент из корзины перед открытием."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Не удалось открыть {name}: {error}"
 
@@ -1345,7 +1266,6 @@ msgstr "Вид"
 msgid "Sort By"
 msgstr "Сортировка по"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Не удалось открыть сетевое подключение: {error}"
 
@@ -1361,6 +1281,9 @@ msgstr "Том смонтирован"
 msgid "Volume safe to remove"
 msgstr "Том можно безопасно извлечь"
 
+msgid "cannot start an unmount"
+msgstr "не удалось отмонтировать"
+
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Отключите устаревшее общее ресурс перед повторным подключением."
 
@@ -1374,11 +1297,9 @@ msgstr "Не удалось создать ссылку."
 msgid "Restoring from Trash"
 msgstr "Восстановление из Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Закладка для {name} удалена"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "{name} добавлено в закладки"
 
@@ -1388,7 +1309,12 @@ msgstr "Закладка переименована"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Этой закладки больше нет на боковой панели"
 
-#, rust-format
+msgid "Moved {name} up"
+msgstr "{name} перемещён вверх"
+
+msgid "Moved {name} down"
+msgstr "{name} перемещён вниз"
+
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Удалить {count} элемент без возможности восстановления?"
@@ -1401,7 +1327,6 @@ msgstr "Эти элементы нельзя восстановить из Ко�
 msgid "Delete Permanently"
 msgstr "Удалить без возможности восстановления"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Не удалось скопировать файлы: {error}"
 
@@ -1468,7 +1393,6 @@ msgstr "Соединение с администратором разорван�
 msgid "Select a file or folder first."
 msgstr "Сначала выберите файл или папку."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Окончательно удалить {path} и всё его содержимое?"
 
@@ -1535,6 +1459,42 @@ msgstr "Создать символическую ссылку"
 
 msgid "Create Desktop Shortcut"
 msgstr "Создать ярлык на рабочем столе"
+
+msgid "Choose regular installation files."
+msgstr "Выберите обычные файлы установки."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Выберите AppImage 2-го типа."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Этот AppImage собран для другой архитектуры."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage изменился. Откройте его заново."
+
+msgid "Could not read the AppImage."
+msgstr "Не удалось прочитать AppImage."
+
+msgid "Open {name}?"
+msgstr "Открыть «{name}»?"
+
+msgid ""
+"Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr ""
+"Запустите этот AppImage из текущего расположения или просмотрите его в "
+"UFlinux Store."
+
+msgid "Run"
+msgstr "Запустить"
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage завершился с ошибкой."
+
+msgid "Could not start the AppImage."
+msgstr "Не удалось запустить AppImage."
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Новая вкладка (Ctrl+T)"
@@ -1626,40 +1586,3 @@ msgstr "Безопасное отключение локального тома"
 
 msgid "Safely unmount a local volume."
 msgstr "Безопасное отключение локального тома."
-
-msgid "Choose regular installation files."
-msgstr "Выберите обычные файлы установки."
-
-msgid "Choose a Type 2 AppImage."
-msgstr "Выберите AppImage 2-го типа."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Этот AppImage собран для другой архитектуры."
-
-msgid "The AppImage changed. Open it again."
-msgstr "AppImage изменился. Откройте его заново."
-
-msgid "Could not read the AppImage."
-msgstr "Не удалось прочитать AppImage."
-
-#, rust-format
-msgid "Open {name}?"
-msgstr "Открыть «{name}»?"
-
-msgid "Run this AppImage from its current location, or review it in UFlinux Store."
-msgstr "Запустите этот AppImage из текущего расположения или просмотрите его в UFlinux Store."
-
-msgid "Run"
-msgstr "Запустить"
-
-msgid "Install"
-msgstr "Установить"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage завершился с ошибкой."
-
-msgid "Could not start the AppImage."
-msgstr "Не удалось запустить AppImage."
-
-msgid "cannot start an unmount"
-msgstr "не удалось отмонтировать"

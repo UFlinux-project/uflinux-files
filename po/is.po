@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after vill fjölda sekúnda"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} er ekki tala"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "óþekkur valkostur {option}"
 
@@ -88,48 +86,39 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Önnur netaðgerð er í gangi. Reyndu aftur eftir stuttan tíma."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} er þegar tengt. Aftengdu það fyrst."
 
 msgid "That share is not connected."
 msgstr "Það sameiginlega gagnasafn er ekki tengt."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} er aftengt."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} er enn tengt vegna þess að það er í notkun."
 
 msgid "That share is no longer listed."
 msgstr "Það sameiginlega gagnasafn er ekki lengur skráð."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} var þegar tengt."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr "{share} er tengt en ekkert svarar þar, svo hreinsaðu það fyrst."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} þarf lykilorð sem aldrei var munað."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} þarf skjáborðsaðgangsstyrðingu. Tengdu aftur frá netinu."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} er enn tengt. Aftengdu það fyrst."
 
 msgid "The share is still mounted."
 msgstr "Deilingin er enn tengd."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} er ekki lengur skráð."
 
@@ -139,11 +128,9 @@ msgstr ""
 "Get ekki lesið möppuna á netþjóninum. Athugaðu vistfang, innskráningu og "
 "heimildir."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} er tengd en svarar ekki."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} tengdist ekki."
 
@@ -156,7 +143,6 @@ msgstr "Lykilorð er nauðsynlegt."
 msgid "Unsupported authentication method."
 msgstr "Stuðningur er ekki við auðkenningaraaðferðina."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} er tengt."
 
@@ -206,7 +192,6 @@ msgstr "Ekki tengt"
 msgid "Read-only"
 msgstr "Skrifvarið"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} laust af {total}"
 
@@ -257,7 +242,6 @@ msgstr "Skipta út með:"
 msgid "The one already there:"
 msgstr "Það sem þegar er til staðar:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Beita á {count} árekstra sem eftir eru"
 
@@ -282,7 +266,6 @@ msgid ""
 msgstr ""
 "Skipta út skránni í möppunni aðeins ef sú sem þú ert að afrita er nýrri."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Mappa með {items}"
 
@@ -290,11 +273,9 @@ msgstr "Mappa með {items}"
 msgid "A folder"
 msgstr "Mappa"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, breytt {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} að nafni “{name}” er þegar í {place}."
 
@@ -349,7 +330,6 @@ msgstr "Slóð"
 msgid "path, optional"
 msgstr "slóð, valfrjálst"
 
-#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: gat ekki hafist tenging"
 
@@ -388,7 +368,6 @@ msgstr "Gerðin var hætt við."
 msgid "The selected items must share a folder"
 msgstr "Valdir hlutir verða að vera í sömu möppu"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} þarf til að búa til þetta safn."
 
@@ -407,7 +386,6 @@ msgstr "Spýta út"
 msgid "Properties"
 msgstr "Stillingar"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Rúmmál"
 
@@ -456,15 +434,12 @@ msgstr ""
 msgid "This drive cannot be ejected. Unmount its volumes separately."
 msgstr "Ekki er hægt að draga þetta drif út. Aftengdu bindin þess sérstaklega."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: afþjöppun þarfnast safnskrár."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: engin mappa til að afþjappa í."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Afþjöppun á {label} stöðvuð."
 
@@ -490,11 +465,9 @@ msgstr "Þjappa"
 msgid "Undoing"
 msgstr "Afturkalla"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: ekkert að skrifa."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: gat ekki rænt vinnslu til að skrifa hana."
 
@@ -504,11 +477,9 @@ msgstr "Opna með"
 msgid "No application is registered for this file."
 msgstr "Engin forrit eru skráð fyrir þessa skrá."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Opna með {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Get ekki opnað með {name}: {error}"
 
@@ -521,61 +492,48 @@ msgstr "Afritað"
 msgid "Moved"
 msgstr "Fært"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: líming þarfnast möppu á diski."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: er ekki skrá á diski."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: er ekki hægt að afrita möppu inn í sjálfa sig."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: er þegar í þessari möppu."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: er ekki hægt að færa möppu inn í sjálfa sig."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: má ekki nota sem nafn."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: er þegar uppfært."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: var ekki límt."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Líming á {items} í {place} var hætt við."
 
 msgid "Operation cancelled"
 msgstr "Aðgerð hætt við"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Ekki tókst að færa í Trash; efnið var skilið eftir á staðnum: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Ekki er hægt að ræsa vinnara fyrir þessa aðgerð."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} stöðvuð"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} fært í ruslið"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} eytt"
 
@@ -594,26 +552,21 @@ msgstr "Áfangamappa vantar"
 msgid "Missing temporary file"
 msgstr "Bráðabirgðaskrá vantar"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Færð skrá vistuð í {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: uppruni og áfangastaður eru það sama"
 
 msgid "Could not safely back up the existing file"
 msgstr "Gat ekki gert öryggisafrit af fyrirliggjandi skrá"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "skrá að nafni {name} er þegar til."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: er ekki skrá á diski."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: er ekki mappa á diski."
 
@@ -639,7 +592,6 @@ msgstr "Endurnefna bókamerki"
 msgid "A name is needed."
 msgstr "Nafn er nauðsynlegt."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} hlutir"
@@ -648,7 +600,6 @@ msgstr[1] "{count} hlutir"
 msgid "Applications"
 msgstr "Forrit"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} bayt laust"
 
@@ -755,7 +706,6 @@ msgstr "Ný mappa (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Yfirskrá"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Vista {count} skrá í núverandi möppu"
@@ -880,6 +830,9 @@ msgstr "Dagsetning breytinga"
 msgid "Permissions"
 msgstr "Heimildir"
 
+msgid "(Reading…)"
+msgstr "(Lesa…)"
+
 msgid "No visible items"
 msgstr "Engir sýnilegir hlutir"
 
@@ -905,7 +858,6 @@ msgstr "Loka forskoðun"
 msgid "Select a file to preview"
 msgstr "Veldu skrá til að forskoða"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} skrá valin · {size} í skránum"
@@ -918,10 +870,6 @@ msgstr "Innihald"
 msgid "Reading…"
 msgstr "Lesa…"
 
-msgid "(Reading…)"
-msgstr "(Lesa…)"
-
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -985,28 +933,23 @@ msgstr "Leita..."
 msgid "That search is too long to send."
 msgstr "Þessi leit er of löng til að senda."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Skrásetning {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Skrásetning {what} — {done} af {total} klárat"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Sýni {shown} af {total} niðurstöðum"
 
 msgid "No matches"
 msgstr "Engar samsvörunir"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} niðurstaða"
 msgstr[1] "{count} niðurstöður"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Leit er ekki í boði: {reason}"
 
@@ -1073,7 +1016,6 @@ msgstr "Flutningshraði"
 msgid "Measuring speed…"
 msgstr "Er að mæla hraða…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} frá {from} í {to}"
 
@@ -1100,39 +1042,31 @@ msgstr "Í bið"
 msgid "Preparing…"
 msgstr "Að undirbúa…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Í bið · {percent}% cklára"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cklára"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Í bið · {written} skrifað"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} hingað til"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "u.þ.b. {count} sekúndur"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "u.þ.b. {count} mínúta"
 msgstr[1] "u.þ.b. {count} mínútur"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "u.þ.b. {count} klukkustund"
 msgstr[1] "u.þ.b. {count} klukkustundir"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "u.þ.b. {count} dagur"
@@ -1151,7 +1085,6 @@ msgstr "Hætta öllu"
 msgid "In progress"
 msgstr "Í vinnslu"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Aðgerðir með skrár ({count}) · {status}"
 
@@ -1162,39 +1095,31 @@ msgstr "Halda öllu áfram"
 msgid "Show transfer details"
 msgstr "Sýna upplýsingar um flutning"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} endurfært úr ruslinu"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} endurfært"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "{rows} fjarlægt"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Skoðaðu {folder} til að finna óendurheimtar skrár."
 
 msgid "Undoing stopped"
 msgstr "Afturköllun stöðvuð"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "skrifaði yfir {name}, gamla innihaldið er glatað."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "skrifaði yfir {name}, og gat ekki vistað það."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "Gat ekki endurheimt {name} ({error}). Upprunalega skráin vistuð í {place}"
 
-#, rust-format
 msgid "{count} item selected out of {shown}"
 msgid_plural "{count} items selected out of {shown}"
 msgstr[0] "{count} af {shown} lið valinn"
@@ -1229,11 +1154,9 @@ msgstr "Aðalvalmynd"
 msgid "Could not start loading this collection."
 msgstr "Tókst ekki að hefja hleðslu þessa safns."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: gat ekki rænt lesara."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: breytingar hér birtast ekki fyrr en þessi mappa er endurlesin."
 
@@ -1246,7 +1169,6 @@ msgstr "Engin nýleg skrá"
 msgid "Nothing starred yet"
 msgstr "Ekkert hefur enn verið merkt með stjörnu"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} óaðgengilegt"
 
@@ -1256,7 +1178,6 @@ msgstr "Farðu í stjórnandaham"
 msgid "Restore this item from Trash before opening it."
 msgstr "Endurheimt þennan hlut úr ruslinu áður en hann er opnaður."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Get ekki opnað {name}: {error}"
 
@@ -1329,7 +1250,6 @@ msgstr "Skoða"
 msgid "Sort By"
 msgstr "Raða eftir"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Get ekki opnað nettengingu: {error}"
 
@@ -1345,6 +1265,9 @@ msgstr "Tæki tengt"
 msgid "Volume safe to remove"
 msgstr "Tæki er öruggt til að fjarlægja"
 
+msgid "cannot start an unmount"
+msgstr "aftenging getur ekki hafist"
+
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Aftengdu gamla deilinguna áður en þú tengir aftur."
 
@@ -1357,11 +1280,9 @@ msgstr "Tókst ekki að búa til tengil."
 msgid "Restoring from Trash"
 msgstr "Endurheimti úr Trash"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Bókamerki fjarlægt fyrir {name}"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Bókamerkt {name}"
 
@@ -1371,7 +1292,12 @@ msgstr "Bókamerki endurnefnt"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Það bókamerki er ekki lengur í hliðarstikunni"
 
-#, rust-format
+msgid "Moved {name} up"
+msgstr "Færði {name} upp"
+
+msgid "Moved {name} down"
+msgstr "Færði {name} niður"
+
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Eyða {count} atriðum varanlega?"
@@ -1383,7 +1309,6 @@ msgstr "Þessi atriði er ekki hægt að endurheimta úr ruslinu."
 msgid "Delete Permanently"
 msgstr "Eyða varanlega"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Ekki tókst að afrita skrár: {error}"
 
@@ -1450,7 +1375,6 @@ msgstr "Tenging stjórnanda lokuð. Hættu og reyndu aftur."
 msgid "Select a file or folder first."
 msgstr "Veldu skrá eða möppu fyrst."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Eyða {path} og öllu innihaldi þess varanlega?"
 
@@ -1516,6 +1440,42 @@ msgstr "Búa til táknræna tengingu"
 
 msgid "Create Desktop Shortcut"
 msgstr "Búa til skjáborðshraðflutning"
+
+msgid "Choose regular installation files."
+msgstr "Veldu venjulegar uppsetningar skrár."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Veldu Type 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Þessi AppImage er byggður fyrir aðra arkitektúr."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage breyttist. Opnaðu hann aftur."
+
+msgid "Could not read the AppImage."
+msgstr "Gat ekki lesið AppImage."
+
+msgid "Open {name}?"
+msgstr "Opna {name}?"
+
+msgid ""
+"Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr ""
+"Keyrðu þennan AppImage frá núverandi staðsetningu eða skoðaðu hann í UFlinux "
+"Store."
+
+msgid "Run"
+msgstr "Keyra"
+
+msgid "Install"
+msgstr "Setja inn"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage lokaði með villu."
+
+msgid "Could not start the AppImage."
+msgstr "Gat ekki ræst AppImage."
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Nýr flipi (Ctrl+T)"
@@ -1607,40 +1567,3 @@ msgstr "Afmonta staðbundinn diskur á öruggan hátt"
 
 msgid "Safely unmount a local volume."
 msgstr "Afmonta staðbundinn diskur á öruggan hátt."
-
-msgid "Choose regular installation files."
-msgstr "Veldu venjulegar uppsetningar skrár."
-
-msgid "Choose a Type 2 AppImage."
-msgstr "Veldu Type 2 AppImage."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Þessi AppImage er byggður fyrir aðra arkitektúr."
-
-msgid "The AppImage changed. Open it again."
-msgstr "AppImage breyttist. Opnaðu hann aftur."
-
-msgid "Could not read the AppImage."
-msgstr "Gat ekki lesið AppImage."
-
-#, rust-format
-msgid "Open {name}?"
-msgstr "Opna {name}?"
-
-msgid "Run this AppImage from its current location, or review it in UFlinux Store."
-msgstr "Keyrðu þennan AppImage frá núverandi staðsetningu eða skoðaðu hann í UFlinux Store."
-
-msgid "Run"
-msgstr "Keyra"
-
-msgid "Install"
-msgstr "Setja inn"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage lokaði með villu."
-
-msgid "Could not start the AppImage."
-msgstr "Gat ekki ræst AppImage."
-
-msgid "cannot start an unmount"
-msgstr "aftenging getur ekki hafist"

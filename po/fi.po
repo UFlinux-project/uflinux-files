@@ -15,11 +15,9 @@ msgstr ""
 msgid "--idle-after wants a number of seconds"
 msgstr "--idle-after vaatii sekuntimäärän"
 
-#, rust-format
 msgid "--idle-after: {value} is not a number"
 msgstr "--idle-after: {value} ei ole luku"
 
-#, rust-format
 msgid "unknown option {option}"
 msgstr "tuntematon valitsin {option}"
 
@@ -89,49 +87,40 @@ msgstr ""
 msgid "Another network operation is in progress. Try again shortly."
 msgstr "Toinen verkkotoiminta on käynnissä. Yritä uudelleen pian."
 
-#, rust-format
 msgid "{share} is already mounted. Disconnect it first."
 msgstr "{share} on jo asennettu. Poista se ensin liitäntä."
 
 msgid "That share is not connected."
 msgstr "Se jakelu ei ole liitetty."
 
-#, rust-format
 msgid "{share} is disconnected."
 msgstr "{share} on irrotettu."
 
-#, rust-format
 msgid "{share} is still mounted because it is in use."
 msgstr "{share} on edelleen asennettuna, koska se käytetään."
 
 msgid "That share is no longer listed."
 msgstr "Se jakelu ei ole enää luettelossa."
 
-#, rust-format
 msgid "{share} was already connected."
 msgstr "{share} oli jo liitetty."
 
-#, rust-format
 msgid "{share} is mounted but nothing answers there, so clean it up first."
 msgstr ""
 "{share} on asennettu, mutta siellä ei vastaa mitään, joten puhdista se ensin."
 
-#, rust-format
 msgid "{share} needs a password that was never remembered."
 msgstr "{share} tarvitsee salasanan, jota ei ole koskaan muistettu."
 
-#, rust-format
 msgid "{share} needs desktop authentication. Reconnect from Network."
 msgstr "{share} tarvitsee työpöydän tunnistuksen. Liitä uudelleen verkkoon."
 
-#, rust-format
 msgid "{share} is still connected. Disconnect it first."
 msgstr "{share} on edelleen liitetty. Poista se ensin liitäntä."
 
 msgid "The share is still mounted."
 msgstr "Jakelu on edelleen asennettu."
 
-#, rust-format
 msgid "{share} is no longer listed."
 msgstr "{share} ei ole enää luettelossa."
 
@@ -140,11 +129,9 @@ msgid ""
 msgstr ""
 "Ei voida lukea serverin kansioa. Tarkista osoite, tunnustulo ja oikeudet."
 
-#, rust-format
 msgid "{share} is mounted but unresponsive."
 msgstr "{share} on asennettu mutta ei vastaa."
 
-#, rust-format
 msgid "{share} did not mount."
 msgstr "{share} ei ole asennettu."
 
@@ -157,7 +144,6 @@ msgstr "Tarvitaan salasana."
 msgid "Unsupported authentication method."
 msgstr "Tuki ei ole oleva tunnistusmenetelmä."
 
-#, rust-format
 msgid "{share} is connected."
 msgstr "{share} on liitetty."
 
@@ -208,7 +194,6 @@ msgstr "Ei yhdistetty"
 msgid "Read-only"
 msgstr "Vain luku"
 
-#, rust-format
 msgid "{free} free of {total}"
 msgstr "{free} vapaana, {total} yhteensä"
 
@@ -260,7 +245,6 @@ msgstr "Korvaa tällä:"
 msgid "The one already there:"
 msgstr "Jo olemassa oleva:"
 
-#, rust-format
 msgid "Apply to the {count} remaining collisions"
 msgstr "Käytä {count} jäljellä olevaan päällekkäisyyteen"
 
@@ -284,7 +268,6 @@ msgid ""
 "Replace the file in the folder only if the one you are copying is newer."
 msgstr "Korvaa tiedosto kaapissa vain, jos kopioitava on uudempi."
 
-#, rust-format
 msgid "A folder of {items}"
 msgstr "Kansio, jossa on {items}"
 
@@ -292,11 +275,9 @@ msgstr "Kansio, jossa on {items}"
 msgid "A folder"
 msgstr "Kansio"
 
-#, rust-format
 msgid "{what}, modified {when}"
 msgstr "{what}, muokattu {when}"
 
-#, rust-format
 msgid "A {kind} named “{name}” is already in {place}."
 msgstr "{kind} nimeltään “{name}” on jo paikassa {place}."
 
@@ -350,7 +331,6 @@ msgstr "Polku"
 msgid "path, optional"
 msgstr "polku, valinnainen"
 
-#, rust-format
 msgid "{label}: cannot start a mount"
 msgstr "{label}: liitosta ei voi aloittaa"
 
@@ -389,7 +369,6 @@ msgstr "Luonti peruttu."
 msgid "The selected items must share a folder"
 msgstr "Valittujen kohteiden on oltava samassa kansiossa"
 
-#, rust-format
 msgid "{tool} is required to create this archive."
 msgstr "{tool} tarvitaan tämän arkiston luomiseen."
 
@@ -409,7 +388,6 @@ msgstr "Irrota"
 msgid "Properties"
 msgstr "Ominaisuudet"
 
-#, rust-format
 msgid "{size} Volume"
 msgstr "{size} Kokoa"
 
@@ -460,15 +438,12 @@ msgstr ""
 "Tätä kiinnikettä ei voi työntää ulos. Poista tiedostot tämän kiinnikkeen "
 "levyt erikseen."
 
-#, rust-format
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: purku tarvitsee arkistotiedoston."
 
-#, rust-format
 msgid "{path}: no folder to extract into."
 msgstr "{path}: ei kansiota, johon purkaa."
 
-#, rust-format
 msgid "Extracting {label} stopped."
 msgstr "Arkiston {label} purku keskeytettiin."
 
@@ -494,11 +469,9 @@ msgstr "Pakataan"
 msgid "Undoing"
 msgstr "Kumotaan"
 
-#, rust-format
 msgid "{path}: nothing to write out."
 msgstr "{path}: ei mitään kirjoitettavaa."
 
-#, rust-format
 msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: kirjoitustyötä ei voi käynnistää."
 
@@ -509,11 +482,9 @@ msgstr "Avaa sovelluksella"
 msgid "No application is registered for this file."
 msgstr "Tälle tiedostolle ei ole rekisteröity sovellusta."
 
-#, rust-format
 msgid "Open with {name}"
 msgstr "Avaa ohjelmalla {name}"
 
-#, rust-format
 msgid "Cannot open with {name}: {error}"
 msgstr "Ei voi avata ohjelmalla {name}: {error}"
 
@@ -526,61 +497,48 @@ msgstr "Kopioitu"
 msgid "Moved"
 msgstr "Siirretty"
 
-#, rust-format
 msgid "{path}: paste needs a folder on disk."
 msgstr "{path}: liittäminen tarvitsee kansion levyllä."
 
-#, rust-format
 msgid "{name}: not a file on disk."
 msgstr "{name}: ei tiedosto levyllä."
 
-#, rust-format
 msgid "{name}: cannot copy a folder into itself."
 msgstr "{name}: kansiota ei voi kopioida itseensä."
 
-#, rust-format
 msgid "{name}: already in this folder."
 msgstr "{name}: on jo tässä kansiossa."
 
-#, rust-format
 msgid "{name}: cannot move a folder into itself."
 msgstr "{name}: kansiota ei voi siirtää itseensä."
 
-#, rust-format
 msgid "{name}: cannot be used as a name."
 msgstr "{name}: ei kelpaa nimeksi."
 
-#, rust-format
 msgid "{name}: already up to date."
 msgstr "{name}: on jo ajan tasalla."
 
-#, rust-format
 msgid "{name}: not pasted."
 msgstr "{name}: ei liitetty."
 
-#, rust-format
 msgid "Paste of {items} into {place} cancelled."
 msgstr "Kohteiden {items} liittäminen paikkaan {place} peruttu."
 
 msgid "Operation cancelled"
 msgstr "Toiminto peruttu"
 
-#, rust-format
 msgid "Could not move to Trash; the item was left in place: {error}"
 msgstr "Ei voitu siirtää kohteeseen Trash; kohde jätettiin paikalleen: {error}"
 
 msgid "Cannot start a worker for this operation."
 msgstr "Kirjoitustyötä ei voi käynnistää tätä toimintoa varten."
 
-#, rust-format
 msgid "{verb} stopped"
 msgstr "{verb} pysäytetty"
 
-#, rust-format
 msgid "{rows} moved to trash"
 msgstr "{rows} siirretty roskakoriin"
 
-#, rust-format
 msgid "{rows} deleted"
 msgstr "{rows} poistettu"
 
@@ -599,11 +557,9 @@ msgstr "Kohdahakemisto puuttuu"
 msgid "Missing temporary file"
 msgstr "Tilapäistiedosto puuttuu"
 
-#, rust-format
 msgid "{error}. Moved file saved in {place}"
 msgstr "{error}. Siirretty tiedosto tallennettu paikkaan {place}"
 
-#, rust-format
 msgid "{name}: source and destination are the same"
 msgstr "{name}: lähde ja kohde ovat sama"
 
@@ -611,15 +567,12 @@ msgid "Could not safely back up the existing file"
 msgstr ""
 "Olemassa olevasta tiedostosta ei voitu tehdä turvallisesti varmuuskopiota"
 
-#, rust-format
 msgid "a file named {name} already exists."
 msgstr "tiedosto nimeltä {name} on jo olemassa."
 
-#, rust-format
 msgid "{label}: not a file on disk."
 msgstr "{label}: ei tiedosto levyllä."
 
-#, rust-format
 msgid "{label}: not a folder on disk."
 msgstr "{label}: ei kansio levyllä."
 
@@ -646,7 +599,6 @@ msgstr "Nimeä kirjanmerkki uudelleen"
 msgid "A name is needed."
 msgstr "Tarvitaan nimi."
 
-#, rust-format
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} kohde"
@@ -655,7 +607,6 @@ msgstr[1] "{count} kohdetta"
 msgid "Applications"
 msgstr "Sovellukset"
 
-#, rust-format
 msgid "{free} bytes free"
 msgstr "{free} tavaraa vapaana"
 
@@ -765,7 +716,6 @@ msgstr "Uusi kansio (Ctrl+Shift+N)"
 msgid "Parent Folder"
 msgstr "Isohakemisto"
 
-#, rust-format
 msgid "Save {count} file in the current folder"
 msgid_plural "Save {count} files in the current folder"
 msgstr[0] "Tallenna {count} tiedosto nykyiseen kansioon"
@@ -891,6 +841,9 @@ msgstr "Muokatun päivämäärä"
 msgid "Permissions"
 msgstr "Oikeudet"
 
+msgid "(Reading…)"
+msgstr "(Luku…)"
+
 msgid "No visible items"
 msgstr "Ei näkyviä kohteita"
 
@@ -916,7 +869,6 @@ msgstr "Sulje esikatselu"
 msgid "Select a file to preview"
 msgstr "Valitse esikatseltava tiedosto"
 
-#, rust-format
 msgid "{count} item selected · {size} in files"
 msgid_plural "{count} items selected · {size} in files"
 msgstr[0] "{count} kohde valittu · {size} tiedostoissa"
@@ -929,10 +881,6 @@ msgstr "Sisältö"
 msgid "Reading…"
 msgstr "Luku…"
 
-msgid "(Reading…)"
-msgstr "(Luku…)"
-
-#, rust-format
 msgid ""
 "Original location: {path}\n"
 "Deleted: {date}"
@@ -996,28 +944,23 @@ msgstr "Etsitään…"
 msgid "That search is too long to send."
 msgstr "Tämä etsintä on liian pitkä lähettämiseen."
 
-#, rust-format
 msgid "Indexing {what} — {phase}"
 msgstr "Indesoidaan {what} — {phase}"
 
-#, rust-format
 msgid "Indexing {what} — {done} of {total} done"
 msgstr "Indesoidaan {what} — {done} / {total} valmis"
 
-#, rust-format
 msgid "Showing {shown} of {total} matches"
 msgstr "Näytetään {shown} / {total} osumaa"
 
 msgid "No matches"
 msgstr "Ei osumia"
 
-#, rust-format
 msgid "{count} match"
 msgid_plural "{count} matches"
 msgstr[0] "{count} osuma"
 msgstr[1] "{count} osumaa"
 
-#, rust-format
 msgid "Search is not available: {reason}"
 msgstr "Haku ei ole käytettävissä: {reason}"
 
@@ -1086,7 +1029,6 @@ msgstr "Siirtoteho"
 msgid "Measuring speed…"
 msgstr "Mittausteho…"
 
-#, rust-format
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} kohteesta {from} kohteeseen {to}"
 
@@ -1113,39 +1055,31 @@ msgstr "Pysäytetty"
 msgid "Preparing…"
 msgstr "Valmistelu…"
 
-#, rust-format
 msgid "Paused · {percent}% complete"
 msgstr "Pysäytetty · {percent}% cvalmis"
 
-#, rust-format
 msgid "{percent}% complete"
 msgstr "{percent}% cvalmis"
 
-#, rust-format
 msgid "Paused · {written} written"
 msgstr "Pysäytetty · {written} kirjoitettu"
 
-#, rust-format
 msgid "{written} so far"
 msgstr "{written} tähän asti"
 
-#, rust-format
 msgid "about {count} seconds"
 msgstr "noin {count} sekuntia"
 
-#, rust-format
 msgid "about {count} minute"
 msgid_plural "about {count} minutes"
 msgstr[0] "noin {count} minuutti"
 msgstr[1] "noin {count} minuuttia"
 
-#, rust-format
 msgid "about {count} hour"
 msgid_plural "about {count} hours"
 msgstr[0] "noin {count} tunti"
 msgstr[1] "noin {count} tuntia"
 
-#, rust-format
 msgid "about {count} day"
 msgid_plural "about {count} days"
 msgstr[0] "noin {count} päivä"
@@ -1164,7 +1098,6 @@ msgstr "Poistaa kaikki"
 msgid "In progress"
 msgstr "Käynnissä"
 
-#, rust-format
 msgid "File operations ({count}) · {status}"
 msgstr "Tiedosto-operaatiot ({count}) · {status}"
 
@@ -1175,40 +1108,32 @@ msgstr "Jatka kaikkia"
 msgid "Show transfer details"
 msgstr "Näytä siirtoyksityiskohdat"
 
-#, rust-format
 msgid "Moved back {rows} from the trash"
 msgstr "{rows} palautettu roskakorista"
 
-#, rust-format
 msgid "Moved back {rows}"
 msgstr "{rows} palautettu"
 
-#, rust-format
 msgid "Removed {rows}"
 msgstr "Poistettu {rows}"
 
-#, rust-format
 msgid " Check {folder} for unrestored files."
 msgstr " Tarkista kansio {folder} palauttamattomien tiedostojen varalta."
 
 msgid "Undoing stopped"
 msgstr "Poistaa pysäytetty"
 
-#, rust-format
 msgid "replaced {name}, whose old contents are gone."
 msgstr "korvasi {name}, jonka vanha sisältö katosi."
 
-#, rust-format
 msgid "replaced {name}, and could not keep it."
 msgstr "korvasi {name} eikä voinut säilyttää sitä."
 
-#, rust-format
 msgid "Could not restore {name} ({error}). Original saved at {place}"
 msgstr ""
 "{name} ei voitu palauttaa ({error}). Alkuperäinen tallennettu paikkaan "
 "{place}"
 
-#, rust-format
 msgid "{count} item selected out of {shown}"
 msgid_plural "{count} items selected out of {shown}"
 msgstr[0] "{count} valittu {shown} kohteesta"
@@ -1243,11 +1168,9 @@ msgstr "Päävalikko"
 msgid "Could not start loading this collection."
 msgstr "Ei voitu aloittaa tämän kokoelman lataaminen."
 
-#, rust-format
 msgid "{path}: cannot start a reader."
 msgstr "{path}: lukijaa ei voi käynnistää."
 
-#, rust-format
 msgid "{path}: changes here will not appear until this folder is reloaded."
 msgstr "{path}: muutokset näkyvät vasta, kun tämä kansio on ladattu uudelleen."
 
@@ -1260,7 +1183,6 @@ msgstr "Ei viimeaikaisia tiedostoja"
 msgid "Nothing starred yet"
 msgstr "Ei vielä mitään merkittyjä"
 
-#, rust-format
 msgid "{available} · {unavailable} unavailable"
 msgstr "{available} · {unavailable} ei saatavilla"
 
@@ -1270,7 +1192,6 @@ msgstr "Siirry hallintatilaan"
 msgid "Restore this item from Trash before opening it."
 msgstr "Palauta tämä kohde roiskuun ennen sen avaamista."
 
-#, rust-format
 msgid "Cannot open {name}: {error}"
 msgstr "Ei voi avata {name}: {error}"
 
@@ -1347,7 +1268,6 @@ msgstr "Näytä"
 msgid "Sort By"
 msgstr "Järjestä kohti"
 
-#, rust-format
 msgid "Cannot open network connection: {error}"
 msgstr "Verkkoyhteyttä ei voi avata: {error}"
 
@@ -1363,6 +1283,9 @@ msgstr "Levyt on asennettu"
 msgid "Volume safe to remove"
 msgstr "Levyt ovat turvallisia poistaa"
 
+msgid "cannot start an unmount"
+msgstr "irrotusta ei voi aloittaa"
+
 msgid "Disconnect the stale share before reconnecting."
 msgstr "Katkaise vanhentunut jakelu ennen uudelleenliittämistä."
 
@@ -1375,11 +1298,9 @@ msgstr "Linkkiä ei voitu luoda."
 msgid "Restoring from Trash"
 msgstr "Palautetaan Trashista"
 
-#, rust-format
 msgid "Bookmark removed for {name}"
 msgstr "Markkeri poistettu {name}-kohdalle"
 
-#, rust-format
 msgid "Bookmarked {name}"
 msgstr "Markkerattu {name}"
 
@@ -1389,7 +1310,12 @@ msgstr "Kirjanmerkin nimi muutettu"
 msgid "That bookmark is no longer in the sidebar"
 msgstr "Kirjanmerkki ei ole enää sivupaneelissa"
 
-#, rust-format
+msgid "Moved {name} up"
+msgstr "Siirrettiin {name} ylös"
+
+msgid "Moved {name} down"
+msgstr "Siirrettiin {name} alas"
+
 msgid "Permanently delete {count} item?"
 msgid_plural "Permanently delete {count} items?"
 msgstr[0] "Poista {count} kohde pysyvästi?"
@@ -1401,7 +1327,6 @@ msgstr "Nämä kohteet eivät voida palauttaa roskakoriin."
 msgid "Delete Permanently"
 msgstr "Poista pysyvästi"
 
-#, rust-format
 msgid "Could not copy files: {error}"
 msgstr "Tiedostoja ei voitu kopioida: {error}"
 
@@ -1468,7 +1393,6 @@ msgstr "Hallinnan yhteys suljettiin. Lopeta ja yritä uudelleen."
 msgid "Select a file or folder first."
 msgstr "Valitse ensin tiedosto tai kansio."
 
-#, rust-format
 msgid "Permanently delete {path} and all its contents?"
 msgstr "Poista {path} pysyvästi ja kaikki sen sisältö?"
 
@@ -1534,6 +1458,42 @@ msgstr "Luo symbolinen linkki"
 
 msgid "Create Desktop Shortcut"
 msgstr "Luo työpöydän pikakuvake"
+
+msgid "Choose regular installation files."
+msgstr "Valitse tavalliset asennustiedostot."
+
+msgid "Choose a Type 2 AppImage."
+msgstr "Valitse Tyypin 2 AppImage."
+
+msgid "This AppImage is built for a different architecture."
+msgstr "Tämä AppImage on koottu toiseen arkkitehtuuriin."
+
+msgid "The AppImage changed. Open it again."
+msgstr "AppImage on muuttunut. Avaa se uudelleen."
+
+msgid "Could not read the AppImage."
+msgstr "AppImage-ta ei voitu lukea."
+
+msgid "Open {name}?"
+msgstr "Avetaanko {name}?"
+
+msgid ""
+"Run this AppImage from its current location, or review it in UFlinux Store."
+msgstr ""
+"Suorita tämä AppImage nykyisestä sijainnistaan tai tarkista se UFlinux "
+"Storesta."
+
+msgid "Run"
+msgstr "Suorita"
+
+msgid "Install"
+msgstr "Asenna"
+
+msgid "The AppImage exited with an error."
+msgstr "AppImage päättyi virheeseen."
+
+msgid "Could not start the AppImage."
+msgstr "AppImage-ta ei voitu käynnistää."
 
 msgid "New Tab (Ctrl+T)"
 msgstr "Uusi luukku (Ctrl+T)"
@@ -1625,40 +1585,3 @@ msgstr "Poista paikallinen kokonaisuus turvallisesti"
 
 msgid "Safely unmount a local volume."
 msgstr "Poista paikallinen kokonaisuus turvallisesti."
-
-msgid "Choose regular installation files."
-msgstr "Valitse tavalliset asennustiedostot."
-
-msgid "Choose a Type 2 AppImage."
-msgstr "Valitse Tyypin 2 AppImage."
-
-msgid "This AppImage is built for a different architecture."
-msgstr "Tämä AppImage on koottu toiseen arkkitehtuuriin."
-
-msgid "The AppImage changed. Open it again."
-msgstr "AppImage on muuttunut. Avaa se uudelleen."
-
-msgid "Could not read the AppImage."
-msgstr "AppImage-ta ei voitu lukea."
-
-#, rust-format
-msgid "Open {name}?"
-msgstr "Avetaanko {name}?"
-
-msgid "Run this AppImage from its current location, or review it in UFlinux Store."
-msgstr "Suorita tämä AppImage nykyisestä sijainnistaan tai tarkista se UFlinux Storesta."
-
-msgid "Run"
-msgstr "Suorita"
-
-msgid "Install"
-msgstr "Asenna"
-
-msgid "The AppImage exited with an error."
-msgstr "AppImage päättyi virheeseen."
-
-msgid "Could not start the AppImage."
-msgstr "AppImage-ta ei voitu käynnistää."
-
-msgid "cannot start an unmount"
-msgstr "irrotusta ei voi aloittaa"
