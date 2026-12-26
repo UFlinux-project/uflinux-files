@@ -4793,8 +4793,12 @@ fn shift_bookmark_action(name: &'static str, up: bool, ctx: &Ctx) -> Rc<gio::Sim
                     at.saturating_add(1)
                 };
                 bookmarks.move_item(at, to);
-                let word = if up { "up" } else { "down" };
-                Some(format!("Moved {name} {word}"))
+                let message = if up {
+                    crate::tr("Moved {name} up")
+                } else {
+                    crate::tr("Moved {name} down")
+                };
+                Some(message.replace("{name}", &name))
             }) else {
                 return;
             };
