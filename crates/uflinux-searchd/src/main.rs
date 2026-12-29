@@ -77,6 +77,25 @@ fn main() -> ExitCode {
 /// interesting things to do here: answer a call, and decide when to stop. Everything else
 /// is `ufm_search`'s job.
 fn run() -> Result<(), String> {
+    // One open file from AI's allowlisted crawl. No bus, watchers or index.
+    if std::env::args_os().nth(1).as_deref() == Some(OsStr::new("--extract-stdin")) {
+        use ufm_index::Extractor;
+        let mime = std::env::args().nth(2).ok_or("Missing MIME type")?;
+        let path = std::path::PathBuf::from(format!("/proc/{}/fd/0", std::process::id()));
+        if !path
+            .metadata()
+            .is_ok_and(|m| m.is_file() && m.len() <= 2 << 20)
+        {
+            return Err("Expected a small file".into());
+        }
+        let chain = ufm_search::Chain::rich(ufm_search::Limit {
+            max_output: 32768,
+            max_pdf_pages: 24,
+            ..Default::default()
+        });
+        print!("{}", chain.extract(&path, Some(&mime)).unwrap_or_default());
+        return Ok(());
+    }
     if std::env::args_os().nth(1).as_deref() == Some(OsStr::new("--index-worker")) {
         return bulk::child().map_err(|e| e.to_string());
     }

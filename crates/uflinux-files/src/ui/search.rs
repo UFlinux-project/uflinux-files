@@ -150,6 +150,9 @@ pub struct Search {
 }
 
 struct Inner {
+    semantic: gtk::ToggleButton,
+    ai_state: Cell<bool>,
+    ai_subscription: RefCell<Option<gio::SignalSubscription>>,
     bar: gtk::Box,
     entry: gtk::SearchEntry,
     target: adw::ComboRow,
@@ -218,6 +221,12 @@ impl Search {
         status.set_accessible_role(gtk::AccessibleRole::Status);
         status.set_ellipsize(gtk::pango::EllipsizeMode::End);
         bar.append(&entry);
+        let semantic = gtk::ToggleButton::builder()
+            .icon_name("tools-wizard")
+            .visible(false)
+            .build();
+        semantic.add_css_class("flat");
+        bar.append(&semantic);
         let scope_group = adw::PreferencesGroup::new();
         scope_group.add(&target);
         let scope_popover = gtk::Popover::builder()
@@ -241,6 +250,9 @@ impl Search {
             include_hidden,
         };
         let inner = Rc::new(Inner {
+            semantic,
+            ai_state: Cell::new(false),
+            ai_subscription: RefCell::default(),
             bar,
             entry,
             target,
@@ -359,7 +371,88 @@ impl Search {
 
 /// React to the bar. Every handler here is owned by a widget that outlives the
 /// window's own widgets, so each holds the shared state rather than borrowing it.
+const SETTINGS: &str = "org.uflinux.Settings1";
+const SETTINGS_PATH: &str = "/org/uflinux/Settings";
+
+fn sync_ai(inner: &Inner, state: &str, can_search: bool) {
+    inner.ai_state.set(can_search);
+    if !can_search {
+        inner.semantic.set_active(false);
+    }
+    if state == "disabled" {
+        inner.semantic.set_tooltip_text(None);
+        inner.semantic.set_visible(false);
+        return;
+    }
+    inner
+        .semantic
+        .set_visible(state != "disabled" && inner.wanted.get() != Target::Apps);
+    inner.semantic.set_tooltip_text(Some(&if can_search {
+        crate::tr("Search by meaning in approved folders")
+    } else if state == "ready" {
+        crate::tr("Choose AI search folders")
+    } else {
+        crate::tr("Set up UFlinux AI")
+    }));
+}
+
 fn wire(inner: &Rc<Inner>) {
+    let weak = Rc::downgrade(inner);
+    inner.semantic.connect_toggled(move |b| {
+        let Some(inner) = weak.upgrade() else { return };
+        if b.is_active() && !inner.ai_state.get() {
+            b.set_active(false);
+            let _ = gio::Subprocess::newv(
+                &[
+                    "uflinux-settings".as_ref(),
+                    "--page".as_ref(),
+                    "ai".as_ref(),
+                ],
+                gio::SubprocessFlags::NONE,
+            );
+        } else if !inner.entry.text().is_empty() {
+            run_now(&inner);
+        }
+    });
+    let weak = Rc::downgrade(inner);
+    glib::spawn_future_local(async move {
+        let Ok(b) = gio::bus_get_future(gio::BusType::Session).await else {
+            return;
+        };
+        let Some(inner) = weak.upgrade() else { return };
+        let subscription = b.subscribe_to_signal(
+            Some(SETTINGS),
+            Some(SETTINGS),
+            Some("AIChanged"),
+            Some(SETTINGS_PATH),
+            None,
+            gio::DBusSignalFlags::NONE,
+            move |s| {
+                if let Some(inner) = weak.upgrade()
+                    && let Some((state, can_search)) = s.parameters.get::<(String, bool)>()
+                {
+                    sync_ai(&inner, &state, can_search);
+                }
+            },
+        );
+        inner.ai_subscription.replace(Some(subscription));
+        if let Ok(v) = b
+            .call_future(
+                Some(SETTINGS),
+                SETTINGS_PATH,
+                SETTINGS,
+                "GetAIState",
+                None,
+                None,
+                gio::DBusCallFlags::NONE,
+                3000,
+            )
+            .await
+            && let Some((state, can_search)) = v.get::<(String, bool)>()
+        {
+            sync_ai(&inner, &state, can_search);
+        }
+    });
     inner.more.connect_clicked({
         let inner = Rc::clone(inner);
         move |_| {
@@ -386,6 +479,12 @@ fn wire(inner: &Rc<Inner>) {
                 return;
             };
             inner.wanted.set(target);
+            if target == Target::Apps {
+                inner.semantic.set_active(false);
+            }
+            inner
+                .semantic
+                .set_visible(target != Target::Apps && inner.semantic.tooltip_text().is_some());
             if !inner.entry.text().is_empty() {
                 run_now(&inner);
             }
@@ -464,6 +563,7 @@ fn reset(inner: &Rc<Inner>) {
     inner.waiting.borrow_mut().take();
     inner.quiet.set(true);
     inner.entry.set_text("");
+    inner.semantic.set_active(false);
     inner.quiet.set(false);
     inner.status.set_text("");
     inner.bar.set_visible(false);
@@ -529,6 +629,60 @@ fn send(inner: &Rc<Inner>) {
             generation,
             Outcome::Failed(crate::tr("That search is too long to send.")),
         );
+        return;
+    }
+    if inner.semantic.is_active()
+        && let Request::SearchFiles { query } = &request
+    {
+        let body=serde_json::json!({"method":"search","text":query.text,"scope":query.scope,"page":query.page,"page_size":query.page_size}).to_string();
+        let inner = Rc::clone(inner);
+        glib::spawn_future_local(async move {
+            const AI: &str = "org.uflinux.AI1";
+            for attempt in 0..100 {
+                if generation != inner.generation.get() || !inner.semantic.is_active() {
+                    return;
+                }
+                let name = connection
+                    .call_future(
+                        Some("org.freedesktop.DBus"),
+                        "/org/freedesktop/DBus",
+                        "org.freedesktop.DBus",
+                        "NameHasOwner",
+                        Some(&(AI,).to_variant()),
+                        None,
+                        gio::DBusCallFlags::NONE,
+                        1000,
+                    )
+                    .await;
+                if name.ok().and_then(|v| v.get::<(bool,)>()) == Some((true,)) {
+                    break;
+                }
+                if attempt == 0 {
+                    let _ = gio::Subprocess::newv(
+                        &["/usr/libexec/uflinux-ai-service".as_ref()],
+                        gio::SubprocessFlags::NONE,
+                    );
+                }
+                glib::timeout_future(std::time::Duration::from_millis(60)).await;
+            }
+            let outcome = match connection
+                .call_future(
+                    Some(AI),
+                    "/org/uflinux/AI",
+                    AI,
+                    "Request",
+                    Some(&(body,).to_variant()),
+                    None,
+                    gio::DBusCallFlags::NO_AUTO_START,
+                    180000,
+                )
+                .await
+            {
+                Ok(v) => decode(&v).map_or_else(Outcome::Failed, Outcome::Found),
+                Err(e) => Outcome::Failed(e.to_string()),
+            };
+            deliver(&inner, generation, outcome);
+        });
         return;
     }
     connection.call(
