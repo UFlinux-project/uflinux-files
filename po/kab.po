@@ -26,12 +26,9 @@ msgid ""
 "\n"
 "Usage:\n"
 "  uflinux-files [PATH|URL ...]          open a window, one tab per location\n"
-"  uflinux-files --sweep-mounts          clean up dead mounts and leftover "
-"files\n"
-"  uflinux-files --connect-at-login      mount the shares marked connect at "
-"login\n"
-"  uflinux-files --desktop-icons         draw the desktop, if no shell is "
-"drawing it\n"
+"  uflinux-files --sweep-mounts          clean up dead mounts and leftover files\n"
+"  uflinux-files --connect-at-login      mount the shares marked connect at login\n"
+"  uflinux-files --desktop-icons         draw the desktop, if no shell is drawing it\n"
 "  uflinux-files --version\n"
 "\n"
 "Options for --sweep-mounts:\n"
@@ -46,111 +43,95 @@ msgid ""
 "  -h, --help             show this text\n"
 "  --version              print the version\n"
 msgstr ""
-"uflinux-files — għaddi minn fayls, arkivji u shares tan-netwerk\n"
+"uflinux-files — snemmer ifuyla, idafsnen d yimadyen n uẓeṭṭa\n"
 "\n"
-"Użu:\n"
-"  uflinux-files [PATH|URL ...]          iftaħ twieqi, tab waħda għal kull "
-"post\n"
-"  uflinux-files --sweep-mounts          naddaf mounts mejta u fayls li "
-"baqgħu\n"
-"  uflinux-files --connect-at-login      mount il-shares immarkati connect "
-"meta tiddaħħal\n"
-"  uflinux-files --desktop-icons         dessine l'ecran de travail, si yekk "
-"shell ma yidderxih\n"
+"Usage:\n"
+"  uflinux-files [PATH|URL ...]          ldi tfelka, yal aḍeggan deg usebter-is\n"
+"  uflinux-files --sweep-mounts          sefeydeṛ usergwen yerzan d yifuyla yeggunin\n"
+"  uflinux-files --connect-at-login          serkeb imadyen yettwamudden i tuqqna deg tunkid\n"
+"  uflinux-files --desktop-icons             agi tanarit, ma yella ula d agummi ur tt-yeǧǧi ara\n"
 "  uflinux-files --version\n"
 "\n"
-"Gharfien għal --sweep-mounts:\n"
-"  --idle-after SECONDS   ukoll sseparax is-share li ma jintużawx għal mill-"
-"inqas dan il-ħin twil\n"
-"  --json                 irrapporta x'ġie magħmul bħala objett JSON wieħed\n"
+"Tixtarin i --sweep-mounts:\n"
+"  --idle-after SECONDS   daɣen serreḥ imadyen ur nettwaqamen aya amdan n tsaytin\n"
+"  --json                 melik ayen yettwagan am yiwet n taɣawsa JSON\n"
 "\n"
-"Gharfien għal --connect-at-login:\n"
-"  --json                 irrapurt aḥseb d-yessawwar bħala objett JSON "
-"wieħed\n"
+"Tixtarin i --connect-at-login:\n"
+"  --json                 melik ayen yettwaḥarben am yiwet n taɣawsa JSON\n"
 "\n"
-"Għażliet oħra:\n"
-"  --new-window           iftaħ twieqi ġdid minflok ma tiffoka fuq wieħed "
-"miftuħ\n"
-"  -h, --help             ur dan it-test\n"
-"  --version              ipprintja l-verżjoni\n"
+"Tixtarin nnigen:\n"
+"  --new-window           ldi tfelka tamaynut war a ttawi tin yellan\n"
+"  -h, --help             sken aḍris-a\n"
+"  --version              d-ini umzel\n"
 
 msgid "The desktop session bus is unavailable. Sign in again."
-msgstr "Bus-sessiouni tad-desktop m'hi disponib. Idir daqen yett."
+msgstr "Abrid n tɣimit n unagraw ulac-it. Ales tunkid."
 
-msgid ""
-"The desktop authentication agent is unavailable. Check that UFlinux Desktop "
-"is running and try again."
-msgstr ""
-"L-agent ta' awtentifikazzjoni tad-desktop m'hi disponib. Iċċekkja li UFlinux "
-"Desktop qed jaħdem u erġa' ipprova."
+msgid "The desktop authentication agent is unavailable. Check that UFlinux Desktop is running and try again."
+msgstr "Umhiḍ n udatef n tanarit ulac-it. Sekken belli UFlinux Desktop yetteddu, ɛreḍ tikkelt-nniḍen."
 
 msgid "Another network operation is in progress. Try again shortly."
-msgstr "Operazzjoni oħra tan-netwerk għaddejja. Erġa' ipprova wara ftit."
+msgstr "Tella-d tagawt n uẓeṭṭa nniḍen tura. Ɛreḍ cwiṭ send."
 
 msgid "{share} is already mounted. Disconnect it first."
-msgstr "{share} diġà huwa mmuntat. Qattagħhu l-ewwel."
+msgstr "{share} yettuserkeb yakan. Senser tuqqna send."
 
 msgid "That share is not connected."
 msgstr "Dak is-share mhuwiex konness."
 
 msgid "{share} is disconnected."
-msgstr "{share} huwa skonness."
+msgstr "{share} ur yeqqin ara."
 
 msgid "{share} is still mounted because it is in use."
-msgstr "{share} għadu mmuntat għax qed jintuża."
+msgstr "{share} mazal yettuserkeb acku yettwaseqdec."
 
 msgid "That share is no longer listed."
-msgstr "Dak is-share m'għadux elenkat."
+msgstr "Beṭṭu-nni ulac-it deg tebdart."
 
 msgid "{share} was already connected."
-msgstr "{share} kien diġà konness."
+msgstr "{share} yella yakan iqqen."
 
 msgid "{share} is mounted but nothing answers there, so clean it up first."
-msgstr ""
-"{share} huwa mmuntat imma xejn ma jwieġeb hemmhekk, għalhekk naddafu l-ewwel."
+msgstr "{share} yettuserkeb maca ula d yiwen ur d-yettarra din; seyyit-t send."
 
 msgid "{share} needs a password that was never remembered."
-msgstr "{share} jeħtieġ password li qatt ma ġiet f'memorja."
+msgstr "{share} yesra awal n uɛeddi ur nettwaklem qbel."
 
 msgid "{share} needs desktop authentication. Reconnect from Network."
-msgstr ""
-"{share} jeħtieġ awtentifikazzjoni tad-desktop. Erġa' konnett min-Network."
+msgstr "{share} yesra adatef n tanarit. Ales tuqqna seg Uẓeṭṭa."
 
 msgid "{share} is still connected. Disconnect it first."
-msgstr "{share} lassay dmergħen. Qattagħhu l-ewwel."
+msgstr "{share} mazal iqqen. Senser tuqqna send."
 
 msgid "The share is still mounted."
 msgstr "Is-share lassay immontat."
 
 msgid "{share} is no longer listed."
-msgstr "{share} m'għadux elenkat."
+msgstr "{share} ulac-it deg tebdart."
 
-msgid ""
-"Cannot read the server folder. Check the address, login and permissions."
-msgstr ""
-"Ma nistax naqra l-folder tas-server. Iċċekkja l-indirizz, id-dħul u l-"
-"permessi."
+msgid "Cannot read the server folder. Check the address, login and permissions."
+msgstr "Ur nezmir ad neqra akaram n uqeddac. Sekken tansa, tuqqna d tsirag."
 
 msgid "{share} is mounted but unresponsive."
-msgstr "{share} immontat iżda ma jwieġebx."
+msgstr "{share} yettuserkeb maca ur d-yettarra ara."
 
 msgid "{share} did not mount."
 msgstr "{share} ma immontax."
 
 msgid "Could not prepare the server password."
-msgstr "Ma stajtx inħejji l-password tas-server."
+msgstr "Ur nezmir ad d-aweḍ awal n uɛeddi n uqeddac."
 
 msgid "A password is required."
-msgstr "Hemm bżonn password."
+msgstr "Aɛeddi yettusutra."
 
 msgid "Unsupported authentication method."
-msgstr "Metodu ta' awtentikazzjoni mhux appoġġjat."
+msgstr "Arrus n udatef ur yettwamdeḥ ara."
 
 msgid "{share} is connected."
-msgstr "{share} dmergħen."
+msgstr "{share} iqqen."
 
 msgid "Applications could not be loaded"
-msgstr "Ma daretx ntlaghtu l-aplikasyon"
+msgstr "Ulamek d-aswin isnasen"
 
 msgid "Application unavailable"
 msgstr "Asnas ur yewjid ara"
@@ -177,7 +158,7 @@ msgid "The file clipboard is too large"
 msgstr "Clipboard n ifuyla ameqqran aṭas"
 
 msgid "Could not read clipboard files."
-msgstr "Ma stajtx naqra fajls tal-clipboard."
+msgstr "Ulamek taqrayt n yifuyla n tfarut."
 
 msgid "Cannot start a reader."
 msgstr "Ma nistax nibda reader."
@@ -208,7 +189,7 @@ msgid "Low space"
 msgstr "Acewwi d ameẓyan"
 
 msgid "Preferred Folders"
-msgstr "Dossiers preférés"
+msgstr "Ikaramen inujlan"
 
 msgid "Connect to Server…"
 msgstr "Connecte w t-server…"
@@ -262,9 +243,8 @@ msgstr "_Smeskel"
 msgid "Overwrite if _newer"
 msgstr "Semrew ma yella _amaya"
 
-msgid ""
-"Replace the file in the folder only if the one you are copying is newer."
-msgstr "Sbadil il-fayl fi d-dossier biss si dak li qed tikkopja hu aħjar."
+msgid "Replace the file in the folder only if the one you are copying is newer."
+msgstr "Snifel afaylu deg ukaram ma yella-d win i ttengaluḍ amaynut ugar."
 
 msgid "A folder of {items}"
 msgstr "Akaram n {items}"
@@ -303,7 +283,7 @@ msgid "Use a secure connection"
 msgstr "Ixterx konnessjoni sigura"
 
 msgid "Remember this password"
-msgstr "Ftakar f'dan il-password"
+msgstr "Smekti aɛeddi-a"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connect"
@@ -314,15 +294,13 @@ msgid "Connect to Server"
 msgstr "Qqen ɣer uqeddac"
 
 msgid "Connecting… Enter your local account password when prompted."
-msgstr ""
-"Qed nikkonnettja… Daħħal il-password tal-kont lokali tiegħek meta jkun "
-"mistoqsijek."
+msgstr "La ttuqqunen… Alef awal n uɛeddi n umiḍan-ik agdigan mi d-k-d yettwaṭṭef."
 
 msgid "Connecting…"
 msgstr "Nekkonektek…"
 
 msgid "The connection worker stopped. Try again."
-msgstr "Il-ħaddiem tal-konnessjoni waqaf. Ipprova għal darb'oħra."
+msgstr "Imahel n tuqqna yefsa. Ɛreḍ tikkelt-nniḍen."
 
 msgid "Path"
 msgstr "Abrid"
@@ -353,7 +331,7 @@ msgid "Enter a filename."
 msgstr "Sekcem isem n ufayl."
 
 msgid "The rar command is required to create RAR archives."
-msgstr "Il-kmand rar huwa meħtieġ biex jinħolqu arki RAR."
+msgstr "Alugan rar yettusraḥa i useddu n yisunagen RAR."
 
 msgid "An item with this name already exists."
 msgstr "Yella yagi aferdis s isem-a."
@@ -417,24 +395,19 @@ msgid "Mounted"
 msgstr "Yettwamunt"
 
 msgid "Could not open GNOME Disks."
-msgstr "Ma stajtx infetaħ GNOME Disks."
+msgstr "Ur nezmir ad d-neldi GNOME Disks."
 
 msgid "The drive changed or is no longer available."
-msgstr "Id-drive nbidel jew m'għadux disponibbli."
+msgstr "Uḍisken ibeddel neɣ ulac-it tura."
 
 msgid "Could not unmount the volume."
 msgstr "Ma tayniex ntwarrit il-volum."
 
-msgid ""
-"This drive shares power with other drives. Unmount its volumes separately."
-msgstr ""
-"Dan id-drive yekkwal l-enerġija ma drives oħra. Ntwarrit il-volumes tiegħu "
-"b'mod separat."
+msgid "This drive shares power with other drives. Unmount its volumes separately."
+msgstr "Uḍisken-a yebṭu tnezmert akked yiḍiskasen nniḍen. Kkes aserkeb n yivulen-is i yiwen yiwen."
 
 msgid "This drive cannot be ejected. Unmount its volumes separately."
-msgstr ""
-"Dan id-drive ma jistax jiġi ejektat. Ntwarrit il-volumes tiegħu b'mod "
-"separat."
+msgstr "Uḍisken-a ur yettwatwaḍeqqir ara. Kkes aserkeb n yivulen-is i yiwen yiwen."
 
 msgid "{path}: extract needs an archive file."
 msgstr "{path}: asuffeg yesra afaylu n uṣunag."
@@ -473,10 +446,10 @@ msgid "{name}: cannot start a worker to write it out."
 msgstr "{name}: ur nezmir ad nebdu amahil n tirra."
 
 msgid "Open With"
-msgstr "Ftaħ bil-"
+msgstr "Ldi s"
 
 msgid "No application is registered for this file."
-msgstr "M'hemm l-ebda applikazzjoni rreġistrata għal dan il-fajl."
+msgstr "Ula d yiwen n usnas ur yettwasefrak i ufaylu-a."
 
 msgid "Open with {name}"
 msgstr "Ldi s {name}"
@@ -539,7 +512,7 @@ msgid "{rows} deleted"
 msgstr "{rows} yettwakkes"
 
 msgid "Nothing to paste."
-msgstr "M'hemmx xejn x'jiġi pastej."
+msgstr "Ula d wayen i nezmer ad nser."
 
 msgid "Multiple folders"
 msgstr "Aṭas n yikaramen"
@@ -582,7 +555,7 @@ msgid "New name:"
 msgstr "Isem amayut:"
 
 msgid "Rename"
-msgstr "Ibdel l-isem"
+msgstr "Snifel isem"
 
 msgid "Name for the shortcut:"
 msgstr "Isem n unekcut:"
@@ -591,7 +564,7 @@ msgid "Rename Bookmark"
 msgstr "Snifel isem n uɛraḍ"
 
 msgid "A name is needed."
-msgstr "Hemm bżonn isem."
+msgstr "Isem yettusutra."
 
 msgid "{count} item"
 msgid_plural "{count} items"
@@ -611,7 +584,7 @@ msgid "Move Down"
 msgstr "Awi ɣer ddaw"
 
 msgid "Reconnect…"
-msgstr "Erġa' konnettja…"
+msgstr "Ales tuqqna…"
 
 msgid "Do Not Connect at Login"
 msgstr "Wala tuqqna deg unekcum"
@@ -662,7 +635,7 @@ msgid "Folder location"
 msgstr "Post il-folder"
 
 msgid "Search this folder"
-msgstr "Fittex f'dan il-folder"
+msgstr "Nadi deg ukaram-a"
 
 msgid "Parent Folder (Alt+Up)"
 msgstr "Akaram n yemma (Alt+Up)"
@@ -721,10 +694,10 @@ msgid "File type"
 msgstr "Tip taḥfīt"
 
 msgid "Options"
-msgstr "Għażliet"
+msgstr "Iɣewwaren"
 
 msgid "Choose a different file name or folder"
-msgstr "Chwazi isem taḥfīt jew folder makhruj"
+msgstr "Fren isem n ufaylu neɣ akaram nnigen"
 
 msgid "Folder name"
 msgstr "Isem folder"
@@ -733,7 +706,7 @@ msgid "Create"
 msgstr "Rnu"
 
 msgid "Could not create the folder"
-msgstr "Ma tistax tiṭṭawwi l-folder"
+msgstr "Ulamek abnu n ukaram"
 
 msgid "Replace existing file?"
 msgstr "Snifel afayl illan?"
@@ -745,20 +718,20 @@ msgid "Replace"
 msgstr "Ibdaḍ"
 
 msgid "Enter an absolute path or a local file URI"
-msgstr "Daħħal path absolu ou URI taḥfīt lokal"
+msgstr "Alef abrid ummid neɣ URI n ufaylu agdigan"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Open Folder"
 msgstr "Ldi akaram"
 
 msgid "Choose a local folder or a connected drive"
-msgstr "Chwazi folder lokal ou drive mḥabbat"
+msgstr "Fren akaram agdigan neɣ aḍiskin yettwaqqnen"
 
 msgid "Loading…"
 msgstr "Yettɛebbi-d…"
 
 msgid "Folder unavailable"
-msgstr "Folder mhux disponibl"
+msgstr "Agdil ulac-it"
 
 msgid "No matching files"
 msgstr "Ulac afaylu imyanan"
@@ -792,7 +765,7 @@ msgid "Extract to Folder"
 msgstr "Suffeɣ-d ɣer akaram"
 
 msgid "Open in Terminal"
-msgstr "Fekkri f'Terminal"
+msgstr "Ldi deg Uṭḥal"
 
 msgid "Empty Trash…"
 msgstr "Ferraḥ ṭarṛa…"
@@ -825,7 +798,7 @@ msgid "Size"
 msgstr "Tiddi"
 
 msgid "Date modified"
-msgstr "Data tal-modifikazzjoni"
+msgstr "Akud n ubeddel"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Permissions"
@@ -835,7 +808,7 @@ msgid "(Reading…)"
 msgstr "(Nqara…)"
 
 msgid "No visible items"
-msgstr "M'hemmx oġġets viżibls"
+msgstr "Ula d yiwen n uferdis yettbanin"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Preview"
@@ -848,7 +821,7 @@ msgid "Previous File"
 msgstr "Afaylu d-yasen"
 
 msgid "Open With…"
-msgstr "Ftaħ bil-…"
+msgstr "Ldi s…"
 
 msgid "Expand Preview"
 msgstr "Err Preview"
@@ -901,13 +874,13 @@ msgid "Open Parent Folder"
 msgstr "Ldi akaram anagbar"
 
 msgid "Nothing could be read"
-msgstr "Ma tsemmesken xejn."
+msgstr "Ulamek taqrayt"
 
 msgid "The search answer is not one this program can read."
 msgstr "Irery n unadi ur izmir ad t-iɣreḥ uprogram-a."
 
 msgid "Search files and apps"
-msgstr "Chfif fayl ak aplikasyon"
+msgstr "Nadi ifuyla d yisnasen"
 
 msgid "Folder and Subfolders"
 msgstr "Akaram d yikaram-is"
@@ -944,7 +917,7 @@ msgid "Showing {shown} of {total} matches"
 msgstr "Skaned {shown} seg {total} n yigmaǧen"
 
 msgid "No matches"
-msgstr "M'hemmx qbil"
+msgstr "Ula d yiwen n umtawa"
 
 msgid "{count} match"
 msgid_plural "{count} matches"
@@ -964,31 +937,30 @@ msgid "The index is being rebuilt. Try again in a moment."
 msgstr "L'index d mwerren rebati. Essa yet wara chwef."
 
 msgid "There are too many matches to show at once. Narrow the search."
-msgstr ""
-"D mwaqra d tamaḍḍant n yenna d lḥaqqaq d weqqar d lḥaqqaq. Iḍḍer l-bḥar."
+msgstr "Imatayen aṭas i tmuɣli s yiwet. Sseḥqar unadi."
 
 msgid "The search index rejected this query."
-msgstr "L-indeks tal-bḥar ḍḍerhaḍ dhaḥḥaṛa."
+msgstr "Tagella n unadi terzeg asstetti-a."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Files"
 msgstr "Ifuyla"
 
 msgid "Cancel transfer"
-msgstr "Ċċellil it-trasferiment"
+msgstr "Semmet asenfal"
 
 msgid "Transfer speed over time, newest on the right"
-msgstr "Velocità tat-trasferiment maż-żmien, l-aktar reċenti fuq il-lemin"
+msgstr "Arad n usenfal ɣef wakud, amaynut s yeffus"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Name"
 msgstr "Isem"
 
 msgid "Items left"
-msgstr "Oġġetti li fadal"
+msgstr "Iferdisen i d-yeggran"
 
 msgid "Time left"
-msgstr "Ħin li fadal"
+msgstr "Akud i d-yeggran"
 
 # Matched against installed GNOME translation catalogs.
 msgid "From"
@@ -1013,10 +985,10 @@ msgid "Pause"
 msgstr "Serǧu"
 
 msgid "Transfer speed"
-msgstr "Velocità tat-trasferiment"
+msgstr "Tazzla n usenfal"
 
 msgid "Measuring speed…"
-msgstr "Qed nkejjel il-velocità…"
+msgstr "Aqaiḍ n tazzla…"
 
 msgid "{verb} {detail} from {from} to {to}"
 msgstr "{verb} {detail} seg {from} ɣer {to}"
@@ -1132,14 +1104,13 @@ msgid "Empty folder"
 msgstr "Akaram ilem"
 
 msgid "No matches. Clear the search to show all items."
-msgstr "M'hemm xejn li jaqbel. Ferraħ chfira biex turi l-oġġetti kollha."
+msgstr "Ula d yiwen n umsafad. Kkes anadi i usekni n yiferdisen meṛṛa."
 
 msgid "Clear Search"
 msgstr "Kkes anadi"
 
 msgid "Could not load this location. Press F5 to retry."
-msgstr ""
-"Ma daret nbdew l-ġbid ta' din il-post. Dejjem F5 biex tipprova mill-ġdid."
+msgstr "Ur nezmir ad d-nessali adig-a. Senked F5 i useɛreḍ nniḍen."
 
 msgid "Retry"
 msgstr "Ar tikkelt-nniḍen"
@@ -1155,7 +1126,7 @@ msgid "Main Menu"
 msgstr "Umuɣ agejdan"
 
 msgid "Could not start loading this collection."
-msgstr "Ma daret nbdew l-ġbid ta' din il-kollezzjoni."
+msgstr "Ur nezmir ad nebdu asali n ukraḍ-a."
 
 msgid "{path}: cannot start a reader."
 msgstr "{path}: ur nezmir ad nebdu amɣari."
@@ -1167,19 +1138,19 @@ msgid "Trash is empty"
 msgstr "Ṭarṛaḥa vojta"
 
 msgid "No recent files"
-msgstr "M'hemmx fajls reċenti"
+msgstr "Ula d afaylu n melmi kan"
 
 msgid "Nothing starred yet"
-msgstr "M'hemmx xejn immarkat b'kawżal għad"
+msgstr "Ula d afayla yettwamudden s titrit"
 
 msgid "{available} · {unavailable} unavailable"
-msgstr "{available} · {unavailable} mhux disponibbli"
+msgstr "{available} · {unavailable} ur nnigen"
 
 msgid "Enter Administrator Mode"
-msgstr "Daħal fil-Modalità Amministratur"
+msgstr "Kcem ɣer Uskar n Uneǧǧaw"
 
 msgid "Restore this item from Trash before opening it."
-msgstr "Irkaw dan l-oġġett minn Ṭarṛaḥ qabel ma tiftħu."
+msgstr "Err-d aferdis-a seg Teqecwalt send ad t-eldiḍ."
 
 msgid "Cannot open {name}: {error}"
 msgstr "Ur nezmir ad d-ldiɣ {name}: {error}"
@@ -1189,7 +1160,7 @@ msgid "Dismiss"
 msgstr "Anef-as"
 
 msgid "Show All Tabs"
-msgstr "Wera l-Tabs kollha"
+msgstr "Sken akk yiferruten"
 
 msgid "Back"
 msgstr "Tuɣalin"
@@ -1208,7 +1179,7 @@ msgid "Search files"
 msgstr "Chfir fayl"
 
 msgid "Filter names in this folder"
-msgstr "Filtre isemmen f'din il-folder"
+msgstr "Smadu ismawen deg ukaram-a"
 
 msgid "New Tab"
 msgstr "Tab amayut"
@@ -1239,7 +1210,7 @@ msgid "File previews"
 msgstr "Taskant n yifuyla"
 
 msgid "New window"
-msgstr "Fenêtre nouva"
+msgstr "Tfelka tamaynut"
 
 msgid "Type"
 msgstr "Tawsit"
@@ -1258,7 +1229,7 @@ msgid "Cannot open network connection: {error}"
 msgstr "Ur nezmir ad d-ldiɣ tuqqna n uẓeṭṭa: {error}"
 
 msgid "Drive ejected."
-msgstr "Driv ejeté."
+msgstr "Aḍiskin yettwaǧǧa."
 
 msgid "Drive operation failed."
 msgstr "Operasyon taḍ-ḍriv faila."
@@ -1276,19 +1247,19 @@ msgid "Disconnect the stale share before reconnecting."
 msgstr "Qatet il-share skadu qabel ma tirkonekt."
 
 msgid "Could not save the login preference. Try again shortly."
-msgstr "Ma ssefwax il-preferansa tad-dħul. Ipprova yettara wara ftit."
+msgstr "Ur nezmir ad nsekles ismenyifen n tuqqna. Ɛreḍ cwiṭ send."
 
 msgid "Could not create link."
-msgstr "Ma tistax in nakhli l-lik."
+msgstr "Ulamek abnu n useɣwen."
 
 msgid "Restoring from Trash"
 msgstr "Asuɣel-d seg Trash"
 
 msgid "Bookmark removed for {name}"
-msgstr "Il-bookmark ġie mħassar għal {name}"
+msgstr "Aɛraḍ n {name} yettwakkes"
 
 msgid "Bookmarked {name}"
-msgstr "Ġie bookmarked {name}"
+msgstr "{name} yerna-d ɣer yiɛraḍen"
 
 msgid "Bookmark renamed"
 msgstr "Ticreḍt tettwasellem"
@@ -1308,22 +1279,22 @@ msgstr[0] "Ḥass ṭililin b'ḍayem {count} wuḥud?"
 msgstr[1] "Ḥass ṭililin b'ḍayem {count} wuḥud?"
 
 msgid "These items cannot be recovered from Trash."
-msgstr "Dawn l-oġġetti ma jistgħux jerġgħu jinkisbu mill-Trash."
+msgstr "Iferdisen-a ur ttuɣalen-d ara seg Teqecwalt."
 
 msgid "Delete Permanently"
-msgstr "Ħassar b'mod permanenti"
+msgstr "Kkes i lebda"
 
 msgid "Could not copy files: {error}"
 msgstr "Ur nezmir ad nesx ifuyla: {error}"
 
 msgid "This folder is unavailable."
-msgstr "Dan folder m'hi disponib."
+msgstr "Agdil-a ulac-it."
 
 msgid "Could not open Terminal."
-msgstr "M'hemmx nsejjer Terminal."
+msgstr "Ulamek aled n Uṭḥal."
 
 msgid "Send via Bluetooth…"
-msgstr "Ibgħa permezz ta' Bluetooth…"
+msgstr "Azen s Bluetooth…"
 
 msgid "New Document"
 msgstr "Isemli amaynut"
@@ -1335,58 +1306,58 @@ msgid "Administrator Mode"
 msgstr "Mode Administrateur"
 
 msgid "Exit"
-msgstr "Ħruġ"
+msgstr "Ffeɣ"
 
 msgid "Exit Administrator Mode"
-msgstr "Ħruġ minn Mode Administrateur"
+msgstr "Ffeɣ seg Uskar n Uneǧǧaw"
 
 msgid "Administrator authentication was cancelled or failed."
-msgstr "L'autentifikazzjoni tal-Administrateur ġiet imċaħħda jew falliet."
+msgstr "Adatef n uneǧǧaw yettwaseḥbet neɣ yecceḍ."
 
 msgid "Absolute path"
 msgstr "Path assolut"
 
 msgid "Reload"
-msgstr "Iġġedded"
+msgstr "Ales asali"
 
 msgid "New File"
-msgstr "Fajl ġdid"
+msgstr "Afaylu amaynut"
 
 msgid "Copy To…"
 msgstr "Kopiye le…"
 
 msgid "Move To…"
-msgstr "Aġġorna le…"
+msgstr "Err ɣer…"
 
 msgid "Save"
 msgstr "Issejvja"
 
 msgid "Save or cancel the current edit first."
-msgstr "Hsib l-edit aktuel lẓarba, jew kanċella."
+msgstr "Sekles neɣ semmet asnifel n tura send."
 
 msgid "Administrator Mode only supports local folders."
-msgstr "Mouda l-Administrateur yappoġġja biss dossiers lokali."
+msgstr "Uskar n Uneǧǧaw amdeḥ kan ikaramen idiganen."
 
 msgid "Working…"
-msgstr "Qed naħdem…"
+msgstr "La ttmahaleɣ…"
 
 msgid "Could not complete the operation"
-msgstr "Ma sirtx ntemm l-operazzjoni"
+msgstr "Ulamef akfa n tmeḍrasin"
 
 msgid "Administrator connection closed. Exit and try again."
-msgstr "Konnessjoni tal-Administrateur għalqet. Ħruġ u erġa' pprova."
+msgstr "Tuqqna n uneǧǧaw temmed. Ffeɣ, ɛreḍ tikkelt-nniḍen."
 
 msgid "Select a file or folder first."
-msgstr "Agħżel fajl jew dossier lẓarba."
+msgstr "Fren afaylu neɣ akaram send."
 
 msgid "Permanently delete {path} and all its contents?"
-msgstr "Tħassar b'mod permanenti {path} u kull kontenut tiegħu?"
+msgstr "Ad tekkes {path} akked wayen i s-yellan i lebda?"
 
 msgid "Enter the full destination path, including the new name."
-msgstr "Daħħal it-triq sħiħa tad-destinazzjoni, inkluż l-isem il-ġdid."
+msgstr "Alef abrid n niya s umata, isem amaynut deg-s."
 
 msgid "Invalid name or path"
-msgstr "Isem jew triq mhux validi"
+msgstr "Isem neɣ abrid mačči d ameɣtu"
 
 msgid "This folder is read-only."
 msgstr "Akaram-a i tɣuri kan."
@@ -1407,16 +1378,16 @@ msgid "Copy"
 msgstr "Senglu"
 
 msgid "Only local files and mounted shares can be dropped."
-msgstr "Biss fayl lokali u share monte dawrin jistgħu jinqatgħu."
+msgstr "Kan ifuyla idiganen d yibeṭṭuyen yettwaserkben i izemren ad d-ttwadhen."
 
 msgid "Could not read the dropped files."
-msgstr "Ma sseqraḥx il-fayl li nqatgħu."
+msgstr "Ur nezmir ad neqra ifuyla i d-yedhen."
 
 msgid "A folder cannot be dropped into itself."
 msgstr "Akaram ur yezmir ara ad yettwadeg deg yiman-is."
 
 msgid "The link target is unavailable or invalid."
-msgstr "Ddestinat tar-riżla mhuwiex disponibl jew mhuwiex valab."
+msgstr "Awizan n useɣwen ulac-it neɣ mačči d ameɣtu."
 
 msgid "New Shortcut"
 msgstr "Shortcut nouvo"
@@ -1428,16 +1399,16 @@ msgid "Destination folder"
 msgstr "Dossier destinasyon"
 
 msgid "The Desktop folder is unavailable."
-msgstr "Dossier Desktop m'hih."
+msgstr "Agdil n Tanarit ulac-it."
 
 msgid "New Shortcut…"
-msgstr "Shorouta ġdid…"
+msgstr "Anagzum amaynut…"
 
 msgid "Paste as Link"
-msgstr "Lemsa bħala rabt"
+msgstr "Sers am useɣwen"
 
 msgid "Open Target Location"
-msgstr "Ibda Mekana l-Hedf"
+msgstr "Ldi aḍeggan n uzwi"
 
 msgid "Create Symbolic Link"
 msgstr "Iddraw rabta simbolika"
@@ -1480,7 +1451,7 @@ msgid "Could not start the AppImage."
 msgstr "Ur izmir ara ad yekker AppImage."
 
 msgid "New Tab (Ctrl+T)"
-msgstr "Tab Ġdid (Ctrl+T)"
+msgstr "Asebter amaynut (Ctrl+T)"
 
 msgid "Paired tab"
 msgstr "Tab jemzouren"
@@ -1534,7 +1505,7 @@ msgid "Reset zoom"
 msgstr "Ales awennez n teɣzi"
 
 msgid "File Manager"
-msgstr "Menedjer tal-fajls"
+msgstr "Asefrak n yifuyla"
 
 msgid "Browse files, archives and network shares"
 msgstr "Eksplora fajls, arşivi u shares tan-netwerk"
@@ -1547,27 +1518,25 @@ msgid "New Window"
 msgstr "Asfaylu amaynut"
 
 msgid "My Computer"
-msgstr "Il-Kompjuter tiegħi"
+msgstr "Kompyuter-inu"
 
 msgid "Connect to a network share"
 msgstr "Konnettja ma' share tan-netwerk"
 
 msgid "Enter your local account password to connect to the network share."
-msgstr ""
-"Daħħal il-password tal-kont lokali tiegħek biex tikkonnettja mas-share tan-"
-"netwerk."
+msgstr "Alef awal n uɛeddi n umiḍan-ik agdigan i tuqqna ɣer beṭṭu n uẓeṭṭa."
 
 msgid "Disconnect a managed network share"
-msgstr "Skonnettja share tan-netwerk immaniġġjat"
+msgstr "Senser beṭṭu n uẓeṭṭa yettwaheddnen"
 
 msgid "Disconnect a managed network share."
-msgstr "Skonnettja share tan-netwerk immaniġġjat."
+msgstr "Senser beṭṭu n uẓeṭṭa yettwaheddnen."
 
 msgid "Authenticate to manage protected files in this tab."
-msgstr "Autentika biex timmaniġġja fajls protetti f'dan it-tab."
+msgstr "Atef i useḥbiber n yifuyla yettwaḥerzen deg usebter-a."
 
 msgid "Safely unmount a local volume"
-msgstr "Neħħi b'mod sigur volum lokali mill-munt"
+msgstr "Kkes aserkeb n volum agdigan s tamselḥit"
 
 msgid "Safely unmount a local volume."
-msgstr "Neħħi b'mod sigur volum lokali mill-munt."
+msgstr "Kkes aserkeb n volum agdigan s tamselḥit."
