@@ -90,12 +90,14 @@ impl Target {
         {
             // Let GIO reap the child even when a running Files instance
             // handles the request and its second process exits immediately.
-            return gio::Subprocess::newv(
-                &["uflinux-files".as_ref(), uri.as_ref()],
-                gio::SubprocessFlags::NONE,
-            )
-            .map(|_| ())
-            .map_err(|e| e.message().to_string());
+            let mut argv: Vec<&std::ffi::OsStr> = vec!["uflinux-files".as_ref(), uri.as_ref()];
+            if managed() {
+                argv.insert(0, "app".as_ref());
+                argv.insert(0, LAUNCHER.as_ref());
+            }
+            return gio::Subprocess::newv(&argv, gio::SubprocessFlags::NONE)
+                .map(|_| ())
+                .map_err(|e| e.message().to_string());
         }
         launch_default(&uri).map_err(|e| e.message().to_string())
     }
@@ -317,13 +319,23 @@ mod tests {
     }
 }
 
+const LAUNCHER: &str = "/usr/libexec/uflinux-workload";
+
+fn managed() -> bool {
+    std::env::var("UFLINUX_COMPOSITOR").as_deref() == Ok("mutter") && Path::new(LAUNCHER).is_file()
+}
+
+fn launch_overrides() -> bool {
+    managed()
+        || glib::user_config_dir()
+            .join("uflinux/graphics.json")
+            .is_file()
+}
+
 /// Resolve a launch only for an installed desktop entry. The optional helper
 /// supplies a transient GKeyFile, leaving GIO responsible for arguments.
 pub fn gpu_override(app: &gio::AppInfo) -> Option<gio::DesktopAppInfo> {
-    if !glib::user_config_dir()
-        .join("uflinux/graphics.json")
-        .is_file()
-    {
+    if !launch_overrides() {
         return None;
     }
     let desktop = app.downcast_ref::<gio::DesktopAppInfo>()?;
@@ -352,9 +364,7 @@ pub fn preferred(app: gio::DesktopAppInfo) -> gio::DesktopAppInfo {
 }
 
 pub fn launch_default(uri: &str) -> Result<(), glib::Error> {
-    if glib::user_config_dir()
-        .join("uflinux/graphics.json")
-        .is_file()
+    if launch_overrides()
         && let Ok(app) = gio::File::for_uri(uri).query_default_handler(gio::Cancellable::NONE)
         && let Some(chosen) = gpu_override(&app)
     {
