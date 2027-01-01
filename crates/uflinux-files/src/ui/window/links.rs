@@ -102,6 +102,11 @@ pub(super) fn open(ctx: &Ctx, path: &Path, reveal: bool) {
         };
         if let Some(location) = location {
             navigate(&ctx, location, true);
+        } else if !reveal
+            && let Target::Local(path) = &target
+            && super::packages::is_windows_program(path)
+        {
+            super::packages::open_windows_program(&ctx, path);
         } else if !reveal {
             let result = if matches!(&target, Target::Local(path) if path == Path::new(ufm_links::INSTALLER))
                 && Path::new("/run/uflinux-live").is_file()

@@ -2611,6 +2611,27 @@ fn activate_entry(ctx: &Ctx, entry: &Entry) {
         links::open(ctx, path, false);
         return;
     }
+    if !entry.kind.is_dir()
+        && entry
+            .location
+            .as_path()
+            .is_some_and(packages::is_windows_program)
+    {
+        if entry.location.is_real()
+            && ctx.admin.borrow().is_none()
+            && entry.kind == ufm_core::EntryKind::File
+        {
+            if let Some(path) = entry.location.as_path() {
+                packages::open_windows_program(ctx, path);
+            }
+        } else {
+            show_banner(
+                ctx,
+                &crate::tr("Open a local Windows program outside Administrator Mode."),
+            );
+        }
+        return;
+    }
     if ctx.admin.borrow().is_none()
         && entry.location.is_real()
         && entry.kind == ufm_core::EntryKind::File

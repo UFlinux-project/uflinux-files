@@ -11,6 +11,32 @@ use gio::prelude::FileExt as _;
 use gtk::gdk::{self, DragAction};
 use std::path::{Path, PathBuf};
 
+pub(super) fn is_windows_program(path: &Path) -> bool {
+    path.extension()
+        .is_some_and(|ext| ext.eq_ignore_ascii_case("exe"))
+}
+
+/// Forward the local GFile intact. Store prompts for Bridge and retains the
+/// selected file only in memory until the installation has succeeded.
+pub(super) fn open_windows_program(ctx: &Ctx, path: &Path) {
+    if ctx.admin.borrow().is_some() || !path.is_absolute() {
+        return;
+    }
+    let Some(bridge) = gio::DesktopAppInfo::new("org.uflinux.Bridge.desktop") else {
+        launch_store(ctx, &[path.to_owned()]);
+        return;
+    };
+    let Some(window) = ctx.window.upgrade() else {
+        return;
+    };
+    let context = WidgetExt::display(&window).app_launch_context();
+    if let Err(error) =
+        ufm_links::preferred(bridge).launch(&[gio::File::for_path(path)], Some(&context))
+    {
+        show_banner(ctx, &error.to_string());
+    }
+}
+
 pub(super) fn is_appimage(path: &Path) -> bool {
     path.extension()
         .is_some_and(|ext| ext.eq_ignore_ascii_case("appimage"))
@@ -270,6 +296,16 @@ fn run(slot: glib::WeakRef<gtk::Box>, image: AppImage, name: String, add_execute
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bridge_opens_only_windows_programs() {
+        for name in ["setup.exe", "-install me.ExE", "файл.EXE"] {
+            assert!(is_windows_program(Path::new(name)));
+        }
+        for name in ["app.exe.zip", "README", "dir.exe/file", "file.msi"] {
+            assert!(!is_windows_program(Path::new(name)));
+        }
+    }
     use std::fs;
 
     #[test]
