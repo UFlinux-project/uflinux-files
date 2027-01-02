@@ -4414,15 +4414,7 @@ fn star_action(ctx: &Ctx) -> Rc<gio::SimpleAction> {
     Rc::new(star)
 }
 
-/// Whether every row a menu covers already carries a star. An empty selection
-/// counts as not starred: over the background there is no row to unstar, and the
-/// menu leaves the command out there anyway.
-fn all_starred(picked: &[Entry]) -> bool {
-    !picked.is_empty()
-        && picked
-            .iter()
-            .all(|entry| entry.flags.contains(EntryFlags::STARRED))
-}
+use ufm_menu::desktop::{all_starred, bluetooth_menu, bluetooth_paths};
 
 /// Tell everything on screen that the star list changed, so a badge follows the
 /// change without a directory being read a second time.
@@ -5289,24 +5281,6 @@ fn launch_terminal(path: &Path) -> Result<(), String> {
         .map_err(|e| format!("{} {e}", crate::tr("Could not open Terminal.")))
 }
 
-fn bluetooth_paths(entries: &[Entry]) -> Option<Vec<&Path>> {
-    if entries.is_empty() || entries.len() > 64 {
-        return None;
-    }
-    entries
-        .iter()
-        .map(|entry| {
-            if entry.kind != ufm_core::EntryKind::File || entry.flags.contains(EntryFlags::SYMLINK)
-            {
-                return None;
-            }
-            let path = entry.location.as_path()?;
-            path.to_str()?;
-            Some(path)
-        })
-        .collect()
-}
-
 fn show_context_menu(ctx: &Ctx, widget: &gtk::Widget, target: popup::Target, x: f64, y: f64) {
     let Some(window) = ctx.window.upgrade() else {
         return;
@@ -5364,32 +5338,6 @@ fn prepare_folder_menu(ctx: &Ctx, location: &Location) {
             }
         },
     );
-}
-
-fn bluetooth_menu(model: &gio::Menu, picked: &[Entry]) {
-    if bluetooth_paths(picked).is_some()
-        && Path::new("/etc/uflinux/bluetooth-enabled").exists()
-        && std::env::var("UFLINUX_RDS_SESSION").as_deref() != Ok("1")
-        && std::fs::read_dir("/sys/class/bluetooth")
-            .into_iter()
-            .flatten()
-            .flatten()
-            .any(|entry| {
-                entry
-                    .file_name()
-                    .to_string_lossy()
-                    .strip_prefix("hci")
-                    .is_some_and(|id| id.parse::<u32>().is_ok())
-            })
-    {
-        let section = gio::Menu::new();
-        section.append_item(&popup::menu_item(
-            mark("Send via Bluetooth…"),
-            "win.send-bluetooth",
-            "bluetooth-symbolic",
-        ));
-        model.append_section(None, &section);
-    }
 }
 
 fn open_context(

@@ -31,12 +31,7 @@ use ufm_mount::sweep::{Action, Sweep, SweepItem};
 
 fn main() -> ExitCode {
     ufm_core::regional::install(regional::render);
-    gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
-    let _ = gettextrs::bindtextdomain(
-        "uflinux-files",
-        option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"),
-    );
-    let _ = gettextrs::bind_textdomain_codeset("uflinux-files", "UTF-8");
+    ufm_menu::init_locale();
 
     let args: Vec<String> = std::env::args().skip(1).collect();
     match cli::parse(&args) {
@@ -197,12 +192,7 @@ fn desktop() -> ExitCode {
     ExitCode::from(2)
 }
 
-fn tr(message: &str) -> String {
-    if message.is_empty() {
-        return String::new();
-    }
-    gettextrs::dgettext("uflinux-files", message)
-}
+use ufm_menu::tr;
 
 fn trn(singular: &str, plural: &str, count: usize) -> String {
     let template = gettextrs::dngettext(

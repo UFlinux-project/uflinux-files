@@ -54,6 +54,7 @@ const RESCAN: Duration = Duration::from_secs(300);
 
 /// Serve desktop icons until asked to stop.
 fn main() -> ExitCode {
+    ufm_menu::init_locale();
     match serve() {
         Ok(()) => ExitCode::SUCCESS,
         Err(message) => {

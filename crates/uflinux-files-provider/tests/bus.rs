@@ -55,6 +55,7 @@ fn the_wire_answers_the_way_the_protocol_says() {
 
     let binary = env!("CARGO_BIN_EXE_uflinux-files-provider");
     let run = Command::new("sh")
+        .env("UFM_MENU_TEST", env::current_exe().unwrap())
         .arg(script())
         .arg(binary)
         .output()
@@ -121,5 +122,95 @@ fn the_fixture_is_readable_and_names_every_method_it_calls() {
             text.contains(&format!("seen '{payload}'")),
             "the fixture never waits for a signal carrying {payload}"
         );
+    }
+}
+
+/// Run by provider-bus.sh inside the same private bus as the icon fixture.
+/// Keep one connection for claiming the renderer name and requesting rows.
+#[test]
+#[ignore = "the_wire_answers_the_way_the_protocol_says runs this on its private bus"]
+fn desktop_menu_preview() {
+    use gio::prelude::FileExt;
+    use glib::variant::ToVariant;
+    use serde_json::{Value, json};
+    use ufm_desktop_ipc::{RENDERER_NAME, SESSION_NAME};
+    use ufm_menu::desktop::{MENU_PATH, allowed};
+
+    let desktop = env::var("UFM_MENU_DESKTOP").unwrap();
+    let bus = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE).unwrap();
+    let call = |dest: &str, path: &str, interface: &str, method: &str, params: glib::Variant| {
+        bus.call_sync(
+            Some(dest),
+            path,
+            interface,
+            method,
+            Some(&params),
+            None,
+            gio::DBusCallFlags::NO_AUTO_START,
+            3000,
+            gio::Cancellable::NONE,
+        )
+    };
+    let preview = |req: &Value| {
+        call(
+            SESSION_NAME,
+            MENU_PATH,
+            "org.uflinux.Files.DesktopMenu1",
+            "Request",
+            (req.to_string(),).to_variant(),
+        )
+        .map(|v| serde_json::from_str::<Value>(&v.child_get::<String>(0)).unwrap())
+    };
+    let mut request = json!({"desktop": desktop, "ids": [], "writable": true, "paste": true});
+    assert!(
+        preview(&request)
+            .unwrap_err()
+            .matches(gio::DBusError::AccessDenied)
+    );
+    let dbus = "org.freedesktop.DBus";
+    let name = call(
+        dbus,
+        "/org/freedesktop/DBus",
+        dbus,
+        "RequestName",
+        (RENDERER_NAME, 0u32).to_variant(),
+    )
+    .unwrap();
+    assert_eq!(name.child_get::<u32>(0), 1);
+
+    // Populate the private fixture so a missing Templates directory cannot
+    // mask a regression in the desktop menu or its action allowlist.
+    let templates = ufm_core::paths::home().join("Templates/Letters");
+    std::fs::create_dir_all(&templates).unwrap();
+    let template = templates.join("Letter.txt");
+    std::fs::write(&template, "Dear").unwrap();
+    let target = json!(gio::File::for_path(template).uri().as_str());
+    let background = preview(&request).unwrap();
+    assert!(!allowed(&background, "new-document", &target));
+    for key in [
+        "new-folder",
+        "paste",
+        "paste-link",
+        "desktop",
+        "appearance",
+        "displays",
+    ] {
+        assert!(allowed(&background, key, &Value::Null), "{key}");
+    }
+    request["writable"] = json!(false);
+    assert!(!allowed(&preview(&request).unwrap(), "paste", &Value::Null));
+    request["ids"] = json!(["a.txt"]);
+    let file = preview(&request).unwrap();
+    assert!(allowed(&file, "open", &Value::Null));
+    assert!(!allowed(&file, "trash", &Value::Null));
+    request["ids"] = json!(["a.txt", "b.txt"]);
+    assert!(!allowed(&preview(&request).unwrap(), "open", &Value::Null));
+    request["ids"] = json!(["../a.txt"]);
+    assert_eq!(preview(&request).unwrap(), json!([]));
+    request["ids"] = json!([]);
+    for key in ["action", "mode", "drop_app"] {
+        let mut command = request.clone();
+        command[key] = json!("desktop");
+        assert_eq!(preview(&command).unwrap(), json!([]));
     }
 }

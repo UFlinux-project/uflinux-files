@@ -1,5 +1,4 @@
-//! Renderer half of the Files desktop menu. No Files process is needed until
-//! a menu is requested. Clipboard ownership stays with the focused renderer.
+//! The provider supplies menu rows. Clipboard ownership stays with the focused renderer.
 use super::desktop_grid::SendRequest;
 use gtk::{gdk, gio, glib, prelude::*};
 use serde_json::{Value, json};
@@ -21,18 +20,44 @@ struct Selection {
     clipboard: gdk::Clipboard,
 }
 
+// Only menu descriptions go to the running icon provider. The full Files
+// service still validates and executes commands, including drag and drop.
+async fn preview(request: &Value) -> Result<Value, glib::Error> {
+    match request_menu(
+        request,
+        "org.uflinux.FileManager.Desktop1",
+        gio::DBusCallFlags::NO_AUTO_START,
+        1000,
+    )
+    .await
+    {
+        Ok(rows) => Ok(rows),
+        // Older providers do not export DesktopMenu1. Preserve their Files path.
+        Err(_) => call(request).await,
+    }
+}
+
 pub(super) async fn call(request: &Value) -> Result<Value, glib::Error> {
+    request_menu(request, "org.uflinux.Files", gio::DBusCallFlags::NONE, 5000).await
+}
+
+async fn request_menu(
+    request: &Value,
+    destination: &str,
+    flags: gio::DBusCallFlags,
+    timeout: i32,
+) -> Result<Value, glib::Error> {
     let bus = gio::bus_get_future(gio::BusType::Session).await?;
     let result = bus
         .call_future(
-            Some("org.uflinux.Files"),
+            Some(destination),
             "/org/uflinux/Files/DesktopMenu",
             "org.uflinux.Files.DesktopMenu1",
             "Request",
             Some(&(request.to_string(),).to_variant()),
             None,
-            gio::DBusCallFlags::NONE,
-            5000,
+            flags,
+            timeout,
         )
         .await?;
     Ok(serde_json::from_str(&result.child_get::<String>(0)).unwrap_or_default())
@@ -203,7 +228,7 @@ impl Menu {
         let weak = Rc::downgrade(self);
         let parent = widget.downgrade();
         glib::spawn_future_local(async move {
-            let reply = call(&selection.request).await;
+            let reply = preview(&selection.request).await;
             let (Some(menu), Some(parent)) = (weak.upgrade(), parent.upgrade()) else {
                 return;
             };

@@ -154,34 +154,7 @@ pub fn destination(container: &Path) -> Option<PathBuf> {
     Some(folder.join(ops::unique_name(&base, taken)))
 }
 
-/// Whether `location` names a container this command can unpack, and where that
-/// container is on disk.
-///
-/// Two shapes count. A file whose name says it is a container is the row the user
-/// selected. The root of a container also counts, and names the file holding it: a
-/// user who has browsed into an archive is looking straight at the thing they want
-/// unpacked, and a command that refused there would be refusing at the one moment
-/// it is most likely to be asked for.
-///
-/// Two do not. A position partway inside a container is left alone, because the
-/// command unpacks a whole container and a user standing in `docs/` who asks for
-/// that gets `docs/` back — the folder they are looking at is not what would
-/// arrive, and a subfolder of an archive has no name the rule above could give it.
-/// A container inside another container is left out for a related reason: the
-/// nested one has to arrive before it can be opened, so the command would have to
-/// unpack the outer file first and then say it had unpacked the inner one.
-#[must_use]
-pub fn container_of(location: &Location) -> Option<&Path> {
-    let path = location.as_path()?;
-    if location.is_archive()
-        && location
-            .archive_inner()
-            .is_some_and(|inner| !inner.is_empty())
-    {
-        return None;
-    }
-    Format::from_name(path).is_some().then_some(path)
-}
+pub use ufm_menu::popup::container_of;
 
 /// How a container that did unpack looks to the window: what arrived, and the
 /// folder it arrived in.

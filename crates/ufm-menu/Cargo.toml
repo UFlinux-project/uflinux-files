@@ -1,0 +1,23 @@
+[package]
+name = "ufm-menu"
+description = "Shared GIO menu models for Files and its desktop provider"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+ufm-core.workspace = true
+ufm-vfs.workspace = true
+ufm-archive.workspace = true
+ufm-links.workspace = true
+ufm-desktop-ipc.workspace = true
+gio.workspace = true
+glib.workspace = true
+serde_json.workspace = true
+gettext-rs = { version = "0.7", features = ["gettext-system"] }
+
+[lints]
+workspace = true

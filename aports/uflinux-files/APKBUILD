@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-files
 pkgver=0.1.0
-pkgrel=26
+pkgrel=27
 pkgdesc="UFLinux file manager: GTK4 browsing, archives, mounts and search"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux-files}"
 arch="x86_64 aarch64 ppc64le s390x riscv64"
@@ -64,7 +64,7 @@ prepare() {
 			--root "$srcdir/pgo-tools"
 	fi
 	# Source bundles normalize timestamps. Never reuse stale workspace binaries.
-	set -- -p ufm-links -p ufm-core -p ufm-vfs -p ufm-archive -p ufm-mount -p ufm-index \
+	set -- -p ufm-links -p ufm-menu -p ufm-core -p ufm-vfs -p ufm-archive -p ufm-mount -p ufm-index \
 		-p ufm-search -p ufm-desktop-ipc -p ufm-thumb -p uflinux-files-mount \
 		-p uflinux-files -p uflinux-files-provider -p uflinux-searchd
 	cargo clean "$@"
@@ -150,5 +150,5 @@ mount_helper() {
 # Filled in by scripts/files-source.py --update; empty here so the recipe still
 # parses as shell before a bundle has been generated.
 sha512sums="
-c7793f3f22326f6d7e8650a940a4a230b7e9d43368eec4942ec4ffeadf8c7edacf257eb23b00be97d6b539a6d0af8765e8dd21bb34766d9a1bcf3049534a3be4  uflinux-files-0.1.0.tar
+3409ab8e86b0e2721fc038545607098d8a101c45769a4c4786b6514d6d735a6f20b4256daca9b689085a9bd054eaa2447bf3f96dda6ae747a85c8a78299baa47  uflinux-files-0.1.0.tar
 "

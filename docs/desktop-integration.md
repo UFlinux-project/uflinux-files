@@ -157,15 +157,23 @@ The Files process validates incoming drops against the current Desktop path
 and an optional single folder name. It uses the active browser for progress
 and undo when possible and opens a regular window if needed.
 
-The desktop menu uses `org.uflinux.Files.DesktopMenu1` on
-`/org/uflinux/Files/DesktopMenu` in the regular Files process. Files only
-answers the current renderer. It builds the menu from the normal Files
-selection rules and validates the action and target again on activation.
+Both the icon provider and Files expose `org.uflinux.Files.DesktopMenu1` at
+`/org/uflinux/Files/DesktopMenu`. Only the current renderer can request a menu.
+Right-click, Menu and Shift+F10 first request rows from the running
+`org.uflinux.FileManager.Desktop1` provider without activating Files. A worker
+builds a fresh menu using the same GIO models as Files. It needs no GTK
+display, background polling or cache of previous selections. The provider
+rejects action and drop requests on this interface.
+
+The renderer falls back to `org.uflinux.Files` for older providers. It always
+sends Files commands and drops to that service, which checks the selection,
+action and target again before dispatch.
 The desktop owns the clipboard and sends individual Open, Show in Files
 and Trash requests directly to the provider. Files gives dialogs, progress
 and undo a separate Desktop window so existing tabs keep their selections.
-The background menu includes the configured document templates and shortcuts
-to the Desktop folder, wallpaper and display settings.
+The background menu includes shortcuts to the Desktop folder, wallpaper and
+display settings. Only Files windows scan the Templates folder and offer
+New Document.
 
 Thumbnails are **off by default on targets with 512 MiB or less**, where the model
 answers `thumbnails: false` and every icon uses its fallback name. A thumbnail cache

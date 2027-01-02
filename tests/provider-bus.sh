@@ -142,6 +142,11 @@ expect "the interface is claimable" "interface name=\"$IFACE\"" "$xml"
 expect "every method is introspectable" "<method name=\"RequestThumbnail\">" "$xml"
 expect "the signals are introspectable" "<signal name=\"Changed\">" "$xml"
 
+# The Rust client can retain its unique sender across calls.
+if [ -n "${UFM_MENU_TEST:-}" ]; then
+    UFM_MENU_DESKTOP=$DESKTOP "$UFM_MENU_TEST" --ignored --exact desktop_menu_preview
+fi
+
 # The other half of the provider's job is talking first. A renderer never polls the
 # model; it waits for `Changed` to notice a file and for `Progress` to know a read is in
 # flight. Nothing below can see either signal from a reply, so a client attaches now —

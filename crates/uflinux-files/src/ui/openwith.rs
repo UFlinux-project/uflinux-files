@@ -71,21 +71,7 @@ thread_local! {
     static NEXT_ID: Cell<usize> = const { Cell::new(1) };
 }
 
-/// Whether `entry` is something an external program could be pointed at.
-///
-/// A folder is entered rather than opened, and a location that is neither a file
-/// the kernel can see nor a member of an archive has no bytes to hand over. Both
-/// presentations and the window's sensitivity rule ask this, so the menu row and
-/// the action cannot disagree about what is on screen.
-#[must_use]
-pub fn openable(entry: &Entry) -> bool {
-    !entry.kind.is_dir()
-        && (entry.location.is_real()
-            || entry
-                .location
-                .archive_inner()
-                .is_some_and(|inner| !inner.is_empty()))
-}
+pub use ufm_menu::popup::openable;
 
 /// Show the chooser for `entry`.
 ///

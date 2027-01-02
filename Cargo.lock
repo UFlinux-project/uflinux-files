@@ -1992,6 +1992,7 @@ dependencies = [
  "ufm-desktop-ipc",
  "ufm-index",
  "ufm-links",
+ "ufm-menu",
  "ufm-mount",
  "ufm-search",
  "ufm-thumb",
@@ -2022,6 +2023,7 @@ dependencies = [
  "ufm-core",
  "ufm-desktop-ipc",
  "ufm-links",
+ "ufm-menu",
  "ufm-thumb",
  "ufm-vfs",
 ]
@@ -2097,6 +2099,21 @@ dependencies = [
  "glib",
  "libc",
  "tempfile",
+]
+
+[[package]]
+name = "ufm-menu"
+version = "0.1.0"
+dependencies = [
+ "gettext-rs",
+ "gio",
+ "glib",
+ "serde_json",
+ "ufm-archive",
+ "ufm-core",
+ "ufm-desktop-ipc",
+ "ufm-links",
+ "ufm-vfs",
 ]
 
 [[package]]

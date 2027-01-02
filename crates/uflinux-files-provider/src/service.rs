@@ -750,7 +750,36 @@ fn open(path: &Path) -> Result<(), String> {
     ufm_links::launch_default(&uri).map_err(|e| format!("cannot open {uri}: {}", e.message()))
 }
 
-/// The served object, plus the name it holds and the object it registered.
+/// Serve the read-only half of Files' menu protocol on the provider's bus
+/// name. Never hold the desktop model lock while consulting the filesystem.
+fn register_menu(connection: &gio::DBusConnection) -> Result<gio::RegistrationId, glib::Error> {
+    use ufm_menu::desktop::{MENU_PATH, XML, is_renderer, preview};
+    let info = gio::DBusNodeInfo::for_xml(XML)?;
+    connection
+        .register_object(MENU_PATH, &info.interfaces()[0])
+        .method_call(move |connection, sender, _, _, _, parameters, invocation| {
+            let sender = sender.map(str::to_owned);
+            glib::spawn_future_local(async move {
+                if !is_renderer(&connection, sender).await {
+                    invocation.return_dbus_error(
+                        "org.freedesktop.DBus.Error.AccessDenied",
+                        "Only the desktop renderer can request this menu",
+                    );
+                    return;
+                }
+                let request = parameters.child_get::<String>(0);
+                let reply = gio::spawn_blocking(move || preview(&request))
+                    .await
+                    .ok()
+                    .flatten()
+                    .unwrap_or_else(|| "[]".into());
+                invocation.return_value(Some(&(reply,).to_variant()));
+            });
+        })
+        .build()
+}
+
+/// The served objects and the name they share.
 ///
 /// Not `Clone`, and held behind an `Arc` by the caller: each field is a lease that must
 /// exist exactly once, and dropping the service gives both back — see [`Drop`].
@@ -770,6 +799,7 @@ pub struct Service {
     /// name stayed claimed, which is a service that answers every call with
     /// `UnknownObject`. Released in [`Drop`], where the connection is at hand.
     registration: Option<gio::RegistrationId>,
+    menu_registration: Option<gio::RegistrationId>,
     _renderer_signal: gio::SignalSubscription,
 }
 
@@ -820,6 +850,9 @@ impl Drop for Service {
         };
         if connection.is_closed() {
             return;
+        }
+        if let Some(menu) = self.menu_registration.take() {
+            let _ = connection.unregister_object(menu);
         }
         if let Some(registration) = self.registration.take() {
             let _ = connection.unregister_object(registration);
@@ -897,6 +930,13 @@ impl Service {
                 .map_err(|e| format!("cannot serve {OBJECT_PATH}: {e}"))?
         };
 
+        let menu = match register_menu(&connection) {
+            Ok(id) => id,
+            Err(error) => {
+                let _ = connection.unregister_object(registration);
+                return Err(format!("cannot serve desktop menus: {error}"));
+            }
+        };
         let dbus = "org.freedesktop.DBus";
         let dbus_path = "/org/freedesktop/DBus";
         let renderer = ufm_desktop_ipc::RENDERER_NAME;
@@ -939,6 +979,7 @@ impl Service {
             core,
             owner,
             registration: Some(registration),
+            menu_registration: Some(menu),
             _renderer_signal: renderer_signal,
         })
     }
